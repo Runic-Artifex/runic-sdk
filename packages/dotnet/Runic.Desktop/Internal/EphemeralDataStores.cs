@@ -44,7 +44,7 @@ internal static class EphemeralDataStores
         {
             RequireActive(key);
             if (Folders[key] is { } existing) return existing;
-            var folder = Directory.CreateTempSubdirectory("runic-desktop-hosted-").FullName;
+            var folder = GeneratedProfileFolders.Create("hosted");
             // WebUiApplication.DeleteAllProfiles removes it too, should the deletion after the session fail.
             WebUiApplication.RegisterGeneratedProfile(folder);
             Folders[key] = folder;

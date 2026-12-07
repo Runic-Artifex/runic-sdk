@@ -973,7 +973,9 @@ public sealed record DesktopWindowOptions
     /// <remarks>
     /// Chromium-based browsers and WebView2 use it as their user-data directory, and Firefox as its profile.
     /// The macOS and GTK 3 embedded windows ignore it. When neither this nor <see cref="ProfileName"/> is set,
-    /// a fresh temporary profile is generated for the presentation.
+    /// a fresh temporary profile is generated for the presentation, which only the current user can open (on Windows
+    /// its ACL grants only the user and SYSTEM) and which is deleted when the window closes. A folder named here is never
+    /// deleted.
     /// </remarks>
     public string? ProfilePath { get; init; }
 
