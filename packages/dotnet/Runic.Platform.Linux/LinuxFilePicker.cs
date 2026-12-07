@@ -170,7 +170,8 @@ internal sealed partial class LinuxFilePicker(INativeWindowOwner owner) : INativ
         while (!work.IsCompleted)
         {
             bool closed = !owner.IsAvailable;
-            await Task.WhenAny(work, Task.Delay(closed ? grace : OwnerPoll)).ConfigureAwait(false);
+            // The poll's timer stops when the work completes first (CA2027); the wait never throws, the await below does.
+            await ((Task)work).WaitAsync(closed ? grace : OwnerPoll).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
             if (closed && !work.IsCompleted) return false;
         }
         return await work.ConfigureAwait(false);

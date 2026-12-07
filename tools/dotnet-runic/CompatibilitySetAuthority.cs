@@ -22,6 +22,12 @@ internal sealed record CompatibilityToolchain(
     /// may build with them too, and run on the runtime of their target framework (D059.17).
     /// </summary>
     internal IReadOnlyList<string> AdditionalDotNetSdks { get; init; } = [];
+
+    /// <summary>
+    /// The runtime that <see cref="DotNetSdk"/> bundles: the floor of the SDK's bundled runtime, in every feature band
+    /// (SDK 10.0.115 and 10.0.404 both bundle 10.0.15, #1454). Empty in a set without it.
+    /// </summary>
+    internal string DotNetRuntime { get; init; } = string.Empty;
 }
 
 /// <summary>
@@ -195,6 +201,7 @@ internal sealed class CompatibilitySetAuthority
                 toolchain.GetProperty("npm").GetString() ?? string.Empty,
                 toolchain.GetProperty("pnpm").GetString() ?? string.Empty)
             {
+                DotNetRuntime = toolchain.TryGetProperty("dotnetRuntime", out JsonElement dotnetRuntime) ? dotnetRuntime.GetString() ?? string.Empty : string.Empty,
                 AdditionalDotNetSdks = toolchain.TryGetProperty("additionalDotnetSdks", out JsonElement additional)
                     ? [.. additional.EnumerateArray().Select(static sdk => sdk.GetString() ?? string.Empty)]
                     : [],

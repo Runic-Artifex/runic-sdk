@@ -1092,18 +1092,23 @@ internal sealed partial class ToolTests
         False(DoctorChecks.IsOnTrainLine("workspace:*", "0.13.0"), "workspace:* against 0.13.0");
     }
 
-    // D059.17: an SDK older than the baseline fails; the baseline and a certified newer-major SDK pass; a newer patch
-    // and an uncertified newer major warn.
+    // D059.17, #1454: an SDK whose bundled runtime is older than the floor fails, in every feature band; the baseline and
+    // a certified newer-major SDK pass; a newer patch, another band at the floor and an uncertified newer major warn.
     [Test, DisplayName("doctor certifies SDK 11 for net10.0 beside the 10.0 baseline")]
     public void DoctorEvaluatesDotNetSdkVersions()
     {
-        var toolchain = new CompatibilityToolchain("10.0.404", "24.22.3", "1.4.4", "12.2.0", "12.9.1") { AdditionalDotNetSdks = ["11.0.100"] };
-        DoctorCheck Sdk(string version, string framework = "net10.0") =>
-            DoctorChecks.EvaluateDotNetSdk(version, framework, toolchain, "runic-sdk-test");
-        DoctorCheck old = Sdk("10.0.401");
+        var toolchain = new CompatibilityToolchain("10.0.404", "24.22.3", "1.4.4", "12.2.0", "12.9.1")
+        {
+            AdditionalDotNetSdks = ["11.0.100"],
+            DotNetRuntime = "10.0.15",
+        };
+        DoctorCheck Sdk(string version, string framework = "net10.0", string runtime = "") =>
+            DoctorChecks.EvaluateDotNetSdk(version, runtime, framework, toolchain, "runic-sdk-test");
+        DoctorCheck old = Sdk("10.0.401", runtime: "10.0.12");
         Equal(DoctorStatus.Failure, old.Status);
-        Contains(old.Message, "older than 10.0.404");
-        Contains(old.Remediation ?? string.Empty, "SDK 11.0.100");
+        Contains(old.Message, ".NET SDK 10.0.401 has runtime 10.0.12, older than 10.0.15");
+        Equal("Install a .NET 10 SDK with runtime 10.0.15 or later: 10.0.115+ or 10.0.404+, or SDK 11.0.100.", old.Remediation);
+        Contains(Sdk("10.0.403", runtime: "10.0.14").Message, "has runtime 10.0.14, older than 10.0.15");
         Equal(DoctorStatus.Failure, Sdk("9.0.300").Status);
         Contains(Sdk("10.0.404", "net11.0").Message, "cannot build net11.0");
         DoctorCheck baseline = Sdk("10.0.404");
@@ -1112,15 +1117,42 @@ internal sealed partial class ToolTests
         DoctorCheck patch = Sdk("10.0.405");
         Equal(DoctorStatus.Warning, patch.Status);
         Contains(patch.Message, "certified with SDK 10.0.404 or 11.0.100");
+        // The 1xx band: 10.0.115 bundles runtime 10.0.15 like 10.0.404, so it is not too old; 10.0.114 (Arch's
+        // source-built SDK, runtime 10.0.14) and older 1xx patches lack the floor's security fixes.
+        DoctorCheck band1xx = Sdk("10.0.115", runtime: "10.0.15");
+        Equal(DoctorStatus.Warning, band1xx.Status);
+        Contains(band1xx.Message, ".NET SDK 10.0.115 is compatible with net10.0");
+        Equal(DoctorStatus.Warning, Sdk("10.0.116", runtime: "10.0.16").Status);
+        DoctorCheck arch = Sdk("10.0.114", runtime: "10.0.14");
+        Equal(DoctorStatus.Failure, arch.Status);
+        Contains(arch.Message, ".NET SDK 10.0.114 has runtime 10.0.14, older than 10.0.15");
+        Equal(DoctorStatus.Failure, Sdk("10.0.113", runtime: "10.0.13").Status);
+        Equal(DoctorStatus.Failure, Sdk("10.0.100-rc.2.25502.107", runtime: "10.0.0-rc.2.25502.107").Status);
+        // The bundled runtime decides, not the SDK version's patch digits.
+        Equal(DoctorStatus.Warning, Sdk("10.0.114", runtime: "10.0.15").Status);
         DoctorCheck sdk11 = Sdk("11.0.100");
         Equal(DoctorStatus.Pass, sdk11.Status);
         Contains(sdk11.Message, ".NET SDK 11.0.100 is certified");
+        Equal(DoctorStatus.Pass, Sdk("11.0.100", runtime: "11.0.0").Status);
         Equal(DoctorStatus.Warning, Sdk("11.0.101").Status);
         Equal(DoctorStatus.Warning, Sdk("11.0.100-rc.1.26425.128").Status);
         DoctorCheck sdk12 = Sdk("12.0.100");
         Equal(DoctorStatus.Warning, sdk12.Status);
         Contains(sdk12.Message, "compatible with net10.0");
         Equal("No change is required.", sdk12.Remediation);
+        // Without the bundled runtime, an SDK below the certified one fails, and the remediation names the floor.
+        DoctorCheck unknown = Sdk("10.0.403");
+        Equal(DoctorStatus.Failure, unknown.Status);
+        Contains(unknown.Message, "could not read the .NET runtime that it bundles");
+        Equal(old.Remediation, unknown.Remediation);
+        Equal(DoctorStatus.Pass, Sdk("10.0.404").Status);
+        // A compatibility set without dotnetRuntime compares the SDK versions, as 0.24 did.
+        DoctorCheck legacy = DoctorChecks.EvaluateDotNetSdk("10.0.115", "10.0.15", "net10.0", toolchain with { DotNetRuntime = string.Empty }, "runic-sdk-test");
+        Equal(DoctorStatus.Failure, legacy.Status);
+        Contains(legacy.Message, "older than 10.0.404");
+        // The embedded compatibility set records the runtime floor, of the certified SDK's major version.
+        True(Version.TryParse(CompatibilitySetAuthority.Current.Toolchain.DotNetRuntime, out Version? embeddedFloor), "The compatibility set lacks toolchain.dotnetRuntime.");
+        Equal(Version.Parse(CompatibilitySetAuthority.Current.Toolchain.DotNetSdk).Major, embeddedFloor!.Major);
         // The embedded compatibility set certifies the .NET 11 SDK of the Templates CI lane.
         Contains(string.Join(" ", CompatibilitySetAuthority.Current.Toolchain.AdditionalDotNetSdks), "11.0.100");
     }

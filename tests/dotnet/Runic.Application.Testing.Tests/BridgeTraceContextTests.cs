@@ -123,8 +123,8 @@ internal sealed class BridgeTraceContextTests
         using (var window = new Window(development: true))
         {
             window.Transport.Request(Hello("handler-timing/1"), Connection);
-            var reply = JsonDocument.Parse(await window.Transport.RequestAsync(
-                $$"""{"kind":"command","route":"traced","member":"{{member}}","timing":true}""", Connection)).RootElement;
+            var reply = JsonElement.Parse(await window.Transport.RequestAsync(
+                $$"""{"kind":"command","route":"traced","member":"{{member}}","timing":true}""", Connection));
             Require(reply.GetProperty("ok").GetBoolean() && reply.TryGetProperty("revision", out _), $"The command failed: {reply}");
             var handler = reply.GetProperty("handler");
             var expected = member == "save" ? "TracedViewModel.Save" : "TracedViewModel.SaveAsync";
@@ -134,8 +134,8 @@ internal sealed class BridgeTraceContextTests
 
             var unasked = await window.Transport.RequestAsync($$"""{"kind":"command","route":"traced","member":"{{member}}"}""", Connection);
             Require(!unasked.Contains("handler", StringComparison.Ordinal), $"A request that did not ask got {unasked}.");
-            var set = JsonDocument.Parse(await window.Transport.RequestAsync(
-                """{"kind":"set","route":"traced","member":"count","value":3,"edit":1,"timing":true}""", Connection)).RootElement;
+            var set = JsonElement.Parse(await window.Transport.RequestAsync(
+                """{"kind":"set","route":"traced","member":"count","value":3,"edit":1,"timing":true}""", Connection));
             Require(set.GetProperty("handler").GetProperty("name").GetString() == "TracedViewModel.count",
                 $"A setter's reply named {set}.");
             // A request kind without a Bridge call (can) has no handler to name.

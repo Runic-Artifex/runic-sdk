@@ -796,6 +796,31 @@ test("a trimmed or NativeAOT publish turns blobs/1 off unless an assembly's Brid
   assert.deepEqual(blobs(kept, true), [], "RunicBridgeBlobs=true did not keep blobs/1 in a publish.");
 });
 
+// #1456: ILLink 10 computes the trimmer's feature settings, which ILC receives as --feature: lines, in PrepareForILLink
+// (and ILC 10 runs it); ILLink 11 in _PrepareTrimConfiguration, which PrepareForILLink depends on and ILC 11 runs alone.
+// The stand-ins compute _TrimmerFeatureSettings where each version does; Runic.Application.Views' publish switches must
+// be in it in each of the three orders.
+test("the Views publish switches reach the trimmer's feature settings of ILLink and ILC 10 and 11 (#1456)", () => {
+  const settings = `<ItemGroup><_TrimmerFeatureSettings Include="@(RuntimeHostConfigurationOption)" Condition="'%(RuntimeHostConfigurationOption.Trim)' == 'true'" /></ItemGroup>`;
+  const standIns = {
+    "ILLink 10": `  <Target Name="PrepareForILLink">${settings}</Target>`,
+    "ILLink 11": `  <Target Name="_PrepareTrimConfiguration">${settings}</Target>\n  <Target Name="PrepareForILLink" DependsOnTargets="_PrepareTrimConfiguration" />`,
+  };
+  const runs = [["ILLink 10", "PrepareForILLink"], ["ILLink 11", "PrepareForILLink"], ["ILLink 11", "_PrepareTrimConfiguration"]];
+  for (const [index, [version, target]] of runs.entries()) {
+    const app = fixture(`feature-settings-${index}`, { name: "app", private: true },
+      `  <PropertyGroup><PublishAot>true</PublishAot></PropertyGroup>\n${standIns[version]}`);
+    const result = spawnSync("dotnet", ["msbuild", join(app.project, "App.proj"), "-nologo", "-noAutoResponse", "-nodeReuse:false",
+      `-t:${target}`, "-getItem:_TrimmerFeatureSettings"], { cwd: app.project, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.deepEqual((JSON.parse(result.stdout).Items._TrimmerFeatureSettings ?? []).map(item => `${item.Identity}=${item.Value}`).sort(), [
+      "Runic.Application.DevelopmentServerForwarding=false",
+      "Runic.Application.Views.Blobs=false",
+      "Runic.Application.Views.DevelopmentOnlyViews=false",
+    ], `${version}, ${target}`);
+  }
+});
+
 // API-30: RunicDevelopmentOnlyViews and RunicBridgeBlobs take auto (the default, also empty) or true, without case.
 // Another value, such as false or a typo, is warning RUNICBRIDGE075 in a build, which goes on as auto.
 test("RUNICBRIDGE075: RunicDevelopmentOnlyViews and RunicBridgeBlobs other than auto or true warn", () => {
@@ -1153,20 +1178,27 @@ test("supported, differently cased or empty package managers, and unused values,
 });
 
 // RUNICBRIDGE033: the .NET SDK and Bun below the versions that `dotnet runic doctor` requires warn, and newer ones,
-// prereleases of a newer SDK included, do not.
+// prereleases of a newer SDK included, do not. The .NET floor is the SDK's bundled runtime, in every feature band (#1454).
 function toolchainWarnings(output) {
   return [...new Set(output.split("\n").filter(line => / warning RUNICBRIDGE033:/.test(line)).map(line => line.trim()))];
 }
 
-test("a .NET SDK older than the floor warns with RUNICBRIDGE033", () => {
+test("a .NET SDK whose runtime is older than the floor warns with RUNICBRIDGE033", () => {
   const app = fixture("toolchain-sdk", { name: "app", private: true });
-  for (const [version, warns] of [["10.0.401", true], ["10.0.100-rc.2.25502.107", true], ["10.0.403", true], ["10.0.404", false],
-    ["10.0.500", false], ["11.0.100-preview.1.26101.1", false]]) {
-    const result = build(app, { targets: "RunicViewsCheckDotNetSdkVersion", properties: [`NETCoreSdkVersion=${version}`] });
+  for (const [version, runtime, warns] of [
+    ["10.0.401", "10.0.12", true], ["10.0.100-rc.2.25502.107", "10.0.0-rc.2.25502.107", true], ["10.0.403", "10.0.14", true],
+    ["10.0.113", "10.0.13", true], ["10.0.114", "10.0.14", true], ["9.0.310", "9.0.11", true],
+    ["10.0.115", "10.0.15", false], ["10.0.404", "10.0.15", false], ["10.0.116", "10.0.16", false], ["10.0.500", "10.0.17", false],
+    ["11.0.100", "11.0.0", false], ["11.0.100-preview.1.26101.1", "11.0.0-preview.1.26101.1", false]]) {
+    const result = build(app, { targets: "RunicViewsCheckDotNetSdkVersion",
+      properties: [`NETCoreSdkVersion=${version}`, `BundledNETCoreAppPackageVersion=${runtime}`] });
     assert.equal(result.status, 0, result.output);
     const warnings = toolchainWarnings(result.output);
     assert.equal(warnings.length, warns ? 1 : 0, `${version}: ${result.output}`);
-    if (warns) assert.ok(warnings[0].includes(`.NET SDK ${version} is older than 10.0.404`), warnings[0]);
+    if (warns) {
+      assert.ok(warnings[0].includes(`.NET SDK ${version} has runtime ${runtime}, older than 10.0.15,`), warnings[0]);
+      assert.ok(warnings[0].includes("Install a .NET 10 SDK with runtime 10.0.15 or later: 10.0.115+ or 10.0.404+, or the .NET 11 SDK,"), warnings[0]);
+    }
   }
 });
 

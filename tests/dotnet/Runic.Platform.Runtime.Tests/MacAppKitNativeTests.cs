@@ -299,7 +299,7 @@ internal sealed partial class MacAppKitNativeTests
             finished = Bool(Send(Class("NSRunningApplication"), Sel("currentApplication")), Sel("isFinishedLaunching")) != 0;
             policy = Send(application, Sel("activationPolicy"));
         }).AsTask();
-        if (await Task.WhenAny(ready, Task.Delay(TestTimeouts.Scale(TimeSpan.FromSeconds(20)))) != ready)
+        if (!await ready.CompletesWithinAsync(TestTimeouts.Scale(TimeSpan.FromSeconds(20))))
         {
             // Where the main thread is instead: sample(1) prints every thread's stack.
             Console.WriteLine($"main thread: no queued work ran within 20 s; sampling process {Environment.ProcessId}");

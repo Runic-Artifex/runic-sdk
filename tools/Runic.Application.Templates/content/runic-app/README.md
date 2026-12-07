@@ -24,8 +24,9 @@ with __PACKAGE_MANAGER_NAME__, builds the application, starts the
 __DEVELOPMENT_SERVER_NAME__ development server, and opens the app. Frontend
 edits reload in place; C# edits rebuild and restart the app. Stop it with Ctrl+C.
 
-It needs .NET SDK 10.0.404 or later, or the .NET 11 SDK together with the
-.NET 10 runtime, which the application runs on.
+It needs a .NET 10 SDK with runtime 10.0.15 or later (10.0.115+ or 10.0.404+),
+or the .NET 11 SDK together with the .NET 10 runtime, which the application
+runs on.
 
 If something is missing, `dotnet runic doctor` checks the .NET SDK and
 runtime, Node.js or Bun, __PACKAGE_MANAGER_NAME__, the lock file, and the Runic

@@ -298,7 +298,7 @@ public sealed class GlobalMenuTests
     public unsafe void TheAppmenuDescriptorsMatchThePinnedProtocol()
     {
         var protocolDirectory = Path.Combine(AppContext.BaseDirectory, "wayland");
-        var manifest = System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(protocolDirectory, "upstream.json"))).RootElement;
+        var manifest = System.Text.Json.JsonElement.Parse(File.ReadAllText(Path.Combine(protocolDirectory, "upstream.json")));
         Assert.Matches("^[0-9a-f]{40}$", manifest.GetProperty("revision").GetString()!);
         var pinned = manifest.GetProperty("files")[0];
         var bytes = File.ReadAllBytes(Path.Combine(protocolDirectory, pinned.GetProperty("file").GetString()!));

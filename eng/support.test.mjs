@@ -103,6 +103,7 @@ test("the compatibility set embeds the support matrix", () => {
 test("the build's toolchain floor is the compatibility set's", () => {
   const set = JSON.parse(readFileSync(resolve(root, "tools/dotnet-runic/metadata/runic.compatibility-set.json"), "utf8"));
   const targets = readFileSync(resolve(root, "packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets"), "utf8");
+  assert.equal(targets.match(/<_RunicMinimumDotNetRuntimeVersion>([^<]+)</)?.[1], set.toolchain.dotnetRuntime);
   assert.equal(targets.match(/<_RunicMinimumDotNetSdkVersion>([^<]+)</)?.[1], set.toolchain.dotnetSdk);
   assert.equal(targets.match(/<_RunicMinimumBunVersion>([^<]+)</)?.[1], set.toolchain.bun);
 });

@@ -4,6 +4,7 @@
   "releaseTrainVersion": "0.25.0",
   "toolchain": {
     "dotnetSdk": "10.0.404",
+    "dotnetRuntime": "10.0.15",
     "node": "24.22.3",
     "bun": "1.4.4",
     "npm": "12.2.0",

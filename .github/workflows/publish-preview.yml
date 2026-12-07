@@ -164,7 +164,8 @@ jobs:
           # The npm archives' gitHead is the commit that last changed each package's inputs (eng/release/npm-inputs.mjs).
           fetch-depth: 0
       # No dependency install or lifecycle scripts in the job that holds OIDC:
-      # the release scripts use only built-in modules.
+      # the release scripts use only built-in modules. The job's only .NET command is `dotnet nuget push`, which the
+      # pinned SDK alone runs; it needs none of the .NET 10 runtimes that setup-sdk installs beside it.
       - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
         with:
           global-json-file: global.json

@@ -215,9 +215,14 @@ follows the referenced host: a Runic Desktop project needs no browser, and a
 missing browser is only a warning for a CS-WebUI project because CS-WebUI falls
 back to the platform WebView. Only browser smoke checks require Chromium.
 The .NET SDK passes at a certified version: SDK 10.0.404, or SDK 11.0.100,
-which builds `net10.0` applications too (0.18). It warns for any other SDK from
-10.0.404 on, such as a newer patch or an uncertified newer major version, and
-fails for an older SDK or one that cannot build the target framework. A newer
+which builds `net10.0` applications too (0.18). It warns for any other SDK at
+the floor, and fails for an older SDK or one that cannot build the target
+framework. The floor is the runtime that the SDK bundles, 10.0.15 (the November
+2026 security fixes), in any feature band (0.25): SDK 10.0.115+ and 10.0.404+
+are at the floor, and so is an SDK of a newer major version, while a source-built
+10.0.114 (runtime 10.0.14) fails, as
+[`RUNICBRIDGE033`](https://github.com/Runic-Artifex/runic-sdk/blob/main/docs/diagnostics.md#runicbridge033)
+warns in the build. A newer
 major SDK does not bring the runtime that a `net10.0` application runs on, so
 `dotnet-runtime` checks with `dotnet --list-runtimes` that the .NET 10 runtime
 (`Microsoft.NETCore.App` 10.0, and `Microsoft.AspNetCore.App` 10.0 for Runic
@@ -461,8 +466,9 @@ Views Window opt-in that `dev` needs too.
 #### `dotnet-sdk`
 
 The .NET SDK that builds the project: passes at a certified version, warns for
-another one from 10.0.404 on, and fails for an older SDK or one that cannot
-build the project's target framework. See the paragraph on the .NET SDK above.
+another one whose runtime is 10.0.15 or later (such as 10.0.115), and fails for
+an SDK with an older runtime or one that cannot build the project's target
+framework. See the paragraph on the .NET SDK above.
 
 #### `dotnet-runtime`
 
@@ -1559,7 +1565,7 @@ same project write the same file; the later one wins. `--dry-run` writes none.
   },
   "debugEndpoints": [
     // Debugging endpoints of the page's engine; none with --browser. On Windows, -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222
-    // (or the variable in dev's own environment) lists WebView2's Chrome DevTools Protocol endpoint:
+    // (or the variable in the launch profile or dev's own environment, in a Development Window) lists WebView2's Chrome DevTools Protocol endpoint:
     { "engine": "webview2", "protocol": "cdp", "url": "http://127.0.0.1:9222/" }
     // On Linux since 0.21, dev's CDP adapter for the WebKitGTK Window and WebKit's inspector:// server
     // ("protocol": "webkit-inspector" for WebKit's HTTP inspector with --webkit-inspector):

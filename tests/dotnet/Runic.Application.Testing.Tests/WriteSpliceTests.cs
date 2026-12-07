@@ -107,7 +107,7 @@ public sealed class WriteSpliceTests
     private static string WriteFull(string requestId, long expectedVersion, string expectedValue, string? value) =>
         $$$"""{"kind":"write","route":"splice-write","member":"body","requestId":"{{{requestId}}}","expectedVersion":{{{expectedVersion}}},"expectedValue":{{{JsonSerializer.Serialize(expectedValue)}}},"value":{{{JsonSerializer.Serialize(value)}}}}""";
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement.Clone();
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 
     private static void RequireReceipt(JsonElement reply, string kind, string snapshot, string? value, long version)
     {

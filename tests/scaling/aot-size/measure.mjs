@@ -11,7 +11,7 @@
 // another runtime, such as win-x64 or osx-arm64, and only reports: the budgets gate linux-x64 (D064.5, D064.25). The
 // report goes to standard output and, in GitHub Actions, to the job summary.
 import { spawnSync } from "node:child_process";
-import { appendFileSync, closeSync, copyFileSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { appendFileSync, closeSync, copyFileSync, existsSync, mkdirSync, openSync, readdirSync, readFileSync, readSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { baseBudgets, report, suiteCases } from "../report.mjs";
@@ -28,12 +28,45 @@ const gatedRid = "linux-x64";
 const ridIndex = process.argv.indexOf("--rid");
 const rid = ridIndex >= 0 ? process.argv[ridIndex + 1] : gatedRid;
 
-// The published fixtures: each metric names one. All three share the ViewModels that fixture.mjs writes.
+// Runic's publish feature switches (#1456): every trimmed or NativeAOT publish of a Runic.Desktop application turns them
+// off, in Release (RunicDevelopmentOnlyViews=auto). ILC must receive each as a --feature: line of its response file.
+export const publishFeatureSwitches = [
+  "Runic.Application.Views.Blobs=false",
+  "Runic.Application.Views.Desktop.DevelopmentAssets=false",
+  "Runic.Application.DevelopmentServerForwarding=false",
+  "Runic.Desktop.WebUiRemoteDebugging=false",
+  "Runic.Application.Views.DevelopmentOnlyViews=false",
+];
+
+// The published fixtures: each metric names one. All share the ViewModels that fixture.mjs writes. A fixture with
+// features has its ILC response file checked for them: the Desktop fixture on net10.0 (ILC 10, whose feature settings
+// PrepareForILLink computes) and on net11.0 (ILC 11, _PrepareTrimConfiguration; D088.1), whose build also checks that
+// the Bridge generator, a net10.0 tool, loads a net11.0 application with the .NET 10 runtime installed too (#1457).
 export const fixtures = {
   views: { directory: "Fixture", assembly: "AotSize" },
-  desktop: { directory: "DesktopFixture", assembly: "AotSizeDesktop" },
+  desktop: { directory: "DesktopFixture", assembly: "AotSizeDesktop", features: publishFeatureSwitches },
+  "desktop-net11": { directory: "Net11Fixture", assembly: "AotSizeNet11", targetFramework: "net11.0", features: publishFeatureSwitches, bridges: ["Shell"], beside: "10" },
   "views-translations": { directory: "TranslationsFixture", assembly: "AotSizeTranslations" },
 };
+
+// The Runic --feature: lines of an ILC response file.
+export const runicFeatures = rsp => rsp.split(/\r?\n/).filter(line => line.startsWith("--feature:Runic.")).map(line => line.slice("--feature:".length));
+
+// What a fixture's publish lacks: its features in the ILC response file, its generated Bridges, and for #1457 the
+// .NET runtime that must be installed beside the one the application targets. Each problem is one message.
+export function publishProblems(name, { features = [], bridges = [], beside }, { rsp, generated, runtimes }) {
+  const problems = [];
+  const present = new Set(runicFeatures(rsp ?? ""));
+  const missing = features.filter(feature => !present.has(feature));
+  if (rsp === null && features.length) problems.push(`${name}: ILC wrote no response file.`);
+  else if (missing.length) problems.push(`${name}: ILC's response file lacks the feature switches ${missing.join(", ")} (#1456).`);
+  for (const bridge of bridges)
+    if (!generated.some(file => file.endsWith(`.${bridge}.Bridge.g.cs`)))
+      problems.push(`${name}: the Bridge generator wrote no ${bridge} Bridge (#1457).`);
+  if (beside && !runtimes.some(line => line.startsWith(`Microsoft.NETCore.App ${beside}.`)))
+    problems.push(`${name}: the .NET ${beside} runtime is not installed, so the check does not cover a generator that runs on it (#1457).`);
+  return problems;
+}
 
 // A metric is an improvement when it is below this share of its limit (as ScalingBudgets.cs).
 const improvementShare = 0.75;
@@ -92,6 +125,7 @@ export const metrics = {
   ...Object.fromEntries(frameworkSentinels.map(assembly => [`aot/framework/${assembly}`, { fixture: "views", value: owned(assembly) }])),
   ...Object.fromEntries(runicAssemblies.map(assembly => [`aot/assembly/${assembly}`, { fixture: "views", value: owned(assembly) }])),
   "aot/desktop/executable-bytes": { fixture: "desktop", value: build => build.executableBytes },
+  "aot/desktop-net11/executable-bytes": { fixture: "desktop-net11", value: build => build.executableBytes },
   ...Object.fromEntries(frameworkSentinels.map(assembly => [`aot/desktop/framework/${assembly}`, { fixture: "desktop", value: owned(assembly) }])),
   "aot/views-translations/executable-bytes": { fixture: "views-translations", value: build => build.executableBytes },
   // Framework-dependent (publish "fdd"): the files each metric counts, and their bytes are its value. The whole folder,
@@ -273,9 +307,12 @@ function run(command, args) {
 
 // Publishes a fixture with `count` ViewModels and measures it.
 function publish(name, count, keep) {
-  const { directory: fixtureDirectory, assembly } = fixtures[name];
+  const { directory: fixtureDirectory, assembly, targetFramework = "net10.0" } = fixtures[name];
   const project = resolve(root, "tests/scaling/aot-size", fixtureDirectory, `${assembly}.csproj`);
-  const mstat = resolve(root, "tests/scaling/aot-size", fixtureDirectory, `obj/Release/net10.0/${rid}/native/${assembly}.mstat`);
+  const intermediate = resolve(root, "tests/scaling/aot-size", fixtureDirectory, `obj/Release/${targetFramework}/${rid}`);
+  const mstat = resolve(intermediate, `native/${assembly}.mstat`);
+  const rspFile = resolve(intermediate, `native/${assembly}.ilc.rsp`);
+  rmSync(rspFile, { force: true });
   const executable = rid.startsWith("win-") ? `${assembly}.exe` : assembly;
   const models = resolve(output, "models");
   mkdirSync(models, { recursive: true });
@@ -291,6 +328,12 @@ function publish(name, count, keep) {
     { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
   if (records.status !== 0) throw new Error(`MstatReader failed on ${mstat}: ${records.stderr}`);
   const build = { ...measurement(statSync(resolve(directory, "bin", executable)).size, records.stdout), publishSeconds: Math.round(milliseconds / 1000) };
+  const generatedDirectory = resolve(intermediate, "runic-bridge");
+  build.problems = publishProblems(name, fixtures[name], {
+    rsp: existsSync(rspFile) ? readFileSync(rspFile, "utf8") : null,
+    generated: existsSync(generatedDirectory) ? readdirSync(generatedDirectory) : [],
+    runtimes: fixtures[name].beside ? spawnSync("dotnet", ["--list-runtimes"], { cwd: root, encoding: "utf8" }).stdout.split("\n") : [],
+  });
   if (keep) {
     copyFileSync(mstat, resolve(directory, `${assembly}.mstat`));
     writeFileSync(resolve(directory, "records.tsv"), records.stdout);
@@ -352,7 +395,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const fddBuilds = Object.fromEntries([...frameworkDependent].map(fixture => [fixture, publishFrameworkDependent(fixture, keep)]));
 
   const results = {};
-  const failures = [];
+  const failures = Object.values(builds).flatMap(sizes => Object.values(sizes).flatMap(build => build.problems ?? []));
   for (const [name, entry] of Object.entries(entries)) {
     const { fixture, value, publish: kind, files } = metrics[name];
     if (kind === "fdd") {

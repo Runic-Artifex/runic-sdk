@@ -190,7 +190,7 @@ public sealed class DesktopMenuPlannerTests
     }
 
     private static JsonElement Rules() =>
-        JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "menu-entries.json"))).RootElement;
+        JsonElement.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "menu-entries.json")));
 
     private static IEnumerable<string> Values(JsonElement rules, string group, string kind) =>
         rules.GetProperty(group).GetProperty(kind).EnumerateArray().Select(static value => value.ValueKind == JsonValueKind.String

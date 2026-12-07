@@ -69,6 +69,12 @@ internal sealed record DoctorProjectConfiguration(
     /// </summary>
     internal string DesktopServer { get; init; } = string.Empty;
 
+    /// <summary>
+    /// BundledNETCoreAppPackageVersion: the runtime that the SDK evaluating the project bundles, which the dotnet-sdk
+    /// check compares with the floor, as RUNICBRIDGE033 does.
+    /// </summary>
+    internal string BundledRuntimeVersion { get; init; } = string.Empty;
+
     /// <summary>The RollForward property, which the build writes to runtimeconfig.json; empty for the default (Minor).</summary>
     internal string RollForward { get; init; } = string.Empty;
 
@@ -208,6 +214,7 @@ internal sealed record DoctorProjectConfiguration(
             SelfContained = IsTrue(Value("SelfContained")),
             DesktopServer = Value("RunicDesktopServer"),
             RollForward = Value("RollForward"),
+            BundledRuntimeVersion = Value("BundledNETCoreAppPackageVersion"),
             StripSymbols = !Value("StripSymbols").Equals("false", StringComparison.OrdinalIgnoreCase),
             UsesGtk4 = references.Contains(DesktopGtk4Package, StringComparer.OrdinalIgnoreCase),
             DirectReferences = references,
@@ -308,7 +315,7 @@ internal sealed record DoctorProjectConfiguration(
         List<string> arguments =
         [
             "msbuild", project, "-nologo", $"-property:Configuration={configuration}",
-            "-getProperty:TargetFramework,TargetFrameworks,RuntimeIdentifier,RuntimeIdentifiers,NETCoreSdkRuntimeIdentifier,PublishAot,SelfContained,StripSymbols,RunicDesktopServer,RollForward,_RunicApplicationHostAdapter,ApplicationId,TargetPlatformIdentifier,EnableWindowsTargeting,_RunicViewsFrontendGraphScript,RunicApplicationFrontendCodegenRuntime,AssemblyName,RunicApplicationFrontendPrebuiltDirectory",
+            "-getProperty:TargetFramework,TargetFrameworks,RuntimeIdentifier,RuntimeIdentifiers,NETCoreSdkRuntimeIdentifier,PublishAot,SelfContained,StripSymbols,RunicDesktopServer,RollForward,_RunicApplicationHostAdapter,ApplicationId,TargetPlatformIdentifier,EnableWindowsTargeting,_RunicViewsFrontendGraphScript,RunicApplicationFrontendCodegenRuntime,AssemblyName,RunicApplicationFrontendPrebuiltDirectory,BundledNETCoreAppPackageVersion",
             "-getItem:PackageReference,ProjectReference,RunicApplicationFrontendClientModule",
         ];
         arguments.AddRange(publishProperties.Select(static property => $"-property:{property}"));

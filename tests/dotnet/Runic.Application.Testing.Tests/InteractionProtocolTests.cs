@@ -33,7 +33,7 @@ public sealed class InteractionProtocolTests
         // open's handlers are generation 0.
         window.Open("p-3");
         Require(window.Session.Interactions.RegisterOpenHandlers(Route, "p-3", window.Connection(),
-            JsonDocument.Parse($$"""[{"name":"confirm","contract":"{{Contract}}"}]""").RootElement) == "ok",
+            JsonElement.Parse($$"""[{"name":"confirm","contract":"{{Contract}}"}]""")) == "ok",
             "The handlers of an open were not registered.");
         Require(window.Register("p-3", 0) == "stale", "Generation 0 with other handlers after the open was not stale.");
     }

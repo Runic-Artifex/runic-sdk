@@ -220,18 +220,18 @@
     "aot/bridge/executable-bytes": {
       "class": "O(n)",
       "sizes": [1, 9],
-      "limit": 138965,
-      "measured": [16512, 136240],
+      "limit": 172617,
+      "measured": [20672, 169232],
       "noise": 8192,
-      "note": "linux-x64 executable bytes above the build without fixture ViewModels; the slope from 1 to 9 is the cost per ViewModel, 14.1 KiB on the fixture widened to every member kind (D072.15) after #1109's shared codecs, command runners and descriptor tables (8.1 KiB on the narrower fixture, 25.4 KiB before them; 118 KiB before #901; win-x64 22.2 KiB, osx-arm64 24.4 KiB in the ci:all-platforms run of #918): the generated Bridge's table, switch methods and the ViewModel itself. Section alignment moves each measurement by a few KiB: the 8 KiB noise (in the growth check and on the limit) and the 2 % margin absorb it",
+      "note": "since #1458 each fixture ViewModel also has a content slot that admits every other one and a page View that presents it: 18.1 KiB per ViewModel with the presentations generated once per assembly; 24,230 B per ViewModel and 252,336 B at K = 9 with a switch case per admitted ViewModel in every slot, which grew as K². Before #1458's slot, linux-x64 executable bytes above the build without fixture ViewModels; the slope from 1 to 9 is the cost per ViewModel, 14.1 KiB on the fixture widened to every member kind (D072.15) after #1109's shared codecs, command runners and descriptor tables (8.1 KiB on the narrower fixture, 25.4 KiB before them; 118 KiB before #901; win-x64 22.2 KiB, osx-arm64 24.4 KiB in the ci:all-platforms run of #918): the generated Bridge's table, switch methods and the ViewModel itself. Section alignment moves each measurement by a few KiB: the 8 KiB noise (in the growth check and on the limit) and the 2 % margin absorb it",
       "margin": 0.02
     },
     "aot/bridge/view-model-types": {
       "class": "O(n)",
       "sizes": [1, 9],
-      "limit": 45,
-      "measured": [5, 45],
-      "note": "mstat type records that name a fixture ViewModel: 5 per ViewModel on the fixture widened by #1109 (3 before it, 947 before #901), its DI factory delegates and itself; D064.24 allows at most 16"
+      "limit": 81,
+      "measured": [9, 81],
+      "note": "9 per ViewModel since #1458's content slot and page View (the presentation's closures and delegates over the ViewModel, once per ViewModel; 11 with a switch case per slot). Before it, mstat type records that name a fixture ViewModel: 5 per ViewModel on the fixture widened by #1109 (3 before it, 947 before #901), its DI factory delegates and itself; D064.24 allows at most 16"
     },
     "aot/bridge/generated-generic-types": {
       "class": "O(n)",
@@ -246,15 +246,15 @@
       "limit": 306,
       "measured": [34, 306],
       "fixedLimit": true,
-      "note": "mstat method records of a fixture ViewModel's generated Bridge and its nested types (D072.15): its lambdas, state machines and switch methods, without section-alignment noise. The limit is the measured 34 per ViewModel at K = 9 on the widened fixture (D072.15), fixed and without margin: method counts are exact, so --update keeps it and a generator change that adds methods per ViewModel must justify raising it"
+      "note": "#1458's content slot adds none: with a switch case per admitted ViewModel in every slot the fixture measured 38 at K = 1 and 486 at K = 9, faster than O(n). mstat method records of a fixture ViewModel's generated Bridge and its nested types (D072.15): its lambdas, state machines and switch methods, without section-alignment noise. The limit is the measured 34 per ViewModel at K = 9 on the widened fixture (D072.15), fixed and without margin: method counts are exact, so --update keeps it and a generator change that adds methods per ViewModel must justify raising it"
     },
     "aot/executable-bytes": {
       "class": "total",
       "sizes": [0, 9],
-      "limit": 7588719,
-      "measured": [7303680, 7439920],
+      "limit": 7678136,
+      "measured": [7358352, 7527584],
       "margin": 0.02,
-      "note": "the whole linux-x64 executable without fixture ViewModels and with 9; the limit is the larger plus 2 %. 10,706,240 B at K = 0 before the loopback server replaced HttpListener (#1111). Since #1109 (D072.15) the fixture has every member kind of the descriptor table; with the narrower fixture before it, 7,506,528 B at K = 0 and 7,740,048 B at K = 9. 7,801,024 B at K = 9 before the fixture's publish left Bridge blobs out (#1193: it has no blob member)"
+      "note": "since #1458 with the content slot and page View: 7,316,256 B at K = 0 and 7,568,592 B at K = 9 with a switch case per admitted ViewModel in every slot (at K = 0 NativeAOT removed the shell's only case, for a ViewModel the fixture never allocates, and with it the shared presentation code that the lookup keeps). the whole linux-x64 executable without fixture ViewModels and with 9; the limit is the larger plus 2 %. 10,706,240 B at K = 0 before the loopback server replaced HttpListener (#1111). Since #1109 (D072.15) the fixture has every member kind of the descriptor table; with the narrower fixture before it, 7,506,528 B at K = 0 and 7,740,048 B at K = 9. 7,801,024 B at K = 9 before the fixture's publish left Bridge blobs out (#1193: it has no blob member)"
     },
     "aot/framework/System.Net.Http": {
       "class": "total",
@@ -273,24 +273,24 @@
     "aot/assembly/Runic.Application.Views": {
       "class": "total",
       "sizes": [0, 9],
-      "limit": 529570,
-      "measured": [504373, 504352],
+      "limit": 549698,
+      "measured": [520585, 523521],
       "margin": 0.05,
       "note": "mstat bytes owned by Runic.Application.Views (the Views runtime and the generated Bridge support): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 544,645 B before #1193 left the blob store out of a publish without blob members"
     },
     "aot/assembly/Runic.Navigation": {
       "class": "total",
       "sizes": [0, 9],
-      "limit": 186119,
-      "measured": [177256, 177256],
+      "limit": 186035,
+      "measured": [177176, 177176],
       "margin": 0.05,
       "note": "mstat bytes owned by Runic.Navigation (routing, pages and the navigation host): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %"
     },
     "aot/assembly/Runic.Application.Views.CsWebUi": {
       "class": "total",
       "sizes": [0, 9],
-      "limit": 88297,
-      "measured": [84092, 84092],
+      "limit": 88750,
+      "measured": [84523, 84523],
       "margin": 0.05,
       "note": "mstat bytes owned by Runic.Application.Views.CsWebUi (the CS-WebUI host adapter and, since #1111, its own loopback HTTP server: 103,608 B before): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 149,713 B before #1193 left the blob endpoint out of a publish without blob members"
     },
@@ -305,10 +305,19 @@
     "aot/desktop/executable-bytes": {
       "class": "total",
       "sizes": [0, 0],
-      "limit": 10675296,
-      "measured": [10465976, 10465976],
+      "limit": 10743677,
+      "measured": [10533016, 10533016],
       "margin": 0.02,
       "note": "the whole linux-x64 executable of the Runic.Desktop host fixture (DesktopFixture, RunicDesktopServer=None, K = 0); the limit is the measurement plus 2 %. 14,559,552 B before the remote-debugging switch (#1112) and the manifest read without HttpClient (#1113). 10,624,552 B before #1193 left Bridge blobs out"
+    },
+    "aot/desktop-net11/executable-bytes": {
+      "class": "total",
+      "sizes": [0, 0],
+      "limit": 10845375,
+      "measured": [10632720, 10632720],
+      "margin": 0.02,
+      "issue": "sdk#1456",
+      "note": "the whole linux-x64 executable of the Runic.Desktop host fixture on net11.0 (Net11Fixture: DesktopFixture's application, ILC 11, D088.1), K = 0; the limit is the measurement plus 2 %"
     },
     "aot/desktop/framework/System.Net.Http": {
       "class": "total",
@@ -327,23 +336,23 @@
     "aot/views-translations/executable-bytes": {
       "class": "total",
       "sizes": [0, 0],
-      "limit": 8312437,
-      "measured": [8149448, 8149448],
+      "limit": 8368219,
+      "measured": [8204136, 8204136],
       "margin": 0.02,
       "note": "the whole linux-x64 executable of the CS-WebUI fixture with Runic.Translations.Hosting and Runic.Application.Views.Translations (TranslationsFixture, K = 0); the limit is the measurement plus 2 %. 8,898,760 B with Translations 0.13 (main CI run 44179860685); Translations 0.14's compressed catalogs and message table took it to 8,543,240 B (SDK-5). 8,502,408 B before #1193 left Bridge blobs out"
     },
     "fdd/folder-bytes": {
       "class": "total",
       "sizes": [0, 0],
-      "limit": 3820962,
-      "measured": [3746041, 3746041],
+      "limit": 3895145,
+      "measured": [3818769, 3818769],
       "margin": 0.02,
       "note": "the linux-x64 framework-dependent publish (-r linux-x64 --self-contained false) of the CS-WebUI fixture (K = 0), every file: a project-reference publish in this repository holds what a package consumer's does (FD5, fdd-size-0.22.md §7.2); the limit is the measurement plus 2 %. files: the bytes per file at the last --update, which a failure compares with to name the files that grew",
       "files": {
         "AotSize": 105904,
         "AotSize.deps.json": 7545,
-        "AotSize.dll": 53248,
-        "AotSize.pdb": 42672,
+        "AotSize.dll": 59904,
+        "AotSize.pdb": 49264,
         "AotSize.runtimeconfig.json": 396,
         "CommunityToolkit.Mvvm.dll": 146760,
         "CsWebUi.Native.dll": 24576,
@@ -351,13 +360,13 @@
         "Microsoft.Extensions.DependencyInjection.Abstractions.dll": 65832,
         "Microsoft.Extensions.DependencyInjection.dll": 95528,
         "Microsoft.Extensions.Logging.Abstractions.dll": 66896,
-        "Runic.Application.Views.CsWebUi.dll": 313856,
-        "Runic.Application.Views.dll": 1262080,
-        "Runic.Assets.dll": 102400,
+        "Runic.Application.Views.CsWebUi.dll": 342016,
+        "Runic.Application.Views.dll": 1277440,
+        "Runic.Assets.dll": 114688,
         "Runic.Navigation.dll": 373760,
-        "Runic.Platform.Runtime.dll": 320512,
+        "Runic.Platform.Runtime.dll": 320000,
         "Runic.Platform.dll": 310272,
-        "libwebui-2.so": 337632,
+        "libwebui-2.so": 341816,
         "www/runic-views.js": 21964
       }
     },
@@ -371,32 +380,32 @@
     "fdd/desktop/folder-bytes": {
       "class": "total",
       "sizes": [0, 0],
-      "limit": 7121252,
-      "measured": [6981619, 6981619],
+      "limit": 7200371,
+      "measured": [7059187, 7059187],
       "margin": 0.02,
       "note": "the linux-x64 framework-dependent publish of the Runic.Desktop host fixture (DesktopFixture, RunicDesktopServer=None, K = 0), every file (FD5); the limit is the measurement plus 2 %. files: the bytes per file at the last --update",
       "files": {
         "AotSizeDesktop": 105904,
         "AotSizeDesktop.deps.json": 9816,
-        "AotSizeDesktop.dll": 52736,
-        "AotSizeDesktop.pdb": 42784,
+        "AotSizeDesktop.dll": 59904,
+        "AotSizeDesktop.pdb": 49696,
         "AotSizeDesktop.runtimeconfig.json": 445,
         "CommunityToolkit.Mvvm.dll": 146760,
         "Microsoft.Extensions.DependencyInjection.Abstractions.dll": 65832,
         "Microsoft.Extensions.DependencyInjection.dll": 95528,
         "Microsoft.Extensions.Logging.Abstractions.dll": 66896,
-        "Runic.Application.Views.Desktop.dll": 943616,
-        "Runic.Application.Views.dll": 1259520,
+        "Runic.Application.Views.Desktop.dll": 956416,
+        "Runic.Application.Views.dll": 1277440,
         "Runic.Assets.Desktop.dll": 26112,
-        "Runic.Assets.dll": 102400,
-        "Runic.Desktop.dll": 1579520,
+        "Runic.Assets.dll": 114688,
+        "Runic.Desktop.dll": 1596928,
         "Runic.Navigation.dll": 373760,
         "Runic.Platform.Linux.DBus.dll": 124928,
         "Runic.Platform.Linux.Gtk4.dll": 79360,
         "Runic.Platform.Linux.Portal.dll": 928256,
         "Runic.Platform.Linux.dll": 111616,
-        "Runic.Platform.Runtime.dll": 320512,
-        "Runic.Platform.dll": 306688,
+        "Runic.Platform.Runtime.dll": 320000,
+        "Runic.Platform.dll": 310272,
         "Tmds.DBus.Protocol.dll": 233472,
         "www/runic-views.js": 5158
       }

@@ -10,10 +10,10 @@ import { plan, planFor, ciComponent, skippableJobs, reusedSkip, managedGroups, m
   testReportArguments, everyLinuxJob, allPlatforms, nodeEngines, nodePackages, diffKind, parseDiffKind, versionOnly, coveredPlan, validPlan,
   parseCovered, reusedPlan, planRecord, versionFiles, coveredSkip, workflowParts, workflowPath, packScripts, packageArtifact, unscoped,
   checkoutContext, revisionContext, importsOf, scriptFile, legLists, definitionName, platformsPath, declarations, changedDefinitions,
-  definitionJobs } from './plan.mjs';
+  definitionJobs, releaseEntry, releaseStep } from './plan.mjs';
 import { platforms, allPlatformsLabel, nativeLegs, wpfLegs, packagingLegs, screenReaderLegs, screenReaderPaths, webKitCdpPaths, platformRules, neutralPaths,
   globalPaths, windowsProgramStartPaths, windowsFileReplacePaths, windowsPrivateFilePaths, windowsLoopbackPaths,
-  windowsSpellingPrivateFilePaths, matchesPath } from './platforms.mjs';
+  windowsSpellingPrivateFilePaths, matchesPath, releaseJobs, nativeJob } from './platforms.mjs';
 import * as platformDefinitions from './platforms.mjs';
 import { incomplete, platformSummary } from './gate.mjs';
 
@@ -680,6 +680,60 @@ test('a merge queue entry plans its merge group diff like an unlabelled pull req
 });
 
 const outputsOf = text => Object.fromEntries(text.trim().split('\n').map(line => [line.slice(0, line.indexOf('=')), JSON.parse(line.slice(line.indexOf('=') + 1))]));
+
+// The 0.24.0 release pull request (#1447): assembled notes, the migration guide and deleted fragments, no code.
+const releasePullRequest = ['docs/migration-1.0.md', 'eng/release/notes/0.24.0.md', 'eng/release/notes/0.24.0/_intro.md',
+  'eng/release/notes/0.24.0/behaviour/1320.md', 'eng/release/notes/0.24.0/fixes/doctor-workspace.md', 'eng/release/notes/0.24.0/known-issues/win-arm64.md'];
+// The job names a planned run has for its Windows and macOS legs (the names eng/release/ci-run.mjs looks for).
+const plannedReleaseJobs = result => releaseJobs.filter(name => [
+  ...result.native.include.filter(leg => leg.platform).map(nativeJob),
+  ...(result.skip.includes('wpf') ? [] : result.wpf.include.map(leg => `WPF navigation / ${leg.rid}`)),
+  ...(result.skip.includes('packaging') ? [] : result.packaging.include.filter(leg => leg.platform).map(leg => `Packaging / ${leg.target}`)),
+].includes(name));
+
+test('a release or train merge queue entry plans every job on every leg; an ordinary entry plans what its diff needs (#1448)', () => {
+  const reason = `${releaseStep}: it changes the assembled release notes eng/release/notes/0.24.0.md`;
+  // The release pull request's files alone plan no job, so every leg of nothing was nothing.
+  const decided = affected(releasePullRequest);
+  assert.equal(decided.full, false);
+  assert.deepEqual(planFor(allPlatforms(decided, reason)).skip.includes('native'), true, 'every leg alone keeps the jobs skipped');
+  for (const result of [planFor(releaseEntry(decided, reason)), outputsOf(cli(['--plan', JSON.stringify(decided), '--all-platforms', reason]))]) {
+    assert.equal(result.full, true);
+    assert.deepEqual(result.platforms, platforms);
+    assert.deepEqual(result.skip, []);
+    assert.deepEqual(result.native, { include: nativeLegs });
+    assert.deepEqual(result.wpf, { include: wpfLegs });
+    assert.deepEqual(result.packaging, { include: packagingLegs });
+    assert.deepEqual(result['screen-readers'], { include: screenReaderLegs });
+    // Publish preview (eng/release/ci-run.mjs) takes the run only when it ran every one of these.
+    assert.deepEqual(plannedReleaseJobs(result), releaseJobs);
+  }
+  // A version commit (the post-release baselines change eng/Versions.props) and a train step likewise.
+  for (const files of [['eng/Versions.props', 'eng/workspace.json'], ['Directory.Packages.props']]) {
+    const result = outputsOf(cli(['--plan', JSON.stringify(affected(files)), '--all-platforms', `${releaseStep}: x`]));
+    assert.deepEqual([result.full, result.platforms, result.skip], [true, platforms, []], files.join());
+  }
+  // A workflow edit in a release entry is not job-scoped: every job runs.
+  const workflowEdit = affected(['.github/workflows/ci.yml', ...releasePullRequest]);
+  assert.deepEqual(outputsOf(cli(['--plan', JSON.stringify(workflowEdit), '--all-platforms', reason])).skip, []);
+  // An ordinary queue entry with the same kind of files (notes fragments, documentation) plans only what they need.
+  const ordinary = outputsOf(cli(['--plan', JSON.stringify(affected(['docs/migration-1.0.md', 'eng/release/notes/0.25.0/fixes/1448.md']))]));
+  assert.equal(ordinary.full, false);
+  assert.deepEqual(ordinary.platforms, []);
+  assert.deepEqual(plannedReleaseJobs(ordinary), []);
+  // The label adds legs, not jobs: only a release or train reason plans every job.
+  assert.equal(outputsOf(cli(['--plan', JSON.stringify(decided), '--all-platforms', 'label ci:all-platforms'])).full, false);
+});
+
+test('the plan step passes a release or train reason for a release entry, and none for an ordinary entry', () => {
+  const queued = shas => ({ QUEUE_BASE: shas[0], QUEUE_HEAD: shas.at(-1) });
+  const kind = release => shas => ({ ...queued(shas), STUB_DIFF_KIND: JSON.stringify({ versionOnly: false, release }) });
+  const release = 'it changes the assembled release notes eng/release/notes/0.24.0.md';
+  const planned = planStep('merge_group', kind(release), ['a.txt', 'b.txt']);
+  assert.equal(planned, `bun eng/ci/plan.mjs --plan b.txt --all-platforms ${releaseStep}: ${release}`);
+  assert.ok(`${releaseStep}: ${release}`.startsWith(releaseStep));
+  assert.equal(planStep('merge_group', kind(null), ['a.txt', 'b.txt']), 'bun eng/ci/plan.mjs --plan b.txt');
+});
 
 test('a reused plan runs nothing, build and engineering included', () => {
   const url = 'https://github.com/Runic-Artifex/runic-sdk/actions/runs/11';

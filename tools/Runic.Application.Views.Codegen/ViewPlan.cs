@@ -41,6 +41,11 @@ internal sealed class ViewPlan
     internal required HashSet<PropertyInfo> SelectionSlots { get; init; }
     internal required Dictionary<PropertyInfo, (Type Model, string Name)[]> RegionCollections { get; init; }
     internal required KeyValuePair<PropertyInfo, (Type Model, string Name)[]>[] ContentBindings { get; init; }
+    /// <summary>
+    /// The type that admits a content binding's ViewModels: the property type of a content property, a
+    /// NavigationRegion's or region collection's content, a content collection's item type (runic-sdk#1458).
+    /// </summary>
+    internal required Dictionary<PropertyInfo, Type> ContentTypes { get; init; }
     internal required Dictionary<PropertyInfo, BridgeTypeGraph> ValueProperties { get; init; }
     internal required Dictionary<PropertyInfo, (BridgeTypeGraph Rows, Type Key)> QueryCollections { get; init; }
     /// <summary>Keyed collections and their key row property.</summary>

@@ -572,7 +572,7 @@ public sealed partial class RunicViewDriver<TModel> where TModel : class
         // A path that reaches no value, such as one below a null object, is based on null; the window rejects it.
         foreach (var segment in leaf)
             container = container.ValueKind == JsonValueKind.Object && container.TryGetProperty(segment, out var next) ? next : default;
-        var expected = container.ValueKind == JsonValueKind.Undefined ? JsonDocument.Parse("null").RootElement : container.Clone();
+        var expected = container.ValueKind == JsonValueKind.Undefined ? JsonElement.Parse("null") : container.Clone();
         var version = expectedVersion ?? snapshot.Revision;
         var requestId = $"write{_nextId()}";
         var encoded = RunicWireValue.Encode(value, typeof(TValue));

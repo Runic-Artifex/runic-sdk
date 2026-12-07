@@ -229,7 +229,7 @@ public sealed class TextSpliceTests
 
     private static string Truncate(string json) => json.Length > 300 ? json[..300] + "…" : json;
 
-    private static JsonElement Parse(string json) => JsonDocument.Parse(json).RootElement.Clone();
+    private static JsonElement Parse(string json) => JsonElement.Parse(json);
 
     private static void RequireError(string json, string kind, string reason)
     {

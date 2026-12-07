@@ -20,6 +20,12 @@ internal sealed record LaunchProfile(
     /// <summary>The names of the profile's <c>environmentVariables</c>, which dotnet run sets over the process's own.</summary>
     internal IReadOnlyList<string> EnvironmentNames { get; init; } = [];
 
+    /// <summary>
+    /// The profile's <c>environmentVariables</c> with string values, in file order: dotnet run sets them over the process's
+    /// own, and its <c>-e</c> over them, so dev reads the Window's debugging variables from them (#1453).
+    /// </summary>
+    internal IReadOnlyList<KeyValuePair<string, string>> Environment { get; init; } = [];
+
     /// <summary>A <c>Project</c> profile: the only kind that dotnet run, dev, vsdbg and Runic DevKit apply.</summary>
     internal bool IsProject => CommandName.Equals("Project", StringComparison.Ordinal);
 }
@@ -83,16 +89,18 @@ internal sealed record LaunchSettings(string Path, IReadOnlyList<LaunchProfile> 
             foreach (JsonProperty profile in profiles.EnumerateObject())
             {
                 if (profile.Value.ValueKind != JsonValueKind.Object) continue;
+                JsonProperty[] environment = profile.Value.TryGetProperty("environmentVariables", out JsonElement variables) &&
+                    variables.ValueKind == JsonValueKind.Object ? [.. variables.EnumerateObject()] : [];
                 read.Add(new LaunchProfile(
                     profile.Name,
                     String(profile.Value, "commandName"),
                     String(profile.Value, "commandLineArgs"),
                     profile.Value.TryGetProperty("rax", out JsonElement rax) ? CheckRax(rax) : [])
                 {
-                    EnvironmentNames = profile.Value.TryGetProperty("environmentVariables", out JsonElement variables) &&
-                        variables.ValueKind == JsonValueKind.Object
-                            ? [.. variables.EnumerateObject().Select(static variable => variable.Name)]
-                            : [],
+                    EnvironmentNames = [.. environment.Select(static variable => variable.Name)],
+                    Environment = [.. environment
+                        .Where(static variable => variable.Value.ValueKind == JsonValueKind.String)
+                        .Select(static variable => new KeyValuePair<string, string>(variable.Name, variable.Value.GetString()!))],
                 });
             }
             return new LaunchSettings(path, read);
@@ -232,6 +240,7 @@ internal static class DevLaunch
             // An explicit name that the file lacks still goes to dotnet run, which reports it.
             LaunchProfile = profile?.Name ?? options.LaunchProfile,
             LaunchProfileIsDefault = options.LaunchProfile is null && profile is not null,
+            ProfileEnvironment = profile?.Environment ?? [],
             // A profile's variables replace the process's, so a -e value of a name the profile sets goes to dotnet run's
             // own -e, which wins over the profile. Only those: a command line is visible to other local processes.
             RunEnvironment = profile is null
@@ -244,6 +253,36 @@ internal static class DevLaunch
         return projectArguments || options.ApplicationArguments.Count != 0
             ? options with { ProfileArguments = LaunchSettings.SplitArguments(profile.CommandLineArgs) }
             : options;
+    }
+
+    /// <summary>
+    /// The value of <paramref name="name"/> in the environment of a Window that dev starts, as dotnet run builds it: the last
+    /// <c>-e</c> value, else the launch profile's, which replaces dev's own environment, else dev's own
+    /// (<paramref name="readEnvironment"/>). <paramref name="comparison"/> matches names: ignoring case on Windows.
+    /// </summary>
+    internal static string? WindowVariable(DevOptions options, string name, Func<string, string?> readEnvironment,
+        StringComparison comparison = StringComparison.Ordinal)
+    {
+        ArgumentNullException.ThrowIfNull(options);
+        ArgumentNullException.ThrowIfNull(readEnvironment);
+        return WindowVariable(options.Environment, options.ProfileEnvironment, name, readEnvironment, comparison);
+    }
+
+    internal static string? WindowVariable(
+        IReadOnlyList<KeyValuePair<string, string>> environment,
+        IReadOnlyList<KeyValuePair<string, string>> profileEnvironment,
+        string name,
+        Func<string, string?> readEnvironment,
+        StringComparison comparison)
+    {
+        foreach (IReadOnlyList<KeyValuePair<string, string>> variables in new[] { environment, profileEnvironment })
+        {
+            for (int i = variables.Count - 1; i >= 0; i--)
+            {
+                if (variables[i].Key.Equals(name, comparison)) return variables[i].Value;
+            }
+        }
+        return readEnvironment(name);
     }
 
     internal static string BothArgumentsMessage(string startArguments, LaunchProfile profile) =>

@@ -368,7 +368,7 @@ public sealed class ApplicationLocaleTests
         var de = Task.Run(() => application.SetLocaleAsync("de").AsTask());
         await entered.Task.WaitAsync(TimeSpan.FromSeconds(10));
         var fr = application.SetLocaleAsync("fr").AsTask();
-        await Task.WhenAny(fr, Task.Delay(200));
+        await fr.CompletesWithinAsync(TimeSpan.FromMilliseconds(200));
         Require(!fr.IsCompleted, "A switch returned before the event of an earlier switch was raised.");
         var it = Task.Run(() => application.SetLocaleAsync("it").AsTask());
         await WaitUntilAsync(() => Host(window).Content.Locale == "it");

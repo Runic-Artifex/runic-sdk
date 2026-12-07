@@ -284,7 +284,7 @@ internal sealed class ConnectionKeyReuseTests
         public async Task<string> ReceiveAsync(string session, string transportKey = Slot)
         {
             var receive = RequestAsync(new JsonObject { ["kind"] = "receive", ["session"] = session }, transportKey);
-            while (await Task.WhenAny(receive, Task.Delay(10)) != receive) Time.Advance(BridgeDispatcher.ReceiveTimeout);
+            while (!await receive.CompletesWithinAsync(TimeSpan.FromMilliseconds(10))) Time.Advance(BridgeDispatcher.ReceiveTimeout);
             return await receive;
         }
 

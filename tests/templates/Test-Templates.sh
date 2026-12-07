@@ -16,6 +16,9 @@ repository_root="$(cd "$script_directory/../.." && pwd)"
 translations_version="$(sed -n 's:.*<PackageVersion Include="Runic.Translations" Version="\([^"]*\)".*:\1:p' "$repository_root/Directory.Packages.props")"
 template_package="$package_directory/Runic.Application.Templates.$package_version.nupkg"
 template_tmp="$(mktemp -d /tmp/runic-views-templates.XXXXXXXXXX)"
+# Every command runs outside the repository, as a user's would: the repository's global.json pins the SDK that builds
+# it, and a lane with only another SDK installed (setup-sdk's consumer-dotnet) resolves no SDK inside it.
+cd "$template_tmp"
 registry_pid=""
 # The process that keeps the shared virtual display open, if one was started.
 display_holder_pid=""
@@ -727,8 +730,9 @@ verify_template() {
     grep -Fq "PASS package-manager: $manager $expected_manager_version matches certified baseline" "$output/doctor.txt"
   fi
   grep -Fq "PASS compatibility-set:" "$output/doctor.txt"
-  # D059.17: a lane that installs a certified newer-major SDK checks that the project, which has no global.json
-  # pinning an SDK, builds with it, and that doctor certifies it and finds the .NET 10 runtime the application needs.
+  # D059.17, D088.1: each lane names the major version of the certified SDK it installs, the repository's .NET 11 SDK
+  # or the .NET 10 SDK alone (setup-sdk's consumer-dotnet). The project, which has no global.json pinning an SDK,
+  # builds with it, and doctor certifies it and finds the .NET 10 runtime the application needs.
   if [[ -n "${RUNIC_TEMPLATE_DOTNET_SDK_MAJOR:-}" ]]; then
     sdk_version="$(cd "$output" && dotnet --version)"
     if [[ "$sdk_version" != "$RUNIC_TEMPLATE_DOTNET_SDK_MAJOR".* ]] \

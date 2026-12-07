@@ -24,6 +24,9 @@ internal sealed class NavShellBridge : global::Runic.Application.Views.Generated
         S main 0
         """u8);
 
+    // The content slots, which find what they present in RunicShared.Presentations.Bridge.g.cs.
+    private static readonly RunicBridgeContentSlot MainSlot = new(typeof(global::Runic.Application.Testing.Tests.NavShellViewModel), typeof(global::Runic.Application.Testing.Tests.INavPageViewModel), null);
+
     private sealed class Members : RunicBridgeMembers
     {
         public override object? Get(object model, int id)
@@ -55,58 +58,9 @@ internal sealed class NavShellBridge : global::Runic.Application.Views.Generated
                 {
                     var content = session!;
                     if (vm.Main?.Current is null) { content.Clear(vm, "Main"); writer.WriteNullValue(); }
-                    else
-                    {
-                        switch (vm.Main?.Current)
-                        {
-                            case global::Runic.Application.Testing.Tests.ReactiveNavEditorViewModel page:
-                            {
-                                var reference = content.Present(vm, "Main", "reactiveNavEditor", page, (transport, current, route) => content.AttachPresentation<global::Runic.Application.Testing.Tests.ReactiveNavEditorView, global::Runic.Application.Testing.Tests.ReactiveNavEditorViewModel>(current, route, (presentationTransport, presentationModel, presentationRoute) => new global::Runic.Application.Views.Generated.Bridges.ReactiveNavEditorBridge(presentationTransport, presentationModel, presentationRoute, content)));
-                                writer.WriteStartObject();
-                                writer.WriteString("kind", reference.Kind);
-                                writer.WriteString("id", reference.Id);
-                                writer.WriteEndObject();
-                                break;
-                            }
-                            case global::Runic.Application.Testing.Tests.NavEditorViewModel page:
-                            {
-                                var reference = content.Present(vm, "Main", "navEditor", page, (transport, current, route) => content.AttachPresentation<global::Runic.Application.Testing.Tests.NavEditorView, global::Runic.Application.Testing.Tests.NavEditorViewModel>(current, route, (presentationTransport, presentationModel, presentationRoute) => new global::Runic.Application.Views.Generated.Bridges.NavEditorBridge(presentationTransport, presentationModel, presentationRoute, content)));
-                                writer.WriteStartObject();
-                                writer.WriteString("kind", reference.Kind);
-                                writer.WriteString("id", reference.Id);
-                                writer.WriteEndObject();
-                                break;
-                            }
-                            case global::Runic.Application.Testing.Tests.NavHomeViewModel page:
-                            {
-                                var reference = content.Present(vm, "Main", "navHome", page, (transport, current, route) => content.AttachPresentation<global::Runic.Application.Testing.Tests.NavHomeView, global::Runic.Application.Testing.Tests.NavHomeViewModel>(current, route, (presentationTransport, presentationModel, presentationRoute) => new global::Runic.Application.Views.Generated.Bridges.NavHomeBridge(presentationTransport, presentationModel, presentationRoute, content)));
-                                writer.WriteStartObject();
-                                writer.WriteString("kind", reference.Kind);
-                                writer.WriteString("id", reference.Id);
-                                writer.WriteEndObject();
-                                break;
-                            }
-                            case global::Runic.Application.Testing.Tests.NavLogPageViewModel page:
-                            {
-                                var reference = content.Present(vm, "Main", "navLogPage", page, (transport, current, route) => content.AttachPresentation<global::Runic.Application.Testing.Tests.NavLogPageView, global::Runic.Application.Testing.Tests.NavLogPageViewModel>(current, route, (presentationTransport, presentationModel, presentationRoute) => new global::Runic.Application.Views.Generated.Bridges.NavLogPageBridge(presentationTransport, presentationModel, presentationRoute, content)));
-                                writer.WriteStartObject();
-                                writer.WriteString("kind", reference.Kind);
-                                writer.WriteString("id", reference.Id);
-                                writer.WriteEndObject();
-                                break;
-                            }
-                            case global::Runic.Application.Testing.Tests.NavTabbedPageViewModel page:
-                            {
-                                var reference = content.Present(vm, "Main", "navTabbedPage", page, (transport, current, route) => content.AttachPresentation<global::Runic.Application.Testing.Tests.NavTabbedPageView, global::Runic.Application.Testing.Tests.NavTabbedPageViewModel>(current, route, (presentationTransport, presentationModel, presentationRoute) => new global::Runic.Application.Views.Generated.Bridges.NavTabbedPageBridge(presentationTransport, presentationModel, presentationRoute, content)));
-                                writer.WriteStartObject();
-                                writer.WriteString("kind", reference.Kind);
-                                writer.WriteString("id", reference.Id);
-                                writer.WriteEndObject();
-                                break;
-                            }
-                            default: { var unregistered = vm.Main?.Current!; throw new global::System.NotSupportedException($"The navigation region NavShellViewModel.Main cannot present {unregistered.GetType().FullName}: the Bridge generator found no Runic View for it. Declare one in the project that generates this Bridge, for example 'public sealed partial class {(unregistered.GetType().Name.EndsWith("ViewModel", global::System.StringComparison.Ordinal) ? unregistered.GetType().Name[..^9] : unregistered.GetType().Name)}View : RunicView<{unregistered.GetType().Name}>;', and rebuild."); }
-                        }
-                    }
+                    else if (MainSlot.Find(vm.Main?.Current!) is { } presentation)
+                        RunicBridgePresentation.Write(writer, presentation.Present(content, vm, "Main", vm.Main?.Current!));
+                    else { var unregistered = vm.Main?.Current!; throw new global::System.NotSupportedException($"The navigation region NavShellViewModel.Main cannot present {unregistered.GetType().FullName}: the Bridge generator found no Runic View for it. Declare one in the project that generates this Bridge, for example 'public sealed partial class {(unregistered.GetType().Name.EndsWith("ViewModel", global::System.StringComparison.Ordinal) ? unregistered.GetType().Name[..^9] : unregistered.GetType().Name)}View : RunicView<{unregistered.GetType().Name}>;', and rebuild."); }
                     return;
                 }
             }

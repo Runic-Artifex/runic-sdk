@@ -226,7 +226,7 @@ internal sealed partial class DevSession
         // --browser: the Window opens no WebView2, so WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS opens nothing either.
         return new(configuration, options,
             options.Browser ? [] : [.. FindDebugEndpoints(configuration, options.Environment, Environment.GetEnvironmentVariable,
-                OperatingSystem.IsWindows(), Environment.IsPrivilegedProcess), .. webKitEndpoints ?? []],
+                OperatingSystem.IsWindows(), Environment.IsPrivilegedProcess, options.ProfileEnvironment), .. webKitEndpoints ?? []],
             DateTimeOffset.UtcNow,
             new DateTimeOffset(process.StartTime.ToUniversalTime(), TimeSpan.Zero),
             Tool.DevToolsExtension.Find());
@@ -760,32 +760,48 @@ internal sealed partial class DevSession
     internal const string WebView2ArgumentsVariable = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS";
 
     /// <summary>
-    /// The Chrome DevTools Protocol endpoint of WebView2 (Runic Desktop on Windows) when
-    /// <c>WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS</c>, from <c>-e</c> or dev's own environment, has
-    /// <c>--remote-debugging-port=&lt;port&gt;</c>. dev does not enable remote debugging itself. When the Window runs
-    /// <paramref name="elevated"/>, WebView2 (Runtime 150 and later) ignores the variable, so the endpoint is unavailable.
+    /// The Chrome DevTools Protocol endpoint of WebView2 (Runic Desktop on Windows) when the Window's
+    /// <c>WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS</c> has <c>--remote-debugging-port=&lt;port&gt;</c>. The Window's value is
+    /// dotnet run's: <c>-e</c>, else the launch profile's <paramref name="profileEnvironment"/>, else dev's own environment
+    /// (#1453). dev does not enable remote debugging itself. Outside Development the host removes the variable (D067.15),
+    /// so there is no endpoint. When the Window runs <paramref name="elevated"/>, WebView2 (Runtime 150 and later) ignores
+    /// the variable, so the endpoint is unavailable.
     /// </summary>
     internal static IReadOnlyList<DebugEndpoint> FindDebugEndpoints(
         DevProjectConfiguration configuration,
         IReadOnlyList<KeyValuePair<string, string>> environment,
         Func<string, string?> readEnvironment,
         bool windows,
-        bool elevated)
+        bool elevated,
+        IReadOnlyList<KeyValuePair<string, string>>? profileEnvironment = null)
     {
         ArgumentNullException.ThrowIfNull(configuration);
         ArgumentNullException.ThrowIfNull(environment);
         ArgumentNullException.ThrowIfNull(readEnvironment);
         if (!windows || configuration.RunsOnCsWebUiOnly) return [];
-        string? arguments = environment.LastOrDefault(variable =>
-            variable.Key.Equals(WebView2ArgumentsVariable, StringComparison.OrdinalIgnoreCase)).Value
-            ?? readEnvironment(WebView2ArgumentsVariable);
-        if (string.IsNullOrWhiteSpace(arguments)) return [];
+        profileEnvironment ??= [];
+        // Windows: environment variable names ignore case.
+        string? Window(string name) =>
+            DevLaunch.WindowVariable(environment, profileEnvironment, name, readEnvironment, StringComparison.OrdinalIgnoreCase);
+        string? arguments = Window(WebView2ArgumentsVariable);
+        if (string.IsNullOrWhiteSpace(arguments) || !WindowIsDevelopment(Window)) return [];
         Match port = RemoteDebuggingPort().Match(arguments);
         return port.Success && int.TryParse(port.Groups["port"].Value, NumberStyles.None, CultureInfo.InvariantCulture, out int value) &&
             value is > 0 and <= 65535
             ? [new DebugEndpoint("webview2", "cdp", $"http://127.0.0.1:{value.ToString(CultureInfo.InvariantCulture)}/",
                 elevated ? ElevatedReason : null)]
             : [];
+    }
+
+    /// <summary>
+    /// Whether the Window runs in Development by the host's rule (DOTNET_ENVIRONMENT, else ASPNETCORE_ENVIRONMENT), where
+    /// dev sets DOTNET_ENVIRONMENT=Development unless the developer chose either (HostProcessController).
+    /// </summary>
+    private static bool WindowIsDevelopment(Func<string, string?> window)
+    {
+        string? name = window("DOTNET_ENVIRONMENT");
+        if (string.IsNullOrEmpty(name)) name = window("ASPNETCORE_ENVIRONMENT");
+        return string.IsNullOrEmpty(name) || name.Equals("Development", StringComparison.OrdinalIgnoreCase);
     }
 
     [GeneratedRegex(@"(?:^|\s)--remote-debugging-port=(?<port>\d+)(?:\s|$)")]

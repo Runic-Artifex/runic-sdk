@@ -123,9 +123,20 @@ internal static partial class DesktopLog
         var remediation = diagnostic.Remediation ?? string.Empty;
         if (diagnostic.Severity == DesktopDiagnosticSeverity.Error)
             ConfigurationInvalid(logger, diagnostic.Code, option, diagnostic.Message, remediation);
+        else if (diagnostic.Severity == DesktopDiagnosticSeverity.Information)
+            ConfigurationFallbackOnly(logger, diagnostic.Code, option, diagnostic.Message);
         else
             ConfigurationLimited(logger, diagnostic.Code, option, diagnostic.Message, remediation);
     }
+
+    // sdk#1455: an option only a declared fallback ignores; the preferred presentation applies it.
+    [LoggerMessage(EventId = 3044, EventName = "DesktopConfigurationFallbackOnly", Level = LogLevel.Debug,
+        Message = "Desktop configuration check {Code} noted {Option} for a fallback only: {DiagnosticMessage}")]
+    internal static partial void ConfigurationFallbackOnly(ILogger logger, string code, string option, string diagnosticMessage);
+
+    [LoggerMessage(EventId = 3045, EventName = "DesktopPresentationFallbackOpened", Level = LogLevel.Warning,
+        Message = "The window opened in {Fallback} instead of {Preferred}; {NotApplied}.")]
+    internal static partial void FallbackOpened(ILogger logger, string fallback, string preferred, string notApplied);
 
     [LoggerMessage(EventId = 3042, EventName = "WebUiRemoteDebuggingUnavailable", Level = LogLevel.Warning,
         Message = "The browser's DevTools Protocol endpoint on 127.0.0.1:{Port} is not reported: {Reason}. Do not attach a debugger to that port.")]
