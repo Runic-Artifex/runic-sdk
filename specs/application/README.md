@@ -1317,9 +1317,12 @@ and requests its cancellation only then (`interactions.the-close-waits-for-runni
 `BridgeOperationRegistry.BeginCloseAsync` waits for the work with the close's timeout). The close reports whether every
 such connection acknowledged it; a close that pushed `closing` to no connection is acknowledged. A close without a
 timeout (a timeout of zero) pushes `closing` and waits neither for the pages nor for the work, whose cancellation it
-requests at once ([limits and window close](#limits-and-window-close)). A later close of the same window does not
+requests at once ([limits and window close](#limits-and-window-close)); when it pushed `closing` to a connection, it
+reports the close unacknowledged, as it waited for no reply. A later close of the same window does not
 push or wait for the pages again, and reports the first close's acknowledgement; without a timeout, while the first
-close still waits for it, it reports the close unacknowledged.
+close still waits for it, it reports the close unacknowledged. Each close waits with its own timeout, but a later close
+never extends the time the window's work has: the earliest deadline of the closes made so far holds, and the work's
+cancellation is requested when it passes, also while a later close with a longer timeout still waits.
 
 **`closing-reply`.** The reply is `{ok:true}`, also without a pending `closing`: the request is idempotent. On a
 connection that does not use the feature it is `rejected` with `invalid-request`.
@@ -1400,6 +1403,9 @@ The **window's locale** is the language the application chose for the window, or
   asks the application, for example with a command. Every page of the window therefore shows one language, and the
   application can keep the choice with its settings. A page that changes its runtime's locale itself is set back by
   the next push, at the latest after a reconnect.
+- **The user's languages.** A desktop host offers the application the languages the user prefers, as its operating
+  system lists them (in .NET, `DesktopLanguages.Preferred`), and the application sets the window's locale from them.
+  No host sets an operating system's language tag as the window's locale itself.
 - **Number, date and time fields.** A client's number, date or time field without a locale of its own reads and
   writes its text in the window's locale, and formats it again when the locale changes, except while the user edits a
   draft. Date and time texts also accept the ISO form. The values on the wire keep their forms (`values.md`); only
@@ -1852,7 +1858,8 @@ values that are not numbers. `progress` stays absent until the first report.
   (`interactions.a-close-without-a-timeout-ends-a-pending-request-at-once`; in .NET, `BeginCloseAsync`'s wait with a
   zero timeout ends at once and cancels the window's token); a close that waits without a limit (in .NET,
   `Timeout.InfiniteTimeSpan`) never requests it. Each close waits with its own timeout for the work that still runs, so
-  a later close without a timeout cancels it at once. A pending interaction request of the work it cancels ends with
+  a later close without a timeout cancels it at once, while a later close whose timeout ends after the first's never
+  postpones the cancellation: the earliest deadline holds ([window close](#window-close)). A pending interaction request of the work it cancels ends with
   its scope, as when its command is cancelled ([interactions](#interactions), "Cancellation"): while its presentation is
   still open, the producer pushes `interaction-cancelled`, and the waiting interaction fails as cancelled
   (`interactions.the-close-timeout-ends-a-pending-request-with-its-command`). A request still pending when the window
@@ -2308,7 +2315,9 @@ page sends a file as an **upload**, over HTTP to the host, which a request then 
   their number), `408` (`timeout`, the body sent nothing for 30 seconds), `400`
   (`invalid-request`, a `Content-Length` that is not a number or a body whose length is not its `Content-Length`,
   shorter or longer; or `cancelled`), `410` (`released`, the connection or window closed meanwhile) and `500`
-  (`failed`, the host could not store it). An upload that fails in any way, including a client that goes away, keeps
+  (`failed`, the host could not store it). An upload without an `Origin` field is refused as one from another origin.
+  The origin refusal is a `403` whose body may be empty, since the host refuses it before it knows the window. An
+  upload that fails in any way, including a client that goes away, keeps
   none of the window's upload slots or space.
 - **Order.** Before it reads the body, the host refuses a `Content-Length` above `maximumBytes` (`413`), then a window
   that closed (`410`), then one at its capacity (`429`, `507`); an upload it refuses then is never being received. While
@@ -2318,6 +2327,9 @@ page sends a file as an **upload**, over HTTP to the host, which a request then 
   or window closed meanwhile (`410`): a body of the wrong length is `invalid-request` also after its connection closed
   (`blobs.a-body-of-the-wrong-size-is-invalid-request-after-its-connection-closed`). The .NET host checks them in this
   order (`BridgeBlobs.StoreCoreAsync`).
+- **The connection after a refusal.** A host that refuses an upload before its body ended (`403`, `408`, `410`, `413`,
+  `429`, `507`, or any refusal while it reads the body) stops reading the body and closes the connection after the
+  answer, so a peer that stalls or keeps sending does not keep the connection.
 - An `upload` value names an upload by its `id`. It decodes only in a request of the connection that uploaded it, and
   only while no request claimed it; any other id is `invalid-input`. The producer's model claims an upload when it
   reads it; afterwards the id is invalid. An unclaimed upload is deleted when its connection closes, when the window
@@ -2331,7 +2343,7 @@ page sends a file as an **upload**, over HTTP to the host, which a request then 
 ### What a host enforces
 
 Every host checks the `Host` of a loopback listener (no DNS rebinding), takes uploads only as `POST` from the page's
-origin with the connection's token, and refuses a blob request whose fetch metadata (`Sec-Fetch-Site: cross-site`)
+origin with the connection's token (an upload without `Origin` is refused, with a `403` whose body may be empty), and refuses a blob request whose fetch metadata (`Sec-Fetch-Site: cross-site`)
 names another site. Beyond that:
 
 | Host | Blob URLs | Uploads |

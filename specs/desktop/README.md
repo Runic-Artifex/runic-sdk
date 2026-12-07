@@ -27,7 +27,9 @@ intentionally divergent, or not applicable.
 - [Desktop page services](page-services.md) are what an embedded window gives
   its page besides the transport: drag regions, navigation and external links,
   announcements, high contrast, region install, and the rule for a page channel
-  over the webview's own messages.
+  over the webview's own messages or the surface's WebSocket.
+- [The native hosts' bridge wire](native-bridge-wire.md) is the private wire the
+  Rust and C++ hosts share for that WebSocket and its bootstrap.
 - The [development host profile](development-host-profile.md) is the
   environment a host reads under the development tool and the lines it writes.
 - [Conformance](conformance/README.md) selects portable scenario and codec

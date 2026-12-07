@@ -57,8 +57,12 @@ across languages.
 
 ## Isolation
 
-- A host must support more than one surface without requiring one listener per
-  surface.
+- A credential admits a session only on its own surface. A host whose
+  sessions are selected by their credential, with one surface per
+  application, meets this by construction.
+- A multi-surface host, such as Runic Desktop, must support more than one
+  surface without requiring one listener per surface. A host with one surface
+  per application is not required to.
 - Routes, credentials, sessions, capabilities, content, and window operations
   of one surface must not be observable through another surface unless an
   explicit application-owned integration connects them.
@@ -111,7 +115,9 @@ maximized or full-screen, the monitor that holds most of it where the host
 knows, and a restorable placement: its bounds when last neither maximized nor
 full-screen, and whether it is maximized or full-screen (a kiosk window does not
 record full screen). The last state
-stays readable after the window closes. Bounds use the units the window's own
+stays readable after the window closes. Bounds are the window's frame,
+including the decorations the platform draws around its content, on every
+platform, and use the units the window's own
 move and resize operations take, so a placement is specific to the platform and
 machine that produced it; a platform that cannot report a position reports
 none rather than a guess. Opening with a saved placement must leave the window
@@ -123,7 +129,9 @@ full screen, and leaves full screen to those bounds.
 
 A host lists its monitors in the units of its windows' bounds, so a monitor's
 work area moves a window onto it as is, and identifies each with an opaque
-identifier that is stable where the platform has a stable one. Watching
+identifier that stays the same for that monitor during the session (the host's
+run); an identifier need not survive a restart or match another host's. A
+monitor's name is for display only. Watching
 monitors reports the current list first and the whole list after each change;
 a failed read ends the watch with its result. Placing a window on a monitor
 centers it on that monitor's work area, shrunk to fit; an identifier of a
@@ -143,11 +151,46 @@ the application's, with the item's command parameter. An item is enabled only
 while a target can run its command, and the platform's standard menu shortcuts
 stay with the standard menus. A window shows the bar natively, leaves it to the
 page, which runs items through the same command path, or shows none; it reports
-where the bar is. A context menu returns the chosen item to the caller and never
+where the bar is. A native bar is shown in the window or, where the desktop has a
+global menu, in that menu; a host without a global-menu export (on Linux, over
+D-Bus) shows it in the window and reports `window`, and adds the export only
+when it is asked for. A context menu returns the chosen item to the caller and never
 runs a command itself. A
 shortcut is written once with a platform-neutral primary modifier: Command on
 Apple platforms, Ctrl elsewhere. The shared shortcut cases are in
 [fixtures/shortcuts.json](fixtures/shortcuts.json).
+
+A key goes to the page first, then to the bar's shortcuts, on every host and
+platform: the host matches a menu shortcut only for a key that the page saw and
+left alone, that is, that no page listener cancelled (where the engine reports
+the keys the page did not handle, one it reports). Editing keys in an editable
+target belong to the page on every platform: a key that a focused text field,
+text area or editable element acts on, such as Ctrl+Backspace, runs no menu
+shortcut even when no listener cancelled it, and a host may leave such keys
+unreported. The reserved shortcuts never reach the bar: on Windows and Linux
+Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z, Ctrl+X, Ctrl+C, Ctrl+V and Ctrl+A, which the
+focused control keeps, and Alt+F4 and F10, which the window keeps; on macOS the
+key equivalents of the standard menus (Command+Z, Shift+Command+Z, Command+X,
+Command+C, Command+V, Command+A, Command+Q, Command+H, Option+Command+H,
+Command+W and Command+M). While a page holds the
+`app` [shortcut lease](menu-bar-page.md#shortcut-lease), the host's own matching
+is suspended.
+
+A host shows a window's dialogs and message boxes owned by that window. It may
+serialise the dialogs of different windows, so that one window's dialog waits
+until another's closed (on Windows a modal loop runs one at a time per thread). A
+message box without a cancel button may give no answer until the user chooses
+one of its buttons (Windows' task dialog cannot be dismissed then), or may answer
+`None` when the user dismisses it (as GTK does on Escape).
+
+A WebView2 window without a user data folder of the application's gets a
+generated one per window, created owner-only: on Windows a protected access
+control list that grants only the current user and SYSTEM and inherits nothing
+from the temporary folder, elsewhere mode 0700. The host marks each folder it
+generates and removes it when the run ends. A crashed run leaves its folders,
+so a host sweeps them at a later start: it removes a marked folder of its own
+naming in the user's temporary folder that has not changed for a day and is not
+in use, never a link, a reparse point or a folder the application named.
 
 Closing a window closes only resources owned by that presentation. It does not
 implicitly terminate its surface when other windows, sessions, or a server-only

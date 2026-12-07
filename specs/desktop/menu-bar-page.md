@@ -155,7 +155,9 @@ page invokes only declared items, with the checks of a click on the native bar.
 ## Shortcut lease
 
 By default Runic matches the items' shortcuts: the host on its key path after the page
-saw the key, or the page's controller in a bubbling `keydown` listener that skips
+saw the key and left it alone, never for an editing key in an editable target or a
+reserved shortcut ([presentation host](presentation-host.md#windows-and-platform-capabilities)),
+or the page's controller in a bubbling `keydown` listener that skips
 `defaultPrevented` and composing events. A page that matches them itself sends
 `{ "shortcuts": "app" }`; while the connection holds that lease and the placement is
 `page`, the host's own menu path runs nothing. `{ "shortcuts": "runic" }` returns one
