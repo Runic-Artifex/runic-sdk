@@ -64,6 +64,23 @@ Each corpus directory holds:
 
 An issue is `#<n>`, `<owner>/<repo>#<n>` or an issue URL. A stable implementation has no `known-failure` (R7 T1-13).
 
+**A corpus the implementation does not implement** at all (a host without runic-host/1, for example) has one
+corpus-level status instead of a row per case (D089.13):
+
+```json
+{
+  "format": "rax.conformance-status/1",
+  "corpus": {"id":"host/1","unsupported":"the C++ host implements no runic-host/1"},
+  "implementation": {"id":"cpp-desktop","roles":["guest","host"],"maturity":"development"},
+  "cases": {}
+}
+```
+
+The reason is one non-empty text, and `cases` stays empty; `lint` checks both. A run then expects every case
+`unsupported`, or `excluded` by a role or profile: a case that fails is a `MISMATCH`, and one that passes is `FIXED`,
+which asks for the case list. `--write-status` keeps the corpus-level status while nothing runs, and writes a row per
+case once something does.
+
 **Comparison.** A run reports these findings:
 
 | Finding | Rule | Blocks |

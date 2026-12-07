@@ -1,0 +1,25 @@
+{
+  "format": "runic.views.scenario/1",
+  "id": "presentations.a-first-close-without-a-timeout-with-presented-pages-is-unacknowledged.v1",
+  "contract": {"id":"runic.views","version":4},
+  "set": "presentations",
+  "roles": ["producer"],
+  "description": "A first close without a timeout (timeout 0) pushes closing to a connection that uses presented/1 and waits neither for its reply nor for the work, so it reports the close unacknowledged (D089.29; README, \"Window close\"). A close that pushed closing to no connection is acknowledged; this one pushed it.",
+  "view": "wizard",
+  "requires": ["presented/1"],
+  "ids": {
+    "c1": {"kind":"connection"},
+    "hello-c1": {"kind":"request"},
+    "session": {"kind":"wire","value":"s-1"},
+    "close": {"kind":"close"}
+  },
+  "arrange": {"model":{}},
+  "steps": [
+    {"connect":"c1"},
+    {"send":{"kind":"hello","protocol":4,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","presented/1"]}},"id":"hello-c1"},
+    {"receive":{"ok":true,"protocol":4,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","presented/1"]}},"replyTo":"hello-c1"},
+    {"closeWindow":{"id":"close","timeout":0}},
+    {"receive":{"kind":"closing"}},
+    {"expect":{"closed":{"id":"close","acknowledged":false}}}
+  ]
+}

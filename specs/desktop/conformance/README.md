@@ -65,9 +65,13 @@ hands each operation to the adapter in order and compares what the adapter obser
   report more data); events of `arrange` are not reported;
 - `absentEvents`, none of which may match a reported event;
 - `states`, each named subject's state;
-- `outcomes` exactly: the failed or cancelled terminal outcomes the host reported, one per subject. An outcome's
-  `category`, `code`, `message` and `retryable` are those the host reports (in .NET, its `DesktopDiagnostic`); a host
-  that reports nothing for a terminal has no outcome for it.
+- `outcomes` exactly: the failed or cancelled terminal outcomes the host reported, one per subject. An outcome is
+  normative by its `terminal`, `category` and `code` only (and a `reason` when the scenario gives one): the driver
+  compares those. A host's `message` and `retryable` are its own (in .NET, its `DesktopDiagnostic`'s); the driver
+  never compares them, and scenarios leave them out (D089.8). A host without a diagnostic type maps its refusals to
+  the scenario's category and code: a missing or foreign credential to `authenticationDenied`/`credential-required`,
+  a foreign origin to `originDenied`/`origin-not-allowed`. A host that reports nothing for a terminal has no outcome
+  for it.
 
 How an adapter reads the operations:
 
@@ -80,6 +84,19 @@ How an adapter reads the operations:
 - `stream.acceptNext` offers the stream's next chunk and ends when the host took it (`stream.chunkAccepted`); a stream's
   state (`unopened`, `open`, `released`) says whether the host opened it;
 - a vector of a profile the adapter does not list is excluded (`profile:<id>`).
+
+The `security` scenarios separate what a host may lack:
+
+- `security.session-admission` is admission alone: a missing credential and a foreign origin are refused, and a
+  session with the surface's credential from its origin is admitted. It needs no `clientAdmission` policy and no
+  capability, so a host without capabilities runs it;
+- `security.credential-own-surface` states isolation as "a credential admits a session only on its own surface": two
+  hosts with one surface each, and the first surface's credential is refused on the second. A host with one surface
+  per application, whose sessions its credential selects, runs it;
+- `security.surface-credential-isolation` is the same rule for a multi-surface host, with both surfaces on one host
+  (`surface-isolation`);
+- `security.default-admission` is the default policy's single-client admission with an undeclared capability
+  refused (`correlated-invocation`).
 
 ## Codec vectors
 

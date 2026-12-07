@@ -33,7 +33,7 @@
       { "subject": "stream-1", "state": "released" }
     ],
     "outcomes": [
-      { "subject": "request-1", "terminal": "cancelled", "category": "cancelled", "code": "requester-disconnected", "message": "The requester disconnected.", "reason": "requesterDisconnected", "retryable": false }
+      { "subject": "request-1", "terminal": "cancelled", "category": "cancelled", "code": "requester-disconnected", "reason": "requesterDisconnected" }
     ],
     "absentEvents": [
       { "type": "stream.chunkAccepted", "subject": "stream-1", "data": { "index": 1 } },

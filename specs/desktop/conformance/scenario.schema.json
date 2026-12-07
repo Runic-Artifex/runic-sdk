@@ -158,7 +158,7 @@
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["subject", "terminal", "category", "code", "message", "retryable"],
+          "required": ["subject", "terminal", "category", "code"],
           "properties": {
             "subject": { "$ref": "#/$defs/name" },
             "terminal": { "enum": ["failed", "cancelled", "timedOut", "unavailable"] },
