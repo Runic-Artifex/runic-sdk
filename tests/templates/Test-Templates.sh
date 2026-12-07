@@ -732,15 +732,11 @@ verify_template() {
   grep -Fq "PASS compatibility-set:" "$output/doctor.txt"
   # D059.17, D088.1: each lane names the major version of the certified SDK it installs, the repository's .NET 11 SDK
   # or the .NET 10 SDK alone (setup-sdk's consumer-dotnet). The project, which has no global.json pinning an SDK,
-  # builds with it, and doctor certifies it and finds the .NET 10 runtime the application needs. An SDK that the lane
-  # names as not certified (RUNIC_TEMPLATE_DOTNET_SDK_CERTIFIED=false: 10.0.115, a 1xx SDK at the runtime floor, #1454)
-  # gets doctor's compatible warning instead.
+  # builds with it, and doctor certifies it and finds the .NET 10 runtime the application needs.
   if [[ -n "${RUNIC_TEMPLATE_DOTNET_SDK_MAJOR:-}" ]]; then
     sdk_version="$(cd "$output" && dotnet --version)"
-    sdk_result="PASS dotnet-sdk: .NET SDK $sdk_version is certified"
-    [[ "${RUNIC_TEMPLATE_DOTNET_SDK_CERTIFIED:-true}" == true ]] || sdk_result="WARN dotnet-sdk: .NET SDK $sdk_version is compatible"
     if [[ "$sdk_version" != "$RUNIC_TEMPLATE_DOTNET_SDK_MAJOR".* ]] \
-      || ! grep -Fq "$sdk_result" "$output/doctor.txt" \
+      || ! grep -Fq "PASS dotnet-sdk: .NET SDK $sdk_version is certified" "$output/doctor.txt" \
       || ! grep -Fq "PASS dotnet-runtime: " "$output/doctor.txt"; then
       echo "Expected the generated project to build with a certified .NET $RUNIC_TEMPLATE_DOTNET_SDK_MAJOR SDK, not $sdk_version:" >&2
       cat "$output/doctor.txt" >&2
