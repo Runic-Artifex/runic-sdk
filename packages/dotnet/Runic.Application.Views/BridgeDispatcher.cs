@@ -121,6 +121,8 @@ internal sealed partial class BridgeDispatcher : IBridgeRequestHandler
     // WindowContentSessionOptions.FlowCultureFromLocale: requests run in the culture of the window's locale.
     private bool _flowCultureFromLocale;
     private ILogger _logger = TraceFallbackLogger.Instance;
+    // The development-only ViewModels this window reported as left out (#1459); the gate is held.
+    private HashSet<Type>? _removedDevelopmentOnly;
     // client-errors/1: the category of the errors pages report.
     private ILogger _pageLogger = TraceFallbackLogger.Instance;
     // client-errors/1: the window's limit across its connections, so a page that reconnects keeps its budget.
@@ -499,9 +501,29 @@ internal sealed partial class BridgeDispatcher : IBridgeRequestHandler
         }
         catch (Exception error)
         {
-            ViewsLog.RequestFailed(_logger, error, error.GetType().FullName ?? error.GetType().Name);
-            return Reply(BridgeMessages.Failure("failed", null, "The request failed."));
+            return Reply(RequestFailed(error));
         }
+    }
+
+    // The reply of a request that threw, which is logged. A request that presents a development-only ViewModel this build
+    // left out (#1459) is answered with the exception's message, which names the ViewModel and RunicDevelopmentOnlyViews,
+    // so the page's error says why; any other failure stays "The request failed.", without detail.
+    private byte[] RequestFailed(Exception error)
+    {
+        if (ReportDevelopmentOnlyRemoved(error) is { } removed) return BridgeMessages.Failure("failed", null, removed.Message);
+        ViewsLog.RequestFailed(_logger, error, error.GetType().FullName ?? error.GetType().Name);
+        return BridgeMessages.Failure("failed", null, "The request failed.");
+    }
+
+    // #1459: logs a development-only ViewModel that this build left out by name, once per window and ViewModel, as every
+    // read of the presenting route and each of its publication units fails the same way. Null for another failure.
+    internal RunicDevelopmentOnlyRemovedException? ReportDevelopmentOnlyRemoved(Exception error)
+    {
+        if (RunicDevelopmentOnly.FindRemoved(error) is not { } removed) return null;
+        bool first;
+        lock (_gate) first = (_removedDevelopmentOnly ??= []).Add(removed.ViewModel);
+        if (first) ViewsLog.DevelopmentOnlyViewRemoved(_logger, removed, removed.ViewModel.FullName ?? removed.ViewModel.Name);
+        return removed;
     }
 
     // The no-hello reply, logged once per connection.
@@ -583,8 +605,7 @@ internal sealed partial class BridgeDispatcher : IBridgeRequestHandler
             try { reply = Dispatch(connection, held.Envelope, held.CancellationToken); }
             catch (Exception error)
             {
-                ViewsLog.RequestFailed(_logger, error, error.GetType().FullName ?? error.GetType().Name);
-                held.Complete(BridgeMessages.Failure("failed", null, "The request failed."), routed: true);
+                held.Complete(RequestFailed(error), routed: true);
                 continue;
             }
             if (reply.IsCompletedSuccessfully) held.Complete(reply.Result, routed: true);
@@ -663,8 +684,7 @@ internal sealed partial class BridgeDispatcher : IBridgeRequestHandler
         }
         catch (Exception error)
         {
-            ViewsLog.RequestFailed(_logger, error, error.GetType().FullName ?? error.GetType().Name);
-            return Reply(BridgeMessages.Failure("failed", null, "The request failed."));
+            return Reply(RequestFailed(error));
         }
     }
 
@@ -1227,8 +1247,7 @@ internal sealed partial class BridgeDispatcher : IBridgeRequestHandler
         }
         catch (Exception error)
         {
-            ViewsLog.RequestFailed(_logger, error, error.GetType().FullName ?? error.GetType().Name);
-            return BridgeMessages.Failure("failed", null, "The request failed.");
+            return RequestFailed(error);
         }
         finally { envelope.Dispose(); }
     }

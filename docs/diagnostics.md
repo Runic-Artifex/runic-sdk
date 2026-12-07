@@ -1004,7 +1004,7 @@ method can collide.
 A warning from the Bridge generator (since 0.22). `[RunicDevelopmentOnly]` is on
 a `ViewQuestion<TInput, TOutput>`, `ViewRequest<T>` or ReactiveUI interaction
 member. Only a ViewModel, a state property or a command can be
-development-only: a trimmed or NativeAOT publish leaves those out. The
+development-only: an optimized trimmed or NativeAOT publish leaves those out. The
 declaration has no effect, and the member stays in every publish.
 
 **Fix:** mark the whole ViewModel when the interaction belongs to a development
@@ -1036,9 +1036,11 @@ See [Interaction lifetime](../packages/dotnet/Runic.Application.Views.ReactiveUI
 A warning from the `Runic.Application.Views` build targets (since 0.23).
 `RunicDevelopmentOnlyViews` or `RunicBridgeBlobs` has a value other than `auto`
 (the default, also when the property is empty) or `true`, compared without case,
-such as `false` or a typo. The build goes on as `auto`: a trimmed or NativeAOT
-publish leaves development-only views and members, or Bridge blobs and uploads
-that no Bridge uses, out, and builds and untrimmed publishes keep them. There is
+such as `false` or a typo. The build goes on as `auto`: an optimized trimmed or
+NativeAOT publish (`Optimize` `true`, as in Release) leaves development-only
+views and members out, and a trimmed or NativeAOT publish leaves Bridge blobs and
+uploads that no Bridge uses out; builds and untrimmed publishes keep both, and
+unoptimized publishes, such as Debug ones, keep development-only views. There is
 no `false`: neither can be left out of a build or an untrimmed publish.
 
 **Fix:** remove the property for `auto`, or set `true` to keep them in every

@@ -1,4 +1,6 @@
+using System.Collections.Concurrent;
 using System.Reflection;
+using Microsoft.Extensions.Logging;
 using Runic.Application.Views;
 using Runic.Application.Views.Generated;
 using TUnit.Core;
@@ -100,6 +102,89 @@ internal sealed class DevelopmentOnlyTests
             ("DevelopmentToolsViewModel.Bridge.g.cs", Path.Combine(bridges, typeof(DevelopmentToolsViewModel).FullName + ".Bridge.g.cs")),
             ("DevelopmentPanelWindow.View.g.cs", Path.Combine(bridges, typeof(DevelopmentPanelWindow).FullName + ".View.g.cs")),
         ]);
+    }
+
+    // #1459: a shell that presents a development-only ViewModel which the build left out. The window logs the documented
+    // InvalidOperationException by name (event 1027, once), and the page's read fails with its message, which names the
+    // ViewModel and RunicDevelopmentOnlyViews, instead of a bare "The request failed.".
+    [Test]
+    public async Task PresentingALeftOutViewModelIsReportedByNameAsync()
+    {
+        AppContext.SetSwitch(RunicDevelopmentOnly.FeatureSwitch, false);
+        try
+        {
+            var logs = new LogCapture();
+            var model = new DevelopmentShellViewModel();
+            model.ShowPanel();
+            using var host = new RunicWindowTestHost<DevelopmentShellViewModel>(model,
+                (transport, content, vm) => new DevelopmentShellBridge(transport, vm, content: content),
+                new RunicWindowTestHostOptions { RootRoute = "developmentShell", ViewLocator = new TestViewLocator(), LoggerFactory = logs });
+            var panel = typeof(DevelopmentPanelViewModel).FullName!;
+
+            // The page's state read: the reply's error carries the message, which the page's error state shows.
+            for (var read = 0; read < 2; read++)
+            {
+                var error = await CatchAsync(() => Task.FromResult(host.Root.Snapshot()));
+                Require(error is InvalidOperationException && error.Message.Contains("\"kind\":\"failed\"", StringComparison.Ordinal)
+                    && error.Message.Contains(panel, StringComparison.Ordinal)
+                    && error.Message.Contains("RunicDevelopmentOnlyViews=true", StringComparison.Ordinal)
+                    && error.Message.Contains("Debug build", StringComparison.Ordinal)
+                    && !error.Message.Contains("The request failed.", StringComparison.Ordinal),
+                    $"The page's read of the shell did not fail with the named development-only message: {error}");
+            }
+
+            // The application's log: the named event once, with the documented exception, and no generic failure. The
+            // window's first state, captured in the background when the Bridge attached, may be the failure that writes it.
+            using (var wait = new CancellationTokenSource(TimeSpan.FromSeconds(10)))
+                while (!logs.Entries.Any(entry => entry.EventId.Id == 1027) && !wait.IsCancellationRequested)
+                    await Task.Delay(10);
+            var named = logs.Entries.Where(entry => entry.EventId.Id == 1027).ToArray();
+            Require(named.Length == 1 && named[0].Level == LogLevel.Error
+                && named[0].EventId.Name == "BridgeDevelopmentOnlyViewRemoved"
+                && Equals(named[0].State["ViewModel"], panel)
+                && named[0].Exception is InvalidOperationException logged && logged.Message.Contains(panel, StringComparison.Ordinal)
+                && logged.Message.Contains("RunicDevelopmentOnlyViews", StringComparison.Ordinal)
+                && named[0].Message.Contains("RunicDevelopmentOnlyViews", StringComparison.Ordinal),
+                $"The log does not have the named development-only event once: {string.Join("; ", logs.Entries.Select(entry => $"{entry.EventId}: {entry.Message}"))}");
+            Require(!logs.Entries.Any(entry => entry.EventId.Name is "BridgeRequestFailed" or "BridgeSnapshotCaptureFailed"),
+                $"The failure was also logged without its name: {string.Join("; ", logs.Entries.Select(entry => $"{entry.EventId}: {entry.Message}"))}");
+        }
+        finally
+        {
+            AppContext.SetSwitch(RunicDevelopmentOnly.FeatureSwitch, true);
+        }
+    }
+
+    private static async Task<Exception?> CatchAsync(Func<Task> action)
+    {
+        try { await action(); return null; }
+        catch (Exception error) { return error; }
+    }
+
+    private sealed record LogEntry(LogLevel Level, EventId EventId, Exception? Exception, string Message,
+        IReadOnlyDictionary<string, object?> State);
+
+    private sealed class LogCapture : ILoggerFactory
+    {
+        public ConcurrentQueue<LogEntry> Entries { get; } = new();
+        public void AddProvider(ILoggerProvider provider) => throw new NotSupportedException();
+        public ILogger CreateLogger(string categoryName) => new Logger(this);
+        public void Dispose()
+        {
+        }
+
+        private sealed class Logger(LogCapture owner) : ILogger
+        {
+            public IDisposable? BeginScope<TState>(TState state) where TState : notnull => null;
+            public bool IsEnabled(LogLevel logLevel) => true;
+            public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception,
+                Func<TState, Exception?, string> formatter)
+            {
+                var values = state as IEnumerable<KeyValuePair<string, object?>> ?? [];
+                owner.Entries.Enqueue(new(logLevel, eventId, exception, formatter(state, exception),
+                    values.ToDictionary(pair => pair.Key, pair => pair.Value)));
+            }
+        }
     }
 
     private static Exception? Catch(Action action)
