@@ -1858,7 +1858,8 @@ values that are not numbers. `progress` stays absent until the first report.
   (`interactions.a-close-without-a-timeout-ends-a-pending-request-at-once`; in .NET, `BeginCloseAsync`'s wait with a
   zero timeout ends at once and cancels the window's token); a close that waits without a limit (in .NET,
   `Timeout.InfiniteTimeSpan`) never requests it. Each close waits with its own timeout for the work that still runs, so
-  a later close without a timeout cancels it at once. A pending interaction request of the work it cancels ends with
+  a later close without a timeout cancels it at once, while a later close whose timeout ends after the first's never
+  postpones the cancellation: the earliest deadline holds ([window close](#window-close)). A pending interaction request of the work it cancels ends with
   its scope, as when its command is cancelled ([interactions](#interactions), "Cancellation"): while its presentation is
   still open, the producer pushes `interaction-cancelled`, and the waiting interaction fails as cancelled
   (`interactions.the-close-timeout-ends-a-pending-request-with-its-command`). A request still pending when the window
