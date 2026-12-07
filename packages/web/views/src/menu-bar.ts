@@ -12,6 +12,10 @@ import { isApplePlatform, matchesShortcut, type ShortcutEvent } from "./shortcut
 import { reportBridgeError, waitForBridgeIn } from "./transport.js";
 import { currentSlots } from "./scope.js";
 
+// The value that returns a lease to the host. Pages keep sending the former spelling through 1.0.x (the rename window):
+// a 0.24 host accepts only it, while hosts from 0.25 on accept both (specs/desktop/menu-bar-page.md, "Shortcut lease").
+const formerDefaultShortcuts = "runic";  // rax-rename: keep
+
 /** Options of {@link createMenuBarController}. */
 export interface MenuBarControllerOptions {
   /**
@@ -451,7 +455,7 @@ export function createMenuBarController(options: MenuBarControllerOptions = {}):
     requestListeners.clear();
     if (runtime?.connected) {
       const owner = runtime;
-      if (leased) void owner.request({ kind: "menu-bar-shortcuts", route: menuBarRoute, shortcuts: "runic" }, menuBarRoute).catch(() => undefined);
+      if (leased) void owner.request({ kind: "menu-bar-shortcuts", route: menuBarRoute, shortcuts: formerDefaultShortcuts }, menuBarRoute).catch(() => undefined);
       void owner.request({ kind: "menu-bar-unwatch", route: menuBarRoute }, menuBarRoute).catch(() => undefined);
     }
   };

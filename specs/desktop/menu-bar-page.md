@@ -49,7 +49,7 @@ instead of answering waits.
   serves the route under both names, with one state and the same leases, and pushes to a
   connection under the name it watched with; a page sends one of them, `runic.menu-bar`
   through 0.24 ([Views rename window](../application/README.md#rename-window)). The
-  [shortcut lease](#shortcut-lease)'s value `"runic"` becomes `"rax"`; a host from 0.25 on
+  [shortcut lease](#shortcut-lease)'s value `"runic"` gains the spelling `"rax"`; a host from 0.25 on
   accepts both under either name of the route.
 
 ## Routes (protocol 1)
@@ -166,10 +166,10 @@ or the page's controller in a bubbling `keydown` listener that skips
 lease; a closed connection, such as a reloaded page, returns all of its leases.
 `TryExecuteMenuItemAsync` and the invoke route keep working under a lease.
 
-The rename of 0.25 renames the value that returns a lease to `"rax"`. Through 1.0.x (the
+From 0.25 the value that returns a lease is also accepted as `"rax"`. Through 1.0.x (the
 [rename window](../application/README.md#rename-window)) a host accepts `"runic"` and
 `"rax"` as the same value, under either name of the route, and refuses any other value with
 `invalid-request`, leaving the connection's leases as they were. The reply is the
 connection's state, whose `shortcuts` is `app`, `host` or `page`, so it is the same for both
-spellings. A page sends `"runic"` until the release that renames the value. Unlike the
-route's names, which 0.24 hosts already serve, a 0.24 host accepts only `"runic"`.
+spellings. A page keeps sending `"runic"` through 1.0.x: unlike the route's names, which 0.24
+hosts already serve, a 0.24 host accepts only `"runic"`. Pages send `"rax"` once the window ends.
