@@ -258,17 +258,23 @@ internal static class DoctorChecks
             checks.Add(Fail("dotnet-sdk", $"Could not read a usable .NET SDK version from '{Path.GetFileName(executable)}'.", "Run dotnet --info and install the SDK selected by global.json."));
             return;
         }
-        checks.Add(EvaluateDotNetSdk(version, project.TargetFramework, Authority.Toolchain, Authority.Id));
+        checks.Add(EvaluateDotNetSdk(version, project.BundledRuntimeVersion, project.TargetFramework, Authority.Toolchain, Authority.Id));
         if (checks[^1].Status == DoctorStatus.Failure) return;
         checks.Add(await CheckDotNetRuntimeAsync(project, executable, version, sdk, runtime, target, cancellationToken).ConfigureAwait(false));
     }
 
     /// <summary>
-    /// The dotnet-sdk decision (D059.17). An SDK older than the baseline, or one that cannot build the target framework,
-    /// fails. A certified SDK passes: the baseline, or a certified SDK of a newer major version, such as SDK 11 for a
-    /// net10.0 project. Any other SDK at or above the baseline, a newer patch or an uncertified newer major, warns.
+    /// The dotnet-sdk decision (D059.17, #1454). An SDK whose bundled runtime is older than the floor, or one that cannot
+    /// build the target framework, fails. The floor is the runtime, the security level, in every feature band: the SDK's
+    /// third number is &lt;feature band&gt;&lt;patch&gt;, so 10.0.115 (1xx) and 10.0.404 (4xx) both bundle runtime 10.0.15. An SDK
+    /// of a newer major version passes the floor. A certified SDK passes: the baseline, or a certified SDK of a newer major
+    /// version, such as SDK 11 for a net10.0 project. Any other SDK at or above the floor warns. RUNICBRIDGE033 checks the
+    /// same rule in the build and gives the same remediation.
     /// </summary>
-    internal static DoctorCheck EvaluateDotNetSdk(string version, string targetFramework, CompatibilityToolchain toolchain, string authorityId)
+    /// <param name="version">The SDK version, from <c>dotnet --version</c>.</param>
+    /// <param name="bundledRuntime">BundledNETCoreAppPackageVersion of the project's evaluation, or empty.</param>
+    internal static DoctorCheck EvaluateDotNetSdk(string version, string bundledRuntime, string targetFramework,
+        CompatibilityToolchain toolchain, string authorityId)
     {
         const string id = "dotnet-sdk";
         if (!Version.TryParse(NormalizeVersion(version), out Version? sdk))
@@ -278,15 +284,47 @@ internal static class DoctorChecks
         int? targetMajor = ParseTargetFrameworkMajor(targetFramework);
         if (targetMajor is not null && sdk.Major < targetMajor)
             return Fail(id, $".NET SDK {version} cannot build {targetFramework}.", $"Install .NET SDK {certifiedList}.");
-        if (Version.TryParse(NormalizeVersion(toolchain.DotNetSdk), out Version? baseline) && sdk < baseline)
+        Version? baseline = Version.TryParse(NormalizeVersion(toolchain.DotNetSdk), out Version? parsedBaseline) ? parsedBaseline : null;
+        Version? floor = Version.TryParse(NormalizeVersion(toolchain.DotNetRuntime), out Version? parsedFloor) ? parsedFloor : null;
+        string additional = toolchain.AdditionalDotNetSdks.Count == 0 ? "." : $", or SDK {JoinAlternatives(toolchain.AdditionalDotNetSdks)}.";
+        if (floor is not null && sdk.Major <= floor.Major)
+        {
+            string remediation = $"Install a .NET {floor.Major} SDK with runtime {toolchain.DotNetRuntime} or later: {MinimumSdks(floor, toolchain.DotNetSdk)}{additional}";
+            if (Version.TryParse(NormalizeVersion(bundledRuntime), out Version? runtime))
+            {
+                if (runtime < floor)
+                {
+                    return Fail(id, $".NET SDK {version} has runtime {bundledRuntime}, older than {toolchain.DotNetRuntime}, the oldest .NET runtime that this release supports.",
+                        remediation);
+                }
+            }
+            // Without the bundled runtime (an evaluation that did not report it), only an SDK below the certified one is
+            // known to be too old; one of a lower feature band may be at the floor.
+            else if (baseline is not null && sdk < baseline)
+            {
+                return Fail(id, $".NET SDK {version} is older than {toolchain.DotNetSdk}, and doctor could not read the .NET runtime that it bundles (BundledNETCoreAppPackageVersion).",
+                    remediation);
+            }
+        }
+        // A compatibility set without the runtime floor: the plain SDK version comparison of 0.24 and before.
+        else if (floor is null && baseline is not null && sdk < baseline)
         {
             return Fail(id, $".NET SDK {version} is older than {toolchain.DotNetSdk}, the oldest SDK this release supports.",
-                $"Install SDK {toolchain.DotNetSdk} or a newer {baseline.Major}.0 release" +
-                (toolchain.AdditionalDotNetSdks.Count == 0 ? "." : $", or SDK {JoinAlternatives(toolchain.AdditionalDotNetSdks)}."));
+                $"Install SDK {toolchain.DotNetSdk} or a newer {baseline.Major}.0 release{additional}");
         }
         if (certified.Contains(version, StringComparer.Ordinal))
             return Pass(id, $".NET SDK {version} is certified by {authorityId} and can build {targetFramework}.");
         return Warn(id, $".NET SDK {version} is compatible with {targetFramework}; certified with SDK {certifiedList}.", "No change is required.");
+    }
+
+    /// <summary>
+    /// The oldest SDKs with the floor's runtime: the 1xx band's, whose patch is the runtime's (10.0.115 bundles
+    /// 10.0.15), and the certified SDK, as "10.0.115+ or 10.0.404+".
+    /// </summary>
+    private static string MinimumSdks(Version floor, string certifiedSdk)
+    {
+        string first = $"{floor.Major}.{floor.Minor}.1{floor.Build:00}+";
+        return StringComparer.Ordinal.Equals(first, certifiedSdk + "+") ? first : $"{first} or {certifiedSdk}+";
     }
 
     /// <summary>
