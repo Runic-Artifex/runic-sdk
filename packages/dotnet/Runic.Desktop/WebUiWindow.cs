@@ -2734,8 +2734,16 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
                         // On macOS, the runtime's recursive stop/kill traversal can
                         // hang (dotnet/runtime#131944) or affect the shared process
                         // group. Chromium's children observe their parent exiting.
-                        process.Kill(entireProcessTree: !OperatingSystem.IsMacOS());
-                        await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                        KillBrowserProcess(process, entireProcessTree: !OperatingSystem.IsMacOS());
+                        try
+                        {
+                            await process.WaitForExitAsync().WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
+                        }
+                        catch (TimeoutException)
+                        {
+                            // Stopping the browser is best effort (sdk#1480): the output join and the profile's
+                            // deletion below are bounded and retried on their own.
+                        }
                     }
                 }
                 // POSIX allows deletion while a helper still has files open, and
@@ -2775,6 +2783,49 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
             {
                 _ = DeleteGeneratedProfileLaterAsync(profilePath, _runtimeOptions?.Logger);
             }
+        }
+    }
+
+    // Replaced by tests to make Process.Kill fail as Windows can (sdk#1480).
+    internal Action<Process, bool> BrowserProcessKill { get; set; } = static (process, entireProcessTree) =>
+        process.Kill(entireProcessTree);
+
+    // On Windows, Process.Kill(entireProcessTree: true) throws AggregateException (inner Win32Exception "Access is
+    // denied") when a process in the tree may not be terminated, as Chromium's sandboxed helpers, or when one exits
+    // while the tree is walked (sdk#1480). Then kill the root alone; its helpers observe it exit. A failure there is
+    // ignored too: the caller still waits for exit, joins the output and deletes the profile.
+    private void KillBrowserProcess(Process process, bool entireProcessTree)
+    {
+        try
+        {
+            BrowserProcessKill(process, entireProcessTree);
+            return;
+        }
+        catch (Exception error) when (entireProcessTree && error is AggregateException or System.ComponentModel.Win32Exception)
+        {
+            ReportBrowserKillFailed(error);
+        }
+        try
+        {
+            BrowserProcessKill(process, false);
+        }
+        catch (Exception error) when (error is System.ComponentModel.Win32Exception or InvalidOperationException or NotSupportedException)
+        {
+            ReportBrowserKillFailed(error);
+        }
+    }
+
+    private void ReportBrowserKillFailed(Exception error)
+    {
+        var message = error is AggregateException { InnerException: { } inner } ? inner.Message : error.Message;
+        var errorType = DesktopLog.ErrorType(error);
+        if (_runtimeOptions?.Logger is { } logger)
+        {
+            DesktopLog.BrowserProcessKillFailed(logger, errorType, message);
+        }
+        else
+        {
+            Debug.WriteLine($"Runic: stopping the browser's processes failed with {errorType}: {message}");
         }
     }
 

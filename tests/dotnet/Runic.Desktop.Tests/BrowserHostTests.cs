@@ -789,6 +789,67 @@ public sealed class BrowserHostTests
         }
     }
 
+    // sdk#1480: on Windows, killing the browser's process tree can throw AggregateException (Access is denied).
+    [Test]
+    public async Task ClosingBrowserWhoseTreeKillFailsKillsTheRootAndDeletesTheProfile()
+    {
+        // The tree is killed on Windows and Linux; this shell browser runs on Linux.
+        if (OperatingSystem.IsWindows() || OperatingSystem.IsMacOS()) return;
+
+        var folder = Directory.CreateTempSubdirectory("runic-desktop-kill-");
+        var window = new WebUiWindow();
+        var kills = new List<bool>();
+        window.BrowserProcessKill = (process, entireProcessTree) =>
+        {
+            lock (kills) kills.Add(entireProcessTree);
+            if (entireProcessTree)
+            {
+                throw new AggregateException("Not all processes in process tree could be terminated.",
+                    new System.ComponentModel.Win32Exception(5, "Access is denied."));
+            }
+            process.Kill();
+        };
+        try
+        {
+            var executable = Path.Combine(folder.FullName, ChromeExecutableName());
+            Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
+            await File.WriteAllTextAsync(executable, """
+                #!/bin/sh
+                for arg do
+                  case "$arg" in
+                    --gate=*) gate=${arg#*=} ;;
+                  esac
+                done
+                touch "$gate/ready"
+                while :; do sleep 0.02; done
+                """);
+            File.SetUnixFileMode(executable, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            WebUiApplication.SetBrowserFolder(folder.FullName);
+            WebUiApplication.SetConfiguration(WebUiConfiguration.ShowWaitConnection, false);
+            window.SetBrowserArguments($"--gate=\"{folder.FullName}\"");
+            using var timeout = TestTimeouts.Cancellation(TimeSpan.FromSeconds(15));
+            await window.ShowInBrowserAsync(Page("kill"), WebUiBrowser.Chrome, timeout.Token);
+            var profile = window.GeneratedProfilePath;
+            Assert.NotNull(profile);
+            var processId = checked((int)window.BrowserProcessId);
+            while (!File.Exists(Path.Combine(folder.FullName, "ready")))
+                await Task.Delay(10, timeout.Token);
+
+            await window.CloseAsync(timeout.Token);
+
+            lock (kills) Assert.Equal("tree, root", string.Join(", ", kills.Select(tree => tree ? "tree" : "root")));
+            await WaitForProcessExitAsync(processId, timeout.Token);
+            AssertProfileDeleted(window, profile);
+        }
+        finally
+        {
+            await window.DisposeAsync();
+            WebUiApplication.SetBrowserFolder(string.Empty);
+            WebUiApplication.SetConfiguration(WebUiConfiguration.ShowWaitConnection, true);
+            folder.Delete(recursive: true);
+        }
+    }
+
     [Test, RecordedRetry(RetryReason.BrowserConnect)]
     public async Task CanDisposeOwnedBrowserFromItsBindingCallback()
     {
