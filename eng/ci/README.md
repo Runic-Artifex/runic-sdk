@@ -599,7 +599,19 @@ pins SDK 10 resolves the .NET 10 SDK. So:
   package-consumer job.
 
 A `net11.0` application is covered by `tests/scaling/aot-size/Net11Fixture` in the managed job's NativeAOT size step
-(`tests/scaling/README.md`).
+(`tests/scaling/README.md`), on the libraries' `net11.0` builds, and by the `net11.0` package consumer of
+`verify-packages`.
+
+The libraries ship `net10.0` and `net11.0` builds (#1460, `eng/build/target-frameworks.props`). Every suite runs on
+`net10.0`; the managed job also runs a few suites against the `net11.0` builds, which are compiled with runtime async:
+those whose project targets `$(RunicNet11TestTargetFrameworks)` (Runic.Navigation.Tests, Runic.Assets.Tests,
+Runic.Platform.Linux.Polkit.Tests, Runic.Application.Views.Desktop.Tests and Runic.Application.Views.Translations.Tests),
+at least one of each managed group. `eng/ci/test-managed.mjs` runs each such suite once per framework with
+`--framework`, the `net11.0` run as a task of its own whose reports are `<suite>.net11.0`; this adds about 30 s to the
+job, not a second run of every suite. Another job that runs one of these suites passes `--framework net10.0` (`dotnet
+run` and `dotnet publish -r` need it for a project with two target frameworks). Runic.Application.Testing.Tests stays
+on `net10.0`: its generator tests start the Bridge generator, a `net10.0` tool, themselves and read the `net10.0`
+build's generated files.
 
 ## NuGet lock files
 

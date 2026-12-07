@@ -78,6 +78,12 @@ const viewModel = /\bAotSize\.Models\.Vm\d+(?!\w)/;
 const viewModelBridge = /\bGenerated\.Bridges\.Vm\d+Bridge(?!\w)/;
 const generatedGeneric = /Runic\.Application\.Views\.Generated\.[\w.+]*<[^\t]*\bAotSize\.Models\.Vm\d+(?!\w)/;
 
+// Runic's async state machines (#1460): the compiler-generated state machine types (`<Method>d__N`) of a Runic assembly
+// that an async method builder or state machine box is instantiated over. With runtime async, which the packages'
+// net11.0 build uses, async methods have none; async iterators and `async void` methods keep theirs.
+const stateMachineType = />d__\d+(?:<.*>)?$/;
+const asyncMachinery = /AsyncStateMachineBox|Async(?:Task|ValueTask|Void|Iterator)MethodBuilder|PoolingAsyncValueTaskMethodBuilder/;
+
 // The mstat records that an assembly owns: its code, type nodes, frozen objects (preinitialized statics and string
 // literals) and RVA field data. Blobs (metadata, stack-trace mapping, hashtables) have no owner, and
 // DeduplicatedMethods records carry node ids, not sizes.
@@ -86,12 +92,16 @@ const ownedKinds = new Set(["Methods", "Types", "FrozenObjects", "RvaFields"]);
 // The measurements of one build from its executable size and its mstat records (MstatReader: kind, size, owner, name).
 // assemblyBytes sums the owned records per owner assembly; a generic instantiation belongs to its definition's.
 export function measurement(executableBytes, records) {
-  const result = { executableBytes, viewModelTypes: 0, viewModelTypeBytes: 0, generatedGenericTypes: 0, viewModelMethodBytes: 0, viewModelBridgeMethods: 0, types: 0, assemblyBytes: {} };
+  const result = { executableBytes, viewModelTypes: 0, viewModelTypeBytes: 0, generatedGenericTypes: 0, viewModelMethodBytes: 0, viewModelBridgeMethods: 0, types: 0, runicAsyncStateMachines: 0, assemblyBytes: {} };
+  const runicStateMachines = new Set();
+  const machinery = [];
   for (const line of records.split("\n")) {
     const [kind, size, owner, name] = line.split("\t");
     if (owner && ownedKinds.has(kind)) result.assemblyBytes[owner] = (result.assemblyBytes[owner] ?? 0) + Number(size);
+    if (name && asyncMachinery.test(name)) machinery.push(name);
     if (kind === "Types") {
       result.types++;
+      if (owner?.startsWith("Runic.") && stateMachineType.test(name)) runicStateMachines.add(name);
       if (viewModel.test(name)) {
         result.viewModelTypes++;
         result.viewModelTypeBytes += Number(size);
@@ -102,6 +112,8 @@ export function measurement(executableBytes, records) {
       if (viewModelBridge.test(name)) result.viewModelBridgeMethods++;
     }
   }
+  for (const stateMachine of runicStateMachines)
+    if (machinery.some(name => name.includes(stateMachine))) result.runicAsyncStateMachines++;
   return result;
 }
 
@@ -126,6 +138,9 @@ export const metrics = {
   ...Object.fromEntries(runicAssemblies.map(assembly => [`aot/assembly/${assembly}`, { fixture: "views", value: owned(assembly) }])),
   "aot/desktop/executable-bytes": { fixture: "desktop", value: build => build.executableBytes },
   "aot/desktop-net11/executable-bytes": { fixture: "desktop-net11", value: build => build.executableBytes },
+  // Runic's async state machines in a net11.0 application, whose net11.0 package assets are compiled with runtime async
+  // (#1460): only the async iterators' remain.
+  "aot/desktop-net11/runic-async-state-machines": { fixture: "desktop-net11", value: build => build.runicAsyncStateMachines },
   ...Object.fromEntries(frameworkSentinels.map(assembly => [`aot/desktop/framework/${assembly}`, { fixture: "desktop", value: owned(assembly) }])),
   "aot/views-translations/executable-bytes": { fixture: "views-translations", value: build => build.executableBytes },
   // Framework-dependent (publish "fdd"): the files each metric counts, and their bytes are its value. The whole folder,

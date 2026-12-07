@@ -2,7 +2,7 @@
   <Import Project="../../../eng/build/application.props" />
   <PropertyGroup>
     <RunicTestTimeouts>true</RunicTestTimeouts>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>$(RunicNet11TestTargetFrameworks)</TargetFrameworks>
     <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
     <OutputType>Exe</OutputType>
     <ImplicitUsings>enable</ImplicitUsings>

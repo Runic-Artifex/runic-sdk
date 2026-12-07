@@ -48,6 +48,33 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.14"
         }
       }
+    },
+    "net11.0": {
+      "Microsoft.CodeAnalysis.PublicApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "W4kJGezNIKLzo0Ak5FAQDFvkMf2U7DtGL4THmHyRSApfKsKt5V+eX/bU0ZLKAt/uf9Bb2o1bi0YDKj/GRB/vYQ=="
+      },
+      "Microsoft.Extensions.TimeProvider.Testing": {
+        "type": "Direct",
+        "requested": "[10.10.0, 11.0.0)",
+        "resolved": "10.10.0",
+        "contentHash": "8duZdxuO3Oo8tlyQXVq1drXee6GJC9DjUU97Pq3YaIqf92jrAHsWxbbRKwvjQI48Mer3IANwUKF0elqvHeY4Rw=="
+      },
+      "runic.application.views": {
+        "type": "Project",
+        "dependencies": {
+          "Runic.Navigation": "[0.25.0, )",
+          "Runic.Platform": "[0.25.0, )"
+        }
+      },
+      "runic.navigation": {
+        "type": "Project"
+      },
+      "runic.platform": {
+        "type": "Project"
+      }
     }
   }
 }

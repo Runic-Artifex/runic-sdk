@@ -202,6 +202,15 @@ of yours:
 - Runic Translations embeds its CLDR data and, from 0.14, each catalog's locale
   data compressed. Its Hot Reload support is off in a trimmed or NativeAOT
   publish, so the reflection it uses is removed.
+- A `net11.0` application gets the `net11.0` builds of the Runic packages
+  (0.25), which are compiled with .NET 11's runtime async: the runtime suspends
+  and resumes their async methods itself, so NativeAOT compiles no state
+  machine, box or builder per async method. On Runic's Desktop size fixture
+  this makes the executable 0.41 MiB (4 %) smaller than with the `net10.0`
+  builds. Runtime async is still a preview feature of .NET 11. An application
+  can compile its own async code, including its generated Bridges, the same way
+  with `<Features>$(Features);runtime-async=on</Features>` in a `net11.0`
+  project; a `net10.0` application keeps the `net10.0` builds.
 
 Beyond that, four .NET settings make the executable smaller in exchange for
 something the application gives up. Runic sets none of them and the templates

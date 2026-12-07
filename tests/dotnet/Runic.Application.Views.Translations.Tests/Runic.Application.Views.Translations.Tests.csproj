@@ -7,7 +7,7 @@
     <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
     <OutputType>Exe</OutputType>
     <OutputType Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">Library</OutputType>
-    <TargetFramework>$(RunicApplicationDefaultTargetFramework)</TargetFramework>
+    <TargetFrameworks>$(RunicNet11TestTargetFrameworks)</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
@@ -38,6 +38,8 @@
   <ItemGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">
     <Compile Remove="*Tests.cs" />
   </ItemGroup>
-  <Import Project="../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
+  <!-- Imported in each framework's build only, as NuGet imports a package's build targets: the suite also runs on
+       net11.0 (eng/build/target-frameworks.props), and its outer build has no TargetFramework. -->
+  <Import Project="../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" Condition="'$(TargetFramework)' != ''" />
   <Import Project="../../../eng/build/application.targets" />
 </Project>

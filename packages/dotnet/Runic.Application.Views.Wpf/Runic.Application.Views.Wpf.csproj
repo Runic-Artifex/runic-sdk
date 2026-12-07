@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../../../eng/build/application.props" />
   <PropertyGroup>
-    <TargetFramework>$(RunicApplicationDefaultTargetFramework)-windows</TargetFramework>
+    <TargetFrameworks>$(RunicLibraryWindowsTargetFrameworks)</TargetFrameworks>
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <RunicTrimmable>false</RunicTrimmable>

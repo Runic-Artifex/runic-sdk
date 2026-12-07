@@ -1041,7 +1041,7 @@ jobs:
         if: matrix.shard != 'platform' && runner.os != 'Linux'
         timeout-minutes: 10
         run: >-
-          dotnet run --project tests/dotnet/Runic.Assets.Tests -c Release --
+          dotnet run --project tests/dotnet/Runic.Assets.Tests -c Release --framework net10.0 --
           --treenode-filter "/*/*/(DevelopmentDirectoryTests)|(ArchiveDirectoryTests)/*" --timeout 3m --output detailed
       # The managed job runs these cases on Linux; renames, attributes and path rules differ on Windows and macOS.
       - name: Test file transfers on Windows and macOS
@@ -1057,7 +1057,7 @@ jobs:
         if: matrix.shard != 'platform' && runner.os != 'Linux' && matrix.cswebui
         timeout-minutes: 10
         run: >-
-          dotnet run --project tests/dotnet/Runic.Application.Views.Desktop.Tests -c Release --
+          dotnet run --project tests/dotnet/Runic.Application.Views.Desktop.Tests -c Release --framework net10.0 --
           --treenode-filter "/*/*/CsWebUiBlobEndpointChecks/*" --timeout 5m --output detailed
       # The managed job runs these cases on Linux. A fixed DevTools Protocol port is reported only when the browser process
       # holds its listener, which Windows reads through GetExtendedTcpTable and macOS through lsof (CsWebUiListenerOwner).
@@ -1065,7 +1065,7 @@ jobs:
         if: matrix.shard != 'platform' && runner.os != 'Linux' && matrix.cswebui
         timeout-minutes: 10
         run: >-
-          dotnet run --project tests/dotnet/Runic.Application.Views.Desktop.Tests -c Release --
+          dotnet run --project tests/dotnet/Runic.Application.Views.Desktop.Tests -c Release --framework net10.0 --
           --treenode-filter "/*/*/CsWebUiRemoteDebuggingChecks/*" --timeout 3m --output detailed
       # The endpoint is an http.sys registration on Windows. As a standard user, it must keep every other process, of the
       # same user and of another standard user, from registering a URL under it, and must not use a port that a URL
@@ -1433,7 +1433,7 @@ jobs:
         if: matrix.shard != 'window' && runner.os == 'Linux'
         # The managed job runs the same cases under JIT; nixos/privileged-operations covers a real Polkit.
         run: |
-          dotnet publish tests/dotnet/Runic.Platform.Linux.Polkit.Tests -c Release -r ${{ matrix.rid }} --self-contained true -p:PublishAot=true -p:IlcTreatWarningsAsErrors=true -o artifacts/polkit-aot
+          dotnet publish tests/dotnet/Runic.Platform.Linux.Polkit.Tests -c Release -f net10.0 -r ${{ matrix.rid }} --self-contained true -p:PublishAot=true -p:IlcTreatWarningsAsErrors=true -o artifacts/polkit-aot
           artifacts/polkit-aot/Runic.Platform.Linux.Polkit.Tests
       - name: Exercise native window close interception on Windows and macOS
         if: matrix.shard != 'platform' && runner.os != 'Linux'
@@ -1716,7 +1716,7 @@ jobs:
           RUNIC_TEST_UNELEVATED_USER: ${{ steps.hosted-user.outputs.user }}
           RUNIC_TEST_UNELEVATED_PASSWORD: ${{ steps.hosted-user.outputs.password }}
         run: |
-          dotnet build tests/dotnet/Runic.Application.Views.Desktop.Tests -c Release
+          dotnet build tests/dotnet/Runic.Application.Views.Desktop.Tests -c Release -f net10.0
           tests=(dotnet tests/dotnet/Runic.Application.Views.Desktop.Tests/bin/Release/net10.0/Runic.Application.Views.Desktop.Tests.dll
             --treenode-filter '/*/*/(HostedApplicationTests)|(HostedElevationTests)|(HostProtocolChecks)/*' --output detailed)
           if [[ "$RUNNER_OS" == Windows ]]; then

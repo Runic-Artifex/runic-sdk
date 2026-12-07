@@ -2,26 +2,28 @@
   <Import Project="eng/build/nuget-lock.targets" />
   <Import Project="eng/build/package-dependencies.targets" />
   <Import Project="eng/build/public-api.targets" />
+  <Import Project="eng/build/runtime-async.targets" />
   <Import Project="eng/build/release-links.targets" />
   <Import Project="eng/build/test-timeouts.targets" />
   <Import Project="eng/build/flaky-tests.targets" />
   <!-- Package consumers receive these targets through buildTransitive; a
-       ProjectReference does not. Projects that reference Runic.Desktop set
+       ProjectReference does not. Like NuGet's imports, they apply to each framework's build, not to the outer build of
+       a project with several target frameworks. Projects that reference Runic.Desktop set
        RunicImportDesktopTargets (checked by eng/desktop-targets.test.mjs). -->
   <!-- Every in-repository Desktop executable references Runic.Desktop.Kestrel (checked by eng/desktop-targets.test.mjs),
        which a package consumer's props would announce, unless it is built with -p:RunicDesktopServer=Native. -->
-  <PropertyGroup Condition="'$(RunicImportDesktopTargets)' == 'true' and '$(RunicDesktopServer)' != 'Native'">
+  <PropertyGroup Condition="'$(RunicImportDesktopTargets)' == 'true' and '$(RunicDesktopServer)' != 'Native' and '$(TargetFramework)' != ''">
     <_RunicDesktopKestrelReferenced>true</_RunicDesktopKestrelReferenced>
   </PropertyGroup>
-  <Import Project="packages/dotnet/Runic.Desktop/buildTransitive/Runic.Desktop.targets" Condition="'$(RunicImportDesktopTargets)' == 'true'" />
-  <Import Project="packages/dotnet/Runic.Desktop.Kestrel/buildTransitive/Runic.Desktop.Kestrel.targets" Condition="'$(RunicImportDesktopTargets)' == 'true' and '$(RunicDesktopServer)' != 'Native'" />
+  <Import Project="packages/dotnet/Runic.Desktop/buildTransitive/Runic.Desktop.targets" Condition="'$(RunicImportDesktopTargets)' == 'true' and '$(TargetFramework)' != ''" />
+  <Import Project="packages/dotnet/Runic.Desktop.Kestrel/buildTransitive/Runic.Desktop.Kestrel.targets" Condition="'$(RunicImportDesktopTargets)' == 'true' and '$(RunicDesktopServer)' != 'Native' and '$(TargetFramework)' != ''" />
   <!-- The experimental native Desktop server (X1) for an in-repository Desktop executable built with
        -p:RunicDesktopServer=Native; package consumers get it from Runic.Desktop.NativeServer instead. -->
-  <Import Project="packages/dotnet/Runic.Desktop.NativeServer/build/Runic.Desktop.NativeServer.Repository.targets" Condition="'$(RunicImportDesktopTargets)' == 'true' and '$(RunicDesktopServer)' == 'Native'" />
+  <Import Project="packages/dotnet/Runic.Desktop.NativeServer/build/Runic.Desktop.NativeServer.Repository.targets" Condition="'$(RunicImportDesktopTargets)' == 'true' and '$(RunicDesktopServer)' == 'Native' and '$(TargetFramework)' != ''" />
   <!-- Runic.Platform's targets, which every package that depends on Runic.Platform brings a consumer, for the
        repository's executables: their RID-specific publishes leave out other operating systems' providers (FD1,
        D072.9, sdk#1151) and generate privileged actions as a consumer's do. Projects that import it themselves keep
        their own import. -->
   <Import Project="packages/dotnet/Runic.Platform/buildTransitive/Runic.Platform.targets"
-          Condition="'$(_RunicPlatformTargetsImported)' != 'true' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe')" />
+          Condition="'$(_RunicPlatformTargetsImported)' != 'true' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(TargetFramework)' != ''" />
 </Project>

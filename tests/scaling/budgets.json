@@ -313,11 +313,19 @@
     "aot/desktop-net11/executable-bytes": {
       "class": "total",
       "sizes": [0, 0],
-      "limit": 10845375,
-      "measured": [10632720, 10632720],
+      "limit": 10467567,
+      "measured": [10262320, 10262320],
       "margin": 0.02,
       "issue": "sdk#1456",
-      "note": "the whole linux-x64 executable of the Runic.Desktop host fixture on net11.0 (Net11Fixture: DesktopFixture's application, ILC 11, D088.1), K = 0; the limit is the measurement plus 2 %"
+      "note": "the whole linux-x64 executable of the Runic.Desktop host fixture on net11.0 (Net11Fixture: DesktopFixture's application, ILC 11, D088.1), K = 0; the limit is the measurement plus 2 %. 10,695,584 B on the net10.0 package assets, before the net11.0 assets compiled with runtime async (sdk#1460)"
+    },
+    "aot/desktop-net11/runic-async-state-machines": {
+      "class": "total",
+      "sizes": [0, 0],
+      "limit": 4,
+      "measured": [4, 4],
+      "issue": "sdk#1460",
+      "note": "Runic's async state machines in the net11.0 Desktop fixture, K = 0: the net11.0 package assets are compiled with runtime async, so only async iterators keep theirs (282 on the net10.0 assets)"
     },
     "aot/desktop/framework/System.Net.Http": {
       "class": "total",

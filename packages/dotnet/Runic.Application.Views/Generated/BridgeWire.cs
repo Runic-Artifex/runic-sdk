@@ -261,8 +261,10 @@ public static class BridgeWire
     }
 
     // hh:mm:ss with an optional fraction of 1 to 7 digits; the ranges are checked by the parser.
+    // The hour is 00 to 23: .NET 11's TimeOnly and DateTime parsers also read 24:00:00, as the next midnight.
     private static bool IsTimeText(ReadOnlySpan<char> text) =>
-        text.Length >= 8 && IsDigits(text[..2]) && text[2] == ':' && IsDigits(text[3..5]) && text[5] == ':' && IsDigits(text[6..8])
+        text.Length >= 8 && IsDigits(text[..2]) && (text[0] < '2' || text[0] == '2' && text[1] < '4')
+        && text[2] == ':' && IsDigits(text[3..5]) && text[5] == ':' && IsDigits(text[6..8])
         && (text.Length == 8 || text[8] == '.' && text.Length is >= 10 and <= 16 && IsDigits(text[9..]));
 
     // A date, T and a time, then nothing, Z or ±hh:mm within ±14:00 (values.md, date-time).

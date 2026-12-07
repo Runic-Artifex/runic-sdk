@@ -17,19 +17,24 @@ export const jobSuites = {
     "examples/document-tabs/Tests/DocumentTabs.Tests.csproj", "examples/hosted-windows/Counter/Tests/CounterTool.Tests.csproj",
     "examples/hosted-region/Check/Tests/CheckTool.Tests.csproj"],
 };
+// The frameworks of a suite that also runs against the libraries' net11.0 builds (#1460;
+// RunicNet11TestTargetFrameworks in eng/build/target-frameworks.props). Such a suite runs once per framework, each
+// with --framework; every other suite targets one framework and runs without it.
+export const net11TestFrameworks = ["net10.0", "net11.0"];
 export function managedTests(base = root, platform = process.platform) {
   return [...readFileSync(resolve(base, "RunicSdk.Core.slnx"), "utf8").matchAll(/<Project Path="([^"]+)"/g)]
     .map(([, path]) => path)
-    .filter(path => {
+    .map(path => ({ path, project: /Tests\.csproj$/.test(path) ? readFileSync(resolve(base, path), "utf8") : "" }))
+    .filter(({ path, project }) => {
       if (!/Tests\.csproj$/.test(path) || Object.values(jobSuites).flat().includes(path)) return false;
-      const project = readFileSync(resolve(base, path), "utf8");
       return /<OutputType>Exe<\/OutputType>/.test(project)
         && (platform === "win32" || !/<TargetFramework>[^<]*-windows<\/TargetFramework>/.test(project));
     })
-    .map(path => ({ path, group: path.includes("Runic.Navigation.") || path.startsWith("examples/wpf-navigation/") ? "navigation"
+    .map(({ path, project }) => ({ path, group: path.includes("Runic.Navigation.") || path.startsWith("examples/wpf-navigation/") ? "navigation"
       : path.includes("Runic.Application.") || path.startsWith("examples/wpf-hybrid-editor/") ? "application"
       : path.includes("Runic.Assets") ? "assets"
-      : "platform" }));
+      : "platform",
+      frameworks: /<TargetFrameworks>\$\(RunicNet11TestTargetFrameworks\)<\/TargetFrameworks>/.test(project) ? net11TestFrameworks : [] }));
 }
 
 // TUnit suites run on Microsoft.Testing.Platform (CONTRIBUTING.md). They reference TUnit.Engine, or
@@ -38,11 +43,13 @@ export function managedTests(base = root, platform = process.platform) {
 // <directory>/<suite> (artifacts/test-results/<suite>; the managed CI job passes
 // artifacts/test-results/<group> and uploads each group). MTP rejects report options
 // next to --list-tests, --help and --info, so those runs write no reports.
-export function testReportArguments(path, extra = [], base = root, directory = "artifacts/test-results") {
+// A run on another framework than the first of the suite's (net11TestFrameworks) names its reports
+// <suite>.<framework>.
+export function testReportArguments(path, extra = [], base = root, directory = "artifacts/test-results", framework = null) {
   const project = resolve(base, path);
   if (!/<PackageReference Include="TUnit(\.Engine)?"/.test(readFileSync(project, "utf8"))
     || extra.some(arg => ["--list-tests", "--help", "-h", "-?", "--info"].includes(arg))) return [];
-  const name = basename(project, ".csproj");
+  const name = `${basename(project, ".csproj")}${framework ? `.${framework}` : ""}`;
   const results = resolve(base, directory, name);
   rmSync(results, { recursive: true, force: true });
   return ["--results-directory", results, "--report-trx", "--report-trx-filename", `${name}.trx`,

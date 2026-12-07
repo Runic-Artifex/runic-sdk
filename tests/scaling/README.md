@@ -125,8 +125,13 @@ Two more fixtures share the ViewModels, each published once with K = 0 (sizes `[
   `…/System.Net.Security` with limit 0.
 - [`aot-size/TranslationsFixture`](aot-size/TranslationsFixture): the CS-WebUI fixture with Runic.Translations.Hosting
   and Runic.Application.Views.Translations registered. `aot/views-translations/executable-bytes` (2 % margin).
-- [`aot-size/Net11Fixture`](aot-size/Net11Fixture): the Desktop fixture's application targeting `net11.0` on the
-  repository's `net10.0` packages (D088.1), published with ILC 11. `aot/desktop-net11/executable-bytes` (2 % margin).
+- [`aot-size/Net11Fixture`](aot-size/Net11Fixture): the Desktop fixture's application targeting `net11.0` (D088.1),
+  published with ILC 11, on the `net11.0` builds of the libraries, which are compiled with runtime async (#1460).
+  `aot/desktop-net11/executable-bytes` (2 % margin; 10,695,584 B on the `net10.0` builds, 10,262,320 B on the
+  `net11.0` ones) and `aot/desktop-net11/runic-async-state-machines`: the compiler-generated state machines of Runic
+  assemblies that an async method builder or state machine box is instantiated over, which runtime async leaves only
+  to async iterators (282 on the `net10.0` builds, 4 on the `net11.0` ones), so a library whose `net11.0` build loses
+  runtime async fails it.
 
 `measure.mjs` also checks two things a publish must do, and fails without changing a budget. ILC's response file
 (`obj/Release/<tfm>/<rid>/native/<assembly>.ilc.rsp`) of the Desktop fixture on `net10.0` (ILC 10) and on `net11.0`

@@ -70,6 +70,60 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.14"
         }
       }
+    },
+    "net11.0": {
+      "Microsoft.CodeAnalysis.PublicApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "W4kJGezNIKLzo0Ak5FAQDFvkMf2U7DtGL4THmHyRSApfKsKt5V+eX/bU0ZLKAt/uf9Bb2o1bi0YDKj/GRB/vYQ=="
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Direct",
+        "requested": "[10.0.14, )",
+        "resolved": "10.0.14",
+        "contentHash": "QtpQzuSZVyTPCuHW058yCs9Nj0394uUkNyFHS813nOmK9UgUdBdaprJ5PPsBgsQIpxADTsTkbaMMonykem6qdw=="
+      },
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
+      },
+      "Runic.Translations": {
+        "type": "Direct",
+        "requested": "[0.16.0, )",
+        "resolved": "0.16.0",
+        "contentHash": "8SrKyjmG0rfqEGupnWudHEWbeE2cd6Ou+8pIOH6PIJr033/yVrYH30d1nIudbQN58cVMJDverzxSLrSu3SCE1w=="
+      },
+      "Runic.Translations.Build": {
+        "type": "Direct",
+        "requested": "[0.16.0, )",
+        "resolved": "0.16.0",
+        "contentHash": "mK8612bXeDAbwQ2s60VAKhHkuatE20Tn2zboqbUS5oHE6/jLT+mZ+SZLP7pqf3tGPwKD4TgQ84zv+t6lTMnfpw=="
+      },
+      "Runic.Translations.Hosting": {
+        "type": "Direct",
+        "requested": "[0.16.0, )",
+        "resolved": "0.16.0",
+        "contentHash": "HNvWutYmXMzyOyDbNDJdHl3nf9u/y5CGVnfKTOpCMKrtVg3DcqutAo4Nft4O+xAXLN2EmyZf+IKXRlJG2WZafg==",
+        "dependencies": {
+          "Runic.Translations": "[0.16.0, 0.17.0-0.0)"
+        }
+      },
+      "runic.application.views": {
+        "type": "Project",
+        "dependencies": {
+          "Runic.Navigation": "[0.25.0, )",
+          "Runic.Platform": "[0.25.0, )"
+        }
+      },
+      "runic.navigation": {
+        "type": "Project"
+      },
+      "runic.platform": {
+        "type": "Project"
+      }
     }
   }
 }

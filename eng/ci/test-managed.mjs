@@ -41,13 +41,18 @@ export function tasks(groups, { base = root, platform = process.platform, covera
   for (const group of groups) {
     const projects = managedTests(base, platform).filter(item => item.group === group);
     if (!projects.length) throw new Error(`No tests in ${group}`);
-    for (const { path } of projects) {
-      // Each group's reports go to their own directory, which the managed job uploads per group.
-      const all = reportArguments(path, [], base, `artifacts/test-results/${group}`);
-      // --no-coverage keeps the TRX report and drops the Cobertura coverage (its arguments start at --coverage).
-      const reports = coverage || !all.includes("--coverage") ? all : all.slice(0, all.indexOf("--coverage"));
-      list.push({ name: basename(path, ".csproj"), group,
-        commands: [["dotnet", ["run", "--project", resolve(base, path), "-c", configuration, "--no-build", ...(reports.length ? ["--", ...reports] : [])]]] });
+    for (const { path, frameworks = [] } of projects) {
+      // A suite with net11TestFrameworks runs once per framework (#1460); the net11.0 run is a task of its own.
+      for (const framework of frameworks.length ? frameworks : [null]) {
+        const other = framework && framework !== frameworks[0] ? framework : null;
+        // Each group's reports go to their own directory, which the managed job uploads per group.
+        const all = reportArguments(path, [], base, `artifacts/test-results/${group}`, other);
+        // --no-coverage keeps the TRX report and drops the Cobertura coverage (its arguments start at --coverage).
+        const reports = coverage || !all.includes("--coverage") ? all : all.slice(0, all.indexOf("--coverage"));
+        list.push({ name: basename(path, ".csproj"), group, framework: other,
+          commands: [["dotnet", ["run", "--project", resolve(base, path), "-c", configuration, "--no-build",
+            ...(framework ? ["--framework", framework] : []), ...(reports.length ? ["--", ...reports] : [])]]] });
+      }
     }
     if (group === "application") {
       const commands = applicationFixtureCommands(configuration, base, platform);
@@ -106,7 +111,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const started = Date.now();
   console.log(`Running ${list.length} managed test tasks of ${groups.join(", ")}, ${parallel} at once${coverage ? "" : ", without coverage"}.`);
   const results = await runAll(list, parallel, runTask, ({ task, code, output, seconds }) => {
-    const title = `${task.name} (${task.group}): ${code === 0 ? "passed" : `failed with exit code ${code}`} in ${seconds.toFixed(0)} s`;
+    const title = `${task.name}${task.framework ? ` on ${task.framework}` : ""} (${task.group}): ${code === 0 ? "passed" : `failed with exit code ${code}`} in ${seconds.toFixed(0)} s`;
     if (parallel === 1) return console.log(`\n${title}`);
     // A failed task's output stays outside a log group, so it shows without expanding anything.
     if (actions && code === 0) console.log(`::group::${title}\n${output}\n::endgroup::`);
@@ -116,7 +121,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const failed = results.filter(result => result.code !== 0);
   const wall = ((Date.now() - started) / 1000).toFixed(0);
   const longest = results.toSorted((a, b) => b.seconds - a.seconds);
-  const rows = longest.map(({ task, code, seconds }) => `| ${task.name} | ${task.group} | ${seconds.toFixed(0)} | ${code === 0 ? "passed" : `failed (${code})`} |`);
+  const rows = longest.map(({ task, code, seconds }) => `| ${task.name}${task.framework ? ` (${task.framework})` : ""} | ${task.group} | ${seconds.toFixed(0)} | ${code === 0 ? "passed" : `failed (${code})`} |`);
   console.log(`\n${results.length} tasks in ${wall} s, ${parallel} at once; the longest: `
     + longest.slice(0, 3).map(({ task, seconds }) => `${task.name} ${seconds.toFixed(0)} s`).join(", "));
   if (process.env.GITHUB_STEP_SUMMARY)

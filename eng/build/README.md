@@ -41,6 +41,33 @@ The project inventory in `shipping-projects.props` is generated from
 when that inventory changes. External dependency ranges are preserved. Explicit
 internal `PackageReference` entries must also use exact `[version]` ranges.
 
+## Target frameworks and runtime async
+
+`target-frameworks.props`, which the root `Directory.Build.props` imports, holds the target frameworks of the shipping
+libraries (#1460, D088.1): `RunicLibraryTargetFrameworks` (`net10.0;net11.0`) and, for the WPF packages and the
+Windows build of Runic.Application.Views.Desktop, `RunicLibraryWindowsTargetFrameworks` (`net10.0-windows;net11.0-windows`).
+A library sets one of them as its `TargetFrameworks`; one of the `desktop` policy sets it before importing
+`desktop.props`, which sets `TargetFramework` when no `TargetFrameworks` is set. Analyzers and source generators stay
+`netstandard2.0`; tools (BridgeCodegen, the assets packer, `dotnet-runic`, `runic-create`), tests and examples stay on
+`RunicTargetFramework` (`net10.0`), except the suites that also run on `net11.0` (`RunicNet11TestTargetFrameworks`,
+[eng/ci/README.md](../ci/README.md#net-sdks)). Runic.Desktop.NativeServer and its static packages carry no assembly
+and keep their `net10.0` dependency group, which a `net11.0` application uses.
+
+`runtime-async.targets` compiles a shipping project's `net11.0` build (any framework compatible with `net11.0`) with
+`<Features>$(Features);runtime-async=on</Features>`: .NET 11's runtime suspends and resumes its async methods, so NativeAOT
+compiles no state machine, box or builder per async method. `async void` methods and async iterators keep the
+classic transformation; in the libraries those are only the platform services' `Watch…Async` streams and the D-Bus
+signal subscriptions. `-p:RunicRuntimeAsync=false` builds without it. `aot/desktop-net11/runic-async-state-machines`
+(tests/scaling/README.md) fails when a library's `net11.0` build loses it.
+
+Both builds share one `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`, since their public API is the same; code
+for one framework only (`#if NET11_0_OR_GREATER`, such as an overload that .NET 10 lacks) stays internal. Package
+validation compares each package with the 0.24.0 baseline, which has only `net10.0` assets: a new framework is
+additive, and its compatible-framework check requires the `net11.0` assembly to have every API of the `net10.0` one.
+An item that a multi-targeted project packs is in its outer build, which globs no default items, so pack files with
+`<None Include="…" Pack="true" />`, not `Update`. A repository project that imports package targets explicitly, as a
+consumer's build would through NuGet, imports them only when `TargetFramework` is set, as NuGet does.
+
 ## Release links
 
 `release-links.targets` builds documentation links that name the release tag,

@@ -1,5 +1,6 @@
 <Project>
   <Import Project="eng/Versions.props" />
+  <Import Project="eng/build/target-frameworks.props" />
   <PropertyGroup>
     <RunicSdkRoot>$(MSBuildThisFileDirectory)</RunicSdkRoot>
     <RepositoryUrl>https://github.com/Runic-Artifex/runic-sdk</RepositoryUrl>

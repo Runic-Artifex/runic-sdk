@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../../../eng/build/application.props" />
   <PropertyGroup>
-    <TargetFramework>$(RunicApplicationDefaultTargetFramework)</TargetFramework>
+    <TargetFrameworks>$(RunicLibraryTargetFrameworks)</TargetFrameworks>
     <RunicApplicationShippingProject>true</RunicApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>Runic.Application.Views.ReactiveUI</PackageId>
