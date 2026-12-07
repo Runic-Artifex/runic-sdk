@@ -1,6 +1,3 @@
-using System.ComponentModel;
-using System.Diagnostics;
-using System.Text.Json;
 using System.Text.Json.Nodes;
 using Runic.Desktop.Internal;
 using TUnit.Core;
@@ -95,44 +92,8 @@ public sealed class InjectedScriptTokenTests
 
     private static async Task<JsonObject> RunAsync(string script, string kind)
     {
-        var directory = Directory.CreateTempSubdirectory("runic-injected-script-");
-        try
-        {
-            var scriptPath = Path.Combine(directory.FullName, "script.js");
-            var harnessPath = Path.Combine(directory.FullName, "harness.js");
-            await File.WriteAllTextAsync(scriptPath, script);
-            await File.WriteAllTextAsync(harnessPath, Harness);
-            var start = new ProcessStartInfo("node")
-            {
-                RedirectStandardOutput = true,
-                RedirectStandardError = true,
-                UseShellExecute = false,
-                WorkingDirectory = directory.FullName,
-            };
-            foreach (var argument in (string[])[harnessPath, scriptPath, kind, Token]) start.ArgumentList.Add(argument);
-            Process process;
-            try { process = Process.Start(start) ?? throw new InvalidOperationException("Node did not start."); }
-            catch (Win32Exception)
-            {
-                Skip.Test("Node.js is not installed: the injected scripts cannot run.");
-                throw;
-            }
-            using (process)
-            {
-                using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(60));
-                var output = process.StandardOutput.ReadToEndAsync(timeout.Token);
-                var error = process.StandardError.ReadToEndAsync(timeout.Token);
-                await process.WaitForExitAsync(timeout.Token);
-                Assert.True(process.ExitCode == 0, $"Node exited with {process.ExitCode}: {await error}");
-                var result = JsonNode.Parse(await output)!.AsObject();
-                Assert.True(result["control"]!.GetValue<bool>(), "The page's hooks did not see an ordinary object.");
-                return result;
-            }
-        }
-        finally
-        {
-            try { directory.Delete(recursive: true); }
-            catch (IOException) { }
-        }
+        var result = (await NodeScript.RunAsync(Harness, script, kind, Token)).AsObject();
+        Assert.True(result["control"]!.GetValue<bool>(), "The page's hooks did not see an ordinary object.");
+        return result;
     }
 }

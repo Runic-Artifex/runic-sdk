@@ -126,7 +126,12 @@ internal sealed record MenuKeyReport(int KeyCode, string Key, bool Control, bool
 
 // WebView2 has no unhandled-key event, so the page reports its keys: after the page's own listeners ran, a trusted
 // keydown that no listener cancelled and that can be a shortcut (with Ctrl, Alt or the Windows key, or a key without
-// text, such as F2 or Delete) reaches the host. The host runs only a declared, enabled item whose command can run, so
+// text, such as F2 or Delete) reaches the host. An editing key in an editable target belongs to the page and is not
+// reported (D089.21), as GTK runs a shortcut only after WebKit's handler left the key: in a text input, a textarea,
+// a contenteditable element or a design-mode document, Backspace, Delete and the arrows, Home and End, each alone or
+// with Shift, Ctrl or both, and the reserved editing shortcuts Ctrl+Z, Ctrl+Y, Ctrl+Shift+Z, Ctrl+X, Ctrl+C, Ctrl+V
+// and Ctrl+A (DesktopShortcutKeys.ReservedOther). Characters without Ctrl, Alt or the Windows key are never reported.
+// Other keys, such as Ctrl+N or F2, reach the bar from a field too. The host runs only a declared, enabled item whose command can run, so
 // a page that sends such messages itself gains nothing it could not do by pressing the key. The token keeps the page's
 // own messages out all the same: the report is a null-prototype object of primitives, so nothing the page puts on
 // Object.prototype, such as toJSON or a getter, sees it while JSON.stringify, captured before any page script, writes it.
@@ -142,10 +147,35 @@ internal static class WindowsMenuKeys
           const stringify = JSON.stringify;
           const later = globalThis.setTimeout.bind(globalThis);
           const modifiers = ["Control", "Shift", "Alt", "Meta", "AltGraph", "CapsLock", "NumLock", "ScrollLock", "OS", "Dead", "Process", "Unidentified"];
+          // The editing keys of an editable target (D089.21): these alone or with Shift, Ctrl or both, and with Ctrl the
+          // reserved editing shortcuts by virtual key (A, C, V, X, Y, Z: select all, copy, paste, cut, redo, undo;
+          // Shift only with Z, redo).
+          const textTypes = ["text", "search", "url", "tel", "email", "password", "number"];
+          const editingKeys = ["Backspace", "Delete", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"];
+          const editingShortcuts = [65, 67, 86, 88, 89, 90];
+          const editable = target => {
+            try {
+              if (target == null) return false;
+              if (target.designMode === "on" || target.ownerDocument?.designMode === "on" || target.isContentEditable === true) return true;
+              const name = target.localName;
+              if (name !== "textarea" && !(name === "input" && textTypes.includes(String(target.type).toLowerCase()))) return false;
+              return target.readOnly !== true && target.disabled !== true;
+            } catch { return false; }
+          };
+          const editing = event => {
+            if (event.altKey || event.metaKey) return false;
+            if (editingKeys.includes(event.key)) return true;
+            return event.ctrlKey === true && editingShortcuts.includes(event.keyCode) && (!event.shiftKey || event.keyCode === 90);
+          };
+          // The innermost target, inside open shadow roots too.
+          const targetOf = event => {
+            try { return event.composedPath?.()[0] ?? event.target; } catch { return event.target; }
+          };
           globalThis.addEventListener("keydown", event => {
             if (!event.isTrusted || event.isComposing || typeof event.key !== "string" || modifiers.includes(event.key)) return;
             if (event.getModifierState("AltGraph")) return;
             if (!event.ctrlKey && !event.altKey && !event.metaKey && event.key.length === 1) return;
+            if (editing(event) && editable(targetOf(event))) return;
             // After dispatch: a listener of the page may still cancel the key.
             later(() => {
               if (event.defaultPrevented) return;
