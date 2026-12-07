@@ -190,6 +190,62 @@ public sealed class ComponentAdmissionTests
         Assert.Equal(HttpStatusCode.Forbidden, after.StatusCode);
     }
 
+    // An upload whose peer stalls its body: the handler answers 408 without the rest, as BridgeBlobs does after its idle
+    // timeout, and the response and the connection end without the peer sending more. The read still in flight ends
+    // with an IOException the handler no longer awaits, which reaches no one.
+    [Test]
+    public async Task AStalledUploadEndsItsConnectionWithTheResponse()
+    {
+        await using var guest = await ComponentSurface.StartAsync();
+        var hostPage = "http://127.0.0.1:38200";
+        var handled = new TaskCompletionSource<Exception?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        using var blobs = guest.Surface.ServeBlobs(async (context, _) =>
+        {
+            try
+            {
+                var buffer = new byte[16];
+                var body = context.RequestBody;
+                var first = await body.ReadAsync(buffer);
+                using var idle = new CancellationTokenSource(TimeSpan.FromMilliseconds(300));
+                try
+                {
+                    await body.ReadAsync(buffer, idle.Token).AsTask().WaitAsync(idle.Token);
+                    throw new InvalidOperationException("The stalled body was read.");
+                }
+                catch (OperationCanceledException) when (idle.IsCancellationRequested)
+                {
+                }
+                context.StatusCode = (int)HttpStatusCode.RequestTimeout;
+                context.ContentLength = first;
+                await context.ResponseBody.WriteAsync(buffer.AsMemory(0, first));
+                handled.TrySetResult(null);
+            }
+            catch (Exception error)
+            {
+                handled.TrySetResult(error);
+                throw;
+            }
+        });
+        var launch = await guest.Surface.BeginComponentAsync(hostPage, allowSameSite: true, browser: false, CancellationToken.None);
+
+        using var client = new TcpClient();
+        await client.ConnectAsync(IPAddress.Loopback, launch.Listener.Port);
+        var stream = client.GetStream();
+        // Three of ten bytes, then nothing.
+        var upload = new Uri(launch.Listener, "_runic/upload");
+        var head = $"POST {upload.PathAndQuery} HTTP/1.1\r\nHost: {launch.Listener.Authority}\r\nOrigin: {hostPage}\r\n"
+            + "Sec-Fetch-Site: cross-site\r\nConnection: close\r\nContent-Length: 10\r\n\r\nabc";
+        await stream.WriteAsync(System.Text.Encoding.ASCII.GetBytes(head));
+
+        using var timeout = TestTimeouts.Cancellation(TimeSpan.FromSeconds(10));
+        using var response = new MemoryStream();
+        await stream.CopyToAsync(response, timeout.Token);
+        var text = System.Text.Encoding.ASCII.GetString(response.ToArray());
+        Assert.StartsWith("HTTP/1.1 408", text, StringComparison.Ordinal);
+        Assert.EndsWith("\r\n\r\nabc", text, StringComparison.Ordinal);
+        Assert.Null(await handled.Task.WaitAsync(timeout.Token));
+    }
+
     // A real engine: a Runic host page with a Content-Security-Policy that names http://127.0.0.1:* and
     // ws://127.0.0.1:*, as the security guide says, imports the guest's component from the guest's origin, built on the
     // real @runic-artifex/views `experimental` entry, and connects it with the token; the guest counts the connection.
