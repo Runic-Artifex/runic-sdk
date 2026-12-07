@@ -110,13 +110,19 @@ public sealed record DesktopPresentationPreflight(
     /// declared fallback, rejects (<see cref="DesktopDiagnosticSeverity.Error"/>) or ignores
     /// (<see cref="DesktopDiagnosticSeverity.Warning"/>). <see cref="DesktopDiagnostic.Option"/> names the option.
     /// </summary>
+    /// <remarks>
+    /// An option the preferred presentation applies and only a declared fallback ignores
+    /// (<c>window-option-unsupported</c>, <c>color-scheme-unsupported</c>) is reported with
+    /// <see cref="DesktopDiagnosticSeverity.Information"/>: nothing is misconfigured while the preferred presentation
+    /// opens.
+    /// </remarks>
     public IReadOnlyList<DesktopDiagnostic> OptionDiagnostics { get; init; } = [];
 }
 
 /// <summary>Collects every configuration check run before a Desktop window opens.</summary>
 public sealed record DesktopValidationResult(IReadOnlyList<DesktopDiagnostic> Diagnostics)
 {
-    /// <summary>Gets whether no check failed. Warnings do not make a configuration invalid.</summary>
+    /// <summary>Gets whether no check failed. Warnings and information do not make a configuration invalid.</summary>
     public bool IsValid => !Diagnostics.Any(static diagnostic => diagnostic.Severity == DesktopDiagnosticSeverity.Error);
 
     /// <summary>Gets the checks that fail the configuration.</summary>

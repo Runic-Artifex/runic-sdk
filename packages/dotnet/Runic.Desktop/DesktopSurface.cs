@@ -299,6 +299,9 @@ public sealed class DesktopSurface : IAsyncDisposable, Internal.IWindowCloseDrai
                 actualBrowser = FromCompatibilityBrowser(_engine.CurrentBrowser);
             }
             window = new DesktopWindow(this, _engine, requestedBrowser, actualBrowser, fellBack);
+            // sdk#1455: the one report of the options a fallback ignores, now that it opened.
+            if (fellBack)
+                _host.ReportFallbackOpened(chain[0], actualBrowser, _host.FallbackIgnoredOptions(configured, actualBrowser, _windowHostFactory));
             // DesktopWindowOptions.CloseDrainAsync (sdk#900): an embedded window that can refuse a close stays open while it
             // drains; any other drains after it is gone, with a warning.
             if (configured.CloseDrainAsync is { } closeDrain)

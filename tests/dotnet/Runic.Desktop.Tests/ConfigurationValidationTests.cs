@@ -308,7 +308,8 @@ public sealed class ConfigurationValidationTests
         });
         var fallbackIgnored = Assert.Single(fallback.Diagnostics, IsPosition);
         Assert.Equal("DesktopWindowOptions.X", fallbackIgnored.Option);
-        Assert.Equal(DesktopDiagnosticSeverity.Warning, fallbackIgnored.Severity);
+        // The embedded window applies the position; only the fallback ignores it (#1455).
+        Assert.Equal(DesktopDiagnosticSeverity.Information, fallbackIgnored.Severity);
         Assert.Contains("browser fallback", fallbackIgnored.Message, StringComparison.Ordinal);
 
         Assert.DoesNotContain(host.Validate(new DesktopWindowOptions { Browser = BrowserKind.Chrome, X = 10, Y = 20 }).Diagnostics,
@@ -567,6 +568,148 @@ public sealed class ConfigurationValidationTests
         {
             folder.Delete(recursive: true);
         }
+    }
+
+    // #1455: options the embedded window applies and only a declared fallback ignores.
+    private static DesktopWindowOptions EmbeddedOnlyOptions(DesktopWindowOptions options) => options with
+    {
+        Width = 860,
+        Height = 640,
+        MinimumWidth = 720,
+        MinimumHeight = 520,
+        Centered = true,
+        Resizable = false,
+        Frameless = true,
+        IconFile = "icon.png",
+    };
+
+    private static readonly string[] EmbeddedOnlyOptionNames =
+    [
+        "DesktopWindowOptions.MinimumWidth",
+        "DesktopWindowOptions.Centered",
+        "DesktopWindowOptions.Resizable",
+        "DesktopWindowOptions.Frameless",
+        "DesktopWindowOptions.IconFile",
+    ];
+
+    public static IEnumerable<Func<(string, DesktopWindowOptions)>> DeclaredBrowserFallbacks()
+    {
+        yield return () => ("EmbeddedThenBrowser", new DesktopWindowOptions
+        {
+            Browser = BrowserKind.Chrome,
+            PresentationPolicy = DesktopPresentationPolicy.EmbeddedThenBrowser,
+        });
+        yield return () => ("Fallbacks", new DesktopWindowOptions
+        {
+            Browser = BrowserKind.Embedded,
+            Fallbacks = [BrowserKind.Chrome, BrowserKind.Firefox],
+        });
+    }
+
+    [Test]
+    [DisplayName("OptionsOnlyAFallbackIgnoresAreNotWarnings(declared: $declared)")]
+    [MethodDataSource(nameof(DeclaredBrowserFallbacks))]
+    public async Task OptionsOnlyAFallbackIgnoresAreNotWarnings(string declared, DesktopWindowOptions requested)
+    {
+        _ = declared;
+        var loggers = new RecordingLoggerFactory();
+        await using var host = await DesktopHost.StartAsync(new DesktopHostOptions
+        {
+            WindowHostFactory = new OptionsReportingFactory(),
+            LoggerFactory = loggers,
+        });
+        var options = EmbeddedOnlyOptions(requested);
+
+        var validation = host.Validate(options);
+        var preflight = host.GetPresentationPreflight(options);
+
+        Assert.True(validation.IsValid);
+        Assert.Empty(validation.Warnings);
+        foreach (var option in EmbeddedOnlyOptionNames)
+        {
+            // Still reported, for tools and tests, as information about the fallback.
+            Assert.Contains(preflight.OptionDiagnostics, item => item.Option == option &&
+                item.Code == "window-option-unsupported" && item.Severity == DesktopDiagnosticSeverity.Information);
+            Assert.Contains(validation.Diagnostics, item => item.Option == option &&
+                item.Severity == DesktopDiagnosticSeverity.Information);
+        }
+        Assert.DoesNotContain(loggers.Entries, static entry => entry.Level >= LogLevel.Warning);
+        Assert.Contains(loggers.Entries, static entry =>
+            entry.Level == LogLevel.Debug && entry.EventId.Id == 3044 && entry.EventId.Name == "DesktopConfigurationFallbackOnly" &&
+            entry.Message.Contains("DesktopWindowOptions.Centered", StringComparison.Ordinal));
+    }
+
+    [Test]
+    [DisplayName("AnOpenedFallbackNamesTheOptionsItIgnoresOnce(declared: $declared)")]
+    [MethodDataSource(nameof(DeclaredBrowserFallbacks))]
+    public async Task AnOpenedFallbackNamesTheOptionsItIgnoresOnce(string declared, DesktopWindowOptions requested)
+    {
+        _ = declared;
+        if (OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        var folder = Directory.CreateTempSubdirectory("runic-desktop-fallback-options-");
+        try
+        {
+            var executable = Path.Combine(folder.FullName, OperatingSystem.IsMacOS()
+                ? "Google Chrome.app/Contents/MacOS/Google Chrome"
+                : "google-chrome");
+            Directory.CreateDirectory(Path.GetDirectoryName(executable)!);
+            await File.WriteAllTextAsync(executable, "#!/bin/sh\nexit 0\n");
+            File.SetUnixFileMode(executable, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            var loggers = new RecordingLoggerFactory();
+            await using var host = await DesktopHost.StartAsync(new DesktopHostOptions
+            {
+                BrowserFolder = folder.FullName,
+                WindowHostFactory = new OptionsReportingFactory { IsSupported = false },
+                LoggerFactory = loggers,
+                WaitForConnection = false,
+            });
+            await using var surface = await host.CreateSurfaceAsync();
+            var icon = Path.Combine(folder.FullName, "icon.png");
+            await File.WriteAllBytesAsync(icon, []);
+            await using var window = await surface.OpenWindowAsync(EmbeddedOnlyOptions(requested) with { IconFile = icon });
+
+            Assert.True(window.IsFallback);
+            Assert.Equal(BrowserKind.Chrome, window.Browser);
+            var opened = Assert.Single(loggers.Entries, static entry => entry.EventId.Id == 3045);
+            Assert.Equal("Runic.Desktop", opened.Category);
+            Assert.Equal(LogLevel.Warning, opened.Level);
+            Assert.Equal("DesktopPresentationFallbackOpened", opened.EventId.Name);
+            Assert.Equal(
+                "The window opened in Chrome instead of the embedded WebView; MinimumWidth, Centered, Resizable, Frameless and IconFile do not apply.",
+                opened.Message);
+            Assert.DoesNotContain(loggers.Entries, static entry => entry.EventId.Id == 3003);
+        }
+        finally
+        {
+            folder.Delete(recursive: true);
+        }
+    }
+
+    // #1455: an explicitly selected browser that ignores an option is still a misconfiguration.
+    [Test]
+    public async Task ARequestedBrowserThatIgnoresAnOptionStillWarns()
+    {
+        var loggers = new RecordingLoggerFactory();
+        await using var host = await DesktopHost.StartAsync(new DesktopHostOptions
+        {
+            WindowHostFactory = new OptionsReportingFactory(),
+            LoggerFactory = loggers,
+        });
+
+        var validation = host.Validate(EmbeddedOnlyOptions(new DesktopWindowOptions { Browser = BrowserKind.Chrome }));
+
+        foreach (var option in EmbeddedOnlyOptionNames)
+        {
+            var warning = Assert.Single(validation.Warnings, item => item.Option == option);
+            Assert.Equal("window-option-unsupported", warning.Code);
+            Assert.Contains(loggers.Entries, entry =>
+                entry.Level == LogLevel.Warning && entry.EventId.Id == 3003 && entry.Message.Contains(option, StringComparison.Ordinal));
+        }
+        Assert.DoesNotContain(validation.Diagnostics, static item => item.Severity == DesktopDiagnosticSeverity.Information);
     }
 
     [Test]

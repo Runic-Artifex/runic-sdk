@@ -170,6 +170,17 @@ public enum DesktopDiagnosticSeverity
 
     /// <summary>The presentation opens, but ignores or narrows part of the request.</summary>
     Warning,
+
+    /// <summary>
+    /// The first presentation applies the request; only a declared fallback
+    /// (<see cref="DesktopPresentationPolicy.EmbeddedThenBrowser"/>, <see cref="DesktopWindowOptions.Fallbacks"/>)
+    /// ignores it, should that fallback open.
+    /// </summary>
+    /// <remarks>
+    /// <see cref="DesktopHost.Validate"/> logs these at Debug. When a fallback opens, the window logs one warning that
+    /// names it and the options that do not apply there.
+    /// </remarks>
+    Information,
 }
 
 /// <summary>Reports a Desktop configuration that failed validation before a window opened.</summary>
