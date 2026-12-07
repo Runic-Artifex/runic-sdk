@@ -889,6 +889,13 @@ open the browser's DevTools Protocol endpoint on loopback
   [packer README](../tools/Runic.Assets.Packer/README.md) lists what it leaves
   out by default; exclude more with `RunicAssetsDistExclude`, and check what an
   archive contains before you ship it.
+- **Keep the lock file current.** A new application starts from the template's lock
+  file, after which its dependencies are yours to update. Applications created
+  from the 0.24.0 template resolve `cross-spawn` 7.0.x, which has published
+  advisories (GHSA-w3gc-668g-rf8f, GHSA-m6qr-m48x-3xhh, GHSA-ghv9-86vm-4v8m);
+  update it to 7.1.1 or later with your package manager (`npm update cross-spawn`,
+  `pnpm update cross-spawn` or `bun update cross-spawn`). Templates from 0.25 on
+  ship 7.1.1.
 
 ## What Runic protects, and what it does not
 
