@@ -130,7 +130,7 @@ test("--write-status keeps deviations and known failures that still fail", () =>
 });
 
 test("format names accept both spellings (D079.27)", () => {
-  assert.ok(sameFormat("runic.conformance-status/1", "rax.conformance-status/1"));
+  assert.ok(sameFormat("runic.conformance-status/1", "rax.conformance-status/1"));  // rax-rename: keep
   assert.ok(!sameFormat("rax.conformance-receipt/1", "rax.conformance-status/1"));
 });
 

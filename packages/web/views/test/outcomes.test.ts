@@ -237,7 +237,7 @@ test("the version diagnostic follows the reply's release, and both names of Runi
   assert.equal(other.length, 1);
   assert.match(other[0]!, new RegExp(`^The producer rust-producer 0\\.3\\.0 belongs to Runic release 0\\.1\\.0-other, but this page uses @runic-artifex/views ${version}\\.`));
   assert.deepEqual(await reported("rust-producer", "0.3.0", viewsVersion), []);
-  assert.deepEqual(await reported("Runic.Application.Views", "0.1.0-other", viewsVersion), []);
+  assert.deepEqual(await reported("Runic.Application.Views", "0.1.0-other", viewsVersion), []);  // rax-rename: keep
   for (const message of [...renamed, ...other]) assert.doesNotMatch(message, /\.NET/);
   // Another producer without release is not compared.
   assert.deepEqual(await reported("RunicArtifex.Application.Views.Other", "0.1.0-other"), []);

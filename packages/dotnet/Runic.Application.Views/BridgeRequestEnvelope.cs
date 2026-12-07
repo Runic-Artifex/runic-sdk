@@ -16,7 +16,7 @@ internal sealed class BridgeRequestEnvelope : IDisposable
     internal const long MaximumSafeInteger = 9_007_199_254_740_991;
     // Reserved routes belong to host services. The rename window (specs/application/README.md, "Rename window")
     // reserves the renamed prefix rax. beside today's runic., so a page of either spelling reaches a host service.
-    internal const string ReservedRoutePrefix = "runic.";
+    internal const string FormerReservedRoutePrefix = "runic.";  // rax-rename: keep
     internal const string RenamedReservedRoutePrefix = "rax.";
 
     private static readonly JsonDocumentOptions ReaderOptions = new()
@@ -341,7 +341,7 @@ internal sealed class BridgeRequestEnvelope : IDisposable
 
     // The length of the reserved prefix a route starts with, "runic." or "rax.", or 0.
     internal static int ReservedPrefixLength(string route) =>
-        route.StartsWith(ReservedRoutePrefix, StringComparison.Ordinal) ? ReservedRoutePrefix.Length
+        route.StartsWith(FormerReservedRoutePrefix, StringComparison.Ordinal) ? FormerReservedRoutePrefix.Length
             : route.StartsWith(RenamedReservedRoutePrefix, StringComparison.Ordinal) ? RenamedReservedRoutePrefix.Length
             : 0;
 
