@@ -90,6 +90,16 @@ runs:
         echo "Outside the repository, dotnet resolves the pinned SDK $pinned."
         dotnet --list-sdks
         dotnet --list-runtimes
+    # The .NET 11 SDK leaves MSBuild worker nodes and the MSBuild server running after a command. On Windows a process
+    # that keeps a file, or its working directory, in a temporary project stops the script that built it from removing
+    # it (EPERM after the native server package check and the WPF navigation example smoke had passed, #1467). CI runs
+    # each command once, so here no build process outlives its command; eng/train/gate.mjs does the same.
+    - name: No build process outlives its command (Windows)
+      if: inputs.dotnet == 'true' && runner.os == 'Windows'
+      shell: bash
+      run: |
+        echo "MSBUILDDISABLENODEREUSE=1" >> "$GITHUB_ENV"
+        echo "DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER=1" >> "$GITHUB_ENV"
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
         bun-version: 1.4.4
