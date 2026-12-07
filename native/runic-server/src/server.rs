@@ -183,6 +183,8 @@ pub(crate) enum Decision {
 }
 
 type BodySender = mpsc::Sender<Result<Bytes, io::Error>>;
+/// A request's body while it has not completed, and the signal of its completion (`Server::read`).
+type RequestBody = (Option<BodyDataStream>, watch::Receiver<()>);
 
 pub(crate) struct Inner {
     handler: Arc<dyn Handler>,
@@ -191,8 +193,9 @@ pub(crate) struct Inner {
     next_id: AtomicU64,
     pending: Mutex<HashMap<u64, oneshot::Sender<Decision>>>,
     bodies: Mutex<HashMap<u64, BodySender>>,
-    // The request bodies of requests that have not completed: None while a read holds one.
-    requests: Mutex<HashMap<u64, Option<BodyDataStream>>>,
+    // The request bodies of requests that have not completed: None while a read holds one. The receiver ends when the
+    // request completes (its RequestGuard drops), which ends a read that still waits for the peer.
+    requests: Mutex<HashMap<u64, RequestBody>>,
     pub(crate) sockets: Mutex<HashMap<u64, Arc<Socket>>>,
     // true once the server stopped: no handler call starts after stop took the write lock.
     stopped: RwLock<bool>,
@@ -413,19 +416,28 @@ impl Server {
 
     /// Reads the next chunk of request `id`'s body. [`Handler::received`] reports it with `token`, from a server
     /// thread; one read of a request is in progress at a time. Reading after the response is allowed until the request
-    /// completes.
+    /// completes; a read still waiting for the peer then ends with [`BodyRead::Failed`], so a peer that stalls its body
+    /// cannot keep the connection after its response.
     pub fn read(&self, id: u64, token: u64) -> Result<(), ServerError> {
-        let mut body = {
+        let (mut body, mut ended) = {
             let mut requests = self.inner.requests.lock().unwrap();
-            let slot = requests.get_mut(&id).ok_or(ServerError::UnknownId)?;
-            slot.take().ok_or(ServerError::InvalidArgument("a read of this request is in progress"))?
+            let (slot, ended) = requests.get_mut(&id).ok_or(ServerError::UnknownId)?;
+            let body = slot.take().ok_or(ServerError::InvalidArgument("a read of this request is in progress"))?;
+            (body, ended.clone())
         };
         let inner = self.inner.clone();
         self.inner.spawn(async move {
-            let next = body.next().await;
+            let next = tokio::select! {
+                next = body.next() => next,
+                // The sender drops when the request completes.
+                _ = ended.changed() => {
+                    inner.notify(|handler| handler.received(token, BodyRead::Failed));
+                    return;
+                }
+            };
             // The body returns to the request, unless it completed meanwhile, before the host hears of the chunk: a host
             // that starts the next read from the callback must find it there.
-            if let Some(slot) = inner.requests.lock().unwrap().get_mut(&id) {
+            if let Some((slot, _)) = inner.requests.lock().unwrap().get_mut(&id) {
                 *slot = Some(body);
             }
             match &next {
@@ -616,6 +628,8 @@ struct RequestGuard {
     inner: Arc<Inner>,
     id: u64,
     armed: bool,
+    /// Dropped with the guard: a read in progress ends (Server::read).
+    _ended: watch::Sender<()>,
 }
 
 impl RequestGuard {
@@ -708,8 +722,9 @@ async fn handle(State(inner): State<Arc<Inner>>, ConnectInfo(peer): ConnectInfo<
     let (decide, decision) = oneshot::channel();
     inner.pending.lock().unwrap().insert(id, decide);
     // The body waits for the host's reads (Server::read) until the request completes.
-    inner.requests.lock().unwrap().insert(id, Some(body.into_data_stream()));
-    let mut guard = RequestGuard { inner: inner.clone(), id, armed: true };
+    let (ended, ending) = watch::channel(());
+    inner.requests.lock().unwrap().insert(id, (Some(body.into_data_stream()), ending));
+    let mut guard = RequestGuard { inner: inner.clone(), id, armed: true, _ended: ended };
     let target = parts.uri.path_and_query().map_or("/", |target| target.as_str());
     inner.notify(|handler| {
         handler.request(&RequestHead {

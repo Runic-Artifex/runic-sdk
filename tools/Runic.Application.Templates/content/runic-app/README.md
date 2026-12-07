@@ -36,6 +36,12 @@ package versions. It works before the first restore.
 installs the frontend packages with __PACKAGE_MANAGER_NAME__, and later builds
 install them again when `package.json` or the lock file changes; set
 `RunicApplicationFrontendInstallEnabled` to `false` to install them yourself.
+<!--#if (withTranslations) -->
+Each build also runs `dotnet tool restore` before it compiles the translation
+catalog, which installs the `dotnet-runic-translations` tool of
+`.config/dotnet-tools.json` on a fresh clone; set
+`RunicApplicationToolRestoreEnabled` to `false` to restore the tools yourself.
+<!--#endif -->
 These commands build the production frontend instead of starting a development server.
 On macOS, `dotnet run` and `dotnet runic dev` start the application from a
 generated, ad-hoc signed development bundle in `obj/`, so notifications, login
@@ -532,7 +538,8 @@ to `<locale>.rmf2` and translate it. The page imports the catalog as
 [Translations Vite plugin](https://github.com/Runic-Artifex/runic-translations-sdk/tree/v0.16.0/packages/web/vite-plugin-runic-translations),
 `runicTranslations()` in `Frontend/vite.config.ts`. It compiles the catalog
 with the `dotnet-runic-translations` tool of `.config/dotnet-tools.json`
-(`dotnet tool restore` installs it), the release that generates `AppText`, so
+(`dotnet build` and `dotnet runic dev` restore it; run `dotnet tool restore`
+before the frontend's own scripts), the release that generates `AppText`, so
 the page and C# read the same catalog. Under `dotnet runic dev` the Vite
 development server compiles a message you edit, add or remove again, and the
 page shows it without a build (for now by reloading). C# reads the change,
@@ -543,7 +550,7 @@ To add a language, add it to `locales` in `runic.json`, then copy `en.rmf2`
 to `<locale>.rmf2` and translate it; the page's language list shows it after
 the next build. The page imports the catalog from `Frontend/.runic/translations`,
 which the .NET build writes with the `dotnet-runic-translations` tool of
-`.config/dotnet-tools.json` (`dotnet tool restore` installs it). The Angular
+`.config/dotnet-tools.json`, which the build restores. The Angular
 CLI runs no Vite plugins, so after you edit a message, build again
 (`dotnet build`, or restart `dotnet runic dev`) to update the page; `ng serve`
 does not reload messages.

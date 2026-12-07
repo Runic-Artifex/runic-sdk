@@ -769,7 +769,14 @@ internal static class DoctorChecks
             ExtensionInfo? info = await ReadExtensionInfoAsync(resolved, project.ProjectDirectory, runtime, cancellationToken).ConfigureAwait(false);
             string label = $"{extension.Command} ({resolved.RouteDescription})";
             string update = train is null ? string.Empty : ToolExtensions.InstallCommand(extension, train.Version, project.ProjectDirectory, update: true);
-            if (info is null)
+            if (info is null && resolved.Route == ExtensionRoute.Manifest)
+            {
+                // dotnet tool run cannot start a tool that the manifest lists until dotnet tool restore installs it
+                // (#1451). The build of a project that translates with it restores it too.
+                warnings.Add($"{label} did not start: the tool manifest lists {extension.Package}, but it is not restored");
+                remediation.Add("Run 'dotnet tool restore'.");
+            }
+            else if (info is null)
             {
                 warnings.Add($"{label} reported no version");
                 remediation.Add($"Check that '{extension.Command} --version' runs.");

@@ -188,8 +188,8 @@ uploads"):
   socket cannot hold the process's file descriptors. A failed accept, as when
   the process runs out of file descriptors, is retried after a pause (event
   2105), also when logging that event fails.
-- An upload needs the page's origin and a token that only the connection's
-  `hello` received; it is limited per upload and per window, dropped after 30
+- An upload needs the page's origin (one without `Origin` is refused) and a
+  token that only the connection's `hello` received; it is limited per upload and per window, dropped after 30
   seconds without data, and decodes only for that connection, once. An upload
   that fails, also one whose client goes away, frees its slot, its space and its
   partial file. Its bytes, media type and file name are untrusted: validate the

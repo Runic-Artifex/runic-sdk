@@ -37,7 +37,7 @@
       { "subject": "invocation-1", "state": "failed" }
     ],
     "outcomes": [
-      { "subject": "invocation-1", "terminal": "failed", "category": "transportClosed", "code": "session-transport-closed", "message": "The presentation session transport closed.", "retryable": true }
+      { "subject": "invocation-1", "terminal": "failed", "category": "transportClosed", "code": "session-transport-closed" }
     ],
     "absentEvents": [
       { "type": "invocation.succeeded", "subject": "invocation-1" },

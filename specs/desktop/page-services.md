@@ -105,7 +105,8 @@ In .NET: `installRegion` and `focusRegion` (`packages/dotnet/Runic.Desktop/Inter
 ## The page channel of an embedded host
 
 A host that carries page messages over its webview's own message channel (a script message handler, `postMessage` to
-the host, or an IPC handler), instead of over the surface's WebSocket, admits a message only when all of these hold:
+the host, or an IPC handler) admits a message only when all of these hold (for the surface's WebSocket, see
+[below](#on-the-surfaces-websocket)):
 
 1. **Top frame and origin.** The script that carries the transport is installed in the top-level document only, and
    does nothing unless that document's origin is the surface origin. The host admits a transport message only from the
@@ -126,6 +127,30 @@ message gives the page no user activation, so page code that runs on it, such as
 cannot open a window or follow a link as if the user had clicked; it has at most what is left of the user's own
 activation under the engine's rules. WebKitGTK runs a script that the host evaluates in the page
 (`webkit_web_view_evaluate_javascript`) as a user gesture, so a WebKitGTK host does not deliver messages that way.
+
+### On the surface's WebSocket
+
+A host that carries page messages over a WebSocket of its surface applies the same three rules to the socket:
+
+1. The upgrade carries exactly one `Origin` field, and it is the surface origin (in serve-only, also the serve origin,
+   [development host profile](development-host-profile.md#serve-only-and-automation-variables)). Any other upgrade is
+   refused with 403. The script that opens the socket is installed in the top-level document only, as above.
+2. The page offers a per-window secret, which only the host's script holds, as a WebSocket subprotocol, and the host
+   compares it in constant time; a host whose windows share one surface compares it with every window's secret,
+   whatever the offered length, and the match selects the window. Without a match the upgrade is refused with 403. The host selects a subprotocol that is not the secret, so the page's
+   `protocol` never shows it, and the secret never appears in a URL.
+3. One socket is one document's connection, which ends with its document or its window. A message of a socket that
+   ended is dropped.
+
+A transport may reconnect within a document, after its socket closed other than by the page's unload, the window's
+close or a refusal: each new socket is a new connection, the page's pending requests of the old one fail, and the new
+connection starts with `hello`. The wire the native hosts share for this is in
+[the native hosts' bridge wire](native-bridge-wire.md).
+
+In serve-only, one surface serves every window, so a credential-bearing bootstrap may list the secrets of every window
+the surface serves, which any document of its origin can read (as [presentation host](presentation-host.md#security-policy)
+says of same-origin surfaces), and every document that loads a window's page connects: serve-only does not enforce
+single-client admission.
 
 In .NET the Views transport uses the surface's WebSocket, whose messages the page receives outside a user gesture. The
 webview message channels carry only native services: on WebKitGTK and WKWebView in an isolated script world, which page

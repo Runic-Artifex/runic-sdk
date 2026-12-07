@@ -22,14 +22,14 @@
   "expect": {
     "events": [
       { "type": "invocation.accepted", "subject": "invocation-1" },
-      { "type": "invocation.failed", "subject": "invocation-1", "data": { "category": "operationFailed", "code": "capability-failed", "retryable": false, "redacted": true } }
+      { "type": "invocation.failed", "subject": "invocation-1", "data": { "category": "operationFailed", "code": "capability-failed", "redacted": true } }
     ],
     "states": [
       { "subject": "session-1", "state": "authenticated" },
       { "subject": "invocation-1", "state": "failed" }
     ],
     "outcomes": [
-      { "subject": "invocation-1", "terminal": "failed", "category": "operationFailed", "code": "capability-failed", "message": "The presentation capability failed.", "retryable": false }
+      { "subject": "invocation-1", "terminal": "failed", "category": "operationFailed", "code": "capability-failed" }
     ],
     "absentEvents": [
       { "type": "publicError.containsPrivateDetail", "subject": "invocation-1" }

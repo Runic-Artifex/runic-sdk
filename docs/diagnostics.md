@@ -124,6 +124,7 @@ and severities are open.
 | [`RUNICBRIDGE094`](#runicbridge094) | Error | Build targets | A prebuilt frontend was built from other Views than the build's |
 | [`RUNICBRIDGE095`](#runicbridge095) | Error | Build targets | A prebuilt frontend was built for another host |
 | [`RUNICBRIDGE096`](#runicbridge096) | Warning | Build targets | An optimized build takes a development build of a prebuilt frontend |
+| [`RUNICBRIDGE097`](#runicbridge097) | Error | Build targets | `dotnet tool restore` failed for the Runic Translations tool |
 
 ### Errors and warnings while you type
 
@@ -1395,6 +1396,23 @@ built with `NODE_ENV=production`, so it carries the development builds of
 `@runic-artifex/views` and its framework.
 
 **Fix:** write the bundle with `-c Release`. See [Building the frontend in another job](../packages/dotnet/Runic.Application.Views/README.md#building-the-frontend-in-another-job).
+
+### RUNICBRIDGE097
+
+An error from the `Runic.Application.Views` build targets (since 0.25). The
+project declares a `RunicTranslationProject`, and its nearest tool manifest
+(`.config/dotnet-tools.json` or `dotnet-tools.json`) lists
+`dotnet-runic-translations`, which `Runic.Translations.Build` and the
+Translations Vite plugin run with `dotnet tool run`. The build runs
+`dotnet tool restore` before it uses the tool, so a fresh clone builds with
+`dotnet build` alone, and that restore failed: for example, no package source
+has the manifest's version, or the machine is offline and the tool was never
+restored. The restore's output is above the error.
+
+**Fix:** run `dotnet tool restore` in the project directory to see the cause,
+fix the manifest or the package sources, and build again. Set
+`RunicApplicationToolRestoreEnabled=false` when something else restores the
+tools, such as a CI step or an offline Nix build.
 
 ## dotnet runic
 

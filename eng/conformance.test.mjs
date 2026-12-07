@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, posix, resolve, win32 } from "node:path";
 import test from "node:test";
 import { createHmac } from "node:crypto";
 import { root } from "./run.mjs";
@@ -12,10 +12,10 @@ import { Adapter, AdapterError } from "./conformance/core/adapter.ts";
 import { names, sameFormat } from "./conformance/core/names.ts";
 import { compare, formatStatus, lintStatus, statusFromReceipt } from "./conformance/core/results.ts";
 import { createDriver } from "./conformance/core/driver.ts";
-import { formatCases as coreFormatCases } from "./conformance/core/cases.ts";
+import { formatCases as coreFormatCases, slashPath } from "./conformance/core/cases.ts";
 import { formatCases, loadViewsCorpus } from "./conformance/views/corpus.ts";
 import { Messages, ScenarioFailure, expand, valueEqual } from "./conformance/views/messages.ts";
-import { anchorExists } from "./conformance/cli.ts";
+import { anchorExists, corpora } from "./conformance/cli.ts";
 import { runVector } from "./conformance/views/vectors.ts";
 import { runScenario } from "./conformance/views/scenarios.ts";
 import { loadAssetsCorpus } from "./conformance/assets/corpus.ts";
@@ -97,6 +97,19 @@ test("the lint enforces the status rules of R7 T1-13", () => {
   // A development implementation may carry known failures and TODO issues while it is on a local branch (D075.16).
   assert.deepEqual(lintStatus(status({ a: { status: "known-failure", issue: "TODO" } }, "development")), []);
   assert.match(lintStatus(status({}, "beta")).join(), /maturity/);
+});
+
+test("a corpus-level unsupported status has one reason and no cases, and expects every case unsupported or excluded (D089.13)", () => {
+  const unsupported = { ...status({}, "development"), corpus: { id: "views/4", unsupported: "no runic-host/1" } };
+  assert.deepEqual(lintStatus(unsupported), []);
+  assert.match(lintStatus({ ...unsupported, corpus: { id: "views/4", unsupported: " " } }).join(), /one reason/);
+  assert.match(lintStatus({ ...unsupported, cases: { a: { status: "pass" } } }).join(), /lists no cases/);
+  assert.deepEqual(kinds(compare(receipt({ a: "unsupported", b: "excluded", c: "pass", d: "fail" }), unsupported, ["a", "b", "c", "d"])), ["fixed c", "mismatch d"]);
+  // --write-status keeps it while nothing runs, and lists the cases once something does.
+  assert.deepEqual(statusFromReceipt(receipt({ a: "unsupported", b: "excluded" }), ["host"], "development", unsupported).corpus, unsupported.corpus);
+  const listed = statusFromReceipt(receipt({ a: "pass", b: "unsupported" }), ["host"], "development", unsupported);
+  assert.equal(listed.corpus.unsupported, undefined);
+  assert.deepEqual(Object.keys(listed.cases), ["a", "b"]);
 });
 
 test("--write-status keeps deviations and known failures that still fail", () => {
@@ -389,6 +402,28 @@ test("the driver core imports only its own files, node:* and bun", () => {
   }
 });
 
+// Case files, cases.json and receipts name paths with `/` on every platform, so a Windows run matches the committed
+// case lists and status files.
+test("slashPath names a path with / under both path.win32 and path.posix", () => {
+  assert.equal(slashPath("C:\\repo", "C:\\repo\\specs\\desktop\\conformance", win32), "specs/desktop/conformance");
+  assert.equal(slashPath("C:\\repo\\specs\\host", "C:\\repo\\specs\\host\\scenarios\\handshake\\offer.json", win32), "scenarios/handshake/offer.json");
+  assert.equal(slashPath("C:\\repo", "C:\\repo\\artifacts\\conformance\\demo.receipt.json", win32), "artifacts/conformance/demo.receipt.json");
+  assert.equal(slashPath("C:\\repo", "C:\\repo", win32), ".");
+  assert.equal(slashPath("/repo", "/repo/specs/assets/vectors/cases.json", posix), "specs/assets/vectors/cases.json");
+  assert.equal(slashPath("/repo", "/repo", posix), ".");
+});
+
+test("every corpus names its case files and sets with /, and no module builds them with node:path's relative", () => {
+  for (const [id, corpus] of Object.entries(corpora))
+    for (const c of corpus.load(resolve(root, corpus.root))) assert.ok(!c.file.includes("\\") && !c.set.includes("\\"), `${id} ${c.id}: ${c.file} ${c.set}`);
+  const dir = resolve(root, "eng/conformance");
+  for (const file of readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".ts"))) {
+    const text = readFileSync(join(dir, file), "utf8");
+    for (const [, names] of text.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']node:path["']/g))
+      assert.ok(!/\brelative\b/.test(names), `${file} imports relative from node:path; use slashPath (core/cases.ts)`);
+  }
+});
+
 test("a driver without corpus modules runs and reports that it has none", async () => {
   const dir = mkdtempSync(join(tmpdir(), "rax-conformance-empty-"));
   const log = console.log;
@@ -614,7 +649,7 @@ test("the host runner reads the offer from the relay, writes the channel line, a
 test("the presentation corpus loads its scenarios and vectors, and its case list and status files are current", () => {
   const corpus = resolve(root, "specs/desktop/conformance");
   const cases = loadPresentationCorpus(corpus);
-  assert.deepEqual(cases.map((c) => c.kind), [...Array(7).fill("scenario"), ...Array(3).fill("vector")]);
+  assert.deepEqual(cases.map((c) => c.kind), [...Array(9).fill("scenario"), ...Array(3).fill("vector")]);
   assert.equal(readFileSync(join(corpus, "cases.json"), "utf8"), coreFormatCases(names.cases, "desktop.presentation/1", cases), "run bun run conformance cases --write");
   for (const file of readdirSync(join(corpus, "status"))) {
     const status = JSON.parse(readFileSync(join(corpus, "status", file), "utf8"));
@@ -637,6 +672,20 @@ test("a presentation scenario matches events in order by type, subject and expec
   assert.match(compareObservation(expect, { events, states: { r: "cancelled" }, outcomes: [] }), /r is cancelled/);
   assert.match(compareObservation(expect, { events, states: { r: "succeeded" }, outcomes: [{ subject: "r", terminal: "failed" }] }), /does not expect/);
   assert.match(compareObservation({ ...expect, events: [], absentEvents: [{ type: "x", subject: "y" }] }, { events: [{ type: "x", subject: "y", data: { n: 1 } }], states: { r: "succeeded" }, outcomes: [] }), /after the expected|absent/);
+});
+
+test("a presentation outcome is compared by its terminal, category and code, never by the host's message or retryability (D089.8)", () => {
+  const expected = { subject: "s", terminal: "failed", category: "authenticationDenied", code: "credential-required" };
+  const expect = { events: [], states: [], outcomes: [expected] };
+  const observe = (outcome) => compareObservation(expect, { events: [], states: {}, outcomes: [outcome] });
+  assert.equal(observe({ ...expected, message: "A host's own words.", retryable: true }), null);
+  assert.equal(observe(expected), null);
+  assert.equal(compareObservation({ ...expect, outcomes: [{ ...expected, message: ".NET's words.", retryable: false }] }, { events: [], states: {}, outcomes: [{ ...expected, message: "Other words." }] }), null);
+  assert.match(observe({ ...expected, code: "credential-invalid", message: "x" }), /the outcome of s is .*credential-invalid/);
+  assert.doesNotMatch(observe({ ...expected, code: "credential-invalid", message: "x" }), /"message"/);
+  assert.match(observe({ ...expected, category: "originDenied" }), /the outcome of s/);
+  assert.match(observe({ ...expected, terminal: "cancelled" }), /the outcome of s/);
+  assert.match(compareObservation({ ...expect, outcomes: [{ ...expected, reason: "r" }] }, { events: [], states: {}, outcomes: [expected] }), /the outcome of s/);
 });
 
 test("a presentation vector of a profile the adapter does not list is excluded, and a scenario needing an unlisted feature unsupported", async () => {
