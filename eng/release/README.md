@@ -23,11 +23,12 @@ releases and their evidence remain historical records.
 2. Queue the release pull request and let its merge queue run pass: that run is the
    commit's green `main` run (D077.22). The queue moves `main` to exactly the commit it
    tested, and the release pull request assembles the release notes, so its entry runs
-   every Windows and macOS job and is never reused from the pull request run
+   every job on every Windows and macOS leg and is never reused from the pull request run
    ([eng/ci/README.md](../ci/README.md), "Merge queue"). Queue nothing else until the
    publish is dispatched, so that the release commit is still the head of `main`; there
    is no push run to wait for (it runs nothing the queue run did not). Without a passed
-   queue run with every leg (an admin merge, say), run **SDK CI** on `main` manually
+   queue run with every leg (an admin merge, say; or 0.24.0, whose queue entry planned no
+   job before #1448 was fixed), run **SDK CI** on `main` manually
    (`gh workflow run ci.yml --ref main`) or wait for the nightly run, while that commit
    is still the head of `main`.
    As soon as that run has passed, serve its packages to the editors' Windows checklist

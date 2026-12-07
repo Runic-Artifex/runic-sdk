@@ -517,9 +517,13 @@ it) plus the pull request, and runs `ci.yml` on it as a `merge_group` event. The
   `eng/Versions.props` (a version bump or the post-release baselines), a `TrainCommit` in
   `Directory.Packages.props` (a train candidate, its step 6 or its feed exit) or an
   assembled release notes file `eng/release/notes/<version>.md` (a release pull request)
-  plans every Windows and macOS leg and is never reused, because its run is the green
-  `main` run that the train gate and the release take. The base checkout's planner
-  decides that (`--diff-kind`, `release`).
+  plans every job on every Windows and macOS leg (`full: true`, whatever its files) and
+  is never reused, because its run is the green `main` run that the train gate and the
+  release take, and Publish preview takes it only when it ran every Windows and macOS
+  job (`eng/release/ci-run.mjs`). A release pull request can change only notes and
+  documentation, which alone plan no job (#1448). The base checkout's planner decides
+  that (`--diff-kind`, `release`); this checkout's planner then plans every job
+  (`eng/ci/plan.mjs`, `releaseEntry`).
 - **Reuse.** When `verify` passes on a pull request from this repository, it uploads a
   marker artifact `ci-passed-<base>-<tree>` (kept 7 days) naming its merge commit's base
   parent and tree. A squash entry on the same base has the same tree, so it tests identical

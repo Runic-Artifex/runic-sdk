@@ -411,7 +411,7 @@ steps are in order; the coordinator owns them.
    with `TrainCommit=` the frozen Translations `main` commit from step 1; the adaptations to the break; the lock
    files written with the feed. Its CI uses the train feed and uploads the `train-feed` artifact. Merge it.
 4. **A green runic-sdk `main` run that includes it: its merge queue run** (D077.22). The candidate changes a
-   `TrainCommit`, so its queue entry runs every Windows and macOS leg and is never reused from its pull request run
+   `TrainCommit`, so its queue entry runs every job on every Windows and macOS leg and is never reused from its pull request run
    ([eng/ci/README.md](../ci/README.md), "Merge queue"). When the queue merges it, that run is the green `main` run;
    nothing waits for a push run, and the queue need not stop. Only when no queue run of it passed (an admin merge)
    dispatch `ci.yml` on `main` once (`gh workflow run ci.yml -R Runic-Artifex/runic-sdk --ref main`) and let it

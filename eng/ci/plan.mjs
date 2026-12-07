@@ -623,7 +623,7 @@ export const reusedPlan = url => ({
 // - `release`: why a merge queue entry is a release or train step (D077.22), or null. An entry that changes
 //   eng/Versions.props (a version bump or the post-release baselines), a TrainCommit in Directory.Packages.props (a
 //   train candidate, its step 6 or its feed exit) or an assembled release notes file eng/release/notes/<version>.md (a
-//   release pull request) is never reused from its pull request run and runs every Windows and macOS leg, because its
+//   release pull request) is never reused from its pull request run and runs every job on every Windows and macOS leg (releaseEntry), because its
 //   queue run stands for the green main run that the train gate and the release take (eng/release/ci-run.mjs).
 // - `versionOnly`: the diff changes nothing but versions (E2). Every changed file is one of:
 //   - a release notes file (eng/release/notes/**);
@@ -869,6 +869,12 @@ export const everyLinuxJob = input => ({ ...input, full: true, components: Objec
 // plan, and of every job a workflow, action, script or definition edit plans (`jobs`).
 export const allPlatforms = (input, reason) => ({ ...input, ...everyPlatform(reason),
   ...input.jobs ? { jobs: Object.fromEntries(Object.entries(input.jobs).map(([name, entry]) => [name, { ...entry, ...everyPlatform(reason) }])) } : {} });
+// A release or train merge queue entry (diffKind's `release`, D077.22) runs every job on every leg, whatever its files:
+// its run stands for the green main run that Publish preview and the train gate take, and they need every Windows and
+// macOS job (eng/release/ci-run.mjs, releaseJobs). A release pull request's diff can be only notes and documentation
+// (0.24.0, #1448), which alone plans no job.
+export const releaseStep = "a release or train step";
+export const releaseEntry = (input, reason) => allPlatforms(everyLinuxJob(unscoped(input)), reason);
 
 export function outputs(result) {
   return [
@@ -909,7 +915,8 @@ export function parseCovered(text) {
 // CI runs `--affected` with the base branch's planner on the pull request's (or push's)
 // NUL-separated changed files (stdin), then `--plan <result>` with this checkout to
 // enumerate suites and legs; `--all-linux` (pushes) plans every Linux job and
-// `--all-platforms <reason>` every leg. `--diff-kind` (the base branch's planner, `git diff -U0` on stdin) prints
+// `--all-platforms <reason>` every leg (and, for a reason starting "a release or train step", every job: releaseEntry).
+// `--diff-kind` (the base branch's planner, `git diff -U0` on stdin) prints
 // diffKind's JSON; `--version-only` plans a version-only pull request. `--covered <json>` (a push to main, from
 // eng/ci/covered.mjs) plans what the push's diff needs and keeps only what the merge queue run it names skipped; an
 // unusable value plans every Linux job instead. `--all <reason>` plans everything, as do no
@@ -936,11 +943,14 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     let input = mode === "--plan" ? parseAffected(rest[0] ?? "")
       : mode === "--files" ? affected(files, revision ? revisionContext(revision, option("--head") ?? null) : null) : null;
     const push = rest.includes("--all-linux") || option("--covered") !== undefined;
-    const release = option("--all-platforms")?.startsWith("a release or train step");
-    if (input && (push || release)) input = unscoped(input);
-    if (input && (rest.includes("--all-linux") || (option("--covered") !== undefined && !covered))) input = everyLinuxJob(input);
-    if (input && rest.includes("--version-only")) input = versionOnly(input);
-    if (input && option("--all-platforms") !== undefined) input = allPlatforms(input, option("--all-platforms") || "requested");
+    const release = option("--all-platforms")?.startsWith(releaseStep);
+    if (input && release) input = releaseEntry(input, option("--all-platforms"));
+    else if (input) {
+      if (push) input = unscoped(input);
+      if (rest.includes("--all-linux") || (option("--covered") !== undefined && !covered)) input = everyLinuxJob(input);
+      if (rest.includes("--version-only")) input = versionOnly(input);
+      if (option("--all-platforms") !== undefined) input = allPlatforms(input, option("--all-platforms") || "requested");
+    }
     let result = input ? planFor(input)
       : planFor(allPlatforms(affected(null), mode === "--all" ? rest[0] || "requested" : mode === "--plan" ? "the base planner gave no usable result" : "no diff to plan from"));
     if (covered) {
