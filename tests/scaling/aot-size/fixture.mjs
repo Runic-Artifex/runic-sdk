@@ -5,8 +5,11 @@
 //   - settable members (checked properties): a number, a text member, a flag, a fraction, an enum and a record;
 //   - read-only members: a number and a text member;
 //   - a keyed collection, an observed sub-object, a view request and a view question;
-//   - a synchronous command, an asynchronous one and an asynchronous one with an input and a result.
-// Row, Detail, FocusRow, Priority and Address are shared (Fixture/Shared.cs). Each ViewModel has a window type, which the generated
+//   - a synchronous command, an asynchronous one and an asynchronous one with an input and a result;
+//   - since #1458, a content slot (Child) typed by IFixturePage, which every fixture ViewModel implements, so each of the
+//     K + 1 slots admits every other ViewModel: a slot whose generated code grew with the ViewModels it admits makes
+//     the Bridges grow as K², which the O(n) entries fail.
+// Row, Detail, FocusRow, Priority, Address, IFixturePage and the Leaf page are shared (Fixture/Shared.cs). Each ViewModel has a window type, which the generated
 // composition needs, but the application opens only the shell's. The shell has the same shape, so that the Bridge
 // runtime code each member kind needs is already in the build with K = 0, and the bytes above that build are the
 // ViewModels' own.
@@ -14,7 +17,7 @@ export const viewModelName = index => `Vm${index}`;
 
 export function viewModelsSource(count) {
   const models = ["Shell", ...Array.from({ length: count }, (_, index) => viewModelName(index))].map(name => {
-    return `public sealed partial class ${name} : ObservableObject
+    return `public sealed partial class ${name} : ObservableObject, IFixturePage
 {
     [ObservableProperty] private int step = 1;
     [ObservableProperty] private string title = "";
@@ -35,6 +38,8 @@ export function viewModelsSource(count) {
     public ViewRequest<FocusRow> Focus { get; } = new();
 
     public ViewQuestion<string, bool> Confirm { get; } = new();
+
+    public IFixturePage? Child { get; private set; }
 
     [RelayCommand]
     private void Increment()

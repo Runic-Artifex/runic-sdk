@@ -157,6 +157,16 @@ internal sealed class DomainFailureCodegenTests
             foreach (var (helper, file) in new[] { ("RunicBridgeTable", "RunicShared.Tables.Bridge.g.cs"), ("RunicToolkitCommands", "RunicShared.Toolkit.Bridge.g.cs"), ("RunicBridgeCommands", "RunicShared.Commands.Bridge.g.cs") })
                 if (bridgeText.Contains(helper, StringComparison.Ordinal))
                     outputs = [.. outputs, (file, Path.Combine(Path.GetDirectoryName(bridgeFiles[0])!, file))];
+            // The content slots' lookup (runic-sdk#1458), without the table's entries: they are every presented
+            // ViewModel of the test assembly, so an unrelated fixture would change them.
+            if (bridgeText.Contains("RunicBridgeContentSlot", StringComparison.Ordinal))
+            {
+                const string Presentations = "RunicShared.Presentations.Bridge.g.cs";
+                var lookup = Path.Combine(project, "obj", $"{set}-presentations.txt");
+                File.WriteAllLines(lookup, File.ReadAllLines(Path.Combine(Path.GetDirectoryName(bridgeFiles[0])!, Presentations))
+                    .Where(line => !line.StartsWith("        new(typeof(", StringComparison.Ordinal)));
+                outputs = [.. outputs, (Presentations, lookup)];
+            }
         }
         foreach (var (golden, actualPath) in outputs)
         {

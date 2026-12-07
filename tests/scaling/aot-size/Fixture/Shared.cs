@@ -1,4 +1,6 @@
+using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
+using Runic.Application.Views;
 
 namespace AotSize.Models;
 
@@ -21,3 +23,15 @@ public enum Priority { Low, Normal, High }
 
 // The settable record member, whose fields the page writes one by one (field paths).
 public sealed record Address(string Street, string City, int Zip);
+
+// The content of each fixture ViewModel's Child slot (#1458): the shell and every fixture ViewModel implement it, so
+// every slot admits all the others.
+public interface IFixturePage : INotifyPropertyChanged;
+
+// A page that every slot admits at every K, so that the shell's slot has content at K = 0 too.
+public sealed partial class Leaf : ObservableObject, IFixturePage
+{
+    [ObservableProperty] private string label = "";
+}
+
+public sealed partial class LeafView : RunicView<Leaf>;
