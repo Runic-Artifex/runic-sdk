@@ -14,8 +14,11 @@ internal static class BridgeSupportFiles
     /// <summary>Commands whose runtime helper returns a task to await and encode (<c>RunicBridgeCommands</c>).</summary>
     internal const string Commands = "RunicShared.Commands.Bridge.g.cs";
 
+    /// <summary>The content slots' presentations (<c>RunicBridgePresentations</c>, runic-sdk#1458).</summary>
+    internal const string Presentations = BridgePresentationTable.FileName;
+
     /// <summary>Every support file, which the stale-output cleanup keeps for <see cref="WriteAll"/> to decide on.</summary>
-    internal static readonly string[] All = [Commands, Tables, Toolkit];
+    internal static readonly string[] All = [Commands, Presentations, Tables, Toolkit];
 
     private static readonly SortedDictionary<string, string> Used = new(StringComparer.Ordinal);
 

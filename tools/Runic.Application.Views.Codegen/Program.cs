@@ -254,6 +254,7 @@ try
             }
         }
         // The Bridges generated so far, as before, even when another ViewModel failed.
+        BridgePresentationTable.Flush(InheritanceDepth);
         BridgeSharedCodecs.WriteAll(positional[2]);
         if (Diagnostics.HasErrors) return;
         SharedClients.Check(sharedClients);
@@ -808,6 +809,7 @@ static ViewPlan PlanView(Type model, string shortName, (Type Model, string Name)
     // Region collections (region-collections/1): a [RunicRegionCollection] NavigationSelection presented with every
     // region's key and content, and the selected index.
     var regionCollections = new Dictionary<PropertyInfo, (Type Model, string Name)[]>();
+    var contentTypes = new Dictionary<PropertyInfo, Type>();
     var valueProperties = new Dictionary<PropertyInfo, BridgeTypeGraph>();
     // RunicQueryCollection<TRow, TKey> members (query-collections/1): the graph of their rows, as a list of TRow, and the key.
     var queryCollections = new Dictionary<PropertyInfo, (BridgeTypeGraph Rows, Type Key)>();
@@ -836,6 +838,7 @@ static ViewPlan PlanView(Type model, string shortName, (Type Model, string Name)
                 throw new BridgeDiagnosticException(BridgeDiagnosticCodes.RegionCollection,
                     $"{model.Name}.{property.Name}: no ViewModel with a registered View is a {collectionContent.Name}, so the region collection can present nothing.", property);
             regionCollections.Add(property, collectionModels);
+            contentTypes.Add(property, collectionContent);
             continue;
         }
         if (BridgeContractShape.QueryCollectionArguments(property.PropertyType) is { } query)
@@ -859,6 +862,7 @@ static ViewPlan PlanView(Type model, string shortName, (Type Model, string Name)
                 throw new BridgeDiagnosticException(BridgeDiagnosticCodes.State,
                     $"{model.Name}.{property.Name}: no ViewModel with a registered View is a {regionContent.Name}, so the NavigationRegion slot can present nothing.", property);
             contentProperties.Add(property, regionModels);
+            contentTypes.Add(property, regionContent);
             regionSlots.Add(property);
             continue;
         }
@@ -886,6 +890,7 @@ static ViewPlan PlanView(Type model, string shortName, (Type Model, string Name)
                 throw new BridgeDiagnosticException(BridgeDiagnosticCodes.State,
                     $"{model.Name}.{property.Name}: ViewModel content must be set by .NET, not the web view.", property);
             contentProperties.Add(property, contentModels);
+            contentTypes.Add(property, property.PropertyType);
             continue;
         }
         if (property.PropertyType.IsGenericType
@@ -903,6 +908,7 @@ static ViewPlan PlanView(Type model, string shortName, (Type Model, string Name)
                     throw new BridgeDiagnosticException(BridgeDiagnosticCodes.State,
                         $"{model.Name}.{property.Name}: ViewModel collections must be set by .NET, not the web view.", property);
                 contentCollections.Add(property, itemModels);
+                contentTypes.Add(property, itemType);
                 continue;
             }
             if (itemType == typeof(object) || typeof(INotifyPropertyChanged).IsAssignableFrom(itemType) &&
@@ -1148,6 +1154,7 @@ static ViewPlan PlanView(Type model, string shortName, (Type Model, string Name)
         SelectionSlots = selectionSlots,
         RegionCollections = regionCollections,
         ContentBindings = contentBindings,
+        ContentTypes = contentTypes,
         ValueProperties = valueProperties,
         QueryCollections = queryCollections,
         IncrementalCollections = incrementalCollections,
@@ -1192,6 +1199,7 @@ static bool EmitView(ViewPlan view, string csharpPath)
     var selectionSlots = view.SelectionSlots;
     var regionCollections = view.RegionCollections;
     var contentBindings = view.ContentBindings;
+    var contentTypes = view.ContentTypes;
     var valueProperties = view.ValueProperties;
     var queryCollections = view.QueryCollections;
     var incrementalCollections = view.IncrementalCollections;
@@ -1414,57 +1422,59 @@ static bool EmitView(ViewPlan view, string csharpPath)
     // The state members of development-only properties and commands, by wire name.
     var developmentOnlyState = new HashSet<string>(properties.Where(DevelopmentOnly)
         .SelectMany(property => new[] { WireName(property), WireName(property) + "Errors" }), StringComparer.Ordinal);
+    // runic-sdk#1458: a content binding names its slot (a RunicBridgeContentSlot field of the Bridge) and looks the
+    // presented ViewModel up in the application's presentations (BridgePresentationTable), so its code does not grow with
+    // the ViewModels its type admits. The View contract of each one is still checked here.
+    var slotFields = new List<string>();
+    string ContentSlot(PropertyInfo property, (Type Model, string Name)[] pageModels)
+    {
+        var contract = ContractFor(property);
+        var contractArgument = contract is null ? "" : $", contract: \"{contract}\"";
+        foreach (var (pageModel, pageName) in pageModels)
+        {
+            var pageType = $"global::{pageModel.FullName}";
+            var bridgeType = BridgeTypeName(pageModel, pageName);
+            Type? selectedView = null;
+            if (viewTypes is not null && viewTypes.TryGetValue(pageModel, out var variants))
+            {
+                selectedView = variants.FirstOrDefault(view => ContractFor(view) == contract);
+                if (selectedView is null)
+                    throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
+                        $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract ?? "default"}'.", property);
+            }
+            else if (contract is not null)
+                throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
+                        $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract}'.", property);
+            // The type test, not a cast, as the switch case had: NativeAOT folds it to false for a ViewModel that the
+            // application never allocates and then leaves out the presentation, the View and the Bridge.
+            BridgePresentationTable.Add(pageModel, contract, PageKind(pageName, contract), $"current is {pageType} page ? " + (selectedView is not null
+                ? $"content.AttachPresentation<global::{selectedView.FullName}, {pageType}>(page, route, (presentationTransport, presentationModel, presentationRoute) => {ConstructBridge(pageModel, $"new {bridgeType}(presentationTransport, presentationModel, presentationRoute, content)")}{contractArgument})"
+                : ConstructBridge(pageModel, $"new {bridgeType}(transport, page, route, content)"))
+                + " : throw new global::System.InvalidCastException()");
+        }
+        var name = property.Name + "Slot";
+        slotFields.Add(BridgePresentationTable.SlotField(name, fullType, contentTypes[property], contract));
+        return name;
+    }
     foreach (var property in properties)
     {
         var jsonName = WireName(property);
         if (contentProperties.TryGetValue(property, out var pageModels))
         {
+            var slotName = ContentSlot(property, pageModels);
+            var access = ContentAccess(property);
             var writer = new StringBuilder();
-            writer.AppendLine($"if ({ContentAccess(property)} is null) {{ content.Clear(vm, \"{property.Name}\"); writer.WriteNullValue(); }}");
-            writer.AppendLine("else");
-            writer.AppendLine("{");
-            writer.AppendLine($"    switch ({ContentAccess(property)})");
-            writer.AppendLine("    {");
-            foreach (var (pageModel, pageName) in pageModels)
-            {
-                var pageType = $"global::{pageModel.FullName}";
-                var bridgeType = BridgeTypeName(pageModel, pageName);
-                Type? selectedView = null;
-                var contract = ContractFor(property);
-                if (viewTypes is not null && viewTypes.TryGetValue(pageModel, out var variants))
-                {
-                    selectedView = variants.FirstOrDefault(view => ContractFor(view) == contract);
-                    if (selectedView is null)
-                        throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                            $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract ?? "default"}'.", property);
-                }
-                else if (contract is not null)
-                    throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                            $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract}'.", property);
-                var pageKind = PageKind(pageName, contract);
-                var contractArgument = contract is null ? "" : $", contract: \"{contract}\"";
-                writer.AppendLine($"        case {pageType} page:");
-                writer.AppendLine("        {");
-                if (selectedView is not null)
-                    writer.AppendLine($"            var reference = content.Present(vm, \"{property.Name}\", \"{pageKind}\", page, (transport, current, route) => content.AttachPresentation<global::{selectedView.FullName}, {pageType}>(current, route, (presentationTransport, presentationModel, presentationRoute) => {ConstructBridge(pageModel, $"new {bridgeType}(presentationTransport, presentationModel, presentationRoute, content)")}{contractArgument}));");
-                else
-                    writer.AppendLine($"            var reference = content.Present(vm, \"{property.Name}\", \"{pageKind}\", page, (transport, current, route) => {ConstructBridge(pageModel, $"new {bridgeType}(transport, current, route, content)")});");
-                writer.AppendLine("            writer.WriteStartObject();");
-                writer.AppendLine("            writer.WriteString(\"kind\", reference.Kind);");
-                writer.AppendLine("            writer.WriteString(\"id\", reference.Id);");
-                writer.AppendLine("            writer.WriteEndObject();");
-                writer.AppendLine("            break;");
-                writer.AppendLine("        }");
-            }
-            writer.AppendLine($"        default: {{ var unregistered = {ContentAccess(property)}!; throw new global::System.NotSupportedException({UnregisteredContentMessage(model, property, regionSlots.Contains(property))}); }}");
-            writer.AppendLine("    }");
-            writer.AppendLine("}");
+            writer.AppendLine($"if ({access} is null) {{ content.Clear(vm, \"{property.Name}\"); writer.WriteNullValue(); }}");
+            writer.AppendLine($"else if ({slotName}.Find({access}!) is {{ }} presentation)");
+            writer.AppendLine($"    RunicBridgePresentation.Write(writer, presentation.Present(content, vm, \"{property.Name}\", {access}!));");
+            writer.AppendLine($"else {{ var unregistered = {access}!; throw new global::System.NotSupportedException({UnregisteredContentMessage(model, property, regionSlots.Contains(property))}); }}");
             stateMembers.Add((jsonName, writer.ToString()));
         }
         else if (regionCollections.TryGetValue(property, out var regionModels))
         {
             // {regions: [{key, content}], selected}: each region's Current is presented like an item of a content
             // collection, so content shown by no region any more is pruned.
+            var slotName = ContentSlot(property, regionModels);
             var writer = new StringBuilder();
             writer.AppendLine("var active = new global::System.Collections.Generic.HashSet<string>(global::System.StringComparer.Ordinal);");
             writer.AppendLine($"var selection = vm.{property.Name};");
@@ -1475,43 +1485,14 @@ static bool EmitView(ViewPlan view, string csharpPath)
             writer.AppendLine("    writer.WriteStartObject();");
             writer.AppendLine("    writer.WriteString(\"key\", global::Runic.Application.Views.Generated.BridgeRegionCollections.Key(region));");
             writer.AppendLine("    writer.WritePropertyName(\"content\");");
-            writer.AppendLine("    switch (region.Current)");
+            writer.AppendLine("    if (region.Current is null) writer.WriteNullValue();");
+            writer.AppendLine($"    else if ({slotName}.Find(region.Current) is {{ }} presentation)");
             writer.AppendLine("    {");
-            writer.AppendLine("        case null: writer.WriteNullValue(); break;");
-            foreach (var (pageModel, pageName) in regionModels)
-            {
-                var pageType = $"global::{pageModel.FullName}";
-                var bridgeType = BridgeTypeName(pageModel, pageName);
-                var contract = ContractFor(property);
-                Type? selectedView = null;
-                if (viewTypes is not null && viewTypes.TryGetValue(pageModel, out var variants))
-                {
-                    selectedView = variants.FirstOrDefault(view => ContractFor(view) == contract);
-                    if (selectedView is null)
-                        throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                            $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract ?? "default"}'.", property);
-                }
-                else if (contract is not null)
-                    throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                            $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract}'.", property);
-                var pageKind = PageKind(pageName, contract);
-                var contractArgument = contract is null ? "" : $", contract: \"{contract}\"";
-                writer.AppendLine($"        case {pageType} page:");
-                writer.AppendLine("        {");
-                if (selectedView is not null)
-                    writer.AppendLine($"            var reference = content.PresentItem(vm, \"{property.Name}\", \"{pageKind}\", page, (transport, current, route) => content.AttachPresentation<global::{selectedView.FullName}, {pageType}>(current, route, (presentationTransport, presentationModel, presentationRoute) => {ConstructBridge(pageModel, $"new {bridgeType}(presentationTransport, presentationModel, presentationRoute, content)")}{contractArgument}));");
-                else
-                    writer.AppendLine($"            var reference = content.PresentItem(vm, \"{property.Name}\", \"{pageKind}\", page, (transport, current, route) => {ConstructBridge(pageModel, $"new {bridgeType}(transport, current, route, content)")});");
-                writer.AppendLine("            active.Add(reference.Id);");
-                writer.AppendLine("            writer.WriteStartObject();");
-                writer.AppendLine("            writer.WriteString(\"kind\", reference.Kind);");
-                writer.AppendLine("            writer.WriteString(\"id\", reference.Id);");
-                writer.AppendLine("            writer.WriteEndObject();");
-                writer.AppendLine("            break;");
-                writer.AppendLine("        }");
-            }
-            writer.AppendLine($"        default: {{ var unregistered = region.Current!; throw new global::System.NotSupportedException({UnregisteredContentMessage(model, property, true)}); }}");
+            writer.AppendLine($"        var reference = presentation.PresentItem(content, vm, \"{property.Name}\", region.Current);");
+            writer.AppendLine("        active.Add(reference.Id);");
+            writer.AppendLine("        RunicBridgePresentation.Write(writer, reference);");
             writer.AppendLine("    }");
+            writer.AppendLine($"    else {{ var unregistered = region.Current!; throw new global::System.NotSupportedException({UnregisteredContentMessage(model, property, true)}); }}");
             writer.AppendLine("    writer.WriteEndObject();");
             writer.AppendLine("}");
             writer.AppendLine("writer.WriteEndArray();");
@@ -1523,6 +1504,7 @@ static bool EmitView(ViewPlan view, string csharpPath)
         }
         else if (contentCollections.TryGetValue(property, out var collectionModels))
         {
+            var slotName = ContentSlot(property, collectionModels);
             var writer = new StringBuilder();
             writer.AppendLine("var active = new global::System.Collections.Generic.HashSet<string>(global::System.StringComparer.Ordinal);");
             writer.AppendLine($"if (vm.{property.Name} is null) {{ content.PruneCollection(vm, \"{property.Name}\", active); writer.WriteNullValue(); return; }}");
@@ -1530,42 +1512,13 @@ static bool EmitView(ViewPlan view, string csharpPath)
             writer.AppendLine($"foreach (var item in vm.{property.Name})");
             writer.AppendLine("{");
             writer.AppendLine("    if (item is null) { writer.WriteNullValue(); continue; }");
-            writer.AppendLine("    switch (item)");
+            writer.AppendLine($"    if ({slotName}.Find(item) is {{ }} presentation)");
             writer.AppendLine("    {");
-            foreach (var (pageModel, pageName) in collectionModels)
-            {
-                var pageType = $"global::{pageModel.FullName}";
-                var bridgeType = BridgeTypeName(pageModel, pageName);
-                var contract = ContractFor(property);
-                Type? selectedView = null;
-                if (viewTypes is not null && viewTypes.TryGetValue(pageModel, out var variants))
-                {
-                    selectedView = variants.SingleOrDefault(view => ContractFor(view) == contract);
-                    if (selectedView is null)
-                        throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                            $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract ?? "default"}'.", property);
-                }
-                else if (contract is not null)
-                    throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                            $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract}'.", property);
-                var pageKind = PageKind(pageName, contract);
-                var contractArgument = contract is null ? "" : $", contract: \"{contract}\"";
-                writer.AppendLine($"        case {pageType} page:");
-                writer.AppendLine("        {");
-                if (selectedView is not null)
-                    writer.AppendLine($"            var reference = content.PresentItem(vm, \"{property.Name}\", \"{pageKind}\", page, (transport, current, route) => content.AttachPresentation<global::{selectedView.FullName}, {pageType}>(current, route, (presentationTransport, presentationModel, presentationRoute) => {ConstructBridge(pageModel, $"new {bridgeType}(presentationTransport, presentationModel, presentationRoute, content)")}{contractArgument}));");
-                else
-                    writer.AppendLine($"            var reference = content.PresentItem(vm, \"{property.Name}\", \"{pageKind}\", page, (transport, current, route) => {ConstructBridge(pageModel, $"new {bridgeType}(transport, current, route, content)")});");
-                writer.AppendLine("            active.Add(reference.Id);");
-                writer.AppendLine("            writer.WriteStartObject();");
-                writer.AppendLine("            writer.WriteString(\"kind\", reference.Kind);");
-                writer.AppendLine("            writer.WriteString(\"id\", reference.Id);");
-                writer.AppendLine("            writer.WriteEndObject();");
-                writer.AppendLine("            break;");
-                writer.AppendLine("        }");
-            }
-            writer.AppendLine($"        default: {{ var unregistered = item!; throw new global::System.NotSupportedException({UnregisteredContentMessage(model, property, false)}); }}");
+            writer.AppendLine($"        var reference = presentation.PresentItem(content, vm, \"{property.Name}\", item);");
+            writer.AppendLine("        active.Add(reference.Id);");
+            writer.AppendLine("        RunicBridgePresentation.Write(writer, reference);");
             writer.AppendLine("    }");
+            writer.AppendLine($"    else {{ var unregistered = item!; throw new global::System.NotSupportedException({UnregisteredContentMessage(model, property, false)}); }}");
             writer.AppendLine("}");
             writer.AppendLine($"content.PruneCollection(vm, \"{property.Name}\", active);");
             writer.AppendLine("writer.WriteEndArray();");
@@ -1626,6 +1579,12 @@ static bool EmitView(ViewPlan view, string csharpPath)
     }
     table.AppendTable(cs);
     cs.AppendLine();
+    if (slotFields.Count > 0)
+    {
+        cs.AppendLine("    // The content slots, which find what they present in RunicShared.Presentations.Bridge.g.cs.");
+        foreach (var field in slotFields) cs.AppendLine(field);
+        cs.AppendLine();
+    }
     table.AppendMembers(cs);
     if (hasErrors)
     {
