@@ -44,7 +44,28 @@ let
   ) dotnet10Pin ".NET 10 SDK";
   # The combined root's dotnet is SDK 11's (the first package). `runtime` and `aspnetcore` are the .NET 10 runtimes,
   # which the repository's net10.0 applications run on (nix/examples.nix); `packages` are both SDKs' NuGet packs.
-  combined = pkgs.dotnetCorePackages.combinePackages [ dotnet11 dotnet10 ];
+  # combinePackages links each SDK's directory (sdk/<version>) to its own store path, and the CLI and MSBuild take their
+  # location from where dotnet.dll, MSBuild.dll and the MSBuild apphost really are: that SDK's own root, without the other
+  # SDK's runtimes and packs. `dotnet run` would then start a net10.0 application on a root without .NET 10, restores
+  # would download the targeting packs, and out-of-process MSBuild nodes, launched from the store path, would fail the
+  # handshake with the build that started them. Each SDK directory is therefore a directory of the combined root: its
+  # files (about 100 MiB per SDK) are copied, its subdirectories linked.
+  combinedLinks = pkgs.dotnetCorePackages.combinePackages [ dotnet11 dotnet10 ];
+  combined = (pkgs.dotnetCorePackages.callPackage (pkgs.path + "/pkgs/development/compilers/dotnet/wrapper.nix") { }) "sdk" (
+    combinedLinks.unwrapped.overrideAttrs (old: {
+      postBuild = old.postBuild + ''
+        for sdk in "$out"/share/dotnet/sdk/*; do
+          [ -L "$sdk" ] || continue
+          target=$(readlink -f "$sdk")
+          rm "$sdk"
+          mkdir "$sdk"
+          for file in "$target"/* "$target"/.[!.]*; do
+            if [ -f "$file" ]; then cp -p "$file" "$sdk/"; elif [ -e "$file" ]; then ln -s "$file" "$sdk/"; fi
+          done
+        done
+      '';
+    })
+  );
 in
 {
   dotnet-sdk = combined // {

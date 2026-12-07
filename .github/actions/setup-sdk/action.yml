@@ -42,8 +42,10 @@ runs:
     # (D088.1). That SDK's version is eng/toolchain.mjs's dotnetSdk, the baseline applications are certified with: its
     # dotnet-version here. Projects outside the repository, such as the template and consumer projects, which have no
     # global.json, resolve the newest SDK of the directory, the pinned one; one that pins SDK 10 in its global.json
-    # (examples/split-ci) resolves the .NET 10 SDK.
-    # In the image's directory, a preinstalled SDK (11.0.100 since ubuntu-24.04 20261111.370.1) would be another.
+    # (examples/split-ci) resolves the .NET 10 SDK. The image's own directory, with its preinstalled SDKs (11.0.100 since
+    # ubuntu-24.04 20261111.370.1), is not used.
+    # dotnet-install fails now and then ("Failed to install dotnet, exit code: 1. Fatal error.": four jobs in October and
+    # November 2026, on Windows), so a failed install is tried once more, after a pause and from an empty directory.
     - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
       id: dotnet
       if: inputs.dotnet == 'true'
