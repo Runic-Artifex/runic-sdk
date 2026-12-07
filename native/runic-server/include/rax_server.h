@@ -19,7 +19,8 @@
  *
  * Request bodies (ABI 3): rax_server_read reads the next chunk of a request's body; on_received reports it with the
  * token: RAX_SERVER_BODY_READ_DATA with the chunk, valid during the callback, RAX_SERVER_BODY_READ_END or
- * RAX_SERVER_BODY_READ_FAILED. One read of a request is in progress at a time; reads work until the request completes.
+ * RAX_SERVER_BODY_READ_FAILED. One read of a request is in progress at a time; reads work until the request completes,
+ * and a read still waiting for the peer then reports RAX_SERVER_BODY_READ_FAILED.
  *
  * IPv6 loopback (ABI 4): RAX_SERVER_FLAG_IPV6_LOOPBACK listens on [::1] instead of 127.0.0.1, with the same Host
  * check. A response whose Content-Security-Policy names frame-ancestors gets no default X-Frame-Options.

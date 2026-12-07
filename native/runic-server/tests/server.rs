@@ -722,6 +722,37 @@ async fn a_request_body_is_read_chunk_by_chunk_until_its_end() {
     assert!(server.read(id, 1000).is_err());
 }
 
+#[tokio::test]
+async fn a_read_waiting_for_a_stalled_body_ends_when_the_request_completes() {
+    let (server, mut events) = start(ServerConfig::default());
+    let port = server.port();
+    let mut stream = TcpStream::connect(("127.0.0.1", port)).await.unwrap();
+    // Three of ten bytes, then nothing.
+    let head = format!(
+        "POST /_runic/upload HTTP/1.1\r\nHost: 127.0.0.1:{port}\r\nConnection: close\r\nX-Runic-Test: 1\r\nContent-Length: 10\r\n\r\nabc"
+    );
+    stream.write_all(head.as_bytes()).await.unwrap();
+    let Event::Request { id, .. } = next(&mut events).await else { panic!("a request") };
+    server.read(id, 1).expect("a read starts");
+    let Event::Received { token, data, failed } = next(&mut events).await else { panic!("a read result") };
+    assert_eq!((token, failed, data.as_deref()), (1, false, Some(&b"abc"[..])));
+    server.read(id, 2).expect("a second read starts and waits");
+    // The host answers without the rest of the body: the waiting read ends, and the response and the connection end
+    // without the peer sending more.
+    server
+        .respond(id, StatusCode::REQUEST_TIMEOUT, HeaderMap::new(), Body::Bytes(Bytes::from_static(b"late")))
+        .unwrap();
+    let Event::Received { token, failed, .. } = next(&mut events).await else { panic!("a read result") };
+    assert_eq!((token, failed), (2, true));
+    let mut response = Vec::new();
+    tokio::time::timeout(Duration::from_secs(5), stream.read_to_end(&mut response))
+        .await
+        .expect("the connection ends without the rest of the body")
+        .unwrap();
+    let response = String::from_utf8_lossy(&response);
+    assert!(response.starts_with("HTTP/1.1 408") && response.ends_with("late"), "{response}");
+}
+
 // Delegates to a Recorder, and admits connections only while `allow` is set, recording each peer it was asked about.
 struct Gate {
     recorder: Recorder,
