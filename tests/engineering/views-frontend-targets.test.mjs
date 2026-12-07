@@ -808,8 +808,9 @@ test("the Views publish switches reach the trimmer's feature settings of ILLink 
   };
   const runs = [["ILLink 10", "PrepareForILLink"], ["ILLink 11", "PrepareForILLink"], ["ILLink 11", "_PrepareTrimConfiguration"]];
   for (const [index, [version, target]] of runs.entries()) {
+    // An optimized publish (Release): an unoptimized one keeps development-only views (#1459, D088.2).
     const app = fixture(`feature-settings-${index}`, { name: "app", private: true },
-      `  <PropertyGroup><PublishAot>true</PublishAot></PropertyGroup>\n${standIns[version]}`);
+      `  <PropertyGroup><PublishAot>true</PublishAot><Optimize>true</Optimize></PropertyGroup>\n${standIns[version]}`);
     const result = spawnSync("dotnet", ["msbuild", join(app.project, "App.proj"), "-nologo", "-noAutoResponse", "-nodeReuse:false",
       `-t:${target}`, "-getItem:_TrimmerFeatureSettings"], { cwd: app.project, encoding: "utf8" });
     assert.equal(result.status, 0, result.stdout + result.stderr);
