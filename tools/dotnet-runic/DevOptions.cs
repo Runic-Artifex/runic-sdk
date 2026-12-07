@@ -44,6 +44,12 @@ internal sealed record DevOptions(
     /// </summary>
     internal IReadOnlyList<KeyValuePair<string, string>> RunEnvironment { get; init; } = [];
 
+    /// <summary>
+    /// The launch profile's <c>environmentVariables</c> (<see cref="DevLaunch.Resolve"/>), which dotnet run sets for the
+    /// Window over dev's own environment and under <c>-e</c>; empty without a profile or with <c>--no-window</c>.
+    /// </summary>
+    internal IReadOnlyList<KeyValuePair<string, string>> ProfileEnvironment { get; init; } = [];
+
     /// <summary>False with <c>--no-build</c>: dev runs no .NET restore or build of its own before starting the Window.</summary>
     internal bool Build { get; init; } = true;
 

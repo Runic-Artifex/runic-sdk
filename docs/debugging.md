@@ -267,8 +267,10 @@ release build's page that way, run it with `DOTNET_ENVIRONMENT=Development`.
 - **WebView2 endpoint.** WebView2 opens a Chrome DevTools Protocol endpoint when the Window starts with
   `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`: the template's `Window + WebView2 (Windows)`
   VS Code configuration sets it, Runic DevKit's Debug the Window in Visual Studio adds it with a free port, or pass it
-  with `dotnet runic dev -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`.
-  `dev` then lists `http://127.0.0.1:9222/` under `debugEndpoints` in the session file. VS Code's JavaScript debugger
+  with `dotnet runic dev -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222`, in the launch profile
+  `dev` runs the Window with, or in `dev`'s own environment. `dev` reads it as `dotnet run` applies it (`-e`, else the
+  profile, else its own environment) and, when the Window runs in Development, lists `http://127.0.0.1:9222/` under
+  `debugEndpoints` in the session file. VS Code's JavaScript debugger
   (`msedge` with `useWebView`), Visual Studio's, `edge://inspect`, and agents attach to it.
 - **Not when elevated.** WebView2 Runtime 150 and later ignores that variable in an elevated process. When `dev`
   runs as administrator, its Window does too, so `dev` lists the endpoint under `unavailableDebugEndpoints` with
