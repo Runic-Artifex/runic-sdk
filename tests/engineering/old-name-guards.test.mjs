@@ -100,10 +100,10 @@ test("the shipped guard files match old-names.json", () => {
 });
 
 test("the generator rejects an invalid list", () => {
-  assert.throws(() => render(withLists({ msbuild: [{ old: "RunicA", new: "RaxA", kind: "metadata" }] })), /kind "metadata"/);
-  assert.throws(() => render(withLists({ packages: [{ old: "Runic.A", new: "Runic.A" }] })), /renamed to itself/);
-  assert.throws(() => render(withLists({ environment: [{ old: "RUNIC_A", new: "RAX_A" }, { old: "runic_a", new: "RAX_B" }] })), /listed twice/);
-  assert.throws(() => render(withLists({ packages: [{ old: "Runic.A\" Condition=\"true", new: "RunicArtifex.A" }] })), /valid package ID/);
+  assert.throws(() => render(withLists({ msbuild: [{ old: "RunicA", new: "RaxA", kind: "metadata" }] })), /kind "metadata"/);  // rax-rename: keep
+  assert.throws(() => render(withLists({ packages: [{ old: "Runic.A", new: "Runic.A" }] })), /renamed to itself/);  // rax-rename: keep
+  assert.throws(() => render(withLists({ environment: [{ old: "RUNIC_A", new: "RAX_A" }, { old: "runic_a", new: "RAX_B" }] })), /listed twice/);  // rax-rename: keep
+  assert.throws(() => render(withLists({ packages: [{ old: "Runic.A\" Condition=\"true", new: "RunicArtifex.A" }] })), /valid package ID/);  // rax-rename: keep
   assert.throws(() => render({ ...shipped.input, environment: undefined }), /no "environment" list/);
 });
 

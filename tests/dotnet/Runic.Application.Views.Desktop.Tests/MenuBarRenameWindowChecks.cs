@@ -18,6 +18,9 @@ using WebUiMenuCommands = cswebui::Runic.Application.Views.Menus.MenuCommandBind
 // serves answers released, as a runic.* one does.
 internal sealed class MenuBarRenameWindowChecks
 {
+    // The route's former name, which the rename of 0.25 keeps (rename plan P11).
+    private const string FormerRoute = "runic.menu-bar";  // rax-rename: keep
+
     [Test]
     public async Task BothNamesOfTheMenuBarRouteReachOneBar()
     {
@@ -33,7 +36,7 @@ internal sealed class MenuBarRenameWindowChecks
         foreach (var connection in new[] { "today", "renamed", "other" })
             Send(transport, $$$"""{"kind":"hello","protocol":4,"session":"s-{{{connection}}}","client":{"name":"t","version":"1"}}""", connection);
 
-        var today = Send(transport, """{"kind":"menu-bar-watch","route":"runic.menu-bar"}""", "today");
+        var today = Send(transport, $$"""{"kind":"menu-bar-watch","route":"{{FormerRoute}}"}""", "today");
         var renamed = Send(transport, """{"kind":"menu-bar-watch","route":"rax.menu-bar"}""", "renamed");
         Require(today["ok"]!.GetValue<bool>() && renamed["ok"]!.GetValue<bool>()
             && JsonNode.DeepEquals(today["state"]!["menus"], renamed["state"]!["menus"])
@@ -46,7 +49,7 @@ internal sealed class MenuBarRenameWindowChecks
         var leased = Send(transport, """{"kind":"menu-bar-shortcuts","route":"rax.menu-bar","shortcuts":"app"}""", "other");
         Require(leased["ok"]!.GetValue<bool>(), $"The renamed route refused the lease: {leased}");
         var pushes = await PushesAsync(transport, 2);
-        Require(pushes.TryGetValue("today", out var todayPush) && todayPush["route"]!.GetValue<string>() == "runic.menu-bar"
+        Require(pushes.TryGetValue("today", out var todayPush) && todayPush["route"]!.GetValue<string>() == FormerRoute
             && pushes.TryGetValue("renamed", out var renamedPush) && renamedPush["route"]!.GetValue<string>() == "rax.menu-bar"
             && !pushes.ContainsKey("other"),
             $"The pushes did not follow the watched names: {string.Join(", ", pushes.Select(push => $"{push.Key}: {push.Value}"))}");
@@ -65,7 +68,7 @@ internal sealed class MenuBarRenameWindowChecks
         // Unwatching one name ends only that connection's watch.
         Require(Send(transport, """{"kind":"menu-bar-unwatch","route":"rax.menu-bar"}""", "renamed")["ok"]!.GetValue<bool>(), "The unwatch failed.");
         transport.TakeMessages();
-        Send(transport, """{"kind":"menu-bar-shortcuts","route":"runic.menu-bar","shortcuts":"runic"}""", "other");
+        Send(transport, $$"""{"kind":"menu-bar-shortcuts","route":"{{FormerRoute}}","shortcuts":"runic"}""", "other");
         var after = await PushesAsync(transport, 1);
         Require(after.Keys.SequenceEqual(["today"]), $"An unwatched connection was pushed: {string.Join(", ", after.Keys)}");
     }
@@ -76,7 +79,7 @@ internal sealed class MenuBarRenameWindowChecks
         using var transport = new InMemoryBridgeTransport();
         using var session = new WindowContentSession(transport, new WindowContentSessionOptions { IncludeFailureDetail = false });
         Send(transport, """{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"t","version":"1"}}""");
-        foreach (var route in new[] { "runic.other", "rax.other", "rax.menu-bar" })
+        foreach (var route in new[] { "runic.other", "rax.other", "rax.menu-bar" })  // rax-rename: keep
         {
             var reply = Send(transport, $$"""{"kind":"snapshot","route":"{{route}}"}""");
             Require(reply["error"]?["kind"]?.GetValue<string>() == "released", $"{route}: {reply}");
