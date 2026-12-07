@@ -868,8 +868,9 @@ Every package targets `net10.0` (WPF packages `net10.0-windows`). .NET 10 is an
 LTS release that Microsoft supports until November 2028. Applications on a later
 .NET in support use the `net10.0` assets. Adding a target framework is a minor
 release. Dropping a .NET version needs a major release, and `net10.0` is not
-dropped before .NET 10 leaves support. The SDK pinned in `global.json` is a contributor
-requirement, not a consumer one.
+dropped before .NET 10 leaves support. `net11.0` applications are supported too (D088.1). The SDK pinned
+in `global.json`, the .NET 11 SDK since 0.25, is a contributor requirement, not a consumer one: applications
+are certified with the .NET 10 SDK of `bun eng/toolchain.mjs dotnetSdk`.
 
 ### Package tiers
 

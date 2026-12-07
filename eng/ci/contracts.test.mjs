@@ -8,6 +8,7 @@ import { root, workspace } from '../run.mjs';
 import { sourceDigest } from './source-state.mjs';
 import { snapshot } from './snapshot.mjs';
 import { buildPaths, validateBuild } from './build-artifact.mjs';
+import { readToolchain } from '../toolchain.mjs';
 import { managedGroups, managedTests, jobSuites, webTests, plan, applicationFixtures, applicationFixtureCommands } from './plan.mjs';
 import { actArguments } from './local.mjs';
 import { nativeLegs, testTimeoutScales, wpfLegs } from './platforms.mjs';
@@ -336,13 +337,15 @@ test('template lanes cover every framework once and run the creator check in one
     { first: 'vue', second: 'angular', 'desktop-smoke': '1' },
     { first: 'sveltekit', node: '26.12.1' },
     { first: 'angular-vite' },
-    { first: 'react', 'additional-dotnet': 'true' },
+    { first: 'react', 'dotnet-sdk': '10.0.404' },
   ]);
-  assert.deepEqual(strategy.matrix.include.filter(lane => !lane['additional-dotnet'])
+  assert.deepEqual(strategy.matrix.include.filter(lane => !lane['dotnet-sdk'])
     .flatMap(lane => [lane.first, lane.second]).filter(Boolean).sort(), ['angular', 'angular-vite', 'react', 'svelte', 'sveltekit', 'vue']);
-  // D059.17: one lane builds the generated projects with the certified .NET 11 SDK, without a global.json.
+  // D088.1: one lane builds the generated projects, which have no global.json, with the certified .NET 10 SDK alone
+  // (eng/toolchain.mjs's dotnetSdk); the others with the repository's .NET 11 SDK (D059.17).
   const setup = steps.find(item => item.uses === './.github/actions/setup-sdk');
-  assert.equal(setup.with['additional-dotnet'], "${{ matrix.additional-dotnet || 'false' }}");
+  assert.equal(setup.with['consumer-dotnet'], "${{ matrix.dotnet-sdk || '' }}");
+  assert.deepEqual(strategy.matrix.include.filter(lane => lane['dotnet-sdk']).map(lane => lane['dotnet-sdk']), [readToolchain().dotnetSdk]);
   // The starters admit Node 24 and 26 (D031.3): one lane builds them on Node 26, with the pinned pnpm and the npm 11
   // that Node 26 ships, which doctor supports beside the certified npm 12 (#1088).
   const node = steps.findIndex(item => item.uses?.startsWith('actions/setup-node@'));
@@ -366,7 +369,9 @@ test('template lanes cover every framework once and run the creator check in one
   assert.equal(step?.env.RUNIC_TEMPLATE_CREATOR, "${{ matrix.creator || '0' }}");
   // The vue step owns the --linux-gtk 4 variant; its GTK 4 smoke needs the runtime installed first.
   assert.equal(step?.env.RUNIC_TEMPLATE_DESKTOP_SMOKE, "${{ matrix.desktop-smoke || '0' }}");
-  assert.equal(step?.env.RUNIC_TEMPLATE_DOTNET_SDK_MAJOR, "${{ matrix.additional-dotnet && '11' || '' }}");
+  assert.equal(step?.env.RUNIC_TEMPLATE_DOTNET_SDK_MAJOR, "${{ matrix.dotnet-sdk && '10' || '11' }}");
+  // Its commands run outside the repository, whose global.json that lane's SDK cannot satisfy.
+  assert.match(templates, /^template_tmp="\$\(mktemp -d [^\n]*\n(?:#[^\n]*\n)*cd "\$template_tmp"$/m);
   // The second framework also runs after the first failed, without the creator and desktop smoke.
   assert.equal(second?.name, 'Verify generated ${{ matrix.second }} template applications');
   assert.deepEqual(second?.env, { RUNIC_TEMPLATE_FRAMEWORKS: '${{ matrix.second }}', RUNIC_TEMPLATE_CREATOR: '0', RUNIC_TEMPLATE_DESKTOP_SMOKE: '0' });
@@ -536,6 +541,9 @@ test('CI tries an artifact download and a .NET SDK install twice', () => {
   const setup = yaml('.github/actions/setup-sdk/action.yml').runs.steps;
   const installs = setup.filter(step => step.uses?.startsWith('actions/setup-dotnet@'));
   assert.equal(installs.length, 4);
+  // The pinned SDK with the certified .NET 10 SDK beside it (D088.1), then the consumer SDK alone (consumer-dotnet).
+  assert.deepEqual(installs.map(step => step.with['dotnet-version']),
+    [readToolchain().dotnetSdk, readToolchain().dotnetSdk, '${{ inputs.consumer-dotnet }}', '${{ inputs.consumer-dotnet }}']);
   for (const [first, second] of [installs.slice(0, 2), installs.slice(2)]) {
     assert.equal(first['continue-on-error'], true, first.id);
     assert.equal(second.if, `steps.${first.id}.outcome == 'failure'`);

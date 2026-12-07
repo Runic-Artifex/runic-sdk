@@ -70,7 +70,7 @@ internal static class GeneratedHarnessProcess
                     failure = IsDumpingCore(process.Id) ? "exceeded 30 seconds while writing its core dump" : "exceeded 30 seconds";
                     break;
                 }
-                await Task.WhenAny(exit, Task.Delay(50)).ConfigureAwait(false);
+                await exit.CompletesWithinAsync(TimeSpan.FromMilliseconds(50)).ConfigureAwait(false);
             }
         }
         finally

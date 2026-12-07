@@ -293,3 +293,36 @@ test("an unknown RunicDesktopNativeServerLinkage fails with RUNICDESK006", () =>
   const result = nativeLinkage("linkage-unknown", "<RunicDesktopNativeServerLinkage>Dynamic</RunicDesktopNativeServerLinkage>");
   assert.match(result.error, /error RUNICDESK006: RunicDesktopNativeServerLinkage is 'Dynamic'; it must be Static, Shared or Application\./);
 });
+
+// #1456: the trimmer's feature settings, which ILC receives as --feature: lines, come from PrepareForILLink in ILLink 10
+// (and ILC 10 runs it), but from _PrepareTrimConfiguration in ILLink 11, which PrepareForILLink depends on and ILC 11 runs
+// alone. The stand-ins compute _TrimmerFeatureSettings where each version does; every publish switch of Runic.Desktop,
+// Runic.Application.Views.Desktop and Runic.Application.Views.CsWebUi must be in it, once, in each of the three orders.
+const csWebUiTargets = resolve(root, "packages/dotnet/Runic.Application.Views.CsWebUi/build/Runic.Application.Views.CsWebUi.targets");
+const featureSettings = `<ItemGroup><_TrimmerFeatureSettings Include="@(RuntimeHostConfigurationOption)" Condition="'%(RuntimeHostConfigurationOption.Trim)' == 'true'" /></ItemGroup>`;
+const trimmerStandIns = {
+  "ILLink 10": `  <Target Name="PrepareForILLink">${featureSettings}</Target>`,
+  "ILLink 11": `  <Target Name="_PrepareTrimConfiguration">${featureSettings}</Target>\n  <Target Name="PrepareForILLink" DependsOnTargets="_PrepareTrimConfiguration" />`,
+};
+
+test("each publish switch reaches the trimmer's feature settings of ILLink and ILC 10 and 11 once (#1456)", () => {
+  const runs = [["ILLink 10", "PrepareForILLink"], ["ILLink 11", "PrepareForILLink"], ["ILLink 11", "_PrepareTrimConfiguration"]];
+  for (const [index, [version, target]] of runs.entries()) {
+    const folder = join(directory, `feature-settings-${index}`);
+    mkdirSync(folder, { recursive: true });
+    writeFileSync(join(folder, "App.proj"), `<Project>
+  <PropertyGroup><PublishAot>true</PublishAot></PropertyGroup>
+${trimmerStandIns[version]}
+  <Import Project="${targets}" />
+  <Import Project="${viewsDesktopTargets}" />
+  <Import Project="${csWebUiTargets}" />
+</Project>
+`);
+    const result = spawnSync("dotnet", ["msbuild", join(folder, "App.proj"), `-t:${target}`, "-getItem:_TrimmerFeatureSettings",
+      "-nologo", "-noAutoResponse", "-nodeReuse:false"], { encoding: "utf8" });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    const settings = (JSON.parse(result.stdout).Items._TrimmerFeatureSettings ?? []).map(item => `${item.Identity}=${item.Value}`).sort();
+    assert.deepEqual(settings, ["Runic.Application.Views.Desktop.DevelopmentAssets=false", "Runic.Desktop.WebUiRemoteDebugging=false"],
+      `${version}, ${target}`);
+  }
+});

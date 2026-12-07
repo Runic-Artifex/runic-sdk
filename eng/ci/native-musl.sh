@@ -35,19 +35,23 @@ retry apk add --no-cache \
   gtk+3.0 webkit2gtk-4.1 bubblewrap xvfb-run dbus dbus-x11 at-spi2-core mesa-dri-gallium mesa-gles font-dejavu su-exec
 
 step "Install .NET"
-# The SDK pinned in global.json, verified against Microsoft's release metadata.
-sdk=$(jq -r .sdk.version global.json)
-file=$(curl -fsSL "https://builds.dotnet.microsoft.com/dotnet/release-metadata/${sdk%%.*}.0/releases.json" \
-  | jq -c --arg sdk "$sdk" --arg rid "$rid" '[.releases[].sdks[]? | select(.version == $sdk) | .files[]
-      | select(.rid == $rid and (.name | endswith(".tar.gz")))][0]')
-test "$file" != null
-work=$(mktemp -d)
-retry curl -fsSL -o "$work/dotnet.tar.gz" "$(echo "$file" | jq -r .url)"
-echo "$(echo "$file" | jq -r .hash)  $work/dotnet.tar.gz" | sha512sum -c -
+# The SDK pinned in global.json and the .NET 10 SDK that setup-sdk installs beside it (its dotnet-version, eng/toolchain.mjs's
+# dotnetSdk), whose runtime the repository's net10.0 projects run on (D088.1), into one directory, each verified against
+# Microsoft's release metadata.
 mkdir -p /usr/share/dotnet
-tar -xzf "$work/dotnet.tar.gz" -C /usr/share/dotnet
+for sdk in $(jq -r .sdk.version global.json) \
+  $(sed -n 's/^ *dotnet-version: *\([0-9][0-9.]*\) *$/\1/p' .github/actions/setup-sdk/action.yml | sort -u); do
+  file=$(curl -fsSL "https://builds.dotnet.microsoft.com/dotnet/release-metadata/${sdk%%.*}.0/releases.json" \
+    | jq -c --arg sdk "$sdk" --arg rid "$rid" '[.releases[].sdks[]? | select(.version == $sdk) | .files[]
+        | select(.rid == $rid and (.name | endswith(".tar.gz")))][0]')
+  test "$file" != null
+  work=$(mktemp -d)
+  retry curl -fsSL -o "$work/dotnet.tar.gz" "$(echo "$file" | jq -r .url)"
+  echo "$(echo "$file" | jq -r .hash)  $work/dotnet.tar.gz" | sha512sum -c -
+  tar -xzf "$work/dotnet.tar.gz" -C /usr/share/dotnet
+  rm -rf "$work"
+done
 ln -sf /usr/share/dotnet/dotnet /usr/local/bin/dotnet
-rm -rf "$work"
 dotnet --info | head -20
 
 owner=$(stat -c %u .)

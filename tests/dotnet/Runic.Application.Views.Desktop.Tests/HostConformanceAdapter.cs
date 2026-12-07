@@ -240,7 +240,7 @@ internal sealed class ConformanceGuest : IAsyncDisposable
     // codes the guest tried to end its process with.
     private async Task<JsonObject> ExitAsync(TimeSpan wait)
     {
-        await Task.WhenAny(_run, Task.Delay(wait));
+        await _run.CompletesWithinAsync(wait);
         var exits = new JsonArray([.. _exits.Select(static code => (JsonNode)code)]);
         if (!_run.IsCompleted) return new JsonObject { ["state"] = "running", ["processExits"] = exits };
         if (_run.IsCompletedSuccessfully) return new JsonObject { ["state"] = "returned", ["code"] = _run.Result, ["processExits"] = exits };
@@ -475,7 +475,7 @@ internal sealed class ConformanceGuest : IAsyncDisposable
     private async Task<JsonObject> ResultAsync(string name, TimeSpan wait)
     {
         if (!_actions.TryGetValue(name, out var action)) throw new InvalidOperationException($"No action {name}.");
-        await Task.WhenAny(action, Task.Delay(wait));
+        await action.CompletesWithinAsync(wait);
         if (!action.IsCompleted) return new JsonObject { ["state"] = "pending" };
         if (action.IsCanceled) return new JsonObject { ["state"] = "cancelled" };
         if (action.Exception?.GetBaseException() is { } error)

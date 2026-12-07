@@ -106,7 +106,7 @@ internal static partial class AppearanceSmoke
         while (started.Elapsed < TimeSpan.FromSeconds(10))
         {
             var next = watch.MoveNextAsync().AsTask();
-            if (await Task.WhenAny(next, Task.Delay(TimeSpan.FromSeconds(10) - started.Elapsed)) != next)
+            if (!await next.CompletesWithinAsync(TimeSpan.FromSeconds(10) - started.Elapsed))
             {
                 var listening = settings.ListensForChanges;
                 await cancel.CancelAsync();

@@ -167,7 +167,7 @@ internal sealed partial class ApplicationsTests
             // rather than failed.
             var change = applications.SetDefaultApplicationAsync(uti, second).AsTask();
             // Not scaled: on a runner the confirmation never comes, so this 60 s is a probe that runs out.
-            if (await Task.WhenAny(change, Task.Delay(TimeSpan.FromSeconds(60))) == change)
+            if (await change.CompletesWithinAsync(TimeSpan.FromSeconds(60)))
             {
                 Console.WriteLine($"SetDefault: {change.Result}");
                 Check(change.Result is PlatformResult<PlatformUnit>.Success or PlatformResult<PlatformUnit>.Failed { Code: PlatformFailureCode.UserDismissed }, "the default change completed");

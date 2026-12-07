@@ -40,8 +40,8 @@ public sealed partial class OptionalMemberViewModel : ObservableObject
     public IReadOnlyList<OptionalVersion> Versions { get; } =
     [
         new("new", default),
-        new("removed", JsonDocument.Parse("null").RootElement.Clone()),
-        new("updated", JsonDocument.Parse("\"1.0\"").RootElement.Clone()),
+        new("removed", JsonElement.Parse("null")),
+        new("updated", JsonElement.Parse("\"1.0\"")),
     ];
 
     [RelayCommand]

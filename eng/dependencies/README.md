@@ -52,6 +52,12 @@ imports, benchmark receipts and archived source trees are excluded from updates.
 Native SDK headers, Nix inputs, runtime releases and the local container image also
 need the checks below.
 
+## December 2026 decisions
+
+| Area | Decision and compatibility reason |
+| --- | --- |
+| .NET SDK 11 (D088.1) | The repository builds with SDK 11.0.100 (runtime 11.0.0, released 2026-11-10; no later 11.0 release yet), `rollForward: disable`. Every project still targets `net10.0`: SDK 11.0.100 resolves `net10.0`'s targeting, runtime, apphost, ILCompiler and ILLink packs at 10.0.15, so the lock files and the 10.0.15 entries of `package-downloads.json` are unchanged. The .NET 10 SDK 10.0.404 is installed beside it for the .NET 10 runtimes (`setup-sdk`, `native-musl.sh`), and stays the SDK applications are certified with (`eng/toolchain.mjs`'s `dotnetSdk`); see [.NET SDKs](../ci/README.md#net-sdks). nixpkgs packages only SDK 11.0.100-rc.1, so `nix/toolchain/dotnet-11.0.nix` was generated with `generate-dotnet-sdk 11.0.0` from the locked nixpkgs; its 33 archive hashes match `releases.json`, and `nix/toolchain` combines it with the 10.0.404 SDK. `package-downloads.json` adds the linux-x64 runtime, ASP.NET Core runtime, NativeAOT runtime and ILCompiler packs 11.0.0 of the `net11.0` NativeAOT fixture, and the 10.0.15 targeting packs, which the Nix shell's combined SDK downloads because its SDK 11 directory resolves to a store path without them. SDK 11's analyzers add CA2026 (`JsonElement.Parse` instead of `JsonDocument.Parse(…).RootElement`) and CA2027 (`Task.WhenAny` with a `Task.Delay` whose timer keeps running); both are fixed in the code, without suppressions. |
+
 ## November 2026 decisions
 
 | Area | Decision and compatibility reason |

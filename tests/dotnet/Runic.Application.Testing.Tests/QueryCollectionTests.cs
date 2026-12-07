@@ -368,14 +368,14 @@ internal sealed class QueryCollectionTests
         await using var services = Services<CatalogHolder>((transport, content, vm) => new CatalogHolderBridge(transport, vm, content: content));
         using var collection = new RunicQueryCollection<CatalogRow, int>(source, row => row.Id);
         using var host = RunicWindowTestHost.Create(services, new CatalogHolder(collection));
-        var text = RunicFilter.Custom("sizeAtLeast", JsonDocument.Parse("\"three\"").RootElement);
+        var text = RunicFilter.Custom("sizeAtLeast", JsonElement.Parse("\"three\""));
         var rejected = await host.Root.SetQueryAsync(vm => vm.Rows, new RunicQuery(filters: [text]));
         Require(!rejected.Succeeded && rejected.ErrorReason == "invalid-input" && collection.Query.Filters.Count == 0,
             $"A custom filter argument it cannot read reached the shared query: {rejected.Json}");
         // An unknown filter op is invalid input too.
         var reply = await host.Transport.RequestAsync($$$"""{"kind":"query-set","route":"{{{host.Root.Route}}}","member":"rows","query":{"filters":[{"field":"size","op":"near","value":3}]}}""");
         Require(reply.Contains("\"reason\":\"invalid-input\"", StringComparison.Ordinal), $"An unknown filter op was not invalid input: {reply}");
-        var number = RunicFilter.Custom("sizeAtLeast", JsonDocument.Parse("5").RootElement);
+        var number = RunicFilter.Custom("sizeAtLeast", JsonElement.Parse("5"));
         Require((await host.Root.SetQueryAsync(vm => vm.Rows, new RunicQuery(filters: [number]))).Succeeded, "A valid custom argument was rejected.");
     }
 

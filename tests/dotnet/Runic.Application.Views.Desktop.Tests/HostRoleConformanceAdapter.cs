@@ -447,7 +447,7 @@ internal sealed class ConformanceHost : IAsyncDisposable
         switch (kind)
         {
             case "started":
-                await Task.WhenAny(_start, Task.Delay(wait));
+                await _start.CompletesWithinAsync(wait);
                 if (!_start.IsCompleted) return new JsonObject { ["state"] = "pending" };
                 if (_start.IsCompletedSuccessfully) return new JsonObject { ["state"] = "started", ["applicationId"] = _start.Result.Guest.ApplicationId };
                 var error = _start.Exception?.GetBaseException();
@@ -460,7 +460,7 @@ internal sealed class ConformanceHost : IAsyncDisposable
             case "applied" or "departure":
                 var queue = kind == "applied" ? _appearanceResults : _departures;
                 if (!queue.TryPeek(out var next)) throw new InvalidOperationException($"No {kind} is pending.");
-                await Task.WhenAny(next, Task.Delay(wait));
+                await next.CompletesWithinAsync(wait);
                 if (!next.IsCompleted) return new JsonObject { ["state"] = "pending" };
                 _ = queue.Dequeue();
                 return new JsonObject { ["state"] = "done", ["value"] = await next };

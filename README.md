@@ -84,8 +84,9 @@ Limits of CI-verified targets (CI-verified, with limits):
 
 ## Start developing
 
-Install the .NET SDK in `global.json`, Node in `.node-version`, and the Bun version
-in `package.json` (`bun eng/toolchain.mjs` prints every toolchain pin).
+Install the .NET SDK in `global.json` with the .NET 10 runtime beside it (or the .NET 10 SDK, which
+brings it), Node in `.node-version`, and the Bun version in `package.json`
+(`bun eng/toolchain.mjs` prints every toolchain pin).
 On Linux with Nix, `nix develop` provides the SDK, Node, Bun, C++ compiler, and
 webview dependencies from the shared flake. Run these commands from this directory:
 

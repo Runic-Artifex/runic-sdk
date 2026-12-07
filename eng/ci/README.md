@@ -578,6 +578,29 @@ Preview a queue entry's plan with
 and whether it is a release or train step with
 `git diff --no-renames -U0 origin/main... | bun eng/ci/plan.mjs --diff-kind`.
 
+## .NET SDKs
+
+The repository builds with the .NET 11 SDK that `global.json` pins, without roll-forward (D088.1). Its projects still
+target `net10.0`, so `setup-sdk` installs the .NET 10 SDK beside it, in the same directory: its .NET 10 runtime,
+ASP.NET Core runtime and, on Windows, Windows Desktop runtime run the tests and tools. That SDK is the `dotnet-version`
+of `setup-sdk`'s install step, and `eng/toolchain.mjs` reads it as `dotnetSdk`: the SDK applications are certified with
+(the CLI compatibility set, `dotnet runic doctor` and RUNICBRIDGE033). `native-musl.sh` installs both SDKs the same way,
+and the development shell combines both (`nix/toolchain`).
+
+A project outside the repository without a `global.json` resolves the newest SDK, the .NET 11 SDK; one whose `global.json`
+pins SDK 10 resolves the .NET 10 SDK. So:
+
+- every template lane but one, the package consumers and the fixtures copied out of the tree build with the .NET 11
+  SDK, as before with a certified newer-major SDK (D059.17);
+- the React template lane with `dotnet-sdk` builds the generated projects on a machine with the .NET 10 SDK alone:
+  `setup-sdk`'s `consumer-dotnet` installs it last, in a directory of its own that comes first on `PATH`, and
+  `Test-Templates.sh` runs every command outside the repository, whose `global.json` that SDK cannot satisfy;
+- `examples/split-ci`, whose `global.json` pins SDK 10.0.404 as a user's would, builds with the .NET 10 SDK in the
+  package-consumer job.
+
+A `net11.0` application is covered by `tests/scaling/aot-size/Net11Fixture` in the managed job's NativeAOT size step
+(`tests/scaling/README.md`).
+
 ## NuGet lock files
 
 Projects in `RunicSdk.Core.slnx` commit `packages.lock.json`

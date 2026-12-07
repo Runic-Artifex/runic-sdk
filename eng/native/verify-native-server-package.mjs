@@ -46,9 +46,13 @@ const keep = args.includes("--keep");
 const version = JSON.parse(readFileSync(join(root, "eng/workspace.json"), "utf8")).version;
 const exe = process.platform === "win32" ? ".exe" : "";
 
+// No build process outlives its command: MSBuild worker nodes, the MSBuild server and the shared compiler would keep files
+// of the temporary consumer open, so removing it fails with EPERM on Windows (as eng/train/gate.mjs does).
+const buildEnv = { MSBUILDDISABLENODEREUSE: "1", DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER: "1", UseSharedCompilation: "false" };
+
 function run(command, commandArgs, cwd, env = {}) {
   console.log(`> ${command} ${commandArgs.join(" ")}`);
-  return execFileSync(command, commandArgs, { cwd, env: { ...process.env, ...env }, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
+  return execFileSync(command, commandArgs, { cwd, env: { ...process.env, ...buildEnv, ...env }, encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] });
 }
 
 const files = directory => readdirSync(directory, { recursive: true, withFileTypes: true })
@@ -185,5 +189,9 @@ try {
   console.log(`Native server package consumer passed for ${rid}.`);
 } finally {
   if (keep) console.log(`Kept ${directory}`);
-  else rmSync(directory, { recursive: true, force: true, maxRetries: 5 });
+  else {
+    // A build server started despite buildEnv (by a tool's own child process) still holds files: stop it first.
+    try { execFileSync("dotnet", ["build-server", "shutdown"], { stdio: "ignore" }); } catch { /* none running */ }
+    rmSync(directory, { recursive: true, force: true, maxRetries: 10, retryDelay: 500 });
+  }
 }

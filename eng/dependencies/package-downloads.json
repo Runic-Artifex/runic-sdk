@@ -1,5 +1,10 @@
 [
   {
+    "id": "Microsoft.AspNetCore.App.Ref",
+    "version": "10.0.15",
+    "contentHash": "jNxZtliKNuZPCM+6YvNMZhMAe96AIWT4voG3zAzT4x3Ua/byk4d0NRWdYhXzV/+ztU9vSLxXZcHqAN57xRp8gg=="
+  },
+  {
     "id": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
     "version": "10.0.15",
     "contentHash": "jxpT9YOUy49Yb8GvoeLoZ9nId1ycdcch1HPTS2882cEC5G5hKdX3SWozJnIysTA6CaBTWdHI1uXP+goD+14hxg=="
@@ -8,6 +13,11 @@
     "id": "Microsoft.AspNetCore.App.Runtime.linux-x64",
     "version": "10.0.15",
     "contentHash": "/F3wBWfXxqWBQMZBAe8KjjPSQD7OLjrBBC/8nbA4ZVweHKdsZR8Ta8qZkoFdHop3JNZgD+y03GCQ4Fw1zQohWg=="
+  },
+  {
+    "id": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+    "version": "11.0.0",
+    "contentHash": "yakDdyyMIIXJfCuuaGDt3lFQ/0J0SCISfvmZNQ0StQvG1scXFzfstv/JMFbeQgTM7xHbxAAwMeXz7gWI4s49YA=="
   },
   {
     "id": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
@@ -55,6 +65,11 @@
     "contentHash": "0V8Y4723H7JCI61sq+tOxSRGceDs2MTMZw4H4L+gBJiX92Db5DohcqYugYEqpoqdPYEeBxrfirlx1ji7kDIX3Q=="
   },
   {
+    "id": "Microsoft.NETCore.App.Ref",
+    "version": "10.0.15",
+    "contentHash": "tGOGtjwaz0e8k6bSqEricw+JtIm3rEI1iejj7IAMVllfNKPAEVOO/0bikYwrmpPQM8eaWRMB9TW9Sq0bqYD3mw=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Runtime.linux-arm64",
     "version": "10.0.15",
     "contentHash": "J1r2t0F2CYghqcXZDxrFaNz9VW5CYNxGRLNdZR56ECvkHLxZyhbhm2L4V/LN1xVOSoJQauvRarzCtIa2FaeFcw=="
@@ -65,6 +80,11 @@
     "contentHash": "ALsQzH86bVhGmWjv/sESo973cpasVCDicswfJt3bDB7/IUkEs17ilOCyxXbiAGDyCFylNDSAEaFyNwdoU/mAQw=="
   },
   {
+    "id": "Microsoft.NETCore.App.Runtime.linux-x64",
+    "version": "11.0.0",
+    "contentHash": "WTqFNKlUfzbporrlDrd4zKoddHECrKAh1I5Ms54ksoq/H6A5bfedZVefcRYrFiAlF0FBaOf0RCxSyuWmaNcq2w=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-arm64",
     "version": "10.0.15",
     "contentHash": "tF2pkW2x6pSFavnIWjQQBORteKaquAUZIwjNuP60oWoT6WjzMUkUqmRrwv/DJDRgm15D087sGPd3YpwkM0Lc0w=="
@@ -73,6 +93,11 @@
     "id": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
     "version": "10.0.15",
     "contentHash": "xdoNIq2yTUBF0pR52gqtV9xamqeYEdrhW4UrWlJjOBxWlLV327sAi9eX9ddftesmQ4ngyMJDLVztu4NmpUePBg=="
+  },
+  {
+    "id": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
+    "version": "11.0.0",
+    "contentHash": "EQ7JYFtZ9ZSXK93kJPNcD8haL4Q9q7B5koyu0+5kDnRJvR0j8TEUMTlOt0p7AjTfFQo9b7cvfoFdJzaW3v2+hg=="
   },
   {
     "id": "Microsoft.NETCore.App.Runtime.NativeAOT.osx-arm64",
@@ -278,6 +303,11 @@
     "id": "runtime.linux-x64.Microsoft.DotNet.ILCompiler",
     "version": "10.0.15",
     "contentHash": "bxsHJDYsOBbOO/UnDDm6zG4Osn5EOW7bk8VBmCRH4r4RBkD5KerbNxYFFk2Pw7uRhqOaXACel0IoancPxgig4w=="
+  },
+  {
+    "id": "runtime.linux-x64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "contentHash": "HMCCGxJ1Q41NF31M+yWB7h0OAWr0XpiS8ZYMOi/V5IU/864Yi00rLq3M1K3AhE2+q86YJA4V9KZ28NXE+Q/uxA=="
   },
   {
     "id": "runtime.osx-arm64.Microsoft.DotNet.ILCompiler",

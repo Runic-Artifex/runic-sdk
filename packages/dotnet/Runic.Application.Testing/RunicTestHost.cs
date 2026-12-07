@@ -435,7 +435,7 @@ public sealed partial class RunicTestHost : IAsyncDisposable
             return;
         }
         var feature = known.Feature;
-        var presentation = new RunicTestPresentationRequest(target.Id, known.Kind, JsonDocument.Parse(request.Message.ToJsonString()).RootElement.Clone());
+        var presentation = new RunicTestPresentationRequest(target.Id, known.Kind, JsonElement.Parse(request.Message.ToJsonString()));
         target.Record(presentation);
         if (!target.IsClosed && RegionOutcome(target, request.Kind) is { } regionOutcome)
         {

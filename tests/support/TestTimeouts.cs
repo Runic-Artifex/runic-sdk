@@ -82,6 +82,18 @@ internal static class TestTimeouts
         return result;
     }
 
+    /// <summary>
+    /// Waits until <paramref name="task"/> completes or <paramref name="limit"/> passes, without throwing, and returns
+    /// whether it completed: <c>await Task.WhenAny(task, Task.Delay(limit)) == task</c>, except that the wait's timer
+    /// stops when the task completes first (CA2027). The limit is not scaled; pass <see cref="Scale(TimeSpan)"/> for a
+    /// condition wait.
+    /// </summary>
+    public static async Task<bool> CompletesWithinAsync(this Task task, TimeSpan limit)
+    {
+        await task.WaitAsync(limit).ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
+        return task.IsCompleted;
+    }
+
     /// <summary><see cref="Process.WaitForExit(TimeSpan)"/> with the scaled limit.</summary>
     public static bool WaitForExitScaled(this Process process, TimeSpan unscaled, [CallerMemberName] string caller = "",
         [CallerFilePath] string file = "", [CallerLineNumber] int line = 0)

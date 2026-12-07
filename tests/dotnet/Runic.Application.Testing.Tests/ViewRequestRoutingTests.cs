@@ -311,7 +311,7 @@ public sealed class ViewRequestRoutingTests
         }));
         await entered.Task.WaitScaledAsync(TimeSpan.FromSeconds(5));
         var raised = Task.Run(() => window.Model.Focus.Raise(new FocusTarget("later")));
-        Require(await Task.WhenAny(raised, Task.Delay(TimeSpan.FromSeconds(2))) == raised,
+        Require(await raised.CompletesWithinAsync(TimeSpan.FromSeconds(2)),
             "Raise waited for the busy model turn.");
         Require(window.Transport.Messages.All(message => message.Kind != "view-request"),
             "The request was pushed before its turn published the route.");

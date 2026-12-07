@@ -10,22 +10,31 @@ function uniquePin(text, pattern, label) {
   assert.equal(values.length, 1, `Expected one maintained ${label} pin`);
   return values[0];
 }
-// package.json, global.json, .node-version and the setup-sdk action own the pins. The repository builds with
-// dotnetSdk; additionalDotnetSdks are newer-major SDKs that applications may build with too, certified by the
-// Templates leg that installs them with setup-sdk's additional-dotnet input (the dotnet-version of that step).
-// dotnetRuntime is the runtime that the dotnetSdk pin bundles: the version of the runtime packs that its restores
-// download (eng/dependencies/package-downloads.json). It is the floor that RUNICBRIDGE033 and `dotnet runic doctor`
+// package.json, global.json, .node-version and the setup-sdk action own the pins. The repository builds with global.json's
+// SDK, the .NET 11 SDK since 0.25 (D088.1), whose projects target net10.0 and run on the runtime of the .NET 10 SDK that
+// setup-sdk installs beside it: the dotnet-version of its install step. That .NET 10 SDK is dotnetSdk, the baseline that
+// applications are certified with (the compatibility set, `dotnet runic doctor`, RUNICBRIDGE033), and the Templates lane
+// that builds the generated projects with it alone certifies it. A global.json SDK of a newer major version is
+// additionalDotnetSdks: applications may build with it too, as every other Templates lane does (D059.17).
+// dotnetRuntime is the runtime that the dotnetSdk pin bundles: the version of the runtime packs of its major version that
+// restores download (eng/dependencies/package-downloads.json). It is the floor that RUNICBRIDGE033 and `dotnet runic doctor`
 // check, in every feature band: SDK 10.0.115 (1xx) and 10.0.404 (4xx) bundle the same runtime 10.0.15 (#1454).
 export function parseToolchain({ global, node, workspace, setup, downloads = [] }) {
   const version = new RegExp(`^${semver}$`);
+  const repositoryDotnetSdk = global.sdk?.version;
+  assert(typeof repositoryDotnetSdk === "string" && version.test(repositoryDotnetSdk), "Invalid global.json SDK pin");
   // setup-sdk tries an install a second time after a failure (eng/ci/README.md, "Flakes"): the same SDK, listed twice.
-  const additionalDotnetSdks = [...new Set([...setup.matchAll(new RegExp(String.raw`^\s*dotnet-version:\s*["']?(${semver})["']?\s*$`, "gm"))].map(match => match[1]))];
-  const dotnetSdk = global.sdk?.version;
+  const installedDotnetSdks = [...new Set([...setup.matchAll(new RegExp(String.raw`^\s*dotnet-version:\s*["']?(${semver})["']?\s*$`, "gm"))].map(match => match[1]))];
+  const major = value => Number(value.split(".")[0]);
+  assert.equal(installedDotnetSdks.length, 1, `Expected one .NET SDK that setup-sdk installs beside global.json's ${repositoryDotnetSdk}, found ${installedDotnetSdks.join(", ") || "none"}`);
+  const [baselineDotnetSdk] = installedDotnetSdks;
+  assert(major(baselineDotnetSdk) <= major(repositoryDotnetSdk), `The .NET SDK ${baselineDotnetSdk} that setup-sdk installs beside global.json's ${repositoryDotnetSdk} must not have a newer major version`);
+  const additionalDotnetSdks = major(repositoryDotnetSdk) > major(baselineDotnetSdk) ? [repositoryDotnetSdk] : [];
   const runtimes = [...new Set(downloads.filter(entry => /^Microsoft\.NETCore\.App\.Runtime\.[^.]+$/.test(entry.id))
-    .map(entry => entry.version).filter(value => value.split(".")[0] === String(dotnetSdk).split(".")[0]))];
+    .map(entry => entry.version).filter(value => major(value) === major(baselineDotnetSdk)))];
   assert.equal(runtimes.length, 1, `Expected one Microsoft.NETCore.App.Runtime version of the .NET SDK pin's major version in package-downloads.json, found ${runtimes.join(", ") || "none"}`);
   const pins = {
-    dotnetSdk,
+    dotnetSdk: baselineDotnetSdk,
     dotnetRuntime: runtimes[0],
     node: node.trim(),
     bun: uniquePin(workspace.packageManager ?? "", /^bun@(\S+)$/g, "Bun packageManager"),
@@ -33,17 +42,15 @@ export function parseToolchain({ global, node, workspace, setup, downloads = [] 
     pnpm: uniquePin(setup, new RegExp(String.raw`\bpnpm@(${semver})(?=\s|$)`, "g"), "pnpm CI install"),
   };
   for (const [name, value] of Object.entries(pins)) assert(typeof value === "string" && version.test(value), `Invalid ${name} pin`);
-  const major = value => Number(value.split(".")[0]);
-  for (const sdk of additionalDotnetSdks)
-    assert(major(sdk) > major(pins.dotnetSdk), `Additional .NET SDK ${sdk} must have a newer major version than ${pins.dotnetSdk}`);
-  assert.equal(new Set(additionalDotnetSdks.map(major)).size, additionalDotnetSdks.length, "Expected one additional .NET SDK per major version");
   assert.equal(uniquePin(setup, new RegExp(String.raw`bun-version:\s*["']?(${semver})["']?(?=\s|$)`, "g"), "Bun CI setup"), pins.bun, "CI Bun differs from workspace packageManager");
   return { ...pins, additionalDotnetSdks };
 }
 // Every other copy must match the pins: the workspace Bun engine, the template
-// package-manager defaults and the Nix shell's Bun, npm and pnpm archives.
-// The flake derives .NET and Node from global.json and .node-version itself.
-export function checkToolchainCopies(pins, { workspace, templates, flake }) {
+// package-manager defaults, the Nix shell's Bun, npm and pnpm archives and its .NET 10 SDK (nix/toolchain).
+// The flake derives the repository's .NET SDK and Node from global.json and .node-version itself.
+export function checkToolchainCopies(pins, { workspace, templates, flake, nixToolchain }) {
+  if (nixToolchain !== undefined)
+    assert.equal(uniquePin(nixToolchain, /\bdotnet10Pin = "([^"]+)";/g, "nix/toolchain .NET 10 SDK"), pins.dotnetSdk, "nix/toolchain's .NET 10 SDK differs from the dotnetSdk pin");
   assert.equal(workspace.engines?.bun, pins.bun, "package.json engines.bun differs from packageManager");
   for (const [property, name] of [["BunTemplateVersion", "bun"], ["NpmTemplateVersion", "npm"], ["PnpmTemplateVersion", "pnpm"]]) {
     const pattern = new RegExp(String.raw`<${property}\b[^>]*>(${semver})</${property}>`, "g");
@@ -72,6 +79,7 @@ export function readToolchain(base = root) {
     workspace,
     templates: read("tools/Runic.Application.Templates/Runic.Application.Templates.csproj"),
     flake: read("flake.nix"),
+    nixToolchain: read("nix/toolchain/default.nix"),
   });
   return pins;
 }

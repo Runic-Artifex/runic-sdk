@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The net11.0 application of the NativeAOT checks (tests/scaling/README.md, "NativeAOT size"; D088.1): the Runic.Desktop
+       host fixture (../DesktopFixture) targeting net11.0, on the repository's net10.0 packages. Its publish runs ILC 11
+       and ILLink 11, which take the trimmer's feature settings from _PrepareTrimConfiguration instead of
+       PrepareForILLink (#1456), and its build runs the Bridge generator, a net10.0 tool, on a machine that also has the
+       .NET 10 runtime (#1457). measure.mjs checks the feature switches in its ILC response file and that its Bridges
+       were generated, and aot/desktop-net11/executable-bytes measures it. Only published, never run. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>AotSize</RootNamespace>
+    <RunicImportDesktopTargets>true</RunicImportDesktopTargets>
+    <RunicDesktopServer>None</RunicDesktopServer>
+    <!-- As in ../DesktopFixture: no server package, so the None-with-a-server warning does not apply. -->
+    <NoWarn>$(NoWarn);RUNICDESK007</NoWarn>
+    <RunicApplicationFrontendBuildEnabled>false</RunicApplicationFrontendBuildEnabled>
+    <RunicApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)runic-bridge/typescript</RunicApplicationFrontendGeneratedDirectory>
+    <AotSizeModelsDirectory Condition="'$(AotSizeModelsDirectory)' == ''">$(MSBuildThisFileDirectory)../../../../artifacts/scaling/aot-size/models</AotSizeModelsDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(AotSizeModelsDirectory)/ViewModels.g.cs" />
+    <Compile Include="../Fixture/Shared.cs" />
+    <Compile Include="../DesktopFixture/Program.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+  </ItemGroup>
+  <Import Project="../../../../packages/dotnet/Runic.Application.Views.Desktop/build/Runic.Application.Views.Desktop.props" />
+  <ItemGroup>
+    <ProjectReference Include="../../../../packages/dotnet/Runic.Application.Views.Desktop/Runic.Application.Views.Desktop.csproj" />
+  </ItemGroup>
+  <Import Project="../../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
+  <Import Project="../../../../packages/dotnet/Runic.Application.Views.Desktop/build/Runic.Application.Views.Desktop.targets" />
+</Project>

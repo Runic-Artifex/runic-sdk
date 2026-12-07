@@ -2456,7 +2456,9 @@ public sealed partial class DesktopWindow : IAsyncDisposable
         {
             while (IsOpen && !signal.Task.IsCompleted && !_closed.Task.IsCompleted)
             {
-                await Task.WhenAny(signal.Task, _closed.Task, Task.Delay(ClosePollInterval)).ConfigureAwait(false);
+                // The poll's timer stops when either task completes first (CA2027); the wait never throws.
+                await ((Task)Task.WhenAny(signal.Task, _closed.Task)).WaitAsync(ClosePollInterval)
+                    .ConfigureAwait(ConfigureAwaitOptions.SuppressThrowing);
             }
         }
         finally

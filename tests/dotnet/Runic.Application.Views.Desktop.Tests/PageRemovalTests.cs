@@ -103,7 +103,7 @@ internal sealed class PageRemovalTests
         {
             var early = await browser.RequestAsync("{\"kind\":\"snapshot\",\"route\":\"guardedShell\"}", cancellation);
             Require(Reason(early) == "no-hello", $"A request before the hello was answered {early}.");
-            var hello = JsonDocument.Parse(await browser.RequestAsync(Hello, cancellation)).RootElement;
+            var hello = JsonElement.Parse(await browser.RequestAsync(Hello, cancellation));
             Require(hello.GetProperty("ok").GetBoolean() && hello.GetProperty("protocol").GetInt32() == 4
                 && hello.GetProperty("implementation").GetProperty("name").GetString() == "Runic.Application.Views",
                 $"The hello was answered {hello}.");
@@ -122,7 +122,7 @@ internal sealed class PageRemovalTests
             again = await reconnected.RequestAsync(Hello, cancellation);
             if (!again.StartsWith("{\"ok\":true", StringComparison.Ordinal)) break;
         }
-        Require(JsonDocument.Parse(again).RootElement.GetProperty("error").GetProperty("kind").GetString() == "released",
+        Require(JsonElement.Parse(again).GetProperty("error").GetProperty("kind").GetString() == "released",
             $"The session of a closed connection was answered {again}.");
     }
 
@@ -151,7 +151,7 @@ internal sealed class PageRemovalTests
     }
 
     private static string? Reason(string reply) =>
-        JsonDocument.Parse(reply).RootElement is { } root && root.TryGetProperty("error", out var error)
+        JsonElement.Parse(reply) is { } root && root.TryGetProperty("error", out var error)
             && error.TryGetProperty("reason", out var reason) ? reason.GetString() : null;
 
     private const string ReleasedReply = "{\"ok\":false,\"error\":{\"kind\":\"released\",\"message\":\"This View was released.\"}}";

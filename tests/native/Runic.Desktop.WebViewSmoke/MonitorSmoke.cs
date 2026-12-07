@@ -321,9 +321,9 @@ internal static partial class MonitorSmoke
             await window.FocusAsync();
             // The runner's console can keep the foreground; topmost puts the window above it for the pixel and the click.
             await window.InvokeNativeAsync(handle => _ = SetWindowPos(handle, -1, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0040)); // HWND_TOPMOST, NOSIZE|NOMOVE|SHOWWINDOW
-            var geometry = JsonDocument.Parse(await ScriptAsync(surface,
+            var geometry = JsonElement.Parse(await ScriptAsync(surface,
                 "const r = document.getElementById('target').getBoundingClientRect(); return JSON.stringify({ x: r.left + r.width / 2, y: r.top + r.height / 2, ratio: devicePixelRatio });")
-                ?? "{}").RootElement;
+                ?? "{}");
             double pageX = geometry.GetProperty("x").GetDouble(), pageY = geometry.GetProperty("y").GetDouble();
             double ratio = geometry.GetProperty("ratio").GetDouble();
             var child = GetWindow(window.NativeHandle, 5); // GW_CHILD

@@ -205,9 +205,12 @@
     <RuntimeHostConfigurationOption Include="Runic.Application.FrontendWebRoot" Value="$(_RunicApplicationFrontendWebRoot)" Trim="true" />
   </ItemGroup>
   <!-- dotnet runic dev's development server fallback (#1085, #1086) is for untrimmed development builds only: a trimmed
-       or NativeAOT publish turns it off, so the trimmer removes it and its HTTP client. Only the publish: PrepareForILLink
-       runs before ILLink and before ILC writes its options, never in a build, so a project that sets PublishAot or
-       PublishTrimmed keeps the fallback in its builds and in their runtimeconfig.json. -->
+       or NativeAOT publish turns it off, so the trimmer removes it and its HTTP client. Only the publish: the switch is
+       added before the trimmer's feature settings are computed, never in a build, so a project that sets PublishAot or
+       PublishTrimmed keeps the fallback in its builds and in their runtimeconfig.json. ILLink 10 computes them in
+       PrepareForILLink, which ILC 10 also runs; ILLink 11 in _PrepareTrimConfiguration, which PrepareForILLink depends
+       on and ILC 11 runs instead of it (#1456). Each publish feature-switch target therefore runs before both, once:
+       whichever comes first. -->
   <!-- Development-only views and members ([RunicDevelopmentOnly], D072.12/D072.13): RunicDevelopmentOnlyViews=auto (the
        default) leaves them out of trimmed and NativeAOT publishes, here for the same reason, so that the trimmer removes
        their Bridges and members; true keeps them in every publish. Builds, dotnet run and untrimmed publishes keep them. -->
@@ -248,7 +251,7 @@
            Condition="'@(_RunicClientModuleDuplicate)' != ''"
            Text="The assembly %(_RunicClientModuleDuplicate.Identity) has more than one RunicApplicationFrontendClientModule. Keep one item per assembly." />
   </Target>
-  <Target Name="_RunicViewsPublishFeatureSwitches" BeforeTargets="PrepareForILLink">
+  <Target Name="_RunicViewsPublishFeatureSwitches" BeforeTargets="PrepareForILLink;_PrepareTrimConfiguration">
     <ItemGroup>
       <RuntimeHostConfigurationOption Include="Runic.Application.DevelopmentServerForwarding" Value="false" Trim="true" />
       <RuntimeHostConfigurationOption Include="Runic.Application.Views.DevelopmentOnlyViews" Value="false" Trim="true"
@@ -260,7 +263,7 @@
        or NativeAOT publish in which no assembly of the application has it, and none names RunicBlob or RunicUpload in its
        metadata (one whose Bridges a generator before 0.23 wrote, or a ViewModel that uses them), turns blobs/1 off, so
        the trimmer removes the Window's blob store and the hosts' blob endpoints. RunicBridgeBlobs=true keeps them. Only
-       the publish, as above: builds and dotnet run keep blobs/1. -->
+       the publish, before PrepareForILLink or _PrepareTrimConfiguration as above: builds and dotnet run keep blobs/1. -->
   <UsingTask TaskName="RunicViewsFindBlobUse" TaskFactory="RoslynCodeTaskFactory"
              AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
     <ParameterGroup>
@@ -317,7 +320,7 @@
       ]]></Code>
     </Task>
   </UsingTask>
-  <Target Name="_RunicViewsPublishBlobsFeatureSwitch" BeforeTargets="PrepareForILLink" Condition="'$(RunicBridgeBlobs)' != 'true'">
+  <Target Name="_RunicViewsPublishBlobsFeatureSwitch" BeforeTargets="PrepareForILLink;_PrepareTrimConfiguration" Condition="'$(RunicBridgeBlobs)' != 'true'">
     <ItemGroup>
       <_RunicViewsBlobCandidate Include="@(IntermediateAssembly)" />
       <_RunicViewsBlobCandidate Include="@(ReferencePath)" Condition="'%(ReferencePath.FrameworkReferenceName)' == ''" />
@@ -1126,11 +1129,37 @@
       <_RunicBridgeAnalyzerWarningsArgument></_RunicBridgeAnalyzerWarningsArgument>
       <_RunicBridgeAnalyzerWarningsArgument Condition="'@(_RunicBridgeShapeAnalyzer)' != '' and '$(_RunicBridgeAnalyzersSkipped)' != 'true' and '$(RunicApplicationFrontendModelAssembly)' == ''">--analyzer-warnings</_RunicBridgeAnalyzerWarningsArgument>
     </PropertyGroup>
+    <!-- #1457: the generator loads the application's assemblies into its own runtime, so that runtime must be at least
+         as new as the application's target framework. Its runtimeconfig.json names .NET 10 with rollForward Major (#614),
+         which keeps it on .NET 10 whenever that runtime is installed, where a net11.0 application's references to the
+         .NET 11 framework (System.Runtime 11.0.0.0) do not load (RUNICBRIDGE005). For an application of a newer major
+         version, the generator runs with a copy of its runtimeconfig.json that names that version instead, still with
+         rollForward Major: the application's own major version, its newest patch, else the next newer one installed, as
+         for the application itself. An application of the generator's major version or older runs it as before. -->
+    <PropertyGroup Condition="'$(_RunicBridgeReuseGenerated)' != 'true'">
+      <_RunicBridgeCodegenRuntimeConfig>$([System.IO.Path]::ChangeExtension('$(_RunicBridgeCodegenDll)', '.runtimeconfig.json'))</_RunicBridgeCodegenRuntimeConfig>
+      <_RunicBridgeApplicationRuntimeMajor></_RunicBridgeApplicationRuntimeMajor>
+      <_RunicBridgeApplicationRuntimeMajor Condition="'$(TargetFrameworkIdentifier)' == '.NETCoreApp' and '$(TargetFramework)' != ''">$([MSBuild]::GetTargetFrameworkVersion('$(TargetFramework)', 1))</_RunicBridgeApplicationRuntimeMajor>
+      <_RunicBridgeCodegenRuntimeConfigText></_RunicBridgeCodegenRuntimeConfigText>
+      <_RunicBridgeCodegenRuntimeConfigText Condition="'$(_RunicBridgeApplicationRuntimeMajor)' != '' and Exists('$(_RunicBridgeCodegenRuntimeConfig)')">$([System.IO.File]::ReadAllText('$(_RunicBridgeCodegenRuntimeConfig)'))</_RunicBridgeCodegenRuntimeConfigText>
+      <_RunicBridgeCodegenRuntimeMajor>$([System.Text.RegularExpressions.Regex]::Match('$(_RunicBridgeCodegenRuntimeConfigText)', '"name":\s*"Microsoft\.NETCore\.App",\s*"version":\s*"\d+').Value)</_RunicBridgeCodegenRuntimeMajor>
+      <_RunicBridgeCodegenRuntimeMajor>$([System.Text.RegularExpressions.Regex]::Match('$(_RunicBridgeCodegenRuntimeMajor)', '\d+$').Value)</_RunicBridgeCodegenRuntimeMajor>
+      <_RunicBridgeCodegenRuntimeConfigOverride></_RunicBridgeCodegenRuntimeConfigOverride>
+      <_RunicBridgeCodegenRuntimeConfigOverride Condition="'$(_RunicBridgeCodegenRuntimeMajor)' != '' and $(_RunicBridgeApplicationRuntimeMajor) &gt; $(_RunicBridgeCodegenRuntimeMajor)">$(_RunicBridgeConfigurationIntermediateDirectory)runic-bridge-codegen.runtimeconfig.json</_RunicBridgeCodegenRuntimeConfigOverride>
+      <_RunicBridgeCodegenHostArguments></_RunicBridgeCodegenHostArguments>
+      <_RunicBridgeCodegenHostArguments Condition="'$(_RunicBridgeCodegenRuntimeConfigOverride)' != ''">exec --runtimeconfig &quot;$(_RunicBridgeCodegenRuntimeConfigOverride)&quot;</_RunicBridgeCodegenHostArguments>
+    </PropertyGroup>
+    <PropertyGroup Condition="'$(_RunicBridgeCodegenRuntimeConfigOverride)' != ''">
+      <_RunicBridgeCodegenRuntimeConfigText>$([System.Text.RegularExpressions.Regex]::Replace('$(_RunicBridgeCodegenRuntimeConfigText)', '("name":\s*"Microsoft\.NETCore\.App",\s*"version":\s*")[^"]*"', '${1}$(_RunicBridgeApplicationRuntimeMajor).0.0"'))</_RunicBridgeCodegenRuntimeConfigText>
+      <_RunicBridgeCodegenRuntimeConfigText>$([System.Text.RegularExpressions.Regex]::Replace('$(_RunicBridgeCodegenRuntimeConfigText)', '"tfm":\s*"net[0-9.]+"', '"tfm": "net$(_RunicBridgeApplicationRuntimeMajor).0"'))</_RunicBridgeCodegenRuntimeConfigText>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_RunicBridgeCodegenRuntimeConfigOverride)" Lines="$(_RunicBridgeCodegenRuntimeConfigText)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Condition="'$(_RunicBridgeCodegenRuntimeConfigOverride)' != ''" />
     <Delete Files="$(_RunicBridgeGeneratedDir)$(_RunicBridgeNoViewsMarker)" Condition="'$(_RunicBridgeReuseGenerated)' != 'true'" />
     <!-- The generator reports its diagnostics in canonical form. They are
          logged once with their codes (see RunicViewsReportCommandResult);
          a failure that reported none is RUNICBRIDGE024, an internal error. -->
-    <Exec Command="dotnet &quot;$(_RunicBridgeCodegenDll)&quot; --generate &quot;$(_RunicBridgeInputAssembly)&quot; &quot;$(_RunicBridgeGeneratedDir)&quot; $(_RunicBridgeAotArgument) $(_RunicBridgeCompositionArgument) $(_RunicBridgeReactiveUiFlavorArgument) $(_RunicBridgeOptionalArgument) $(_RunicBridgeClientLibraryArgument) $(_RunicBridgeClientModuleArguments) $(_RunicBridgeAnalyzerWarningsArgument) $(_RunicBridgePathMapArgument) $(_RunicBridgeFrameworkArgument)"
+    <Exec Command="dotnet $(_RunicBridgeCodegenHostArguments) &quot;$(_RunicBridgeCodegenDll)&quot; --generate &quot;$(_RunicBridgeInputAssembly)&quot; &quot;$(_RunicBridgeGeneratedDir)&quot; $(_RunicBridgeAotArgument) $(_RunicBridgeCompositionArgument) $(_RunicBridgeReactiveUiFlavorArgument) $(_RunicBridgeOptionalArgument) $(_RunicBridgeClientLibraryArgument) $(_RunicBridgeClientModuleArguments) $(_RunicBridgeAnalyzerWarningsArgument) $(_RunicBridgePathMapArgument) $(_RunicBridgeFrameworkArgument)"
           ConsoleToMSBuild="true" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true"
           Condition="'$(_RunicBridgeReuseGenerated)' != 'true'">
       <Output TaskParameter="ExitCode" PropertyName="_RunicBridgeCodegenExitCode" />
