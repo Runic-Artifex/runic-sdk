@@ -4,12 +4,13 @@ inputs:
   dotnet:
     description: Install the pinned .NET SDK
     default: "true"
-  additional-dotnet:
+  consumer-dotnet:
     description: >-
-      Also install the certified newer-major .NET SDK next to the pinned one, in a directory of its own that comes
-      first on PATH. The repository still builds with the global.json SDK; projects outside it, which have no
-      global.json, use the newer SDK and run on the pinned SDK's runtime.
-    default: "false"
+      A .NET SDK version to install alone, at the end, in a directory of its own that then comes first on PATH and in
+      DOTNET_ROOT, as on a machine without the repository's SDK: projects outside the repository build with it. The
+      repository itself no longer resolves an SDK then (global.json pins the .NET 11 SDK), so the job's later steps
+      run dotnet only outside it. Empty: none.
+    default: ""
   nuget:
     description: >-
       NuGet package cache to restore: core (the locked RunicSdk.Core.slnx restore),
@@ -35,11 +36,14 @@ runs:
   steps:
     # Every job that runs tests sets up the SDK; native-musl, which does not, uses the action itself.
     - uses: ./.github/actions/test-timeout-scale
-    # The pinned SDK goes into its own directory, which setup-dotnet puts first on PATH and in DOTNET_ROOT.
-    # In the image's directory, a newer preinstalled SDK (11.0.100 since ubuntu-24.04 20261111.370.1) is what
-    # projects outside the repo resolve, such as the template and consumer projects, which have no global.json.
-    # dotnet-install fails now and then ("Failed to install dotnet, exit code: 1. Fatal error.": four jobs in October and
-    # November 2026, on Windows), so a failed install is tried once more, after a pause and from an empty directory.
+    # The pinned SDK (global.json, the .NET 11 SDK) and the .NET 10 SDK go into one directory of their own, which
+    # setup-dotnet puts first on PATH and in DOTNET_ROOT. The repository's projects target net10.0, so its tests and tools
+    # run on the .NET 10 runtime, ASP.NET Core runtime and, on Windows, Windows Desktop runtime that the .NET 10 SDK brings
+    # (D088.1). That SDK's version is eng/toolchain.mjs's dotnetSdk, the baseline applications are certified with: its
+    # dotnet-version here. Projects outside the repository, such as the template and consumer projects, which have no
+    # global.json, resolve the newest SDK of the directory, the pinned one; one that pins SDK 10 in its global.json
+    # (examples/split-ci) resolves the .NET 10 SDK.
+    # In the image's directory, a preinstalled SDK (11.0.100 since ubuntu-24.04 20261111.370.1) would be another.
     - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
       id: dotnet
       if: inputs.dotnet == 'true'
@@ -48,6 +52,7 @@ runs:
         DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet
       with:
         global-json-file: global.json
+        dotnet-version: 10.0.404
     - name: Wait before installing the .NET SDK again
       if: steps.dotnet.outcome == 'failure'
       shell: bash
@@ -64,6 +69,7 @@ runs:
         DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet
       with:
         global-json-file: global.json
+        dotnet-version: 10.0.404
     - name: Check that projects outside the repository resolve the pinned SDK
       if: inputs.dotnet == 'true'
       shell: bash
@@ -74,48 +80,13 @@ runs:
           echo "::error title=Unpinned .NET SDK::A project outside the repository resolves SDK $resolved, not the pinned $pinned."
           exit 1
         fi
-        echo "Outside the repository, dotnet resolves the pinned SDK $pinned."
-    # The certified additional SDKs of eng/toolchain.mjs are the dotnet-version of this step. Both SDKs share one
-    # directory, so the newer one finds the pinned SDK's runtime, which net10.0 applications need.
-    - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
-      id: additional-dotnet
-      if: inputs.dotnet == 'true' && inputs.additional-dotnet == 'true'
-      continue-on-error: true
-      env:
-        DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet-additional
-      with:
-        global-json-file: global.json
-        dotnet-version: 11.0.100
-    - name: Wait before installing the additional .NET SDK again
-      if: steps.additional-dotnet.outcome == 'failure'
-      shell: bash
-      env:
-        INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet-additional
-      run: |
-        echo "::warning title=Infrastructure retry::Installing the .NET SDK failed; trying once more in 30 s."
-        if command -v cygpath >/dev/null; then INSTALL_DIR=$(cygpath -u "$INSTALL_DIR"); fi
-        rm -rf "$INSTALL_DIR"
-        sleep 30
-    - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
-      if: steps.additional-dotnet.outcome == 'failure'
-      env:
-        DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet-additional
-      with:
-        global-json-file: global.json
-        dotnet-version: 11.0.100
-    - name: Check that projects outside the repository resolve the additional SDK
-      if: inputs.dotnet == 'true' && inputs.additional-dotnet == 'true'
-      shell: bash
-      run: |
-        pinned=$(sed -n 's/.*"version": *"\([^"]*\)".*/\1/p' global.json)
-        additional=$(ls "$RUNNER_TOOL_CACHE/runic-dotnet-additional/sdk" | sort -V | tail -n 1)
-        repository=$(dotnet --version)
-        resolved=$(cd "$RUNNER_TEMP" && dotnet --version)
-        if [ "$repository" != "$pinned" ] || [ "$resolved" != "$additional" ]; then
-          echo "::error title=Additional .NET SDK::The repository resolves SDK $repository (expected $pinned); a project outside it resolves $resolved (expected $additional)."
+        if ! dotnet --list-runtimes | grep -q '^Microsoft\.NETCore\.App 10\.'; then
+          echo "::error title=.NET 10 runtime::The .NET 10 runtime that the repository's net10.0 projects run on is not installed."
+          dotnet --list-runtimes
           exit 1
         fi
-        echo "Outside the repository, dotnet resolves SDK $resolved; the repository keeps $pinned."
+        echo "Outside the repository, dotnet resolves the pinned SDK $pinned."
+        dotnet --list-sdks
         dotnet --list-runtimes
     - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
       with:
@@ -189,3 +160,44 @@ runs:
         grep -q 'EBUSY: failed to link binaries' "$log" || exit 1
         echo "::warning::bun install could not link binaries (EBUSY, #291); reinstalling once."
         bun install --frozen-lockfile --force
+    # The consumer SDK: last, because the repository no longer resolves an SDK once it comes first on PATH. Both
+    # attempts start from an empty directory, so a project outside the repository finds this SDK and no other.
+    - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      id: consumer-dotnet
+      if: inputs.dotnet == 'true' && inputs.consumer-dotnet != ''
+      continue-on-error: true
+      env:
+        DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet-consumer
+      with:
+        dotnet-version: ${{ inputs.consumer-dotnet }}
+    - name: Wait before installing the consumer .NET SDK again
+      if: steps.consumer-dotnet.outcome == 'failure'
+      shell: bash
+      env:
+        INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet-consumer
+      run: |
+        echo "::warning title=Infrastructure retry::Installing the .NET SDK failed; trying once more in 30 s."
+        if command -v cygpath >/dev/null; then INSTALL_DIR=$(cygpath -u "$INSTALL_DIR"); fi
+        rm -rf "$INSTALL_DIR"
+        sleep 30
+    - uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0
+      if: steps.consumer-dotnet.outcome == 'failure'
+      env:
+        DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet-consumer
+      with:
+        dotnet-version: ${{ inputs.consumer-dotnet }}
+    - name: Check that projects outside the repository resolve the consumer SDK alone
+      if: inputs.dotnet == 'true' && inputs.consumer-dotnet != ''
+      shell: bash
+      env:
+        CONSUMER: ${{ inputs.consumer-dotnet }}
+      run: |
+        resolved=$(cd "$RUNNER_TEMP" && dotnet --version)
+        sdks=$(dotnet --list-sdks | wc -l)
+        if [ "$resolved" != "$CONSUMER" ] || [ "$sdks" != 1 ]; then
+          echo "::error title=Consumer .NET SDK::A project outside the repository resolves SDK $resolved of $sdks installed, not $CONSUMER alone."
+          dotnet --list-sdks
+          exit 1
+        fi
+        echo "Outside the repository, dotnet resolves SDK $resolved alone."
+        dotnet --list-runtimes

@@ -76,7 +76,7 @@ internal static partial class AppearanceSmoke
     {
         var json = await surface.ExecuteJavaScriptAsync(ReadScript, StepTimeout)
             ?? throw new InvalidOperationException("The page returned no media query values.");
-        var values = JsonDocument.Parse(json).RootElement;
+        var values = JsonElement.Parse(json);
         return new(values.GetProperty("contrast").GetString()!, values.GetProperty("forcedColors").GetString()!,
             values.GetProperty("reducedMotion").GetString()!);
     }

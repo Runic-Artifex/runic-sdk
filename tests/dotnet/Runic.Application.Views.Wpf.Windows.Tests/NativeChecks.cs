@@ -105,12 +105,12 @@ internal sealed partial class NativeChecks
                 }
             });
             await view.OpenAsync();
-            await Task.WhenAny(connected.Task, Task.Delay(TestTimeouts.Scale(TimeSpan.FromSeconds(20))));
+            await connected.Task.CompletesWithinAsync(TestTimeouts.Scale(TimeSpan.FromSeconds(20)));
             Program.Check(window.IsVisible && child.Handle != 0, "The WebView did not remain inside the WPF shell.");
             lock (connectionIds)
                 Program.Check(connectionIds.Count == 1, $"The first document did not authenticate. Events: {string.Join(", ", events)}.");
             await view.Surface.RunJavaScriptAsync("location.reload();");
-            await Task.WhenAny(reconnected.Task, Task.Delay(TestTimeouts.Scale(TimeSpan.FromSeconds(20))));
+            await reconnected.Task.CompletesWithinAsync(TestTimeouts.Scale(TimeSpan.FromSeconds(20)));
             lock (connectionIds)
                 Program.Check(reconnected.Task.IsCompleted, $"The reloaded document did not reconnect. Events: {string.Join(", ", events)}.");
             Program.Check(!attachment.Disposed, "Browser reload retired the child session.");

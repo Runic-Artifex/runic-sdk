@@ -63,7 +63,7 @@ public sealed class CodegenShapeViewModel : INotifyPropertyChanged
     public JsonElement Any { get; set; }
     public JsonElement? MaybeAny { get; set; }
     public JsonNode? Node { get; set; } = JsonNode.Parse("""{"a":[1,true,null,"s"]}""");
-    public CodegenJson Json { get; set; } = new(JsonDocument.Parse("[1]").RootElement.Clone(), null, JsonValue.Create("required"));
+    public CodegenJson Json { get; set; } = new(JsonElement.Parse("[1]"), null, JsonValue.Create("required"));
 
     // typeof() carries no annotations: the input is CodegenSlot<string> with
     // non-nullable members, and shares the state property's declaration.

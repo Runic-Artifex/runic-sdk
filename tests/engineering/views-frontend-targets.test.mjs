@@ -785,6 +785,31 @@ test("a trimmed or NativeAOT publish turns blobs/1 off unless an assembly's Brid
   assert.deepEqual(blobs(kept, true), [], "RunicBridgeBlobs=true did not keep blobs/1 in a publish.");
 });
 
+// #1456: ILLink 10 computes the trimmer's feature settings, which ILC receives as --feature: lines, in PrepareForILLink
+// (and ILC 10 runs it); ILLink 11 in _PrepareTrimConfiguration, which PrepareForILLink depends on and ILC 11 runs alone.
+// The stand-ins compute _TrimmerFeatureSettings where each version does; Runic.Application.Views' publish switches must
+// be in it in each of the three orders.
+test("the Views publish switches reach the trimmer's feature settings of ILLink and ILC 10 and 11 (#1456)", () => {
+  const settings = `<ItemGroup><_TrimmerFeatureSettings Include="@(RuntimeHostConfigurationOption)" Condition="'%(RuntimeHostConfigurationOption.Trim)' == 'true'" /></ItemGroup>`;
+  const standIns = {
+    "ILLink 10": `  <Target Name="PrepareForILLink">${settings}</Target>`,
+    "ILLink 11": `  <Target Name="_PrepareTrimConfiguration">${settings}</Target>\n  <Target Name="PrepareForILLink" DependsOnTargets="_PrepareTrimConfiguration" />`,
+  };
+  const runs = [["ILLink 10", "PrepareForILLink"], ["ILLink 11", "PrepareForILLink"], ["ILLink 11", "_PrepareTrimConfiguration"]];
+  for (const [index, [version, target]] of runs.entries()) {
+    const app = fixture(`feature-settings-${index}`, { name: "app", private: true },
+      `  <PropertyGroup><PublishAot>true</PublishAot></PropertyGroup>\n${standIns[version]}`);
+    const result = spawnSync("dotnet", ["msbuild", join(app.project, "App.proj"), "-nologo", "-noAutoResponse", "-nodeReuse:false",
+      `-t:${target}`, "-getItem:_TrimmerFeatureSettings"], { cwd: app.project, encoding: "utf8" });
+    assert.equal(result.status, 0, result.stdout + result.stderr);
+    assert.deepEqual((JSON.parse(result.stdout).Items._TrimmerFeatureSettings ?? []).map(item => `${item.Identity}=${item.Value}`).sort(), [
+      "Runic.Application.DevelopmentServerForwarding=false",
+      "Runic.Application.Views.Blobs=false",
+      "Runic.Application.Views.DevelopmentOnlyViews=false",
+    ], `${version}, ${target}`);
+  }
+});
+
 // API-30: RunicDevelopmentOnlyViews and RunicBridgeBlobs take auto (the default, also empty) or true, without case.
 // Another value, such as false or a typo, is warning RUNICBRIDGE075 in a build, which goes on as auto.
 test("RUNICBRIDGE075: RunicDevelopmentOnlyViews and RunicBridgeBlobs other than auto or true warn", () => {

@@ -640,7 +640,7 @@ internal sealed class PresentationRun(JsonObject? policy) : IAsyncDisposable
         Event("session.closed", id, new JsonObject { ["reason"] = "transportClosed" });
         foreach (var (invocationId, invocation) in _invocations.Where(i => i.Value.Session == id && i.Value.Release is not null).ToList())
         {
-            if (await Task.WhenAny(invocation.Release!.Task, Task.Delay(Wait)) != invocation.Release.Task || !invocation.Release.Task.IsCanceled) continue;
+            if (!await invocation.Release!.Task.CompletesWithinAsync(Wait) || !invocation.Release.Task.IsCanceled) continue;
             State(invocationId, "failed");
             Event("invocation.failed", invocationId, new JsonObject { ["category"] = "transportClosed" });
             Outcome(invocationId, "failed", await NextDiagnosticAsync(TimeSpan.FromMilliseconds(500)));

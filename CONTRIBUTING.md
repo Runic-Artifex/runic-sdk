@@ -1,7 +1,9 @@
 # Contributing to Runic SDK
 
 Run all workspace commands from the SDK root. Install the versions in `global.json`,
-`.node-version` and `package.json`; Linux developers can use `nix develop`.
+`.node-version` and `package.json`, and the .NET 10 runtime and ASP.NET Core runtime
+that the projects run on (or the .NET 10 SDK of `bun eng/toolchain.mjs dotnetSdk`,
+which brings both); Linux developers can use `nix develop`.
 
 ```sh
 bun run bootstrap
@@ -285,10 +287,13 @@ compatibility metadata and the release scripts read each package's version from
 `eng/workspace.json`.
 
 `global.json`, `.node-version`, the `packageManager` in `package.json` and the
-npm/pnpm install in `.github/actions/setup-sdk/action.yml` own the toolchain pins;
-`bun eng/toolchain.mjs` prints them. The engineering tests check the template
-package-manager defaults and the Bun, npm and pnpm archives in `flake.nix` against
-them; update those copies in the same change.
+.NET 10 SDK and npm/pnpm installs in `.github/actions/setup-sdk/action.yml` own the toolchain pins;
+`bun eng/toolchain.mjs` prints them. The repository builds with the .NET 11 SDK of
+`global.json`; its projects target `net10.0` and run on the runtime of the .NET 10 SDK
+installed beside it, which is also the SDK that applications are certified with
+(`dotnetSdk`; see [.NET SDKs](eng/ci/README.md#net-sdks)). The engineering tests check the template
+package-manager defaults, the Bun, npm and pnpm archives in `flake.nix` and the .NET 10
+SDK in `nix/toolchain` against them; update those copies in the same change.
 
 The DynamicData example and fixture fail to build when `DynamicDataForkRoot` is
 not at `dynamicData.forkRevision` from `eng/workspace.json`. Pass

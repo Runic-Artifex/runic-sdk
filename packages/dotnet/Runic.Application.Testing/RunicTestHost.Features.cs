@@ -74,7 +74,7 @@ public sealed partial class RunicTestHost
             await request.FailAsync("rejected", "busy", "The window already shows a dialog.").ConfigureAwait(false);
             return true;
         }
-        var json = JsonDocument.Parse(message.ToJsonString()).RootElement.Clone();
+        var json = JsonElement.Parse(message.ToJsonString());
         var recorded = new RunicTestDialogRequest(window.Id, RunicTestDialogRequest.KindOf(request.Kind, json), json);
         window.RecordDialog(recorded);
         RunicTestDialogAnswer? answer = null;
@@ -211,7 +211,7 @@ public sealed partial class RunicTestHostedWindow
     {
         get
         {
-            lock (_menuGate) return _menuBar is null ? null : JsonDocument.Parse(_menuBar.ToJsonString()).RootElement.Clone();
+            lock (_menuGate) return _menuBar is null ? null : JsonElement.Parse(_menuBar.ToJsonString());
         }
     }
 

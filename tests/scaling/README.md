@@ -122,6 +122,16 @@ Two more fixtures share the ViewModels, each published once with K = 0 (sizes `[
   `…/System.Net.Security` with limit 0.
 - [`aot-size/TranslationsFixture`](aot-size/TranslationsFixture): the CS-WebUI fixture with Runic.Translations.Hosting
   and Runic.Application.Views.Translations registered. `aot/views-translations/executable-bytes` (2 % margin).
+- [`aot-size/Net11Fixture`](aot-size/Net11Fixture): the Desktop fixture's application targeting `net11.0` on the
+  repository's `net10.0` packages (D088.1), published with ILC 11. `aot/desktop-net11/executable-bytes` (2 % margin).
+
+`measure.mjs` also checks two things a publish must do, and fails without changing a budget. ILC's response file
+(`obj/Release/<tfm>/<rid>/native/<assembly>.ilc.rsp`) of the Desktop fixture on `net10.0` (ILC 10) and on `net11.0`
+(ILC 11) must have a `--feature:` line for each of Runic's publish switches, `Runic.Application.Views.Blobs`,
+`…Desktop.DevelopmentAssets`, `Runic.Application.DevelopmentServerForwarding`, `Runic.Desktop.WebUiRemoteDebugging` and
+`Runic.Application.Views.DevelopmentOnlyViews`, all `false` (#1456). And the `net11.0` build must have generated its
+Shell Bridge with the .NET 10 runtime installed too, where the generator would otherwise run on .NET 10 and fail to load
+the application (#1457).
 
 `--rid` with another runtime publishes only the CS-WebUI fixture and lists every metric's values without checking them.
 

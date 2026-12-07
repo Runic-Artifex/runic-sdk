@@ -413,8 +413,7 @@ internal sealed class PathWatcherTests
         stale.Dispose();
 
         File.WriteAllText(Path.Combine(directory, "after"), "1");
-        var reported = await Task.WhenAny(sink.Path.Task, Task.Delay(TimeSpan.FromSeconds(10)));
-        Require(reported == sink.Path.Task, "Disposing one lease of a sink stopped the watch its other lease holds.");
+        Require(await sink.Path.Task.CompletesWithinAsync(TimeSpan.FromSeconds(10)), "Disposing one lease of a sink stopped the watch its other lease holds.");
     }
 
     private sealed class RecordingSink : IDirectoryWatchSink

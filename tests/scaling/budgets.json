@@ -310,6 +310,15 @@
       "margin": 0.02,
       "note": "the whole linux-x64 executable of the Runic.Desktop host fixture (DesktopFixture, RunicDesktopServer=None, K = 0); the limit is the measurement plus 2 %. 14,559,552 B before the remote-debugging switch (#1112) and the manifest read without HttpClient (#1113). 10,624,552 B before #1193 left Bridge blobs out"
     },
+    "aot/desktop-net11/executable-bytes": {
+      "class": "total",
+      "sizes": [0, 0],
+      "limit": 10845375,
+      "measured": [10632720, 10632720],
+      "margin": 0.02,
+      "issue": "sdk#1456",
+      "note": "the whole linux-x64 executable of the Runic.Desktop host fixture on net11.0 (Net11Fixture: DesktopFixture's application, ILC 11, D088.1), K = 0; the limit is the measurement plus 2 %"
+    },
     "aot/desktop/framework/System.Net.Http": {
       "class": "total",
       "sizes": [0, 0],

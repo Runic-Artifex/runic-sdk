@@ -162,7 +162,7 @@ public sealed class WindowsMenuModelTests
     [Test]
     public void SharedVectorsReachTheWin32Menu()
     {
-        var rules = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "menu-entries.json"))).RootElement;
+        var rules = JsonElement.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "menu-entries.json")));
         IEnumerable<string> Values(string group, string kind) =>
             rules.GetProperty(group).GetProperty(kind).EnumerateArray().Select(static value => value.ValueKind == JsonValueKind.String
                 ? value.GetString()!

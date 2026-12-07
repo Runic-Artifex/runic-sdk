@@ -8,7 +8,7 @@ namespace Runic.Desktop.Tests;
 public sealed class DesktopShortcutTests
 {
     private static JsonElement Cases() =>
-        JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "shortcuts.json"))).RootElement;
+        JsonElement.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "shortcuts.json")));
 
     // The same cases as matchesShortcut and formatShortcut in @runic-artifex/views.
     [Test]
@@ -106,7 +106,7 @@ public sealed class DesktopMenuBarTests
 
     // The same vectors as the status icon menu (Runic.Platform.Runtime.Tests, StatusIconMenuRuleTests).
     private static JsonElement Rules() =>
-        JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "menu-entries.json"))).RootElement;
+        JsonElement.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "fixtures", "menu-entries.json")));
 
     private static IEnumerable<string> Values(JsonElement rules, string group, string kind) =>
         rules.GetProperty(group).GetProperty(kind).EnumerateArray().Select(static value => value.ValueKind == JsonValueKind.String

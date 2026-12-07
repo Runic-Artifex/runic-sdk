@@ -16,8 +16,9 @@
   </PropertyGroup>
   <!-- sdk#1221: a browser window's Development DevTools Protocol endpoint (CsWebUiRemoteDebugging, D070.7) is for untrimmed
        development builds such as dotnet runic dev's, as in Runic.Desktop.targets: a trimmed or NativeAOT publish turns it
-       off, so the trimmer removes it and its HTTP client. Only the publish, and once when both hosts add the switch. -->
-  <Target Name="_RunicCsWebUiPublishFeatureSwitches" BeforeTargets="PrepareForILLink">
+       off, so the trimmer removes it and its HTTP client. Only the publish, before PrepareForILLink or
+       _PrepareTrimConfiguration (ILLink and ILC 11, #1456), and once when both hosts add the switch. -->
+  <Target Name="_RunicCsWebUiPublishFeatureSwitches" BeforeTargets="PrepareForILLink;_PrepareTrimConfiguration">
     <ItemGroup Condition="'@(RuntimeHostConfigurationOption->WithMetadataValue('Identity', 'Runic.Desktop.WebUiRemoteDebugging'))' == ''">
       <RuntimeHostConfigurationOption Include="Runic.Desktop.WebUiRemoteDebugging" Value="false" Trim="true" />
     </ItemGroup>

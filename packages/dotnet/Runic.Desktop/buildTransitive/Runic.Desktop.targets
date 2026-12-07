@@ -38,10 +38,11 @@
   </ItemGroup>
   <!-- A CS-WebUI window's Development DevTools Protocol endpoint (WebUiRemoteDebugging, D070.7) is for untrimmed
        development builds such as dotnet runic dev's: a trimmed or NativeAOT publish turns it off, so the trimmer removes
-       it and its HTTP client. Only the publish: PrepareForILLink runs before ILLink and before ILC writes its options,
+       it and its HTTP client. Only the publish: before PrepareForILLink (ILLink and ILC 10) or
+       _PrepareTrimConfiguration (ILLink and ILC 11, #1456), whichever computes the trimmer's feature settings first,
        never in a build, so a project that sets PublishAot or PublishTrimmed keeps the endpoint in its builds and in
        their runtimeconfig.json. -->
-  <Target Name="_RunicDesktopPublishFeatureSwitches" BeforeTargets="PrepareForILLink">
+  <Target Name="_RunicDesktopPublishFeatureSwitches" BeforeTargets="PrepareForILLink;_PrepareTrimConfiguration">
     <ItemGroup>
       <RuntimeHostConfigurationOption Include="Runic.Desktop.WebUiRemoteDebugging" Value="false" Trim="true" />
     </ItemGroup>

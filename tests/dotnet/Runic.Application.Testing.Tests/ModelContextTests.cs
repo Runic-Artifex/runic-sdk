@@ -139,7 +139,7 @@ public sealed class ModelContextTests
         using var session = new WindowContentSession(transport, new WindowContentSessionOptions { RootModel = model, ModelContext = context });
         var exposure = context.InvokeAsync(() => session.Expose("item", new object(),
             static (_, _, _) => new NoopAttachment())).AsTask();
-        Require(await Task.WhenAny(exposure, Task.Delay(TestTimeouts.Scale(TimeSpan.FromSeconds(5)))) == exposure,
+        Require(await exposure.CompletesWithinAsync(TestTimeouts.Scale(TimeSpan.FromSeconds(5))),
             "Content exposed from inside a non-inlining application context deadlocked.");
         _ = await exposure;
     }
@@ -360,7 +360,7 @@ public sealed class ModelContextTests
 
     private static async Task<T> Within<T>(Task<T> task, string message)
     {
-        if (await Task.WhenAny(task, Task.Delay(TestTimeouts.Scale(TimeSpan.FromSeconds(5)))) != task)
+        if (!await task.CompletesWithinAsync(TestTimeouts.Scale(TimeSpan.FromSeconds(5))))
             throw new InvalidOperationException(message);
         return await task;
     }
@@ -393,7 +393,7 @@ public sealed class ModelContextTests
         var session = new WindowContentSession(transport, new WindowContentSessionOptions { RootModel = model });
         var context = session.ModelContext ?? throw new InvalidOperationException("The root model did not receive a context.");
         var close = context.InvokeAsync(session.Dispose).AsTask();
-        Require(await Task.WhenAny(close, Task.Delay(TestTimeouts.Scale(TimeSpan.FromSeconds(5)))) == close,
+        Require(await close.CompletesWithinAsync(TestTimeouts.Scale(TimeSpan.FromSeconds(5))),
             "Closing a session from a model turn deadlocked its context shutdown.");
         await close;
         await ThrowsAsync<ObjectDisposedException>(context.InvokeAsync(() => { }).AsTask());

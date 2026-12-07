@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { category, check, fileOs, fixtures, folderBytes, frameworkDependentCheck, measurement, metrics, nativeFormat, otherOsFiles } from "../scaling/aot-size/measure.mjs";
+import { category, check, fileOs, fixtures, folderBytes, frameworkDependentCheck, measurement, metrics, nativeFormat, otherOsFiles, publishFeatureSwitches, publishProblems, runicFeatures } from "../scaling/aot-size/measure.mjs";
 import { viewModelsSource } from "../scaling/aot-size/fixture.mjs";
 import { budgetChanges, report, suiteCases } from "../scaling/report.mjs";
 import { format, updatedBudgets } from "../scaling/run.mjs";
@@ -101,6 +101,29 @@ test("the managed report and the NativeAOT size budgets each take their own entr
     expect(budgets[name].margin, name).toBeUndefined();
   }
   for (const name of Object.keys(metrics)) expect(Object.keys(fixtures), name).toContain(metrics[name].fixture);
+});
+
+// #1456, #1457 (D088.1): the Desktop fixture's NativeAOT publish on net10.0 (ILC 10) and net11.0 (ILC 11) gives ILC every
+// Runic publish feature switch, and the net11.0 build generates its Bridges with the .NET 10 runtime installed beside.
+test("the Desktop fixtures' ILC response files must have Runic's publish feature switches, and net11.0 its Bridges", () => {
+  expect(fixtures.desktop.features).toEqual(publishFeatureSwitches);
+  expect(fixtures["desktop-net11"]).toMatchObject({ targetFramework: "net11.0", features: publishFeatureSwitches, bridges: ["Shell"], beside: "10" });
+  expect(Object.keys(metrics).filter(name => metrics[name].fixture === "desktop-net11")).toEqual(["aot/desktop-net11/executable-bytes"]);
+  const rsp = ["--targetos:linux", ...publishFeatureSwitches.map(feature => `--feature:${feature}`), "--feature:System.Foo=false",
+    "--runtimeknob:Runic.Application.Views.Blobs=false"].join("\n");
+  expect(runicFeatures(rsp)).toEqual(publishFeatureSwitches);
+  const state = { rsp, generated: ["AotSize.Models.Shell.Bridge.g.cs", "sources.json"], runtimes: ["Microsoft.NETCore.App 10.0.15 [/dotnet/shared]", "Microsoft.NETCore.App 11.0.0 [/dotnet/shared]"] };
+  expect(publishProblems("desktop-net11", fixtures["desktop-net11"], state)).toEqual([]);
+  // ILC 11 before #1456: only the switches set in the project file.
+  const before = { ...state, rsp: "--feature:Runic.Desktop.PresentationServer=false\n--runtimeknob:Runic.Application.Views.Blobs=false" };
+  expect(publishProblems("desktop-net11", fixtures["desktop-net11"], before)).toEqual([
+    `desktop-net11: ILC's response file lacks the feature switches ${publishFeatureSwitches.join(", ")} (#1456).`]);
+  expect(publishProblems("desktop", fixtures.desktop, { ...state, rsp: null })).toEqual(["desktop: ILC wrote no response file."]);
+  expect(publishProblems("desktop-net11", fixtures["desktop-net11"], { ...state, generated: ["sources.json"], runtimes: [state.runtimes[1]] })).toEqual([
+    "desktop-net11: the Bridge generator wrote no Shell Bridge (#1457).",
+    "desktop-net11: the .NET 10 runtime is not installed, so the check does not cover a generator that runs on it (#1457).",
+  ]);
+  expect(publishProblems("views", fixtures.views, { rsp: "", generated: [], runtimes: [] })).toEqual([]);
 });
 
 test("the NativeAOT size measurement counts the records that name a fixture ViewModel", () => {

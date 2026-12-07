@@ -20,7 +20,7 @@ public sealed class ClientErrorTests
     public void AReportIsLoggedInThePageCategory()
     {
         using var window = new Window();
-        var hello = JsonDocument.Parse(window.Transport.Request(Hello)).RootElement;
+        var hello = JsonElement.Parse(window.Transport.Request(Hello));
         Require(hello.GetProperty("features").EnumerateArray().Any(feature => feature.GetString() == "client-errors/1"),
             "The producer does not list client-errors/1.");
 
@@ -160,7 +160,7 @@ public sealed class ClientErrorTests
 
     private static void RequireInvalid(string reply)
     {
-        var error = JsonDocument.Parse(reply).RootElement;
+        var error = JsonElement.Parse(reply);
         Require(!error.GetProperty("ok").GetBoolean() && error.GetProperty("error").GetProperty("reason").GetString() == "invalid-request",
             $"The request was answered {reply}.");
     }

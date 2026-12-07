@@ -81,9 +81,10 @@ runs on the .NET 10 runtime: an SDK 10 includes it, but with only the .NET 11
 SDK installed, install the .NET 10 runtime too, or the application exits with
 code 150 when it starts. `dotnet runic doctor` checks both. The generated
 project has no `global.json` that selects an SDK, so it builds with the newest
-one installed. Runic is tested with .NET 10; its build tools (the Bridge generator,
+one installed. Runic is tested with .NET 10 and .NET 11; its build tools (the Bridge generator,
 the assets packer, `dotnet-runic` and `runic-create`) also start on a newer
-.NET runtime when the 10.0 runtime is not installed. Each generated project contains only the selected package manager's
+.NET runtime when the 10.0 runtime is not installed, and the Bridge generator runs on
+the runtime of a `net11.0` application's own version. Each generated project contains only the selected package manager's
 lock file and a local `dotnet-runic` tool manifest. The project sets
 `RestorePackagesWithLockFile`, so its first restore writes `packages.lock.json`,
 which pins every NuGet package to its version and content hash; commit it with
