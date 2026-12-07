@@ -216,14 +216,26 @@ test('apt-install skips the probe and the rate floor for ports.ubuntu.com', linu
 });
 
 test('apt-install fails within the download budget and says how far it got', linux, () => {
-  // 10 kB/s never stalls, but 1 MB needs 100 seconds; the budget is 6.
-  const result = run(mirrorList, { FAKE_SIZE: '1000000', FAKE_RATES: `${us}=10000`, APT_DOWNLOAD_SECONDS: '6' });
+  // 10 kB/s never stalls, but 1 MB needs 100 seconds; the budget is 6. How much arrives in those 6 seconds depends on
+  // how loaded the machine is (#1450: on a busy one the budget can end before the first byte), so the message is
+  // checked for its parts and that they add up, not for the amount. The stall window (60s) outlasts the budget, so a
+  // slow poll on a loaded machine cannot turn the stop into a stall, and the budget left after the attempt is always
+  // less than a stall window.
+  const result = run(mirrorList, { FAKE_SIZE: '1000000', FAKE_RATES: `${us}=10000`, APT_DOWNLOAD_SECONDS: '6', APT_STALL_SECONDS: '60' });
   assert.equal(result.status, 1, result.output);
   assert.equal(result.size, 0);
   assert.match(result.output, /::warning::The download budget of 6s is used up; stopping apt-get/);
-  assert.match(result.output, /::error title=Ubuntu packages could not be downloaded::pkg could not be downloaded within 6s \(0\.\d MB fetched\)\. attempt 1 via [^:]*: fetched 0\.\d MB in \d+s \(\d+ kB\/s\), 0\.\d MB still to fetch; download budget used up while fetching/);
+  const error = /::error title=Ubuntu packages could not be downloaded::pkg could not be downloaded within 6s \((\d+\.\d) MB fetched\)\. attempt 1 via [^:]*: fetched (\d+\.\d) MB in \d+s \(\d+ kB\/s\), (\d+\.\d) MB still to fetch; download budget used up while fetching \S+ noble\/main amd64 pkg amd64 1\.0 \[1000000 B\]/
+    .exec(result.output);
+  assert.ok(error, result.output);
+  const [total, fetched, left] = error.slice(1).map(Number);
+  assert.equal(total, fetched, 'one attempt fetched everything the summary counts');
+  assert.ok(fetched < 1, `${fetched} MB fetched of 1 MB`);
+  // Each figure is rounded to 0.1 MB; unrounded they add up to the 1 MB the archive needs.
+  assert.ok(Math.abs(fetched + left - 1) <= 0.1 + 1e-9, `${fetched} MB fetched + ${left} MB still to fetch`);
   // The budget left less than a stall window, so no second attempt started.
   assert.doesNotMatch(result.output, /Attempt 2/);
+  assert.doesNotMatch(result.output, /No download progress/);
 });
 
 // #1131: the action keys its archive cache by this hash, so a new package version gets its own entry.

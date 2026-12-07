@@ -29,7 +29,7 @@ jobs:
   # macOS legs those changes need (eng/ci/plan.mjs, eng/ci/platforms.mjs). A pull request whose diff is version-only
   # (versions, PublicAPI shipped moves, release notes, package baselines) runs no Windows or macOS leg; a merge queue
   # entry that is a release or train step (it changes eng/Versions.props, a TrainCommit or assembled release notes)
-  # runs every leg and never reuses its pull request run, because its run stands for the green main run (D077.22). A
+  # runs every job on every leg and never reuses its pull request run, because its run stands for the green main run (D077.22). A
   # merge queue entry that a passed pull request run already tested (same base, same tree) runs nothing, not even
   # build and engineering. A push to main whose commit a passed merge queue run tested runs only what that run's plan
   # skipped, usually nothing (A1, eng/ci/covered.mjs); other pushes run every Linux job and the legs their
