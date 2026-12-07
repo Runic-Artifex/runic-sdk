@@ -284,10 +284,10 @@ internal static class DoctorChecks
         int? targetMajor = ParseTargetFrameworkMajor(targetFramework);
         if (targetMajor is not null && sdk.Major < targetMajor)
             return Fail(id, $".NET SDK {version} cannot build {targetFramework}.", $"Install .NET SDK {certifiedList}.");
-        bool hasBaseline = Version.TryParse(NormalizeVersion(toolchain.DotNetSdk), out Version? baseline);
-        bool hasFloor = Version.TryParse(NormalizeVersion(toolchain.DotNetRuntime), out Version? floor);
+        Version? baseline = Version.TryParse(NormalizeVersion(toolchain.DotNetSdk), out Version? parsedBaseline) ? parsedBaseline : null;
+        Version? floor = Version.TryParse(NormalizeVersion(toolchain.DotNetRuntime), out Version? parsedFloor) ? parsedFloor : null;
         string additional = toolchain.AdditionalDotNetSdks.Count == 0 ? "." : $", or SDK {JoinAlternatives(toolchain.AdditionalDotNetSdks)}.";
-        if (hasFloor && sdk.Major <= floor!.Major)
+        if (floor is not null && sdk.Major <= floor.Major)
         {
             string remediation = $"Install a .NET {floor.Major} SDK with runtime {toolchain.DotNetRuntime} or later: {MinimumSdks(floor, toolchain.DotNetSdk)}{additional}";
             if (Version.TryParse(NormalizeVersion(bundledRuntime), out Version? runtime))
@@ -300,14 +300,14 @@ internal static class DoctorChecks
             }
             // Without the bundled runtime (an evaluation that did not report it), only an SDK below the certified one is
             // known to be too old; one of a lower feature band may be at the floor.
-            else if (hasBaseline && sdk < baseline!)
+            else if (baseline is not null && sdk < baseline)
             {
                 return Fail(id, $".NET SDK {version} is older than {toolchain.DotNetSdk}, and doctor could not read the .NET runtime that it bundles (BundledNETCoreAppPackageVersion).",
                     remediation);
             }
         }
         // A compatibility set without the runtime floor: the plain SDK version comparison of 0.24 and before.
-        else if (!hasFloor && hasBaseline && sdk < baseline!)
+        else if (floor is null && baseline is not null && sdk < baseline)
         {
             return Fail(id, $".NET SDK {version} is older than {toolchain.DotNetSdk}, the oldest SDK this release supports.",
                 $"Install SDK {toolchain.DotNetSdk} or a newer {baseline.Major}.0 release{additional}");
