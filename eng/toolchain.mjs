@@ -16,7 +16,10 @@ function uniquePin(text, pattern, label) {
 // applications are certified with (the compatibility set, `dotnet runic doctor`, RUNICBRIDGE033), and the Templates lane
 // that builds the generated projects with it alone certifies it. A global.json SDK of a newer major version is
 // additionalDotnetSdks: applications may build with it too, as every other Templates lane does (D059.17).
-export function parseToolchain({ global, node, workspace, setup }) {
+// dotnetRuntime is the runtime that the dotnetSdk pin bundles: the version of the runtime packs of its major version that
+// restores download (eng/dependencies/package-downloads.json). It is the floor that RUNICBRIDGE033 and `dotnet runic doctor`
+// check, in every feature band: SDK 10.0.115 (1xx) and 10.0.404 (4xx) bundle the same runtime 10.0.15 (#1454).
+export function parseToolchain({ global, node, workspace, setup, downloads = [] }) {
   const version = new RegExp(`^${semver}$`);
   const repositoryDotnetSdk = global.sdk?.version;
   assert(typeof repositoryDotnetSdk === "string" && version.test(repositoryDotnetSdk), "Invalid global.json SDK pin");
@@ -27,8 +30,12 @@ export function parseToolchain({ global, node, workspace, setup }) {
   const [baselineDotnetSdk] = installedDotnetSdks;
   assert(major(baselineDotnetSdk) <= major(repositoryDotnetSdk), `The .NET SDK ${baselineDotnetSdk} that setup-sdk installs beside global.json's ${repositoryDotnetSdk} must not have a newer major version`);
   const additionalDotnetSdks = major(repositoryDotnetSdk) > major(baselineDotnetSdk) ? [repositoryDotnetSdk] : [];
+  const runtimes = [...new Set(downloads.filter(entry => /^Microsoft\.NETCore\.App\.Runtime\.[^.]+$/.test(entry.id))
+    .map(entry => entry.version).filter(value => major(value) === major(baselineDotnetSdk)))];
+  assert.equal(runtimes.length, 1, `Expected one Microsoft.NETCore.App.Runtime version of the .NET SDK pin's major version in package-downloads.json, found ${runtimes.join(", ") || "none"}`);
   const pins = {
     dotnetSdk: baselineDotnetSdk,
+    dotnetRuntime: runtimes[0],
     node: node.trim(),
     bun: uniquePin(workspace.packageManager ?? "", /^bun@(\S+)$/g, "Bun packageManager"),
     npm: uniquePin(setup, new RegExp(String.raw`\bnpm@(${semver})(?=\s|$)`, "g"), "npm CI install"),
@@ -66,6 +73,7 @@ export function readToolchain(base = root) {
     node: read(".node-version"),
     workspace,
     setup: read(".github/actions/setup-sdk/action.yml"),
+    downloads: JSON.parse(read("eng/dependencies/package-downloads.json")),
   });
   checkToolchainCopies(pins, {
     workspace,

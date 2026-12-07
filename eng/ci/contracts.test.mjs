@@ -338,6 +338,7 @@ test('template lanes cover every framework once and run the creator check in one
     { first: 'sveltekit', node: '26.12.1' },
     { first: 'angular-vite' },
     { first: 'react', 'dotnet-sdk': '10.0.404' },
+    { first: 'react', 'dotnet-sdk': '10.0.115', 'dotnet-sdk-certified': 'false' },
   ]);
   assert.deepEqual(strategy.matrix.include.filter(lane => !lane['dotnet-sdk'])
     .flatMap(lane => [lane.first, lane.second]).filter(Boolean).sort(), ['angular', 'angular-vite', 'react', 'svelte', 'sveltekit', 'vue']);
@@ -345,7 +346,8 @@ test('template lanes cover every framework once and run the creator check in one
   // (eng/toolchain.mjs's dotnetSdk); the others with the repository's .NET 11 SDK (D059.17).
   const setup = steps.find(item => item.uses === './.github/actions/setup-sdk');
   assert.equal(setup.with['consumer-dotnet'], "${{ matrix.dotnet-sdk || '' }}");
-  assert.deepEqual(strategy.matrix.include.filter(lane => lane['dotnet-sdk']).map(lane => lane['dotnet-sdk']), [readToolchain().dotnetSdk]);
+  // The certified one, and a 1xx SDK at the runtime floor that doctor only calls compatible (#1454).
+  assert.deepEqual(strategy.matrix.include.filter(lane => lane['dotnet-sdk'] && !lane['dotnet-sdk-certified']).map(lane => lane['dotnet-sdk']), [readToolchain().dotnetSdk]);
   // The starters admit Node 24 and 26 (D031.3): one lane builds them on Node 26, with the pinned pnpm and the npm 11
   // that Node 26 ships, which doctor supports beside the certified npm 12 (#1088).
   const node = steps.findIndex(item => item.uses?.startsWith('actions/setup-node@'));
@@ -370,6 +372,7 @@ test('template lanes cover every framework once and run the creator check in one
   // The vue step owns the --linux-gtk 4 variant; its GTK 4 smoke needs the runtime installed first.
   assert.equal(step?.env.RUNIC_TEMPLATE_DESKTOP_SMOKE, "${{ matrix.desktop-smoke || '0' }}");
   assert.equal(step?.env.RUNIC_TEMPLATE_DOTNET_SDK_MAJOR, "${{ matrix.dotnet-sdk && '10' || '11' }}");
+  assert.equal(step?.env.RUNIC_TEMPLATE_DOTNET_SDK_CERTIFIED, "${{ matrix.dotnet-sdk-certified || 'true' }}");
   // Its commands run outside the repository, whose global.json that lane's SDK cannot satisfy.
   assert.match(templates, /^template_tmp="\$\(mktemp -d [^\n]*\n(?:#[^\n]*\n)*cd "\$template_tmp"$/m);
   // The second framework also runs after the first failed, without the creator and desktop smoke.

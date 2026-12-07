@@ -847,16 +847,30 @@
 
   <!-- RUNICBRIDGE033: the toolchain is older than the floor of this release, the versions that `dotnet runic doctor`
        requires (tools/dotnet-runic/metadata/runic.compatibility-set.json; eng/support.test.mjs keeps them equal). The
-       .NET SDK is checked here, for free; Bun in RunicViewsBuildFrontend, which runs it anyway. -->
+       .NET SDK is checked here, for free; Bun in RunicViewsBuildFrontend, which runs it anyway.
+       The .NET floor is the runtime that the SDK bundles (BundledNETCoreAppPackageVersion), the security level, not
+       the SDK version: an SDK's third number is <feature band><patch>, so 10.0.115 (1xx) and 10.0.404 (4xx) ship the
+       same runtime 10.0.15 (#1454). An SDK of a newer major version passes. _RunicMinimumDotNetSdkVersion is the
+       certified SDK, which the message names beside the 1xx SDK of the same runtime. -->
   <PropertyGroup>
+    <_RunicMinimumDotNetRuntimeVersion>10.0.15</_RunicMinimumDotNetRuntimeVersion>
     <_RunicMinimumDotNetSdkVersion>10.0.404</_RunicMinimumDotNetSdkVersion>
     <_RunicMinimumBunVersion>1.4.4</_RunicMinimumBunVersion>
   </PropertyGroup>
   <Target Name="RunicViewsCheckDotNetSdkVersion" BeforeTargets="PrepareForBuild"
-          Condition="'$(DesignTimeBuild)' != 'true' and '$(RunicApplicationFrontendBootstrap)' != 'true' and '$(_RunicBridgeMarkupTemporary)' != 'true' and '$(NETCoreSdkVersion)' != ''">
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(RunicApplicationFrontendBootstrap)' != 'true' and '$(_RunicBridgeMarkupTemporary)' != 'true' and '$(NETCoreSdkVersion)' != '' and '$(BundledNETCoreAppPackageVersion)' != ''">
+    <PropertyGroup>
+      <_RunicDotNetRuntimeFloorMajor>$([System.Version]::Parse('$(_RunicMinimumDotNetRuntimeVersion)').Major)</_RunicDotNetRuntimeFloorMajor>
+      <_RunicDotNetRuntimeFloorMinor>$([System.Version]::Parse('$(_RunicMinimumDotNetRuntimeVersion)').Minor)</_RunicDotNetRuntimeFloorMinor>
+      <_RunicDotNetRuntimeFloorPatch>$([System.Version]::Parse('$(_RunicMinimumDotNetRuntimeVersion)').Build.ToString('00'))</_RunicDotNetRuntimeFloorPatch>
+      <_RunicMinimumDotNetSdks>$(_RunicDotNetRuntimeFloorMajor).$(_RunicDotNetRuntimeFloorMinor).1$(_RunicDotNetRuntimeFloorPatch)+</_RunicMinimumDotNetSdks>
+      <_RunicMinimumDotNetSdks Condition="'$(_RunicMinimumDotNetSdks)' != '$(_RunicMinimumDotNetSdkVersion)+'">$(_RunicMinimumDotNetSdks) or $(_RunicMinimumDotNetSdkVersion)+</_RunicMinimumDotNetSdks>
+      <_RunicDotNetSdkTooOld>false</_RunicDotNetSdkTooOld>
+      <_RunicDotNetSdkTooOld Condition="$([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '$([MSBuild]::Add($(_RunicDotNetRuntimeFloorMajor), 1)).0')) and $([MSBuild]::VersionLessThan('$(BundledNETCoreAppPackageVersion)', '$(_RunicMinimumDotNetRuntimeVersion)'))">true</_RunicDotNetSdkTooOld>
+    </PropertyGroup>
     <Warning Code="RUNICBRIDGE033" File="$(MSBuildProjectFullPath)" HelpLink="$(_RunicDiagnosticsHelpLinkBase)runicbridge033"
-             Condition="$([MSBuild]::VersionLessThan('$(NETCoreSdkVersion)', '$(_RunicMinimumDotNetSdkVersion)'))"
-             Text=".NET SDK $(NETCoreSdkVersion) is older than $(_RunicMinimumDotNetSdkVersion), the oldest SDK that this Runic release supports; 'dotnet runic doctor' rejects it. Install .NET SDK $(_RunicMinimumDotNetSdkVersion) or a newer 10.0 release, and rebuild self-contained and NativeAOT packages, which embed its runtime." />
+             Condition="'$(_RunicDotNetSdkTooOld)' == 'true'"
+             Text=".NET SDK $(NETCoreSdkVersion) has runtime $(BundledNETCoreAppPackageVersion), older than $(_RunicMinimumDotNetRuntimeVersion), the oldest .NET runtime that this Runic release supports; 'dotnet runic doctor' rejects it. Install a .NET $(_RunicDotNetRuntimeFloorMajor) SDK with runtime $(_RunicMinimumDotNetRuntimeVersion) or later: $(_RunicMinimumDotNetSdks), or the .NET $([MSBuild]::Add($(_RunicDotNetRuntimeFloorMajor), 1)) SDK, and rebuild self-contained and NativeAOT packages, which embed its runtime." />
   </Target>
 
   <!-- Generation turns on for a project that references Runic.Application.Views
