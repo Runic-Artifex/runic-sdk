@@ -44,6 +44,8 @@ export const traceAllowList = [
     // A shutdown that waits for windows to drain (event 3023, sdk#900).
     'TraceInformation($"Waiting up to {timeout.TotalSeconds} seconds for {count} Desktop windows to drain',
     'TraceWarning($"{diagnostic.Code}: {diagnostic.Message}")',
+    // A declared fallback that opened, with the options it ignores (event 3045, sdk#1455).
+    'TraceWarning($"The window opened in {fallback} instead of {instead}; {notApplied}.")',
   ].map(fragment => ({ file: 'packages/dotnet/Runic.Desktop/DesktopHost.cs', fragment })),
   ...[
     'TraceError($"A window close cancellation callback failed: {error}")',

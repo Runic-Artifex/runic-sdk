@@ -789,6 +789,9 @@ public sealed record DesktopWindowOptions
     /// <see cref="DesktopPresentationPolicy.EmbeddedThenBrowser"/>, the embedded WebView is tried first and
     /// <see cref="Browser"/> selects the fallback browser, where <see cref="BrowserKind.Embedded"/> means
     /// <see cref="BrowserKind.Any"/>. The fallback opens without <see cref="AllowedPermissions"/>.
+    /// <see cref="DesktopHost.Validate"/> reports the options that only the fallback ignores as
+    /// <see cref="DesktopDiagnosticSeverity.Information"/>, not as warnings; when the fallback opens, the window logs one
+    /// warning that names them.
     /// </remarks>
     public DesktopPresentationPolicy PresentationPolicy { get; init; }
 
@@ -810,7 +813,10 @@ public sealed record DesktopWindowOptions
     /// each one failed. An installed browser after the first presentation opens without
     /// <see cref="AllowedPermissions"/> and without <see cref="ConfirmCloseAsync"/>, as the
     /// <see cref="DesktopPresentationPolicy.EmbeddedThenBrowser"/> fallback does; an embedded WebView keeps both.
-    /// The other options apply to every presentation. An entry may not repeat the first presentation or another entry.
+    /// The other options apply to every presentation that supports them: <see cref="DesktopHost.Validate"/> reports an
+    /// option that only an entry ignores, such as <see cref="Frameless"/> in a browser, as
+    /// <see cref="DesktopDiagnosticSeverity.Information"/>, and the window logs one warning naming those options when the
+    /// entry opens. An entry may not repeat the first presentation or another entry.
     /// </para>
     /// </remarks>
     public IReadOnlyList<BrowserKind> Fallbacks { get; init; } = [];

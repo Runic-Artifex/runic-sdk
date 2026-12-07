@@ -1196,10 +1196,16 @@ internal sealed partial class CodegenDiagnosticsTests
                     && !baseViewOutput.Contains("DetailedSummaryPageViewModel", StringComparison.Ordinal),
                 $"RUNICBRIDGE013 reported a ViewModel that a View of its base type presents, or missed one that no View presents.\n{baseViewOutput}");
             var logBridge = File.ReadAllText(Path.Combine(baseViewDirectory, "cs", "Fixture.LogViewModel.Bridge.g.cs"));
-            Require(logBridge.Contains("case global::Fixture.ComponentLogViewModel page:", StringComparison.Ordinal)
-                    && logBridge.Contains("case global::Fixture.SummaryPageViewModel page:", StringComparison.Ordinal)
-                    && !logBridge.Contains("ControllerLogViewModel", StringComparison.Ordinal),
-                $"The generated Bridge does not present the subclasses through their base type's case.\n{logBridge}");
+            // runic-sdk#1458: the slots look the presentation up in the assembly's table, whose base type entry matches
+            // the subclasses; neither the Bridge nor the table names them.
+            var presentations = File.ReadAllText(Path.Combine(baseViewDirectory, "cs", "RunicShared.Presentations.Bridge.g.cs"));
+            Require(presentations.Contains("new(typeof(global::Fixture.ComponentLogViewModel), null, \"componentLog\",", StringComparison.Ordinal)
+                    && presentations.Contains("new(typeof(global::Fixture.SummaryPageViewModel), null, \"summaryPage\",", StringComparison.Ordinal)
+                    && logBridge.Contains("CurrentChildSlot = new(typeof(global::Fixture.LogViewModel), typeof(global::Fixture.ComponentLogViewModel), null);", StringComparison.Ordinal)
+                    && logBridge.Contains("PagesSlot = new(typeof(global::Fixture.LogViewModel), typeof(global::Fixture.ILogPage), null);", StringComparison.Ordinal)
+                    && !logBridge.Contains("ControllerLogViewModel", StringComparison.Ordinal)
+                    && !presentations.Contains("ControllerLogViewModel", StringComparison.Ordinal),
+                $"The generated Bridge does not present the subclasses through their base type's presentation.\n{logBridge}\n{presentations}");
 
             // Bridge generation that the build turned on by default is
             // optional: an assembly with no Window or View (a navigator-only
