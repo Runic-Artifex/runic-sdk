@@ -34,4 +34,4 @@ public sealed partial class Leaf : ObservableObject, IFixturePage
     [ObservableProperty] private string label = "";
 }
 
-public sealed partial class LeafView : RunicView<Leaf>;
+[RunicViewContract("Page")] public sealed partial class LeafPageView : RunicView<Leaf>;
