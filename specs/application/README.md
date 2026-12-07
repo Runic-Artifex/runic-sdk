@@ -263,6 +263,9 @@ and a producer on either side of the rename agree on these names:
 | `Runic.Application.Views` | `RunicArtifex.Application.Views` | `implementation.name` in the `hello` reply: a client treats both as Runic's producer ([client rules](#handshake)) |
 | route prefix `runic.` | route prefix `rax.` | [route names](#routes-and-members): both prefixes are reserved for host services |
 | `runic.menu-bar` | `rax.menu-bar` | the [menu bar page protocol](../desktop/menu-bar-page.md)'s route |
+| `"shortcuts": "runic"` | `"shortcuts": "rax"` | the value of `menu-bar-shortcuts` that returns the menu bar's [shortcut lease](../desktop/menu-bar-page.md#shortcut-lease) |
+
+The lease value joined the window in 0.25: a 0.24 host accepts only `"runic"`.
 
 - **Sending.** An implementation sends one spelling: today's through 0.24, the renamed one from 0.25 on. An
   implementation first released after the rename, such as one in another language, sends the renamed one.

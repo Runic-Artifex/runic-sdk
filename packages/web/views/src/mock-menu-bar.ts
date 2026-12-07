@@ -6,6 +6,9 @@ import { isApplePlatform } from "./shortcuts.js";
 import type { RunicBridgeClient } from "./transport.js";
 
 const menuBarRoute = "runic.menu-bar";
+// The lease's default owner, which returns the "app" lease. The rename of 0.25 renames it to "rax"; like a host, the mock
+// accepts both spellings through 1.0.x and keeps the former one (specs/desktop/menu-bar-page.md, "Shortcut lease").
+const formerDefaultShortcuts = "runic";  // rax-rename: keep
 
 /** Options of {@link installMockMenuBar}. */
 export interface MockMenuBarOptions {
@@ -107,7 +110,7 @@ export function installMockMenuBar(menus: readonly MenuBarMenu[], options: MockM
       }
       case "menu-bar-shortcuts": {
         const owner = message["shortcuts"];
-        if (owner !== "app" && owner !== "runic") return invalid;
+        if (owner !== "app" && owner !== formerDefaultShortcuts && owner !== "rax") return invalid;
         const before = leases;
         leases = owner === "app" ? leases + 1 : Math.max(0, leases - 1);
         if ((before === 0) !== (leases === 0)) publish();

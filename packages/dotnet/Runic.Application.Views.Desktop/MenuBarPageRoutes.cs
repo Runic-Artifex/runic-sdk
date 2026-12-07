@@ -67,6 +67,11 @@ internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
     // The version of the state; a later host may add members, never change these.
     internal const int Protocol = 2;
     private const int MaximumKeyLength = 256;
+    // menu-bar-shortcuts returns the "app" lease with the default owner's value. The rename of 0.25 renames it to "rax"
+    // and keeps the former spelling here (rename dry run, P11 addendum (f)): through 1.0.x the host accepts both. The reply carries the
+    // connection's state, whose shortcuts is "app", "host" or "page", so it has no spelling to follow.
+    internal const string FormerDefaultShortcuts = "runic";  // rax-rename: keep
+    internal const string RenamedDefaultShortcuts = "rax";
 
     private readonly object _gate = new();
     private readonly IMenuBarSource _source;
@@ -417,10 +422,11 @@ internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
                     return new(InvalidRequest("A menu-bar-invoke request has a revision and a key."));
                 return InvokeAsync(revision, key, request.Connection, cancellationToken);
             case "menu-bar-shortcuts":
+                // "app" takes the lease; the default owner's value returns it, in either spelling during the rename window.
                 if (!root.TryGetProperty("shortcuts", out var value) || value.ValueKind != JsonValueKind.String
-                    || value.GetString() is not ("app" or "runic"))
-                    return new(InvalidRequest("A menu-bar-shortcuts request has shortcuts \"app\" or \"runic\"."));
-                return new(Shortcuts(connection, value.GetString() == "app"));
+                    || value.GetString() is not { } owner || (owner != "app" && owner != FormerDefaultShortcuts && owner != RenamedDefaultShortcuts))
+                    return new(InvalidRequest("A menu-bar-shortcuts request has shortcuts \"app\", \"runic\" or \"rax\"."));  // rax-rename: keep
+                return new(Shortcuts(connection, owner == "app"));
             default:
                 return new(InvalidRequest($"'{request.Kind}' is not a request of the menu bar route."));
         }
