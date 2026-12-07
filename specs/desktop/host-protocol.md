@@ -685,7 +685,8 @@ another item. A context menu's ids need to be unique in that menu only: its repl
   `rejected` with `refused`, and the window then shows no menus of the guest. A hosted window never shows the host
   application's own menu bar. A request for a window the host closed is answered `unavailable` with `owner-closed`.
 - **Placement.** On Windows and Linux each hosted window shows the guest's bar as its own, in the window or in the
-  desktop's global menu. On macOS the host's process owns the one menu bar: while a hosted window is key, the bar shows
+  desktop's global menu; a host without a global-menu export shows it in the window
+  ([presentation host](presentation-host.md#windows-and-platform-capabilities)). On macOS the host's process owns the one menu bar: while a hosted window is key, the bar shows
   the host's application menu, whose About, Settings and Quit stay the host's, with the items of the host's
   Application-role menu, then the guest's menus: the guest's File menu takes the File menu's place, its Help menu is
   last, and its other menus come before the Window menu, as the host's own would. A guest menu with the `application`
@@ -693,7 +694,8 @@ another item. A context menu's ids need to be unique in that menu only: its repl
   language; the host's other declared menus give way. When a window of the host becomes key, or the hosted window
   closes, the host's own menus return.
 - **Shortcuts.** Shortcuts belong to the host's native menu: the host matches them as for its own menus, after the
-  guest's page saw the key and left it alone, and leaves out the shortcuts the platform reserves. A shortcut that both
+  guest's page saw the key and left it alone, and leaves out the shortcuts the platform reserves and the editing keys
+  of an editable target, which belong to the page on every platform. A shortcut that both
   the host's application menu and the guest's menus use on macOS is the host's.
 - **Choosing an item.** When the user chooses an enabled item of the guest's, or presses its shortcut, the host pushes
   `menu-invoke` with its id. The guest runs the item through the Window's command path, as its own menu bar would: the
@@ -757,7 +759,10 @@ the same that its windows show for itself; a guest that is not Runic's chooses h
   the host's dialog rate allows, so a guest that shows a dialog and cancels it again and again cannot bring dialogs to
   the front one after another. A dialog request for a window that shows one, or beyond the guest's dialogs or their
   rate, is `rejected` with `busy`; Runic's guest reports either as
-  `PlatformFailureCode.ResourceBusy`, the first without asking the host.
+  `PlatformFailureCode.ResourceBusy`, the first without asking the host. A host may also serialise the dialogs of
+  different windows, so a dialog that the host admitted waits until another window's closed.
+- **A box without a cancel button** may give no answer until the user chooses one of its buttons, or answer `button:
+  null` when the user dismisses it, as the platform allows.
 - **The guest's own access.** The guest opens, reads and writes the paths itself, through the same leases as its own
   dialogs give it (`IFileDialogs`), and acts only on the paths a dialog returned. The host keeps no access to them. A
   host can return any path: a guest cannot tell a dialog the user answered from a forged reply
@@ -786,7 +791,7 @@ them for its own window, with its own rights, under its policy (`IRunicHostedWin
 | --- | --- | --- | --- |
 | `clipboard-read` | guest → host request | `window`; `format`: `"formats"`, `"text"`, `"html"`, `"rtf"`, `"image"` or `"files"`; `maximum`, for every format but `"formats"`: an integer from 0 to 16,777,216, the most characters of text, HTML or RTF, bytes of the image or entries of the file list | A [platform outcome](#platform-outcomes); with `success`, `value`: for `"formats"` an array of the format tokens the clipboard has; for text, HTML and RTF a string, for an image the PNG file in base64 (RFC 4648, with padding), for files an array of absolute paths, each `null` (an empty array for files) when the clipboard has no such format. More than `maximum` is `failed` with `too-large`. |
 | `clipboard-write` | guest → host request | `window`; `content`: an object with at least one of `text`, `html`, `rtf` (strings), `image` (a PNG file in base64) and `files` (1 to 4,096 absolute paths), offered together | A platform outcome; content the platform cannot write, such as text with NUL or an image that is not a PNG, is `failed` with `invalid-data`, a file that does not exist `not-found` |
-| `monitors` | guest → host request | `window` | A platform outcome; with `success`, `monitors`: at most 64 `{id, name, bounds, workArea, scale, primary}`, the primary monitor first where there is one, `bounds` and `workArea` as `{x, y, width, height}` integers in the coordinates of the host's desktop; `current`: the `id` of the monitor that shows the window, or `null` |
+| `monitors` | guest → host request | `window` | A platform outcome; with `success`, `monitors`: at most 64 `{id, name, bounds, workArea, scale, primary}`, the primary monitor first where there is one, `id` opaque and stable for the host's run, `name` for display only, `bounds` and `workArea` as `{x, y, width, height}` integers in the coordinates of the host's desktop; `current`: the `id` of the monitor that shows the window, or `null` |
 | `launch` | guest → host request | `window`; either `uri`: an absolute URI of at most 8,192 characters, or `path`: an absolute path of at most 4,096 characters, with `operation`: `"open"` (the default), `"reveal"` or `"choose-application"` | A platform outcome |
 | `monitors-changed` | host → guest push | `window` | — |
 | `files-dropped` | host → guest push | `window`; `paths`: 1 to 1,024 absolute paths; optional `effect`: `"copy"` (the default), `"move"` or `"link"`; optional `target`: the page's routing label, at most 256 characters | — |

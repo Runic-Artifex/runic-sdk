@@ -34,7 +34,12 @@ in `tools/dotnet-runic/HostProcessController.cs:351-357`.
 | `RUNIC_WEBUI_REMOTE_DEBUGGING_PORT` | `RAX_WEBUI_REMOTE_DEBUGGING_PORT` | Installed Chromium-based browsers only: opens their DevTools Protocol endpoint |
 
 **Development assets.** The value must be a fully qualified path of an existing directory, and the application must not
-have chosen its own surface options; otherwise the host serves its web root as without the variable. A window reloads
+have chosen its own surface options; otherwise the host serves its web root as without the variable. A host that has no
+surface options of the application's always applies a valid value. The directory is served as the packaged web root
+would be: each file with the media type of its extension, a folder's path with the folder's `index.html`, and, by an
+archive's single-page rule (a missing path whose last segment has no file extension gives the entry point), a missing
+extensionless path with the directory's root `index.html`. Other paths the directory does not answer fall through to
+the packaged web root. A window reloads
 the last HTML document it loaded from the surface, else its start page, keeping only the path. A connected page is
 reloaded through its transport; a page without a transport, such as a half-written `index.html`, by navigating its
 webview. The tool sets this variable only when no development server runs, and clears it when one does. In .NET:
@@ -44,12 +49,17 @@ webview. The tool sets this variable only when no development server runs, and c
 base path, and no user information, query or fragment; `localhost` is not accepted, because it may
 resolve to `::1`, where another local user could listen. Any other value is ignored. The host consults the server only for requests its web root and
 the application's resources do not answer. A path relative to a window's document is forwarded, so the page keeps its
-own origin for it; a root-relative path outside every window's path is redirected to the server. The host forwards only
+own origin for it; a root-relative path outside every window's path is redirected to the server (307). A window's
+path is the directory of its start page, so a window whose start page is at the root has the root as its path; the
+root endpoints `__devtools` and `__devtools-assets` are always redirected, whatever the windows' paths. The host forwards only
 `GET` and `HEAD`, only from a loopback peer with a loopback or absent `Host`, only same-origin or user-initiated fetches, and never a
 first path segment that starts with `__` or `@` other than `__devtools` and `__devtools-assets` at the root. The
 forwarded request carries no cookies, credentials, `Origin` or `Sec-Fetch-*`; redirects are not followed; only
-successful answers come back, within a size and time limit. WebSockets are not forwarded. In .NET:
-`packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerForwarding.cs:6-50,68-92`, and the
+successful answers come back, within .NET's limits, which every host applies: a body of at most 256 MiB, the
+answer's head within 30 seconds, and its body within 2 more minutes. A larger or slower answer fails the request.
+WebSockets are not forwarded. In .NET:
+`packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerForwarding.cs:6-50,68-92`, the limits in
+`packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerProxy.cs:13-15`, and the
 [security guide](../../docs/security.md#development-server).
 
 **Developer tools extensions.** Entries are separated by the platform's path separator (`;` on Windows); blank entries
@@ -99,6 +109,15 @@ explicit port and nothing after it. Any other value is ignored, and the window s
 tool sets it under `--browser`, with its per-session address. In .NET:
 `packages/dotnet/Runic.Application.Views.Desktop/RunicDesktopHost.cs:1024-1055`.
 
+**Serve-only's credentials and clients.** A host whose windows share one surface may serve one credential-bearing
+bootstrap that lists the secrets of every window it serves, by page path ([page
+services](page-services.md#on-the-surfaces-websocket); for the native hosts, the
+[bootstrap](native-bridge-wire.md#the-bootstrap)). A document of the surface's or the serve origin can then read
+every window's secret, as same-origin documents of one listener can ([presentation
+host](presentation-host.md#security-policy)). Serve-only does not enforce single-client admission: every browser tab
+that loads a window's page connects, each with a connection of its own. A page's transport may reconnect within a
+document, and each new connection starts with `hello`.
+
 **Close after open.** With the value `1`, the host closes each window it opens once its presentation has opened (and,
 when the host waits for the page's connection, after the page connected). Before closing, it writes a warning to
 standard error, because a child process inherits the variable, and the `OPENED` line. In .NET:
@@ -118,7 +137,9 @@ them, so a reader ignores fields it does not know.
 | `RUNIC_APPLICATION_DEBUG_ENDPOINT_CLOSED=` | `RAX_APPLICATION_DEBUG_ENDPOINT_CLOSED=` | Remote debugging: the browser exited | The endpoint URL |
 
 The `URL` and `WINDOW` lines of one window are written in one write, so another window's lines cannot come between
-them. The type name is implementation-defined and stable; in .NET it is the type's full name, and for a closed generic
+them. The type name is implementation-defined and stable for a build: the same build of the application writes the
+same name for the same window type, while another build or compiler may write another one. In .NET it is the type's
+full name, and for a closed generic
 type the definition's full name with its arguments' names without namespaces, such as
 `` MyApp.DocumentWindow`1[Report] ``. In .NET: `packages/dotnet/Runic.Application.Views/ServeOnlyAnnouncement.cs:1-35`,
 `packages/dotnet/Runic.Desktop/Internal/WebUiRemoteDebugging.cs:39-42`; the tool reads them in
