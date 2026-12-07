@@ -440,7 +440,9 @@ terminal `dotnet runic dev` opens none. It is the browser's endpoint, so:
   run script in it and so call the Window's Bridge as you, read what it shows,
   navigate it, and read its cookies and storage. The browser profile is the
   Window's own, generated per run, so your everyday browser's data is not in
-  it. On Runic Desktop, an application's `ProfilePath` replaces it. On
+  it; on Runic Desktop only the user can open it (mode 0700, on Windows an ACL
+  that grants only the user and SYSTEM), and an application's `ProfilePath`
+  replaces it. On
   CS-WebUI it is a new 0700 directory for the run, not WebUI's shared
   `.WebUI` profile: no other WebUI application joins that browser, and the
   Window deletes the profile when the browser exits.

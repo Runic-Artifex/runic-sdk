@@ -2554,10 +2554,9 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
             return _generatedProfilePath;
         }
 
-        // A fresh owner-only directory: a shared temporary parent could be pre-created
-        // by another local user, who could then substitute or read the profile.
-        _generatedProfilePath = Directory.CreateTempSubdirectory(
-            $"runic-desktop-{browser.ToString().ToLowerInvariant()}-").FullName;
+        // A fresh directory that only this user can open (on Windows with an explicit ACL): a shared temporary
+        // parent could be pre-created by another local user, who could then substitute or read the profile.
+        _generatedProfilePath = Internal.GeneratedProfileFolders.Create(browser.ToString().ToLowerInvariant());
         if (_runtimeOptions is null)
         {
             WebUiApplication.RegisterGeneratedProfile(_generatedProfilePath);

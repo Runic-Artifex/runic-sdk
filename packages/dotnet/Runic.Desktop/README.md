@@ -2448,6 +2448,20 @@ rest is internal to Runic Desktop and Runic Windows and Views. See
   This applies to surfaces with the default `RequireSessionCredential` and
   `DesktopClientAdmission.Single`; with `Multiple`, the surface address stays
   on the command line and any client that knows it can connect.
+- **Generated profiles.** A window without `DesktopWindowOptions.ProfilePath`
+  gets a new profile folder in the temporary folder for its WebView2 or
+  installed browser (`runic-desktop-webview-*`, `runic-desktop-<browser>-*`, and
+  `runic-desktop-hosted-*` for a `runic-host/1` session), which holds the
+  page's cookies, storage and cache and is deleted when the window or session
+  ends. Only the user can open it: on Linux and macOS it has mode 0700, and
+  since 0.25 on Windows it gets its own ACL, which grants only the user and
+  SYSTEM and inherits nothing from the temporary folder, so other accounts with
+  rights in a shared or redirected `TEMP` cannot read or change the profile.
+  Since 0.25 the first generated profile of a run also deletes the generated
+  profiles that a crashed run left, once nothing in them changed for a day and no
+  process uses them. A folder the application names in `ProfilePath` is never
+  removed, also when it is in the temporary folder. The macOS and GTK embedded
+  windows keep their data in the engine's own store and use no such folder.
 - In an installed browser, a page from an `AdditionalOrigins` entry receives
   the bootstrap only when it is same-site with the surface, such as another
   port of `http://127.0.0.1`: the browser does not send the binding cookie to
