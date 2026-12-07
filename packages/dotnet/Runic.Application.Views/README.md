@@ -5587,6 +5587,8 @@ trace id; correlate them with the host's spans by time and route.
 | 3022 | `WindowCloseDrainFailed` | Error | A window's `DesktopWindowOptions.CloseDrainAsync` threw; the window closes. | `ErrorType` |
 | 3023 | `DesktopShutdownDraining` | Information | A shutdown waits for windows that drain (`DesktopWindowOptions.CloseDrainAsync`) before it closes them, for up to `DesktopHostOptions.ShutdownDrainTimeout`. | `Count`, `LimitSeconds` |
 | 3040 | `WindowActivityHandlerFailed` | Error | A `DesktopWindow.ActivityChanged` handler threw; later handlers and events still run. | `ErrorType` |
+| 3044 | `DesktopConfigurationFallbackOnly` | Debug | `DesktopHost.Validate` finds an option that the first presentation applies and only a declared fallback (`EmbeddedThenBrowser`, `Fallbacks`) ignores (`DesktopDiagnosticSeverity.Information`). | `Code`, `Option`, `DiagnosticMessage` |
+| 3045 | `DesktopPresentationFallbackOpened` | Warning | A declared fallback opened because the first presentation could not; `NotApplied` names the window options that do not apply there. | `Fallback`, `Preferred`, `NotApplied` |
 
 `Model` is the ViewModel type name, `Member` the command or property, and
 `Route` the Bridge route (a content presentation's route is per instance, such

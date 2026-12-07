@@ -2359,7 +2359,12 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         else if (_runtimeOptions?.Logger is { } logger)
         {
             DesktopLog.EmbeddedWindowDiagnostic(logger,
-                diagnostic.Severity == DesktopDiagnosticSeverity.Error ? LogLevel.Error : LogLevel.Warning,
+                diagnostic.Severity switch
+                {
+                    DesktopDiagnosticSeverity.Error => LogLevel.Error,
+                    DesktopDiagnosticSeverity.Information => LogLevel.Information,
+                    _ => LogLevel.Warning,
+                },
                 diagnostic.Code, diagnostic.Message, diagnostic.Remediation ?? string.Empty);
         }
         else if (diagnostic.Severity == DesktopDiagnosticSeverity.Error)

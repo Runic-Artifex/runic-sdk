@@ -1013,9 +1013,12 @@ public sealed class RunicDesktopHost : IRunicWindowHost
     private static RunicWindowDiagnostic ToWindowDiagnostic(DesktopDiagnostic diagnostic) =>
         new(diagnostic.Code, diagnostic.Message, diagnostic.Remediation)
         {
-            Severity = diagnostic.Severity == DesktopDiagnosticSeverity.Warning
-                ? RunicWindowDiagnosticSeverity.Warning
-                : RunicWindowDiagnosticSeverity.Error,
+            Severity = diagnostic.Severity switch
+            {
+                DesktopDiagnosticSeverity.Warning => RunicWindowDiagnosticSeverity.Warning,
+                DesktopDiagnosticSeverity.Information => RunicWindowDiagnosticSeverity.Information,
+                _ => RunicWindowDiagnosticSeverity.Error,
+            },
             Option = diagnostic.Option,
         };
 

@@ -348,6 +348,44 @@ internal static class DesktopWindowOptionValidation
         Option = Prefix + nameof(DesktopWindowOptions.AllowedPermissions),
     };
 
+    // The reports of an option that a fallback ignores, from index start on: the fallback opens without it, while the
+    // preferred presentation applies it (sdk#1455). Errors, grants and close confirmation keep their severity.
+    internal static void MarkFallbackOnly(List<DesktopDiagnostic> diagnostics, int start)
+    {
+        for (var index = start; index < diagnostics.Count; index++)
+        {
+            if (IsIgnoredOption(diagnostics[index]))
+                diagnostics[index] = diagnostics[index] with { Severity = DesktopDiagnosticSeverity.Information };
+        }
+    }
+
+    private static bool IsIgnoredOption(DesktopDiagnostic diagnostic) =>
+        diagnostic is { Severity: not DesktopDiagnosticSeverity.Error, Code: OptionUnsupportedCode or ColorSchemeUnsupportedCode };
+
+    // The property names, such as MinimumWidth or MacOS.TitleBar, of the options the diagnostics report as ignored.
+    internal static IReadOnlyList<string> IgnoredOptionNames(IEnumerable<DesktopDiagnostic> diagnostics) =>
+        [.. diagnostics
+            .Where(IsIgnoredOption)
+            .Select(static diagnostic => diagnostic.Option ?? string.Empty)
+            .Select(static option => option.StartsWith(Prefix, StringComparison.Ordinal) ? option[Prefix.Length..] : option)
+            .Where(static option => option.Length > 0)
+            .Distinct(StringComparer.Ordinal)];
+
+    internal static string PresentationName(BrowserKind browser) => browser switch
+    {
+        BrowserKind.Embedded => "the embedded WebView",
+        BrowserKind.Any or BrowserKind.ChromiumBased => "an installed browser",
+        _ => browser.ToString(),
+    };
+
+    // "MinimumWidth, Centered and IconFile do not apply", "Frameless does not apply", or that every option applies.
+    internal static string NotAppliedText(IReadOnlyList<string> options) => options switch
+    {
+        [] => "every window option applies",
+        [var single] => $"{single} does not apply",
+        _ => $"{string.Join(", ", options.Take(options.Count - 1))} and {options[^1]} do not apply",
+    };
+
     internal static DesktopWindowHostOptions ToHostOptions(DesktopWindowOptions options) => new()
     {
         CloseRequested = options.ConfirmCloseAsync is null ? null : static () => { },

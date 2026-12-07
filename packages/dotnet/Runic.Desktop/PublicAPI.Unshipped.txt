@@ -1,1 +1,2 @@
 #nullable enable
+Runic.Desktop.DesktopDiagnosticSeverity.Information = 2 -> Runic.Desktop.DesktopDiagnosticSeverity

@@ -484,6 +484,7 @@ public sealed class DesktopHost : IAsyncDisposable
             var fallbackBrowser = chain[index];
             var fallback = availability.GetPresentation(fallbackBrowser);
             fallbacks.Add(fallback);
+            var fallbackStart = optionDiagnostics.Count;
             if (fallbackBrowser == BrowserKind.Embedded)
             {
                 AddEmbeddedChecks();
@@ -493,6 +494,9 @@ public sealed class DesktopHost : IAsyncDisposable
                 DesktopWindowOptionValidation.AddBrowserChecks(
                     configured, ConcreteBrowser(fallbackBrowser, fallback), isFallback: true, optionDiagnostics);
             }
+            // sdk#1455: an option the preferred presentation applies is not a warning because a fallback ignores it;
+            // the window names those options when the fallback opens.
+            DesktopWindowOptionValidation.MarkFallbackOnly(optionDiagnostics, fallbackStart);
         }
 
         return new DesktopPresentationPreflight(
@@ -556,6 +560,35 @@ public sealed class DesktopHost : IAsyncDisposable
             }
         }
         return new DesktopValidationResult(diagnostics);
+    }
+
+    // The window options that the fallback which opened ignores (sdk#1455), by property name, as the preflight reports
+    // them; permission grants and close confirmation have their own reports.
+    internal IReadOnlyList<string> FallbackIgnoredOptions(
+        DesktopWindowOptions configured, BrowserKind opened, IDesktopWindowHostFactory? windowHostFactory)
+    {
+        List<DesktopDiagnostic> diagnostics = [];
+        if (opened == BrowserKind.Embedded)
+        {
+            DesktopWindowOptionValidation.AddEmbeddedChecks(
+                configured, windowHostFactory ?? _options.WindowHostFactory, _options.Linux.EmbeddedBackend, diagnostics);
+        }
+        else if (DesktopWindowOptionValidation.IsLaunchable(opened))
+        {
+            DesktopWindowOptionValidation.AddBrowserChecks(
+                configured, opened is BrowserKind.Any or BrowserKind.ChromiumBased ? null : opened, isFallback: true, diagnostics);
+        }
+        return DesktopWindowOptionValidation.IgnoredOptionNames(diagnostics);
+    }
+
+    // Logs that a declared fallback opened in place of the preferred presentation, and which options do not apply there.
+    internal void ReportFallbackOpened(BrowserKind preferred, BrowserKind opened, IReadOnlyList<string> ignoredOptions)
+    {
+        var fallback = DesktopWindowOptionValidation.PresentationName(opened);
+        var instead = DesktopWindowOptionValidation.PresentationName(preferred);
+        var notApplied = DesktopWindowOptionValidation.NotAppliedText(ignoredOptions);
+        if (_logger is { } logger) DesktopLog.FallbackOpened(logger, fallback, instead, notApplied);
+        else System.Diagnostics.Trace.TraceWarning($"The window opened in {fallback} instead of {instead}; {notApplied}.");
     }
 
     private static BrowserKind? ConcreteBrowser(BrowserKind requested, DesktopPresentationAvailability availability) =>
@@ -934,7 +967,8 @@ public sealed class DesktopHost : IAsyncDisposable
     {
         Report(diagnostic);
         if (_logger is { } logger) DesktopLog.Diagnostic(logger, diagnostic);
-        else System.Diagnostics.Trace.TraceWarning($"{diagnostic.Code}: {diagnostic.Message}");
+        else if (diagnostic.Severity != DesktopDiagnosticSeverity.Information)
+            System.Diagnostics.Trace.TraceWarning($"{diagnostic.Code}: {diagnostic.Message}");
     }
 
     // The availability of a surface's presentation: with its own window host factory, that factory's.

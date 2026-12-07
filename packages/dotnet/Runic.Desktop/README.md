@@ -310,7 +310,16 @@ before anything opens. It evaluates the requested host and only the explicit
 fallback policy without creating a browser or WebView, and returns one
 `DesktopDiagnostic` per problem, each with a stable `Code`, the `Option` it
 concerns, a `Remediation`, and a `Severity`. Errors make the request fail when it
-opens; warnings mean the presentation ignores or narrows an option.
+opens; warnings mean the presentation ignores or narrows an option. Since 0.25,
+an option that the first presentation applies and only a declared fallback
+(`EmbeddedThenBrowser`, `Fallbacks`) ignores, such as `Frameless` with a browser
+fallback, is reported with `Severity` `Information` and logged at Debug (event
+3044): nothing is misconfigured while the embedded window opens. When a fallback
+does open, the window logs one warning (event 3045) that names it and the options
+that do not apply there, for example `The window opened in Edge instead of the
+embedded WebView; MinimumWidth, Centered, Resizable, Frameless and IconFile do
+not apply.` An option that the requested presentation itself ignores, such as
+`Frameless` with `Browser = BrowserKind.Edge` and `RequestedOnly`, stays a warning.
 `ThrowIfInvalid()` throws a `DesktopConfigurationException` listing every error,
 and each diagnostic is logged through `DesktopHostOptions.LoggerFactory`.
 `GetPresentationPreflight` returns the same checks as `Diagnostics` and
@@ -353,7 +362,7 @@ as unavailable.
 | `browser-unsupported` | Error | `Browser` is Safari or Opera. These values are detection-only: Runic Desktop neither discovers nor launches them. |
 | `window-option-invalid` | Error | An option has an undefined value, a size that is not a positive number of pixels, or `Fallbacks` repeats a presentation. |
 | `close-confirmation-unavailable` | Error or Warning | `ConfirmCloseAsync` is set for an explicitly selected browser (Error; opening throws a `DesktopException` with this code), or a browser fallback (`EmbeddedThenBrowser`, `Fallbacks`) opens without close confirmation (Warning). |
-| `window-option-unsupported` | Error or Warning | The window host rejects an option (Error, such as GTK4 placement) or the presentation ignores it (Warning, such as `Frameless` in a browser). |
+| `window-option-unsupported` | Error, Warning or Information | The window host rejects an option (Error, such as GTK4 placement), the presentation ignores it (Warning, such as `Frameless` in a browser), or only a declared fallback ignores it (Information). |
 | `window-option-incomplete` | Warning | Only one of `X`/`Y` or `MinimumWidth`/`MinimumHeight` is set. |
 | `permission-grant-unsupported` | Warning | An installed browser does not apply `MediaCapture` and asks the user instead (Firefox and, since 0.11.0, Chromium-based browsers). |
 | `permission-grant-withheld` | Warning | A browser fallback (`EmbeddedThenBrowser`, `Fallbacks`) opens without the grant. |
