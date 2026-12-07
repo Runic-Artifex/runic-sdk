@@ -57,6 +57,9 @@ try {
   testVersion = `${baseVersion}${baseVersion.includes("-") ? "." : "-"}packagetest${process.pid}${Date.now()}`;
 
   await run("dotnet", ["build", "examples/first-window/FirstWindow.csproj", "-c", "Release"]);
+  // The example builds only the net10.0 assemblies; the packages also have the net11.0 ones (#1460).
+  for (const [, project] of packageProjects)
+    await run("dotnet", ["build", `packages/dotnet/${project}/${project}.csproj`, "-c", "Release"]);
   // Runic.Assets packs the packer tool's build output, which the example's build does not produce.
   await run("dotnet", ["build", "tools/Runic.Assets.Packer/Runic.Assets.Packer.csproj", "-c", "Release"]);
   await mkdir(feed);
