@@ -51,12 +51,18 @@ let
       ../tools/Runic.Application.Views.Codegen.Toolkit/packages.lock.json
     ];
 
-  # The SDK's projects also target net10.0-windows, whose targeting pack the .NET SDK does not include.
+  # The SDK's projects also target net10.0-windows and net11.0-windows (#1460), whose targeting packs the .NET SDK does
+  # not include.
   windowsTargetingPack = [
     (pkgs.dotnetCorePackages.fetchNupkg {
       pname = "Microsoft.WindowsDesktop.App.Ref";
       version = "10.0.15";
       hash = "sha256-ZIUX1yp3K8RhviXvY3u6PGid5Cbvcfc8/0tMHNY6d6Y=";
+    })
+    (pkgs.dotnetCorePackages.fetchNupkg {
+      pname = "Microsoft.WindowsDesktop.App.Ref";
+      version = "11.0.0";
+      hash = "sha256-bsnrr8g3baBDxnplSbOieVJS0egB6j8gAvlfuM5aFTs=";
     })
   ];
 
