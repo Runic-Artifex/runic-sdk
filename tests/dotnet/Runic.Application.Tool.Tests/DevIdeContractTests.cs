@@ -459,7 +459,7 @@ internal sealed partial class ToolTests
         Equal("http://127.0.0.1:9222/", DevSession.FindDebugEndpoints(desktop, port9222, _ => null, windows: true, elevated: false).Single().Url);
         // dev's own environment, when -e does not set it; -e wins.
         Equal("http://127.0.0.1:9333/", DevSession.FindDebugEndpoints(desktop, [], name => name == variable ? "--remote-debugging-port=9333" : null, windows: true, elevated: false).Single().Url);
-        Equal("http://127.0.0.1:9222/", DevSession.FindDebugEndpoints(desktop, port9222, _ => "--remote-debugging-port=9333", windows: true, elevated: false).Single().Url);
+        Equal("http://127.0.0.1:9222/", DevSession.FindDebugEndpoints(desktop, port9222, name => name == variable ? "--remote-debugging-port=9333" : null, windows: true, elevated: false).Single().Url);
         // Only WebView2 reads the variable: not on Linux or macOS, and not for a CS-WebUI-only application.
         Equal(0, DevSession.FindDebugEndpoints(desktop, port9222, _ => null, windows: false, elevated: false).Count);
         Equal(0, DevSession.FindDebugEndpoints(desktop with { ApplicationHosts = ["cswebui"] }, port9222, _ => null, windows: true, elevated: false).Count);

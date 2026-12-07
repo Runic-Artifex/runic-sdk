@@ -1565,7 +1565,7 @@ same project write the same file; the later one wins. `--dry-run` writes none.
   },
   "debugEndpoints": [
     // Debugging endpoints of the page's engine; none with --browser. On Windows, -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--remote-debugging-port=9222
-    // (or the variable in dev's own environment) lists WebView2's Chrome DevTools Protocol endpoint:
+    // (or the variable in the launch profile or dev's own environment, in a Development Window) lists WebView2's Chrome DevTools Protocol endpoint:
     { "engine": "webview2", "protocol": "cdp", "url": "http://127.0.0.1:9222/" }
     // On Linux since 0.21, dev's CDP adapter for the WebKitGTK Window and WebKit's inspector:// server
     // ("protocol": "webkit-inspector" for WebKit's HTTP inspector with --webkit-inspector):

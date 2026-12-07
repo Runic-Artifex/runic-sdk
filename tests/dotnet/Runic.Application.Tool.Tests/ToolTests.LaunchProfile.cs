@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 using Runic.Application.Tool;
 using TUnit.Core;
 
@@ -238,5 +239,70 @@ internal sealed partial class ToolTests
         DoctorCheck broken = Check("/mock", "{ broken");
         Equal(DoctorStatus.Warning, broken.Status);
         Contains(broken.Message, "Properties/launchSettings.json could not be read");
+    }
+
+    // #1453: a WebView2 debugging port that only the launch profile sets reaches the Window, so the session file lists it.
+    private static string WebView2Profile(string environment) => $$"""
+        { "profiles": { "Window": { "commandName": "Project", "environmentVariables": { {{environment}} } } } }
+        """;
+
+    private static (DevProjectConfiguration Configuration, DevOptions Options) ResolveProfile(TestWorkspace workspace, string environment,
+        params KeyValuePair<string, string>[] commandLine)
+    {
+        DevProjectConfiguration configuration = CreateConfiguration(workspace, "vite") with { ApplicationHosts = ["desktop"] };
+        workspace.Write(Path.Combine(Path.GetRelativePath(workspace.Root, configuration.ProjectDirectory), "Properties", "launchSettings.json"),
+            WebView2Profile(environment));
+        return (configuration, ResolveLaunch(configuration, DevDefaults() with { Environment = commandLine }).Options);
+    }
+
+    private static IReadOnlyList<DevSession.DebugEndpoint> WebView2Endpoints(DevProjectConfiguration configuration, DevOptions options,
+        string? own = null) =>
+        DevSession.FindDebugEndpoints(configuration, options.Environment,
+            name => name == DevSession.WebView2ArgumentsVariable ? own : null, windows: true, elevated: false, options.ProfileEnvironment);
+
+    [Test, DisplayName("a WebView2 debugging port set only in the launch profile is listed in the session file")]
+    public void LaunchProfileWebView2PortIsListed()
+    {
+        using var workspace = new TestWorkspace();
+        (DevProjectConfiguration configuration, DevOptions options) =
+            ResolveProfile(workspace, "\"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS\": \"--remote-debugging-port=9230\"");
+        Equal("Window", options.LaunchProfile);
+        IReadOnlyList<DevSession.DebugEndpoint> endpoints = WebView2Endpoints(configuration, options);
+        Equal(new DevSession.DebugEndpoint("webview2", "cdp", "http://127.0.0.1:9230/"), endpoints.Single());
+
+        var session = new DevSession(configuration, options, endpoints, DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch);
+        using JsonDocument document = JsonDocument.Parse(session.Render());
+        JsonElement listed = document.RootElement.GetProperty("debugEndpoints").EnumerateArray().Single();
+        Equal("webview2", listed.GetProperty("engine").GetString());
+        Equal("cdp", listed.GetProperty("protocol").GetString());
+        Equal("http://127.0.0.1:9230/", listed.GetProperty("url").GetString());
+
+        // --no-launch-profile: dotnet run applies no profile, so there is no port.
+        DevOptions without = ResolveLaunch(configuration, DevDefaults() with { UseLaunchProfile = false }).Options;
+        Equal(0, WebView2Endpoints(configuration, without).Count);
+        // A profile that runs the Window outside Development: the host removes the variable (D067.15), so no endpoint.
+        using var production = new TestWorkspace();
+        (configuration, options) = ResolveProfile(production,
+            "\"DOTNET_ENVIRONMENT\": \"Production\", \"WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS\": \"--remote-debugging-port=9230\"");
+        Equal(0, WebView2Endpoints(configuration, options).Count);
+    }
+
+    [Test, DisplayName("a WebView2 debugging port in -e wins over the launch profile's, which wins over dev's own environment")]
+    public void WebView2PortFollowsDotnetRunPrecedence()
+    {
+        using var workspace = new TestWorkspace();
+        const string variable = DevSession.WebView2ArgumentsVariable;
+        (DevProjectConfiguration configuration, DevOptions options) =
+            ResolveProfile(workspace, $"\"{variable}\": \"--remote-debugging-port=9230\"", new KeyValuePair<string, string>(variable, "--remote-debugging-port=9240"));
+        // dotnet run: the profile's variables replace the process's, and its -e (dev passes the -e value of a name the profile
+        // sets there) wins over the profile.
+        SequenceEqual([new KeyValuePair<string, string>(variable, "--remote-debugging-port=9240")], options.RunEnvironment.ToArray());
+        Equal("http://127.0.0.1:9240/", WebView2Endpoints(configuration, options, own: "--remote-debugging-port=9250").Single().Url);
+
+        options = ResolveLaunch(configuration, DevDefaults()).Options;
+        Equal("http://127.0.0.1:9230/", WebView2Endpoints(configuration, options, own: "--remote-debugging-port=9250").Single().Url);
+        // Without a profile, dev's own environment reaches the Window.
+        options = ResolveLaunch(configuration, DevDefaults() with { UseLaunchProfile = false }).Options;
+        Equal("http://127.0.0.1:9250/", WebView2Endpoints(configuration, options, own: "--remote-debugging-port=9250").Single().Url);
     }
 }
