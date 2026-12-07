@@ -294,6 +294,14 @@ internal sealed partial class ToolTests
         Contains(manifest.Message, "runic-translations (the tool manifest)");
         Contains(manifest.Remediation!, $"--version {train} --local");
 
+        // #1451: listed in the manifest but not restored, dotnet tool run fails, and doctor names dotnet tool restore.
+        DoctorCheck unrestored = Check(Inspect((executable, _) => executable == "dotnet"
+            ? new CommandResult(1, string.Empty, "Run \"dotnet tool restore\" to make the \"runic-translations\" command available.")
+            : null, installed: false), "extensions");
+        Equal(DoctorStatus.Warning, unrestored.Status);
+        Contains(unrestored.Message, "runic-translations (the tool manifest) did not start: the tool manifest lists dotnet-runic-translations, but it is not restored");
+        Equal("Run 'dotnet tool restore'.", unrestored.Remediation);
+
         DoctorReport InspectOnPath(Func<string, IReadOnlyList<string>, CommandResult?> commands) => Inspect(commands);
     }
 }

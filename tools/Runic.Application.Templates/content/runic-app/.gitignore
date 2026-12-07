@@ -2,6 +2,10 @@ bin/
 obj/
 TestResults/
 node_modules/
+# IDE state: Visual Studio's .vs/ and per-user project settings (*.user), and Rider's .idea/.
+.vs/
+*.user
+.idea/
 #if (hasLibrary)
 # The application's and the library's frontends: their build output, and the typed View clients, which dotnet build and
 # dotnet runic dev regenerate.

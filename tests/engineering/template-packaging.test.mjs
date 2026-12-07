@@ -362,6 +362,8 @@ test("--translations scaffolds a translated application for every frontend", () 
         assert.equal(tools["dotnet-runic-translations"].version, translationsVersion);
         assert.deepEqual(Object.keys(JSON.parse(plain[".config/dotnet-tools.json"]).tools), ["dotnet-runic"]);
         assert.match(translated[".gitignore"], /Frontend\/\.runic\//);
+        // #1452: Visual Studio's .vs/ folder, its per-user project settings and Rider's .idea/ stay out of the repository.
+        for (const ignored of [/^\.vs\/$/m, /^\*\.user$/m, /^\.idea\/$/m]) assert.match(plain[".gitignore"], ignored, `${label}: .gitignore`);
         // #944: the Vite frontends compile the catalog with the Translations Vite plugin of the same release; the
         // Angular CLI runs no Vite plugins, so Angular imports the ESM that the .NET build mirrors into Frontend/.runic.
         const page = Object.entries(translated).filter(([path]) => path.startsWith("Frontend/src/")).map(([, text]) => text).join("\n");
@@ -525,6 +527,7 @@ test("--library scaffolds a solution of the application and a library for every 
         assert.doesNotMatch(files[".vscode/launch.json"], /"\$\{workspaceFolder\}\/(bin|obj|Frontend)\//);
         assert.match(files[".vscode/tasks.json"], /"args": \["runic", "dev", "--project", "Notes\/Notes\.csproj"\]/);
         assert.match(files[".gitignore"], /^\*\*\/Frontend\/dist\/$/m);
+        assert.match(files[".gitignore"], /^\.vs\/$/m);
         for (const [path, text] of Object.entries(files)) {
           if (/lock/.test(path) || path.endsWith(".png")) continue;
           assert.doesNotMatch(text, /^\s*(#|\/\/#)(if|elif|else|endif)\b|<!--#|__[A-Z][A-Z_]+__|RunicCoreLibrary|RunicCoreNamespace|runic-library-starter|runic-app-starter/m, `${label}: ${path} keeps template syntax`);

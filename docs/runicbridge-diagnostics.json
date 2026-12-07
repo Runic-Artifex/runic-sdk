@@ -360,6 +360,11 @@
       "id": "RUNICBRIDGE096",
       "severity": "warning",
       "title": "An optimized build takes a development build of a prebuilt frontend"
+    },
+    {
+      "id": "RUNICBRIDGE097",
+      "severity": "error",
+      "title": "dotnet tool restore failed for the Runic Translations tool"
     }
   ]
 }

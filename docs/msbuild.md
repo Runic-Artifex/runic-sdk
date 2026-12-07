@@ -73,6 +73,7 @@ The host adapters (Desktop, CS-WebUI, WPF) bring these targets in.
 | `RunicApplicationFrontendWebRoot` | property | `www` | The web root below the build and publish output. |
 | `RunicApplicationFrontendTranslations` | property | `false` | `true` mirrors the Runic Translations ESM of the project's catalog into the frontend before it builds, for a page that imports it without the Translations Vite plugin. Needs `RunicTranslationsEmitEsm=true`. |
 | `RunicApplicationFrontendTranslationsDirectory` | property | `<frontend>/.runic/translations` | Where `RunicApplicationFrontendTranslations` mirrors the ESM. |
+| `RunicApplicationToolRestoreEnabled` | property | `true` | `false` keeps the build from running `dotnet tool restore` for a project that declares a `RunicTranslationProject` and whose tool manifest lists `dotnet-runic-translations` (since 0.25). A failed restore is [`RUNICBRIDGE097`](diagnostics.md#runicbridge097). |
 | `RunicApplicationFrontendDelivery` | property | `Files` | `Files` or `Embedded`. |
 | `RunicApplicationHost` | property | the only host adapter referenced | `desktop` or `cswebui`, when a project references both. |
 | `RunicApplicationFrontendCompositionType` | property | `<RootNamespace>.RunicViewsComposition` | The generated composition class. |

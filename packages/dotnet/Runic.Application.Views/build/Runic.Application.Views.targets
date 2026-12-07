@@ -1620,6 +1620,41 @@
     </ItemGroup>
   </Target>
 
+  <!-- #1451: Runic.Translations.Build (RunicTranslationsEmitEsm) and the Translations Vite plugin both compile the catalog
+       with 'dotnet tool run runic-translations', which fails until 'dotnet tool restore' has installed the
+       dotnet-runic-translations tool of the project's tool manifest. A project that declares a RunicTranslationProject
+       and whose nearest tool manifest lists that tool restores the manifest's tools before either runs, as the build
+       installs the frontend's packages, so a fresh clone builds with 'dotnet build' alone. It runs before
+       PrepareForBuild: Runic.Translations.Build generates in the DependsOnTargets of its public target, which MSBuild
+       runs before that target's BeforeTargets, and in the bootstrap build too. A restore with the tools
+       already installed takes a tenth of a second and needs no network. A failed restore is RUNICBRIDGE097, which names
+       the command. Set RunicApplicationToolRestoreEnabled=false to restore the tools yourself. -->
+  <Target Name="RunicViewsRestoreTranslationsTool"
+          BeforeTargets="PrepareForBuild"
+          Condition="'$(RunicApplicationToolRestoreEnabled)' != 'false' and '@(RunicTranslationProject)' != '' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <!-- The manifests dotnet tool run reads first: .config/dotnet-tools.json, then dotnet-tools.json. -->
+      <_RunicToolManifestDirectory>$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', '.config/dotnet-tools.json'))</_RunicToolManifestDirectory>
+      <_RunicToolManifest Condition="'$(_RunicToolManifestDirectory)' != ''">$([System.IO.Path]::Combine('$(_RunicToolManifestDirectory)', '.config', 'dotnet-tools.json'))</_RunicToolManifest>
+      <_RunicToolManifestDirectory Condition="'$(_RunicToolManifest)' == ''">$([MSBuild]::GetDirectoryNameOfFileAbove('$(MSBuildProjectDirectory)', 'dotnet-tools.json'))</_RunicToolManifestDirectory>
+      <_RunicToolManifest Condition="'$(_RunicToolManifest)' == '' and '$(_RunicToolManifestDirectory)' != ''">$([System.IO.Path]::Combine('$(_RunicToolManifestDirectory)', 'dotnet-tools.json'))</_RunicToolManifest>
+      <_RunicToolManifestListsTranslations Condition="'$(_RunicToolManifest)' != '' and $([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('$(_RunicToolManifest)')), '(?i)&quot;(dotnet-runic-translations|runic-translations)&quot;'))">true</_RunicToolManifestListsTranslations>
+      <_RunicToolRestoreCommand Condition="'$(_RunicToolRestoreCommand)' == '' and '$(DOTNET_HOST_PATH)' != ''">&quot;$(DOTNET_HOST_PATH)&quot; tool restore</_RunicToolRestoreCommand>
+      <_RunicToolRestoreCommand Condition="'$(_RunicToolRestoreCommand)' == ''">dotnet tool restore</_RunicToolRestoreCommand>
+      <_RunicToolRestoreExitCode>0</_RunicToolRestoreExitCode>
+    </PropertyGroup>
+    <Exec Condition="'$(_RunicToolManifestListsTranslations)' == 'true'" Command="$(_RunicToolRestoreCommand)"
+          WorkingDirectory="$(MSBuildProjectDirectory)" ConsoleToMSBuild="true" IgnoreExitCode="true" StandardOutputImportance="low"
+          StandardErrorImportance="low" EchoOff="true">
+      <Output TaskParameter="ExitCode" PropertyName="_RunicToolRestoreExitCode" />
+      <Output TaskParameter="ConsoleOutput" ItemName="_RunicToolRestoreOutputLine" />
+    </Exec>
+    <Message Importance="high" Condition="'$(_RunicToolRestoreExitCode)' != '0'" Text="%(_RunicToolRestoreOutputLine.Identity)" />
+    <Error Code="RUNICBRIDGE097" File="$(MSBuildProjectFullPath)" HelpLink="$(_RunicDiagnosticsHelpLinkBase)runicbridge097"
+           Condition="'$(_RunicToolRestoreExitCode)' != '0'"
+           Text="The Runic Translations build runs the dotnet-runic-translations tool of $(_RunicToolManifest), and 'dotnet tool restore', which installs it, exited with code $(_RunicToolRestoreExitCode). Its output is above. Run 'dotnet tool restore' in $(MSBuildProjectDirectory), then build again; or set RunicApplicationToolRestoreEnabled=false to restore the tools yourself." />
+  </Target>
+
   <!-- The frontend build runs when one of its inputs is newer than the stamp,
        when a file it left in dist/ is missing, or when its build state differs
        from the one that last built dist/. Inputs are the files under the

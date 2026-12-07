@@ -2152,6 +2152,8 @@ static class BridgeDiagnosticCodes
     internal const string WebBundleHost = "RUNICBRIDGE095";
     /// <summary>Warning: an optimized build takes a development build of a prebuilt frontend (D082).</summary>
     internal const string WebBundleDevelopment = "RUNICBRIDGE096";
+    /// <summary>The build's dotnet tool restore of the Runic Translations tool failed (#1451).</summary>
+    internal const string TranslationsToolRestore = "RUNICBRIDGE097";
 
     // Every code with its severity and title, in ID order: the source of the machine-readable list
     // (--list-diagnostics, docs/runicbridge-diagnostics.json). eng/diagnostics.test.mjs checks the
@@ -2230,6 +2232,7 @@ static class BridgeDiagnosticCodes
         (WebBundleContract, "error", "A prebuilt frontend was built from other Views than the build's"),
         (WebBundleHost, "error", "A prebuilt frontend was built for another host"),
         (WebBundleDevelopment, "warning", "An optimized build takes a development build of a prebuilt frontend"),
+        (TranslationsToolRestore, "error", "dotnet tool restore failed for the Runic Translations tool"),
     ];
 
     // Schema version 1: { schemaVersion, diagnostics: [{ id, severity: "error" | "warning", title }] }. A later
