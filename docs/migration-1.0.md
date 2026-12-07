@@ -167,9 +167,10 @@ that `Runic.Assets` runs during the build) are built with Runic Command Line
 their own copy; no SDK library references Command Line, so an application may
 use any Command Line version itself (0.13.0 is current).
 
-The toolchain floor is .NET SDK 10.0.404 or later (runtime 10.0.15; 10.0.403
-from 0.12.1 to 0.23), or since 0.18 the .NET 11 SDK with the .NET 10 runtime
-installed, and, for a Bun frontend, Bun 1.4.4 or later, each within its major
+The toolchain floor is a .NET 10 SDK with runtime 10.0.15 or later, of any
+feature band: 10.0.115+ or 10.0.404+ (since 0.25; SDK 10.0.404 in 0.24 and
+10.0.403 from 0.12.1 to 0.23), or since 0.18 the .NET 11 SDK with the .NET 10
+runtime installed, and, for a Bun frontend, Bun 1.4.4 or later, each within its major
 version (0.12.1); for an npm or pnpm frontend, `dotnet runic doctor` also wants
 Node 24.22.3 or a later Node 24 (24.22.1 before 0.24), or Node 26. Since 0.22 doctor accepts the npm 11 that Node 24
 and 26 ship (11.12.1 or later) beside the certified npm 12.2.0; before, it

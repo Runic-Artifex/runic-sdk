@@ -1142,20 +1142,27 @@ test("supported, differently cased or empty package managers, and unused values,
 });
 
 // RUNICBRIDGE033: the .NET SDK and Bun below the versions that `dotnet runic doctor` requires warn, and newer ones,
-// prereleases of a newer SDK included, do not.
+// prereleases of a newer SDK included, do not. The .NET floor is the SDK's bundled runtime, in every feature band (#1454).
 function toolchainWarnings(output) {
   return [...new Set(output.split("\n").filter(line => / warning RUNICBRIDGE033:/.test(line)).map(line => line.trim()))];
 }
 
-test("a .NET SDK older than the floor warns with RUNICBRIDGE033", () => {
+test("a .NET SDK whose runtime is older than the floor warns with RUNICBRIDGE033", () => {
   const app = fixture("toolchain-sdk", { name: "app", private: true });
-  for (const [version, warns] of [["10.0.401", true], ["10.0.100-rc.2.25502.107", true], ["10.0.403", true], ["10.0.404", false],
-    ["10.0.500", false], ["11.0.100-preview.1.26101.1", false]]) {
-    const result = build(app, { targets: "RunicViewsCheckDotNetSdkVersion", properties: [`NETCoreSdkVersion=${version}`] });
+  for (const [version, runtime, warns] of [
+    ["10.0.401", "10.0.12", true], ["10.0.100-rc.2.25502.107", "10.0.0-rc.2.25502.107", true], ["10.0.403", "10.0.14", true],
+    ["10.0.113", "10.0.13", true], ["10.0.114", "10.0.14", true], ["9.0.310", "9.0.11", true],
+    ["10.0.115", "10.0.15", false], ["10.0.404", "10.0.15", false], ["10.0.116", "10.0.16", false], ["10.0.500", "10.0.17", false],
+    ["11.0.100", "11.0.0", false], ["11.0.100-preview.1.26101.1", "11.0.0-preview.1.26101.1", false]]) {
+    const result = build(app, { targets: "RunicViewsCheckDotNetSdkVersion",
+      properties: [`NETCoreSdkVersion=${version}`, `BundledNETCoreAppPackageVersion=${runtime}`] });
     assert.equal(result.status, 0, result.output);
     const warnings = toolchainWarnings(result.output);
     assert.equal(warnings.length, warns ? 1 : 0, `${version}: ${result.output}`);
-    if (warns) assert.ok(warnings[0].includes(`.NET SDK ${version} is older than 10.0.404`), warnings[0]);
+    if (warns) {
+      assert.ok(warnings[0].includes(`.NET SDK ${version} has runtime ${runtime}, older than 10.0.15,`), warnings[0]);
+      assert.ok(warnings[0].includes("Install a .NET 10 SDK with runtime 10.0.15 or later: 10.0.115+ or 10.0.404+, or the .NET 11 SDK,"), warnings[0]);
+    }
   }
 });
 

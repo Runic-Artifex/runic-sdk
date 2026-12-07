@@ -13,12 +13,20 @@ function uniquePin(text, pattern, label) {
 // package.json, global.json, .node-version and the setup-sdk action own the pins. The repository builds with
 // dotnetSdk; additionalDotnetSdks are newer-major SDKs that applications may build with too, certified by the
 // Templates leg that installs them with setup-sdk's additional-dotnet input (the dotnet-version of that step).
-export function parseToolchain({ global, node, workspace, setup }) {
+// dotnetRuntime is the runtime that the dotnetSdk pin bundles: the version of the runtime packs that its restores
+// download (eng/dependencies/package-downloads.json). It is the floor that RUNICBRIDGE033 and `dotnet runic doctor`
+// check, in every feature band: SDK 10.0.115 (1xx) and 10.0.404 (4xx) bundle the same runtime 10.0.15 (#1454).
+export function parseToolchain({ global, node, workspace, setup, downloads = [] }) {
   const version = new RegExp(`^${semver}$`);
   // setup-sdk tries an install a second time after a failure (eng/ci/README.md, "Flakes"): the same SDK, listed twice.
   const additionalDotnetSdks = [...new Set([...setup.matchAll(new RegExp(String.raw`^\s*dotnet-version:\s*["']?(${semver})["']?\s*$`, "gm"))].map(match => match[1]))];
+  const dotnetSdk = global.sdk?.version;
+  const runtimes = [...new Set(downloads.filter(entry => /^Microsoft\.NETCore\.App\.Runtime\.[^.]+$/.test(entry.id))
+    .map(entry => entry.version).filter(value => value.split(".")[0] === String(dotnetSdk).split(".")[0]))];
+  assert.equal(runtimes.length, 1, `Expected one Microsoft.NETCore.App.Runtime version of the .NET SDK pin's major version in package-downloads.json, found ${runtimes.join(", ") || "none"}`);
   const pins = {
-    dotnetSdk: global.sdk?.version,
+    dotnetSdk,
+    dotnetRuntime: runtimes[0],
     node: node.trim(),
     bun: uniquePin(workspace.packageManager ?? "", /^bun@(\S+)$/g, "Bun packageManager"),
     npm: uniquePin(setup, new RegExp(String.raw`\bnpm@(${semver})(?=\s|$)`, "g"), "npm CI install"),
@@ -58,6 +66,7 @@ export function readToolchain(base = root) {
     node: read(".node-version"),
     workspace,
     setup: read(".github/actions/setup-sdk/action.yml"),
+    downloads: JSON.parse(read("eng/dependencies/package-downloads.json")),
   });
   checkToolchainCopies(pins, {
     workspace,

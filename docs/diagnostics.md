@@ -746,19 +746,27 @@ warning with `<NoWarn>$(NoWarn);RUNICBRIDGE032</NoWarn>`.
 ### RUNICBRIDGE033
 
 A warning from the `Runic.Application.Views` build targets. The build runs on a
-.NET SDK older than 10.0.404, or builds a Bun frontend with a Bun older than
-1.4.4: the oldest versions that this release supports, with the November 2026
-.NET and October 2026 Bun security fixes, and that `dotnet runic doctor` accepts. The SDK is checked on
+.NET 10 SDK whose runtime is older than 10.0.15, or builds a Bun frontend with a
+Bun older than 1.4.4: the oldest versions that this release supports, with the
+November 2026 .NET and October 2026 Bun security fixes, and that
+`dotnet runic doctor` accepts. The .NET floor is the runtime that the SDK bundles
+(`BundledNETCoreAppPackageVersion`), not the SDK version: an SDK's third number
+is its feature band and patch, so SDK 10.0.115 (1xx band) and 10.0.404 (4xx band)
+both bundle runtime 10.0.15 and pass, as does an SDK of a newer major version,
+while a source-built 10.0.114 (runtime 10.0.14) warns. The SDK is checked on
 every build; Bun when the build runs the frontend build of a project whose
 package manager is Bun. Older ones still build, but a self-contained or
 NativeAOT package embeds the runtime of the SDK. Under Nix,
 `buildRunicApplication` uses your nixpkgs' `dotnetCorePackages.sdk_10_0` and
 `bun` unless you pass `dotnet-sdk`, and the warning shows while nixpkgs still
-packages older ones. Since 0.14; the SDK floor is 10.0.404 since 0.24 (10.0.403 before).
+packages older ones. Since 0.14; the .NET floor is runtime 10.0.15 in any
+feature band since 0.25 (SDK 10.0.404 in 0.24, 10.0.403 before).
 
-**Fix:** install .NET SDK 10.0.404 or a newer 10.0 release (runtime 10.0.15),
-or the .NET 11 SDK with the .NET 10 runtime, and Bun 1.4.4 or a newer 1.x release, then rebuild and republish. Until you
-can, suppress the warning with `<NoWarn>$(NoWarn);RUNICBRIDGE033</NoWarn>`.
+**Fix:** install a .NET 10 SDK with runtime 10.0.15 or later: 10.0.115+ or
+10.0.404+, or the .NET 11 SDK with the .NET 10 runtime, and Bun 1.4.4 or a newer
+1.x release, then rebuild and republish. `dotnet --version` shows the SDK and
+`dotnet --list-runtimes` its runtime. Until you can, suppress the warning with
+`<NoWarn>$(NoWarn);RUNICBRIDGE033</NoWarn>`.
 
 ### RUNICBRIDGE034
 
@@ -1676,8 +1684,8 @@ names the missing runtime and the installed versions. Exit code 1. Since 0.18.
 
 **Fix:** install that runtime next to the SDK, for example the .NET 10 runtime
 with `dotnet-install --runtime dotnet --channel 10.0` (add `--runtime aspnetcore`
-for Runic Desktop on Kestrel) or your package manager, or install .NET SDK
-10.0.404 or later 10.0, which includes it. `dotnet runic doctor` reports the
+for Runic Desktop on Kestrel) or your package manager, or install a .NET 10 SDK
+with runtime 10.0.15 or later (10.0.115+ or 10.0.404+), which includes it. `dotnet runic doctor` reports the
 same problem in its `dotnet-runtime` check.
 
 ### RAPPDEV1014
