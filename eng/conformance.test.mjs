@@ -4,7 +4,7 @@
 import assert from "node:assert/strict";
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { join, posix, resolve, win32 } from "node:path";
 import test from "node:test";
 import { createHmac } from "node:crypto";
 import { root } from "./run.mjs";
@@ -12,10 +12,10 @@ import { Adapter, AdapterError } from "./conformance/core/adapter.ts";
 import { names, sameFormat } from "./conformance/core/names.ts";
 import { compare, formatStatus, lintStatus, statusFromReceipt } from "./conformance/core/results.ts";
 import { createDriver } from "./conformance/core/driver.ts";
-import { formatCases as coreFormatCases } from "./conformance/core/cases.ts";
+import { formatCases as coreFormatCases, slashPath } from "./conformance/core/cases.ts";
 import { formatCases, loadViewsCorpus } from "./conformance/views/corpus.ts";
 import { Messages, ScenarioFailure, expand, valueEqual } from "./conformance/views/messages.ts";
-import { anchorExists } from "./conformance/cli.ts";
+import { anchorExists, corpora } from "./conformance/cli.ts";
 import { runVector } from "./conformance/views/vectors.ts";
 import { runScenario } from "./conformance/views/scenarios.ts";
 import { loadAssetsCorpus } from "./conformance/assets/corpus.ts";
@@ -386,6 +386,28 @@ test("the driver core imports only its own files, node:* and bun", () => {
       const ok = /^\.\/[\w-]+$/.test(specifier) ? existsSync(join(dir, `${specifier.slice(2)}.ts`)) : specifier === "bun" || specifier.startsWith("node:");
       assert.ok(ok, `${file} imports ${specifier}`);
     }
+  }
+});
+
+// Case files, cases.json and receipts name paths with `/` on every platform, so a Windows run matches the committed
+// case lists and status files.
+test("slashPath names a path with / under both path.win32 and path.posix", () => {
+  assert.equal(slashPath("C:\\repo", "C:\\repo\\specs\\desktop\\conformance", win32), "specs/desktop/conformance");
+  assert.equal(slashPath("C:\\repo\\specs\\host", "C:\\repo\\specs\\host\\scenarios\\handshake\\offer.json", win32), "scenarios/handshake/offer.json");
+  assert.equal(slashPath("C:\\repo", "C:\\repo\\artifacts\\conformance\\demo.receipt.json", win32), "artifacts/conformance/demo.receipt.json");
+  assert.equal(slashPath("C:\\repo", "C:\\repo", win32), ".");
+  assert.equal(slashPath("/repo", "/repo/specs/assets/vectors/cases.json", posix), "specs/assets/vectors/cases.json");
+  assert.equal(slashPath("/repo", "/repo", posix), ".");
+});
+
+test("every corpus names its case files and sets with /, and no module builds them with node:path's relative", () => {
+  for (const [id, corpus] of Object.entries(corpora))
+    for (const c of corpus.load(resolve(root, corpus.root))) assert.ok(!c.file.includes("\\") && !c.set.includes("\\"), `${id} ${c.id}: ${c.file} ${c.set}`);
+  const dir = resolve(root, "eng/conformance");
+  for (const file of readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".ts"))) {
+    const text = readFileSync(join(dir, file), "utf8");
+    for (const [, names] of text.matchAll(/import\s*\{([^}]*)\}\s*from\s*["']node:path["']/g))
+      assert.ok(!/\brelative\b/.test(names), `${file} imports relative from node:path; use slashPath (core/cases.ts)`);
   }
 });
 

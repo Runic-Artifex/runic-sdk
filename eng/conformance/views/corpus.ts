@@ -14,7 +14,7 @@ export function loadViewsCorpus(root: string): Case[] {
   for (const area of ["canonical", "values", "messages"]) {
     const dir = join(root, "vectors", area);
     for (const f of jsonFiles(dir)) {
-      const file = join("vectors", area, f);
+      const file = `vectors/${area}/${f}`;
       const vector = JSON.parse(readFileSync(join(root, file), "utf8"));
       const roles: string[] = vector.roles ?? ["producer", "client"];
       for (const c of vector.cases) {
@@ -25,7 +25,7 @@ export function loadViewsCorpus(root: string): Case[] {
   }
   for (const set of readdirSync(join(root, "scenarios")).sort()) {
     for (const f of jsonFiles(join(root, "scenarios", set))) {
-      const file = join("scenarios", set, f);
+      const file = `scenarios/${set}/${f}`;
       const text = readFileSync(join(root, file), "utf8");
       const s = JSON.parse(text);
       cases.push({ id: s.id, kind: "scenario", set: `scenarios.${set}`, file, roles: s.roles ?? [], requires: s.requires ?? [], sha256: hash(s), body: s });
