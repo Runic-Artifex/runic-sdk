@@ -748,8 +748,21 @@ verify_template() {
   fi
 
   phase build
-  # A plain build installs the frontend packages with the selected manager.
-  dotnet build "$output/$project_name.csproj" --configuration Release --no-restore
+  # A plain build installs the frontend packages with the selected manager. With --translations it also restores the
+  # dotnet-runic-translations tool that Runic.Translations.Build and the Translations Vite plugin run (#1451): this
+  # build gets a .NET CLI home of its own, whose empty tool resolver cache knows no restored tool, as on a machine
+  # where 'dotnet tool restore' never ran. NuGet keeps the shared packages folder.
+  local build_environment=()
+  local build_cli_home="$template_tmp/cli-home-${output##*/}"
+  if [[ "$translations" == translations ]]; then
+    build_environment=(env "DOTNET_CLI_HOME=$build_cli_home"
+      "NUGET_PACKAGES=${NUGET_PACKAGES:-$(dotnet nuget locals global-packages --list | sed 's/^global-packages: //')}")
+  fi
+  "${build_environment[@]}" dotnet build "$output/$project_name.csproj" --configuration Release --no-restore
+  if [[ "$translations" == translations ]] && ! find "$build_cli_home/.dotnet/toolResolverCache" -ipath '*dotnet-runic-translations*' | grep -q .; then
+    echo "The first build of the --translations project did not restore the dotnet-runic-translations tool." >&2
+    exit 1
+  fi
   # The executable's icon, written from icons/icon.png because the project sets no ApplicationIcon (sdk#1207).
   test -f "$output/obj/Release/net10.0/runic-icon/application.ico"
   test -d "$output/Frontend/node_modules"

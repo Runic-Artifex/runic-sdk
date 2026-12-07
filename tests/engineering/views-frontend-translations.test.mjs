@@ -175,3 +175,56 @@ test("a catalog with errors leaves the mirror alone and reports only the catalog
   assert.deepEqual(files(app.page), mirrored);
   assert.equal(readFileSync(join(app.page, "web-module-manifest-v3.json"), "utf8"), manifest);
 });
+
+// #1451: the Translations build and Vite plugin run 'dotnet tool run runic-translations', so the Views targets run
+// 'dotnet tool restore' first (RunicViewsRestoreTranslationsTool, before PrepareForBuild) when the nearest tool manifest
+// lists the tool. restore.mjs stands in for the command and records that it ran.
+function restore({ project }, properties = []) {
+  const result = run("dotnet", ["msbuild", join(project, "App.proj"), "-t:RunicViewsRestoreTranslationsTool",
+    ...properties.map(property => `-p:${property}`), "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:m", "-clp:NoSummary"], project);
+  const errors = [...new Set(result.output.split("\n").filter(line => / error [A-Z]+\d+:/.test(line))
+    .map(line => line.replace(/\s*\[[^\]]*\]\s*$/, "").trim()))];
+  return { ...result, errors };
+}
+
+function fakeRestore(app, exitCode) {
+  writeFileSync(join(app.project, "restore.mjs"), `import { writeFileSync } from "node:fs";
+writeFileSync("restored", "");
+if (${exitCode}) { console.error("Version 0.0.999 of package dotnet-runic-translations is not found in NuGet feeds."); process.exit(${exitCode}); }
+`);
+  return ["_RunicToolRestoreCommand=node restore.mjs"];
+}
+
+test("the build restores the Translations tool of the tool manifest", () => {
+  // The real command: the tool is restored already (before()), so it succeeds without the network.
+  const app = fixture("tool-restore");
+  let result = restore(app);
+  assert.equal(result.status, 0, result.output);
+
+  result = restore(app, fakeRestore(app, 0));
+  assert.equal(result.status, 0, result.output);
+  assert.ok(existsSync(join(app.project, "restored")), "The restore ran.");
+
+  rmSync(join(app.project, "restored"));
+  result = restore(app, [...fakeRestore(app, 0), "RunicApplicationToolRestoreEnabled=false"]);
+  assert.equal(result.status, 0, result.output);
+  assert.ok(!existsSync(join(app.project, "restored")), "RunicApplicationToolRestoreEnabled=false skips the restore.");
+
+  // A nearer manifest without the Translations tool: nothing to restore for it.
+  const other = fixture("tool-restore-other-manifest");
+  mkdirSync(join(other.project, ".config"));
+  writeFileSync(join(other.project, ".config/dotnet-tools.json"),
+    JSON.stringify({ version: 1, isRoot: true, tools: { "dotnet-runic": { version: "1.0.0", commands: ["dotnet-runic"] } } }));
+  result = restore(other, fakeRestore(other, 0));
+  assert.equal(result.status, 0, result.output);
+  assert.ok(!existsSync(join(other.project, "restored")), "A manifest without the tool is not restored.");
+});
+
+test("RUNICBRIDGE097: a failed restore of the Translations tool names dotnet tool restore", () => {
+  const app = fixture("tool-restore-fails");
+  const result = restore(app, fakeRestore(app, 1));
+  assert.notEqual(result.status, 0);
+  assert.match(result.output, /Version 0\.0\.999 of package dotnet-runic-translations is not found/);
+  assert.equal(result.errors.length, 1, result.output);
+  assert.match(result.errors[0], /error RUNICBRIDGE097: The Runic Translations build runs the dotnet-runic-translations tool of .*dotnet-tools\.json, and 'dotnet tool restore', which installs it, exited with code 1\. .*Run 'dotnet tool restore' in /);
+});
