@@ -17,8 +17,9 @@ using System.Text;
 /// as before.
 /// </para>
 /// <para>
-/// Each entry's presentation is a static lambda that constructs the Bridge directly, as the cases did, so trimming and
-/// NativeAOT see every Bridge type. A development-only ViewModel's construction keeps its <c>IsSupported</c> guard
+/// Each entry's presentation is a static lambda that tests the ViewModel's type and constructs the Bridge directly, as
+/// the cases did, so trimming and NativeAOT see every Bridge type, and NativeAOT still leaves out the presentation of a
+/// ViewModel type that the application never allocates. A development-only ViewModel's construction keeps its <c>IsSupported</c> guard
 /// (D072.12), so a publish without development-only views still removes its Bridge. Hot Reload cannot change the
 /// table: a View, a slot's type or a ViewModel's base types changes the contract shape, which asks for a restart.
 /// </para>

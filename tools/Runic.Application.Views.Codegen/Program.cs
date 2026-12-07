@@ -1445,9 +1445,12 @@ static bool EmitView(ViewPlan view, string csharpPath)
             else if (contract is not null)
                 throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
                         $"{model.Name}.{property.Name}: no {pageModel.Name} View has contract '{contract}'.", property);
-            BridgePresentationTable.Add(pageModel, contract, PageKind(pageName, contract), selectedView is not null
-                ? $"content.AttachPresentation<global::{selectedView.FullName}, {pageType}>(({pageType})current, route, (presentationTransport, presentationModel, presentationRoute) => {ConstructBridge(pageModel, $"new {bridgeType}(presentationTransport, presentationModel, presentationRoute, content)")}{contractArgument})"
-                : ConstructBridge(pageModel, $"new {bridgeType}(transport, ({pageType})current, route, content)"));
+            // The type test, not a cast, as the switch case had: NativeAOT folds it to false for a ViewModel that the
+            // application never allocates and then leaves out the presentation, the View and the Bridge.
+            BridgePresentationTable.Add(pageModel, contract, PageKind(pageName, contract), $"current is {pageType} page ? " + (selectedView is not null
+                ? $"content.AttachPresentation<global::{selectedView.FullName}, {pageType}>(page, route, (presentationTransport, presentationModel, presentationRoute) => {ConstructBridge(pageModel, $"new {bridgeType}(presentationTransport, presentationModel, presentationRoute, content)")}{contractArgument})"
+                : ConstructBridge(pageModel, $"new {bridgeType}(transport, page, route, content)"))
+                + " : throw new global::System.InvalidCastException()");
         }
         var name = property.Name + "Slot";
         slotFields.Add(BridgePresentationTable.SlotField(name, fullType, contentTypes[property], contract));
