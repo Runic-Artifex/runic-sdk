@@ -267,7 +267,7 @@ the role `host`. `describe` adds `profiles`, the wire profiles of the vectors it
 | --- | --- | --- |
 | `desktop.start` | `{policy, ids}`: the scenario's `policy` (or `null`) and `ids` | `{}`; nothing exists yet |
 | `desktop.step` | `{op, target, arguments, phase}`: one operation, `phase` `arrange` or `step` | `{}` once the operation did what it names, such as a request sent or a chunk taken; an operation of `arrange` reports no events |
-| `desktop.observe` | — | `{events, states, outcomes}`: the steps' events in order, each `{type, subject, data?}`; each subject's state; the terminal outcomes `{subject, terminal, category, code, message, retryable}` the host reported. Read again on each call |
+| `desktop.observe` | — | `{events, states, outcomes}`: the steps' events in order, each `{type, subject, data?}`; each subject's state; the terminal outcomes `{subject, terminal, category, code, message?, retryable?}` the host reported; the driver compares `subject`, `terminal`, `category` and `code` (and a `reason` the scenario gives), and a host's `message` and `retryable` are its own (D089.8). Read again on each call |
 | `desktop.stop` | — | `{}` once everything the scenario created is released |
 | `desktop.decode` | `{profile, operation, input}`: a vector's | `{value}`, the decoded value, or `{error}` with `category`, `code`, `message` and `retryable` |
 

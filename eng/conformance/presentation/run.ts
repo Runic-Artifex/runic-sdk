@@ -5,7 +5,9 @@
 //   each member of its expected `data` (an event may carry more);
 // - `absentEvents`, of which none may match an event;
 // - `states`, each subject's terminal state;
-// - `outcomes`, the terminal outcomes (failed or cancelled), exactly, one per subject.
+// - `outcomes`, the terminal outcomes (failed or cancelled), exactly, one per subject. An outcome is normative by its
+//   `terminal`, `category` and `code` (and `reason` when the scenario gives one); a host's `message` and `retryable` are
+//   its own and never compared (D089.8).
 // A vector runs as `desktop.decode`, and a vector of a profile the adapter does not list is excluded (`profile:<id>`).
 import { AdapterError, type Adapter, type Outcome } from "../core";
 import { deepEqual } from "../host/guest";
@@ -29,6 +31,20 @@ export function compareEvents(expected: Event[], actual: Event[]): string | null
   return null;
 }
 
+// The members of a terminal outcome that a scenario fixes (D089.8).
+const NORMATIVE_OUTCOME = ["subject", "terminal", "category", "code", "reason"] as const;
+
+export function normativeOutcome(outcome: any): Record<string, unknown> | null {
+  if (!outcome) return null;
+  return Object.fromEntries(NORMATIVE_OUTCOME.filter((key) => outcome[key] !== undefined).map((key) => [key, outcome[key]]));
+}
+
+// An observed outcome matches an expected one by the normative members; `reason` only when the scenario gives one.
+export function outcomeMatches(expected: any, actual: any): boolean {
+  if (!actual) return false;
+  return NORMATIVE_OUTCOME.every((key) => (key === "reason" && expected.reason === undefined) || deepEqual(actual[key], expected[key]));
+}
+
 export function compareObservation(expect: any, observed: { events: Event[]; states: Record<string, string>; outcomes: any[] }): string | null {
   const events = compareEvents(expect.events ?? [], observed.events);
   if (events) return events;
@@ -42,7 +58,7 @@ export function compareObservation(expect: any, observed: { events: Event[]; sta
   const outcomes: any[] = expect.outcomes ?? [];
   for (const outcome of outcomes) {
     const actual = observed.outcomes.find((o) => o.subject === outcome.subject);
-    if (!deepEqual(actual, outcome)) return `the outcome of ${outcome.subject} is ${show(actual ?? null)}, not ${show(outcome)}`;
+    if (!outcomeMatches(outcome, actual)) return `the outcome of ${outcome.subject} is ${show(normativeOutcome(actual))}, not ${show(normativeOutcome(outcome))}`;
   }
   const extra = observed.outcomes.filter((o) => !outcomes.some((e) => e.subject === o.subject));
   if (extra.length) return `the host reported outcomes the scenario does not expect: ${show(extra)}`;

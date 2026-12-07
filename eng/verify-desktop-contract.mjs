@@ -24,7 +24,9 @@ const expectedScenarios = new Map([
   ["lifecycle.shared-listener-surface-close.v1", "lifecycle.shared-listener-surface-close.json"],
   ["protocol.reconnect-new-session.v1", "protocol.reconnect-new-session.json"],
   ["requests.head-stream-metadata.v1", "requests.head-stream-metadata.json"],
-  ["security.default-admission.v1", "security.default-admission.json"],
+  ["security.credential-own-surface.v1", "security.credential-own-surface.json"],
+  ["security.default-admission.v2", "security.default-admission.json"],
+  ["security.session-admission.v1", "security.session-admission.json"],
   ["security.surface-credential-isolation.v1", "security.surface-credential-isolation.json"],
 ]);
 const expectedVectors = new Map([
@@ -491,8 +493,13 @@ function validateError(value, label, report, outcome = false) {
     ? ["subject", "terminal", "category", "code", "message", "reason", "retryable"]
     : ["category", "code", "message", "retryable"];
   if (!hasOnlyKeys(value, allowed, label, report)) return;
-  requireKeys(value, ["category", "message", "retryable"], label, report);
-  if (!errorCategories.has(value.category) || typeof value.message !== "string" || value.message.length === 0 || typeof value.retryable !== "boolean") {
+  // A terminal outcome is normative by its category and code only; a host's message and retryability are its own
+  // (D089.8), so a scenario may leave them out.
+  requireKeys(value, outcome ? ["category", "code"] : ["category", "message", "retryable"], label, report);
+  if (!errorCategories.has(value.category)) report(`${label} must contain a stable category.`);
+  if (value.message !== undefined && (typeof value.message !== "string" || value.message.length === 0)) report(`${label}.message must be a non-empty safe message when present.`);
+  if (value.retryable !== undefined && typeof value.retryable !== "boolean") report(`${label}.retryable must be a boolean when present.`);
+  if (!outcome && (typeof value.message !== "string" || typeof value.retryable !== "boolean")) {
     report(`${label} must contain a stable category, safe message, and retryability.`);
   }
   if (value.code !== undefined && (typeof value.code !== "string" || value.code.length === 0)) report(`${label}.code must be non-empty when present.`);

@@ -245,14 +245,17 @@ export function createDriver({ root: ROOT, dir, corpora, command: name = "bun ru
         }
         const status: StatusFile = JSON.parse(readFileSync(path, "utf8"));
         const ids = module(impl).load(root).map((c) => c.id);
+        // A corpus-level unsupported status lists no cases (D089.13); lintStatus checks that it has none.
+        const corpusUnsupported = status.corpus?.unsupported !== undefined;
+        const cases = status.cases ?? {};
         const found = [
           ...lintStatus(status, anchorExists),
-          ...ids.filter((id) => !status.cases[id]).map((id) => `${id}: no status for this case`),
-          ...Object.keys(status.cases).filter((id) => !ids.includes(id)).map((id) => `${id}: the corpus has no such case`),
+          ...(corpusUnsupported ? [] : ids.filter((id) => !cases[id]).map((id) => `${id}: no status for this case`)),
+          ...(corpusUnsupported ? [] : Object.keys(cases).filter((id) => !ids.includes(id)).map((id) => `${id}: the corpus has no such case`)),
         ];
         if (status.implementation.id !== impl.id) found.push(`implementation.id is ${status.implementation.id}, not ${impl.id}`);
         for (const problem of found) console.log(yellow(`${label}: ${problem}`));
-        if (!found.length) console.log(green(`${label}: ${ids.length} cases, no problems`));
+        if (!found.length) console.log(green(`${label}: ${ids.length} cases${corpusUnsupported ? ", the corpus unsupported" : ""}, no problems`));
         problems += found.length;
       }
       return problems ? 1 : 0;
