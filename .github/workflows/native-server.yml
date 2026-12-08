@@ -129,7 +129,7 @@ jobs:
       - name: Retain diagnostics
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-server-tests-${{ github.run_id }}
           path: artifacts/native-server-tests
@@ -185,7 +185,7 @@ jobs:
             const rids = Object.keys(graph.runtimes).sort().join(",");
             if (rids !== "linux-arm64,linux-musl-arm64,linux-musl-x64,linux-x64,osx-arm64,win-arm64,win-x64") throw new Error(rids);'
           du -b -- ./*.nupkg | tee sizes.txt
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: runic-desktop-native-server-package-${{ github.run_id }}
           path: artifacts/native-server-package
@@ -254,7 +254,7 @@ jobs:
       - name: Retain measurements and diagnostics
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-server-${{ matrix.rid }}-${{ github.run_id }}
           path: |
