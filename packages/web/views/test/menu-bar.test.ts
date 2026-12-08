@@ -282,6 +282,26 @@ test("shortcuts: \"app\" takes the lease, handleKeyDown invokes, and dispose or 
   await assert.rejects(bar.invoke(item(fixture.menus, "file.new")), (error: { kind?: string }) => error.kind === "released");
 });
 
+test("the mock host returns a lease under either spelling of the default owner and refuses other values", async () => {
+  const host = installMockMenuBar(fixture.menus, { platform: "linux", shortcuts: "host" });
+  const bar = controller();
+  await until(() => bar.current.status === "ready", "The controller did not connect.");
+  const session = host.bridge.calls.find(call => call.kind === "hello")!.message["session"];
+  const lease = async (shortcuts: string) => JSON.parse(await host.bridge.request(JSON.stringify({
+    kind: "menu-bar-shortcuts", route: "runic.menu-bar", session, shortcuts }))) as Record<string, any>;  // rax-rename: keep
+  // The rename window (specs/desktop/menu-bar-page.md, "Shortcut lease"): "runic" and "rax" both return the lease.
+  for (const owner of ["runic", "rax"]) {  // rax-rename: keep
+    assert.equal((await lease("app"))["state"]?.["shortcuts"], "app");
+    assert.equal(host.leased, true);
+    assert.equal((await lease(owner))["state"]?.["shortcuts"], "host", owner);
+    assert.equal(host.leased, false, owner);
+  }
+  await lease("app");
+  for (const owner of ["none", "Rax", "RUNIC", ""]) assert.equal((await lease(owner))["ok"], false, owner);
+  assert.equal(host.leased, true, "A refused value changed the lease.");
+  bar.dispose();
+});
+
 test("check marks follow the host's later states, each radio item with its own value", async () => {
   const host = installMockMenuBar(fixture.menus, { platform: "linux" });
   const bar = controller();
