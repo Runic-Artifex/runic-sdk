@@ -102,10 +102,10 @@
     <PackageVersion Include="Runic.Desktop" Version="$(RunicSdkVersion)" />
     <!-- The runic-app template test project pins the same TUnit version. The
          TUnit suites (see CONTRIBUTING.md) keep TUnit.Core and TUnit.Engine on it too. -->
-    <PackageVersion Include="TUnit" Version="1.90.6" />
-    <PackageVersion Include="TUnit.Core" Version="1.90.6" />
-    <PackageVersion Include="TUnit.Engine" Version="1.90.6" />
-    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
+    <PackageVersion Include="TUnit" Version="1.73.19" />
+    <PackageVersion Include="TUnit.Core" Version="1.73.19" />
+    <PackageVersion Include="TUnit.Engine" Version="1.73.19" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.1" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
     <!-- Runic.Desktop.Tests runs on TUnit and keeps xUnit's assertion library for its cases. -->
     <PackageVersion Include="xunit.assert" Version="2.9.3" />

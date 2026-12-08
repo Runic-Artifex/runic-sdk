@@ -6,9 +6,8 @@
   The npm packages' peer ranges are unchanged. On NuGet, the Microsoft.Extensions packages move to 10.0.15, the
   `Microsoft.Extensions.TimeProvider.Testing` range of `Runic.Application.Testing` from `[10.10.0, 11)` to
   `[10.11.1, 11)`, and Runic Desktop builds against the WebView2 SDK 1.0.4370.26 (target product version
-  158.0.4370.26; it only adds COM interfaces). The template's test project takes TUnit 1.90.6. TypeScript stays on
-  6.0.3 (Angular, svelte-check and `@sveltejs/package` don't accept 7), `@vitejs/devtools` on 0.7.6, and ReactiveUI
-  moves separately.
+  158.0.4370.26; it only adds COM interfaces). TypeScript stays on 6.0.3 (Angular, svelte-check and
+  `@sveltejs/package` don't accept 7) and `@vitejs/devtools` on 0.7.6; ReactiveUI moves separately.
 - **`--angular-build vite` starter without the `vite` override.** It moves to `@angular/build` 22.3.0, which depends
   on Vite 8.3.8 with the GHSA-587h-7wmj-h5pm fix, so, like the Angular CLI starter since 0.22, it no longer overrides
   `vite`, and its pnpm variant no longer gets a `pnpm-workspace.yaml` (the `--library` workspace keeps its own, without

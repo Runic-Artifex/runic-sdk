@@ -14,7 +14,7 @@
 <!--#endif -->
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="TUnit" Version="1.90.6" />
+    <PackageReference Include="TUnit" Version="1.73.19" />
     <PackageReference Include="Runic.Application.Testing" Version="__RUNIC_NUGET_VERSION__" />
   </ItemGroup>
   <ItemGroup>

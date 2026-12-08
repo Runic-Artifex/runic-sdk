@@ -72,7 +72,7 @@
     "esbuild": "0.28.2",
     "happy-dom": "21.0.4",
     "ng-packagr": "22.3.0",
-    "playwright-core": "1.65.2",
+    "playwright-core": "1.63.0",
     "tslib": "2.9.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2"
