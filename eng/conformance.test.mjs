@@ -30,7 +30,11 @@ import { PAGE_TRANSPORTS } from "./conformance/host/page-transport.ts";
 import { HostRun } from "./conformance/host/host.ts";
 import { loadPresentationCorpus } from "./conformance/presentation/corpus.ts";
 import { compareObservation, runPresentationCase } from "./conformance/presentation/run.ts";
-import { upgrade } from "./conformance/host/socket.ts";
+import { Listener, upgrade } from "./conformance/host/socket.ts";
+import { ApplicationRun, applicationEnvironment } from "./conformance/host/application.ts";
+import { HttpExchange } from "./conformance/host/http.ts";
+import { LoadedPage, PAGE_CLIENTS, bootstrapSecret } from "./conformance/host/page-client.ts";
+import { createServer as createHttpServer } from "node:http";
 import { createConnection } from "node:net";
 
 const receipt = (results) => ({
@@ -538,7 +542,7 @@ test("a server case compares the response and the host's events, and fails on a 
 test("the host protocol corpus loads every scenario, and its case list and status files are current", () => {
   const corpus = resolve(root, "specs/desktop/host-conformance");
   const cases = loadHostCorpus(corpus);
-  assert.equal(cases.length, 180);
+  assert.equal(cases.length, 200);
   for (const c of cases) assert.ok(c.id.startsWith(`${c.set}.`) && c.roles.length === 1, c.id);
   assert.equal(readFileSync(join(corpus, "cases.json"), "utf8"), coreFormatCases(names.cases, "host/1", cases), "run bun run conformance cases --write");
   for (const file of readdirSync(join(corpus, "status"))) {
@@ -583,6 +587,142 @@ test("the webui-compat page transport admits a page with the bootstrap's token c
   PAGE_TRANSPORTS["webui-compat/52f9e75"].admitFrame(socket, "const TOKEN=16909060;");
   PAGE_TRANSPORTS["webui-compat/52f9e75"].admitComponent(socket);
   assert.deepEqual(sent, [[0xdd, 4, 3, 2, 1, 0, 0, 0xf5, 0], [0xdd, 0, 0, 0, 0, 0, 0, 0xf5, 0]]);
+});
+
+test("an application's environment sets each RAX_ variable in both spellings, RAX_ENVIRONMENT also as DOTNET_ENVIRONMENT, and removes the rest", () => {
+  const environment = applicationEnvironment({
+    RAX_ENVIRONMENT: "Development",
+    RAX_APPLICATION_SERVE_ONLY: "1",
+    RAX_APPLICATION_VITE_DEV_SERVER: { $devServer: "/" },
+    WEBKIT_INSPECTOR_SERVER: "127.0.0.1:9",
+  }, (value) => `http://127.0.0.1:5173${value.$devServer}`);
+  assert.equal(environment.RAX_ENVIRONMENT, "Development");
+  assert.equal(environment.DOTNET_ENVIRONMENT, "Development");
+  assert.equal(environment.ASPNETCORE_ENVIRONMENT, null);
+  assert.equal(environment.RUNIC_APPLICATION_SERVE_ONLY, "1"); // rax-rename: keep
+  assert.equal(environment.RAX_APPLICATION_SERVE_ONLY, "1");
+  assert.equal(environment.RUNIC_APPLICATION_VITE_DEV_SERVER, "http://127.0.0.1:5173/"); // rax-rename: keep
+  assert.equal(environment.RAX_APPLICATION_DEVELOPMENT_ASSETS, null);
+  assert.equal(environment.RUNIC_APPLICATION_CLOSE_AFTER_OPEN, null); // rax-rename: keep
+  assert.equal(environment.WEBKIT_INSPECTOR_SERVER, "127.0.0.1:9");
+  assert.equal(environment.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS, null);
+});
+
+test("serve-only's native bootstrap names the secret of the page's path, /dir/ and /dir/index.html alike", () => {
+  const script = 'const o=["http://127.0.0.1:1"];const s={"/":"' + "a".repeat(32) + '","/app/index.html":"' + "b".repeat(32) + '"};';
+  assert.equal(bootstrapSecret(script, "/index.html"), "a".repeat(32));
+  assert.equal(bootstrapSecret(script, "/app/"), "b".repeat(32));
+  assert.equal(bootstrapSecret(script, "/other/"), undefined);
+});
+
+test("the HTTP client reads answers by length and by chunks, and sees whether the host ends the connection after its answer", async () => {
+  const server = createHttpServer((request, response) => {
+    request.resume();
+    if (request.url === "/chunked") {
+      response.write("ab");
+      response.end("cd");
+    } else if (request.url === "/close") {
+      response.writeHead(413, { "Content-Type": "application/json", Connection: "close" });
+      response.end('{"ok":false}', () => request.socket.destroy());
+    } else response.end("plain");
+  });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done));
+  const url = (path) => new URL(path, `http://127.0.0.1:${server.address().port}`);
+  try {
+    const plain = await HttpExchange.open({ url: url("/"), method: "GET" }, 2000);
+    assert.equal(new TextDecoder().decode((await plain.answer(2000)).body), "plain");
+    assert.equal(await plain.closesWithin(200), false, "a keep-alive connection stays open");
+    plain.destroy();
+    const chunked = await HttpExchange.fetch({ url: url("/chunked"), method: "GET" }, 2000);
+    assert.equal(new TextDecoder().decode(chunked.body), "abcd");
+    const refused = await HttpExchange.open({ url: url("/close"), method: "POST", body: new TextEncoder().encode("x"), contentLength: 1000 }, 2000);
+    const answer = await refused.answer(2000);
+    assert.deepEqual([answer.status, new TextDecoder().decode(answer.body)], [413, '{"ok":false}']);
+    assert.equal(await refused.closesWithin(2000), true);
+  } finally {
+    server.closeAllConnections();
+    server.close();
+  }
+});
+
+test("the native-bridge page client sends tagged requests, takes the reply of its tag and keeps pushes in order", async () => {
+  const listener = await Listener.open();
+  try {
+    const page = new LoadedPage(new URL(`http://127.0.0.1:${listener.port}/index.html`), "c".repeat(32));
+    page.document = page.address;
+    const connecting = PAGE_CLIENTS["native-bridge/1"].connect(page, 2000);
+    const host = await listener.accept(2000);
+    const connection = await connecting;
+    const reply = connection.request('{"kind":"hello"}', 2000);
+    assert.deepEqual(await host.next(2000), { kind: "text", text: '1 {"kind":"hello"}' });
+    host.sendText('p {"kind":"appearance"}');
+    host.sendText("r2 not this one");
+    host.sendText('r1 {"ok":true}');
+    assert.equal(await reply, '{"ok":true}');
+    assert.equal(await connection.nextPush(2000), '{"kind":"appearance"}');
+    assert.equal(await connection.nextPush(50), undefined);
+    connection.close();
+  } finally {
+    listener.close();
+  }
+});
+
+// A host in the test's own process for the application role: its "process" serves a page and forwards one path to the
+// development server named in its environment, as a host in Development does.
+test("the application runner starts the application with its environment, reads its URL line, loads the page and checks a forwarded request", async () => {
+  let environment;
+  const host = createHttpServer(async (request, response) => {
+    request.resume();
+    if (request.url === "/") return response.writeHead(302, { Location: "/index.html", "Set-Cookie": "page=1; path=/" }).end();
+    if (request.url === "/index.html") return response.end("<!doctype html>");
+    if (request.url === "/missing.js" && request.headers.cookie === "page=1") {
+      const forwarded = await fetch(new URL("missing.js", environment.RAX_APPLICATION_VITE_DEV_SERVER));
+      return response.writeHead(forwarded.status, { "Content-Type": "text/javascript" }).end(await forwarded.text());
+    }
+    response.writeHead(404).end();
+  });
+  await new Promise((done) => host.listen(0, "127.0.0.1", done));
+  const lines = [`RUNIC_APPLICATION_URL=http://127.0.0.1:${host.address().port}/`]; // rax-rename: keep
+  const calls = [];
+  const adapter = {
+    describe: { pageTransport: "webui-compat/52f9e75" },
+    async call(op, args) {
+      calls.push(op);
+      if (op === "host.app.start") environment = args.environment;
+      if (op === "host.app.line") return { line: lines.shift() ?? null };
+      if (op === "host.app.output") return { lines: [], errors: [] };
+      if (op === "host.app.log") return { records: [] };
+      return {};
+    },
+  };
+  const scenario = {
+    roles: ["application"],
+    arrange: { process: { environment: { RAX_ENVIRONMENT: "Development", RAX_APPLICATION_VITE_DEV_SERVER: { $devServer: "/" } },
+      devServer: { "/missing.js": { status: 200, type: "text/javascript", body: "export {};" } } } },
+    steps: [
+      { start: { application: true } },
+      { line: { application: "URL" } },
+      { load: "p1" },
+      { request: { page: "p1", method: "GET", target: { page: "missing.js" }, answer: { status: 200, body: "export {};", headers: { "content-type": { $prefix: "text/javascript" } } } } },
+      { expect: { devServer: [{ method: "GET", target: "/missing.js", headers: { cookie: null } }] } },
+      { request: { page: "p1", method: "GET", target: { origin: "/gone" }, answer: { status: 404 } } },
+      { expect: { devServer: [] } },
+    ],
+  };
+  try {
+    const outcome = await new ApplicationRun(adapter, scenario, { receiveMs: 1000, pageTransport: "webui-compat/52f9e75" }).run();
+    assert.deepEqual(outcome, { outcome: "pass" });
+    assert.match(environment.DOTNET_ENVIRONMENT, /Development/);
+    assert.deepEqual([calls[0], calls.at(-1)], ["host.app.start", "host.app.stop"]);
+    lines.push(`RUNIC_APPLICATION_URL=http://127.0.0.1:${host.address().port}/`); // rax-rename: keep
+    const failing = { ...scenario, steps: [...scenario.steps.slice(0, 3), { request: { page: "p1", method: "GET", target: { origin: "/gone" }, answer: { status: 200 } } }] };
+    const failed = await new ApplicationRun(adapter, failing, { receiveMs: 1000 }).run();
+    assert.equal(failed.outcome, "fail");
+    assert.match(failed.detail, /status is 404, not 200/);
+  } finally {
+    host.closeAllConnections();
+    host.close();
+  }
 });
 
 test("the host runner writes new request ids, matches a left-out member as null, and refuses members the scenario does not name", () => {

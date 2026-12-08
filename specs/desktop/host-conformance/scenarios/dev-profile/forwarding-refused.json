@@ -1,0 +1,27 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "dev-profile.forwarding-refused.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "dev-profile",
+  "roles": ["application"],
+  "description": "In Development with a development server, the host forwards no method other than GET and HEAD, no fetch of another site or another origin of the same site, no request with a Host that is not loopback, and no path whose first segment starts with __ or @.",
+  "spec": ["specs/desktop/development-host-profile.md#development-variables", "specs/application/README.md#what-a-host-enforces"],
+  "requires": [],
+  "ids": {
+    "p1": {"kind":"page"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_ENVIRONMENT":"Development","RAX_APPLICATION_SERVE_ONLY":"1","RAX_APPLICATION_VITE_DEV_SERVER":{"$devServer":"/"}},
+    "devServer":{"/missing.js":{"status":200,"type":"text/javascript","body":"export {};\n"},"/__runic/state":{"status":200,"type":"application/json","body":"{}"},"/@vite/client":{"status":200,"type":"text/javascript","body":"export {};\n"}}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"request":{"page":"p1","method":"POST","target":{"page":"missing.js"},"headers":{"Origin":{"$page":"origin"},"Sec-Fetch-Site":"same-origin","Content-Type":"text/plain"},"body":"x"}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"headers":{"Sec-Fetch-Site":"cross-site"}}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"headers":{"Sec-Fetch-Site":"same-site"}}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"host":"conformance.example:{port}","headers":{"Sec-Fetch-Site":"same-origin"}}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"__runic/state"},"headers":{"Sec-Fetch-Site":"same-origin"}}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"@vite/client"},"headers":{"Sec-Fetch-Site":"same-origin"}}},
+    {"expect":{"devServer":[]}}
+  ]
+}

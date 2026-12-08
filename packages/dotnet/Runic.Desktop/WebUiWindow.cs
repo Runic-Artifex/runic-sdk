@@ -3402,6 +3402,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         {
             context.SetResponseHeader("Cache-Control", NoCache);
             context.StatusCode = PresentationStatus.NotFound;
+            if (upload) await context.CloseConnectionAfterResponseAsync().ConfigureAwait(false);
             return;
         }
         var origin = context.GetRequestHeader("Origin");
@@ -3415,6 +3416,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         if (upload ? !string.Equals(context.Method, "POST", StringComparison.OrdinalIgnoreCase) : !(context.IsGet || context.IsHead))
         {
             context.StatusCode = PresentationStatus.MethodNotAllowed;
+            if (upload) await context.CloseConnectionAfterResponseAsync().ConfigureAwait(false);
             return;
         }
         // A blob may be embedded by the window's own pages (same-origin) and fetched by them; an upload is a POST that
@@ -3450,6 +3452,9 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
                     : "A blob was requested by another site or client than this window's page.",
                 Retryable: false));
             context.StatusCode = PresentationStatus.Forbidden;
+            // A refused upload ends its connection after the answer, without its body (specs/application/README.md,
+            // "Uploads").
+            if (upload) await context.CloseConnectionAfterResponseAsync().ConfigureAwait(false);
             return;
         }
         await handler(context, token).ConfigureAwait(false);

@@ -392,7 +392,7 @@ internal sealed class BridgeBlobs : IDisposable
         if (connection is null)
         {
             BlobsLog.RequestDenied(Logger, "upload", "no valid upload token");
-            await WriteErrorAsync(exchange, 403, "forbidden", "The upload token is not valid for an open connection of this window.").ConfigureAwait(false);
+            await RefuseAsync(exchange, 403, "forbidden", "The upload token is not valid for an open connection of this window.").ConfigureAwait(false);
             return;
         }
         long? declared = null;
@@ -401,7 +401,7 @@ internal sealed class BridgeBlobs : IDisposable
         {
             if (!long.TryParse(lengthHeader, NumberStyles.None, CultureInfo.InvariantCulture, out var length))
             {
-                await WriteErrorAsync(exchange, 400, "invalid-request", "The Content-Length is not valid.").ConfigureAwait(false);
+                await RefuseAsync(exchange, 400, "invalid-request", "The Content-Length is not valid.").ConfigureAwait(false);
                 return;
             }
             declared = length;
@@ -415,10 +415,14 @@ internal sealed class BridgeBlobs : IDisposable
         }
         var outcome = await StoreCoreAsync(exchange.RequestBody, declared, fileName, exchange.GetRequestHeader("Content-Type"),
             connection, exchange.RequestAborted).ConfigureAwait(false);
+        // A host that cancels its requests when the window closes (Runic Desktop's surface) stops the body's read then:
+        // the window closed while the body was read, which is 410, not a cancelled upload.
+        if (outcome.Upload is null && outcome.Reason == "cancelled" && exchange.WindowClosed)
+            outcome = StoreOutcome.Rejected(410, "released", "The window closed.");
         if (outcome.Upload is not { } upload)
         {
             BlobsLog.UploadRejected(Logger, outcome.Reason!, outcome.Message!);
-            await WriteErrorAsync(exchange, outcome.Status, outcome.Reason!, outcome.Message!).ConfigureAwait(false);
+            await RefuseAsync(exchange, outcome.Status, outcome.Reason!, outcome.Message!).ConfigureAwait(false);
             return;
         }
         var body = BridgeMessages.Write(writer =>
@@ -772,6 +776,14 @@ internal sealed class BridgeBlobs : IDisposable
         writer.WriteEndObject();
     }
 
+    // A refused upload: the error, then the connection ends without the rest of the body, so a peer that stalls or keeps
+    // sending does not keep it (specs/application/README.md, "Uploads": the connection after a refusal).
+    private static async Task RefuseAsync(IBridgeBlobExchange exchange, int status, string reason, string message)
+    {
+        await WriteErrorAsync(exchange, status, reason, message).ConfigureAwait(false);
+        await exchange.CloseConnectionAfterAnswerAsync().ConfigureAwait(false);
+    }
+
     internal static Task WriteErrorAsync(IBridgeBlobExchange exchange, int status, string reason, string message) =>
         WriteJsonAsync(exchange, status, BridgeMessages.Write(writer =>
         {
@@ -794,8 +806,10 @@ internal sealed class BridgeBlobs : IDisposable
         exchange.StatusCode = status;
         exchange.ContentType = "application/json; charset=utf-8";
         exchange.ContentLength = body.Length;
-        try { await exchange.ResponseBody.WriteAsync(body, exchange.RequestAborted).ConfigureAwait(false); }
-        catch (OperationCanceledException) when (exchange.RequestAborted.IsCancellationRequested) { }
+        // After the window closed, its host has cancelled the request, but the peer still waits for the answer (410).
+        var aborted = exchange.WindowClosed ? CancellationToken.None : exchange.RequestAborted;
+        try { await exchange.ResponseBody.WriteAsync(body, aborted).ConfigureAwait(false); }
+        catch (OperationCanceledException) when (aborted.IsCancellationRequested) { }
         catch (IOException) { }
     }
 
@@ -908,6 +922,11 @@ internal interface IBridgeBlobExchange
     void AppendResponseHeader(string name, string value);
     Stream ResponseBody { get; }
     CancellationToken RequestAborted { get; }
+    // Whether the host cancelled the request because the window closed, as Runic Desktop's surface does.
+    bool WindowClosed => false;
+    // Ends the connection after the answer without reading the rest of the request body; a host whose server already
+    // does so keeps this default.
+    Task CloseConnectionAfterAnswerAsync() => Task.CompletedTask;
 }
 
 // An upload stored in the Window's folder. The file stays open from its creation until it is deleted, and every read

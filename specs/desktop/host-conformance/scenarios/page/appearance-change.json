@@ -1,0 +1,23 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "page.appearance-change.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "page",
+  "roles": ["application"],
+  "description": "A connected page of a window that only this computer reaches receives the desktop's appearance after its hello, and an appearance push with every member when the desktop's appearance changes.",
+  "spec": ["specs/application/README.md#appearance"],
+  "requires": ["appearance/1"],
+  "ids": {
+    "p1": {"kind":"page"},
+    "c1": {"kind":"connection"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"load":"p1"},
+    {"connect":"c1","page":"p1","features":["appearance/1"]},
+    {"receive":{"kind":"appearance","colorScheme":"light","contrast":"no-preference","reducedMotion":false,"textScale":1,"accentColor":null,"systemColors":null},"connection":"c1"},
+    {"user":{"action":"setAppearance","appearance":{"colorScheme":"dark","contrast":"more"}}},
+    {"receive":{"kind":"appearance","colorScheme":"dark","contrast":"more","reducedMotion":false,"textScale":1,"accentColor":null,"systemColors":null},"connection":"c1"}
+  ]
+}

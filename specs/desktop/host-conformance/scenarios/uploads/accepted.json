@@ -1,0 +1,24 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "uploads.accepted.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "uploads",
+  "roles": ["application"],
+  "description": "An upload from the page's origin with its connection's token is answered 201 with the upload, as JSON, with the surface's framing headers.",
+  "spec": ["specs/application/README.md#uploads", "specs/application/README.md#what-a-host-enforces", "specs/desktop/presentation-host.md#security-policy"],
+  "requires": ["blobs/1"],
+  "ids": {
+    "p1": {"kind":"page"},
+    "c1": {"kind":"connection"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_APPLICATION_SERVE_ONLY":"1"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"connect":"c1","page":"p1","features":["blobs/1"]},
+    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"origin"},"X-Runic-Upload-Token":{"$upload":"token"},"X-Runic-Upload-Name":"notes.txt","Content-Type":"text/plain"},"body":"hello",
+      "answer":{"status":201,"json":{"ok":true,"upload":{"id":{"$any":"string"},"name":"notes.txt","type":"text/plain","size":5}},
+        "headers":{"content-type":{"$prefix":"application/json"},"content-security-policy":{"$contains":"frame-ancestors 'self'"},"x-frame-options":"SAMEORIGIN"}}}}
+  ]
+}

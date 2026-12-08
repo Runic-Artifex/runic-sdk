@@ -88,6 +88,11 @@ internal abstract class PresentationExchange
     // Sends the whole file as the body; the server may answer a byte range.
     internal abstract Task SendFileAsync(string path, CancellationToken cancellationToken);
 
+    // Ends the connection once the response went out, without reading the rest of the request body, as a refused upload
+    // needs (specs/application/README.md, "Uploads": the connection after a refusal), so a peer that stalls or keeps
+    // sending does not keep it. A server that already ends such a connection after its response keeps this default.
+    internal virtual Task CloseConnectionAfterResponseAsync() => Task.CompletedTask;
+
     internal abstract Task<WebSocket> AcceptWebSocketAsync(string? subProtocol);
 
     // Splits the Host header the way ASP.NET Core's HostString does: an IPv6 literal keeps its brackets.

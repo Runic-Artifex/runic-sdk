@@ -1,3 +1,4 @@
+using Runic.Desktop;
 using Runic.Desktop.Internal;
 
 namespace Runic.Application.Views.Desktop;
@@ -28,4 +29,7 @@ internal sealed class DesktopBlobExchange(PresentationExchange exchange) : IBrid
     public void AppendResponseHeader(string name, string value) => exchange.AppendResponseHeader(name, value);
     public Stream ResponseBody => exchange.ResponseBody;
     public CancellationToken RequestAborted => exchange.RequestAborted;
+    // The surface cancels its requests when its window closes (PresentationHostCore).
+    public bool WindowClosed => exchange.Cancellation?.Reason == RequestCancellationReason.SurfaceClosing;
+    public Task CloseConnectionAfterAnswerAsync() => exchange.CloseConnectionAfterResponseAsync();
 }

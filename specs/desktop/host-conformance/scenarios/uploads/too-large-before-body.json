@@ -1,0 +1,23 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "uploads.too-large-before-body.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "uploads",
+  "roles": ["application"],
+  "description": "An upload whose Content-Length is above the grant's maximumBytes is refused with 413 too-large before the runner sends any of its body, and the host closes the connection after the answer.",
+  "spec": ["specs/application/README.md#uploads"],
+  "requires": ["blobs/1"],
+  "ids": {
+    "p1": {"kind":"page"},
+    "c1": {"kind":"connection"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_APPLICATION_SERVE_ONLY":"1"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"connect":"c1","page":"p1","features":["blobs/1"]},
+    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"origin"},"X-Runic-Upload-Token":{"$upload":"token"},"X-Runic-Upload-Name":"large.bin","Content-Type":"application/octet-stream"},"contentLength":"above-maximum","send":"",
+      "answer":{"status":413,"json":{"ok":false,"error":{"kind":"rejected","reason":"too-large","message":{"$any":"string"}}},"closed":true}}}
+  ]
+}

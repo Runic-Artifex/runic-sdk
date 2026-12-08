@@ -1,0 +1,26 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "dev-profile.forwarding-redirects.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "dev-profile",
+  "roles": ["application"],
+  "description": "In Development with a development server and a window whose start page is in a folder, a root-relative path outside the window's path and the root endpoints __devtools and __devtools-assets are redirected to the server with 307, while a path relative to the document is forwarded.",
+  "spec": ["specs/desktop/development-host-profile.md#development-variables"],
+  "requires": [],
+  "ids": {
+    "p1": {"kind":"page"}
+  },
+  "arrange": {"process":{"presentation":"headless","startPage":"app/index.html","environment":{"RAX_ENVIRONMENT":"Development","RAX_APPLICATION_SERVE_ONLY":"1","RAX_APPLICATION_VITE_DEV_SERVER":{"$devServer":"/"}},
+    "devServer":{"/app/missing.js":{"status":200,"type":"text/javascript","body":"export {};\n"}}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"request":{"page":"p1","method":"GET","target":{"origin":"/outside.js"},"headers":{"Sec-Fetch-Site":"same-origin"},"answer":{"status":307,"headers":{"location":{"$devServer":"/outside.js"}}}}},
+    {"request":{"page":"p1","method":"GET","target":{"origin":"/__devtools/client.js"},"headers":{"Sec-Fetch-Site":"same-origin"},"answer":{"status":307,"headers":{"location":{"$devServer":"/__devtools/client.js"}}}}},
+    {"request":{"page":"p1","method":"GET","target":{"origin":"/__devtools-assets/icon.svg"},"headers":{"Sec-Fetch-Site":"same-origin"},"answer":{"status":307,"headers":{"location":{"$devServer":"/__devtools-assets/icon.svg"}}}}},
+    {"expect":{"devServer":[]}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"headers":{"Sec-Fetch-Site":"same-origin"},"answer":{"status":200,"body":"export {};\n"}}},
+    {"expect":{"devServer":[{"method":"GET","target":"/app/missing.js"}]}}
+  ]
+}

@@ -32,7 +32,10 @@
       "additionalProperties": false,
       "properties": {
         "id": {
-          "const": "runic-host"
+          "enum": [
+            "runic-host",
+            "desktop-application"
+          ]
         },
         "version": {
           "const": 1
@@ -50,7 +53,8 @@
       "items": {
         "enum": [
           "guest",
-          "host"
+          "host",
+          "application"
         ]
       }
     },
@@ -58,11 +62,27 @@
       "type": "string",
       "minLength": 1
     },
+    "spec": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^specs/[A-Za-z0-9._/-]+\\.md#[a-z0-9-]+$"
+      }
+    },
     "requires": {
       "type": "array",
       "uniqueItems": true,
       "items": {
-        "$ref": "#/$defs/feature"
+        "oneOf": [
+          {
+            "$ref": "#/$defs/feature"
+          },
+          {
+            "$ref": "#/$defs/capability"
+          }
+        ]
       }
     },
     "ids": {
@@ -85,7 +105,8 @@
                   "request",
                   "window",
                   "action",
-                  "item"
+                  "item",
+                  "page"
                 ]
               }
             }
@@ -174,6 +195,13 @@
             "guestActivation": {
               "type": "integer",
               "minimum": 1
+            },
+            "uploadIdleTimeout": {
+              "const": 30000
+            },
+            "quiet": {
+              "type": "integer",
+              "minimum": 1
             }
           }
         },
@@ -236,6 +264,77 @@
                     "null"
                   ],
                   "description": "region-appearance/1: the override of the regions the policy embeds (RunicHostedRegionOptions.Appearance), with the members of the region-appearance push."
+                }
+              }
+            }
+          }
+        },
+        "process": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "presentation": {
+              "enum": [
+                "headless",
+                "webview"
+              ]
+            },
+            "startPage": {
+              "enum": [
+                "index.html",
+                "app/index.html"
+              ]
+            },
+            "environment": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Z][A-Z0-9_]*$"
+              },
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/$defs/devServerAddress"
+                  }
+                ]
+              }
+            },
+            "devServer": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^/"
+              },
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "status"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "type": "integer",
+                    "minimum": 100,
+                    "maximum": 599
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "body": {
+                    "type": "string"
+                  },
+                  "headers": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -305,7 +404,9 @@
         "unauthenticatedTimeout",
         "helloTimeout",
         "requestTimeout",
-        "guestActivation"
+        "guestActivation",
+        "uploadIdleTimeout",
+        "quiet"
       ]
     },
     "placement": {
@@ -434,6 +535,18 @@
                       "const": true
                     }
                   }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "application"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "application": {
+                      "const": true
+                    }
+                  }
                 }
               ]
             },
@@ -487,6 +600,24 @@
                   "properties": {
                     "text": {
                       "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "application"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "application": {
+                      "enum": [
+                        "URL",
+                        "WINDOW",
+                        "OPENED",
+                        "DEBUG_ENDPOINT",
+                        "DEBUG_ENDPOINT_CLOSED"
+                      ]
                     }
                   }
                 }
@@ -544,6 +675,16 @@
             },
             "refused": {
               "const": true
+            },
+            "page": {
+              "$ref": "#/$defs/name"
+            },
+            "features": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "$ref": "#/$defs/feature"
+              }
             }
           }
         },
@@ -578,6 +719,9 @@
             },
             "note": {
               "type": "string"
+            },
+            "reply": {
+              "$ref": "#/$defs/message"
             }
           }
         },
@@ -1798,6 +1942,284 @@
         {
           "type": "object",
           "required": [
+            "input"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "input": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "load"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "load": {
+              "$ref": "#/$defs/name"
+            },
+            "status": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            "served": {
+              "const": false
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "request"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "request": {
+              "type": "object",
+              "required": [
+                "method",
+                "target"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "page": {
+                  "$ref": "#/$defs/name"
+                },
+                "connection": {
+                  "$ref": "#/$defs/name"
+                },
+                "method": {
+                  "type": "string",
+                  "pattern": "^[A-Z]+$"
+                },
+                "target": {
+                  "oneOf": [
+                    {
+                      "const": "upload"
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "page"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "page": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "origin"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "origin": {
+                          "type": "string",
+                          "pattern": "^/"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "host": {
+                  "type": "string"
+                },
+                "headers": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "$ref": "#/$defs/value"
+                  }
+                },
+                "cookies": {
+                  "const": false
+                },
+                "body": {
+                  "type": "string"
+                },
+                "send": {
+                  "type": "string"
+                },
+                "contentLength": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "const": "above-maximum"
+                    }
+                  ]
+                },
+                "hold": {
+                  "$ref": "#/$defs/name"
+                },
+                "answer": {
+                  "$ref": "#/$defs/answer"
+                }
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "answer"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "answer": {
+              "type": "object",
+              "required": [
+                "request"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "request": {
+                  "$ref": "#/$defs/name"
+                },
+                "send": {
+                  "type": "string"
+                },
+                "status": {
+                  "oneOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 100,
+                      "maximum": 599
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "$any"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "$any": {
+                          "const": "integer"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "json": true,
+                "body": {
+                  "type": "string"
+                },
+                "excludes": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "headers": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9-]+$"
+                  },
+                  "additionalProperties": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "$any"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "$any": {
+                            "const": "string"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "$prefix"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "$prefix": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      {
+                        "type": "object",
+                        "required": [
+                          "$contains"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "$contains": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      {
+                        "$ref": "#/$defs/devServerAddress"
+                      }
+                    ]
+                  }
+                },
+                "closed": {
+                  "const": true
+                }
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "application"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "application": {
+              "type": "object",
+              "required": [
+                "action"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "close"
+                  ]
+                }
+              }
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
             "expect"
           ],
           "additionalProperties": false,
@@ -2228,6 +2650,114 @@
                       "type": "boolean"
                     }
                   }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "log"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "log": {
+                      "type": "object",
+                      "required": [
+                        "level",
+                        "contains"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "level": {
+                          "enum": [
+                            "critical",
+                            "error",
+                            "warning",
+                            "information",
+                            "debug",
+                            "trace"
+                          ]
+                        },
+                        "contains": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "excludes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        },
+                        "notAtLineStart": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "devServer"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "devServer": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "method",
+                          "target"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "method": {
+                            "type": "string"
+                          },
+                          "target": {
+                            "type": "string",
+                            "pattern": "^/"
+                          },
+                          "headers": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "oneOf": [
+                                {
+                                  "type": "string"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "inspectorVariables"
+                  ],
+                  "additionalProperties": false,
+                  "properties": {
+                    "inspectorVariables": {
+                      "enum": [
+                        "removed",
+                        "kept"
+                      ]
+                    }
+                  }
                 }
               ]
             },
@@ -2392,6 +2922,164 @@
             }
           }
         ]
+      }
+    },
+    "capability": {
+      "enum": [
+        "webview"
+      ]
+    },
+    "devServerAddress": {
+      "type": "object",
+      "required": [
+        "$devServer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "$devServer": {
+          "type": "string",
+          "pattern": "^/"
+        }
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object",
+          "required": [
+            "$page"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$page": {
+              "enum": [
+                "origin",
+                "other-origin"
+              ]
+            },
+            "page": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "$upload"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "$upload": {
+              "enum": [
+                "token",
+                "other-token"
+              ]
+            },
+            "connection": {
+              "$ref": "#/$defs/name"
+            }
+          }
+        },
+        {
+          "$ref": "#/$defs/devServerAddress"
+        }
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 599
+            },
+            {
+              "type": "object",
+              "required": [
+                "$any"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "$any": {
+                  "const": "integer"
+                }
+              }
+            }
+          ]
+        },
+        "json": true,
+        "body": {
+          "type": "string"
+        },
+        "excludes": {
+          "type": "string",
+          "minLength": 1
+        },
+        "headers": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "additionalProperties": {
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "$any"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "$any": {
+                    "const": "string"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "$prefix"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "$prefix": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "required": [
+                  "$contains"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "$contains": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "$ref": "#/$defs/devServerAddress"
+              }
+            ]
+          }
+        },
+        "closed": {
+          "const": true
+        }
       }
     }
   }

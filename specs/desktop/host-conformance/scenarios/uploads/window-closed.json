@@ -1,0 +1,25 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "uploads.window-closed.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "uploads",
+  "roles": ["application"],
+  "description": "An upload whose window closes while the host reads its body is refused with 410 released once the host reads more of it, and the host closes the connection after the answer.",
+  "spec": ["specs/application/README.md#uploads"],
+  "requires": ["blobs/1"],
+  "ids": {
+    "p1": {"kind":"page"},
+    "c1": {"kind":"connection"},
+    "u1": {"kind":"request"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_APPLICATION_SERVE_ONLY":"1"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"connect":"c1","page":"p1","features":["blobs/1"]},
+    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"origin"},"X-Runic-Upload-Token":{"$upload":"token"},"X-Runic-Upload-Name":"notes.txt","Content-Type":"text/plain"},"contentLength":1000,"send":"hello","hold":"u1"}},
+    {"application":{"action":"close"}},
+    {"answer":{"request":"u1","send":"more of the body","status":410,"json":{"ok":false,"error":{"kind":"released","reason":"released","message":{"$any":"string"}}},"closed":true}}
+  ]
+}

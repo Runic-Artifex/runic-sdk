@@ -1,0 +1,19 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "dev-profile.close-after-open.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "dev-profile",
+  "roles": ["application"],
+  "description": "With close after open, the host writes the OPENED line, which names the presentation that opened, and closes the window: its page is no longer served.",
+  "spec": ["specs/desktop/development-host-profile.md#lines-on-standard-output", "specs/desktop/development-host-profile.md#serve-only-and-automation-variables"],
+  "requires": [],
+  "ids": {
+    "p1": {"kind":"page"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_APPLICATION_CLOSE_AFTER_OPEN":"1"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"OPENED"}},
+    {"load":"p1","served":false}
+  ]
+}

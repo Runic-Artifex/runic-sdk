@@ -1,0 +1,23 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "uploads.origin-foreign.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "uploads",
+  "roles": ["application"],
+  "description": "An upload whose Origin is another origin, here another port of the page's host, is refused with 403 before its body ended, and the host closes the connection after the answer.",
+  "spec": ["specs/application/README.md#uploads", "specs/application/README.md#what-a-host-enforces"],
+  "requires": ["blobs/1"],
+  "ids": {
+    "p1": {"kind":"page"},
+    "c1": {"kind":"connection"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_APPLICATION_SERVE_ONLY":"1"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"connect":"c1","page":"p1","features":["blobs/1"]},
+    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"other-origin"},"X-Runic-Upload-Token":{"$upload":"token"},"X-Runic-Upload-Name":"notes.txt","Content-Type":"text/plain"},"contentLength":1000,"send":"hello",
+      "answer":{"status":403,"closed":true}}}
+  ]
+}

@@ -59,15 +59,37 @@ internal sealed class HttpContextExchange(HttpContext context)
     internal override Stream ResponseBody => context.Response.Body;
 
     // An upload (blobs/1) is limited by the window's own upload limits, which it checks while it reads, not by Kestrel's
-    // 30 MB default.
+    // 30 MB default, nor by its minimum data rate: the window drops a body that sends nothing for 30 seconds itself, with
+    // 408 (specs/application/README.md, "Uploads"), where Kestrel's rate would fail a slow body after 5 seconds.
     internal override Stream RequestBody
     {
         get
         {
             if (context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpMaxRequestBodySizeFeature>() is { IsReadOnly: false } limit)
                 limit.MaxRequestBodySize = null;
+            if (context.Features.Get<Microsoft.AspNetCore.Server.Kestrel.Core.Features.IHttpMinRequestBodyDataRateFeature>() is { } rate)
+                rate.MinDataRate = null;
             return context.Request.Body;
         }
+    }
+
+    // How long the connection of a refused upload stays after its answer, for Kestrel's transport to send the answer.
+    private static readonly TimeSpan AbortAfterAnswer = TimeSpan.FromMilliseconds(100);
+
+    // Kestrel drains an unread request body for up to 5 seconds after the response, also with Connection: close, which
+    // only keeps the connection from serving another request. The connection is aborted once the answer had time to
+    // leave: Kestrel's transport sends it on its own thread, and an abort drops what it has not sent yet.
+    internal override Task CloseConnectionAfterResponseAsync()
+    {
+        if (!context.Response.HasStarted) context.Response.Headers.Connection = "close";
+        var lifetime = context.Features.Get<Microsoft.AspNetCore.Http.Features.IHttpRequestLifetimeFeature>();
+        if (lifetime is not null)
+            _ = Task.Delay(AbortAfterAnswer).ContinueWith(static (_, state) =>
+            {
+                try { ((Microsoft.AspNetCore.Http.Features.IHttpRequestLifetimeFeature)state!).Abort(); }
+                catch (Exception exception) when (exception is ObjectDisposedException or InvalidOperationException) { }
+            }, lifetime, CancellationToken.None, TaskContinuationOptions.None, TaskScheduler.Default);
+        return Task.CompletedTask;
     }
 
     internal override Task SendFileAsync(string path, CancellationToken cancellationToken) =>
