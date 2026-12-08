@@ -59,10 +59,13 @@ internal interface IMenuBarPageWindow
 
 internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
 {
-    // The reserved route of menu bar page protocol 2.
-    internal const string Route = "runic.menu-bar";
-    // The route's name after the rename of 0.25, served beside Route during the rename window.
+    // The reserved route of menu bar page protocol 2 under its former name, served through 1.0.x. The rename of 0.25
+    // keeps this spelling (rename plan P11).
+    internal const string FormerRoute = "runic.menu-bar";  // rax-rename: keep
+    // The route's name after the rename of 0.25, served beside FormerRoute during the rename window.
     internal const string RenamedRoute = "rax.menu-bar";
+    // The name pushes carry by default and commands run under; the rename of 0.25 makes it RenamedRoute.
+    internal const string Route = FormerRoute;
     internal const string PushKind = "menu-bar";
     // The version of the state; a later host may add members, never change these.
     internal const int Protocol = 2;
@@ -73,7 +76,7 @@ internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
     private readonly MenuPlatform _platform;
     private readonly ILogger _logger;
     private readonly BridgeDispatcher _dispatcher;
-    private readonly IDisposable _route;
+    private readonly IDisposable _formerRoute;
     private readonly IDisposable _renamedRoute;
     private readonly IDisposable _connections;
     private readonly CancellationTokenSource _stop = new();
@@ -98,7 +101,7 @@ internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
         _platform = platform ?? DesktopMenuPlanner.CurrentPlatform;
         _logger = logger;
         _dispatcher = BridgeDispatcher.For(transport);
-        _route = _dispatcher.RegisterRoute(Route, this);
+        _formerRoute = _dispatcher.RegisterRoute(FormerRoute, this);
         try
         {
             _renamedRoute = _dispatcher.RegisterRoute(RenamedRoute, this);
@@ -111,7 +114,7 @@ internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
         }
         catch
         {
-            _route.Dispose();
+            _formerRoute.Dispose();
             throw;
         }
         source.MenuBarChanged += OnChanged;
@@ -183,7 +186,7 @@ internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
         if (binding is not null) binding.Changed -= OnChanged;
         if (application is not null) application.Changed -= OnChanged;
         _stop.Cancel();
-        _route.Dispose();
+        _formerRoute.Dispose();
         _renamedRoute.Dispose();
         _connections.Dispose();
         if (suspended) window?.SuspendHostShortcuts(false);

@@ -70,7 +70,6 @@ internal sealed record ExtensionEnvironment(Func<string, string?> GetVariable, F
 internal static class ToolExtensions
 {
     internal const string TranslationsName = "translations";
-    internal const string CommandPrefix = "runic-";
 
     /// <summary>The option that makes an extension print its <see cref="ExtensionInfo"/> as one JSON object.</summary>
     internal const string InfoOption = "--extension-info";
@@ -82,7 +81,7 @@ internal static class ToolExtensions
     internal const string StartFailureCode = "RAPPCLI1014";
 
     internal static KnownExtension Translations { get; } =
-        new(TranslationsName, CommandPrefix + TranslationsName, "dotnet-runic-translations", "Translations");
+        new(TranslationsName, "runic-translations", "dotnet-runic-translations", "Translations");
 
     internal static IReadOnlyList<KnownExtension> Known { get; } = [Translations];
 
