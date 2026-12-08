@@ -35,24 +35,27 @@
     <PackageVersion Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
     <!-- The ReactiveUI adapters reference every package whose types their API exposes, bounded to
          the tested major (eng/release/README.md, "Third-party dependencies"). -->
-    <PackageVersion Include="ReactiveUI" Version="[26.0.1, 27)" />
-    <PackageVersion Include="ReactiveUI.Core" Version="[26.0.1, 27)" />
-    <PackageVersion Include="ReactiveUI.Reactive" Version="[26.0.1, 27)" />
+    <PackageVersion Include="ReactiveUI" Version="[28.1.0, 29)" />
+    <PackageVersion Include="ReactiveUI.Core" Version="[28.1.0, 29)" />
+    <PackageVersion Include="ReactiveUI.Reactive" Version="[28.1.0, 29)" />
     <!-- The WPF platform package: the ReactiveUI variant of examples/wpf-navigation, and the dispatcher case of
          Runic.Application.Views.Wpf.Windows.Tests. -->
-    <PackageVersion Include="ReactiveUI.WPF" Version="26.0.1" />
-    <!-- Binding matches the 9.1.0 dependency of ReactiveUI 26.0.1. -->
-    <PackageVersion Include="ReactiveUI.Binding" Version="[9.1.0, 10)" />
-    <PackageVersion Include="ReactiveUI.Binding.Reactive" Version="[9.1.0, 10)" />
-    <!-- Primitives and Disposables match the 9.0.0 dependencies of ReactiveUI 26.0.1. -->
-    <PackageVersion Include="ReactiveUI.Disposables" Version="[9.0.0, 10)" />
-    <PackageVersion Include="ReactiveUI.Primitives" Version="[9.0.0, 10)" />
-    <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="[9.0.0, 10)" />
+    <PackageVersion Include="ReactiveUI.WPF" Version="28.1.0" />
+    <!-- Binding matches the 12.2.0 dependency of ReactiveUI 28.1.0. -->
+    <PackageVersion Include="ReactiveUI.Binding" Version="[12.2.0, 13)" />
+    <PackageVersion Include="ReactiveUI.Binding.Reactive" Version="[12.2.0, 13)" />
+    <!-- ReactiveUI 28.1.0 depends on Primitives 10.4.0 (and Splat 22.1.1 on Disposables 10.4.0); 10.4.1 is the floor:
+         10.4.0 has a scheduler race that 10.4.1 fixes (reactiveui/Primitives#285). -->
+    <PackageVersion Include="ReactiveUI.Disposables" Version="[10.4.1, 11)" />
+    <PackageVersion Include="ReactiveUI.Primitives" Version="[10.4.1, 11)" />
+    <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="[10.4.1, 11)" />
     <PackageVersion Include="System.Reactive" Version="[7.0.0, 8)" />
     <!-- Test-only: the Bridge's ValidationContext reader (#478) against both flavors of the RunicArtifex
-         ReactiveUI.Validation fork. No shipped package references them. -->
-    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation" Version="9.0.0" />
-    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation.Reactive" Version="9.0.0" />
+         ReactiveUI.Validation fork. No shipped package references them. 10.0.0 is built on ReactiveUI 28.1.0; its
+         generator predicts the members of ReactiveUI.SourceGenerators 7.2.0 and ReactiveUI.Binding 12.2.0 only and
+         reports RUVG009 for other resolved versions (the ReactiveUI 25 AOT fixture's AotGeneratedRulesViewModel). -->
+    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation" Version="10.0.0" />
+    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation.Reactive" Version="10.0.0" />
     <!-- Runic.Application.Views.Translations, the optional en/de catalog of Runic's own text (D055.3), is the only
          shipped package that references Runic Translations; the core packages recognize TranslationReference by name.
          Plain versions: packing it, Runic.Translations.Build stamps the Runic.Translations dependency to the minor it is
@@ -65,8 +68,8 @@
     <PackageVersion Include="Runic.Translations.Hosting" Version="0.16.0" />
     <!-- A development dependency: it compiles the catalog and packs its sources; packing removes it from dependencies. -->
     <PackageVersion Include="Runic.Translations.Build" Version="0.16.0" />
-    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="4.2.0" />
-    <PackageVersion Include="Splat" Version="21.0.0" />
+    <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.2.0" />
+    <PackageVersion Include="Splat" Version="22.1.1" />
     <!-- Used only by compiler contract tests to validate emitted instances against draft 2020-12 schemas. -->
     <PackageVersion Include="JsonSchema.Net" Version="9.7.1" />
     <!-- Used only by tests/dotnet/Runic.Application.Logging.Tests, an application that logs through Serilog.

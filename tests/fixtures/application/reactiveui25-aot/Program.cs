@@ -84,6 +84,13 @@ using (var onlySnapshot = JsonDocument.Parse(Require(await onlyTransport.Request
         || validation.GetProperty("errors")[0].GetProperty("message").GetString() != AotValidatableOnlyViewModel.NameRequired)
         throw new InvalidOperationException($"The IValidatableViewModel's validation was {validation}.");
 }
+// A rule on a [Reactive] field's property, through the Validation generator's ReactiveUI.SourceGenerators profile.
+var generated = new AotGeneratedRulesViewModel();
+if (generated.ValidationContext.IsValid || !generated.ValidationContext.Text.Contains(AotGeneratedRulesViewModel.CodeRequired))
+    throw new InvalidOperationException($"A rule on a generated property did not fail: {string.Join("; ", generated.ValidationContext.Text)}.");
+generated.Code = "R-1";
+if (!generated.ValidationContext.IsValid)
+    throw new InvalidOperationException($"A rule on a generated property did not pass: {string.Join("; ", generated.ValidationContext.Text)}.");
 Console.WriteLine("ReactiveUI 25 generated codec and ReactiveUI.Validation NativeAOT proof passed.");
 
 static string Require(string reply, string request) => reply.StartsWith("{\"ok\":true", StringComparison.Ordinal)

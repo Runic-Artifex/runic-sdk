@@ -24,7 +24,7 @@ export type GeneratedReactiveCommandName = "save";
 /**
  * A connected GeneratedReactive ViewModel. Dispose it when its presentation ends.
  *
- * Exercises the ReactiveUI 26 generators before the Runic bridge's compiled model inspection runs. The bridge only sees the generated public members.
+ * Exercises the ReactiveUI 28 generators before the Runic bridge's compiled model inspection runs. The bridge only sees the generated public members.
  */
 export interface GeneratedReactiveClient extends ViewClient<GeneratedReactiveState> {
   /** Type-only: the client's commands, `GeneratedReactiveCommandName`, which `injectCommands` and `useCommands` offer. */

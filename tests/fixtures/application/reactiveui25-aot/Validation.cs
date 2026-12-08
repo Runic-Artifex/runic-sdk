@@ -1,4 +1,5 @@
 using ReactiveUI;
+using ReactiveUI.SourceGenerators;
 using ReactiveUI.Validation.Contexts;
 using ReactiveUI.Validation.Extensions;
 using ReactiveUI.Validation.Helpers;
@@ -59,6 +60,19 @@ public sealed class AotValidatableOnlyViewModel : ReactiveObject, ReactiveUI.Val
 }
 
 public sealed partial class AotValidatableOnlyWindow : RunicWindow<AotValidatableOnlyViewModel>;
+
+// A rule on a member that ReactiveUI.SourceGenerators generates. RunicArtifex.ReactiveUI.Validation 10's generator
+// predicts it from the producer cohort it supports, ReactiveUI.SourceGenerators 7.2.0 and ReactiveUI.Binding 12.2.0, and
+// fails the build with RUVG009 when another version is resolved; the ReactiveUI adapters resolve these.
+public sealed partial class AotGeneratedRulesViewModel : ReactiveValidationObject
+{
+    public const string CodeRequired = "Code is required.";
+
+    [Reactive]
+    private string _code = "";
+
+    public AotGeneratedRulesViewModel() => this.ValidationRule(vm => vm.Code, code => !string.IsNullOrEmpty(code), CodeRequired);
+}
 
 // A replaying boolean rule input without a scheduler.
 internal sealed class AotSignal(bool initial) : IObservable<bool>

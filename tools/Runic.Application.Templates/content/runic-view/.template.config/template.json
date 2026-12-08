@@ -33,7 +33,7 @@
       "displayName": "ViewModels",
       "description": "The MVVM library of the project's ViewModels.",
       "choices": [
-        { "choice": "reactiveui", "displayName": "ReactiveUI", "description": "ReactiveUI 26 Primitives, with Runic.Application.Views.ReactiveUI" },
+        { "choice": "reactiveui", "displayName": "ReactiveUI", "description": "ReactiveUI 28 Primitives, with Runic.Application.Views.ReactiveUI" },
         { "choice": "toolkit", "displayName": "CommunityToolkit.Mvvm", "description": "Source-generated properties and relay commands" }
       ]
     },

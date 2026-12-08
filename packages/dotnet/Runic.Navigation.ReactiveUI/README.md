@@ -1,7 +1,7 @@
 # ReactiveUI adapter for Runic.Navigation
 
 `Runic.Navigation.ReactiveUI` connects [Runic.Navigation](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Navigation/README.md)
-regions to ReactiveUI 26 (the `ReactiveUI.Primitives` flavor). It depends on
+regions to ReactiveUI 28 (the `ReactiveUI.Primitives` flavor). It depends on
 `Runic.Navigation` and `ReactiveUI` only: no `Runic.Application.Views`, generator or
 host, so it works in a WPF or console app. It provides, in the
 `Runic.Navigation.ReactiveUI` namespace, `WhenCurrentChanged()`,

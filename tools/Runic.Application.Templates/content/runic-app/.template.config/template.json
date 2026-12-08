@@ -449,7 +449,7 @@
       "displayName": "ViewModels",
       "description": "The MVVM library for the C# ViewModels.",
       "choices": [
-        { "choice": "reactiveui", "displayName": "ReactiveUI", "description": "ReactiveUI 26 Primitives: reactive objects and commands on the Window's model context" },
+        { "choice": "reactiveui", "displayName": "ReactiveUI", "description": "ReactiveUI 28 Primitives: reactive objects and commands on the Window's model context" },
         { "choice": "toolkit", "displayName": "CommunityToolkit.Mvvm", "description": "Source-generated properties and relay commands" }
       ]
     },

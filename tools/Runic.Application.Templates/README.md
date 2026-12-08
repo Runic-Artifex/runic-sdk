@@ -23,7 +23,7 @@ dotnet runic dev
 | `--host` | `desktop` (Runic Desktop), `cswebui` (CS-WebUI) | `desktop` |
 | `--linux-gtk` | `3` (GTK 3 and WebKitGTK 4.1), `4` (GTK 4 and WebKitGTK 6): the GTK version of Runic Desktop on Linux | `3` |
 | `--desktop-server` | `native` (`Runic.Desktop.NativeServer`, no ASP.NET Core), `kestrel` (`Runic.Desktop.Kestrel`, ASP.NET Core Kestrel): the server Runic Desktop serves the page from | `native` |
-| `--view-models` | `reactiveui` (ReactiveUI 26 Primitives), `toolkit` (CommunityToolkit.Mvvm) | `reactiveui` |
+| `--view-models` | `reactiveui` (ReactiveUI 28 Primitives), `toolkit` (CommunityToolkit.Mvvm) | `reactiveui` |
 | `--editor` | `none`, `vscode`: adds `.vscode/` with tasks for `dotnet runic dev`, debug configurations for the C# extension and the recommended extensions | `none` |
 | `--library` | A library project's name, such as `MyApp.Core`: creates a solution of the application and that library, which holds shared ViewModels and Views and a frontend package with their TypeScript clients, in one JavaScript workspace. See [A solution with a library](#a-solution-with-a-library). Not with `--translations` or `--nix` yet: they are left out with a warning | One project, no solution |
 | `--tests` | Adds a TUnit test project, `MyApp.Tests` | No test project |
@@ -158,7 +158,7 @@ dotnet new runic-view -n Preferences --window              # PreferencesWindow.c
 
 | Option | Choices | Default |
 | --- | --- | --- |
-| `--view-models` | `reactiveui` (ReactiveUI 26 Primitives, with `Runic.Application.Views.ReactiveUI`), `toolkit` (CommunityToolkit.Mvvm) | `reactiveui` |
+| `--view-models` | `reactiveui` (ReactiveUI 28 Primitives, with `Runic.Application.Views.ReactiveUI`), `toolkit` (CommunityToolkit.Mvvm) | `reactiveui` |
 | `--window` | Declares a Window, which a host opens with `OpenWindowAsync`, instead of a View | A View |
 | `--namespace` | The namespace of the new types | The project's `RootNamespace` once it has been restored, otherwise `App` |
 
