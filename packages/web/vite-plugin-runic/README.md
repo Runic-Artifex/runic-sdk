@@ -842,6 +842,18 @@ type="module"" warning, and points them at the web root from every page: a
 nested page such as `pages/settings.html` loads `../webui.js` in the build and
 during `dotnet runic dev`.
 
+The native desktop hosts (Rust and C++) serve their bridge bootstrap at
+`/_runic/bridge.js` of the page's origin instead
+([native hosts' bridge wire](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/desktop/native-bridge-wire.md#the-bootstrap)),
+which a page loads with `<script src="/_runic/bridge.js"></script>`. The plugin
+leaves that tag unbundled too and keeps it at the origin's root from every page,
+also with base `./`: `../_runic/bridge.js` and `_runic/bridge.js` become
+`/_runic/bridge.js`. Under `rax dev` (also `--browser`) the host answers the route
+itself and forwards the page's other requests to the Vite server, so the page
+loads the bootstrap as a script of its own origin, as the host requires. A page
+opened at the Vite server directly has no host and no bootstrap, as with
+`webui.js`.
+
 ## Plugin API
 
 Another Vite plugin adds display-safe entries to the timeline through the
