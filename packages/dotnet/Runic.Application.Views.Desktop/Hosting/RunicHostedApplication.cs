@@ -679,11 +679,9 @@ public sealed partial class RunicHostedApplication : IAsyncDisposable
             await AnswerAsync(request.FailAsync("failed", null, "The application ended while its window opened.")).ConfigureAwait(false);
             return;
         }
-        // WindowOpened is queued before the reply, and before the window's Closed handler can raise WindowClosed: the guest
-        // can close the window as soon as the reply arrives, and the events are delivered in order, on a thread-pool
-        // thread, possibly after the guest received the reply.
-        _owner.RaiseWindowOpened(window);
-        // The host's pushes for the window (host-protocol.md, Activity and placement).
+        // The host's pushes for the window (host-protocol.md, Activity and placement), wired before WindowOpened is queued:
+        // its handlers run on a thread-pool thread, possibly before this method goes on, and what they or the user do to
+        // the window from then on must reach the guest (sdk#1487).
         adapter.ActivityChanged += (_, e) =>
         {
             if (window.Features.HasFlag(RunicWindowPresentationFeatures.Activity))
@@ -697,6 +695,10 @@ public sealed partial class RunicHostedApplication : IAsyncDisposable
         presentation.StateChanged += (_, e) => window.Push("placement", () => Placement(window.Id, e.State));
         // window-services/1: the files the user drops onto the window, when the guest's Window takes them.
         if (fileDrops && InUse(HostServices.Feature)) ForwardDrops(window, presentation);
+        // WindowOpened is queued before the reply, and before the window's Closed handler can raise WindowClosed: the guest
+        // can close the window as soon as the reply arrives, and the events are delivered in order, on a thread-pool
+        // thread, possibly after the guest received the reply.
+        _owner.RaiseWindowOpened(window);
         presentation.Closed += (_, _) => _ = OnWindowClosedAsync(window, hostedSurface);
         var opened = new JsonObject
         {

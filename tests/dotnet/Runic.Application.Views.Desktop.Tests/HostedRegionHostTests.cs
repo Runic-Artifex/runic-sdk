@@ -66,12 +66,21 @@ internal sealed class HostedRegionHostTests
         using (var again = await client.GetAsync(frame)) Check(again.StatusCode == HttpStatusCode.Forbidden, $"A spent code answered {(int)again.StatusCode}.");
         var second = await WaitForSourceAsync(page, "check", first);
 
-        // The page removes the region: the window stays open and detached, and its code no longer loads.
+        // The page removes the region: the window stays open and detached, and its code no longer loads. Until then the guest
+        // lets the host page frame it.
+        var framing = await FramingAsync(client, second);
+        Check(framing.Contains("frame-ancestors http", StringComparison.Ordinal), $"The attached guest answers with {framing}.");
         var detached = new TaskCompletionSource<RunicHostedRegionDetachReason?>(TaskCreationOptions.RunContinuationsAsynchronously);
         hosted.Detached += (_, e) => detached.TrySetResult(e.Reason);
         page.Remove("check");
         Check(await detached.Task.WaitScaledAsync(Timeout) == RunicHostedRegionDetachReason.Removed, "The region did not detach as removed.");
         Check(window.IsOpen && hosted.State == RunicHostedRegionState.Detached, $"The window is {hosted.State} after the page removed the region.");
+        // region-detach is a push without a reply (host-protocol.md): Detached says that the host sent it, not that the guest
+        // has applied it in its own process. Loading the code at once would race with the guest and spend the code (sdk#1487).
+        // Once the guest's answers let no page frame it, it has ended the attachment, and the unused code shows whether the
+        // detach revoked it.
+        Check(await TestTimeouts.UntilAsync(async () => (await FramingAsync(client, second)).Contains("frame-ancestors 'none'", StringComparison.Ordinal), Timeout),
+            $"The guest still lets a page frame it after the detach: {await FramingAsync(client, second)}.");
         using (var revoked = await client.GetAsync(new Uri(second)))
             Check(revoked.StatusCode == HttpStatusCode.Forbidden, $"A detached window's code answered {(int)revoked.StatusCode}.");
 
@@ -127,6 +136,14 @@ internal sealed class HostedRegionHostTests
         string? Source() => page.Find(name) is { Shows: "content", Src: { } src } && src != previous ? src : null;
         Check(await TestTimeouts.UntilAsync(() => Source() is not null, Timeout), $"The page shows {page.Find(name)?.Shows} {page.Find(name)?.Src}.");
         return Source()!;
+    }
+
+    // The Content-Security-Policy, with its frame-ancestors, of the guest's listener behind a frame launch address, as it
+    // answers a code that is not one: that answer spends and revokes nothing.
+    private static async Task<string> FramingAsync(HttpClient client, string frame)
+    {
+        using var answer = await client.GetAsync(new Uri(new Uri(frame), "not-a-code"));
+        return answer.Headers.TryGetValues("Content-Security-Policy", out var policies) ? string.Join("; ", policies) : $"no Content-Security-Policy ({(int)answer.StatusCode})";
     }
 
     private static bool Throws<T>(Action action) where T : Exception
