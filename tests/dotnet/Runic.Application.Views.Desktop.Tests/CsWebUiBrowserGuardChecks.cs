@@ -138,15 +138,18 @@ internal sealed class CsWebUiBrowserGuardChecks : IDisposable
     [Test]
     public void ASessionHoldsItsProfileUntilItIsReleased()
     {
-        using var session = new Session { Guards = true };
+        // A folder of its own, which only this test sweeps: in the temporary folder, another process's sweep (such as this
+        // test on the other target framework, run at the same time) can take the released profile first (sdk#1490).
+        var root = Root();
+        using var session = new Session { Guards = true, NewDirectory = () => Directory_(root, CsWebUiRemoteDebugging.ProfilePrefix + "session") };
         string profile;
         lock (session.Gate) profile = session.Profile = session.CreateProfile();
-        _directories.Add(profile);
-        Require(File.Exists(Path.Combine(profile, CsWebUiRemoteDebugging.OwnerFile)), "The profile has no owner file.");
-        var root = Path.GetDirectoryName(profile)!;
-        Require(!Session.SweepStaleProfiles(root, current: null, DateTime.UtcNow).Contains(profile), "Another run's sweep deleted a profile in use.");
+        // Only the owner file, held: nothing is left of its creation (HeldFiles).
+        Require(Directory.GetFileSystemEntries(profile).SequenceEqual([Path.Combine(profile, CsWebUiRemoteDebugging.OwnerFile)]),
+            $"The profile holds: {string.Join(", ", Directory.GetFileSystemEntries(profile))}");
+        Require(Session.SweepStaleProfiles(root, current: null, DateTime.UtcNow).Count == 0, "Another run's sweep deleted a profile in use.");
         session.Dispose();
-        Require(Session.SweepStaleProfiles(root, current: null, DateTime.UtcNow).Contains(profile), "A released profile was not swept.");
+        Require(Session.SweepStaleProfiles(root, current: null, DateTime.UtcNow).SequenceEqual([profile]), "A released profile was not swept.");
     }
 
     [Test]

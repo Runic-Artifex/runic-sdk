@@ -191,12 +191,15 @@ generated one per window, created owner-only: on Windows a protected access
 control list that grants only the current user and SYSTEM and inherits nothing
 from the temporary folder, elsewhere mode 0700. The host marks each folder it
 generates with the generated-profile marker (an empty file named
-`Runic.GeneratedProfile`) and removes it when the run ends. A crashed run
-leaves its folders, so a host sweeps them at a later start: it removes a folder
-in the user's temporary folder that carries the marker, whose contents have not
-changed for a day and that is not in use, never a link, a reparse point or a
-folder the application named. The marker is the contract between hosts: any
-Runic host may remove such a folder, whichever host created it.
+`Runic.GeneratedProfile`) and removes it when the run ends. For as long as it
+uses the folder, the host holds the marker open without sharing: on Windows
+with no share mode, elsewhere with an exclusive `flock`, taken before the file
+has its name. A crashed run leaves its folders, so a host sweeps them at a later
+start: it removes a folder in the user's temporary folder that carries the
+marker, whose marker it can itself open without sharing (no host uses the
+folder) and whose contents have not changed for a day, never a link, a reparse
+point or a folder the application named. The marker is the contract between
+hosts: any Runic host may remove such a folder, whichever host created it.
 
 Closing a window closes only resources owned by that presentation. It does not
 implicitly terminate its surface when other windows, sessions, or a server-only

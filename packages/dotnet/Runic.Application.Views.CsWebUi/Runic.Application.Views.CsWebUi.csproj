@@ -39,6 +39,8 @@
     <!-- sdk#1221: a browser window's Development DevTools Protocol endpoint, by Runic Desktop's rules and checks
          (CsWebUiRemoteDebugging; WebContentRules.IsDevelopment is CsWebUiDevelopment.cs's). -->
     <Compile Include="../Runic.Desktop/Internal/WebUiRemoteDebugging.cs" Link="Shared/WebUiRemoteDebugging.cs" />
+    <!-- sdk#1490: the owner file a run holds in its per-run profile (CsWebUiRemoteDebugging.Session). -->
+    <Compile Include="../Runic.Desktop/Internal/HeldFiles.cs" Link="Shared/HeldFiles.cs" />
     <Compile Include="../Runic.Desktop/Internal/LoopbackPeerOwner.cs" Link="Shared/LoopbackPeerOwner.cs" />
     <Compile Include="../Runic.Application.Views.Desktop/FrontendArchive.Build.cs" Link="Shared/FrontendArchive.Build.cs" />
     <Compile Include="../Runic.Application.Views.Desktop/DevelopmentServerForwarding.cs" Link="Shared/DevelopmentServerForwarding.cs" />

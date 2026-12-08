@@ -2459,7 +2459,9 @@ rest is internal to Runic Desktop and Runic Windows and Views. See
   rights in a shared or redirected `TEMP` cannot read or change the profile.
   Since 0.25 the first generated profile of a run also deletes the generated
   profiles that a crashed run left, once nothing in them changed for a day and no
-  process uses them. A folder the application names in `ProfilePath` is never
+  process uses them: an application holds its profile's marker file open and
+  locked until it deletes the profile, and a run removes only a profile whose
+  marker it can lock, so it never takes one in use, whichever browser uses it. A folder the application names in `ProfilePath` is never
   removed, also when it is in the temporary folder. The macOS and GTK embedded
   windows keep their data in the engine's own store and use no such folder.
 - In an installed browser, a page from an `AdditionalOrigins` entry receives

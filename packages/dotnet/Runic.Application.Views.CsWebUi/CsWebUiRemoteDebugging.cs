@@ -269,6 +269,10 @@ internal sealed class CsWebUiRemoteDebugging : IDisposable
         // Completes when the browser process exits; replaceable in tests.
         internal Func<nuint, Task> BrowserExited { get; init; } = CsWebUiRemoteDebugging.BrowserExited;
 
+        // Creates a new 0700 profile directory, whose folder the session's first profile sweeps: one in the temporary
+        // folder; a test makes one in a folder of its own, which no other test process sweeps (sdk#1490).
+        internal Func<string> NewDirectory { get; init; } = static () => Directory.CreateTempSubdirectory(ProfilePrefix).FullName;
+
         // Under Gate. The profile is deleted only once its browser exited and no joining window can start another.
         internal void Forget(CsWebUiRemoteDebugging opener, bool browserExited)
         {
@@ -284,11 +288,12 @@ internal sealed class CsWebUiRemoteDebugging : IDisposable
         // also starts the sweep of the profiles earlier runs left.
         internal string CreateProfile()
         {
-            var profile = Directory.CreateTempSubdirectory(ProfilePrefix).FullName;
+            var profile = NewDirectory();
             if (!Guards) return profile;
             try
             {
-                _owner = new FileStream(Path.Combine(profile, OwnerFile), FileMode.CreateNew, FileAccess.ReadWrite, FileShare.None);
+                // Held from the moment it has its name: another run's sweep never finds it free while this run lives.
+                _owner = HeldFiles.Create(Path.Combine(profile, OwnerFile));
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException)
             {
@@ -298,7 +303,7 @@ internal sealed class CsWebUiRemoteDebugging : IDisposable
             if (!_swept)
             {
                 _swept = true;
-                var root = Path.GetTempPath();
+                var root = Path.GetDirectoryName(profile)!;
                 _ = Task.Run(() => SweepStaleProfiles(root, profile, DateTime.UtcNow));
             }
             return profile;
