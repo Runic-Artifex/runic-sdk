@@ -138,6 +138,11 @@ internal static partial class DesktopLog
         Message = "The window opened in {Fallback} instead of {Preferred}; {NotApplied}.")]
     internal static partial void FallbackOpened(ILogger logger, string fallback, string preferred, string notApplied);
 
+    // sdk#1480: the browser is stopped best effort; the window still closes and deletes its profile.
+    [LoggerMessage(EventId = 3046, EventName = "BrowserProcessKillFailed", Level = LogLevel.Debug,
+        Message = "Stopping the browser's processes failed with {ErrorType} ({Reason}); the window closes regardless.")]
+    internal static partial void BrowserProcessKillFailed(ILogger logger, string errorType, string reason);
+
     [LoggerMessage(EventId = 3042, EventName = "WebUiRemoteDebuggingUnavailable", Level = LogLevel.Warning,
         Message = "The browser's DevTools Protocol endpoint on 127.0.0.1:{Port} is not reported: {Reason}. Do not attach a debugger to that port.")]
     internal static partial void RemoteDebuggingUnavailable(ILogger logger, int port, string reason);
