@@ -326,6 +326,8 @@ internal static class WebUiApplication
     internal static bool TryDeleteGeneratedProfile(string path, out Exception? failure)
     {
         failure = null;
+        // The run lets go of the folder's marker first: held, it would keep Windows from deleting the folder.
+        Internal.GeneratedProfileFolders.Release(path);
         try
         {
             if (Directory.Exists(path))

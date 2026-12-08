@@ -8,7 +8,7 @@ using Runic.Desktop.Internal;
 namespace Runic.Desktop.Tests;
 
 // The profiles Runic generates when the application names none: only this user can open them (on Windows through an
-// explicit ACL), and a later run sweeps the ones a crash left.
+// explicit ACL), and a later run sweeps the ones a crash left, never one a run holds.
 public sealed class GeneratedProfileFoldersTests
 {
     [Test]
@@ -44,13 +44,69 @@ public sealed class GeneratedProfileFoldersTests
         try
         {
             Assert.StartsWith(Path.Combine(Path.GetTempPath(), "runic-desktop-webview-"), folder);
-            Assert.True(File.Exists(Path.Combine(folder, GeneratedProfileFolders.MarkerName)));
+            var marker = Path.Combine(folder, GeneratedProfileFolders.MarkerName);
+            Assert.Equal(new[] { marker }, Directory.GetFileSystemEntries(folder));
+            Assert.Equal(0L, new FileInfo(marker).Length);
+            // The run holds the marker until it deletes the folder.
+            Assert.ThrowsAny<IOException>(() => new FileStream(marker, FileMode.Open, FileAccess.Read, FileShare.None).Dispose());
             if (OperatingSystem.IsWindows()) AssertOwnerOnly(folder);
             else Assert.Equal(UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute, File.GetUnixFileMode(folder));
         }
         finally
         {
+            GeneratedProfileFolders.Release(folder);
             Directory.Delete(folder, recursive: true);
+        }
+        await Task.CompletedTask;
+    }
+
+    // sdk#1490: a folder whose run is alive is never swept, however long nothing in it changed and whatever browser (or
+    // none) uses it; once the run lets go of it, it is.
+    [Test]
+    public async Task SweepLeavesAFolderItsRunHolds()
+    {
+        var root = Directory.CreateTempSubdirectory("runic-profile-sweep-test-");
+        try
+        {
+            var held = Profile(root.FullName, "runic-desktop-firefox-held", marked: false, age: TimeSpan.FromDays(2));
+            GeneratedProfileFolders.Mark(held);
+            var later = DateTime.UtcNow + TimeSpan.FromDays(2);
+
+            GeneratedProfileFolders.Sweep(root.FullName, later);
+            Assert.True(File.Exists(Path.Combine(held, "Default", "Cookies")));
+
+            GeneratedProfileFolders.Release(held);
+            GeneratedProfileFolders.Sweep(root.FullName, later);
+            Assert.Empty(root.EnumerateFileSystemInfos());
+        }
+        finally
+        {
+            root.Delete(recursive: true);
+        }
+        await Task.CompletedTask;
+    }
+
+    // A held file has its name only once it is held, and creating one where a file exists leaves that file alone.
+    [Test]
+    public async Task AHeldFileIsHeldUnderItsName()
+    {
+        var root = Directory.CreateTempSubdirectory("runic-held-file-test-");
+        try
+        {
+            var path = Path.Combine(root.FullName, "owner");
+            using (HeldFiles.Create(path))
+            {
+                Assert.Equal(new[] { path }, Directory.GetFileSystemEntries(root.FullName));
+                Assert.ThrowsAny<IOException>(() => new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None).Dispose());
+            }
+            new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.None).Dispose();
+
+            Assert.ThrowsAny<IOException>(() => HeldFiles.Create(path).Dispose());
+            Assert.Equal(new[] { path }, Directory.GetFileSystemEntries(root.FullName));
+        }
+        finally
+        {
+            root.Delete(recursive: true);
         }
         await Task.CompletedTask;
     }

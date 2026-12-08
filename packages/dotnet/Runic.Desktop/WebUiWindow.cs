@@ -4706,6 +4706,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         }
 
         LastProfileCleanupFailure = null;
+        Internal.GeneratedProfileFolders.Release(path);
         try
         {
             if (Directory.Exists(path))

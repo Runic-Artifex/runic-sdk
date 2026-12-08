@@ -15,11 +15,15 @@ namespace Runic.Desktop.Internal;
 //   it contains, owned by this user, nothing inherited. A directory of that name that existed before is not used. The
 //   upload folder (Runic.Application.Views BridgeUploadFolder) is created the same way.
 // - The marker file names the folder as one Runic generated, so the sweep never deletes a folder the application named.
+//   The run holds it open without sharing (HeldFiles) until it deletes the folder (Release), so another run can tell a
+//   folder in use from one a crash left, whatever browser uses it and also while none runs (sdk#1490).
 // - The sweep: at the first generated profile of the process, every marked runic-desktop-* directory of the temporary
 //   folder in which nothing changed for a day and that no process uses is deleted, so the profiles of runs that crashed
-//   do not accumulate. "In use" is a browser process naming it on Linux (BrowserProfileProcesses), and on Windows a file
-//   open in it, which makes renaming the directory fail; the folder is renamed before it is deleted, so a folder in use
-//   is never partly deleted there. Links are never followed or deleted through, and another user's folders are left.
+//   do not accumulate. "In use" is a run holding the marker, a browser process naming it on Linux
+//   (BrowserProfileProcesses), and on Windows a file open in it, which makes renaming the directory fail; the folder is
+//   renamed before it is deleted, so a folder in use is never partly deleted there. On Linux and macOS the sweep holds
+//   the marker itself while it deletes the folder. Links are never followed or deleted through, and another user's
+//   folders are left.
 internal static class GeneratedProfileFolders
 {
     internal const string Prefix = "runic-desktop-";
@@ -28,8 +32,11 @@ internal static class GeneratedProfileFolders
     private const string SweepPrefix = Prefix + "swept-";
     internal static readonly TimeSpan StaleAfter = TimeSpan.FromDays(1);
     private static int _swept;
+    // The markers this process holds, by folder.
+    private static readonly Dictionary<string, FileStream> Markers = new(StringComparer.Ordinal);
 
-    // A new profile folder runic-desktop-<kind>-* in the temporary folder, which only this user can open.
+    // A new profile folder runic-desktop-<kind>-* in the temporary folder, which only this user can open, with its marker
+    // held until Release.
     internal static string Create(string kind)
     {
         var prefix = Prefix + kind + "-";
@@ -37,8 +44,27 @@ internal static class GeneratedProfileFolders
         if (Interlocked.Exchange(ref _swept, 1) == 0)
             _ = Task.Run(() => Sweep(root, DateTime.UtcNow));
         var folder = OperatingSystem.IsWindows() ? CreateWindows(root, prefix) : Directory.CreateTempSubdirectory(prefix).FullName;
-        File.WriteAllBytes(Path.Combine(folder, MarkerName), []);
+        Mark(folder);
         return folder;
+    }
+
+    // Marks a new folder as generated, holding the marker until Release.
+    internal static void Mark(string folder)
+    {
+        var marker = HeldFiles.Create(Path.Combine(folder, MarkerName));
+        lock (Markers) Markers[folder] = marker;
+    }
+
+    // The run is done with the folder and deletes it: it lets go of the marker, which on Windows would keep the folder
+    // from being deleted.
+    internal static void Release(string folder)
+    {
+        FileStream? marker;
+        lock (Markers)
+        {
+            if (!Markers.Remove(folder, out marker)) return;
+        }
+        marker.Dispose();
     }
 
     [SupportedOSPlatform("windows")]
@@ -123,11 +149,21 @@ internal static class GeneratedProfileFolders
     {
         if (directory.LinkTarget is not null || directory.Attributes.HasFlag(FileAttributes.ReparsePoint)) return;
         var swept = directory.Name.StartsWith(SweepPrefix, StringComparison.Ordinal);
+        FileStream? held = null;
         if (!swept)
         {
             var marker = new FileInfo(Path.Combine(directory.FullName, MarkerName));
             if (!marker.Exists || marker.LinkTarget is not null) return;
+            // Linux and macOS: a run that uses the folder holds its marker, so it cannot be held here (an IOException,
+            // which leaves the folder). Held here, it keeps another run's sweep away meanwhile. On Windows, the run's
+            // open marker makes the rename below fail.
+            if (!OperatingSystem.IsWindows()) held = new FileStream(marker.FullName, FileMode.Open, FileAccess.Read, FileShare.None);
         }
+        using (held) SweepUnheld(directory, swept, now);
+    }
+
+    private static void SweepUnheld(DirectoryInfo directory, bool swept, DateTime now)
+    {
         var newest = directory.LastWriteTimeUtc;
         foreach (var entry in directory.EnumerateFileSystemInfos("*", SearchOption.AllDirectories))
             if (entry.LinkTarget is null && entry.LastWriteTimeUtc > newest) newest = entry.LastWriteTimeUtc;
