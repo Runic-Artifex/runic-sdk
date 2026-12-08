@@ -457,7 +457,9 @@ internal sealed class BridgeSnapshotDelivery : IDisposable
         catch (Exception error)
         {
             BridgeTelemetry.RecordFailure(kind, _model, null, error);
-            ViewsLog.SnapshotCaptureFailed(_logger, error, _model, _route, BridgeTelemetry.ErrorType(error));
+            // A content slot that presents a development-only ViewModel this build left out (#1459) is logged by name.
+            if (_dispatcher.ReportDevelopmentOnlyRemoved(error) is null)
+                ViewsLog.SnapshotCaptureFailed(_logger, error, _model, _route, BridgeTelemetry.ErrorType(error));
         }
     }
 

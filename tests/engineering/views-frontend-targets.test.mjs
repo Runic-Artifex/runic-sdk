@@ -716,9 +716,10 @@ test("only a trimmed or NativeAOT publish turns the development server fallback 
   }
 });
 
-// Development-only views and members (D072.12/D072.13): like the fallback above, only a trimmed or NativeAOT publish
-// turns them off, and RunicDevelopmentOnlyViews=true keeps them in every publish.
-test("only a trimmed or NativeAOT publish leaves development-only views out, unless RunicDevelopmentOnlyViews is true", () => {
+// Development-only views and members (D072.12/D072.13, D088.2): RunicDevelopmentOnlyViews=auto turns them off only in a
+// trimmed or NativeAOT publish that is optimized (Optimize true, as in Release); an unoptimized one, as in Debug, keeps
+// them (#1459), and so do builds. RunicDevelopmentOnlyViews=true keeps them in every publish.
+test("only an optimized trimmed or NativeAOT publish leaves development-only views out, unless RunicDevelopmentOnlyViews is true", () => {
   const developmentOnly = (app, publish) => {
     const result = spawnSync("dotnet", ["msbuild", join(app.project, "App.proj"), "-nologo", "-noAutoResponse", "-nodeReuse:false",
       ...(publish ? ["-t:PrepareForILLink"] : []), "-getItem:RuntimeHostConfigurationOption"], { cwd: app.project, encoding: "utf8" });
@@ -727,15 +728,25 @@ test("only a trimmed or NativeAOT publish leaves development-only views out, unl
       .filter(option => option.Identity === "Runic.Application.Views.DevelopmentOnlyViews")
       .map(option => ({ value: option.Value, trim: option.Trim }));
   };
-  for (const [index, property] of ["", "<PublishAot>true</PublishAot>", "<PublishTrimmed>true</PublishTrimmed>"].entries()) {
+  const off = [{ value: "false", trim: "true" }];
+  const cases = [
+    ["", "<Optimize>true</Optimize>", off],
+    ["<PublishAot>true</PublishAot>", "<Optimize>true</Optimize>", off],
+    ["<PublishTrimmed>true</PublishTrimmed>", "<Optimize>true</Optimize>", off],
+    ["<PublishAot>true</PublishAot>", "<Optimize>false</Optimize>", []],
+    ["<PublishTrimmed>true</PublishTrimmed>", "<Optimize>false</Optimize>", []],
+    ["<PublishAot>true</PublishAot>", "", []],
+    ["<PublishAot>true</PublishAot><RunicDevelopmentOnlyViews>auto</RunicDevelopmentOnlyViews>", "<Optimize>true</Optimize>", off],
+    ["<PublishAot>true</PublishAot><RunicDevelopmentOnlyViews>true</RunicDevelopmentOnlyViews>", "<Optimize>true</Optimize>", []],
+    ["<PublishTrimmed>true</PublishTrimmed><RunicDevelopmentOnlyViews>true</RunicDevelopmentOnlyViews>", "<Optimize>false</Optimize>", []],
+  ];
+  for (const [index, [publish, optimize, expected]] of cases.entries()) {
     const app = fixture(`development-only-${index}`, { name: "app", private: true },
-      `  <PropertyGroup>${property}</PropertyGroup>\n  <Target Name="PrepareForILLink" />`);
-    assert.deepEqual(developmentOnly(app, false), [], `A build left development-only views out (${property || "no property"}).`);
-    assert.deepEqual(developmentOnly(app, true), [{ value: "false", trim: "true" }], property);
+      `  <PropertyGroup>${publish}${optimize}</PropertyGroup>\n  <Target Name="PrepareForILLink" />`);
+    const name = `${publish || "no publish property"} ${optimize || "no Optimize"}`;
+    assert.deepEqual(developmentOnly(app, false), [], `A build left development-only views out (${name}).`);
+    assert.deepEqual(developmentOnly(app, true), expected, name);
   }
-  const kept = fixture("development-only-kept", { name: "app", private: true },
-    "  <PropertyGroup><PublishAot>true</PublishAot><RunicDevelopmentOnlyViews>true</RunicDevelopmentOnlyViews></PropertyGroup>\n  <Target Name=\"PrepareForILLink\" />");
-  assert.deepEqual(developmentOnly(kept, true), [], "RunicDevelopmentOnlyViews=true did not keep them in a publish.");
 });
 
 // Bridge blobs and uploads (runic-sdk#1193): a trimmed or NativeAOT publish turns blobs/1 off unless the application or
@@ -797,8 +808,9 @@ test("the Views publish switches reach the trimmer's feature settings of ILLink 
   };
   const runs = [["ILLink 10", "PrepareForILLink"], ["ILLink 11", "PrepareForILLink"], ["ILLink 11", "_PrepareTrimConfiguration"]];
   for (const [index, [version, target]] of runs.entries()) {
+    // An optimized publish (Release): an unoptimized one keeps development-only views (#1459, D088.2).
     const app = fixture(`feature-settings-${index}`, { name: "app", private: true },
-      `  <PropertyGroup><PublishAot>true</PublishAot></PropertyGroup>\n${standIns[version]}`);
+      `  <PropertyGroup><PublishAot>true</PublishAot><Optimize>true</Optimize></PropertyGroup>\n${standIns[version]}`);
     const result = spawnSync("dotnet", ["msbuild", join(app.project, "App.proj"), "-nologo", "-noAutoResponse", "-nodeReuse:false",
       `-t:${target}`, "-getItem:_TrimmerFeatureSettings"], { cwd: app.project, encoding: "utf8" });
     assert.equal(result.status, 0, result.stdout + result.stderr);

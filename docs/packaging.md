@@ -304,16 +304,22 @@ public sealed partial class OrdersViewModel : ObservableObject
 }
 ```
 
-Builds, `dotnet run`, the debugger and untrimmed publishes keep everything as
-without the attribute. A trimmed or NativeAOT publish leaves the marked code
-out, and the trimmer removes the generated Bridge of a marked ViewModel and
-the code of marked members, with their codecs when nothing else uses them
-(about 15 KB per ViewModel in the measurements of #1109):
+Builds, `dotnet run`, the debugger, untrimmed publishes and unoptimized
+publishes (`Optimize` not `true`, as in Debug) keep everything as without the
+attribute. An optimized trimmed or NativeAOT publish, such as a Release
+publish, leaves the marked code out, and the trimmer removes the generated
+Bridge of a marked ViewModel and the code of marked members, with their codecs
+when nothing else uses them (about 15 KB per ViewModel in the measurements of
+#1109):
 
 - Opening a Window or View of a marked ViewModel, or presenting it as content,
-  throws an `InvalidOperationException` that names it. Present it only when
-  `RunicDevelopmentOnly.IsSupported`, which your own development-only code can
-  test as well.
+  throws an `InvalidOperationException` that names it and
+  `RunicDevelopmentOnlyViews`. Presenting it as content writes that exception
+  to the application's log once per window (event 1027
+  `BridgeDevelopmentOnlyViewRemoved`), and the page's read of the presenting
+  View fails with its message, which the page's error state shows. Present it
+  only when `RunicDevelopmentOnly.IsSupported`, which your own
+  development-only code can test as well.
 - A marked property is absent from the state, and the page cannot set or write
   it. A marked command, on its property or its `[RelayCommand]` method, and its
   `can…` and `is…Executing` state are absent too; calling or starting it is
@@ -325,8 +331,12 @@ documentation of a marked command notes that it may be unavailable. Marking a
 member changes the View's contract; marking a ViewModel does not.
 
 The MSBuild property `RunicDevelopmentOnlyViews` controls it: `auto`, the
-default, leaves the marked code out of trimmed and NativeAOT publishes only;
-`true` keeps it in every publish. The feature switch is
+default, leaves the marked code out of optimized trimmed and NativeAOT publishes
+only (`Optimize` `true`, which Release sets), so a Debug NativeAOT build for
+testers keeps its development tools (since 0.25; before, `auto` left them out of
+every trimmed or NativeAOT publish); `true` keeps it in every publish. To leave
+the tools out of a Debug publish too, publish Release, or set `Optimize` to
+`true` for that publish. The feature switch is
 `Runic.Application.Views.DevelopmentOnlyViews`. Interactions and view requests
 cannot be development-only on their own (`RUNICBRIDGE072`): mark their
 ViewModel.

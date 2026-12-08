@@ -384,6 +384,12 @@ internal static partial class ViewsLog
         Message = "A Bridge request failed with {ErrorType}.")]
     internal static partial void RequestFailed(ILogger logger, Exception? exception, string errorType);
 
+    // #1459: a window presents a development-only ViewModel ([RunicDevelopmentOnly]) that this build left out. Once per
+    // window and ViewModel; the exception's message says how to keep it.
+    [LoggerMessage(EventId = 1027, EventName = "BridgeDevelopmentOnlyViewRemoved", Level = LogLevel.Error,
+        Message = "{ViewModel} is development-only ([RunicDevelopmentOnly]), and this build left its View out (RunicDevelopmentOnlyViews), so the window cannot present it. Present it only when RunicDevelopmentOnly.IsSupported, or keep it with RunicDevelopmentOnlyViews=true or a Debug build.")]
+    internal static partial void DevelopmentOnlyViewRemoved(ILogger logger, Exception exception, string viewModel);
+
     [LoggerMessage(EventId = 1023, EventName = "BridgeMailboxOverflowed", Level = LogLevel.Warning,
         Message = "The mailbox of connection {Connection} overflowed: {Dropped} older pushes were dropped. The page does not receive its targeted pushes.")]
     internal static partial void MailboxOverflowed(ILogger logger, string connection, int dropped);

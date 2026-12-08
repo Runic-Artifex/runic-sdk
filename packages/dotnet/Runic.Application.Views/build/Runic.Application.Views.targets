@@ -211,9 +211,11 @@
        PrepareForILLink, which ILC 10 also runs; ILLink 11 in _PrepareTrimConfiguration, which PrepareForILLink depends
        on and ILC 11 runs instead of it (#1456). Each publish feature-switch target therefore runs before both, once:
        whichever comes first. -->
-  <!-- Development-only views and members ([RunicDevelopmentOnly], D072.12/D072.13): RunicDevelopmentOnlyViews=auto (the
-       default) leaves them out of trimmed and NativeAOT publishes, here for the same reason, so that the trimmer removes
-       their Bridges and members; true keeps them in every publish. Builds, dotnet run and untrimmed publishes keep them. -->
+  <!-- Development-only views and members ([RunicDevelopmentOnly], D072.12/D072.13, D088.2): RunicDevelopmentOnlyViews=auto
+       (the default) leaves them out of optimized trimmed and NativeAOT publishes (Optimize true, as in Release), here for
+       the same reason, so that the trimmer removes their Bridges and members. An unoptimized publish (Optimize not true,
+       as in Debug or a custom configuration that does not optimize) keeps them: testers' Debug NativeAOT builds are what
+       those views are for (#1459). true keeps them in every publish. Builds, dotnet run and untrimmed publishes keep them. -->
   <!-- RunicDevelopmentOnlyViews and RunicBridgeBlobs take auto (the default, also when empty) or true, compared without
        case as every MSBuild condition does. Another value, such as false or a typo, is RUNICBRIDGE075 in every build and
        pass that reads them, and the build goes on as auto (API-30 of the 0.23 API review): false cannot keep
@@ -222,7 +224,7 @@
           Condition="'$(RunicApplicationFrontendBootstrap)' != 'true' and '$(DesignTimeBuild)' != 'true'">
     <Warning Code="RUNICBRIDGE075" File="$(MSBuildProjectFullPath)" HelpLink="$(_RunicDiagnosticsHelpLinkBase)runicbridge075"
              Condition="'$(RunicDevelopmentOnlyViews)' != '' and '$(RunicDevelopmentOnlyViews)' != 'auto' and '$(RunicDevelopmentOnlyViews)' != 'true'"
-             Text="RunicDevelopmentOnlyViews is '$(RunicDevelopmentOnlyViews)', which is neither auto nor true, so the build uses auto: trimmed and NativeAOT publishes leave development-only views and members out, and builds and untrimmed publishes keep them. Set true to keep them in every publish, or remove the property." />
+             Text="RunicDevelopmentOnlyViews is '$(RunicDevelopmentOnlyViews)', which is neither auto nor true, so the build uses auto: optimized trimmed and NativeAOT publishes (Optimize true, as in Release) leave development-only views and members out, and builds, untrimmed publishes and unoptimized publishes (such as Debug) keep them. Set true to keep them in every publish, or remove the property." />
     <Warning Code="RUNICBRIDGE075" File="$(MSBuildProjectFullPath)" HelpLink="$(_RunicDiagnosticsHelpLinkBase)runicbridge075"
              Condition="'$(RunicBridgeBlobs)' != '' and '$(RunicBridgeBlobs)' != 'auto' and '$(RunicBridgeBlobs)' != 'true'"
              Text="RunicBridgeBlobs is '$(RunicBridgeBlobs)', which is neither auto nor true, so the build uses auto: a trimmed or NativeAOT publish leaves Bridge blobs and uploads out when no assembly's Bridges use them. Set true to keep them in every publish, or remove the property." />
@@ -255,7 +257,7 @@
     <ItemGroup>
       <RuntimeHostConfigurationOption Include="Runic.Application.DevelopmentServerForwarding" Value="false" Trim="true" />
       <RuntimeHostConfigurationOption Include="Runic.Application.Views.DevelopmentOnlyViews" Value="false" Trim="true"
-                                      Condition="'$(RunicDevelopmentOnlyViews)' != 'true'" />
+                                      Condition="'$(RunicDevelopmentOnlyViews)' != 'true' and '$(Optimize)' == 'true'" />
     </ItemGroup>
   </Target>
   <!-- Bridge blobs and uploads (blobs/1, runic-sdk#1193): the generated codecs of a member that holds a RunicBlob or

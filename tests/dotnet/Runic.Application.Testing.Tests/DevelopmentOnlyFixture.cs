@@ -69,3 +69,19 @@ public sealed partial class LeftOutToolsViewModel : ObservableObject
 }
 
 public sealed partial class LeftOutToolsWindow : RunicWindow<LeftOutToolsViewModel>;
+
+// #1459: a shell that presents the development-only panel as content (DevelopmentOnlyTests).
+public sealed partial class DevelopmentShellViewModel : ObservableObject
+{
+    [ObservableProperty] public partial string Title { get; set; } = "shell";
+
+    public DevelopmentPanelViewModel? Panel
+    {
+        get;
+        private set => SetProperty(ref field, value);
+    }
+
+    public void ShowPanel() => Panel = new DevelopmentPanelViewModel();
+}
+
+public sealed partial class DevelopmentShellWindow : RunicWindow<DevelopmentShellViewModel>;
