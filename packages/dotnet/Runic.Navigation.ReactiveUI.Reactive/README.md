@@ -2,7 +2,7 @@
 
 `Runic.Navigation.ReactiveUI.Reactive` connects
 [Runic.Navigation](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Navigation/README.md)
-regions to ReactiveUI 26's System.Reactive distribution (`ReactiveUI.Reactive`).
+regions to ReactiveUI 28's System.Reactive distribution (`ReactiveUI.Reactive`).
 It is the counterpart of
 [`Runic.Navigation.ReactiveUI`](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Navigation.ReactiveUI/README.md)
 with `System.Reactive.Unit` and `IScheduler` in place of `RxVoid` and
@@ -69,6 +69,6 @@ also applies here. Use `ReactiveUI.Reactive`, `System.Reactive.Linq` and
 and `Unit`/`IScheduler` instead of `RxVoid`/`ISequencer`. Both flavors compose over
 the same core engine and work independently of the WPF or web presentation choice.
 
-The package targets ReactiveUI.Reactive 26.0.1 and brings System.Reactive 7.0.0
+The package targets ReactiveUI.Reactive 28.1.0 and brings System.Reactive 7.0.0
 transitively. Its category is `Runic.Navigation.ReactiveUI.Reactive`, with events
 1044-1049 reserved.

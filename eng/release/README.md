@@ -783,9 +783,9 @@ Third-party packages:
 
   | Package | Range | Exposed by |
   | --- | --- | --- |
-  | `ReactiveUI`, `ReactiveUI.Core`, `ReactiveUI.Reactive` | `[26.0.1, 27)` | The `*.ReactiveUI*` packages |
-  | `ReactiveUI.Binding`, `ReactiveUI.Binding.Reactive` | `[9.1.0, 10)` | The `*.ReactiveUI*` packages |
-  | `ReactiveUI.Primitives`, `ReactiveUI.Primitives.Reactive`, `ReactiveUI.Disposables` | `[9.0.0, 10)` | The `*.ReactiveUI*` packages |
+  | `ReactiveUI`, `ReactiveUI.Core`, `ReactiveUI.Reactive` | `[28.1.0, 29)` | The `*.ReactiveUI*` packages |
+  | `ReactiveUI.Binding`, `ReactiveUI.Binding.Reactive` | `[12.2.0, 13)` | The `*.ReactiveUI*` packages |
+  | `ReactiveUI.Primitives`, `ReactiveUI.Primitives.Reactive`, `ReactiveUI.Disposables` | `[10.4.1, 11)` | The `*.ReactiveUI*` packages |
   | `System.Reactive` | `[7.0.0, 8)` | The `*.ReactiveUI.Reactive` packages |
   | `CsWebUi` (`WebUiWindow`) | `[2.5.0-beta.4.11, 3)` | `Runic.Application.Views.CsWebUi` (preview) |
   | `Microsoft.Extensions.TimeProvider.Testing` (`FakeTimeProvider`) | `[10.11.1, 11)` | `Runic.Application.Testing` |

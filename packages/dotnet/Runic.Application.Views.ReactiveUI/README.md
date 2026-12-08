@@ -1,6 +1,6 @@
 # ReactiveUI integration for Runic Views
 
-`Runic.Application.Views.ReactiveUI` is the default ReactiveUI 26 adapter for Runic
+`Runic.Application.Views.ReactiveUI` is the default ReactiveUI 28 adapter for Runic
 Views. It references ReactiveUI's `ReactiveUI.Primitives` flavor and has no
 CommunityToolkit dependency. It provides:
 
@@ -33,7 +33,7 @@ default (`dotnet new runic-app`; `--view-models toolkit` selects CommunityToolki
 
 ## Primitives, not System.Reactive
 
-ReactiveUI 26 has two flavours. This package targets the default one, built on
+ReactiveUI 28 has two flavours. This package targets the default one, built on
 `ReactiveUI.Primitives`. If you know ReactiveUI from System.Reactive:
 
 - `RxVoid` replaces `System.Reactive.Unit`: a command without input or output is
@@ -50,19 +50,46 @@ ReactiveUI 26 has two flavours. This package targets the default one, built on
 Both await styles resume on the model context when they start in a turn. For
 System.Reactive, use [`Runic.Application.Views.ReactiveUI.Reactive`](#systemreactive-flavor).
 
-## ReactiveUI 26
+## ReactiveUI 28
 
-This package targets ReactiveUI **26.0.1**, Binding **9.1.0**, Primitives
-**9.0.0**, and SourceGenerators **4.2.0**. ReactiveUI 26 and Binding 9 keep the
-25/8.x public API; they are majors because their .NET 11 assemblies no longer
-use runtime-async, so they also work on Mono. Runic's adapter API and generated
-contracts are unchanged; rebuild the app against the 26 packages.
+This package targets ReactiveUI **28.1.0** (`[28.1.0, 29)`), Binding **12.2.0**,
+Primitives and Disposables **10.4.1**, SourceGenerators **7.2.0** and Splat
+**22.1.1**. Primitives 10.4.1 is the floor: 10.4.0 has a scheduler race
+([reactiveui/Primitives#285](https://github.com/reactiveui/Primitives/pull/285)).
+Runic's adapter API and generated contracts are unchanged; move the app's own
+ReactiveUI references to the same majors and rebuild it (since 0.25; 0.24 used
+ReactiveUI 26). What changed on the way from ReactiveUI 26:
 
-Primitives 9 changes `SubscribeSafe`: a single lambda is now the `onNext`
-handler. Rename error-only calls, such as `source.SubscribeSafe(ex => Log(ex))`,
-to `SubscribeSafeErrors`. Binding 9 also makes `BindCommandUnsafe` and
-`BindInteractionUnsafe` dispose the binding they replace when the control chain
-changes.
+- **Targets.** ReactiveUI 27, Binding 10, Primitives 10 and Splat 22 target
+  .NET 10 and .NET 11 and drop .NET 8, .NET 9 and .NET Framework 4.6.2, which
+  Runic never targeted.
+- **Implicit usings** (ReactiveUI 27). ReactiveUI's global usings follow the
+  project's `ImplicitUsings`: a project that doesn't enable them writes
+  `using ReactiveUI;` and the binding namespaces it uses.
+- **Reflection-based APIs moved to `.Unsafe` packages** (ReactiveUI 28):
+  `ViewModelViewHostUnsafe`, `RoutedViewHostUnsafe` and the other `…Unsafe`
+  hosts, `RegisterViewsForViewModels(assembly)` and `WithViewsFromAssembly`,
+  `AutoPersist` without metadata, `ReactiveProperty<T>.AddValidation(() => …)`
+  and the untyped `ISuspensionHost` members. Reference `ReactiveUI.Unsafe` (or the
+  platform's `.Unsafe` package, such as `ReactiveUI.Wpf.Unsafe`), or use the
+  generated alternatives of SourceGenerators 7: `[RegisterView]` with
+  `RegisterGeneratedViews()`, `[AutoPersist]` and `[ReactiveValidation]`. Runic
+  uses none of them, and `ViewModelViewHost` and `RoutedViewHost` stay.
+- **Property paths are delegates** (Binding 11). `WhenAnyValue`, `WhenChanged`,
+  `Bind`, `OneWayBind`, `BindCommand`, `BindInteraction`, `InvokeCommand` and the
+  other binding methods take `Func<TSource, TValue>` paths. Inline lambdas
+  compile as before; an `Expression<Func<…>>` held in a variable goes to the
+  method's `…Unsafe` overload. The analyzer error RXUIBIND022 reports a selector
+  that is not a property path.
+- **Generator and runtime together** (Binding 12, SourceGenerators 7). Generated
+  bindings call Binding 12's runtime helpers, so an explicit
+  `ReactiveUI.SourceGenerators` reference moves to 7.2.0 with it.
+
+From ReactiveUI 25 or earlier, Primitives 9 also changed `SubscribeSafe`: a
+single lambda is the `onNext` handler, so error-only calls, such as
+`source.SubscribeSafe(ex => Log(ex))`, become `SubscribeSafeErrors`. Binding 9
+makes `BindCommandUnsafe` and `BindInteractionUnsafe` dispose the binding they
+replace when the control chain changes.
 
 When moving from ReactiveUI 24, note that ReactiveUI 25 moved `IViewFor<T>` and
 `IViewLocator` to `ReactiveUI.Binding`, so upgrade the Runic adapter, app, and
@@ -71,7 +98,7 @@ generated web client together. An adapter binary compiled against ReactiveUI
 override compiles.
 
 ReactiveUI now includes shared source generators. Remove old explicit generator
-pins or update them to 4.2.0 or later. The SDK centrally pins 4.2.0; the same
+pins or update them to 7.2.0. The SDK centrally pins 7.2.0; the same
 generator package supports the System.Reactive flavor, so there is no separate
 `ReactiveUI.Reactive.SourceGenerators` package.
 

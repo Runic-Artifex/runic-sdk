@@ -400,7 +400,7 @@ and the component build target.
 | Path | Purpose |
 | --- | --- |
 <!--#if (viewModels == "reactiveui") -->
-| `WorkspaceViewModel.cs` | ReactiveUI 26 ViewModels (the Primitives flavour): the workspace, its Welcome page, and a Counter. Their commands need no scheduler: they run on the Window's model context. |
+| `WorkspaceViewModel.cs` | ReactiveUI 28 ViewModels (the Primitives flavour): the workspace, its Welcome page, and a Counter. Their commands need no scheduler: they run on the Window's model context. |
 <!--#else -->
 | `WorkspaceViewModel.cs` | CommunityToolkit.Mvvm ViewModels: the workspace, its Welcome page, and a Counter. |
 <!--#endif -->
@@ -617,9 +617,9 @@ at a time and in order. Only code that leaves the context, after
 [threading rule](https://github.com/Runic-Artifex/runic-sdk/blob/v__RUNIC_NUGET_VERSION__/packages/dotnet/Runic.Application.Views/README.md#threading-state-after-await).
 <!--#if (viewModels == "reactiveui") -->
 
-## ReactiveUI 26 Primitives
+## ReactiveUI 28 Primitives
 
-This project uses ReactiveUI 26 in its default flavour, which is built on
+This project uses ReactiveUI 28 in its default flavour, which is built on
 `ReactiveUI.Primitives`, not on System.Reactive. If you know ReactiveUI from
 System.Reactive:
 

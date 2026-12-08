@@ -5,7 +5,7 @@
     <RunicApplicationShippingProject>true</RunicApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>Runic.Application.Views.ReactiveUI</PackageId>
-    <Description>ReactiveUI 26 (Primitives flavor) model-context scheduling, routing, view location, and activation for Runic Views.</Description>
+    <Description>ReactiveUI 28 (Primitives flavor) model-context scheduling, routing, view location, and activation for Runic Views.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>
