@@ -51,12 +51,11 @@
     <PackageVersion Include="ReactiveUI.Primitives.Reactive" Version="[10.4.1, 11)" />
     <PackageVersion Include="System.Reactive" Version="[7.0.0, 8)" />
     <!-- Test-only: the Bridge's ValidationContext reader (#478) against both flavors of the RunicArtifex
-         ReactiveUI.Validation fork. No shipped package references them. -->
-    <!-- PLACEHOLDER (deps/reactiveui-28): the fork's major on ReactiveUI 28 is unreleased; its version is set at release.
-         10.0.0-placeholder.rxui28 is a local pack of its sync/upstream-2026-12-rxui28 branch, never on nuget.org.
-         Replace it with the released version before this branch is pushed. -->
-    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation" Version="10.0.0-placeholder.rxui28" />
-    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation.Reactive" Version="10.0.0-placeholder.rxui28" />
+         ReactiveUI.Validation fork. No shipped package references them. 10.0.0 is built on ReactiveUI 28.1.0; its
+         generator predicts the members of ReactiveUI.SourceGenerators 7.2.0 and ReactiveUI.Binding 12.2.0 only and
+         reports RUVG009 for other resolved versions (the ReactiveUI 25 AOT fixture's AotGeneratedRulesViewModel). -->
+    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation" Version="10.0.0" />
+    <PackageVersion Include="RunicArtifex.ReactiveUI.Validation.Reactive" Version="10.0.0" />
     <!-- Runic.Application.Views.Translations, the optional en/de catalog of Runic's own text (D055.3), is the only
          shipped package that references Runic Translations; the core packages recognize TranslationReference by name.
          Plain versions: packing it, Runic.Translations.Build stamps the Runic.Translations dependency to the minor it is

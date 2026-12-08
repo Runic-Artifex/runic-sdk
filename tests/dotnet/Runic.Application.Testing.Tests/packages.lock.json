@@ -57,9 +57,9 @@
       },
       "RunicArtifex.ReactiveUI.Validation": {
         "type": "Direct",
-        "requested": "[10.0.0-placeholder.rxui28, )",
-        "resolved": "10.0.0-placeholder.rxui28",
-        "contentHash": "cSI3xiVuZFRXT3byMdqa6LlpPnwpH3tgl82exTDkZ5iZU4ri8tmEwqCA8E8mU0v6y+AgL0XjfbIbNUiq9WAP9w==",
+        "requested": "[10.0.0, )",
+        "resolved": "10.0.0",
+        "contentHash": "Ogjdxjz5271G0koaN+7curjZksOKQ+TprT0Y6D/H0MG302WvYgdM0jixpdZWFWI5nY4ae5jSlwyP47ZQ1OcKmQ==",
         "dependencies": {
           "ReactiveUI": "28.1.0",
           "ReactiveUI.Primitives": "10.4.1",
@@ -146,7 +146,7 @@
       "RunicArtifex.DynamicData": {
         "type": "Transitive",
         "resolved": "11.0.0",
-        "contentHash": "bsK9mMi121o0lJ81EfM6TD8roohMMks7jSflfBkR2088WsXt/98QDX2umeV/t0wRLD8Zny32akI8BH/QAhMW8Q==",
+        "contentHash": "oakvPc53bkS3CiHrm6sTFb6cQJq9i+7XFG3n3sPjayRa7wJW9KxJYAvECVIwOSQitmjRzWXYIMvMT+mLjx21zA==",
         "dependencies": {
           "ReactiveUI.Primitives": "10.4.1"
         }

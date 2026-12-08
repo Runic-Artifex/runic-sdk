@@ -84,6 +84,12 @@ ReactiveUI 26). What changed on the way from ReactiveUI 26:
 - **Generator and runtime together** (Binding 12, SourceGenerators 7). Generated
   bindings call Binding 12's runtime helpers, so an explicit
   `ReactiveUI.SourceGenerators` reference moves to 7.2.0 with it.
+- **RunicArtifex.ReactiveUI.Validation 10.0.0** is built on ReactiveUI 28.1.0.
+  Its generator predicts the members of ReactiveUI.SourceGenerators 7.2.0 and
+  ReactiveUI.Binding 12.2.0, which this package resolves, and fails a validation
+  call on such a member with `RUVG009` when another version is resolved. Keep
+  both at those versions while you use it, also if a later ReactiveUI 28 release
+  brings newer ones.
 
 From ReactiveUI 25 or earlier, Primitives 9 also changed `SubscribeSafe`: a
 single lambda is the `onNext` handler, so error-only calls, such as

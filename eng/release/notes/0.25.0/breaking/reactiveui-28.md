@@ -11,8 +11,15 @@
     28.1.0 or a later 28.x, an explicit `ReactiveUI.Binding` to 12.2.0, `ReactiveUI.Primitives` and
     `ReactiveUI.Disposables` to 10.4.1, `ReactiveUI.SourceGenerators` to 7.2.0 (its generated bindings call Binding 12's
     runtime helpers) and Splat to 22.1.1. A restore with an older one fails, since the adapters' ranges exclude it. The
-    RunicArtifex forks move too: `RunicArtifex.DynamicData` to 11.0.0 and `RunicArtifex.ReactiveUI.Validation` to its
-    ReactiveUI 28 major, 10.0.0-placeholder.rxui28.
+    RunicArtifex forks move too: `RunicArtifex.DynamicData` to 11.0.0 and `RunicArtifex.ReactiveUI.Validation` to
+    10.0.0.
+  - With `RunicArtifex.ReactiveUI.Validation` 10.0.0, a validation call on a member that ReactiveUI.SourceGenerators or
+    ReactiveUI.Binding generates, such as a `[Reactive]` field's property, needs exactly ReactiveUI.SourceGenerators
+    7.2.0 and ReactiveUI.Binding 12.2.0, the versions ReactiveUI 28.1.0 brings; with others the build fails with
+    `RUVG009`. Runic's adapters resolve exactly these (they require SourceGenerators 7.2.0 or later and Binding
+    `[12.2.0, 13)`, and NuGet takes the lowest), so only an application that raises either itself, directly or through
+    a later ReactiveUI 28 release, meets it. It then keeps them on 7.2.0 and 12.2.0 until a Validation release
+    supports the newer ones, or declares those members itself.
   - A project that doesn't enable `ImplicitUsings` writes `using ReactiveUI;` and the binding namespaces it uses:
     since ReactiveUI 27, its global usings follow the project's setting.
   - ReactiveUI 28 moves its reflection-based APIs into `ReactiveUI.Unsafe` and the platforms' `.Unsafe` packages (such
