@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { assertAuthority, assertDownloadedTree } from './prepare-footprint.mjs';
 const revision='a'.repeat(40);
-function authority(){return {run:{id:42,repository:{id:7,full_name:'Runic-Artifex/runic-sdk'},head_repository:{full_name:'Runic-Artifex/runic-sdk'},path:'.github/workflows/ci.yml',event:'push',head_branch:'main',head_sha:revision,conclusion:'success',status:'completed'},artifact:{expired:false,digest:'sha256:'+'b'.repeat(64),workflow_run:{id:42,head_sha:revision,repository_id:7,head_repository_id:7}}};}
+function authority(){return {run:{id:42,repository:{id:7,full_name:'Runic-Artifex/sdk'},head_repository:{full_name:'Runic-Artifex/sdk'},path:'.github/workflows/ci.yml',event:'push',head_branch:'main',head_sha:revision,conclusion:'success',status:'completed'},artifact:{expired:false,digest:'sha256:'+'b'.repeat(64),workflow_run:{id:42,head_sha:revision,repository_id:7,head_repository_id:7}}};}
 test('candidate requires expected repository, push workflow, branch and current frozen head',()=>{
  for(const change of [x=>x.run.repository.full_name='fork/runic-sdk',x=>x.run.head_repository.full_name='fork/runic-sdk',x=>x.run.path='.github/workflows/other.yml',x=>x.run.event='pull_request',x=>x.run.head_branch='feature',x=>x.run.conclusion='failure',x=>x.artifact.workflow_run.id=43,x=>x.artifact.workflow_run.head_repository_id=8]){
   const value=authority();change(value);assert.throws(()=>assertAuthority(value.run,value.artifact,revision,revision));

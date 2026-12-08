@@ -177,7 +177,7 @@ test('the report groups recorded failures by signature across runs, jobs and leg
   const source = recorded();
   const data = await collect(source, { since });
   // Only reads: the run list, failed or rerun runs' jobs (every attempt), failed jobs' logs (not verify's) and issues.
-  assert.ok(source.requests.every(request => /^(log \d+|repos\/Runic-Artifex\/runic-sdk\/(actions\/|issues\?))/.test(request)), source.requests.join('\n'));
+  assert.ok(source.requests.every(request => /^(log \d+|repos\/Runic-Artifex\/sdk\/(actions\/|issues\?))/.test(request)), source.requests.join('\n'));
   assert.equal(data.runs, 8, 'the passed first attempt and the cancelled run are not read');
   assert.equal(data.cancelled, 1);
   assert.ok(!data.failures.some(failure => failure.job === 'verify'));

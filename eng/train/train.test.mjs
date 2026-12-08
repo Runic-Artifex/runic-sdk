@@ -84,13 +84,13 @@ test('key coverage reads text-keys.json or the Markdown table and the packed Ger
 
 const pkg = (id, version, dependencies = []) => ({ id, version, nuspec: { id, version, dependencies: dependencies.map(([dep, range]) => ({ id: dep, range, framework: 'net10.0' })) } });
 const published = {
-  cli: { repo: 'cli', repository: 'Runic-Artifex/runic-cli-sdk', version: '0.11.0', packages: [pkg('Runic.CommandLine', '0.11.0'), pkg('Runic.CommandLine.Spectre', '0.11.0', [['Runic.CommandLine', '[0.11.0]']])] },
-  translations: { repo: 'translations', repository: 'Runic-Artifex/runic-translations-sdk', version: '0.9.1', packages: [
+  cli: { repo: 'cli', repository: 'Runic-Artifex/command-line', version: '0.11.0', packages: [pkg('Runic.CommandLine', '0.11.0'), pkg('Runic.CommandLine.Spectre', '0.11.0', [['Runic.CommandLine', '[0.11.0]']])] },
+  translations: { repo: 'translations', repository: 'Runic-Artifex/translations', version: '0.9.1', packages: [
     pkg('Runic.Translations', '0.9.1'),
     pkg('Runic.Translations.CommandLine', '0.9.1', [['Runic.CommandLine', '[0.9.1, 0.10.0)'], ['Runic.Translations', '[0.9.1, 0.10.0-0.0)']]),
     pkg('Runic.Translations.Hosting', '0.9.1', [['Runic.Translations', '0.9.1']]),
     pkg('Runic.Translations.Build', '0.9.1', [['Runic.Translations', '0.9.1']])] },
-  sdk: { repo: 'sdk', repository: 'Runic-Artifex/runic-sdk', version: '0.17.1', packages: [
+  sdk: { repo: 'sdk', repository: 'Runic-Artifex/sdk', version: '0.17.1', packages: [
     pkg('Runic.Application.Views', '0.17.1'), pkg('Runic.Application.Views.CsWebUi', '0.17.1-preview.1', [['CsWebUi', '[2.5.0-beta.4.9, 3.0.0)']]),
     pkg('Runic.Application.Views.Translations', '0.17.1', [['Runic.Translations', '[0.9.1, 0.10.0-0.0)'], ['Runic.Translations.Hosting', '0.9.1'], ['Runic.Application.Views', '[0.17.1]']])] },
 };
@@ -295,7 +295,7 @@ test('without a run at or after the commit the error names the commit and every 
     artifacts: { 50: false },
   });
   const error = await selectRunAtOrAfter(repo, pinned, { fetchImpl }).catch(caught => caught);
-  expect(error.message).toContain(`Runic-Artifex/runic-sdk has no successful ci.yml run on main (or merge queue run of a commit on main) at or after ${pinned}`);
+  expect(error.message).toContain(`Runic-Artifex/sdk has no successful ci.yml run on main (or merge queue run of a commit on main) at or after ${pinned}`);
   expect(error.message).toContain('60 (b20000000, push, queued): not a success');
   expect(error.message).toContain('50 (b20000000, push, completed/success): no unexpired runic-sdk-50 artifact');
   expect(error.message).toContain('10 (c30000000, push, completed/success): behind a10000000, not at or after it');
@@ -331,7 +331,7 @@ test('a Command Line or Translations input takes only a full run: marked, or eve
   const error = await selectRunAtOrAfter(partial.repo, pinned, { fetchImpl: partial.fetchImpl }).catch(caught => caught);
   expect(error.message).toContain('30 (a10000000, push, completed/success): not a full run (no ci-full-run artifact; managed-macos skipped, native-aot-macos skipped)');
   expect(error.message).toContain('Only a full run counts for Command Line');
-  expect(error.message).toContain('gh workflow run ci.yml -R Runic-Artifex/runic-cli-sdk --ref main');
+  expect(error.message).toContain('gh workflow run ci.yml -R Runic-Artifex/command-line --ref main');
   // runic-sdk's own runs are not checked.
   const sdk = fakeGitHub({ ahead: {}, runs: [{ id: 20, head_sha: pinned, status: 'completed', conclusion: 'success' }] });
   expect((await selectRunAtOrAfter(sdk.repo, pinned, { fetchImpl: sdk.fetchImpl })).id).toBe(20);
@@ -367,10 +367,10 @@ test('a passed merge queue run of a commit on main counts as its main run', asyn
 });
 
 test('an upstream candidate must be the commit, or the same bytes, that runic-sdk\'s train feed served', () => {
-  const feed = { upstreams: { translations: { repository: 'Runic-Artifex/runic-translations-sdk', version: '0.14.0', run: { id: 7, headSha: sha('a1') },
+  const feed = { upstreams: { translations: { repository: 'Runic-Artifex/translations', version: '0.14.0', run: { id: 7, headSha: sha('a1') },
     packages: [{ id: 'Runic.Translations', version: '0.14.0', sha256: 'n1' }],
     npm: [{ name: '@runic-artifex/vite-plugin-runic-translations', version: '0.14.0', sha256: 'p1' }] } } };
-  const candidate = (headSha, nuget = 'n1', npm = 'p1') => ({ translations: { repository: 'Runic-Artifex/runic-translations-sdk', version: '0.14.0', run: { id: 9, headSha },
+  const candidate = (headSha, nuget = 'n1', npm = 'p1') => ({ translations: { repository: 'Runic-Artifex/translations', version: '0.14.0', run: { id: 9, headSha },
     packages: [{ id: 'Runic.Translations', version: '0.14.0', sha256: nuget }],
     npm: [{ name: '@runic-artifex/vite-plugin-runic-translations', version: '0.14.0', sha256: npm }] } });
   expect(upstreamMovement(feed, candidate(sha('a1')))).toMatchObject({ problems: [] });
@@ -378,7 +378,7 @@ test('an upstream candidate must be the commit, or the same bytes, that runic-sd
   // Main moved by a commit that changed no package (reproducible archives, H1).
   expect(upstreamMovement(feed, candidate(sha('b2'))).checked[0]).toContain('every package is byte-identical');
   const moved = upstreamMovement(feed, candidate(sha('b2'), 'n1', 'p2'));
-  expect(moved.problems[0]).toContain('Runic-Artifex/runic-translations-sdk main moved since runic-sdk\'s train candidate used it');
+  expect(moved.problems[0]).toContain('Runic-Artifex/translations main moved since runic-sdk\'s train candidate used it');
   expect(moved.problems[0]).toContain('npm:@runic-artifex/vite-plugin-runic-translations@0.14.0');
   // No train feed, another version, or a published input: nothing to compare.
   expect(upstreamMovement(null, candidate(sha('b2')))).toEqual({ checked: [], problems: [] });

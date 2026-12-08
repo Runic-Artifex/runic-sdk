@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { artifactHashes } from './run.mjs';
-const repository='Runic-Artifex/runic-sdk';
+const repository='Runic-Artifex/sdk';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function assertAuthority(run, artifact, revision, mainRevision, historical=false) {
   assert.equal(run.repository?.full_name,repository);assert.equal(run.head_repository?.full_name,repository);

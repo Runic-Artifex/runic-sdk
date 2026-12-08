@@ -9,7 +9,11 @@ import { inspect } from './metadata.mjs';
 const workspaceAuthority = JSON.parse(readFileSync(new URL('../workspace.json', import.meta.url), 'utf8'));
 // The release-train version. A package may ship on its own version (eng/version.mjs packageVersion).
 export const VERSION = workspaceAuthority.version;
-export const REPOSITORY = 'Runic-Artifex/runic-sdk';
+// The repository the workflows run in: the GitHub API, gh and the release inventory use it.
+export const REPOSITORY = 'Runic-Artifex/sdk';
+// The packages' repository URLs and the README links that packing stamps keep the name from before the repository
+// rename until the rename commits (rename plan §6.5, R1); a package may name either repository.
+export const PACKAGE_REPOSITORY = 'Runic-Artifex/runic-sdk';
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 export const json = path => JSON.parse(readFileSync(path, 'utf8'));
 export function authority(workspace) {
@@ -50,7 +54,7 @@ export function scan(directory, inventory, source, { npmSource = assertNpmSource
       assert(inventory.some(p => p.registry === registry && p.name === metadata.name), `Unexpected package ${metadata.name}`);
       assert.equal(metadata.version, expected(metadata.name), `Mixed version ${metadata.name}`);
       const repository = metadata.repository.replace(/^git\+/, '').replace(/\.git$/, '').replace(/\/$/, '');
-      assert.equal(repository, `https://github.com/${REPOSITORY}`, `Obsolete repository ${metadata.name}`);
+      assert([REPOSITORY, PACKAGE_REPOSITORY].some(name => repository === `https://github.com/${name}`), `Obsolete repository ${metadata.name}`);
       if (registry === 'npm') npmSource(metadata.name, metadata.source, source);
       else assert.equal(metadata.source, source, `Missing/stale source revision ${metadata.name}`);
       for (const [name, range] of Object.entries(metadata.dependencies)) {

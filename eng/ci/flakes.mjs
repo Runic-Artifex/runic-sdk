@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import { parseRetries } from "./retried-tests.mjs";
 
-export const defaultRepository = "Runic-Artifex/runic-sdk";
+export const defaultRepository = "Runic-Artifex/sdk";
 // Aggregate jobs that fail because another one did; they name no failure of their own.
 const aggregateJobs = new Set(["verify"]);
 

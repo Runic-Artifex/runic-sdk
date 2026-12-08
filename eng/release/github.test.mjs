@@ -102,14 +102,14 @@ test('only a missing tag or release (404) counts as absent; other lookup errors 
   }, extra);
   fixture('new', (result, output, calls) => {
     const lookup = calls.find(args => args[0] === 'api');
-    expect(lookup[1]).toBe(`repos/Runic-Artifex/runic-sdk/git/ref/tags/v${VERSION}`);
+    expect(lookup[1]).toBe(`repos/Runic-Artifex/sdk/git/ref/tags/v${VERSION}`);
   }, ['--dry-run']);
 });
 
 test('an annotated tag is followed to its commit', () => fixture('annotated', (result, output, calls) => {
   expect(result.status).toBe(0);
   expect(calls.filter(args => args[0] === 'api').map(args => args[1])).toEqual(
-    [`repos/Runic-Artifex/runic-sdk/git/ref/tags/v${VERSION}`, `repos/Runic-Artifex/runic-sdk/git/tags/${'e'.repeat(40)}`]);
+    [`repos/Runic-Artifex/sdk/git/ref/tags/v${VERSION}`, `repos/Runic-Artifex/sdk/git/tags/${'e'.repeat(40)}`]);
 }, ['--dry-run']));
 
 test('GitHub marks 0.y.z and every prerelease version as a prerelease, and a stable version from 1.0.0 as a release', () => {

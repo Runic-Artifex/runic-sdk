@@ -18,7 +18,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   preflight:
-    if: github.repository == 'Runic-Artifex/runic-sdk' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Runic-Artifex/sdk' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:

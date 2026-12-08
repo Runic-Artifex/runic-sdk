@@ -32,7 +32,7 @@ env:
   FEED_EXIT_BRANCH: train-bot/feed-exit
 jobs:
   exit:
-    if: github.repository == 'Runic-Artifex/runic-sdk' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Runic-Artifex/sdk' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     # Up to 90 minutes of indexing, the restores, and up to 60 minutes for room under the macOS cap.
     timeout-minutes: 180
@@ -195,7 +195,7 @@ jobs:
           client-id: ${{ vars.TRAIN_APP_CLIENT_ID }}
           private-key: ${{ secrets.TRAIN_APP_PRIVATE_KEY }}
           owner: Runic-Artifex
-          repositories: runic-sdk
+          repositories: sdk
           permission-contents: ${{ inputs.dry-run && 'read' || 'write' }}
           permission-pull-requests: ${{ inputs.dry-run && 'read' || 'write' }}
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
