@@ -1369,8 +1369,16 @@ internal sealed partial class CodegenDiagnosticsTests
         string temporaryRoot, string name, string source, params string[] options)
         => await RunGeneratorFixtureAsync(generator, temporaryRoot, name, source, null, options).ConfigureAwait(false);
 
-    private static async Task<(int ExitCode, string Output, string Directory)> RunGeneratorFixtureAsync(string generator,
+    private static Task<(int ExitCode, string Output, string Directory)> RunGeneratorFixtureAsync(string generator,
         string temporaryRoot, string name, string source, IEnumerable<MetadataReference>? additionalReferences,
+        params string[] options)
+        => RunGeneratorFixtureOnRuntimeAsync(null, generator, temporaryRoot, name, source, additionalReferences, options);
+
+    // A fixture application of the .NET version of the Microsoft.NETCore.App directory `netCoreApp`, when given: it is
+    // compiled against that framework instead of this process's runtime, and the generator runs on it, as the build
+    // runs the generator on the application's runtime (#1457).
+    private static async Task<(int ExitCode, string Output, string Directory)> RunGeneratorFixtureOnRuntimeAsync(string? netCoreApp,
+        string generator, string temporaryRoot, string name, string source, IEnumerable<MetadataReference>? additionalReferences,
         params string[] options)
     {
         var directory = Path.Combine(temporaryRoot, name);
@@ -1380,7 +1388,7 @@ internal sealed partial class CodegenDiagnosticsTests
         // does, so diagnostics can report source locations.
         var sourcePath = Path.Combine(directory, "Fixture.cs");
         File.WriteAllText(sourcePath, source);
-        var compilation = Compile(name, source, sourcePath, additionalReferences);
+        var compilation = Compile(name, source, sourcePath, additionalReferences, netCoreApp);
         Microsoft.CodeAnalysis.Emit.EmitResult emitted;
         using (var image = File.Create(assembly))
         using (var symbols = File.Create(Path.ChangeExtension(assembly, ".pdb")))
@@ -1396,34 +1404,60 @@ internal sealed partial class CodegenDiagnosticsTests
             if (reference.FilePath is { } path && (Path.GetDirectoryName(path) == Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory)
                     || additionalReferences?.OfType<PortableExecutableReference>().Any(additional => additional.FilePath == path) == true))
                 File.Copy(path, Path.Combine(directory, Path.GetFileName(path)), overwrite: true);
-        var (exitCode, text) = await RunProcessAsync(generator, assembly, directory, options).ConfigureAwait(false);
+        // dotnet exec --fx-version: the generator on exactly that installed runtime.
+        string[] host = netCoreApp is null ? [] : ["exec", "--fx-version", Path.GetFileName(netCoreApp)];
+        var (exitCode, text) = await RunGeneratorProcessAsync(host, generator, assembly, directory, options).ConfigureAwait(false);
         return (exitCode, text, directory);
     }
 
+    // `netCoreApp`: compile against that Microsoft.NETCore.App directory's assemblies instead of this process's runtime.
     private static CSharpCompilation Compile(string name, string source, string path = "",
-        IEnumerable<MetadataReference>? additionalReferences = null)
+        IEnumerable<MetadataReference>? additionalReferences = null, string? netCoreApp = null)
     {
-        var references = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
-            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
-            .Select(reference => MetadataReference.CreateFromFile(reference)).Concat(additionalReferences ?? []);
+        IEnumerable<string> assemblies = ((string)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES")!)
+            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries);
+        if (netCoreApp is not null)
+        {
+            // This runtime's directories: the list may name it under two paths, one through a symbolic link (in the Nix
+            // toolchain, System.Private.CoreLib is in both).
+            var runtime = assemblies.Where(assembly => Path.GetFileName(assembly) == "System.Private.CoreLib.dll")
+                .Select(Path.GetDirectoryName).ToHashSet();
+            assemblies = assemblies.Where(assembly => !runtime.Contains(Path.GetDirectoryName(assembly)))
+                .Concat(Directory.EnumerateFiles(netCoreApp, "*.dll").Where(IsManagedAssembly));
+        }
+        var references = assemblies.Select(reference => MetadataReference.CreateFromFile(reference)).Concat(additionalReferences ?? []);
         return CSharpCompilation.Create($"Fixture{name}",
             [CSharpSyntaxTree.ParseText(source, new CSharpParseOptions(LanguageVersion.Latest), path, System.Text.Encoding.UTF8)], references,
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable,
                 optimizationLevel: OptimizationLevel.Debug));
     }
 
-    private static async Task<(int ExitCode, string Output)> RunProcessAsync(string generator, string assembly,
+    // A shared framework directory also holds native libraries (coreclr.dll on Windows), which are no references.
+    private static bool IsManagedAssembly(string path)
+    {
+        using var stream = File.OpenRead(path);
+        using var reader = new System.Reflection.PortableExecutable.PEReader(stream);
+        return reader.HasMetadata;
+    }
+
+    private static Task<(int ExitCode, string Output)> RunProcessAsync(string generator, string assembly,
         string directory, params string[] options)
+        => RunGeneratorProcessAsync([], generator, assembly, directory, options);
+
+    // `host`: dotnet host arguments before the generator.
+    private static async Task<(int ExitCode, string Output)> RunGeneratorProcessAsync(IReadOnlyList<string> host, string generator,
+        string assembly, string directory, params string[] options)
     {
         using var process = new Process
         {
             StartInfo = new ProcessStartInfo("dotnet")
             {
                 RedirectStandardOutput = true, RedirectStandardError = true, UseShellExecute = false,
-                ArgumentList = { generator, "--generate", assembly, Path.Combine(directory, "cs") },
             },
         };
-        foreach (var option in options) process.StartInfo.ArgumentList.Add(option);
+        foreach (var argument in host) process.StartInfo.ArgumentList.Add(argument);
+        foreach (var argument in (string[])[generator, "--generate", assembly, Path.Combine(directory, "cs"), .. options])
+            process.StartInfo.ArgumentList.Add(argument);
         process.StartInfo.Environment["RUNIC_BRIDGE_CODEGEN_CACHE"] = "0";
         process.Start();
         var output = process.StandardOutput.ReadToEndAsync();
