@@ -3,10 +3,11 @@
   import { useLatestOperation, useOperation, type LatestOperationHandle, type OperationHandle } from "@runic-artifex/svelte";
   import type { OperationsClient } from "./generated/operations";
 
-  let { client, ready } = $props<{
+  // Svelte 5.60's types no longer take $props' type argument; the destructured props carry the type.
+  let { client, ready }: {
     client: OperationsClient;
     ready: (handles: { operation: OperationHandle<[], string>; latest: LatestOperationHandle<string> }) => void;
-  }>();
+  } = $props();
   const operation = useOperation(() => client.startLong());
   const latest = useLatestOperation<string>();
   onMount(() => { ready({ operation, latest }); });
