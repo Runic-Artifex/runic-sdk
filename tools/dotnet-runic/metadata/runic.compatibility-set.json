@@ -268,7 +268,7 @@
   "train": [
     {
       "name": "Command Line",
-      "repository": "Runic-Artifex/runic-cli-sdk",
+      "repository": "Runic-Artifex/command-line",
       "version": "0.15.0",
       "nuget": [
         "Runic.CommandLine",
@@ -278,7 +278,7 @@
     },
     {
       "name": "Translations",
-      "repository": "Runic-Artifex/runic-translations-sdk",
+      "repository": "Runic-Artifex/translations",
       "version": "0.16.0",
       "nuget": [
         "Runic.Translations",
