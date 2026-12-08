@@ -215,60 +215,75 @@ internal sealed partial class CodegenDiagnosticsTests
         }
     }
 
+    // #270 for each .NET version that applications target (D088.1): the fixture is compiled against that version's
+    // shared frameworks, and the generator runs on that version's runtime, as the build runs it for such an application
+    // (#1457). BackgroundService's assembly, Microsoft.Extensions.Hosting.Abstractions, is in Microsoft.AspNetCore.App
+    // on .NET 10 and in Microsoft.NETCore.App on .NET 11 (#1494); a SignalR hub's is in Microsoft.AspNetCore.App on both.
     [Test]
-    public async Task GeneratorLoadsTheApplicationsSharedFrameworksAsync()
+    [Arguments(10)]
+    [Arguments(11)]
+    public async Task GeneratorLoadsTheApplicationsSharedFrameworksAsync(int major)
     {
-        if (SharedFramework("Microsoft.AspNetCore.App") is not { } aspNetCoreDirectory)
+        if (SharedFramework("Microsoft.NETCore.App", major) is not { } netCoreDirectory
+            || SharedFramework("Microsoft.AspNetCore.App", major, Path.GetFileName(netCoreDirectory)) is not { } aspNetCoreDirectory)
         {
-            Skip.Test("The ASP.NET Core runtime (Microsoft.AspNetCore.App) is not installed beside this .NET runtime.");
+            var missing = $"The .NET {major} runtime and its ASP.NET Core runtime (Microsoft.NETCore.App and Microsoft.AspNetCore.App {major}.x) are not both installed in DOTNET_ROOT or beside this .NET runtime.";
+            // CI installs both SDKs, with their runtimes (setup-sdk): there the case must run, not pass unchecked.
+            if (string.Equals(Environment.GetEnvironmentVariable("CI"), "true", StringComparison.OrdinalIgnoreCase))
+                throw new InvalidOperationException($"{missing} CI installs both, so the case must run there.");
+            Skip.Test(missing);
             return;
         }
         var root = FindWorkspaceRoot();
         var configuration = typeof(CodegenDiagnosticsTests).Assembly.GetCustomAttribute<AssemblyConfigurationAttribute>()?.Configuration ?? "Release";
         var generator = Path.Combine(root, "tools", "Runic.Application.Views.Codegen", "bin", configuration, "net10.0", "BridgeCodegen.dll");
-        var temporaryRoot = Path.Combine(Path.GetTempPath(), $"runic-codegen-aspnetcore-{Guid.NewGuid():N}");
+        var temporaryRoot = Path.Combine(Path.GetTempPath(), $"runic-codegen-aspnetcore-{major}-{Guid.NewGuid():N}");
         try
         {
-            // #270: a hosted service derives from BackgroundService, which an
-            // application on Microsoft.AspNetCore.App gets from that framework.
-            var hosting = Path.Combine(aspNetCoreDirectory, "Microsoft.Extensions.Hosting.Abstractions.dll");
-            var aspNetCore = new[] { MetadataReference.CreateFromImage(File.ReadAllBytes(hosting)) };
+            // An application on Microsoft.AspNetCore.App gets each assembly from whichever of its shared frameworks
+            // ships it, in framework order. Image references: the fixture directory gets no copy of them.
+            var hosting = new[] { netCoreDirectory, aspNetCoreDirectory }
+                .Select(directory => Path.Combine(directory, "Microsoft.Extensions.Hosting.Abstractions.dll")).FirstOrDefault(File.Exists);
+            Require(hosting is not null, $"Neither {netCoreDirectory} nor {aspNetCoreDirectory} has Microsoft.Extensions.Hosting.Abstractions.");
+            var hostingInNetCore = Path.GetDirectoryName(hosting) == netCoreDirectory;
+            var aspNetCore = new[] { hosting!, Path.Combine(aspNetCoreDirectory, "Microsoft.AspNetCore.SignalR.Core.dll") }
+                .Select(path => MetadataReference.CreateFromImage(File.ReadAllBytes(path))).ToArray();
             const string Hosted = """
                 public sealed class Heartbeat : Microsoft.Extensions.Hosting.BackgroundService
                 {
                     protected override System.Threading.Tasks.Task ExecuteAsync(System.Threading.CancellationToken stoppingToken) =>
                         System.Threading.Tasks.Task.CompletedTask;
                 }
+                public sealed class StatusHub : Microsoft.AspNetCore.SignalR.Hub { }
+
+                """;
+            const string View = """
                 public sealed class StatusViewModel : FixtureModel { public string Text => ""; }
                 public sealed partial class StatusView : RunicView<StatusViewModel>;
                 """;
-            // The build passes the application's shared frameworks; the type loads.
-            var (hostedExit, hostedOutput, hostedDirectory) = await RunGeneratorFixtureAsync(generator, temporaryRoot, "HostedService",
-                Preamble + Hosted, aspNetCore, "--framework", "Microsoft.NETCore.App", "--framework", "Microsoft.AspNetCore.App").ConfigureAwait(false);
+            // The build passes the application's shared frameworks; the types load.
+            var (hostedExit, hostedOutput, hostedDirectory) = await RunGeneratorFixtureOnRuntimeAsync(netCoreDirectory, generator, temporaryRoot,
+                "HostedService", Preamble + Hosted + View, aspNetCore, "--framework", "Microsoft.NETCore.App", "--framework", "Microsoft.AspNetCore.App").ConfigureAwait(false);
             Require(hostedExit == 0 && !hostedOutput.Contains("skipped", StringComparison.Ordinal)
                     && File.Exists(Path.Combine(hostedDirectory, "cs", "Fixture.StatusViewModel.Bridge.g.cs")),
-                $"An application with a BackgroundService on Microsoft.AspNetCore.App did not generate.\n{hostedOutput}");
-            // Without the framework, the hosted service is skipped, not the generation.
-            var (unresolvedExit, unresolvedOutput, unresolvedDirectory) = await RunGeneratorFixtureAsync(generator, temporaryRoot, "HostedServiceWithoutFramework",
-                Preamble + Hosted, aspNetCore).ConfigureAwait(false);
+                $"A .NET {major} application with a BackgroundService and a SignalR hub on Microsoft.AspNetCore.App did not generate.\n{hostedOutput}");
+            // Without Microsoft.AspNetCore.App, the types that need it are skipped, not the generation. On .NET 11 the
+            // hosted service is not one of them: its assembly is in Microsoft.NETCore.App, which the generator runs on.
+            string[] unloaded = hostingInNetCore ? ["Microsoft.AspNetCore.SignalR.Core"]
+                : ["Microsoft.AspNetCore.SignalR.Core", "Microsoft.Extensions.Hosting.Abstractions"];
+            var (unresolvedExit, unresolvedOutput, unresolvedDirectory) = await RunGeneratorFixtureOnRuntimeAsync(netCoreDirectory, generator, temporaryRoot,
+                "HostedServiceWithoutFramework", Preamble + Hosted + View, aspNetCore).ConfigureAwait(false);
             // It is a warning: the assembly may be missing at run time too.
             Require(unresolvedExit == 0
-                    && unresolvedOutput.Split('\n').Any(line => line.StartsWith("warning RUNICBRIDGE020: FixtureHostedServiceWithoutFramework: skipped 1 types that depend on Microsoft.Extensions.Hosting.Abstractions, which the Bridge generator could not load. None of them is a Runic View", StringComparison.Ordinal)
+                    && unresolvedOutput.Split('\n').Any(line => line.StartsWith($"warning RUNICBRIDGE020: FixtureHostedServiceWithoutFramework: skipped {unloaded.Length} types that depend on {string.Join(", ", unloaded)}, which the Bridge generator could not load. None of them is a Runic View", StringComparison.Ordinal)
                         && line.TrimEnd().EndsWith($" See {HelpLink("RUNICBRIDGE020")}", StringComparison.Ordinal))
                     && File.Exists(Path.Combine(unresolvedDirectory, "cs", "Fixture.StatusViewModel.Bridge.g.cs")),
-                $"A type that needs a framework the generator lacks failed the generation or was not reported as RUNICBRIDGE020.\n{unresolvedOutput}");
+                $"On .NET {major}, a type that needs a framework the generator lacks failed the generation or was not reported as RUNICBRIDGE020 for {string.Join(", ", unloaded)}.\n{unresolvedOutput}");
             // Optional generation without Views keeps the previous output when
             // types were skipped: they may have been the Views.
-            const string HostedOnly = """
-                public sealed class Heartbeat : Microsoft.Extensions.Hosting.BackgroundService
-                {
-                    protected override System.Threading.Tasks.Task ExecuteAsync(System.Threading.CancellationToken stoppingToken) =>
-                        System.Threading.Tasks.Task.CompletedTask;
-                }
-                """;
-            var (optionalExit, optionalOutput, optionalDirectory) = await RunGeneratorFixtureAsync(generator, temporaryRoot, "HostedServiceWithoutFramework",
-                Preamble + HostedOnly, aspNetCore, "--optional").ConfigureAwait(false);
-            Require(optionalExit != 0 && optionalOutput.Contains("error RUNICBRIDGE005: FixtureHostedServiceWithoutFramework: no Runic Window/View classes were found, but types were skipped because Microsoft.Extensions.Hosting.Abstractions could not be loaded", StringComparison.Ordinal)
+            var (optionalExit, optionalOutput, optionalDirectory) = await RunGeneratorFixtureOnRuntimeAsync(netCoreDirectory, generator, temporaryRoot,
+                "HostedServiceWithoutFramework", Preamble + Hosted, aspNetCore, "--optional").ConfigureAwait(false);
+            Require(optionalExit != 0 && optionalOutput.Contains($"error RUNICBRIDGE005: FixtureHostedServiceWithoutFramework: no Runic Window/View classes were found, but types were skipped because {string.Join(", ", unloaded)} could not be loaded", StringComparison.Ordinal)
                     && File.Exists(Path.Combine(optionalDirectory, "cs", "Fixture.StatusViewModel.Bridge.g.cs"))
                     && !File.Exists(Path.Combine(optionalDirectory, "cs", "RunicBridge.NoViews.marker")),
                 $"Optional generation removed the output of an assembly whose types were skipped.\n{optionalOutput}");
@@ -293,15 +308,28 @@ internal sealed partial class CodegenDiagnosticsTests
         return MetadataReference.CreateFromImage(image.ToArray());
     }
 
-    // The installed shared framework of this runtime's version, else its newest
-    // one, or null when it is not installed.
-    private static string? SharedFramework(string name)
+    // The installed version of a shared framework for a .NET major version, or null: its highest patch, of the minor
+    // version of `runtime` (the Microsoft.NETCore.App version the generator runs on) when given, as the generator picks
+    // it (BridgeLoading.FrameworkDirectory). A runtime patch need not have an ASP.NET Core runtime of the same patch
+    // (setup-dotnet installs the newest .NET 10 runtime, 10.0.16, beside the SDK's ASP.NET Core 10.0.15), and another
+    // major version is never used: ASP.NET Core 11 lacks assemblies that 10 has (#1494). Looked up where the dotnet that
+    // runs the generator looks: DOTNET_ROOT, which setup-dotnet and the Nix toolchain set (there, this runtime's own
+    // shared folder is its SDK's store path, without the other version), else beside this runtime.
+    private static string? SharedFramework(string name, int major, string? runtime = null)
     {
-        var runtime = new DirectoryInfo(Path.GetDirectoryName(typeof(object).Assembly.Location)!);
-        var framework = Path.Combine(runtime.Parent!.Parent!.FullName, name);
-        if (!Directory.Exists(framework)) return null;
-        var exact = Path.Combine(framework, runtime.Name);
-        return Directory.Exists(exact) ? exact
-            : Directory.GetDirectories(framework).OrderByDescending(path => Version.TryParse(Path.GetFileName(path).Split('-')[0], out var version) ? version : null).FirstOrDefault();
+        static Version? VersionOf(string directory) => Version.TryParse(directory.Split('-', '+')[0], out var version) ? version : null;
+        var minor = runtime is null ? null : VersionOf(runtime)?.Minor;
+        var roots = new[]
+        {
+            Environment.GetEnvironmentVariable("DOTNET_ROOT") is { Length: > 0 } root ? Path.Combine(root, "shared") : null,
+            Path.GetDirectoryName(Path.GetDirectoryName(Path.GetDirectoryName(typeof(object).Assembly.Location))),
+        };
+        return roots.OfType<string>().Select(root => Path.Combine(root, name)).Where(Directory.Exists)
+            .Select(framework => Directory.GetDirectories(framework)
+                .Select(path => (Path: path, Version: VersionOf(Path.GetFileName(path))))
+                .Where(candidate => candidate.Version is { } version && version.Major == major && (minor is null || version.Minor == minor))
+                .OrderByDescending(candidate => candidate.Version)
+                .Select(candidate => candidate.Path).FirstOrDefault())
+            .FirstOrDefault(directory => directory is not null);
     }
 }
