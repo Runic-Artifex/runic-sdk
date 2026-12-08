@@ -5,8 +5,8 @@ that supports the development loop (`dotnet runic dev` today, `rax dev` from 0.2
 then needs nothing host-specific to run it. The "in .NET" notes say where `Runic.Application.Views.Desktop` and
 `Runic.Desktop` read each name; they are not normative.
 
-**Names.** 0.25 renames every `RUNIC_*` name to `RAX_*` (D079.25). The table gives both. A host for 0.24 reads the
-`RUNIC_*` name; a host for 0.25 or later reads only the `RAX_*` name. Names that are not Runic's, such as `WEBKIT_INSPECTOR_SERVER`,
+**Names.** 0.25 renames every `RUNIC_*` name to `RAX_*` (D079.25). The table gives both. A host for 0.24 reads the <!-- rax-rename: keep -->
+`RUNIC_*` name; a host for 0.25 or later reads only the `RAX_*` name. Names that are not Runic's, such as `WEBKIT_INSPECTOR_SERVER`, <!-- rax-rename: keep -->
 keep their spelling.
 
 ## The Development environment
@@ -25,13 +25,13 @@ in `tools/dotnet-runic/HostProcessController.cs:351-357`.
 
 | 0.24 name | 0.25 name | The host |
 | --- | --- | --- |
-| `RUNIC_APPLICATION_DEVELOPMENT_ASSETS` | `RAX_APPLICATION_DEVELOPMENT_ASSETS` | Serves the named directory live, before its packaged web root, and reloads its windows when the directory changes |
-| `RUNIC_APPLICATION_VITE_DEV_SERVER` | `RAX_APPLICATION_VITE_DEV_SERVER` | Forwards the requests its web root does not answer to the Vite development server at this origin |
-| `RUNIC_APPLICATION_FRONTEND_DEV_SERVER` | `RAX_APPLICATION_FRONTEND_DEV_SERVER` | The same for another development server (Angular); read when the Vite variable is unset or blank |
-| `RUNIC_DESKTOP_DEVTOOLS_EXTENSIONS` | `RAX_DESKTOP_DEVTOOLS_EXTENSIONS` | WebView2 only: loads these unpacked browser extensions into the developer tools |
+| `RUNIC_APPLICATION_DEVELOPMENT_ASSETS` | `RAX_APPLICATION_DEVELOPMENT_ASSETS` | Serves the named directory live, before its packaged web root, and reloads its windows when the directory changes <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_VITE_DEV_SERVER` | `RAX_APPLICATION_VITE_DEV_SERVER` | Forwards the requests its web root does not answer to the Vite development server at this origin <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_FRONTEND_DEV_SERVER` | `RAX_APPLICATION_FRONTEND_DEV_SERVER` | The same for another development server (Angular); read when the Vite variable is unset or blank <!-- rax-rename: keep --> |
+| `RUNIC_DESKTOP_DEVTOOLS_EXTENSIONS` | `RAX_DESKTOP_DEVTOOLS_EXTENSIONS` | WebView2 only: loads these unpacked browser extensions into the developer tools <!-- rax-rename: keep --> |
 | `WEBKIT_INSPECTOR_SERVER`, `WEBKIT_INSPECTOR_HTTP_SERVER` | unchanged | WebKitGTK only: keeps them in Development, so WebKit opens its remote inspector; removes them outside it |
 | `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` | unchanged | WebView2 only: keeps it in Development; removes it outside it |
-| `RUNIC_WEBUI_REMOTE_DEBUGGING_PORT` | `RAX_WEBUI_REMOTE_DEBUGGING_PORT` | Installed Chromium-based browsers only: opens their DevTools Protocol endpoint |
+| `RUNIC_WEBUI_REMOTE_DEBUGGING_PORT` | `RAX_WEBUI_REMOTE_DEBUGGING_PORT` | Installed Chromium-based browsers only: opens their DevTools Protocol endpoint <!-- rax-rename: keep --> |
 
 **Development assets.** The value must be a fully qualified path of an existing directory, and the application must not
 have chosen its own surface options; otherwise the host serves its web root as without the variable. A host that has no
@@ -109,9 +109,9 @@ These are not limited to Development.
 
 | 0.24 name | 0.25 name | The host |
 | --- | --- | --- |
-| `RUNIC_APPLICATION_SERVE_ONLY` | `RAX_APPLICATION_SERVE_ONLY` | `1`: serves each window's page without opening a window or browser |
-| `RUNIC_APPLICATION_SERVE_ORIGIN` | `RAX_APPLICATION_SERVE_ORIGIN` | With serve-only, admits this origin for the pages and connects their transport through its port |
-| `RUNIC_APPLICATION_CLOSE_AFTER_OPEN` | `RAX_APPLICATION_CLOSE_AFTER_OPEN` | `1`: closes each window as soon as it opened |
+| `RUNIC_APPLICATION_SERVE_ONLY` | `RAX_APPLICATION_SERVE_ONLY` | `1`: serves each window's page without opening a window or browser <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_SERVE_ORIGIN` | `RAX_APPLICATION_SERVE_ORIGIN` | With serve-only, admits this origin for the pages and connects their transport through its port <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_CLOSE_AFTER_OPEN` | `RAX_APPLICATION_CLOSE_AFTER_OPEN` | `1`: closes each window as soon as it opened <!-- rax-rename: keep --> |
 
 **Serve-only.** With the value `1` (any other value is off), the host opens no window or browser and runs no window
 toolkit loop. Each window creates its surface and writes its [lines](#lines-on-standard-output). Serving ends for every
@@ -146,11 +146,11 @@ them, so a reader ignores fields it does not know.
 
 | 0.24 prefix | 0.25 prefix | When | Fields |
 | --- | --- | --- | --- |
-| `RUNIC_APPLICATION_URL=` | `RAX_APPLICATION_URL=` | Serve-only: each window, once its surface serves | The surface URL |
-| `RUNIC_APPLICATION_WINDOW=` | `RAX_APPLICATION_WINDOW=` | Right after the `URL` line, in the same write, when the host knows the window's type | The surface URL, then the window's type name without spaces (a space is written as `%20`) |
-| `RUNIC_APPLICATION_OPENED=` | `RAX_APPLICATION_OPENED=` | Close after open: before the close | The presentation that opened, such as `Embedded` or the browser |
-| `RUNIC_APPLICATION_DEBUG_ENDPOINT=` | `RAX_APPLICATION_DEBUG_ENDPOINT=` | Remote debugging: the endpoint opened | Engine, protocol and URL, such as `chromium cdp http://127.0.0.1:<port>/` |
-| `RUNIC_APPLICATION_DEBUG_ENDPOINT_CLOSED=` | `RAX_APPLICATION_DEBUG_ENDPOINT_CLOSED=` | Remote debugging: the browser exited | The endpoint URL |
+| `RUNIC_APPLICATION_URL=` | `RAX_APPLICATION_URL=` | Serve-only: each window, once its surface serves | The surface URL <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_WINDOW=` | `RAX_APPLICATION_WINDOW=` | Right after the `URL` line, in the same write, when the host knows the window's type | The surface URL, then the window's type name without spaces (a space is written as `%20`) <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_OPENED=` | `RAX_APPLICATION_OPENED=` | Close after open: before the close | The presentation that opened, such as `Embedded` or the browser <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_DEBUG_ENDPOINT=` | `RAX_APPLICATION_DEBUG_ENDPOINT=` | Remote debugging: the endpoint opened | Engine, protocol and URL, such as `chromium cdp http://127.0.0.1:<port>/` <!-- rax-rename: keep --> |
+| `RUNIC_APPLICATION_DEBUG_ENDPOINT_CLOSED=` | `RAX_APPLICATION_DEBUG_ENDPOINT_CLOSED=` | Remote debugging: the browser exited | The endpoint URL <!-- rax-rename: keep --> |
 
 The `URL` and `WINDOW` lines of one window are written in one write, so another window's lines cannot come between
 them. The type name is implementation-defined and stable for a build: the same build of the application writes the

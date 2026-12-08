@@ -245,27 +245,27 @@ Client rules:
   compare `implementation.version` when `implementation.name` names the producer it is released with.
   `@runic-artifex/views` reports a diagnostic with code `version` once per page, and keeps working, when the reply's
   `release` differs from its own release, whatever `implementation.name` is, or when the reply has no `release`,
-  `implementation.name` is one of the names of Runic's producer (`Runic.Application.Views`, and during the
+  `implementation.name` is one of the names of Runic's producer (`Runic.Application.Views`, and during the <!-- rax-rename: keep -->
   [rename window](#rename-window) `RunicArtifex.Application.Views`) and the version differs from its own. It reports no
   version diagnostic for other producers. A client reads a reply whose `release` is present but not a string as an
   invalid response.
 
 ### Rename window
 
-0.25 renames Runic's names on the wire (D079.27, D079.21): the producer `Runic.Application.Views` becomes
-`RunicArtifex.Application.Views`, and the reserved route prefix `runic.` becomes `rax.`, so the menu bar's route
-`runic.menu-bar` becomes `rax.menu-bar`. [Feature names](#features) carry no prefix and keep their names. From 0.24
+0.25 renames Runic's names on the wire (D079.27, D079.21): the producer `Runic.Application.Views` becomes <!-- rax-rename: keep -->
+`RunicArtifex.Application.Views`, and the reserved route prefix `runic.` becomes `rax.`, so the menu bar's route <!-- rax-rename: keep -->
+`runic.menu-bar` becomes `rax.menu-bar`. [Feature names](#features) carry no prefix and keep their names. From 0.24 <!-- rax-rename: keep -->
 through the last 1.0.x release, the **rename window**, every implementation accepts both spellings, so that a client
 and a producer on either side of the rename agree on these names:
 
 | Today's name (sent through 0.24) | Renamed (sent from 0.25) | Where it is matched |
 | --- | --- | --- |
-| `Runic.Application.Views` | `RunicArtifex.Application.Views` | `implementation.name` in the `hello` reply: a client treats both as Runic's producer ([client rules](#handshake)) |
-| route prefix `runic.` | route prefix `rax.` | [route names](#routes-and-members): both prefixes are reserved for host services |
-| `runic.menu-bar` | `rax.menu-bar` | the [menu bar page protocol](../desktop/menu-bar-page.md)'s route |
-| `"shortcuts": "runic"` | `"shortcuts": "rax"` | the value of `menu-bar-shortcuts` that returns the menu bar's [shortcut lease](../desktop/menu-bar-page.md#shortcut-lease) |
+| `Runic.Application.Views` | `RunicArtifex.Application.Views` | `implementation.name` in the `hello` reply: a client treats both as Runic's producer ([client rules](#handshake)) <!-- rax-rename: keep --> |
+| route prefix `runic.` | route prefix `rax.` | [route names](#routes-and-members): both prefixes are reserved for host services <!-- rax-rename: keep --> |
+| `runic.menu-bar` | `rax.menu-bar` | the [menu bar page protocol](../desktop/menu-bar-page.md)'s route <!-- rax-rename: keep --> |
+| `"shortcuts": "runic"` | `"shortcuts": "rax"` | the value of `menu-bar-shortcuts` that returns the menu bar's [shortcut lease](../desktop/menu-bar-page.md#shortcut-lease) <!-- rax-rename: keep --> |
 
-The lease value joined the window in 0.25: a 0.24 host accepts only `"runic"`, so pages keep sending `"runic"` through 1.0.x.
+The lease value joined the window in 0.25: a 0.24 host accepts only `"runic"`, so pages keep sending `"runic"` through 1.0.x. <!-- rax-rename: keep -->
 
 - **Sending.** An implementation sends one spelling: today's through 0.24, the renamed one from 0.25 on. An
   implementation first released after the rename, such as one in another language, sends the renamed one.
@@ -436,7 +436,7 @@ production, and a `domain-failed` error never has it. When a producer is in deve
 
 - **Route names** are chosen by the producer. A root View's route name is a string of 1 to 128 characters from
   `[A-Za-z0-9_-]` that the generated contract names. A content route is `content{id}`, where `id` is the content's id,
-  32 lowercase hexadecimal digits. Route names that start with `runic.`, or with `rax.` during the
+  32 lowercase hexadecimal digits. Route names that start with `runic.`, or with `rax.` during the <!-- rax-rename: keep -->
   [rename window](#rename-window), are reserved for host services that share the channel, such as the
   [menu bar page protocol](../desktop/menu-bar-page.md); their request kinds and pushes are defined by those services.
   After the prefix, a reserved route has 1 or more characters from `[A-Za-z0-9_.-]`, and 128 characters in all, its
