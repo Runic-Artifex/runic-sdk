@@ -120,7 +120,7 @@ public sealed partial class WindowsServiceClient
             int success;
             do
             {
-                success = PInvoke.EnumServicesStatusEx(manager, 0, (ENUM_SERVICE_TYPE)0x30, (ENUM_SERVICE_STATE)3, buffer, out _, out var count, ref resume, null).Value;
+                success = PInvoke.EnumServicesStatusEx(manager, 0, (ENUM_SERVICE_TYPE)0x30, (ENUM_SERVICE_STATE)3, data, (uint)buffer.Length, out _, out var count, ref resume, null).Value;
                 var error = Marshal.GetLastPInvokeError();
                 if (success == 0 && error != 234) throw NativeError.Win32("Enumerate services", error);
                 var nativeRows = (ENUM_SERVICE_STATUS_PROCESSW*)data;
@@ -207,8 +207,8 @@ public sealed partial class WindowsServiceClient
             {
                 uint needed;
                 var success = level == 0
-                    ? PInvoke.QueryServiceConfig(service, buffer, out needed).Value
-                    : PInvoke.QueryServiceConfig2W(service, (SERVICE_CONFIG)level, buffer, out needed).Value;
+                    ? PInvoke.QueryServiceConfig(service, (QUERY_SERVICE_CONFIGW*)data, (uint)buffer.Length, out needed).Value
+                    : PInvoke.QueryServiceConfig2W(service, (SERVICE_CONFIG)level, data, (uint)buffer.Length, out needed).Value;
                 if (success != 0) return buffer;
                 var error = Marshal.GetLastPInvokeError();
                 if (error != 122) throw NativeError.Win32("Read service configuration", error);
@@ -251,7 +251,7 @@ public sealed partial class WindowsServiceClient
         {
             fixed (byte* data = buffer)
             {
-                if (PInvoke.EnumDependentServices(service, ENUM_SERVICE_STATE.SERVICE_ACTIVE, buffer, out var needed, out var count))
+                if (PInvoke.EnumDependentServices(service, ENUM_SERVICE_STATE.SERVICE_ACTIVE, (ENUM_SERVICE_STATUSW*)data, (uint)buffer.Length, out var needed, out var count))
                 {
                     var rows = (ENUM_SERVICE_STATUSW*)data;
                     var names = ImmutableArray.CreateBuilder<string>((int)count);

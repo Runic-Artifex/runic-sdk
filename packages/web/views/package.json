@@ -75,7 +75,7 @@
     "size": "bun run --bun build && node scripts/bundle-size.mjs"
   },
   "devDependencies": {
-    "@types/node": "24.19.1",
+    "@types/node": "24.19.4",
     "esbuild": "0.28.2",
     "typescript": "6.0.3"
   },

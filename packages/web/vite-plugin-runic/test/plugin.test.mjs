@@ -569,7 +569,8 @@ test("official DevTools registers a live Runic dock under Bun", { timeout: scale
     const base = `http://127.0.0.1:${serverPort(server)}`;
     const html = await fetch(base).then((response) => response.text());
     const proxy = html.match(/src="([^"]*html-proxy[^"]*)"/);
-    const injection = proxy ? await fetch(`${base}${proxy[1]}`).then((response) => response.text()) : html;
+    // The attribute is HTML: Vite 8.4 writes the proxy URL's & as &amp;, which a browser decodes before requesting it.
+    const injection = proxy ? await fetch(`${base}${proxy[1].replaceAll("&amp;", "&")}`).then((response) => response.text()) : html;
     assert.match(injection, /__devtools\/embedded\.js/);
     assert.equal((await fetch(`${base}/__devtools/embedded.js`)).status, 200);
     const dock = context.docks.views.get("runic:overview");

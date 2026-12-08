@@ -49,9 +49,9 @@ test("the comment at the top and the default runner labels may differ, the runne
 });
 
 test("each file must use its own CI system's artifact actions", () => {
-  const stock = forgejo.replace(/forgejo\/upload-artifact@[0-9a-f]{40} # v4/, "actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1");
+  const stock = forgejo.replace(/forgejo\/upload-artifact@[0-9a-f]{40} # v4/, "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2");
   assert.match(compareWorkflows(github, stock).problems.join("\n"), /Forgejo needs forgejo\/upload-artifact/);
-  const fork = github.replace(/actions\/download-artifact@[0-9a-f]{40} # v8\.0\.1/, "forgejo/download-artifact@d8d0a99033603453ad2255e58720b460a0555e1e # v4");
+  const fork = github.replace(/actions\/download-artifact@[0-9a-f]{40} # v8\.0\.2/, "forgejo/download-artifact@d8d0a99033603453ad2255e58720b460a0555e1e # v4");
   assert.match(compareWorkflows(fork, forgejo).problems.join("\n"), /GitHub and Gitea use the stock actions\/download-artifact/);
   // An upload where the other file downloads is not the same step.
   const swapped = forgejo.replace(/forgejo\/upload-artifact@/, "forgejo/download-artifact@");

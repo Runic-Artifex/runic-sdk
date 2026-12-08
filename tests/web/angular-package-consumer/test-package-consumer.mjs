@@ -48,10 +48,10 @@ try {
   assert.match(archiveTypes, /static ɵcmp:/);
   await writeFile(join(root, "package.json"), JSON.stringify({ private: true, type: "module", scripts: { build: "ng build" }, dependencies: {
     "@runic-artifex/angular": `file:${archive}`, "@runic-artifex/views": `file:${views}`,
-    "@angular/common": "22.2.3", "@angular/core": "22.2.3", "@angular/platform-browser": "22.2.3", "rxjs": "7.8.2"
+    "@angular/common": "22.3.2", "@angular/core": "22.3.2", "@angular/platform-browser": "22.3.2", "rxjs": "7.8.2"
   }, devDependencies: {
-    "@angular/build": "22.2.7", "@angular/cli": "22.2.7", "@angular/compiler": "22.2.3",
-    "@angular/compiler-cli": "22.2.3", "typescript": "6.0.3"
+    "@angular/build": "22.3.0", "@angular/cli": "22.3.0", "@angular/compiler": "22.3.2",
+    "@angular/compiler-cli": "22.3.2", "typescript": "6.0.3"
   } }), "utf8");
   await execute("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--package-lock=false", ...npmReleaseAgeArguments()],
     { cwd: root });
@@ -105,7 +105,7 @@ void bootstrapApplication(ConsumerRoot, { providers: [provideZonelessChangeDetec
   // The forms entry needs the optional @angular/forms peer: an AOT build with strict templates over its directive and
   // the Signal Forms helpers.
   await execute("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--package-lock=false", ...npmReleaseAgeArguments(),
-    "@angular/forms@22.2.3"], { cwd: root });
+    "@angular/forms@22.3.2"], { cwd: root });
   await writeFile(join(root, "src/main.ts"), `import { Component, provideZonelessChangeDetection, signal } from "@angular/core";
 import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { form, FormField } from "@angular/forms/signals";

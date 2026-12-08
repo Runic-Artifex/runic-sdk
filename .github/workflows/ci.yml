@@ -192,7 +192,7 @@ jobs:
           fi
       # The plan record (eng/ci/plan.mjs, planRecord) for a push run of the same commit. Without it that push plans as
       # one without a merge queue run, so a failed upload does not fail the plan.
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         continue-on-error: true
         with:
           name: ci-plan
@@ -210,7 +210,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bun eng/ci/train-feed.mjs prepare --output "$RUNNER_TEMP/train-feed"
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: steps.train-feed.outputs.active == 'true'
         with:
           name: train-feed
@@ -253,7 +253,7 @@ jobs:
         run: bun eng/ci/source-state.mjs check
       - name: Archive reusable Linux build outputs
         run: bun eng/ci/build-artifact.mjs create
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: sdk-build-${{ github.run_id }}
           path: artifacts/ci-build
@@ -282,7 +282,7 @@ jobs:
         run: bun eng/release/verify-template-locks.mjs
       - name: Check generated files and lockfile after packing
         run: bun eng/ci/source-state.mjs check
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: runic-sdk-${{ github.run_id }}
           path: artifacts/packages
@@ -331,7 +331,7 @@ jobs:
       - name: Retain platform test results
         if: ${{ always() && steps.suites.outcome != 'skipped' && contains(fromJSON(needs.plan.outputs.managed), 'platform') }}
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: managed-test-results-platform-${{ github.run_id }}
           path: |
@@ -342,7 +342,7 @@ jobs:
       - name: Retain assets test results
         if: ${{ always() && steps.suites.outcome != 'skipped' && contains(fromJSON(needs.plan.outputs.managed), 'assets') }}
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: managed-test-results-assets-${{ github.run_id }}
           path: |
@@ -353,7 +353,7 @@ jobs:
       - name: Retain navigation test results
         if: ${{ always() && steps.suites.outcome != 'skipped' && contains(fromJSON(needs.plan.outputs.managed), 'navigation') }}
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: managed-test-results-navigation-${{ github.run_id }}
           path: |
@@ -364,7 +364,7 @@ jobs:
       - name: Retain application test results
         if: ${{ always() && steps.suites.outcome != 'skipped' && contains(fromJSON(needs.plan.outputs.managed), 'application') }}
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: managed-test-results-application-${{ github.run_id }}
           path: |
@@ -395,7 +395,7 @@ jobs:
       - name: Retain the scaling results
         if: ${{ always() && (steps.scaling.outcome != 'skipped' || steps.aot-size.outcome != 'skipped') }}
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: scaling-results-${{ github.sha }}
           path: artifacts/scaling
@@ -510,7 +510,7 @@ jobs:
         with:
           train-feed: ${{ needs.plan.outputs.train-feed }}
           nuget: none
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26.12.1
       - name: Install compatibility package managers
@@ -826,7 +826,7 @@ jobs:
       - name: Retain the UI Automation receipt and tree
         if: always() && matrix.rid == 'win-x64'
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: wpf-ui-automation-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/wpf-ui-automation
@@ -844,7 +844,7 @@ jobs:
       - name: Retain dumps of stalled Bridge generators
         if: failure()
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: codegen-timeouts-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/codegen-timeouts
@@ -917,7 +917,7 @@ jobs:
           train-feed: ${{ needs.plan.outputs.train-feed }}
           node: "true"
           consumer-dotnet: ${{ matrix.dotnet-sdk || '' }}
-      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: matrix.node
         with:
           node-version: ${{ matrix.node }}
@@ -1079,7 +1079,7 @@ jobs:
       - name: Retain desktop contract diagnostics
         if: always() && matrix.shard != 'platform'
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-tests-${{ matrix.rid }}-${{ github.run_id }}
           path: artifacts/native-tests
@@ -1846,7 +1846,7 @@ jobs:
       - name: Retain accessibility receipts
         if: always() && matrix.shard != 'platform'
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: accessibility-${{ matrix.rid }}-${{ github.run_id }}
           path: artifacts/accessibility
@@ -2005,7 +2005,7 @@ jobs:
       - name: Retain Windows crash dumps
         if: failure() && matrix.shard != 'window' && runner.os == 'Windows'
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: native-crash-dumps-${{ matrix.rid }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: artifacts/native-crash-dumps
@@ -2238,7 +2238,7 @@ jobs:
       - name: Retain macOS sandbox permission fixture
         if: matrix.shard != 'window' && runner.os == 'macOS'
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: platform-sandbox-${{ matrix.rid }}-${{ github.run_id }}
           path: artifacts/platform-sandbox-${{ matrix.rid }}.tar.gz
@@ -2342,7 +2342,7 @@ jobs:
       - name: Retain the NativeAOT size measurement
         if: ${{ always() && matrix.shard != 'window' && steps.aot-size.outcome != 'skipped' }}
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: aot-size-${{ matrix.rid }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
@@ -2949,7 +2949,7 @@ jobs:
       - name: Retain screen reader receipts and logs
         if: always()
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: screen-reader-${{ matrix.reader }}-${{ github.run_id }}
           path: artifacts/screen-reader
@@ -3006,7 +3006,7 @@ jobs:
       - name: Retain the adapter's traffic
         if: failure()
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: webkit-cdp-${{ github.run_id }}
           path: ${{ runner.temp }}/webkit-cdp
@@ -3045,7 +3045,7 @@ jobs:
       - name: Upload the passed marker
         if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && needs.plan.outputs.tested-tree != '' }}
         continue-on-error: true
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ci-passed-${{ needs.plan.outputs.tested-base }}-${{ needs.plan.outputs.tested-tree }}
           path: ${{ runner.temp }}/ci-passed
