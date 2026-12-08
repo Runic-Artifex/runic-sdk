@@ -72,12 +72,28 @@ test("the SDK's runtime packs are outside every known advisory", () => {
   expect(vulnerableDownloads).toEqual([]);
 });
 
+// The runtime version of each .NET major that package-downloads.json records: the NativeAOT compiler packs that a
+// restore for that major downloads (net10.0: the SDK's 10.0 runtime; net11.0, the libraries' second target framework
+// and the net11.0 fixture's (#1460): the SDK's own runtime).
+function runtimeVersions() {
+  const versions = {};
+  for (const item of JSON.parse(readFileSync(listPath, "utf8")).filter(item => /ILCompiler$/.test(item.id))) {
+    const major = item.version.split(".")[0];
+    expect(versions[major] ?? item.version, `${item.id}: one runtime version of .NET ${major}`).toBe(item.version);
+    versions[major] = item.version;
+  }
+  return versions;
+}
+
 test("every committed lock file pins the SDK's runtime packages at its runtime version, outside known advisories", () => {
   const version = sdkRuntimeVersion();
+  const versions = { ...runtimeVersions(), 10: version };
   const locked = lockedRuntimePackages();
   expect(locked.length).toBeGreaterThan(0);
-  const stale = locked.filter(item => item.version !== version)
-    .map(item => `${item.path} (${item.target}): ${item.id} ${item.version}, not the SDK's ${version}`
+  // A target's runtime is its framework's major version: net11.0/linux-x64 is 11, any other target the SDK's.
+  const expected = target => versions[/^net(\d+)\./.exec(target)?.[1]] ?? version;
+  const stale = locked.filter(item => item.version !== expected(item.target))
+    .map(item => `${item.path} (${item.target}): ${item.id} ${item.version}, not the SDK's ${expected(item.target)}`
       + affected(item.id, item.version).map(advisory => `; affected by ${advisory.id} (${advisory.cve})`).join(""));
   // Restore a stale fixture's lock file again with the SDK, for example dotnet restore -p:PublishAot=true --force-evaluate.
   expect(stale).toEqual([]);

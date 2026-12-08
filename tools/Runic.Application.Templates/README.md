@@ -84,7 +84,10 @@ project has no `global.json` that selects an SDK, so it builds with the newest
 one installed. Runic is tested with .NET 10 and .NET 11; its build tools (the Bridge generator,
 the assets packer, `dotnet-runic` and `runic-create`) also start on a newer
 .NET runtime when the 10.0 runtime is not installed, and the Bridge generator runs on
-the runtime of a `net11.0` application's own version. Each generated project contains only the selected package manager's
+the runtime of a `net11.0` application's own version. The templates target `net10.0`, the LTS release; an
+application that changes its `TargetFramework` to `net11.0` gets the `net11.0` builds of the Runic packages, which
+are compiled with .NET 11's runtime async, still a preview feature
+([Making the executable smaller](../../docs/packaging.md#making-the-executable-smaller)). Each generated project contains only the selected package manager's
 lock file and a local `dotnet-runic` tool manifest. The project sets
 `RestorePackagesWithLockFile`, so its first restore writes `packages.lock.json`,
 which pins every NuGet package to its version and content hash; commit it with

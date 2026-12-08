@@ -10,6 +10,11 @@
     "contentHash": "jxpT9YOUy49Yb8GvoeLoZ9nId1ycdcch1HPTS2882cEC5G5hKdX3SWozJnIysTA6CaBTWdHI1uXP+goD+14hxg=="
   },
   {
+    "id": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
+    "version": "11.0.0",
+    "contentHash": "tp+XFCdngZ8i0DGRmrDYDrCVhQuZuqNc4Wf72InF/xcMvNyZBktgmuqRGIHNh2yqHL6lOhDoJWkd1qACV9Wf0w=="
+  },
+  {
     "id": "Microsoft.AspNetCore.App.Runtime.linux-x64",
     "version": "10.0.15",
     "contentHash": "/F3wBWfXxqWBQMZBAe8KjjPSQD7OLjrBBC/8nbA4ZVweHKdsZR8Ta8qZkoFdHop3JNZgD+y03GCQ4Fw1zQohWg=="
@@ -25,14 +30,29 @@
     "contentHash": "PQvIKqXCLF1cg2wEZW02kCDY7n+oT0d8kNYhL+N+fI0D2iJKmxuYxRKX2cu/a7/QTg6r/i4N3L9sIpvYHfvU9w=="
   },
   {
+    "id": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
+    "version": "11.0.0",
+    "contentHash": "aJ4gqKYEKgrAms226HwBsGu0jtmQCOy+bMdHLdF2oY4yr4ISPVs9ChocxJHlA2P4a/rJVpsxjzmHlrmYxOqm6Q=="
+  },
+  {
     "id": "Microsoft.AspNetCore.App.Runtime.win-arm64",
     "version": "10.0.15",
     "contentHash": "LhjBh2R526I4i2tiYMs+Z9f2WGQws69SHoeujGKiko4SFmrI6B4+VCNpshZT/BjVIRqrWMe+7/AwW9S/cTOUkw=="
   },
   {
+    "id": "Microsoft.AspNetCore.App.Runtime.win-arm64",
+    "version": "11.0.0",
+    "contentHash": "7fq4RYU/WqS8evuvO5BrLhD0eb8V+Snnx8PFVxGjC419h/c2/L+eiwiedE7BPPpXrTmYkcFnW5539Sm16lmaKA=="
+  },
+  {
     "id": "Microsoft.AspNetCore.App.Runtime.win-x64",
     "version": "10.0.15",
     "contentHash": "iOp/XLbRe/wvAeKpYZXPdAtK1WZnCl7C5XZJsm6otvS2AYun+9ODisD9eZYXv/KdT/CtKZn3ITaL3X75EFwsMQ=="
+  },
+  {
+    "id": "Microsoft.AspNetCore.App.Runtime.win-x64",
+    "version": "11.0.0",
+    "contentHash": "9C5d4MdoOMnvqiWgUSl3ScvXHB41XYMEpXLwrgZJOhQuD4ekSlBLVzj8wDVKTjL1OGQTYMCfcOys/7e+zny0yg=="
   },
   {
     "id": "Microsoft.DotNet.ILCompiler",
@@ -45,9 +65,19 @@
     "contentHash": "EGJCl2hexL4MEgw8FV0QCzYcZrPUEidKf/j/TadJ8F4ivrYBpDI5QLUWYtqUbeLV7HlYYb0Z62CmBviV8h0R+w=="
   },
   {
+    "id": "Microsoft.NETCore.App.Host.linux-arm64",
+    "version": "11.0.0",
+    "contentHash": "EUAYI0tCBkgwE9swAThh0lloMKy2YRXfQcwHi1tDTHiBuJQ3KAuSjKfDNMaGrqhMnfZIlSvInWgihab9QXCctw=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Host.linux-x64",
     "version": "10.0.15",
     "contentHash": "F2xHNI2BOhjEyjyoeFTiN6Qfs648aU4jywQP0QNSrCOLk6WCj9gevX0BWdME+03vIYwnSVCCPHc3kc5r2MUqVQ=="
+  },
+  {
+    "id": "Microsoft.NETCore.App.Host.linux-x64",
+    "version": "11.0.0",
+    "contentHash": "TDrPTaVbpOUJI6n1tFlcPsFrvRAasdzJB9ZrkVQ6yNqc1FazgwbzxSFZlB2xjZPen3chGd8zWYB63QSNfF9vbQ=="
   },
   {
     "id": "Microsoft.NETCore.App.Host.osx-arm64",
@@ -55,14 +85,29 @@
     "contentHash": "6/9zZLZBij6cEniAPD9DLCnO/94OxScr+ttkzanSGmoL0Kojgw4XzGpc76Lkf9yqmdAIfbwv9C5TYU+g8UVlxA=="
   },
   {
+    "id": "Microsoft.NETCore.App.Host.osx-arm64",
+    "version": "11.0.0",
+    "contentHash": "ir67YyB3wWYYGzJbQHfpbO6W2907NPtMLjg8f1M69rSPn96RN4ne35t2U3CGRfqq92//ogcf4nODe41tNMUo1w=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Host.win-arm64",
     "version": "10.0.15",
     "contentHash": "W9FTalFBxY84PxXXsfoAkom8ru/XPiZQ6kYNeCQMnRJlq271hgXbj2jkYobT2LXlYwKq+3RJdLeLjHlrlNZjRg=="
   },
   {
+    "id": "Microsoft.NETCore.App.Host.win-arm64",
+    "version": "11.0.0",
+    "contentHash": "HZJyQr/W9ewTuCZROzK70hcYijU3gXqbxKCJZUuJBBAwz1rCMtPiH6s3qMNBGttnYxSP1tPd4gZcGx0eJG6Gdg=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Host.win-x64",
     "version": "10.0.15",
     "contentHash": "0V8Y4723H7JCI61sq+tOxSRGceDs2MTMZw4H4L+gBJiX92Db5DohcqYugYEqpoqdPYEeBxrfirlx1ji7kDIX3Q=="
+  },
+  {
+    "id": "Microsoft.NETCore.App.Host.win-x64",
+    "version": "11.0.0",
+    "contentHash": "iAr5yCMlI0tNvg6t51vg+FCD+t3LuP77Ct8yoL3tkHr8DxTRwQgkabi1AX0PLPFPJD0a1rkIaLBFe+YYqBOfVg=="
   },
   {
     "id": "Microsoft.NETCore.App.Ref",
@@ -73,6 +118,11 @@
     "id": "Microsoft.NETCore.App.Runtime.linux-arm64",
     "version": "10.0.15",
     "contentHash": "J1r2t0F2CYghqcXZDxrFaNz9VW5CYNxGRLNdZR56ECvkHLxZyhbhm2L4V/LN1xVOSoJQauvRarzCtIa2FaeFcw=="
+  },
+  {
+    "id": "Microsoft.NETCore.App.Runtime.linux-arm64",
+    "version": "11.0.0",
+    "contentHash": "bjQ3zGjZqSgjFRdiJ+/Sk7dcqy1cc2cU4ZfQ05qD6irRqgcyAKtpkW8Sz8nsGq9A4W6zfLcPnTCpc7/yHcd2nA=="
   },
   {
     "id": "Microsoft.NETCore.App.Runtime.linux-x64",
@@ -90,6 +140,11 @@
     "contentHash": "tF2pkW2x6pSFavnIWjQQBORteKaquAUZIwjNuP60oWoT6WjzMUkUqmRrwv/DJDRgm15D087sGPd3YpwkM0Lc0w=="
   },
   {
+    "id": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-arm64",
+    "version": "11.0.0",
+    "contentHash": "efq33BOa3S0JGiXFlSR7OEUo5seLTlAvX5tTKShV6oV3OITFBfDXRLpkD/FfTUYytsrSAGVw1UF1w7vx8UonCA=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",
     "version": "10.0.15",
     "contentHash": "xdoNIq2yTUBF0pR52gqtV9xamqeYEdrhW4UrWlJjOBxWlLV327sAi9eX9ddftesmQ4ngyMJDLVztu4NmpUePBg=="
@@ -105,9 +160,19 @@
     "contentHash": "J5miOPbLwv7U367qA6dI98pCaR3HERyN/QOocfzNM2sShnL1HiXwRBCNGcQypHWgRLLKHT0hn8Yz9xFDL7kb+A=="
   },
   {
+    "id": "Microsoft.NETCore.App.Runtime.NativeAOT.osx-arm64",
+    "version": "11.0.0",
+    "contentHash": "NHg8np8T5dO8yrnWSJuBWfEK3HEJ58XjgI/XQtx4hI1wbtE0t7Oi4VFvu7gS8iyjr8DMwV+NhoaSKBbDmbfw7Q=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Runtime.NativeAOT.win-arm64",
     "version": "10.0.15",
     "contentHash": "Eq0zxrf9tcgc8nVj9wnOokN6fFHuJVOpPm5jhJrzglHyCIwFVFUurpLQYglfcZ4k8l0IoPym4APGX5u6cW7ZHQ=="
+  },
+  {
+    "id": "Microsoft.NETCore.App.Runtime.NativeAOT.win-arm64",
+    "version": "11.0.0",
+    "contentHash": "1Kwy1E0/7+QyKuiQj90yckIZsyklPlVPz8FkqZCEQMmy4dwfaWKcX7YezGGqeMmFdxv8jxinG99jz5kVgyQjug=="
   },
   {
     "id": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64",
@@ -115,9 +180,19 @@
     "contentHash": "ZSAK0P3kkGCw+9+V0hBVR2zNXKrXad+MqjajUD3ZVpOlm5oKhXV5hdlqWcBuZ3UTtVfQ8KVZCr7LfYyQwOFHzA=="
   },
   {
+    "id": "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64",
+    "version": "11.0.0",
+    "contentHash": "JaAxfuPrQTHY3ldKk7Hb0baGW7/sF1RXIPVYWNcUSxIIhBY+Ii5LjzIz0PdyAM7ncOQTMcNbqei77fQs0JY5tg=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Runtime.osx-arm64",
     "version": "10.0.15",
     "contentHash": "9dmeifJy3NDGXnLXc3LIxE3aWgODc84oC09scT15e+I2Qje9BaFLEVeDdWQLxt9TnriUu2hWlq0I9FWuqTkmeA=="
+  },
+  {
+    "id": "Microsoft.NETCore.App.Runtime.osx-arm64",
+    "version": "11.0.0",
+    "contentHash": "re0TE4AiSnHRB7cNrQW2hAmlgni6Z91TtRfj7KYH55mAFNdT7oUdWj4K+CV5J+15TQC4wLovbZAk4p+0GxZKdA=="
   },
   {
     "id": "Microsoft.NETCore.App.Runtime.win-arm64",
@@ -125,9 +200,19 @@
     "contentHash": "pS0g52N2LrOcvXz6saBtIuNXxQAHq9V82XYM7imuxAUKOVAHtLPAYkVwCy5G8hcIlQWvtuB3aOXnx+YxCbvTYA=="
   },
   {
+    "id": "Microsoft.NETCore.App.Runtime.win-arm64",
+    "version": "11.0.0",
+    "contentHash": "pzbVuIVXaQkTYisIB3onOrH9ktYmQfW0IswvQouLhh65BqwZbERnW9vMDQeZw3Q/2EjLRfVQ0XF1s9BfYZPzrQ=="
+  },
+  {
     "id": "Microsoft.NETCore.App.Runtime.win-x64",
     "version": "10.0.15",
     "contentHash": "vzCVKwBmeXZ31VkaU956oQE1zda/pweaw1q0vtnRWzivoPa4jyz9zVrmhrora1UJlPkzfBteQHf9bOYAF2ZuVw=="
+  },
+  {
+    "id": "Microsoft.NETCore.App.Runtime.win-x64",
+    "version": "11.0.0",
+    "contentHash": "nAsnzl0M8c9nqmkmC/+eIgTsfLadtoCMkSYlerf3fuasvKYNhVXmbxpi2bJzpx3kW343wuH4HI38DDZ8QeAA4A=="
   },
   {
     "id": "Microsoft.WindowsDesktop.App.Ref",
@@ -135,14 +220,29 @@
     "contentHash": "/78k1To7zLnTjJx7OMMBKYYxQp3I7lm06TMiKL6p8b2AnIewEQo6o8UBIaZYLCCP7MmxXK5hrp9i+dG4L8+Gbg=="
   },
   {
+    "id": "Microsoft.WindowsDesktop.App.Ref",
+    "version": "11.0.0",
+    "contentHash": "yOpghnxMKS4GDxL9QS10GJiaNpKLwGO+kakKWxfiw0/yfqx75ZnRuJIkb5k00CjmHIksY/+VJDJkldw1/yedSg=="
+  },
+  {
     "id": "Microsoft.WindowsDesktop.App.Runtime.win-arm64",
     "version": "10.0.15",
     "contentHash": "BiWrsjJcNlvZ8wrK2y+/YHlXRpS5CQG0tWsOuAd1tu03VbGj+ZG1VeIC1SmX9S13d9R6aLt6DUb0MX9mCe787g=="
   },
   {
+    "id": "Microsoft.WindowsDesktop.App.Runtime.win-arm64",
+    "version": "11.0.0",
+    "contentHash": "Xy5rudNi0KbpMp0O9aK+dyZL8EQLopYmez/uazBqU62MoTyBb5OU/YF9zJZ/gIU49Sl1QnXYhPJydIEbUpnp9w=="
+  },
+  {
     "id": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
     "version": "10.0.15",
     "contentHash": "t8eeYtE/mctDdfAMKnfbhoFC8LRLMwfRmNw3lznwP71kOJ3KnKSbLQZ/LhvYqKZYyqIxCLH7MRKqaM73l/uTww=="
+  },
+  {
+    "id": "Microsoft.WindowsDesktop.App.Runtime.win-x64",
+    "version": "11.0.0",
+    "contentHash": "ydbPL4s9TdGX0eMh6QVqlWJZX6Hs+WSbx2OYTgmKp+d58Hjt2M0HqZhF4enfaXNinnCP0YnTLCZXx26/VS7CkA=="
   },
   {
     "id": "Runic.Application.Testing",
@@ -300,6 +400,11 @@
     "contentHash": "Gz3UDTJdViSVYxUBSQtsc95414JwCnylSVGQvWtM0eZO9zlk0ghXrYkYPuFiCk9qQ2jM9B6tM3nzaflKkER81Q=="
   },
   {
+    "id": "runtime.linux-arm64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "contentHash": "VUJFdr7rzUc0z8BBamFt96rLndZsoW23Gz238NjXu5KgeiV3R9STf8jCOqMfTcH8YnL7fi81Lsk5bST5MOzoxg=="
+  },
+  {
     "id": "runtime.linux-x64.Microsoft.DotNet.ILCompiler",
     "version": "10.0.15",
     "contentHash": "bxsHJDYsOBbOO/UnDDm6zG4Osn5EOW7bk8VBmCRH4r4RBkD5KerbNxYFFk2Pw7uRhqOaXACel0IoancPxgig4w=="
@@ -315,13 +420,28 @@
     "contentHash": "wVs87dP8Vxxb9o8AEpSy0uR00v5WV/Al5ZIGAdDBa+RQfqyHyJP0pXPpHo7QNwdoVzuVTFJC+RmC9ZjhMub8bg=="
   },
   {
+    "id": "runtime.osx-arm64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "contentHash": "QWuxf01ws1E+3w6fzpbOQ3lhiRKIqUqi1Pf/ZIBlSvpAybsYMPoCYOssuBC/JrzJ8BcCObGHEYmEs7x1O3KVjg=="
+  },
+  {
     "id": "runtime.win-arm64.Microsoft.DotNet.ILCompiler",
     "version": "10.0.15",
     "contentHash": "R5cR4TF27iWjau2xstZjzVGR0ateM8MC3RagmxxEXUnAYNbPaLjMspg7Ho1GOPSkIo1+yTS9lK35d1gJ03YlZg=="
   },
   {
+    "id": "runtime.win-arm64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "contentHash": "SgdBLI9yFexMTTd/Pdwy9AihWMT2oiQklpr9H6YCxhnfhz1/ZrRikj08qWTBT4Q5c7FrYKNJraJG3wttVQn0vw=="
+  },
+  {
     "id": "runtime.win-x64.Microsoft.DotNet.ILCompiler",
     "version": "10.0.15",
     "contentHash": "WEtOJ41ItA7fJ+pqQFYgCmZxiX5d6AByfLWbifqEjyjkfFXmD9/T9V7xTwrvh5OxkJkBhnZsygcdU0Al9MNcVw=="
+  },
+  {
+    "id": "runtime.win-x64.Microsoft.DotNet.ILCompiler",
+    "version": "11.0.0",
+    "contentHash": "GhYzDaU4IbNnTgyFgxT2URnUogx+xuphFHscUx8v1H8ZRKiIlYa/8Lkpd0SXJZ+pEWHJFJXLvEPpWLEcwyNkmQ=="
   }
 ]

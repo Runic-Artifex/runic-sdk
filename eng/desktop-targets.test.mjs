@@ -32,7 +32,7 @@ test("Desktop build targets are imported exactly where Runic.Desktop is referenc
     return result;
   };
   assert.match(readFileSync(resolve(root, "Directory.Build.targets"), "utf8"),
-    /<Import Project="packages\/dotnet\/Runic\.Desktop\/buildTransitive\/Runic\.Desktop\.targets" Condition="'\$\(RunicImportDesktopTargets\)' == 'true'" \/>/);
+    /<Import Project="packages\/dotnet\/Runic\.Desktop\/buildTransitive\/Runic\.Desktop\.targets" Condition="'\$\(RunicImportDesktopTargets\)' == 'true' and '\$\(TargetFramework\)' != ''" \/>/);
   const consumers = [];
   for (const [file, { text }] of graph) {
     const optedIn = /<RunicImportDesktopTargets>true<\/RunicImportDesktopTargets>/.test(text);

@@ -299,7 +299,11 @@ public static class ElevatedHelper
                 output.Dispose();
                 return null;
             }
+#if NET11_0_OR_GREATER
+            var stream = new NamedPipeClientStream(PipeDirection.InOut, isAsync: true, safe);
+#else
             var stream = new NamedPipeClientStream(PipeDirection.InOut, isAsync: true, isConnected: true, safe);
+#endif
             return new Session(new HelperChannel(stream), (int)caller.Value, ProcessImagePath(caller.Value), output.Install);
         }
 

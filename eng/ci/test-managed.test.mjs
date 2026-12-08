@@ -17,11 +17,14 @@ test('the arguments name the groups, the parallelism and whether to collect cove
 test('every planned project is one task, the slow ones first, and the application fixtures one more', () => {
   const list = tasks(managedGroups, { platform: 'linux', reportArguments: reports });
   const projects = managedTests(undefined, 'linux');
-  assert.equal(list.filter(task => task.name !== 'application fixtures').length, projects.length);
-  assert.equal(new Set(list.map(task => task.name)).size, list.length);
-  // The slow projects lead, in slowFirst's order; the others keep the groups' and the solution's order.
-  assert.deepEqual(list.slice(0, slowFirst.length).map(task => task.name), slowFirst);
-  const rest = list.slice(slowFirst.length);
+  // A suite that also runs on net11.0 is one task per framework.
+  assert.equal(list.filter(task => task.name !== 'application fixtures').length,
+    projects.reduce((count, project) => count + Math.max(1, project.frameworks.length), 0));
+  assert.equal(new Set(list.map(task => `${task.name} ${task.framework}`)).size, list.length);
+  // The slow projects lead, in slowFirst's order, each with its net11.0 run; the others keep the groups' and the
+  // solution's order.
+  assert.deepEqual(list.filter(task => !task.framework).slice(0, slowFirst.length).map(task => task.name), slowFirst);
+  const rest = list.filter(task => !slowFirst.includes(task.name));
   assert.deepEqual(rest.map(task => task.group), [...rest.map(task => task.group)].sort((a, b) => managedGroups.indexOf(a) - managedGroups.indexOf(b)));
   const fixtures = list.find(task => task.name === 'application fixtures');
   assert.equal(fixtures.group, 'application');
@@ -35,6 +38,23 @@ test('every planned project is one task, the slow ones first, and the applicatio
   const [plain] = tasks(['application'], { platform: 'linux', coverage: false, reportArguments: reports });
   assert.deepEqual(plain.commands[0][1].slice(-4), ['--', '--results-directory', 'artifacts/test-results/application/x', '--report-trx']);
   assert.ok(tasks(['platform'], { platform: 'linux', reportArguments: reports }).every(task => task.name !== 'application fixtures'));
+});
+
+test('the net11.0 suites run on both frameworks, at least one of each group, the net11.0 run with reports of its own', () => {
+  const projects = managedTests(undefined, 'linux').filter(project => project.frameworks.length);
+  for (const group of managedGroups) assert.ok(projects.some(project => project.group === group), group);
+  const named = (path, extra, base, directory, framework) => ['--results-directory', `${directory}/x${framework ? `.${framework}` : ''}`];
+  const list = tasks(managedGroups, { platform: 'linux', reportArguments: named });
+  for (const project of projects) {
+    const runs = list.filter(task => task.commands[0][1][2].endsWith(project.path));
+    assert.deepEqual(runs.map(task => task.framework), [null, 'net11.0'], project.path);
+    assert.deepEqual(runs.map(task => task.commands[0][1].slice(runs[0].commands[0][1].indexOf('--framework'), runs[0].commands[0][1].indexOf('--framework') + 2)),
+      [['--framework', 'net10.0'], ['--framework', 'net11.0']]);
+    assert.deepEqual(runs.map(task => task.commands[0][1].at(-1)), [`artifacts/test-results/${project.group}/x`, `artifacts/test-results/${project.group}/x.net11.0`]);
+  }
+  // Every other suite runs without --framework.
+  assert.ok(list.filter(task => !projects.some(project => task.commands[0][1][2]?.endsWith(project.path)) && task.name !== 'application fixtures')
+    .every(task => !task.commands[0][1].includes('--framework')));
 });
 
 test('at most <parallel> tasks run at once, in order, and every task runs after another failed', async () => {

@@ -72,6 +72,63 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "10.0.14"
         }
       }
+    },
+    "net11.0": {
+      "CsWebUi": {
+        "type": "Direct",
+        "requested": "[2.5.0-beta.4.11, 3.0.0)",
+        "resolved": "2.5.0-beta.4.11",
+        "contentHash": "VqkcVfk0ZiXxu20DDmFnNdTZGTKksJ+AhiD+8X2TCKUkVkI81qeOTayLD6YmqKotmOyATdzTSLkRKszekqluzA==",
+        "dependencies": {
+          "CsWebUi.Native": "2.5.0-beta.4.11"
+        }
+      },
+      "Microsoft.CodeAnalysis.PublicApiAnalyzers": {
+        "type": "Direct",
+        "requested": "[5.6.0, )",
+        "resolved": "5.6.0",
+        "contentHash": "W4kJGezNIKLzo0Ak5FAQDFvkMf2U7DtGL4THmHyRSApfKsKt5V+eX/bU0ZLKAt/uf9Bb2o1bi0YDKj/GRB/vYQ=="
+      },
+      "Microsoft.Extensions.DependencyInjection.Abstractions": {
+        "type": "Direct",
+        "requested": "[10.0.14, )",
+        "resolved": "10.0.14",
+        "contentHash": "QtpQzuSZVyTPCuHW058yCs9Nj0394uUkNyFHS813nOmK9UgUdBdaprJ5PPsBgsQIpxADTsTkbaMMonykem6qdw=="
+      },
+      "Microsoft.NET.ILLink.Tasks": {
+        "type": "Direct",
+        "requested": "[11.0.0, )",
+        "resolved": "11.0.0",
+        "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
+      },
+      "runic.application.views": {
+        "type": "Project",
+        "dependencies": {
+          "Runic.Navigation": "[0.25.0, )",
+          "Runic.Platform": "[0.25.0, )"
+        }
+      },
+      "runic.assets": {
+        "type": "Project"
+      },
+      "runic.navigation": {
+        "type": "Project"
+      },
+      "runic.platform": {
+        "type": "Project"
+      },
+      "runic.platform.runtime": {
+        "type": "Project",
+        "dependencies": {
+          "Runic.Platform": "[0.25.0, )"
+        }
+      },
+      "CsWebUi.Native": {
+        "type": "CentralTransitive",
+        "requested": "[2.5.0-beta.4.11, 3.0.0)",
+        "resolved": "2.5.0-beta.4.11",
+        "contentHash": "ihJfMKFQUq7V268ONDuHSHP3Jd2FlKLeHcllh6h10I3G7n0POmzMCWBOMmiDOBBDTtTxd4fIuzY/lbBNcDDi7A=="
+      }
     }
   }
 }

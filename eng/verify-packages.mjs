@@ -32,6 +32,12 @@ const nativeProviders = new Set([
 // that must be present, `dependencies` the complete nuspec dependency list, and
 // `exactDependencies` the dependencies pinned to exactly the workspace version.
 // `requires`/`forbidden` dependencies that must or must not appear in it.
+// The target frameworks of every shipping library (eng/build/target-frameworks.props; #1460, D088.1): each packs both
+// releases' assemblies, net11.0's compiled with runtime async. NuGet writes a -windows framework with its platform version.
+export const libraryFrameworks = ["net10.0", "net11.0"];
+export const windowsLibraryFrameworks = ["net10.0-windows7.0", "net11.0-windows7.0"];
+export const libraryFiles = (name, frameworks = libraryFrameworks) =>
+  frameworks.flatMap(framework => [`lib/${framework}/${name}.dll`, `lib/${framework}/${name}.xml`]);
 const nativeServerRuntimes = ["linux-x64", "linux-arm64", "linux-musl-x64", "linux-musl-arm64", "win-x64", "win-arm64", "osx-arm64"];
 export const packageLayouts = {
   // One static library each, which only Runic.Desktop.NativeServer's targets use.
@@ -42,14 +48,14 @@ export const packageLayouts = {
   }])),
   // Navigation is a plain library: no build targets, tools or content (W240-001 D3).
   "Runic.Navigation": {
-    files: ["README.md", "Runic.Navigation.nuspec", "icon.png", "lib/net10.0/Runic.Navigation.dll", "lib/net10.0/Runic.Navigation.xml"],
+    files: ["README.md", "Runic.Navigation.nuspec", "icon.png", ...libraryFiles("Runic.Navigation")],
     dependencies: ["Microsoft.Extensions.DependencyInjection.Abstractions", "Microsoft.Extensions.Logging.Abstractions"],
   },
   // The ReactiveUI navigation adapters depend on Runic.Navigation and ReactiveUI, never on
   // Runic.Application.Views (W240-001 §9). `requires` lists dependencies that must be present and
   // `forbidden` patterns that no dependency may match.
   "Runic.Navigation.ReactiveUI": {
-    files: ["README.md", "Runic.Navigation.ReactiveUI.nuspec", "icon.png", "lib/net10.0/Runic.Navigation.ReactiveUI.dll", "lib/net10.0/Runic.Navigation.ReactiveUI.xml",
+    files: ["README.md", "Runic.Navigation.ReactiveUI.nuspec", "icon.png", ...libraryFiles("Runic.Navigation.ReactiveUI"),
       // RUNICNAV002: both navigation flavors in one application.
       "buildTransitive/Runic.Navigation.ReactiveUI.props", "buildTransitive/Runic.Navigation.ReactiveUI.targets"],
     requires: ["Runic.Navigation", "ReactiveUI"],
@@ -57,7 +63,7 @@ export const packageLayouts = {
     forbidden: [/^Runic\.Application/i, /^ReactiveUI\.Reactive$/i],
   },
   "Runic.Navigation.ReactiveUI.Reactive": {
-    files: ["README.md", "Runic.Navigation.ReactiveUI.Reactive.nuspec", "icon.png", "lib/net10.0/Runic.Navigation.ReactiveUI.Reactive.dll", "lib/net10.0/Runic.Navigation.ReactiveUI.Reactive.xml",
+    files: ["README.md", "Runic.Navigation.ReactiveUI.Reactive.nuspec", "icon.png", ...libraryFiles("Runic.Navigation.ReactiveUI.Reactive"),
       // RUNICNAV002: both navigation flavors in one application.
       "buildTransitive/Runic.Navigation.ReactiveUI.Reactive.props", "buildTransitive/Runic.Navigation.ReactiveUI.Reactive.targets"],
     requires: ["Runic.Navigation", "ReactiveUI.Reactive"],
@@ -67,7 +73,7 @@ export const packageLayouts = {
   // The WPF hosts depend on Runic.Navigation and the WPF framework only (W240-001 §8) and
   // carry no build assets.
   "Runic.Navigation.Wpf": {
-    files: ["README.md", "Runic.Navigation.Wpf.nuspec", "icon.png", "lib/net10.0-windows7.0/Runic.Navigation.Wpf.dll", "lib/net10.0-windows7.0/Runic.Navigation.Wpf.xml"],
+    files: ["README.md", "Runic.Navigation.Wpf.nuspec", "icon.png", ...libraryFiles("Runic.Navigation.Wpf", windowsLibraryFrameworks)],
     requires: ["Runic.Navigation"],
     exactDependencies: ["Runic.Navigation"],
     forbidden: [/^Runic\.(?!Navigation$)/i],
@@ -91,7 +97,7 @@ export const packageLayouts = {
   // The packed generator loads region slots from Runic.Navigation (W240-001 §4.3). The RUNICBRIDGE shape analyzers and
   // their code fixes ship under analyzers/ (#962).
   "Runic.Application.Views": {
-    includes: ["lib/net10.0/Runic.Application.Views.dll", "tools/net10.0/Runic.Navigation.dll", "buildTransitive/Runic.Application.Views.props", "buildTransitive/Runic.Application.Views.targets",
+    includes: [...libraryFrameworks.map(framework => `lib/${framework}/Runic.Application.Views.dll`), "tools/net10.0/Runic.Navigation.dll", "buildTransitive/Runic.Application.Views.props", "buildTransitive/Runic.Application.Views.targets",
       "analyzers/dotnet/cs/Runic.Application.Views.Analyzers.dll", "analyzers/dotnet/cs/Runic.Application.Views.Analyzers.CodeFixes.dll",
       // R7 G6: the TypeScript emitter's launcher and the bundled emitter for projects without a frontend.
       "buildTransitive/runic-views-codegen.mjs", "tools/codegen/index.js",
@@ -107,7 +113,7 @@ export const packageLayouts = {
   // runtime bounded to its minor, and no dependency on the development-only Runic.Translations.Build.
   "Runic.Application.Views.Translations": {
     files: ["README.md", "Runic.Application.Views.Translations.nuspec", "icon.png",
-      "lib/net10.0/Runic.Application.Views.Translations.dll", "lib/net10.0/Runic.Application.Views.Translations.xml",
+      ...libraryFiles("Runic.Application.Views.Translations"),
       "buildTransitive/Runic.Application.Views.Translations.props", "runic/runic-views/catalog.props", "runic/runic-views/contract.json",
       "runic/runic-views/runic.json", "runic/runic-views/en.rmf2", "runic/runic-views/de.rmf2"],
     dependencies: ["Microsoft.Extensions.DependencyInjection.Abstractions", "Microsoft.Extensions.Logging.Abstractions",
@@ -121,7 +127,7 @@ export const packageLayouts = {
   // its buildTransitive targets copy into the application as dictionaries/, and WeCantSpell.Hunspell, whose types no API
   // exposes. No Runic package: it shares Runic.Desktop's tag matching as source.
   "Runic.Spelling": {
-    files: ["README.md", "Runic.Spelling.nuspec", "icon.png", "lib/net10.0/Runic.Spelling.dll", "lib/net10.0/Runic.Spelling.xml",
+    files: ["README.md", "Runic.Spelling.nuspec", "icon.png", ...libraryFiles("Runic.Spelling"),
       "buildTransitive/Runic.Spelling.targets", "dictionaries/en_US.dic", "dictionaries/en_US.aff", "dictionaries/en_GB.dic",
       "dictionaries/en_GB.aff", "dictionaries/README_en_US.txt", "dictionaries/README_en_GB.txt", "dictionaries/LICENSE_WeCantSpell.Hunspell.txt"],
     dependencies: ["WeCantSpell.Hunspell"],
@@ -157,7 +163,7 @@ export const packageLayouts = {
   "Runic.Desktop.Kestrel": {
     requires: ["Runic.Desktop"],
     exactDependencies: ["Runic.Desktop"],
-    includes: ["lib/net10.0/Runic.Desktop.Kestrel.dll", "buildTransitive/Runic.Desktop.Kestrel.props",
+    includes: [...libraryFrameworks.map(framework => `lib/${framework}/Runic.Desktop.Kestrel.dll`), "buildTransitive/Runic.Desktop.Kestrel.props",
       "buildTransitive/Runic.Desktop.Kestrel.HelpLinks.props", "buildTransitive/Runic.Desktop.Kestrel.targets"],
   },
   // The privileged-action targets validate RunicPrivilegedAction items and generate their declarations; the props
@@ -170,7 +176,7 @@ export const packageLayouts = {
   "Runic.Platform.MacOS": { includes: ["buildTransitive/Runic.Platform.MacOS.props", "buildTransitive/Runic.Platform.MacOS.targets"] },
   // The Polkit targets generate the policy; the props carry their help links (W300-004).
   "Runic.Platform.Linux.Polkit": {
-    files: ["README.md", "Runic.Platform.Linux.Polkit.nuspec", "icon.png", "lib/net10.0/Runic.Platform.Linux.Polkit.dll", "lib/net10.0/Runic.Platform.Linux.Polkit.xml",
+    files: ["README.md", "Runic.Platform.Linux.Polkit.nuspec", "icon.png", ...libraryFiles("Runic.Platform.Linux.Polkit"),
       "buildTransitive/Runic.Platform.Linux.Polkit.props", "buildTransitive/Runic.Platform.Linux.Polkit.targets"],
     dependencies: ["Runic.Platform"],
     exactDependencies: ["Runic.Platform"],
@@ -180,14 +186,14 @@ export const packageLayouts = {
   "Runic.Platform.Linux.DBus": {
     files: ["README.md", "Runic.Platform.Linux.DBus.nuspec", "icon.png", "NOTICE", "licenses/Tmds.DBus-LICENSE.txt",
       "analyzers/dotnet/cs/Runic.Platform.Linux.DBus.Generator.dll", "buildTransitive/Runic.Platform.Linux.DBus.props",
-      "lib/net10.0/Runic.Platform.Linux.DBus.dll", "lib/net10.0/Runic.Platform.Linux.DBus.xml"],
+      ...libraryFiles("Runic.Platform.Linux.DBus")],
     dependencies: ["Microsoft.Extensions.DependencyInjection.Abstractions", "Runic.Platform", "Tmds.DBus.Protocol"],
     exactDependencies: ["Runic.Platform"],
   },
   // The elevation targets generate the WindowsElevation options and check helpers; the manifest is the helpers'
   // requireAdministrator default (W300-025).
   "Runic.Platform.Windows.Elevation": {
-    files: ["README.md", "Runic.Platform.Windows.Elevation.nuspec", "icon.png", "lib/net10.0/Runic.Platform.Windows.Elevation.dll", "lib/net10.0/Runic.Platform.Windows.Elevation.xml",
+    files: ["README.md", "Runic.Platform.Windows.Elevation.nuspec", "icon.png", ...libraryFiles("Runic.Platform.Windows.Elevation"),
       "buildTransitive/Runic.Platform.Windows.Elevation.props", "buildTransitive/Runic.Platform.Windows.Elevation.targets", "buildTransitive/Runic.Platform.Windows.Elevation.manifest"],
     // WindowsElevationOptions.Owner takes Runic.Platform.Runtime's INativeWindowOwner (W319-003 el-03).
     dependencies: ["Runic.Platform.Runtime"],
@@ -203,8 +209,11 @@ export const packageLayouts = {
 };
 
 export function verifyPackageLayout(nupkg, name, version, layout = packageLayouts[name]) {
-  if (!layout) return;
   const files = nupkgFiles(nupkg);
+  // A library's net10.0 assembly comes with its net11.0 build (#1460).
+  for (const file of files.filter(file => /^lib\/net10\.0(?:-windows[\d.]*)?\/[^/]+\.dll$/.test(file)))
+    assert.ok(files.includes(file.replace("lib/net10.0", "lib/net11.0")), `${name} packs ${file} without its net11.0 build`);
+  if (!layout) return;
   if (layout.files) assert.deepEqual(files, [...layout.files].sort(), `${name} has an unexpected nupkg layout`);
   for (const file of layout.includes ?? []) assert.ok(files.includes(file), `${name} does not pack ${file}`);
   if (layout.dependencies)
@@ -472,6 +481,7 @@ public sealed class ConsumerViewModel : INotifyPropertyChanged
       selectedProvider: nativeProviders.has(p.name.toLowerCase()) ? p.name.toLowerCase() : undefined,
     });
   }
+  if (!packageName || packageName === "Runic.Application.Views.Desktop") verifyNet11Consumer(directory, env);
   if (!packageName || packageName === viewsTranslations) verifyViewsTranslationsConsumer(directory, env);
   if (!packageName || packageName === "Runic.Application.Views") verifyViewsAnalyzerConsumers(directory, env);
   if (!packageName || packageName === "Runic.Platform") verifyPlatformAnalyzerConsumers(directory, env);
@@ -715,6 +725,24 @@ export function verifyViewsTranslationsVite(frontend, env) {
 
 // An application with German and its own wording of single runic-views messages (runic.json "overrides"), built against
 // the packed catalog: tests/fixtures/application/views-translations-consumer.
+// #1460: a net11.0 application restores the net11.0 builds of the libraries, which are compiled with runtime async,
+// and runs with them; the library consumers above target net10.0.
+function verifyNet11Consumer(directory, env) {
+  const consumer = join(directory, "net11.0");
+  mkdirSync(consumer);
+  writeFileSync(join(consumer, "Consumer.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net11.0</TargetFramework><OutputType>Exe</OutputType><RunicDesktopServer>None</RunicDesktopServer><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>true</TreatWarningsAsErrors><RunicApplicationFrontendGenerationEnabled>false</RunicApplicationFrontendGenerationEnabled></PropertyGroup><ItemGroup><PackageReference Include="Runic.Application.Views.Desktop" Version="${workspace.version}"/></ItemGroup></Project>`);
+  writeFileSync(join(consumer, "Program.cs"), `Console.WriteLine(typeof(Runic.Application.Views.Desktop.RunicDesktopHost).Assembly.GetName().Name);`);
+  run("dotnet", ["run", "--project", "Consumer.csproj", "--configuration", configuration], consumer, env);
+  const assets = JSON.parse(readFileSync(join(consumer, "obj/project.assets.json"), "utf8"));
+  const owned = new Set(workspace.nuget.map(packageEntry => packageEntry.name.toLowerCase()));
+  const runic = Object.entries(assets.targets["net11.0"]).filter(([key]) => owned.has(key.split("/")[0].toLowerCase()));
+  const assemblies = runic.flatMap(([key, library]) => Object.keys(library.runtime ?? {}).filter(path => !path.endsWith("/_._")).map(path => `${key}: ${path}`));
+  assert.ok(runic.length >= 4 && assemblies.length >= 4, `The net11.0 consumer restored too few Runic packages: ${runic.map(([key]) => key).join(", ")}`);
+  const other = assemblies.filter(entry => !/: lib\/net11\.0\//.test(entry));
+  assert.deepEqual(other, [], "A net11.0 application must get the libraries' net11.0 assemblies");
+  console.log(`The net11.0 consumer runs with the net11.0 builds of ${runic.length} Runic packages.`);
+}
+
 function verifyViewsTranslationsConsumer(directory, env) {
   const consumer = join(directory, "views-translations-consumer");
   cpSync(resolve(root, "tests/fixtures/application/views-translations-consumer"), consumer, { recursive: true });

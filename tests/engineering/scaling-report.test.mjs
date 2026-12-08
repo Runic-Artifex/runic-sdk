@@ -108,7 +108,8 @@ test("the managed report and the NativeAOT size budgets each take their own entr
 test("the Desktop fixtures' ILC response files must have Runic's publish feature switches, and net11.0 its Bridges", () => {
   expect(fixtures.desktop.features).toEqual(publishFeatureSwitches);
   expect(fixtures["desktop-net11"]).toMatchObject({ targetFramework: "net11.0", features: publishFeatureSwitches, bridges: ["Shell"], beside: "10" });
-  expect(Object.keys(metrics).filter(name => metrics[name].fixture === "desktop-net11")).toEqual(["aot/desktop-net11/executable-bytes"]);
+  expect(Object.keys(metrics).filter(name => metrics[name].fixture === "desktop-net11")).toEqual(["aot/desktop-net11/executable-bytes",
+    "aot/desktop-net11/runic-async-state-machines"]);
   const rsp = ["--targetos:linux", ...publishFeatureSwitches.map(feature => `--feature:${feature}`), "--feature:System.Foo=false",
     "--runtimeknob:Runic.Application.Views.Blobs=false"].join("\n");
   expect(runicFeatures(rsp)).toEqual(publishFeatureSwitches);
@@ -148,7 +149,7 @@ test("the NativeAOT size measurement counts the records that name a fixture View
   const build = measurement(1000, records);
   expect(build).toEqual({
     executableBytes: 1000, viewModelTypes: 3, viewModelTypeBytes: 200, generatedGenericTypes: 2, viewModelMethodBytes: 7, viewModelBridgeMethods: 2,
-    types: 5, assemblyBytes: { "Runic.Application.Views": 603, "System.Private.CoreLib": 100, AotSize: 627, "System.Net.Http": 24 },
+    types: 5, runicAsyncStateMachines: 0, assemblyBytes: { "Runic.Application.Views": 603, "System.Private.CoreLib": 100, AotSize: 627, "System.Net.Http": 24 },
   });
   expect(metrics["aot/framework/System.Net.Http"].value(build)).toBe(24);
   expect(metrics["aot/framework/System.Net.Security"].value(build)).toBe(0);
@@ -159,6 +160,26 @@ test("the NativeAOT size measurement counts the records that name a fixture View
     "public sealed partial class Shell : ObservableObject", "public sealed partial class Vm0 : ObservableObject",
     "public sealed partial class Vm1 : ObservableObject"]);
   expect(source).toContain("public ViewRequest<FocusRow> Focus { get; } = new();");
+});
+
+test("the NativeAOT size check counts Runic's async state machines that a builder or box is instantiated over (#1460)", () => {
+  const records = [
+    // An async method's state machine, its box and its builder's Start: counted once.
+    "Types\t40\tRunic.Desktop\tRunic.Desktop.WebUiWindow+<ShowAsync>d__12",
+    "Methods\t300\tRunic.Desktop\tRunic.Desktop.WebUiWindow+<ShowAsync>d__12.MoveNext",
+    "Types\t80\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1<Boolean,Runic.Desktop.WebUiWindow+<ShowAsync>d__12>",
+    "Methods\t60\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<Runic.Desktop.WebUiWindow+<ShowAsync>d__12>",
+    // An async iterator's, which runtime async keeps.
+    "Types\t40\tRunic.Platform\tRunic.Platform.DesktopSettings+<WatchAsync>d__7",
+    "Methods\t20\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncIteratorMethodBuilder.MoveNext<Runic.Platform.DesktopSettings+<WatchAsync>d__7>",
+    // A synchronous iterator's state machine and an application's async state machine are not Runic's async ones.
+    "Types\t30\tRunic.Navigation\tRunic.Navigation.RegionPath+<Segments>d__3",
+    "Types\t40\tAotSizeNet11\tAotSize.Models.Shell+<LoadAsync>d__30",
+    "Types\t80\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder+AsyncStateMachineBox`1<AotSize.Models.Shell+<LoadAsync>d__30>",
+  ].join("\n");
+  const build = measurement(1000, records);
+  expect(build.runicAsyncStateMachines).toBe(2);
+  expect(metrics["aot/desktop-net11/runic-async-state-machines"].value(build)).toBe(2);
 });
 
 test("the NativeAOT size check adds its noise before the class factor and at the larger size", () => {

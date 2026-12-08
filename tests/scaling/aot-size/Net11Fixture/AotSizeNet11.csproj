@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The net11.0 application of the NativeAOT checks (tests/scaling/README.md, "NativeAOT size"; D088.1): the Runic.Desktop
-       host fixture (../DesktopFixture) targeting net11.0, on the repository's net10.0 packages. Its publish runs ILC 11
+       host fixture (../DesktopFixture) targeting net11.0, on the net11.0 builds of the libraries, which are compiled with
+       runtime async (#1460; aot/desktop-net11/runic-async-state-machines counts what is left). Its publish runs ILC 11
        and ILLink 11, which take the trimmer's feature settings from _PrepareTrimConfiguration instead of
        PrepareForILLink (#1456), and its build runs the Bridge generator, a net10.0 tool, on a machine that also has the
        .NET 10 runtime (#1457). measure.mjs checks the feature switches in its ILC response file and that its Bridges

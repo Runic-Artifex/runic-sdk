@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../../../eng/build/assets.props" />
   <PropertyGroup>
-    <TargetFramework>$(RunicAssetsDefaultTargetFramework)</TargetFramework>
+    <TargetFrameworks>$(RunicLibraryTargetFrameworks)</TargetFrameworks>
     <RunicAssetsShippingProject>true</RunicAssetsShippingProject>
     <AssemblyName>Runic.Assets.Desktop</AssemblyName>
     <RootNamespace>Runic.Assets.Desktop</RootNamespace>

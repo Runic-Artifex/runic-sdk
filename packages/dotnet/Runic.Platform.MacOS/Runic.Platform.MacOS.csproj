@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../../../eng/build/platform.props" />
   <PropertyGroup>
-    <TargetFramework>$(RunicApplicationDefaultTargetFramework)</TargetFramework>
+    <TargetFrameworks>$(RunicLibraryTargetFrameworks)</TargetFrameworks>
     <RunicApplicationShippingProject>true</RunicApplicationShippingProject>
     <PackageId>Runic.Platform.MacOS</PackageId>
     <Description>AppKit owned file dialogs, scoped file access, text clipboard, desktop services and privileged actions for Runic on macOS.</Description>

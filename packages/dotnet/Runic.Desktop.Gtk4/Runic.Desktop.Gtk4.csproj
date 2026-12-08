@@ -1,4 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- Before desktop.props, which sets TargetFramework when no TargetFrameworks is set. -->
+  <PropertyGroup>
+    <TargetFrameworks>$(RunicLibraryTargetFrameworks)</TargetFrameworks>
+  </PropertyGroup>
   <Import Project="../../../eng/build/desktop.props" />
   <PropertyGroup>
     <AssemblyName>Runic.Desktop.Gtk4</AssemblyName>

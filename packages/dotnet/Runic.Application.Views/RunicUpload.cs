@@ -144,7 +144,11 @@ public sealed class RunicUpload
                     or System.Globalization.UnicodeCategory.Surrogate or System.Globalization.UnicodeCategory.OtherNotAssigned)
                 continue;
             if (builder.Length + rune.Utf16SequenceLength > 255) break;
+#if NET11_0_OR_GREATER
+            builder.Append(rune);
+#else
             builder.Append(rune.ToString());
+#endif
         }
         var result = builder.ToString().Trim().TrimEnd('.');
         return result.Length == 0 || result == ".." ? "upload" : result;

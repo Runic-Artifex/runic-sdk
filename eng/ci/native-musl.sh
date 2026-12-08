@@ -106,7 +106,7 @@ dbus-run-session -- artifacts/portal-aot/Runic.Platform.Linux.Portal.Tests --tre
 
 step "Verify privileged actions and platform runtime conformance with NativeAOT"
 # shellcheck disable=SC2086
-dotnet publish tests/dotnet/Runic.Platform.Linux.Polkit.Tests $aot -o artifacts/polkit-aot
+dotnet publish tests/dotnet/Runic.Platform.Linux.Polkit.Tests -f net10.0 $aot -o artifacts/polkit-aot
 artifacts/polkit-aot/Runic.Platform.Linux.Polkit.Tests
 # shellcheck disable=SC2086
 dotnet publish tests/dotnet/Runic.Platform.Runtime.Tests/Runic.Platform.Runtime.Tests.csproj $aot -o artifacts/platform-runtime-aot

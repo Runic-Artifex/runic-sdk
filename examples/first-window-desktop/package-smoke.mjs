@@ -54,8 +54,10 @@ function run(command, args, cwd = root, env = process.env) {
 
 try {
   await run("dotnet", ["build", "examples/first-window-desktop/FirstWindowDesktop.csproj", "-c", "Release"]);
-  // The example builds only the net10.0 assembly; the package also has the net10.0-windows one.
-  await run("dotnet", ["build", "packages/dotnet/Runic.Application.Views.Desktop/Runic.Application.Views.Desktop.csproj", "-c", "Release"]);
+  // The example builds only the net10.0 assemblies; the packages also have the net11.0 ones (#1460) and
+  // Runic.Application.Views.Desktop the -windows ones.
+  for (const [, project] of projects)
+    await run("dotnet", ["build", `packages/dotnet/${project}/${project}.csproj`, "-c", "Release"]);
   // The Runic.Assets package carries the packer, which packing with --no-build does not build.
   await run("dotnet", ["build", "tools/Runic.Assets.Packer/Runic.Assets.Packer.csproj", "-c", "Release"]);
   await mkdir(feed);

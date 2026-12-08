@@ -7,6 +7,7 @@ import { managedGroups, managedTests, applicationFixtureCommands, testReportArgu
 export function selection(scope) {
   // The application group also builds and runs the fixtures outside RunicSdk.Core.slnx, as CI does.
   if (managedGroups.includes(scope)) return {kind: 'managed', paths: managedTests().filter(p => p.group === scope).map(p => p.path),
+    frameworks: Object.fromEntries(managedTests().filter(p => p.group === scope).map(p => [p.path, p.frameworks])),
     commands: scope === 'application' ? applicationFixtureCommands(configuration) : []};
   if (scope === 'engineering') return {kind: 'bun', paths: engineeringTestDirectories.flatMap(dir =>
     readdirSync(resolve(root, dir)).filter(name => name.endsWith('.test.mjs')).map(name => `./${dir}/${name}`))};
@@ -51,8 +52,13 @@ function main() {
     // against another runtime than the checkout's, so it is rebuilt.
     if (viewsRuntimeStale()) viewsRuntime();
     for (const path of selected.paths) {
-      const args = [...testReportArguments(path, extra), ...extra];
-      run('dotnet', ['run', '--project', path, '-c', configuration, ...(args.length ? ['--', ...args] : [])]);
+      // A suite that also runs on net11.0 (eng/ci/plan.mjs, net11TestFrameworks) runs once per framework.
+      const frameworks = selected.frameworks?.[path] ?? [];
+      for (const framework of frameworks.length ? frameworks : [null]) {
+        const other = framework && framework !== frameworks[0] ? framework : null;
+        const args = [...testReportArguments(path, extra, undefined, undefined, other), ...extra];
+        run('dotnet', ['run', '--project', path, '-c', configuration, ...(framework ? ['--framework', framework] : []), ...(args.length ? ['--', ...args] : [])]);
+      }
     }
     for (const [command, args] of selected.commands ?? []) run(command, args);
   }

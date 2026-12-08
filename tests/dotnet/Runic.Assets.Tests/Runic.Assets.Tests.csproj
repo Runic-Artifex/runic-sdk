@@ -4,7 +4,7 @@
     <RunicTestTimeouts>true</RunicTestTimeouts>
     <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
     <OutputType>Exe</OutputType>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFrameworks>$(RunicNet11TestTargetFrameworks)</TargetFrameworks>
     <IsPackable>false</IsPackable>
     <NoWarn>$(NoWarn);CA1861</NoWarn>
     <TUnitImplicitUsings>false</TUnitImplicitUsings>
