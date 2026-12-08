@@ -468,7 +468,7 @@ action `setAppearance` changes.
   and web engine (the capability `webview`), for the inspector variables. Serve-only is a variable of `environment`.
 - `environment`: the [development variables](../development-host-profile.md#development-variables) and others, by
   name, a text or `null` (removed), or `{"$devServer": "/"}`, the development server's address with that path. A
-  scenario names Runic's variables by their 0.25 names: the runner sets each `RAX_` name also as its `RUNIC_` name, and
+  scenario names Runic's variables by their 0.25 names: the runner sets each `RAX_` name also as its `RUNIC_` name, and <!-- rax-rename: keep -->
   `RAX_ENVIRONMENT` also as `DOTNET_ENVIRONMENT`, as the development tool does, so a host for 0.24 and one for 0.25 read
   the same environment; every variable of the profile that the scenario does not set is removed.
 - `devServer`: the development server's answers by path: `status`, and optionally `type`, `body` and `headers`.

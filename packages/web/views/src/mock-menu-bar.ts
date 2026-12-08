@@ -5,7 +5,10 @@ import { createMockBridge, installMockBridge, type MockBridge } from "./mock-bri
 import { isApplePlatform } from "./shortcuts.js";
 import type { RunicBridgeClient } from "./transport.js";
 
-const menuBarRoute = "runic.menu-bar";
+// The route's names. The rename of 0.25 renames it to "rax.menu-bar"; like a host, the mock serves both names through 1.0.x
+// and pushes under the name the page watched with (specs/desktop/menu-bar-page.md, "Rename window").
+const formerMenuBarRoute = "runic.menu-bar";  // rax-rename: keep
+const renamedMenuBarRoute = "rax.menu-bar";
 // The lease's default owner, which returns the "app" lease. The rename of 0.25 renames it to "rax"; like a host, the mock
 // accepts both spellings through 1.0.x and keeps the former one (specs/desktop/menu-bar-page.md, "Shortcut lease").
 const formerDefaultShortcuts = "runic";  // rax-rename: keep
@@ -80,7 +83,8 @@ export function installMockMenuBar(menus: readonly MenuBarMenu[], options: MockM
   let revision = 1;
   let menusRevision = 1;
   let leases = 0;
-  let watching = false;
+  // The name of the route the page watches under, or undefined while it does not watch.
+  let watched: string | undefined;
 
   const stateOf = () => ({
     protocol: 2, revision, placement, platform, menus: current,
@@ -88,16 +92,16 @@ export function installMockMenuBar(menus: readonly MenuBarMenu[], options: MockM
   });
   const publish = () => {
     revision++;
-    if (watching) bridge.push({ kind: "menu-bar", route: menuBarRoute, state: stateOf() });
+    if (watched !== undefined) bridge.push({ kind: "menu-bar", route: watched, state: stateOf() });
   };
   const invalid = { ok: false, error: { kind: "rejected", reason: "invalid-request", message: "The menu bar request is invalid." } };
 
-  bridge.onConnectionChange(connected => { if (!connected) { leases = 0; watching = false; } });
+  bridge.onConnectionChange(connected => { if (!connected) { leases = 0; watched = undefined; } });
   bridge.intercept(({ route, kind, message }) => {
-    if (route !== menuBarRoute) return undefined;
+    if (route !== formerMenuBarRoute && route !== renamedMenuBarRoute) return undefined;
     switch (kind) {
-      case "menu-bar-watch": watching = true; return { ok: true, state: stateOf() };
-      case "menu-bar-unwatch": watching = false; return { ok: true };
+      case "menu-bar-watch": watched = route; return { ok: true, state: stateOf() };
+      case "menu-bar-unwatch": watched = undefined; return { ok: true };
       case "menu-bar-invoke": {
         const at = message["revision"];
         const key = message["key"];

@@ -260,8 +260,11 @@ export function decodeValue(type, value, parameters = {}) {
 const isObject = value => value !== null && typeof value === "object" && !Array.isArray(value);
 const isSafe = value => Number.isSafeInteger(value) && value >= 0;
 const isIdentifier = value => typeof value === "string" && value.length >= 1 && value.length <= 128 && /^[!-~]+$/.test(value);
-// README.md, "Routes and members": a reserved route starts with runic., or with rax. during the rename window.
-const isRoute = value => typeof value === "string" && value.length <= 128 && /^(?:[A-Za-z0-9_-]+|(?:runic|rax)\.[A-Za-z0-9_.-]+)$/.test(value);
+// README.md, "Routes and members": a reserved route starts with a reserved prefix, of either spelling during the rename
+// window. The rename of 0.25 keeps the former prefix here (rename plan P11).
+const reservedRoutePrefixes = ["runic", "rax"];  // rax-rename: keep
+const routePattern = new RegExp(`^(?:[A-Za-z0-9_-]+|(?:${reservedRoutePrefixes.join("|")})\\.[A-Za-z0-9_.-]+)$`);
+const isRoute = value => typeof value === "string" && value.length <= 128 && routePattern.test(value);
 const isMember = value => typeof value === "string" && value.length > 0;
 const isContract = value => typeof value === "string" && value.lastIndexOf(":") > 0 && /^[!-9;-~]{1,128}$/.test(value.slice(value.lastIndexOf(":") + 1));
 const isName = (value, maximum) => typeof value === "string" && value.length >= 1 && value.length <= maximum;

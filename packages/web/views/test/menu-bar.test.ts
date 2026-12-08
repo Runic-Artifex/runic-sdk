@@ -277,7 +277,7 @@ test("shortcuts: \"app\" takes the lease, handleKeyDown invokes, and dispose or 
 
   lifetime.abort();
   await until(() => !host.leased, "Aborting did not release the lease.");
-  assert.deepEqual(host.bridge.calls.filter(call => call.kind === "menu-bar-shortcuts").at(-1)!.message["shortcuts"], "runic");
+  assert.deepEqual(host.bridge.calls.filter(call => call.kind === "menu-bar-shortcuts").at(-1)!.message["shortcuts"], "runic");  // rax-rename: keep
   assert.equal(bar.handleKeyDown(event), false, "A disposed controller matched a shortcut.");
   await assert.rejects(bar.invoke(item(fixture.menus, "file.new")), (error: { kind?: string }) => error.kind === "released");
 });
@@ -287,18 +287,39 @@ test("the mock host returns a lease under either spelling of the default owner a
   const bar = controller();
   await until(() => bar.current.status === "ready", "The controller did not connect.");
   const session = host.bridge.calls.find(call => call.kind === "hello")!.message["session"];
-  const lease = async (shortcuts: string) => JSON.parse(await host.bridge.request(JSON.stringify({
-    kind: "menu-bar-shortcuts", route: "runic.menu-bar", session, shortcuts }))) as Record<string, any>;  // rax-rename: keep
-  // The rename window (specs/desktop/menu-bar-page.md, "Shortcut lease"): "runic" and "rax" both return the lease.
-  for (const owner of ["runic", "rax"]) {  // rax-rename: keep
-    assert.equal((await lease("app"))["state"]?.["shortcuts"], "app");
-    assert.equal(host.leased, true);
-    assert.equal((await lease(owner))["state"]?.["shortcuts"], "host", owner);
-    assert.equal(host.leased, false, owner);
+  const lease = async (route: string, shortcuts: string) => JSON.parse(await host.bridge.request(JSON.stringify({
+    kind: "menu-bar-shortcuts", route, session, shortcuts }))) as Record<string, any>;
+  // The rename window (specs/desktop/menu-bar-page.md, "Rename window" and "Shortcut lease"): under either name of the
+  // route, "runic" and "rax" both return the lease.
+  for (const route of ["runic.menu-bar", "rax.menu-bar"]) {  // rax-rename: keep
+    for (const owner of ["runic", "rax"]) {  // rax-rename: keep
+      assert.equal((await lease(route, "app"))["state"]?.["shortcuts"], "app", route);
+      assert.equal(host.leased, true, route);
+      assert.equal((await lease(route, owner))["state"]?.["shortcuts"], "host", `${route} ${owner}`);
+      assert.equal(host.leased, false, `${route} ${owner}`);
+    }
   }
-  await lease("app");
-  for (const owner of ["none", "Rax", "RUNIC", ""]) assert.equal((await lease(owner))["ok"], false, owner);
+  await lease("rax.menu-bar", "app");
+  for (const owner of ["none", "Rax", "RUNIC", ""]) assert.equal((await lease("rax.menu-bar", owner))["ok"], false, owner);
   assert.equal(host.leased, true, "A refused value changed the lease.");
+  bar.dispose();
+});
+
+test("the mock host serves both names of its route and pushes under the name watched with", async () => {
+  const host = installMockMenuBar(fixture.menus, { platform: "linux" });
+  const bar = controller();
+  await until(() => bar.current.status === "ready", "The controller did not connect.");
+  const session = host.bridge.calls.find(call => call.kind === "hello")!.message["session"];
+  const pushes: { kind: string; route: string }[] = [];
+  const stop = host.bridge.onMessage(message => pushes.push(JSON.parse(message)));
+  // The rename window (specs/desktop/menu-bar-page.md, "Rename window"): one state under both names of the route.
+  for (const route of ["runic.menu-bar", "rax.menu-bar"]) {  // rax-rename: keep
+    const reply = JSON.parse(await host.bridge.request(JSON.stringify({ kind: "menu-bar-watch", route, session }))) as Record<string, any>;
+    assert.equal(reply["state"]?.["revision"], host.revision, route);
+    host.update({ placement: host.placement === "page" ? "window" : "page" });
+    assert.deepEqual(pushes.at(-1)?.route, route);
+  }
+  stop();
   bar.dispose();
 });
 
