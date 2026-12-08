@@ -84,9 +84,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: Runic-Artifex/runic-sdk
+          repository: Runic-Artifex/sdk
           # Called from another repository: the gate-ref commit (main without one); in runic-sdk: the event's commit.
-          ref: ${{ inputs.gate-ref || (github.repository != 'Runic-Artifex/runic-sdk' && 'main' || '') }}
+          ref: ${{ inputs.gate-ref || (github.repository != 'Runic-Artifex/sdk' && 'main' || '') }}
           persist-credentials: false
       # The gate's scripts use only built-in modules; the consumers bring their own dependencies.
       - uses: ./.github/actions/setup-sdk

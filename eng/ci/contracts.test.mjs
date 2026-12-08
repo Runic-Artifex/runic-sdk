@@ -722,7 +722,7 @@ test('only the feed exit\'s open job uses the train environment and the train Ap
     assert.equal(tokens.length, 1, user);
     assert.equal(tokens[0].uses, APP_TOKEN_PIN);
     assert.equal(tokens[0].with.owner, 'Runic-Artifex');
-    assert.equal(tokens[0].with.repositories, 'runic-sdk');
+    assert.equal(tokens[0].with.repositories, 'sdk');
     assert.equal(tokens[0].with['private-key'], '${{ secrets.TRAIN_APP_PRIVATE_KEY }}');
   }
   const pinned = readFileSync(resolve(root, '.github/workflows/train-feed-exit.yml'), 'utf8');

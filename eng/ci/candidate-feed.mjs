@@ -39,7 +39,7 @@ import { resolveRun, runTrainFeed } from '../train/sources.mjs';
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const SCHEMA = 'runic.sdk.candidate-feed/1';
-export const EDITORS = 'Runic-Artifex/runic-editors';
+export const EDITORS = 'Runic-Artifex/editors';
 export const EDITORS_ARTIFACTS = ['vscode-vsix', 'visualstudio-vsix'];
 export const DEFAULT_PORT = 48731;
 const GITHUB = 'https://api.github.com';

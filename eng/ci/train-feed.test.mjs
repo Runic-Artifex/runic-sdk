@@ -106,7 +106,7 @@ function exitCase({ props = trainProps(), nix = '0.13.0', listed = () => true, n
     findFeed: async (...args) => { calls.feed.push(args); return feed; },
     lists: async (name, version) => { calls.lists.push(name); return listed(name, version, time); },
     npmListed: async (name, version) => npmListed(name, version, time), npmMatches,
-    tagCommit: async (repository, tag) => ({ 'Runic-Artifex/runic-cli-sdk': cliCommit, 'Runic-Artifex/runic-translations-sdk': 'f'.repeat(40) })[repository],
+    tagCommit: async (repository, tag) => ({ 'Runic-Artifex/command-line': cliCommit, 'Runic-Artifex/translations': 'f'.repeat(40) })[repository],
     ...extra,
   });
   return { cwd, run, calls, read: file => readFileSync(join(cwd, file), 'utf8'), done: () => rmSync(cwd, { recursive: true, force: true }) };
@@ -318,7 +318,7 @@ test('the feed run is the newest main run at or after the props change whose tra
   // Run 30 (after the 0.15.1 candidate) serves 0.15.1, run 20 serves 0.15.0, run 25 has no train-feed artifact.
   const feeds = { 30: '0.15.1', 20: '0.15.0' };
   const runs = [30, 25, 20].map(id => ({ id, head_sha: id === 20 ? since : later, head_branch: 'main', event: 'push', status: 'completed', conclusion: 'success',
-    path: '.github/workflows/ci.yml', repository: { full_name: 'Runic-Artifex/runic-sdk' }, html_url: `https://github.com/Runic-Artifex/runic-sdk/actions/runs/${id}` }));
+    path: '.github/workflows/ci.yml', repository: { full_name: 'Runic-Artifex/sdk' }, html_url: `https://github.com/Runic-Artifex/sdk/actions/runs/${id}` }));
   const fetchImpl = async target => {
     const { pathname, searchParams } = new URL(target);
     if (pathname.endsWith('/actions/workflows/ci.yml/runs'))
@@ -334,7 +334,7 @@ test('the feed run is the newest main run at or after the props change whose tra
     return Response.json({ message: 'Not Found' }, { status: 404 });
   };
   const found = await feedRun(since, { cli: '0.14.0', translations: '0.15.0' }, ['translations'], { fetchImpl });
-  assert.deepEqual(found.run, { id: 20, url: 'https://github.com/Runic-Artifex/runic-sdk/actions/runs/20', headSha: since, event: 'push' });
+  assert.deepEqual(found.run, { id: 20, url: 'https://github.com/Runic-Artifex/sdk/actions/runs/20', headSha: since, event: 'push' });
   assert.equal(found.feed.upstreams.translations.version, '0.15.0');
   await assert.rejects(feedRun(since, { cli: '0.14.0', translations: '0.15.2' }, ['translations'], { fetchImpl }),
     /30 \(b25555555, push, completed\/success\): its feed serves Runic.Translations 0.15.1, not 0.15.2; 25 .*no unexpired train-feed artifact/);

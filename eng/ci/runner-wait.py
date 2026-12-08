@@ -21,7 +21,7 @@ Uses `gh api` (the user's GitHub login, or GH_TOKEN in a workflow); read-only. A
 import argparse, datetime as dt, json, os, subprocess, sys, time
 
 ORG = "Runic-Artifex"
-REPOS = ["runic-sdk", "runic-translations-sdk", "runic-cli-sdk", "runic-editors"]
+REPOS = ["sdk", "translations", "command-line", "editors"]
 MACOS_JOB_CAP = 5
 ALARM = {"macos": 10.0, "linux": 5.0, "windows": 5.0}
 GH_ATTEMPTS = 3
