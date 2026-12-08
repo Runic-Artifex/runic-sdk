@@ -284,6 +284,30 @@ internal sealed class HostedWindowServicesTests
         Check(await application.Exited.WaitScaledAsync(Timeout) == 0, $"The guest did not exit cleanly:\n{Errors()}");
     }
 
+    // sdk#1487: a handler of WindowOpened, which runs on the thread pool while the host still answers the guest, may drop
+    // files onto the window at once: the host forwards drops from before WindowOpened is raised.
+    [Test, NotInParallel(Order = 74)]
+    public async Task ADropAsSoonAsTheWindowOpenedReachesTheGuest()
+    {
+        await using var fixture = await HostFixture.StartAsync();
+        await fixture.RequireHostableAsync();
+        var file = TempFile("early.txt");
+        await using var platform = new RunicTestPlatform();
+        var dialogs = new FakeHostDialogs();
+        using var installed = dialogs.Install(platform);
+        var opened = fixture.Next(opened: true);
+        fixture.Applications.WindowOpened += (_, _) => fixture.Factory.Hosts.Single().Drop([file]);
+        var application = await fixture.Applications.StartAsync(HostedGuestProgram.Guest("window-services"),
+            new RunicHostedApplicationOptions { Policy = new RecordingServicePolicy() });
+        var window = await opened.WaitScaledAsync(Timeout);
+        string Errors() => fixture.GuestErrors;
+        await WaitForAsync(Errors, $"DROP {file}", "the drop as the window opened");
+        // The drop can arrive before the guest's OpenWindowAsync returned; its script starts after that.
+        await WaitForAsync(Errors, "PHASE 1", "the window services");
+        Check(await window.RequestCloseAsync(), "The guest refused the close.");
+        Check(await application.Exited.WaitScaledAsync(Timeout) == 0, $"The guest did not exit cleanly:\n{Errors()}");
+    }
+
     // Records the window services and presentation requests it decides; Decide overrides the default decision.
     private sealed class RecordingServicePolicy : IRunicHostedWindowPolicy
     {
