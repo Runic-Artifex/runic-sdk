@@ -215,7 +215,7 @@
       "kinds": [
         "generatedReactive"
       ],
-      "doc": "Exercises the ReactiveUI 26 generators before the Runic bridge's compiled model inspection runs. The bridge only sees the generated public members.",
+      "doc": "Exercises the ReactiveUI 28 generators before the Runic bridge's compiled model inspection runs. The bridge only sees the generated public members.",
       "members": [
         {
           "name": "Name",

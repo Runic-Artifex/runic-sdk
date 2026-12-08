@@ -3,8 +3,8 @@
   "version": "0.25.0",
   "dynamicData": {
     "repository": "Runic-Artifex/DynamicData",
-    "forkRevision": "b407196c31a626627bb86452d09460cb4cc4bc7f",
-    "packageVersion": "10.0.0"
+    "forkRevision": "ed61abd3ab716dd2af8c51b11ef8b9246d979ee7",
+    "packageVersion": "11.0.0"
   },
   "npm": [
     {
