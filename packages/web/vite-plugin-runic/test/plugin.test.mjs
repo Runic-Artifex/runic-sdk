@@ -170,16 +170,19 @@ test("builds host scripts from the web root without bundling warnings, also for 
     `<script src="/runic-cswebui.js"></script>`,
     `<script src="runic-views.js"></script>`,
   ].join("\n");
-  const page = (title) => `<!doctype html>
+  // The native hosts' bootstrap (specs/desktop/native-bridge-wire.md) is a route of the origin, in any spelling.
+  const page = (title, bootstrap) => `<!doctype html>
 <html><head><title>${title}</title>
+<script src="${bootstrap}"></script>
 ${hostScripts}
 <script src="unrelated.js"></script>
+<script src="lib/_runic/bridge.js"></script>
 </head><body><script type="module" src="/src/client-entry.js"></script></body></html>
 `;
-  await writeFile(join(root, "index.html"), page("Main"), "utf8");
+  await writeFile(join(root, "index.html"), page("Main", "/_runic/bridge.js"), "utf8");
   await mkdir(join(root, "pages", "deep"), { recursive: true });
-  await writeFile(join(root, "pages", "settings.html"), page("Settings"), "utf8");
-  await writeFile(join(root, "pages", "deep", "about.html"), page("About"), "utf8");
+  await writeFile(join(root, "pages", "settings.html"), page("Settings", "../_runic/bridge.js"), "utf8");
+  await writeFile(join(root, "pages", "deep", "about.html"), page("About", "_runic/bridge.js"), "utf8");
   const warnings = [];
   const logger = {
     hasWarned: false,
@@ -205,15 +208,20 @@ ${hostScripts}
     });
     // Other classic scripts still warn, so the logger sees the build's warnings.
     assert.ok(warnings.some((message) => /unrelated\.js.*can't be bundled/.test(message)), warnings.join("\n"));
-    assert.equal(warnings.some((message) => /(webui|runic-desktop-views|runic-cswebui|runic-views)\.js/.test(message)), false, warnings.join("\n"));
+    assert.ok(warnings.some((message) => /lib\/_runic\/bridge\.js.*can't be bundled/.test(message)), warnings.join("\n"));
+    assert.equal(warnings.some((message) => /(webui|runic-desktop-views|runic-cswebui|runic-views)\.js|"\.{0,2}\/?_runic\/bridge\.js/.test(message)),
+      false, warnings.join("\n"));
 
     for (const [file, prefix] of [["index.html", "./"], ["pages/settings.html", "../"], ["pages/deep/about.html", "../../"]]) {
       const html = await readFile(join(root, "dist", file), "utf8");
       for (const script of ["runic-desktop.js", "webui.js", "runic-desktop-views.js", "runic-cswebui.js", "runic-views.js"]) {
         assert.ok(html.replace(/<script\s+/g, "<script ").includes(`<script src="${prefix}${script}"></script>`), `${file} loads ${prefix}${script}:\n${html}`);
       }
+      // The bootstrap stays at the origin's root from every page, also with base './'.
+      assert.ok(html.replace(/<script\s+/g, "<script ").includes(`<script src="/_runic/bridge.js"></script>`), `${file} loads /_runic/bridge.js:\n${html}`);
       assert.doesNotMatch(html, /vite-ignore/);
       assert.match(html, /<script src="unrelated\.js"><\/script>/);
+      assert.match(html, /<script src="lib\/_runic\/bridge\.js"><\/script>/, "a page's own file of that name is not the bootstrap");
     }
   } finally {
     await rm(root, { recursive: true, force: true });
@@ -238,6 +246,37 @@ test("serves host scripts from the web root for nested pages", async () => {
     const html = await fetch(`http://127.0.0.1:${serverPort(server)}/pages/settings.html`).then((response) => response.text());
     assert.match(html, /<script src="\.\.\/webui\.js"><\/script>/);
     assert.match(html, /<script src="\.\.\/runic-desktop\.js"><\/script>/);
+  } finally {
+    await server.close();
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("serves the native hosts' bootstrap at the origin's root for every page", async () => {
+  // A page of the Rust or C++ host (specs/desktop/native-bridge-wire.md, "The bootstrap"). Under `rax dev` the host
+  // answers /_runic/bridge.js itself and forwards the page's other requests here, so the page names the route on its
+  // own origin, at the root, whatever folder it is in.
+  const root = await fixtureRoot();
+  const page = (bootstrap) =>
+    `<!doctype html><html><head><script src="${bootstrap}"></script><script type="module" src="/src/client-entry.js"></script></head><body></body></html>`;
+  await mkdir(join(root, "pages", "deep"), { recursive: true });
+  await writeFile(join(root, "native.html"), page("/_runic/bridge.js"), "utf8");
+  await writeFile(join(root, "pages", "native.html"), page("../_runic/bridge.js"), "utf8");
+  await writeFile(join(root, "pages", "deep", "native.html"), page("./_runic/bridge.js"), "utf8");
+  const server = await createServer({
+    root,
+    configFile: false,
+    logLevel: "silent",
+    plugins: [runic({ devtools: false })],
+    server: { host: "127.0.0.1", port: 0, strictPort: false },
+  });
+  try {
+    await server.listen();
+    for (const path of ["/native.html", "/pages/native.html", "/pages/deep/native.html"]) {
+      const html = await fetch(`http://127.0.0.1:${serverPort(server)}${path}`).then((response) => response.text());
+      assert.match(html, /<script src="\/_runic\/bridge\.js"><\/script>/, `${path}:\n${html}`);
+      assert.doesNotMatch(html, /vite-ignore|runic-desktop\.js/, `${path}:\n${html}`);
+    }
   } finally {
     await server.close();
     await rm(root, { recursive: true, force: true });
