@@ -2319,8 +2319,9 @@ page sends a file as an **upload**, over HTTP to the host, which a request then 
   (`invalid-request`, a `Content-Length` that is not a number or a body whose length is not its `Content-Length`,
   shorter or longer; or `cancelled`), `410` (`released`, the connection or window closed meanwhile) and `500`
   (`failed`, the host could not store it). An upload without an `Origin` field is refused as one from another origin.
-  The origin refusal is a `403` whose body may be empty, since the host refuses it before it knows the window. An
-  upload that fails in any way, including a client that goes away, keeps
+  The origin refusal is a `403` whose body may be empty, since the host refuses it before it knows the window. The
+  `201` answer and every error answer with the error body carry `Cache-Control: no-store` and
+  `X-Content-Type-Options: nosniff`. An upload that fails in any way, including a client that goes away, keeps
   none of the window's upload slots or space.
 - **Order.** Before it reads the body, the host refuses a `Content-Length` above `maximumBytes` (`413`), then a window
   that closed (`410`), then one at its capacity (`429`, `507`); an upload it refuses then is never being received. While
