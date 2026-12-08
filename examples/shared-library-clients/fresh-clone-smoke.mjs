@@ -87,7 +87,7 @@ function workspace(manager, packs, archives) {
   const archive = name => `file:${join(packs, name).replaceAll("\\", "/")}`;
   json(join(repo, "App/Frontend/package.json"), value => {
     value.dependencies = { "@acme/shared-ui": manager === "npm" ? "*" : "workspace:*", "@runic-artifex/views": archive(archives.views) };
-    value.devDependencies = { "@runic-artifex/vite-plugin-runic": archive(archives.plugin), typescript: "6.0.3", vite: "8.3.4" };
+    value.devDependencies = { "@runic-artifex/vite-plugin-runic": archive(archives.plugin), typescript: "6.0.3", vite: "8.4.1" };
   });
   const root = { name: "acme", private: true, workspaces: ["shared-ui", "App/Frontend"] };
   const overrides = { "@runic-artifex/views": archive(archives.views) };

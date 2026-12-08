@@ -539,7 +539,7 @@ verify_template() {
       # files remain, so dotnet runic dev serves it with Vite.
       grep -Fq 'angular({ liveReload: true }),' "$output/Frontend/vite.config.ts"
       grep -Fq '"build": "vite build && ngc --project tsconfig.app.json --noEmit"' "$output/Frontend/package.json"
-      grep -Fq '"@analogjs/vite-plugin-angular": "2.9.7"' "$output/Frontend/package.json"
+      grep -Fq '"@analogjs/vite-plugin-angular": "2.9.8"' "$output/Frontend/package.json"
       if [[ -e "$output/Frontend/angular.json" || -e "$output/Frontend/proxy.conf.mjs" || -e "$output/Frontend/src/index.html" ]] \
         || grep -Fq 'vite-plugin-runic/client' "$output/Frontend/src/main.ts" || grep -Fq '@angular/cli' "$output/Frontend/package.json"; then
         echo "The Angular project built with Vite has the Angular CLI's files." >&2

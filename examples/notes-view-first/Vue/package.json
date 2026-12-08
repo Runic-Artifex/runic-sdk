@@ -7,6 +7,6 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "devDependencies": {
-    "reka-ui": "2.11.0"
+    "reka-ui": "2.12.0"
   }
 }
