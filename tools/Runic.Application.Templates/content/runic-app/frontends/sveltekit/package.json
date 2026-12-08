@@ -16,19 +16,19 @@
   "dependencies": {
     "@runic-artifex/svelte": "__RUNIC_NPM_VERSION__",
     "@runic-artifex/views": "__RUNIC_NPM_VERSION__",
-    "svelte": "5.57.1"
+    "svelte": "5.60.2"
   },
   "devDependencies": {
     "@runic-artifex/sveltekit": "__RUNIC_NPM_VERSION__",
     "@runic-artifex/vite-plugin-runic": "__RUNIC_NPM_VERSION__",
     "@sveltejs/adapter-static": "4.0.1",
-    "@sveltejs/kit": "3.1.1",
-    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@sveltejs/kit": "3.5.0",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
     "@vitejs/devtools": "0.7.6",
     "happy-dom": "21.0.4",
-    "svelte-check": "4.7.6",
+    "svelte-check": "4.7.9",
     "typescript": "6.0.3",
-    "vite": "8.3.4",
-    "vitest": "5.0.3"
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }

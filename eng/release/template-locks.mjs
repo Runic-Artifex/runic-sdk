@@ -70,13 +70,13 @@ export const templateLockDirectories = Object.freeze([
 ].map(entry => Object.freeze({ ...entry, pnpmWorkspace: templatePnpmWorkspace(entry) })));
 
 // The pnpm-workspace.yaml whose overrides a pnpm lock resolves with, if it exists: pnpm reads none from package.json.
-// The Angular frontend's file reaches only --angular-build vite projects (template.json), which keep its vite override;
-// the Angular CLI starter has none since @angular/build depends on a fixed Vite (D072.3). A library variant's workspace
-// root has its own, which lists the workspace's packages.
+// Neither Angular build has one since its @angular/build depends on a fixed Vite (D072.3; the --angular-build vite
+// starter since @angular/build 22.3.0). A library variant's workspace root has its own, which lists the workspace's
+// packages.
 function templatePnpmWorkspace({ framework, directory, library }) {
   if (library) return `${directory}/pnpm-workspace.yaml`;
-  if (framework === 'angular') return null;
-  return framework === 'angular-vite' ? 'runic-app/frontends/angular/pnpm-workspace.yaml' : `${directory}/pnpm-workspace.yaml`;
+  if (framework === 'angular' || framework === 'angular-vite') return null;
+  return `${directory}/pnpm-workspace.yaml`;
 }
 
 export function readNpmCandidates(archives) {

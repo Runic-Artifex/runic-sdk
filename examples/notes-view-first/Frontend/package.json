@@ -10,9 +10,9 @@
     "test": "tsc -p tsconfig.test.json && bun test ./test"
   },
   "devDependencies": {
-    "@types/node": "24.19.1",
-    "axe-core": "4.14.0",
+    "@types/node": "24.19.4",
+    "axe-core": "4.14.1",
     "typescript": "6.0.3",
-    "vite": "8.3.4"
+    "vite": "8.4.1"
   }
 }

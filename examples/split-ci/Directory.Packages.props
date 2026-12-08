@@ -7,7 +7,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
     <PackageVersion Include="Runic.Application.Testing" Version="$(RunicVersion)" />
     <PackageVersion Include="Runic.Application.Views.Desktop" Version="$(RunicVersion)" />
     <PackageVersion Include="Runic.Desktop.Kestrel" Version="$(RunicVersion)" />

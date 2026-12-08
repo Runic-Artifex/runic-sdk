@@ -1373,7 +1373,7 @@ internal sealed partial class WebViewEnvironmentOptions(string? arguments, strin
     private int _browserExtensions = browserExtensions ? 1 : 0;
     private string? _arguments = arguments;
     private string? _language = language;
-    private string? _version = "154.0.4258.31"; // CORE_WEBVIEW_TARGET_PRODUCT_VERSION in the pinned SDK.
+    private string? _version = "158.0.4370.26"; // CORE_WEBVIEW_TARGET_PRODUCT_VERSION in the pinned SDK.
     private int _allowSingleSignOn;
     public int GetAdditionalBrowserArguments(out nint value) { value = Marshal.StringToCoTaskMemUni(_arguments); return 0; }
     public int SetAdditionalBrowserArguments(nint value) { _arguments = Marshal.PtrToStringUni(value); return 0; }

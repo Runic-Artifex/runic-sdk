@@ -46,10 +46,10 @@ test("packed package is source-free and works from an isolated consumer", { time
         type: "module",
         dependencies: {
           "@runic-artifex/vite-plugin-runic": `file:${tarball}`,
-          vite: "8.3.4",
+          vite: "8.4.1",
           "@vitejs/devtools": "0.7.6",
           typescript: "6.0.3",
-          "@types/node": "24.19.1",
+          "@types/node": "24.19.4",
         },
       }),
       "utf8",

@@ -16,19 +16,19 @@
   "dependencies": {
     "@runic-artifex/react": "__RUNIC_NPM_VERSION__",
     "@runic-artifex/views": "__RUNIC_NPM_VERSION__",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "runic-library-starter": "__LIBRARY_DEPENDENCY__"
   },
   "devDependencies": {
     "@runic-artifex/vite-plugin-runic": "__RUNIC_NPM_VERSION__",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/devtools": "0.7.6",
-    "@vitejs/plugin-react": "6.1.1",
+    "@vitejs/plugin-react": "6.3.1",
     "happy-dom": "21.0.4",
     "typescript": "6.0.3",
-    "vite": "8.3.4",
-    "vitest": "5.0.3"
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
   }
 }

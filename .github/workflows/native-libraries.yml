@@ -153,7 +153,7 @@ jobs:
           codesign --force --sign - --options runtime --timestamp=none "$signed"
           codesign --verify --strict --verbose=2 "$signed"
           codesign --display --verbose=2 "$signed" 2>&1 | grep -E '^CodeDirectory .*flags=0x[0-9a-f]+\(adhoc,runtime\)'
-      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: runic-server-${{ matrix.rid }}
           path: artifacts/native/runic-server/${{ matrix.rid }}

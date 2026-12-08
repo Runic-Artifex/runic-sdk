@@ -7,11 +7,11 @@
     "build": "bun run --bun check && vite build"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "7.3.1",
-    "bits-ui": "2.20.0",
-    "svelte": "5.57.1",
-    "svelte-check": "4.7.6",
+    "@sveltejs/vite-plugin-svelte": "7.3.3",
+    "bits-ui": "2.24.0",
+    "svelte": "5.60.2",
+    "svelte-check": "4.7.9",
     "typescript": "6.0.3",
-    "vite": "8.3.4"
+    "vite": "8.4.1"
   }
 }

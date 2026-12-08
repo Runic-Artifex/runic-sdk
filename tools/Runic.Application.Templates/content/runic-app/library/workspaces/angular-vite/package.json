@@ -6,8 +6,5 @@
   "workspaces": [
     "RunicCoreLibrary/Frontend",
     "RunicWindowApp/Frontend"
-  ],
-  "overrides": {
-    "vite": "8.3.4"
-  }
+  ]
 }

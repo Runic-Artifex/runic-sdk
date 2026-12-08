@@ -210,8 +210,10 @@ export function runic(options: RunicViteOptions = {}): RunicVitePlugin {
   });
   // What /__runic/open opens besides the map's files: a frontend file Vite itself would serve to the page
   // (server.fs.allow and deny; with fs.strict: false, any file, as Vite then serves any), such as a component Runic
-  // Inspect links to. Nothing before Vite serves. The dock's open action opens the map's files only.
-  const frontendFile = (file: string): boolean => server !== undefined && isFileLoadingAllowed(server.config, file);
+  // Inspect links to. Nothing before Vite serves. The dock's open action opens the map's files only. The client
+  // environment's configuration is the one Vite checks a page's request against (Vite 8.4 types it so).
+  const frontendFile = (file: string): boolean =>
+    server !== undefined && isFileLoadingAllowed(server.environments.client.config, file);
   // /__runic/open and the dock's action open with launch-editor, the package behind Vite's /__open-in-editor
   // (sources.ts, launchSourceEditor), so the editor is chosen as Vite chooses it.
   const openLocation = (location: RunicSourceLocation): void =>
