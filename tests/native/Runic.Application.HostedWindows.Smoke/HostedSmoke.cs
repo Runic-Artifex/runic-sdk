@@ -285,12 +285,14 @@ internal static class HostedSmoke
 
     // The files under the folder that contain the text in ASCII or UTF-16, and how many files there are, once WebView2's
     // browser process let go of the folder: every file opens without sharing, which fails while another process has it
-    // open, twice in a row a second apart. A file that stays open or unreadable for 60 seconds fails the smoke; none is
-    // skipped.
+    // open, twice in a row a second apart. A file that stays open or unreadable for 60 seconds fails the smoke. Only the
+    // folder's generated-profile marker is skipped: it is empty, and the host holds it without sharing for as long as
+    // the session uses the folder (D091.12).
     private static async Task<(int Scanned, string[] Found)> FindOnDiskAsync(string folder, string text)
     {
         var ascii = System.Text.Encoding.ASCII.GetBytes(text);
         var utf16 = System.Text.Encoding.Unicode.GetBytes(text);
+        var marker = Path.Combine(folder, GeneratedProfileMarker);
         var deadline = DateTime.UtcNow + TestTimeouts.Scale(TimeSpan.FromSeconds(60));
         var clear = 0;
         while (true)
@@ -300,6 +302,7 @@ internal static class HostedSmoke
             var held = new List<string>();
             foreach (var file in Directory.EnumerateFiles(folder, "*", SearchOption.AllDirectories))
             {
+                if (string.Equals(file, marker, StringComparison.Ordinal)) continue;
                 byte[] content;
                 try
                 {
@@ -335,6 +338,9 @@ internal static class HostedSmoke
           bootstrap: typeof globalThis[Symbol.for("runic-desktop.bootstrap")]
         });
         """;
+
+    // The generated-profile marker of presentation-host.md (Runic.Desktop's internal GeneratedProfileFolders.MarkerName).
+    private const string GeneratedProfileMarker = "Runic.GeneratedProfile";
 
     private static string[] HostedFolders() =>
         OperatingSystem.IsWindows() ? Directory.GetDirectories(Path.GetTempPath(), "runic-desktop-hosted-*") : [];
