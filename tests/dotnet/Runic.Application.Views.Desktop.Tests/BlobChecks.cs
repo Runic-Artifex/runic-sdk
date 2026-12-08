@@ -114,6 +114,152 @@ internal sealed class BlobChecks
         Check(after.StatusCode == HttpStatusCode.Created, $"An upload after the aborted ones was refused: {after.StatusCode}");
     }
 
+    // The connection after a refusal and a window that closes mid-body (specs/application/README.md, "Uploads"; the
+    // corpus's uploads.token and uploads.window-closed): a refused upload's connection ends after the answer, without
+    // the rest of the body the head declared, and an upload whose window closes while its body is read is 410 released.
+    [Test]
+    public async Task ARefusedUploadEndsItsConnectionAndAClosedWindowReleasesAnUploadBeingRead()
+    {
+        using var stop = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var cancellation = stop.Token;
+        var services = new ServiceCollection();
+        services.AddScoped<BlobModel>();
+        services.AddScoped<Func<IBridgeTransport, WindowContentSession, BlobModel, IDisposable>>(
+            _ => (transport, content, model) => new BlobModelBridge(transport, model, content));
+        await using var provider = services.BuildServiceProvider();
+        await using var desktop = await DesktopHost.StartAsync(new DesktopHostOptions
+        {
+            WindowHostFactory = new NativeDispatchFactory(),
+            WaitForConnection = false,
+        });
+        await using var window = await TestWindows.EmbeddedHtml(provider, desktop).OpenWindowAsync<BlobWindow>();
+        var surface = ((DesktopBridgeWindow<BlobModel>)window.Host).Surface;
+        var origin = $"{surface.Url.Scheme}://{surface.Url.Authority}";
+        var cookies = new CookieContainer();
+        using var page = new HttpClient(new HttpClientHandler { CookieContainer = cookies });
+        (await page.GetAsync(surface.Url, cancellation)).EnsureSuccessStatusCode();
+        using var wire = await DesktopWireClient.ConnectAsync(surface, cancellation, cookies);
+        using var hello = JsonDocument.Parse(await wire.RequestAsync(
+            """{"kind":"hello","protocol":4,"session":"s-refused","client":{"name":"desktop-wire-client","version":"0"},"features":["blobs/1"]}""",
+            cancellation));
+        var grant = hello.RootElement.GetProperty("blobs");
+        var upload = new Uri(grant.GetProperty("upload").GetString()!);
+        var token = grant.GetProperty("token").GetString()!;
+        var cookie = cookies.GetCookieHeader(surface.Url);
+
+        // Another token: 403 before the body ended, and the connection ends while the runner keeps sending.
+        using (var refused = await RawUpload.StartAsync(upload, origin, cookie, "not-this-token", cancellation))
+        {
+            var (status, _) = await refused.AnswerAsync(cancellation);
+            Check(status == 403, $"An upload with another token was answered {status}.");
+            Check(await refused.EndsAsync(TimeSpan.FromSeconds(2), cancellation), "The refused upload's connection stayed open.");
+        }
+        // Without Origin: 403 before the window is known, and the connection ends the same way.
+        using (var refused = await RawUpload.StartAsync(upload, origin: null, cookie, token, cancellation))
+        {
+            var (status, _) = await refused.AnswerAsync(cancellation);
+            Check(status == 403, $"An upload without Origin was answered {status}.");
+            Check(await refused.EndsAsync(TimeSpan.FromSeconds(2), cancellation), "The connection of an upload without Origin stayed open.");
+        }
+        // The window closes while the host reads the body.
+        using (var reading = await RawUpload.StartAsync(upload, origin, cookie, token, cancellation))
+        {
+            await WaitUntil(() => BridgeDispatcher.For(((DesktopBridgeWindow<BlobModel>)window.Host).Transport).Blobs.UploadCounters.Receiving == 1, cancellation);
+            await window.CloseAsync(TimeSpan.Zero, cancellation);
+            await reading.SendAsync("more of the body", cancellation);
+            var (status, body) = await reading.AnswerAsync(cancellation);
+            Check(status == 410 && body.Contains("\"reason\":\"released\"", StringComparison.Ordinal),
+                $"An upload whose window closed was answered {status} {body}.");
+            Check(await reading.EndsAsync(TimeSpan.FromSeconds(2), cancellation), "The released upload's connection stayed open.");
+        }
+    }
+
+    // An upload over a connection of its own, whose head declares 1,000 bytes of which it sends 5 at first.
+    private sealed class RawUpload : IDisposable
+    {
+        private readonly System.Net.Sockets.TcpClient _client;
+        private readonly System.Net.Sockets.NetworkStream _stream;
+
+        private RawUpload(System.Net.Sockets.TcpClient client)
+        {
+            _client = client;
+            _stream = client.GetStream();
+        }
+
+        public static async Task<RawUpload> StartAsync(Uri url, string? origin, string cookie, string token, CancellationToken cancellationToken)
+        {
+            var client = new System.Net.Sockets.TcpClient();
+            await client.ConnectAsync(url.Host, url.Port, cancellationToken);
+            var upload = new RawUpload(client);
+            var head = $"POST {url.PathAndQuery} HTTP/1.1\r\nHost: {url.Authority}\r\n" +
+                (origin is null ? "" : $"Origin: {origin}\r\n") +
+                $"Cookie: {cookie}\r\nX-Runic-Upload-Token: {token}\r\nX-Runic-Upload-Name: notes.txt\r\nContent-Type: text/plain\r\n" +
+                "Content-Length: 1000\r\n\r\nhello";
+            await upload.SendAsync(head, cancellationToken);
+            return upload;
+        }
+
+        public async Task SendAsync(string text, CancellationToken cancellationToken)
+        {
+            await _stream.WriteAsync(Encoding.ASCII.GetBytes(text), cancellationToken);
+            await _stream.FlushAsync(cancellationToken);
+        }
+
+        // The answer's status and body (by its Content-Length).
+        public async Task<(int Status, string Body)> AnswerAsync(CancellationToken cancellationToken)
+        {
+            var received = new List<byte>();
+            var buffer = new byte[4096];
+            int end;
+            while ((end = IndexOf(received, "\r\n\r\n"u8)) < 0)
+            {
+                var read = await _stream.ReadAsync(buffer, cancellationToken);
+                if (read == 0) throw new IOException("The connection ended before the answer's head.");
+                received.AddRange(buffer.AsSpan(0, read));
+            }
+            var head = Encoding.ASCII.GetString(received.ToArray(), 0, end);
+            var status = int.Parse(head.Split(' ')[1], System.Globalization.CultureInfo.InvariantCulture);
+            var length = head.Split("\r\n").Select(static line => line.Split(':', 2)).Where(static pair => pair.Length == 2 &&
+                pair[0].Trim().Equals("Content-Length", StringComparison.OrdinalIgnoreCase)).Select(static pair => int.Parse(pair[1].Trim(),
+                System.Globalization.CultureInfo.InvariantCulture)).FirstOrDefault();
+            while (received.Count < end + 4 + length)
+            {
+                var read = await _stream.ReadAsync(buffer, cancellationToken);
+                if (read == 0) break;
+                received.AddRange(buffer.AsSpan(0, read));
+            }
+            return (status, Encoding.UTF8.GetString(received.ToArray(), end + 4, Math.Min(length, received.Count - end - 4)));
+        }
+
+        // Whether the host ends the connection within the time while the peer keeps sending the declared body.
+        public async Task<bool> EndsAsync(TimeSpan within, CancellationToken cancellationToken)
+        {
+            var deadline = DateTime.UtcNow + within;
+            var buffer = new byte[256];
+            // One read waits for the end the whole time; the host sends nothing after its answer.
+            var read = _stream.ReadAsync(buffer, cancellationToken).AsTask();
+            while (DateTime.UtcNow < deadline)
+            {
+                try
+                {
+                    if (await read.CompletesWithinAsync(TimeSpan.FromMilliseconds(100))) return await read == 0;
+                    await SendAsync("0123456789", cancellationToken);
+                }
+                catch (IOException) { return true; }
+                catch (ObjectDisposedException) { return true; }
+            }
+            return false;
+        }
+
+        private static int IndexOf(List<byte> bytes, ReadOnlySpan<byte> value) => System.Runtime.InteropServices.CollectionsMarshal.AsSpan(bytes).IndexOf(value);
+
+        public void Dispose()
+        {
+            _stream.Dispose();
+            _client.Dispose();
+        }
+    }
+
     private static HttpRequestMessage Upload(string url, string content, string origin, string? token)
     {
         var request = new HttpRequestMessage(HttpMethod.Post, url)

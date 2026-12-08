@@ -1,0 +1,16 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "dev-profile.inspector-removed.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "dev-profile",
+  "roles": ["application"],
+  "description": "Outside Development, a host whose window shows a page in the platform's web engine has removed that engine's inspector variables from its process environment by then.",
+  "spec": ["specs/desktop/development-host-profile.md#development-variables"],
+  "requires": ["webview"],
+  "ids": {},
+  "arrange": {"process":{"presentation":"webview","environment":{"RAX_ENVIRONMENT":"Production","WEBKIT_INSPECTOR_SERVER":"127.0.0.1:9","WEBKIT_INSPECTOR_HTTP_SERVER":"127.0.0.1:9","WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS":"--rax-conformance-unused-switch"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"expect":{"inspectorVariables":"removed"}}
+  ]
+}

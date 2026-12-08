@@ -1,0 +1,22 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "dev-profile.end-of-input.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "dev-profile",
+  "roles": ["application"],
+  "description": "In serve-only, the end of standard input is not a stop request: the host still serves the page afterwards.",
+  "spec": ["specs/desktop/development-host-profile.md#serve-only-and-automation-variables"],
+  "requires": [],
+  "ids": {
+    "p1": {"kind":"page"}
+  },
+  "arrange": {"limits":{"quiet":1000},"process":{"presentation":"headless","environment":{"RAX_APPLICATION_SERVE_ONLY":"1"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"closeInput":true},
+    {"advance":"quiet"},
+    {"load":"p1"},
+    {"expect":{"running":true}}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "page.error-logged.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "page",
+  "roles": ["application"],
+  "description": "A page's client-error report is answered ok and reaches the host's log as an error, with its name and message, its url without the query and fragment, no control characters, and every stack line marked so it cannot pass for a record of its own.",
+  "spec": ["specs/application/README.md#page-errors"],
+  "requires": ["client-errors/1"],
+  "ids": {
+    "p1": {"kind":"page"},
+    "c1": {"kind":"connection"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_APPLICATION_SERVE_ONLY":"1"}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"connect":"c1","page":"p1","features":["client-errors/1"]},
+    {"send":{"kind":"client-error","source":"error","name":"TypeError","message":"conformance-page-error \u001b[31mx is not a function","stack":"TypeError: x is not a function\n    at conformanceLoad (app/main.js:10:5)\n    at conformanceStart (app/main.js:20:3)","url":"http://127.0.0.1/app/index.html?token=conformance-secret#conformance-fragment"},"connection":"c1","reply":{"ok":true}},
+    {"expect":{"log":{"level":"error","contains":["conformance-page-error","x is not a function","TypeError","/app/index.html","conformanceLoad"],"excludes":["conformance-secret","conformance-fragment","\u001b"],"notAtLineStart":["at conformanceLoad","at conformanceStart"]}}}
+  ]
+}

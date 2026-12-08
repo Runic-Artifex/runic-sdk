@@ -35,6 +35,7 @@ internal static class HostConformanceAdapter
         using var input = new StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false));
         ConformanceGuest? guest = null;
         ConformanceHost? host = null;
+        ConformanceApplication? application = null;
         while (await input.ReadLineAsync() is { } line)
         {
             if (line.Length == 0) continue;
@@ -53,6 +54,11 @@ internal static class HostConformanceAdapter
                     "host.guest.stop" => await StopAsync(guest, () => guest = null),
                     "host.host.start" => await StartHostAsync(host, args, started => host = started),
                     "host.host.stop" => await StopAsync(host, () => host = null),
+                    "host.app.start" => StartApplication(ref application, args),
+                    "host.app.stop" => await StopAsync(application, () => application = null),
+                    _ when op.StartsWith("host.app.", StringComparison.Ordinal) => application is null
+                        ? throw new InvalidOperationException($"{op} before host.app.start.")
+                        : await application.HandleAsync(op, args),
                     _ when op.StartsWith("host.host.", StringComparison.Ordinal) => host is null
                         ? throw new InvalidOperationException($"{op} before host.host.start.")
                         : await host.HandleAsync(op, args),
@@ -75,13 +81,16 @@ internal static class HostConformanceAdapter
         }
         await StopAsync(guest);
         await StopAsync(host);
+        await StopAsync(application);
         return 0;
     }
 
     // The features are those Runic's guest lists in its hello when its application allows component embedding
     // (HostFeatures.GuestImplemented and RegionComponent), and the host's those of its hello (HostImplemented); the page
     // transport is Runic.Desktop's private profile. Runic's host fixes how long an activation after the guest's request
-    // counts as the guest's (RunicHostedWindow.GuestActivationWindow), so the driver waits at least that long.
+    // counts as the guest's (RunicHostedWindow.GuestActivationWindow), so the driver waits at least that long. For the
+    // application role, `engine` is the web engine of the platform's windows, and `webview` says that this machine can
+    // show one (ConformanceApplication).
     private static JsonObject Describe() => new()
     {
         ["protocol"] = "rax.conformance-adapter/1",
@@ -92,13 +101,21 @@ internal static class HostConformanceAdapter
             ["version"] = typeof(RunicDesktopHost).Assembly.GetName().Version?.ToString(),
         },
         ["corpora"] = new JsonArray("host/1"),
-        ["roles"] = new JsonArray("guest", "host"),
+        ["roles"] = new JsonArray("guest", "host", "application"),
         ["features"] = new JsonArray([.. HostFeatures.GuestImplemented.Append(HostFeatures.RegionComponent).Distinct().Select(static f => (JsonNode)f)]),
         ["hostFeatures"] = new JsonArray([.. HostFeatures.HostImplemented.Select(static f => (JsonNode)f)]),
         ["guestActivationMs"] = RunicHostedWindow.GuestActivationWindow.TotalMilliseconds,
-        ["capabilities"] = new JsonArray(),
+        ["capabilities"] = ConformanceApplication.CanShowWebView ? new JsonArray("webview") : new JsonArray(),
         ["pageTransport"] = "webui-compat/52f9e75",
+        ["engine"] = ConformanceApplication.Engine,
     };
+
+    private static JsonObject StartApplication(ref ConformanceApplication? application, JsonObject args)
+    {
+        if (application is not null) throw new InvalidOperationException("An application is running: host.app.stop first.");
+        application = ConformanceApplication.Start(args);
+        return [];
+    }
 
     private static JsonObject Start(ref ConformanceGuest? guest, JsonObject args)
     {

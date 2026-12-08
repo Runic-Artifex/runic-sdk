@@ -1,14 +1,16 @@
 # Runic host protocol conformance scenarios
 
-Portable scenarios for the [Runic host protocol](../host-protocol.md), `runic-host` version 1. They are normative test
-inputs. An implementation checks itself with a runner that plays the other side, and reports, for each scenario id,
-its own implementation identity and one outcome: pass, fail, unsupported (an optional feature it does not implement) or
+Portable scenarios for the [Runic host protocol](../host-protocol.md), `runic-host` version 1, and for the host side of a
+desktop application ([application scenarios](#application-scenarios)). They are normative test inputs. An
+implementation checks itself with a runner that plays the other side, and reports, for each scenario id, its own
+implementation identity and one outcome: pass, fail, unsupported (an optional feature it does not implement) or
 excluded (a role it does not implement).
 
 | Role | The implementation under test | The runner plays |
 | --- | --- | --- |
 | `guest` | A guest application in hosted mode, with the [test application](#test-application)'s Windows | The host: it starts the guest, writes the offer, reads its lines and connects |
 | `host` | A host starting a guest | The guest: it reads the offer, writes lines and accepts the host's connection |
+| `application` | A desktop host running an application of its own, neither hosted nor hosting, with the [application's test application](#the-applications-test-application) | The development tool, the window's page and the development server ([application scenarios](#application-scenarios)) |
 
 The repository checks the corpus itself in `eng/host-conformance.test.mjs` (`bun run test eng/host-conformance.test.mjs`,
 and in the engineering job): every scenario against [`scenario.schema.json`](scenario.schema.json), its id against its
@@ -18,7 +20,8 @@ The language-neutral [conformance driver](../../../eng/conformance/README.md) ru
 host for the `guest` role and the guest for the `host` role, and talks to the implementation through a small adapter
 ([`rax.conformance-adapter/1`](../../../eng/conformance/PROTOCOL.md#host-protocol-host1)). For the `host` role, the
 host starts a relay guest that relays its standard input and output to the driver, which listens on its own channel.
-`bun run conformance dotnet-desktop` runs Runic's .NET guest and host (`IRunicHostedApplications`); [`cases.json`](cases.json)
+`bun run conformance dotnet-desktop` runs Runic's .NET guest and host (`IRunicHostedApplications`) and its desktop host
+as an application of its own (`RunicDesktopHost`); [`cases.json`](cases.json)
 is the case list and [`status/dotnet-desktop.json`](status/dotnet-desktop.json) the expected outcomes
 ([outcomes](#outcomes-and-statuses)).
 
@@ -26,11 +29,14 @@ is the case list and [`status/dotnet-desktop.json`](status/dotnet-desktop.json) 
 
 A case is one scenario. Its outcome for an implementation is:
 
-- `excluded`, for a scenario of a role the implementation does not have (reason `role:guest` or `role:host`);
+- `excluded`, for a scenario of a role the implementation does not have (reason `role:guest`, `role:host` or
+  `role:application`);
 - `unsupported`, when its `requires` names a feature that the implementation does not list: a guest's features are those
   its `hello` reply lists when its application opts in to everything the corpus uses (`allowComponentEmbedding`), and a
   host's those its `hello` lists, which the adapter reports in `describe`. A scenario that needs a [page
-  transport](#page-transport) the driver does not know is `unsupported` too;
+  transport](#page-transport) the driver does not know is `unsupported` too. An application scenario's `requires`
+  names runner capabilities the adapter lists (`webview`) and Views features, which its `connect` step finds in the
+  window's `hello` reply;
 - otherwise `pass` or `fail`.
 
 The status file records each case's expected outcome and the comparison follows the driver's rules
@@ -54,6 +60,14 @@ A guest without a profile the driver knows reports the `frame` and `component` r
 `unsupported`. A Runic-owned page transport for regions would be a new profile with its own vectors
 ([wire profile](../wire-profile.md)).
 
+The [application scenarios](#application-scenarios) speak the Views protocol over the window's page transport, as its
+page does ([host bridge](../../application/README.md#host-bridge-page)). The driver knows two profiles for them:
+
+| Profile | Bootstrap and credential | Page WebSocket | Requests, replies and pushes |
+| --- | --- | --- | --- |
+| `webui-compat/52f9e75` (Runic.Desktop) | `webui.js` in the page's folder or the nearest parent that serves it; its `TOKEN` and `SESSION_CREDENTIAL` | `_webui_ws_connect` beside the bootstrap, after the token check | A call of `__runicViews` with the request as its one argument, and its reply; a raw send to `__runicViewsPush` is a push |
+| `native-bridge/1` (the Rust and C++ hosts, [native hosts' bridge wire](../native-bridge-wire.md)) | The adapter's credential for a window; in serve-only the secret that `/_runic/bridge.js` lists for the page's path | `/_runic/bridge` with `rax-bridge.1` and `rax-secret.<secret>` (`/_rax/` after the 0.25 rename) | `<tag> <request>`, `r<tag> <reply>`, `p <push>` |
+
 ### Runner seams
 
 A runner drives an implementation only through these seams. An adapter gives the driver each one that its
@@ -70,7 +84,8 @@ implementation has (the ops of [`host/1`](../../../eng/conformance/PROTOCOL.md#h
 | Guest process | host | A guest the host starts that relays its standard input and output to the runner, which listens on its own channel | The driver's relay guest ([PROTOCOL](../../../eng/conformance/PROTOCOL.md#host-protocol-host1)): `--puppet-guest`, with the driver's relay port in `RUNIC_TEST_PUPPET_PORT` |
 | Headless windows and the user | host | Windows without a screen, their native menu bars, and the user's clicks, shortcuts, dialogs and context menus ([the host's user](#the-hosts-user)) | `ConformanceHost` with `HostFixture`, `HostedWindowHost`, `FakeHostDialogs`, `HostUser`, `ScenarioPolicy`, `HostedRegionTestPage` |
 | Clipboard, monitors and launches | host | Fakes whose content a step sets and an `expect` reads | `RunicTestPlatform` |
-| Time | guest, host | Real time: `advance` waits the named limit; the host role waits at least `guestActivation` | The driver waits the limit and 500 ms, for `guestActivation` at least the adapter's `guestActivationMs`, `RunicHostedWindow.GuestActivationWindow` (2,000 ms) for .NET |
+| Application process | application | The [application's test application](#the-applications-test-application) as a process of its own, started with the scenario's environment, its standard input and output relayed, its log reported, the address of a window it shows without a screen, and the desktop appearance it reads | `ApplicationConformanceProgram` (the test executable with `--conformance-application`), started by `ConformanceApplication` with a control channel; `HostAppearanceSettings`; a headless `IDesktopWindowHostFactory` |
+| Time | guest, host, application | Real time: `advance` waits the named limit; the host role waits at least `guestActivation` | The driver waits the limit and 500 ms, for `guestActivation` at least the adapter's `guestActivationMs`, `RunicHostedWindow.GuestActivationWindow` (2,000 ms) for .NET |
 | Timeouts | guest, host | The runner's own wait for a message, a line or a result | The driver: twice its receive timeout (2 × 5 s, scaled by `RAX_TEST_TIMEOUT_SCALE`) |
 
 ## Scenarios
@@ -418,3 +433,103 @@ What the runners do for them:
   guest's window, and `appearance`, an override or `null`), whose result, the `bool` of
   `RunicHostedRegion.SetAppearanceAsync`, an `expect` with `applied` checks, one per action in their order; and `expect`
   with `window` (a host window) and `page` also checks the region's `colorScheme`.
+
+## Application scenarios
+
+The `application` role checks the host side of a desktop application: what the window's host serves and answers over
+HTTP, what reaches its pages and its log, and the [development host profile](../development-host-profile.md), for any
+host, embedded or native (D089.11, D089.12). Its scenarios are in `scenarios/uploads/`, `scenarios/page/` and
+`scenarios/dev-profile/`, with the contract `{"id":"desktop-application","version":1}`, and each names the sections of
+the specifications it checks in `spec`. The runner plays three parts:
+
+- **The development tool.** It starts the application's process with the environment the scenario arranges, reads its
+  standard output line by line, and writes to and closes its standard input.
+- **The window's page.** It loads the page as a browser does, opens its [page transport](#page-transport) and speaks the
+  Views protocol over it, and sends HTTP requests of its own, with the page's cookies, over a plain connection whose
+  every header it controls.
+- **The development server.** An HTTP server on `127.0.0.1` that answers the paths the scenario arranges, 404 others, and
+  records each request it receives.
+
+### The application's test application
+
+The test application opens one Main Window, of the [test application](#test-application)'s Main type, when it starts,
+and keeps running after it closed until the runner stops it, so a check after a close sees what the host serves then.
+Its web root has `index.html` and `served.txt` (the text `served by the web root` and a line feed) at its root and in
+`app/`; the Main Window's start page is `arrange.process.startPage`, `index.html` or `app/index.html` (by default
+`index.html`), which decides the window's path. Its pages load nothing, so no page connects on its own. The application
+chooses no surface options of its own, logs every record of its host and its Views to the runner, and reads the
+desktop's appearance from the host's fake, which starts as the [host role's](#the-hosts-user) and which the `user`
+action `setAppearance` changes.
+
+`arrange.process`:
+
+- `presentation`: `headless` (the default), windows the host shows without a screen, which load no page, so the runner
+  is the page and the adapter reports the address each window would load; or `webview`, the platform's own windows
+  and web engine (the capability `webview`), for the inspector variables. Serve-only is a variable of `environment`.
+- `environment`: the [development variables](../development-host-profile.md#development-variables) and others, by
+  name, a text or `null` (removed), or `{"$devServer": "/"}`, the development server's address with that path. A
+  scenario names Runic's variables by their 0.25 names: the runner sets each `RAX_` name also as its `RUNIC_` name, and
+  `RAX_ENVIRONMENT` also as `DOTNET_ENVIRONMENT`, as the development tool does, so a host for 0.24 and one for 0.25 read
+  the same environment; every variable of the profile that the scenario does not set is removed.
+- `devServer`: the development server's answers by path: `status`, and optionally `type`, `body` and `headers`.
+
+### Steps of the application role
+
+| Step | The runner |
+| --- | --- |
+| `start` `{"application": true}` | Starts the application's process |
+| `line` `{"application": kind}` | Requires the application's next line with a prefix of the profile's [lines](../development-host-profile.md#lines-on-standard-output), in either spelling of the rename, to be of that kind: `URL`, whose first field is an `http` address that the page's address is from then; `WINDOW`, whose first field is the latest `URL` line's and whose second names a type; `OPENED`, with a field |
+| `input` | Writes the text and a line feed to the application's standard input |
+| `closeInput` | Closes the application's standard input |
+| `advance` | Waits the named limit: `uploadIdleTimeout`, the 30 seconds after which an upload's idle body is refused, or `quiet`, a time the scenario names |
+| `load` | Loads the Main Window's page as the page `name`: a `GET` of the page's address (the latest `URL` line's, else the address the adapter reports for the window), following redirects within its origin with the cookies they set; requires a `200`, or with `"served": false` that a load is refused, ends without an answer or answers 400 or above within the runner's wait |
+| `connect` | Opens the page transport of `page` as the connection `name` and sends `hello` with `features`; requires `ok: true`, and the scenario is `unsupported` when the reply lists none of `features` |
+| `send` | Sends a Views request on the connection; `reply`, when given, must equal its reply |
+| `receive` | Requires the connection's next push of the expected one's `kind` to equal it; pushes of other kinds are skipped |
+| `request` | Sends one HTTP request, described below, and checks its `answer`, or with `hold` keeps it open under that name |
+| `answer` | Sends `send` on the held `request`, as more of its body, and checks its answer |
+| `user` | `setAppearance`: changes the desktop's appearance, as for the host role |
+| `application` | `close`: the application closes its Main Window |
+| `expect` | `running: true`, the process runs; `log`, a record at `level` whose text contains each of `contains` and no record of the run that contains one of `excludes` or has a line that starts, after its indentation, with one of `notAtLineStart`; `devServer`, the requests the development server received since the last such check, in order (`method`, `target`, and `headers`, each a value or `null` for absent, a name ending in `*` for every header that starts with it); `inspectorVariables`, `removed` or `kept`, the inspector variables of the adapter's `engine` in the application's process |
+
+A `request` names its `method`, its `target`, `"upload"` (the upload URL of its `connection`'s `hello` reply), `{"page":
+path}` (relative to the page's document) or `{"origin": path}` (on the page's origin), its `page` or `connection`,
+whose page's cookies it carries unless `cookies` is `false`, `host` (the `Host` header, `{port}` the page's port), and
+`headers`, each a text, `{"$page": "origin"}` or `"other-origin"` (the page's origin, or the same host with another
+port), `{"$upload": "token"}` or `"other-token"` (its connection's upload token, or a random one). `body` is its whole
+body; `contentLength`, a number or `"above-maximum"` (the connection's `maximumBytes` and one), with `send`, the body's
+first bytes, makes the head declare more than the runner sends. An `answer` requires `status`, `json` (the body as JSON,
+compared by value with `$any`), `body` (the exact text), `excludes` (a text the body does not contain), `headers` (each
+a text, `null` for absent, `{"$any": "string"}`, `{"$prefix": text}`, `{"$contains": text}` or `{"$devServer": path}`;
+repeated fields are joined with `, `), and with `closed: true` that the host stops reading the body and ends the
+connection after its answer: the runner then keeps sending more of the body, as a peer that keeps sending, and requires
+the connection to end within a fifth of its receive timeout (1 second).
+
+### Application scenarios by set
+
+| Scenario | Checks |
+| --- | --- |
+| `uploads.accepted` | An upload from the page's origin with its connection's token is `201` with `{"ok":true,"upload":{id,name,type,size}}` as JSON, with the surface's `frame-ancestors 'self'` and `X-Frame-Options: SAMEORIGIN` ([uploads](../../application/README.md#uploads), [security policy](../presentation-host.md#security-policy)) |
+| `uploads.origin-missing` | An upload without `Origin` is `403`, its body may be empty, before the body ended; the connection ends after the answer, which has the framing headers (D089.5, D089.6) |
+| `uploads.origin-foreign` | An upload from another origin of the page's host is `403` before the body ended, and the connection ends |
+| `uploads.token` | An upload without a token, or with another token, is `403` `forbidden`, and the connection ends |
+| `uploads.too-large-before-body` | A `Content-Length` above `maximumBytes` is `413` `too-large` before the runner sends any of the body, and the connection ends |
+| `uploads.idle-timeout` | A body that sends nothing for 30 seconds is `408` `timeout`, and the connection ends |
+| `uploads.window-closed` | A window that closes while the host reads the body makes the upload `410` `released`, and the connection ends |
+| `page.appearance-change` | A connected page of a window that only this computer reaches receives the desktop's appearance after its `hello`, and a push with every member when it changes ([appearance](../../application/README.md#appearance)) |
+| `page.error-logged` | A `client-error` report is answered `{"ok":true}` and reaches the host's log as an error, with its name and message, its `url` without query and fragment, no control characters, and its stack lines marked ([page errors](../../application/README.md#page-errors)) |
+| `dev-profile.serve-only-lines` | Serve-only writes the `URL` line and then the `WINDOW` line with the same URL and the window's type, and serves the page |
+| `dev-profile.stop-by-line` | A line on standard input ends serving |
+| `dev-profile.end-of-input` | The end of standard input is not a stop request |
+| `dev-profile.close-after-open` | Close after open writes the `OPENED` line and closes the window |
+| `dev-profile.forwarding` | A `GET` or `HEAD` of a document-relative path that the web root does not answer is forwarded without cookies, credentials, `Origin` or `Sec-Fetch-*`, and the server's successful answer comes back; a file of the web root is not forwarded |
+| `dev-profile.forwarding-refused` | No other method, no fetch of another site or same-site origin, no `Host` that is not loopback, and no first segment that starts with `__` or `@` is forwarded |
+| `dev-profile.forwarding-redirects` | With the start page in a folder, a root-relative path outside the window's path and the root endpoints `__devtools` and `__devtools-assets` are redirected to the server with `307` |
+| `dev-profile.forwarding-failures` | The server's `404` and redirect do not come back, and the host does not follow the redirect |
+| `dev-profile.outside-development` | Outside Development the server variable is ignored: nothing is forwarded or redirected |
+| `dev-profile.inspector-removed`, `dev-profile.inspector-kept` | Outside Development a host whose window shows a page in the platform's web engine has removed that engine's inspector variables from its process environment; in Development it keeps them (`webview`) |
+
+The inspector variables of an engine are WebKitGTK's `WEBKIT_INSPECTOR_SERVER` and `WEBKIT_INSPECTOR_HTTP_SERVER`, and
+WebView2's `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS`; WKWebView has none. The scenarios set all three. A `webview` run
+opens real windows, so a runner on a desktop runs it on a display of its own, such as `xvfb-run -a` with
+`GDK_BACKEND=x11` and without `WAYLAND_DISPLAY` on Linux.

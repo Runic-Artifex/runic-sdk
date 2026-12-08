@@ -255,6 +255,28 @@ the user acts on the windows the host reported. The driver compares every state:
 whole bar, `region` and `page` the members the scenario names, and `started` also checks that the host names the guest
 of the last successful `hello` reply.
 
+One application runs at a time ([application scenarios](../../specs/desktop/host-conformance/README.md#application-scenarios)).
+The driver plays the development tool, the window's page and the development server; the adapter starts the
+[application's test application](../../specs/desktop/host-conformance/README.md#the-applications-test-application) as a
+process of its own. `describe` adds `engine`, the web engine of the platform's windows (`webkitgtk`, `webview2` or
+`wkwebview`), lists the capability `webview` when it can show such a window here, and `pageTransport` names the page
+transport of the application's windows too (`webui-compat/52f9e75` for Runic.Desktop, `native-bridge/1` for the native
+hosts).
+
+| op | args | ok |
+| --- | --- | --- |
+| `host.app.start` | `{presentation, startPage, environment}`: `headless` or `webview`, `index.html` or `app/index.html`, and every variable to set (a text) or remove (`null`) | `{}` once the process started, its standard input and output piped to the adapter |
+| `host.app.line` | `{waitMs}` | `{line}`: the next line of standard output, or `null` when none came within `waitMs` or the output ended |
+| `host.app.input` | `{line}` | `{}`: writes the line and a line feed to standard input |
+| `host.app.closeInput` | — | `{}`: closes standard input |
+| `host.app.output` | — | `{lines, errors}`: standard output and standard error so far, for failure output |
+| `host.app.page` | `{waitMs}` | `{url, credential}`: the address the Main Window would load, for a window shown without a screen, or `url: null` when none within `waitMs`; `credential` the page transport's credential where its page does not fetch one (`native-bridge/1`'s secret), else `null` |
+| `host.app.act` | `{action}`: a `user` or `application` step's object | `{}` once done: `setAppearance` changes the appearance the host reads from the desktop, `close` closes the Main Window |
+| `host.app.log` | — | `{records}`: every log record of the host and its application so far, each `{level, category, id, name, text}` (`level` `critical` … `trace`; `text` the formatted message), read again on each call |
+| `host.app.environment` | `{names, waitMs}` | `{values}`: each variable's value in the application's process, as its web engine reads it (on Unix the C library's environment), or `null`, once the Main Window has opened |
+| `host.app.exit` | `{waitMs}` | `{state: "running"}` or `{state: "exited", code}` once the process ended or after `waitMs` |
+| `host.app.stop` | — | `{}` once the process ended (the adapter ends it if it runs) and everything it held is released |
+
 ## Desktop presentation (`desktop.presentation/1`)
 
 The corpus is [`specs/desktop/conformance`](../../specs/desktop/conformance/README.md): the presentation contract's

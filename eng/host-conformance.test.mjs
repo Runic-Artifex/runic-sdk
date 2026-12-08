@@ -3,7 +3,9 @@
 // - that every scenario is self-contained: it declares exactly the identifiers it uses, creates each connection,
 //   window and action before a step names it, sends a guest's item id only after a received message carried it, waits
 //   only for limits it arranges, and uses only the steps of its role;
-// - that a scenario checks a region page after region-detach only once the guest showed that it applied it (#1224).
+// - that a scenario checks a region page after region-detach only once the guest showed that it applied it (#1224);
+// - that an application scenario names the contract desktop-application, and every scenario's `spec` references name a
+//   heading or anchor of an existing specification.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
@@ -27,6 +29,8 @@ const roleSteps = {
     "advance", "guest", "expect", "frame", "component"]),
   host: new Set(["start", "offer", "line", "accept", "send", "sendRaw", "receive", "receiveAll", "closed", "disconnect", "exit",
     "advance", "user", "expect"]),
+  application: new Set(["start", "line", "input", "closeInput", "advance", "load", "connect", "send", "receive", "request", "answer",
+    "user", "application", "expect"]),
 };
 
 // The problems of one scenario that its schema cannot express. Empty when it is self-contained.
@@ -93,7 +97,8 @@ export function scenarioProblems(scenario) {
   let started = false;
   scenario.steps.forEach((step, index) => {
     const where = `step ${index}`;
-    const action = Object.keys(step).find(key => !["note", "connection", "as", "headers", "host", "path", "status", "refused"].includes(key));
+    const action = Object.keys(step).find(key => !["note", "connection", "as", "headers", "host", "path", "status", "refused", "page",
+      "features", "reply", "served"].includes(key));
     for (const role of scenario.roles)
       if (!roleSteps[role].has(action)) problems.push(`${where}: ${action} is not a step of the ${role} role`);
     if (action === "start") {
@@ -102,13 +107,38 @@ export function scenarioProblems(scenario) {
       if (step.start === "none" || step.start.offer || step.start.offerLine) {
         if (!scenario.roles.includes("guest")) problems.push(`${where}: only a guest runner starts a guest with an offer`);
       }
+      else if (step.start.application) {
+        if (!scenario.roles.includes("application")) problems.push(`${where}: only an application runner starts an application`);
+      }
       else if (!scenario.roles.includes("host")) problems.push(`${where}: only a host runner asks a host to start`);
       if (step.start.offer) walk(step.start.offer, `${where}/offer`);
       return;
     }
     if (!started) problems.push(`${where}: ${action} before start`);
     switch (action) {
-      case "connect": create(step.connect, "connection", where); break;
+      case "connect":
+        create(step.connect, "connection", where);
+        if (scenario.roles.includes("application")) exists(step.page, "page", where);
+        break;
+      case "load":
+        // A page that is no longer served is not created; a load of a served page creates it.
+        if (step.served === false) use(step.load, "page", where);
+        else create(step.load, "page", where);
+        break;
+      case "request": {
+        const request = step.request;
+        if (request.page !== undefined) exists(request.page, "page", where);
+        if (request.connection !== undefined) exists(request.connection, "connection", where);
+        if (request.target === "upload" && request.connection === undefined) problems.push(`${where}: an upload names its connection`);
+        if (typeof request.target === "object" && request.page === undefined) problems.push(`${where}: a request of the page names its page`);
+        if (request.contentLength === "above-maximum" && request.connection === undefined) problems.push(`${where}: above-maximum needs a connection's grant`);
+        if (request.hold !== undefined) {
+          create(request.hold, "request", where);
+          if (request.answer !== undefined) problems.push(`${where}: a held request has no answer of its own`);
+        }
+        break;
+      }
+      case "answer": exists(step.answer.request, "request", where); break;
       case "accept": create(step.accept, "connection", where); break;
       case "disconnect": exists(step.disconnect, "connection", where); break;
       case "closed": exists(step.closed.connection, "connection", where); break;
@@ -148,6 +178,13 @@ export function scenarioProblems(scenario) {
   if (scenario.roles.includes("guest") && !scenario.arrange?.application)
     problems.push("arrange: a guest scenario names its application");
   if (scenario.roles.includes("host") && !scenario.arrange?.host) problems.push("arrange: a host scenario names its host");
+  if (scenario.roles.includes("application") && !scenario.arrange?.process) problems.push("arrange: an application scenario names its process");
+  if (scenario.roles.includes("application") !== (scenario.contract?.id === "desktop-application"))
+    problems.push("contract: an application scenario, and only one, checks desktop-application");
+  const devServer = Object.values(scenario.arrange?.process?.environment ?? {}).some(value => value?.$devServer !== undefined);
+  const devServerChecked = scenario.steps.some(step => step.expect?.devServer !== undefined || JSON.stringify(step).includes('"$devServer"'));
+  if (devServerChecked && !scenario.arrange?.process?.devServer) problems.push("arrange: a scenario that names the development server arranges its answers");
+  if (scenario.arrange?.process?.devServer && !devServer) problems.push("arrange: a development server that no variable names");
   problems.push(...detachProblems(scenario));
   return problems;
 }
@@ -169,10 +206,33 @@ function detachProblems(scenario) {
   return problems;
 }
 
-test("the corpus has scenarios for both roles", () => {
+test("the corpus has scenarios for every role", () => {
   const roles = new Set(scenarioFiles.flatMap(file => readJson(file).roles));
   assert.ok(scenarioFiles.length >= 30, `only ${scenarioFiles.length} scenarios`);
-  assert.deepEqual([...roles].sort(), ["guest", "host"]);
+  assert.deepEqual([...roles].sort(), ["application", "guest", "host"]);
+});
+
+// The anchors of a Markdown file: its headings as GitHub writes their ids, and explicit <a id> anchors.
+function anchors(file) {
+  const text = readFileSync(file, "utf8");
+  const ids = new Set([...text.matchAll(/<a id="([^"]+)"/g)].map(match => match[1]));
+  for (const [, heading] of text.matchAll(/^#{1,6} (.+)$/gm))
+    ids.add(heading.trim().toLowerCase().replace(/<[^>]+>/g, "").replace(/[^\p{L}\p{N} _-]/gu, "").replace(/ /g, "-"));
+  return ids;
+}
+
+test("every spec reference names a heading of an existing specification", () => {
+  const failures = [];
+  for (const file of scenarioFiles) {
+    for (const reference of readJson(file).spec ?? []) {
+      const [path, anchor] = reference.split("#");
+      const target = resolve(root, path);
+      let known;
+      try { known = anchors(target); } catch { failures.push(`${relative(root, file)}: ${path} does not exist`); continue; }
+      if (!known.has(anchor)) failures.push(`${relative(root, file)}: ${path} has no heading #${anchor}`);
+    }
+  }
+  assert.deepEqual(failures, []);
 });
 
 test("every scenario matches its schema and its path", () => {
@@ -222,6 +282,22 @@ test("the self-containment check finds what it is for", () => {
   assert.match(scenarioProblems({ ...base, steps: [start, { connect: "c1" }, open, detach, refused] }).join(), /before the guest shows that it applied the region-detach/);
   assert.doesNotMatch(scenarioProblems({ ...base, steps: [start, { connect: "c1" }, open, detach, { component: { request: "closed" } }, refused] }).join(), /region-detach/);
   assert.doesNotMatch(scenarioProblems({ ...base, steps: [start, { connect: "c1" }, open, detach, { receive: {}, connection: "c1" }, { frame: { request: "launch", status: 303 } }] }).join(), /region-detach/);
+  const application = {
+    roles: ["application"], contract: { id: "desktop-application", version: 1 },
+    ids: { p1: { kind: "page" }, c1: { kind: "connection" }, u1: { kind: "request" } },
+    arrange: { process: { presentation: "headless", environment: {} } },
+  };
+  const upload = { connection: "c1", method: "POST", target: "upload", contentLength: 10, send: "x" };
+  assert.deepEqual(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { load: "p1" }, { connect: "c1", page: "p1" },
+    { request: { ...upload, hold: "u1" } }, { answer: { request: "u1", status: 410 } }] }), []);
+  assert.match(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { connect: "c1", page: "p1" }] }).join(), /p1 is used before a step creates it/);
+  assert.match(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { load: "p1" }, { connect: "c1", page: "p1" },
+    { answer: { request: "u1", status: 410 } }] }).join(), /u1 is used before a step creates it/);
+  assert.match(scenarioProblems({ ...application, contract: { id: "runic-host", version: 1 }, steps: [{ start: { application: true } }, { load: "p1" },
+    { connect: "c1", page: "p1" }, { request: { ...upload, hold: "u1" } }, { answer: { request: "u1" } }] }).join(), /checks desktop-application/);
+  assert.match(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { load: "p1" }, { connect: "c1", page: "p1" },
+    { request: { ...upload, hold: "u1" } }, { answer: { request: "u1" } }, { expect: { devServer: [] } }] }).join(), /arranges its answers/);
+  assert.match(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { offer: {} }] }).join(), /offer is not a step of the application role/);
   const host = { roles: ["host"], ids: {}, arrange: { host: { name: "h", version: "1" } } };
   assert.deepEqual(scenarioProblems({ ...host, steps: [{ start: { host: true } }, { user: { action: "closeWindow", window: "w1" } }] }), []);
   assert.match(scenarioProblems({ ...base, steps: [start, { user: { action: "closeWindow", window: "w1" } }] }).join(), /not a step of the guest role/);

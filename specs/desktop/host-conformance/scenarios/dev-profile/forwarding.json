@@ -1,0 +1,27 @@
+{
+  "format": "runic.host.scenario/1",
+  "id": "dev-profile.forwarding.v1",
+  "contract": {"id":"desktop-application","version":1},
+  "set": "dev-profile",
+  "roles": ["application"],
+  "description": "In Development with a development server, a GET or HEAD of a path relative to the page's document that the web root does not answer is forwarded to the server without cookies, credentials, Origin or fetch metadata, and its successful answer comes back; a file of the web root is not forwarded.",
+  "spec": ["specs/desktop/development-host-profile.md#development-variables"],
+  "requires": [],
+  "ids": {
+    "p1": {"kind":"page"}
+  },
+  "arrange": {"process":{"presentation":"headless","environment":{"RAX_ENVIRONMENT":"Development","RAX_APPLICATION_SERVE_ONLY":"1","RAX_APPLICATION_VITE_DEV_SERVER":{"$devServer":"/"}},
+    "devServer":{"/missing.js":{"status":200,"type":"text/javascript","body":"export const fromDevelopmentServer = true;\n"}}}},
+  "steps": [
+    {"start":{"application":true}},
+    {"line":{"application":"URL"}},
+    {"load":"p1"},
+    {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"headers":{"Origin":{"$page":"origin"},"Authorization":"Basic Y29uZm9ybWFuY2U6c2VjcmV0","Sec-Fetch-Site":"same-origin","Sec-Fetch-Mode":"cors","Sec-Fetch-Dest":"script"},
+      "answer":{"status":200,"body":"export const fromDevelopmentServer = true;\n","headers":{"content-type":{"$prefix":"text/javascript"}}}}},
+    {"expect":{"devServer":[{"method":"GET","target":"/missing.js","headers":{"cookie":null,"authorization":null,"origin":null,"sec-fetch-*":null}}]}},
+    {"request":{"page":"p1","method":"HEAD","target":{"page":"missing.js"},"headers":{"Sec-Fetch-Site":"none"},"answer":{"status":200}}},
+    {"expect":{"devServer":[{"method":"HEAD","target":"/missing.js"}]}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"served.txt"},"headers":{"Sec-Fetch-Site":"same-origin"},"answer":{"status":200,"body":"served by the web root\n"}}},
+    {"expect":{"devServer":[]}}
+  ]
+}
