@@ -48,19 +48,35 @@ webview. The tool sets this variable only when no development server runs, and c
 **Development server.** The value must be an `http` origin on the IPv4 loopback address `127.0.0.1`, with an optional
 base path, and no user information, query or fragment; `localhost` is not accepted, because it may
 resolve to `::1`, where another local user could listen. Any other value is ignored. The host consults the server only for requests its web root and
-the application's resources do not answer. A path relative to a window's document is forwarded, so the page keeps its
-own origin for it; a root-relative path outside every window's path is redirected to the server (307). A window's
-path is the directory of its start page, so a window whose start page is at the root has the root as its path; the
-root endpoints `__devtools` and `__devtools-assets` are always redirected, whatever the windows' paths. The host forwards only
-`GET` and `HEAD`, only from a loopback peer with a loopback or absent `Host`, only same-origin or user-initiated fetches, and never a
-first path segment that starts with `__` or `@` other than `__devtools` and `__devtools-assets` at the root. The
-forwarded request carries no cookies, credentials, `Origin` or `Sec-Fetch-*`; redirects are not followed; only
-successful answers come back, within .NET's limits, which every host applies: a body of at most 256 MiB, the
+the application's resources do not answer.
+
+- **Forwarded.** A path relative to a window's document is forwarded, so the page keeps its own origin for it. The
+  server gets the path relative to the window's web root, below the server's base path: with the server at
+  `http://127.0.0.1:5173/app/`, a window's `brand/logo.svg` is fetched from `http://127.0.0.1:5173/app/brand/logo.svg`.
+- **Redirected.** A root-relative path outside every window's path is redirected (307) to the same path at the
+  server's root, not below its base path: with the same server, `/__devtools/` goes to
+  `http://127.0.0.1:5173/__devtools/`.
+- **A window's path.** A host that gives each window a surface path of its own, as .NET does, uses that path. A host
+  without one takes the directory of the window's start page, so a window whose start page is at the root has the root
+  as its path. Either way, the root endpoints `__devtools` and `__devtools-assets` are always redirected, whatever the
+  windows' paths, apart from the dock's script.
+- **The dock's script.** `/__devtools/embedded.js` is not redirected: the host answers it with a one-line module that
+  imports the same path from the server's root, so the page runs the script once, under the server's URL.
+- **Server endpoints.** A first path segment that starts with `__` or `@` names one of the server's own endpoints, and
+  such a path is neither forwarded nor redirected, apart from `__devtools` and `__devtools-assets` at the root.
+
+The host forwards only `GET` and `HEAD`, only from a loopback peer with a loopback or absent `Host`, and only
+same-origin or user-initiated fetches. The
+forwarded request carries no cookies, credentials, `Origin` or `Sec-Fetch-*`; redirects are not followed; only a `2xx`
+answer other than `204`, `205` and `206` comes back, so a `304` and every answer outside `2xx` fail the request. It
+comes back within .NET's limits, which every host applies: a body of at most 256 MiB, the
 answer's head within 30 seconds, and its body within 2 more minutes. A larger or slower answer fails the request.
 WebSockets are not forwarded. In .NET:
-`packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerForwarding.cs:6-50,68-92`, the limits in
-`packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerProxy.cs:13-15`, and the
-[security guide](../../docs/security.md#development-server).
+`packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerForwarding.cs:6-50,68-92,124-189` (the forwarded
+path in `DocumentTarget`, the redirect in `RootTarget`, the dock's module in `DockScriptModule`), the listener's
+answers in `packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerContent.cs:23-47`, the limits and the
+answers that come back in `packages/dotnet/Runic.Application.Views.Desktop/DevelopmentServerProxy.cs:13-15,55-60`, and
+the [security guide](../../docs/security.md#development-server).
 
 **Developer tools extensions.** Entries are separated by the platform's path separator (`;` on Windows); blank entries
 and entries that are not fully qualified paths are skipped. They load after the application's own, each folder once.

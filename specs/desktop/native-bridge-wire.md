@@ -37,7 +37,8 @@ Each WebSocket message is one frame: a head, one space, and a body.
 | host → page | `a <politeness> <text>` | An announcement ([page services](page-services.md#announcements)): `<politeness>` is `polite` or `assertive`; the page's script adds `<text>` as a line of that live region. A host without announcements sends none |
 | host → page | `x reload <path>` | A development reload ([development host profile](development-host-profile.md#development-variables)) to `<path>` |
 
-The page's script ignores a frame whose head it does not know. Replies and pushes go only to their connection's socket.
+The page's script ignores a frame whose head it does not know, and the host drops a malformed frame; neither closes
+the socket for an unknown or malformed frame. Replies and pushes go only to their connection's socket.
 
 **The reload path.** The page acts on `x reload <path>` only for an absolute path of the page's own origin: `<path>`
 starts with `/`, its second character is neither `/` (`//other.example/x` is protocol-relative) nor `\` (browsers read
@@ -51,14 +52,15 @@ origin anyway; the rule says what the frame means.
 
 | Code | Sent by the host when |
 | --- | --- |
-| 1000 | The connection ends normally |
 | 1001 | The window closes, the host stops serving it, or a socket arrives for a window that is closing |
-| 1008 | A policy refusal of an admitted socket |
 | 1009 | A message is larger than 4 MiB |
 
-The page does not reconnect after 1000, 1001 or 1008. After any other close it opens a new socket after 500 ms, which is
-a new connection of the same document: the page's pending requests fail, and the new connection starts with `hello`
-([page services](page-services.md#on-the-surfaces-websocket)).
+The page does not reconnect after 1001, and treats 1000 and 1008 as final too, although the host does not send them. It
+does not reconnect when its socket never opened either: a refused upgrade (403) reaches the page as a close without an
+`open` event, and a transport does not reconnect after a refusal
+([page services](page-services.md#on-the-surfaces-websocket)). After any other close of a socket that opened, it opens a
+new socket after 500 ms, which is a new connection of the same document: the page's pending requests fail, and the new
+connection starts with `hello`.
 
 ## The bootstrap
 
@@ -74,9 +76,10 @@ a new connection of the same document: the page's pending requests fail, and the
   `location.origin`. A window that stops serving leaves the bootstrap. Since every window's secret is in one script of
   one origin, a document of that origin can read the others' ([page services](page-services.md#on-the-surfaces-websocket)).
 - **Fetch metadata.** The credential-bearing bootstrap is refused with 403 and no body when `Sec-Fetch-Dest` is present
-  and not `script`, or when `Sec-Fetch-Site` is present and not `same-origin` or `none`, unless the `Referer`'s origin
-  is the serve origin ([presentation host](presentation-host.md#security-policy)). A request without fetch metadata is
-  served; its socket still needs the origin and the secret.
+  and not `script`, whatever the `Referer`, or when `Sec-Fetch-Site` is present and not `same-origin` or `none`, unless
+  the `Referer`'s origin is the serve origin. The `Referer` exception covers only the `Sec-Fetch-Site` check, as in
+  [presentation host](presentation-host.md#security-policy), where a cross-site load is admitted by its referrer. A
+  request without fetch metadata is served; its socket still needs the origin and the secret.
 
 ## The page's script
 

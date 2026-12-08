@@ -120,7 +120,10 @@ including the decorations the platform draws around its content, on every
 platform, and use the units the window's own
 move and resize operations take, so a placement is specific to the platform and
 machine that produced it; a platform that cannot report a position reports
-none rather than a guess. Opening with a saved placement must leave the window
+none rather than a guess. A host may restore a saved frame in two steps: it
+places the window, then corrects the placement once the platform's decorations
+are known. A window manager that places the content rather than the frame is a
+limit of that platform. Opening with a saved placement must leave the window
 inside the work area of a monitor that exists at that time: the work area the
 saved bounds overlap most, or the nearest one, with the window shrunk to fit.
 A saved placement never makes opening fail. A placement saved full-screen opens
@@ -187,10 +190,13 @@ A WebView2 window without a user data folder of the application's gets a
 generated one per window, created owner-only: on Windows a protected access
 control list that grants only the current user and SYSTEM and inherits nothing
 from the temporary folder, elsewhere mode 0700. The host marks each folder it
-generates and removes it when the run ends. A crashed run leaves its folders,
-so a host sweeps them at a later start: it removes a marked folder of its own
-naming in the user's temporary folder that has not changed for a day and is not
-in use, never a link, a reparse point or a folder the application named.
+generates with the generated-profile marker (an empty file named
+`Runic.GeneratedProfile`) and removes it when the run ends. A crashed run
+leaves its folders, so a host sweeps them at a later start: it removes a folder
+in the user's temporary folder that carries the marker, whose contents have not
+changed for a day and that is not in use, never a link, a reparse point or a
+folder the application named. The marker is the contract between hosts: any
+Runic host may remove such a folder, whichever host created it.
 
 Closing a window closes only resources owned by that presentation. It does not
 implicitly terminate its surface when other windows, sessions, or a server-only
