@@ -13,13 +13,6 @@ namespace RunicArtifex.Application.Tool;
 internal sealed class ViteDevelopmentServer : IFrontendDevelopmentServer
 {
     internal const string ServerEnvironmentVariable = "RAX_APPLICATION_VITE_DEV_SERVER";
-    internal const string EntryEnvironmentVariable = "RUNIC_APPLICATION_VITE_ENTRY";
-    internal const string PackageDirectoryEnvironmentVariable =
-        "RUNIC_APPLICATION_VITE_PACKAGE_DIRECTORY";
-    internal const string DiagnosticsEnvironmentVariable =
-        "RUNIC_APPLICATION_FRONTEND_COMPILER_DIAGNOSTICS";
-    internal const string HotReloadEnvironmentVariable =
-        "RUNIC_APPLICATION_FRONTEND_COMPILER_HOT_RELOAD";
     internal const string ProjectEnvironmentVariable =
         "RAX_APPLICATION_DEV_PROJECT";
 
@@ -34,6 +27,7 @@ internal sealed class ViteDevelopmentServer : IFrontendDevelopmentServer
     internal const string StatePath = "__rax/state";
     internal const string RaxVitePluginPackage = "@runic-artifex/vite-plugin-rax";
     private readonly RunningProcess _process;
+    private readonly string _entry;
     private readonly string _viteRoot;
     private readonly RepeatedLineFilter? _repeated;
     private readonly FirstErrorLine? _errors;
@@ -43,10 +37,7 @@ internal sealed class ViteDevelopmentServer : IFrontendDevelopmentServer
         RunningProcess process,
         Uri origin,
         string entry,
-        string packageDirectory,
         string viteRoot,
-        string diagnosticsPath,
-        string hotReloadPath,
         string projectPath,
         RepeatedLineFilter? repeated = null,
         FirstErrorLine? errors = null,
@@ -54,6 +45,7 @@ internal sealed class ViteDevelopmentServer : IFrontendDevelopmentServer
     {
         _process = process;
         Origin = origin;
+        _entry = entry;
         _viteRoot = viteRoot;
         _repeated = repeated;
         _errors = errors;
@@ -61,10 +53,6 @@ internal sealed class ViteDevelopmentServer : IFrontendDevelopmentServer
         HostEnvironment = new Dictionary<string, string?>(StringComparer.Ordinal)
         {
             [ServerEnvironmentVariable] = origin.AbsoluteUri,
-            [EntryEnvironmentVariable] = entry,
-            [PackageDirectoryEnvironmentVariable] = packageDirectory,
-            [DiagnosticsEnvironmentVariable] = diagnosticsPath,
-            [HotReloadEnvironmentVariable] = hotReloadPath,
             [ProjectEnvironmentVariable] = projectPath,
         };
     }
@@ -137,10 +125,7 @@ internal sealed class ViteDevelopmentServer : IFrontendDevelopmentServer
             process,
             origin,
             configuration.ViteDevServerEntry,
-            configuration.FrontendPackageDirectory,
             configuration.EffectiveViteRoot,
-            configuration.FrontendCompilerDiagnosticsPath,
-            configuration.FrontendCompilerHotReloadPath + ".ready",
             configuration.ProjectPath,
             repeated,
             errors,
@@ -285,7 +270,7 @@ internal sealed class ViteDevelopmentServer : IFrontendDevelopmentServer
             Timeout = TimeSpan.FromSeconds(1),
         };
         Console.WriteLine($"[vite] Probing {Origin} for the Vite client and application entry.");
-        await WaitUntilReadyAsync(Origin, HostEnvironment[EntryEnvironmentVariable]![1..],
+        await WaitUntilReadyAsync(Origin, _entry[1..],
             Completion, client, TimeSpan.FromSeconds(30), cancellationToken, session, _viteRoot,
             () => _errors?.Line, error => FrontendDependencies.Explain(_dependencies, error)).ConfigureAwait(false);
     }

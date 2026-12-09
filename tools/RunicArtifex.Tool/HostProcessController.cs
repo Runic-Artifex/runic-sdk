@@ -338,13 +338,8 @@ internal sealed class HostProcessController : IAsyncDisposable
                 : null,
             ["DOTNET_WATCH_RESTART_ON_RUDE_EDIT"] = "1",
             [ViteDevelopmentServer.ServerEnvironmentVariable] = null,
-            [ViteDevelopmentServer.EntryEnvironmentVariable] = null,
-            [ViteDevelopmentServer.PackageDirectoryEnvironmentVariable] = null,
-            [ViteDevelopmentServer.DiagnosticsEnvironmentVariable] = null,
-            [ViteDevelopmentServer.HotReloadEnvironmentVariable] = null,
             [ViteDevelopmentServer.ProjectEnvironmentVariable] = null,
             [AngularDevelopmentServer.ServerEnvironmentVariable] = null,
-            [AngularDevelopmentServer.KindEnvironmentVariable] = null,
         };
         // The app runs as a development host, so Bridge failures carry local
         // detail (IncludeFailureDetail). An environment the developer chose wins.
