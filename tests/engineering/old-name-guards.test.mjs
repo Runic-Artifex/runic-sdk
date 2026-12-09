@@ -94,8 +94,8 @@ test("the shipped guard files match old-names.json", () => {
   const desktop = readFileSync(resolve(root, "packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Desktop.targets"), "utf8");
   for (const targets of [views, desktop])
     assert.match(targets, /<Import Project="\$\(MSBuildThisFileDirectory\)RunicArtifex\.Sdk\.RenamedNames\.targets" Condition="'\$\(_RaxSdkRenamedNamesImported\)' != 'true'" \/>/);
-  // 0.24 ships the package and environment lists empty; the rename release fills them.
-  assert.deepEqual([shipped.input.packages, shipped.input.environment], [[], []]);
+  // 0.25 lists the packages that shipped under the old names in 0.24; the environment list waits for the D090.1 review.
+  assert.deepEqual([shipped.input.packages.length, shipped.input.environment], [41, []]);
   assert.deepEqual(shipped.input.family.diagnostics, { packages: "RAXBRIDGE085", msbuild: "RAXBRIDGE017", environment: "RAXBRIDGE086" });
 });
 
