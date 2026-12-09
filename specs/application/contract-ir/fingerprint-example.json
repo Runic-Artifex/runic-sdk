@@ -12,7 +12,7 @@
         "id": "demo::Counter",
         "name": "Counter",
         "route": "counter",
-        "fingerprint": "AEE4E877A0801B169AF0DB7ECEF22B81F7607DDFD666B6EB32A8B7C92E580309",
+        "fingerprint": "DD96B1D2911EDBB1B3149A409CD04BC2198CB74745BBB610950D6C760FC0957D",
         "kinds": [
           "counter"
         ],
@@ -83,7 +83,7 @@
           {
             "name": "Confirm",
             "wire": "confirm",
-            "contract": "AEE4E877A0801B169AF0DB7ECEF22B81F7607DDFD666B6EB32A8B7C92E580309:interaction:Confirm",
+            "contract": "DD96B1D2911EDBB1B3149A409CD04BC2198CB74745BBB610950D6C760FC0957D:interaction:Confirm",
             "input": {
               "direction": "to-page",
               "type": {
@@ -103,7 +103,7 @@
         "id": "demo::Detail",
         "name": "Detail",
         "route": "detail",
-        "fingerprint": "BAFC34818673975D1F34FA30F352F49639A176C3CBC6E66B7775B7FF0CA76C0C",
+        "fingerprint": "EEC8B9CDBDE48E64DB0A02C4E0A70D6EAF12D47459A123095BFADCAD406B2263",
         "kinds": [
           "detail"
         ],
@@ -150,9 +150,9 @@
     "sources": {}
   },
   "canonical": "{\"format\":\"rax.views.fingerprint/1\",\"view\":{\"commands\":[{\"executionState\":true,\"name\":\"Increment\",\"wire\":\"increment\"},{\"async\":true,\"input\":{\"direction\":\"from-page\",\"type\":{\"kind\":\"int32\"}},\"name\":\"Add\",\"wire\":\"add\"}],\"interactions\":[{\"input\":{\"direction\":\"to-page\",\"type\":{\"kind\":\"string\"}},\"name\":\"Confirm\",\"output\":{\"direction\":\"from-page\",\"type\":{\"kind\":\"boolean\"}},\"wire\":\"confirm\"}],\"kinds\":[\"counter\"],\"members\":[{\"kind\":\"value\",\"value\":{\"direction\":\"to-page\",\"type\":{\"kind\":\"int32\"}},\"wire\":\"count\"},{\"kind\":\"value\",\"settable\":true,\"value\":{\"direction\":\"both\",\"type\":{\"definition\":{\"cases\":[{\"value\":\"0\",\"wire\":\"fast\"},{\"value\":\"1\",\"wire\":\"slow\"}],\"kind\":\"enum\"},\"kind\":\"named\",\"nullable\":true}},\"wire\":\"mode\"},{\"kind\":\"content\",\"nullable\":true,\"pages\":[{\"kind\":\"detail\"}],\"wire\":\"detail\"}],\"route\":\"counter\"}}",
-  "fingerprint": "AEE4E877A0801B169AF0DB7ECEF22B81F7607DDFD666B6EB32A8B7C92E580309",
+  "fingerprint": "DD96B1D2911EDBB1B3149A409CD04BC2198CB74745BBB610950D6C760FC0957D",
   "contracts": {
-    "operation": "demo::Counter:AEE4E877A0801B169AF0DB7ECEF22B81F7607DDFD666B6EB32A8B7C92E580309",
-    "interaction": "AEE4E877A0801B169AF0DB7ECEF22B81F7607DDFD666B6EB32A8B7C92E580309:interaction:Confirm"
+    "operation": "demo::Counter:DD96B1D2911EDBB1B3149A409CD04BC2198CB74745BBB610950D6C760FC0957D",
+    "interaction": "DD96B1D2911EDBB1B3149A409CD04BC2198CB74745BBB610950D6C760FC0957D:interaction:Confirm"
   }
 }
