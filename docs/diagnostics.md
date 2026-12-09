@@ -11,7 +11,7 @@ Change the tag in the address to read another release.
 Each entry starts with what the ID means. **Fix** says what to change.
 
 - [Bridge code generator (`RAXBRIDGE`)](#bridge-code-generator)
-- [`dotnet rax` (`RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXCLI`)](#RunicArtifex.Tool)
+- [`dotnet rax` (`RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXCLI`)](#dotnet-rax)
 - [Asset packer and RunicArtifex.Assets build (`RAXAS`)](#asset-packer)
 - [Runic Desktop build (`RAXDESK`)](#runic-desktop-build)
 - [Application icon (`RAXICON`)](#application-icon)

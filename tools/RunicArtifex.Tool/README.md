@@ -1654,7 +1654,7 @@ hidden alias until 2.0. The same `--format human|json` selects the output of
 
 A successful envelope carries the command's payload. A failed one carries a
 `fault` with a code from the [diagnostics
-catalog](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#RunicArtifex.Tool),
+catalog](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#dotnet-rax),
 the code's catalog entry at this release in `fault.helpUri` (since 0.11; human
 output prints it after the fault line), and, for `doctor` and `size`, the
 payload in `fault.data` when the command got far enough to produce one. A
