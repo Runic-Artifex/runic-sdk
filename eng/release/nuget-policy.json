@@ -1,5 +1,5 @@
 {
   "owner": "runic-artifex",
-  "packageGlobs": ["dotnet-runic*", "Runic.*", "RunicArtifex.Application*", "RunicArtifex.Assets*", "RunicArtifex.Create", "RunicArtifex.Desktop*", "RunicArtifex.Navigation*", "RunicArtifex.Platform*", "RunicArtifex.Spelling", "RunicArtifex.Tool*"],
+  "packageGlobs": ["RunicArtifex.Application*", "RunicArtifex.Assets*", "RunicArtifex.Create", "RunicArtifex.Desktop*", "RunicArtifex.Navigation*", "RunicArtifex.Platform*", "RunicArtifex.Spelling", "RunicArtifex.Tool*"],
   "pushNewPackages": true
 }
