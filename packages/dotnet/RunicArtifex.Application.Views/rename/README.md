@@ -12,7 +12,8 @@ imports it from its own targets, once even when both are referenced) through 1.0
 
 Each name is reported once, and the message names the new name; a package error also names `rax migrate`. The codes
 are in [docs/diagnostics.md](../../../../docs/diagnostics.md#raxbridge085). 0.24 lists only the `RAXBRIDGE017`
-names of 0.7.0-preview.6 and 0.8; the rename release fills the package and environment lists.
+names of 0.7.0-preview.6 and 0.8. 0.25, the rename release, lists 0.24's package IDs and build names too; the
+environment list stays empty until the variables that are still read in both spellings are reviewed.
 
 ## Changing the list
 

@@ -1231,8 +1231,8 @@ It is one of the old-name guards (D079.11), with `RAXBRIDGE017` for build
 properties and items and `RAXBRIDGE086` for environment variables. They are
 reported through 1.0.x and removed in 2.0. The list of old IDs is
 `RunicArtifex.Sdk.RenamedNames.targets`, generated from
-`packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json`; 0.24 lists no
-package.
+`packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json`. 0.24 listed no
+package; 0.25 lists the 41 package IDs that 0.24 published under the former names.
 
 **Fix:** run `rax migrate` (`dnx RunicArtifex.Tool migrate` without a tool
 manifest), which moves the project's references to the new IDs, or replace the
@@ -1244,8 +1244,8 @@ with that package: update it to a release of the new names.
 An error from the build targets of `RunicArtifex.Application.Views` and `RunicArtifex.Desktop`
 (since 0.24): an environment variable that the build read under a former name is
 set. The old name no longer applies, and the message names the new one. It is
-one of the old-name guards (D079.11), like `RAXBRIDGE085`; 0.24 lists no
-environment variable.
+one of the old-name guards (D079.11), like `RAXBRIDGE085`. Neither 0.24 nor 0.25 lists an
+environment variable yet, so a former `RUNIC_*` variable is not reported: set the `RAX_*` name. <!-- rax-rename: keep -->
 
 **Fix:** set the variable by its new name and remove the old one from the
 environment, for example from a `launchSettings.json`, a CI workflow or a shell
