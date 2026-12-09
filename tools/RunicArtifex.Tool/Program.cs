@@ -66,7 +66,7 @@ internal static partial class Program
         return await new CommandApp(CreateCatalog())
         {
             Name = "dotnet rax",
-            CompletionExecutableName = "RunicArtifex.Tool",
+            CompletionExecutableName = "rax",
             Version = Version,
             HelpPresenter = new RunicArtifex.CommandLine.Spectre.SpectreHelpPresenter(),
             Console = console ?? new SpectreCommandConsole(),

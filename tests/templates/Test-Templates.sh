@@ -715,7 +715,7 @@ verify_template() {
   grep -Fq "namespace $root_namespace;" "$output/SettingsView.cs"
   grep -Fq "public sealed partial class PreferencesWindow : RaxWindow<PreferencesViewModel>;" "$output/PreferencesWindow.cs"
   grep -Fq 'services.AddScoped<NameViewModel>()' "$output/rax-view.log"
-  "$tool_directory/RunicArtifex.Tool" dev \
+  "$tool_directory/rax" dev \
     --project "$output/$project_name.csproj" \
     --dry-run > "$output/dotnet-rax-dev-plan.txt"
   grep -Fq 'Runic Views Window project' "$output/dotnet-rax-dev-plan.txt"

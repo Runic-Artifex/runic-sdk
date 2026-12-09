@@ -1277,7 +1277,7 @@ and the [security guide](https://github.com/Runic-Artifex/sdk/blob/main/docs/sec
 Since 0.21 the tool ships an unpacked Chrome DevTools extension (Manifest V3) in
 its `devtools-extension` folder, beside its assembly:
 `tools/net10.0/any/devtools-extension` in the package, so
-`~/.nuget/packages/RunicArtifex.Tool/<version>/tools/net10.0/any/devtools-extension`
+`~/.nuget/packages/runicartifex.tool/<version>/tools/net10.0/any/devtools-extension`
 for a local tool. It adds a **Runic** panel (the page's Views with their state
 and C# ViewModels, and the recent Bridge calls with timing, outcome and C#
 handler) and a **Runic** pane in the Elements panel (the selected element's
@@ -1583,7 +1583,7 @@ same project write the same file; the later one wins. `--dry-run` writes none.
   ],
   // The unpacked Runic DevTools extension beside this tool, for Load unpacked or a browser's --load-extension;
   // null when the tool has none. Since 0.21.
-  "devtoolsExtension": "/home/me/.nuget/packages/RunicArtifex.Tool/0.21.0/tools/net10.0/any/devtools-extension",
+  "devtoolsExtension": "/home/me/.nuget/packages/runicartifex.tool/0.21.0/tools/net10.0/any/devtools-extension",
   "devtoolsExtensionId": "cddbfcinbkaindmfgcfdgapddkjeadgh", // its fixed id, null without the extension; since 0.21
   // Since 0.24: the frontend packages that the page depends on, dependencies first (Library packages under dev).
   // Empty until dev has read them after the build, and for a page that imports none.

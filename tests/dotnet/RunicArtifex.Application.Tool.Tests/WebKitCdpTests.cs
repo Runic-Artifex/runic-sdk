@@ -1049,7 +1049,7 @@ internal sealed partial class ToolTests
             string proc = Path.Combine(workspace.Root, "proc");
             foreach ((string pid, string inode, string command, string cwd) in (ValueTuple<string, string, string, string>[])[
                 ("100", "999", "bash\0", "/home/me"),
-                ("4242", "777", "/usr/bin/dotnet\0/home/me/.nuget/packages/RunicArtifex.Tool/0.22.0/tools/net10.0/any/RunicArtifex.Tool.dll\0dev\0", "/src/Other")])
+                ("4242", "777", "/usr/bin/dotnet\0/home/me/.nuget/packages/runicartifex.tool/0.22.0/tools/net10.0/any/RunicArtifex.Tool.dll\0dev\0", "/src/Other")])
             {
                 Directory.CreateDirectory(Path.Combine(proc, pid, "fd"));
                 File.CreateSymbolicLink(Path.Combine(proc, pid, "fd", "3"), $"socket:[{inode}]");
@@ -1063,6 +1063,7 @@ internal sealed partial class ToolTests
         Equal("process 7 (chromium --remote-debugging-port=9222)", PortHolder.Name(7, ["/usr/lib/chromium/chromium", "--remote-debugging-port=9222"], "/"));
         True(PortHolder.IsDevCommandLine(["RunicArtifex.Tool", "dev", "--no-window"]), "the apphost");
         False(PortHolder.IsDevCommandLine(["RunicArtifex.Tool", "doctor"]), "another command");
+        True(PortHolder.IsDevCommandLine(["/home/me/.dotnet/tools/rax", "dev"]), "the shim of a global or tool-path install");
 
         // The project's launch.json (JSONC): only JavaScript attach configurations on the fixed port count.
         workspace.Write(".git/HEAD", "ref: refs/heads/main");

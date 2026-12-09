@@ -214,7 +214,7 @@ test("the build restores the Translations tool of the tool manifest", () => {
   const other = fixture("tool-restore-other-manifest");
   mkdirSync(join(other.project, ".config"));
   writeFileSync(join(other.project, ".config/dotnet-tools.json"),
-    JSON.stringify({ version: 1, isRoot: true, tools: { "RunicArtifex.Tool": { version: "1.0.0", commands: ["RunicArtifex.Tool"] } } }));
+    JSON.stringify({ version: 1, isRoot: true, tools: { "RunicArtifex.Tool": { version: "1.0.0", commands: ["rax"] } } }));
   result = restore(other, fakeRestore(other, 0));
   assert.equal(result.status, 0, result.output);
   assert.ok(!existsSync(join(other.project, "restored")), "A manifest without the tool is not restored.");
