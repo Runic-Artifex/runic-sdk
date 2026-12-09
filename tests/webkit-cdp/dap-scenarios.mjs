@@ -470,9 +470,9 @@ const scenarios = {
   },
   async hmr() {
     const original = fs.readFileSync(app, "utf8");
-    if (!original.includes("<h1>Runic Views</h1>")) throw new Error("App.tsx has no <h1>Runic Views</h1> to edit");
+    if (!original.includes("<h1>Runic Artifex Views</h1>")) throw new Error("App.tsx has no <h1>Runic Artifex Views</h1> to edit");
     try {
-      saveAtomically(app, original.replace("<h1>Runic Views</h1>", "<h1>Runic Views (edited)</h1>"));
+      saveAtomically(app, original.replace("<h1>Runic Artifex Views</h1>", "<h1>Runic Artifex Views (edited)</h1>"));
       // Vite's HMR update has reached the page: React rendered the edited module.
       await until(`document.querySelector("header h1")?.textContent.includes("(edited)")`, "the HMR update");
       await setBps([{ line: clickLine }]);

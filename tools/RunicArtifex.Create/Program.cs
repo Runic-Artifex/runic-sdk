@@ -66,7 +66,7 @@ internal static class Program
     internal static string TextOptionId(TemplateText text) => "template-text-" + text.LongName;
 
     [Command("create",
-        Description = "Create a Runic application. Asks for each option you do not pass.",
+        Description = "Create a Runic Artifex application. Asks for each option you do not pass.",
         Examples =
         [
             "dnx RunicArtifex.Create",
@@ -89,13 +89,13 @@ internal static class Program
         [Option("--angular-build", Description = "What builds an Angular frontend: cli (the Angular CLI) or vite (Vite with the Analog Angular plugin).")] string? angularBuild = null,
         [Option("--package-manager", Description = "JavaScript package manager.")] string? packageManager = null,
         [Option("--host", Description = "Window host: desktop opens a native window, cswebui opens a browser window.")] string? host = null,
-        [Option("--linux-gtk", Description = "GTK version of Runic Desktop on Linux: 3 or 4.")] string? linuxGtk = null,
-        [Option("--desktop-server", Description = "Server Runic Desktop serves the page from: native or kestrel.")] string? desktopServer = null,
+        [Option("--linux-gtk", Description = "GTK version of Runic Artifex Desktop on Linux: 3 or 4.")] string? linuxGtk = null,
+        [Option("--desktop-server", Description = "Server Runic Artifex Desktop serves the page from: native or kestrel.")] string? desktopServer = null,
         [Option("--view-models", Description = "MVVM library for the C# ViewModels.")] string? viewModels = null,
         [Option("--editor", Description = "Editor files: none, or vscode for .vscode/ tasks and debug configurations.")] string? editor = null,
         [Option("--tests", Description = "Add a TUnit test project for the Window.")] bool tests = false,
-        [Option("--translations", Description = "Translate the application with Runic Translations: one catalog in English and German for the page and C#, and a language switch.")] bool translations = false,
-        [Option("--nix", Description = "Add a Nix flake that builds the application with the Runic SDK's builder.")] bool nix = false,
+        [Option("--translations", Description = "Translate the application with Runic Artifex Translations: one catalog in English and German for the page and C#, and a language switch.")] bool translations = false,
+        [Option("--nix", Description = "Add a Nix flake that builds the application with the Runic Artifex SDK's builder.")] bool nix = false,
         [Option("--packaging", Description = "Add the packaging/ manifests that dotnet rax package fills, to edit them: MSIX, macOS bundle, desktop entry, AppStream metadata and Flatpak manifest.")] bool packaging = false,
         [Option("--restore", Description = "Restore the project's NuGet packages after creating it, for an IDE that opens it next.")] bool restore = false,
         [Option("--force", Description = "Create the project in a directory that is not empty, as dotnet new --force does. Files the template writes are replaced.")] bool force = false,

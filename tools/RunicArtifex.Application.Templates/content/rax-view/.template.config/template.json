@@ -3,11 +3,11 @@
   "author": "Runic Artifex",
   "classifications": [
     "Desktop",
-    "Runic Views"
+    "Runic Artifex Views"
   ],
   "identity": "RunicArtifex.Application.Templates.View",
-  "name": "Runic View",
-  "description": "Adds a Runic View, or a Window, and its C# ViewModel to an existing project that references a Runic host or RunicArtifex.Application.Views. The build generates its typed TypeScript client.",
+  "name": "Runic Artifex View",
+  "description": "Adds a Runic Artifex View, or a Window, and its C# ViewModel to an existing project that references a Runic Artifex host or RunicArtifex.Application.Views. The build generates its typed TypeScript client.",
   "shortName": "rax-view",
   "sourceName": "Sample",
   "preferNameDirectory": false,

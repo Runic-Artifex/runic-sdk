@@ -21,11 +21,11 @@
     { "id": "tests" },
     {
       "id": "translations",
-      "description": { "text": "Translates the application with Runic Translations 0.9: one catalog in English and German for the page and C#, a language switch, the application's language for every window, RAX_LOCALE for test runs, and a test of the translated text. Not with a library project yet." }
+      "description": { "text": "Translates the application with Runic Artifex Translations 0.9: one catalog in English and German for the page and C#, a language switch, the application's language for every window, RAX_LOCALE for test runs, and a test of the translated text. Not with a library project yet." }
     },
     {
       "id": "nix",
-      "description": { "text": "Adds a Nix flake that builds the application in the Nix sandbox with the Runic SDK's buildRunicArtifexApplication, from packages.lock.json and the frontend's lock file. Not with a library project yet." }
+      "description": { "text": "Adds a Nix flake that builds the application in the Nix sandbox with the Runic Artifex SDK's buildRunicArtifexApplication, from packages.lock.json and the frontend's lock file. Not with a library project yet." }
     },
     { "id": "packaging" },
     { "id": "restore", "isVisible": false },

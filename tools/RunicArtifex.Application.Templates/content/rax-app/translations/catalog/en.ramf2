@@ -3,11 +3,11 @@
 # the page's language list shows every language of rax.json.
 
 # A text reference the ViewModel produces: the page shows it in the application's language.
-welcome_greeting = Your first Runic View is ready.
+welcome_greeting = Your first Runic Artifex View is ready.
 
 # The page's own text.
 app {
-  title = Runic Views
+  title = Runic Artifex Views
   # The frontend's name, such as React.
   subtitle = Window/View starter · {$frontend}
   language = Language

@@ -1,5 +1,5 @@
 {
-  description = "RaxWindowApp, a Runic application";
+  description = "RaxWindowApp, a Runic Artifex application";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

@@ -28,7 +28,7 @@ const status = computed(() => {
 
 <template>
   <main>
-    <header><h1>Runic Views</h1><p>Window/View starter · Vue</p></header>
+    <header><h1>Runic Artifex Views</h1><p>Window/View starter · Vue</p></header>
     <p v-if="connection === 'reconnecting'" role="status">Reconnecting to the .NET Window…</p>
     <p v-if="connection === 'lost'" role="alert">The connection to the .NET Window was lost. The page reconnects when the application is back.</p>
     <nav aria-label="Main navigation">

@@ -70,15 +70,15 @@ async function check(url, viteOrigin, catalog) {
     const page = await browser.newPage();
     await page.goto(url, { waitUntil: "load", timeout });
     await page.getByRole("status").filter({ hasText: "Connected to the .NET Window." }).waitFor({ timeout });
-    await page.getByRole("heading", { level: 1, name: "Runic Views", exact: true }).waitFor({ timeout });
+    await page.getByRole("heading", { level: 1, name: "Runic Artifex Views", exact: true }).waitFor({ timeout });
 
     // An edited message: the page shows the new text in place. A reload would lose this marker.
     await page.evaluate(() => { window.__raxTemplateCheck = "before the edit"; });
-    const edited = originals.en.replace(/^  title = Runic Views$/m, "  title = Runic Views, edited in development");
-    if (edited === originals.en) throw new Error(`${files.en} has no "  title = Runic Views" line to edit.`);
+    const edited = originals.en.replace(/^  title = Runic Artifex Views$/m, "  title = Runic Artifex Views, edited in development");
+    if (edited === originals.en) throw new Error(`${files.en} has no "  title = Runic Artifex Views" line to edit.`);
     const started = Date.now();
     writeFileSync(files.en, edited);
-    await page.getByRole("heading", { level: 1, name: "Runic Views, edited in development", exact: true }).waitFor({ timeout });
+    await page.getByRole("heading", { level: 1, name: "Runic Artifex Views, edited in development", exact: true }).waitFor({ timeout });
     const editMs = Date.now() - started;
     if (await page.evaluate(() => window.__raxTemplateCheck) !== "before the edit")
       throw new Error("The page reloaded for an edited message; the Translations Vite plugin 0.12 updates it in place.");

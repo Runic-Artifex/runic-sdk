@@ -102,7 +102,7 @@ public sealed class WelcomeViewModel : ReactiveObject, IWorkspacePage
     // A text reference of the catalog (Frontend/translations): the page shows it in the Window's language.
     public TranslationReference Greeting { get; } = AppText.References.welcome_greeting();
 #else
-    public string Greeting => "Your first Runic View is ready.";
+    public string Greeting => "Your first Runic Artifex View is ready.";
 #endif
 }
 
@@ -247,7 +247,7 @@ public sealed partial class WelcomeViewModel : ObservableObject, IWorkspacePage
     // A text reference of the catalog (Frontend/translations): the page shows it in the Window's language.
     public TranslationReference Greeting { get; } = AppText.References.welcome_greeting();
 #else
-    public string Greeting => "Your first Runic View is ready.";
+    public string Greeting => "Your first Runic Artifex View is ready.";
 #endif
 }
 
