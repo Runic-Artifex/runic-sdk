@@ -398,15 +398,15 @@ Every package and release asset has a signed build-provenance attestation from
 attestation. Verify with the GitHub CLI (`gh auth login` first):
 
 ```sh
-version=0.7.0-preview.1
+version=0.25.0
 gh release download "v$version" -R Runic-Artifex/sdk
 gh attestation verify "rax-sdk-$version-packages.tar.gz" -R Runic-Artifex/sdk \
   --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml
 tar -xzf "rax-sdk-$version-packages.tar.gz"
-gh attestation verify "nuget/RunicArtifex.Application.$version.nupkg" -R Runic-Artifex/sdk \
+gh attestation verify "nuget/RunicArtifex.Application.Views.$version.nupkg" -R Runic-Artifex/sdk \
   --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml
 # The SBOM attestation (CycloneDX); the release asset rax-sdk-<version>.cdx.json is the same document.
-gh attestation verify "nuget/RunicArtifex.Application.$version.nupkg" -R Runic-Artifex/sdk \
+gh attestation verify "nuget/RunicArtifex.Application.Views.$version.nupkg" -R Runic-Artifex/sdk \
   --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml \
   --predicate-type https://cyclonedx.org/bom
 # npm serves the published bytes unchanged, so a registry tarball verifies directly.
