@@ -689,7 +689,7 @@ of the same major without changes by its author. That includes:
   | `RAXBUNDLE`, `RAXTOOL`, `RAXDEV`, `RAXPKG`, `RAXSIZE` | `dotnet rax` (`RAXPKG` since 0.11, `RAXBUNDLE` since 0.24) |
   | `RAXCLI` | The RunicArtifex.CommandLine codes the tools report, and `dotnet rax doctor` checks (`RCLI81xx`) |
   | `RAXCREATE` | `rax-create` |
-  | `RAS` | The asset packer and the RunicArtifex.Assets build targets |
+  | `RAXAS` | The asset packer and the RunicArtifex.Assets build targets |
 - **MSBuild properties, items and targets** that the documentation names:
   removing or renaming one, or changing a default so that a passing build fails
   or produces a different application. A renamed property keeps the old name

@@ -64,7 +64,7 @@ const property = (project, name) =>
 
 test('the scan finds every diagnostic family', () => {
   const families = new Set([...reports.keys()].map(id => id.replace(/\d+$/, '')));
-  for (const family of ['RAXBRIDGE', 'RAXTOOL', 'RAXDEV', 'RAS', 'RAXSIZE', 'RAXCLI', 'RAXCREATE'])
+  for (const family of ['RAXBRIDGE', 'RAXTOOL', 'RAXDEV', 'RAXAS', 'RAXSIZE', 'RAXCLI', 'RAXCREATE'])
     expect(families).toContain(family);
 });
 

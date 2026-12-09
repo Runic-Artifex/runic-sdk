@@ -12,7 +12,7 @@ Each entry starts with what the ID means. **Fix** says what to change.
 
 - [Bridge code generator (`RAXBRIDGE`)](#bridge-code-generator)
 - [`dotnet rax` (`RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXCLI`)](#RunicArtifex.Tool)
-- [Asset packer and RunicArtifex.Assets build (`RAS`)](#asset-packer)
+- [Asset packer and RunicArtifex.Assets build (`RAXAS`)](#asset-packer)
 - [Runic Desktop build (`RAXDESK`)](#runic-desktop-build)
 - [Application icon (`RAXICON`)](#application-icon)
 - [Navigation ReactiveUI build (`RAXNAV`)](#navigation-reactiveui-build)

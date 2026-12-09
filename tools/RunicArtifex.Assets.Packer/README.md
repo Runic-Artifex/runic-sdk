@@ -76,7 +76,7 @@ With `--format json` a successful run writes one line such as:
 ```
 
 A failure sets `success` to `false`, `exitCode` to one of the exit codes below
-and `fault.code` to the `RAS` code. `fault.details` carries the source
+and `fault.code` to the `RAXAS` code. `fault.details` carries the source
 directory, entry point or underlying reason. A value that looks like a home,
 `/tmp` or `/root` path (`/home/`, `/Users/`, `/root/`, `/tmp/`), a drive or UNC
 path, or exception text is shown as `[redacted]`; other absolute paths, such as

@@ -853,13 +853,13 @@ internal sealed class AssetsTests
     }
 
     // Runs the packer this checkout built, as a separate process, for each
-    // documented failure. JSON output keeps the RAS code and the exit code, and
+    // documented failure. JSON output keeps the RAXAS code and the exit code, and
     // its message names no path. RunicArtifex.CommandLine redacts a detail value that
     // looks like a home, /tmp or /root path, a drive or UNC path, or exception
     // text, so the source directory is redacted only where the temporary
     // directory looks like one; macOS /var/folders is shown. Human output still
     // names the path.
-    [Test, DisplayName("packer JSON failures keep their RAS codes and redact paths")]
+    [Test, DisplayName("packer JSON failures keep their RAXAS codes and redact paths")]
     public async Task PackerJsonFaults()
     {
         using var directory = new TemporaryDirectory();
