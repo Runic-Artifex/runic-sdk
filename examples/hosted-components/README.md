@@ -47,7 +47,7 @@ dotnet run --project examples/hosted-components/Widget -c Release -- Indexer
   `RaxHostedWindowRequest.CanEmbedComponent` allows; for any other guest it
   falls back to a frame (`Embed`).
 - **The component build.** `vite build` builds the widget's page and then,
-  with `runic({ component: { entry, name } })` (the experimental entry
+  with `rax({ component: { entry, name } })` (the experimental entry
   `@runic-artifex/vite-plugin-rax/experimental`), an ES module that defines the
   widget's custom element, with the bundle's CSS as constructable stylesheets,
   its own copy of `@runic-artifex/views`, and `rax-component.json`. The .NET
@@ -106,7 +106,7 @@ stays in `Frontend/src/generated`, which both frontends import.
   instead of `<style>` elements in the dashboard's `<head>`. The dashboard's
   policy admits no inline styles, and needs none.
 - [`vite.config.ts`](Widget/Angular/vite.config.ts) adds `angular()` before
-  `runic({ component })`. Its `resolve.dedupe` is for this repository only, whose
+  `rax({ component })`. Its `resolve.dedupe` is for this repository only, whose
   workspace packages bring Angular of their own; a copied project takes
   `@runic-artifex/angular`, `@runic-artifex/views` and
   `@runic-artifex/vite-plugin-rax` from npm instead.

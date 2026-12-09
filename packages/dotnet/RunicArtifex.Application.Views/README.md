@@ -520,7 +520,7 @@ the default `index.html`, so keep it in the list. The `rax-app` template's
 // Frontend/vite.config.ts (Vite 8)
 export default defineConfig({
   base: "./",
-  plugins: [svelte(), runic()],
+  plugins: [svelte(), rax()],
   build: {
     rolldownOptions: { input: ["index.html", "settings.html"] },
     outDir: "dist",
@@ -2903,7 +2903,7 @@ still loads one of those gets a 404 and no Bridge, and the build reports warning
 `RAXBRIDGE019`. Load `rax-views.js` instead. Neither `index.html` nor the Vite
 configuration names a host, so the same `dist/` runs on every host, and
 switching hosts changes the host package and `Program.cs`, not the frontend.
-`runic({ desktop: true })` from `@runic-artifex/vite-plugin-rax` is not needed
+`rax({ desktop: true })` from `@runic-artifex/vite-plugin-rax` is not needed
 for Views: it adds the Runic Desktop bootstrap script, which CS-WebUI does not
 serve.
 
@@ -3051,14 +3051,14 @@ import, and add those packages to this frontend's `package.json`:
 import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
-import { runic } from "@runic-artifex/vite-plugin-rax";
+import { rax } from "@runic-artifex/vite-plugin-rax";
 import { defineConfig } from "vite";
 
 const ui = resolve(import.meta.dirname, "../../ui");
 
 export default defineConfig({
   base: "./",
-  plugins: [tailwindcss(), svelte(), runic()],
+  plugins: [tailwindcss(), svelte(), rax()],
   resolve: {
     alias: [
       // The app's global store is not used here; its readers get a stand-in.
@@ -4139,7 +4139,7 @@ The page gets the same catalog's ESM one of two ways:
 
   ```ts
   // vite.config.ts
-  plugins: [react(), runic(), raxTranslations()],
+  plugins: [react(), rax(), raxTranslations()],
   ```
 
 - **From the .NET build**, for a page that cannot run Vite plugins, such as an

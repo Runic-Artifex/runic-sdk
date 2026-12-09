@@ -365,11 +365,11 @@ the template's default is the Angular CLI. What Vite adds:
   sets it up), a message you edit under `dotnet rax dev` reaches the page
   without a build.
 <!--#endif -->
-- **The Vite DevTools dock**: `runic()` adds the Runic development client to
+- **The Vite DevTools dock**: `rax()` adds the Runic development client to
   the page while Vite serves it, and `DevTools()` the dock with its Runic
   panel ([The Vite DevTools dock](#the-vite-devtools-dock)).
-- **The component build target** (experimental): `runic({ component: { entry: "src/component.ts" } })`,
-  with `runic` from `@runic-artifex/vite-plugin-rax/experimental`, also builds the page as a component for trusted component mode
+- **The component build target** (experimental): `rax({ component: { entry: "src/component.ts" } })`,
+  with `rax` from `@runic-artifex/vite-plugin-rax/experimental`, also builds the page as a component for trusted component mode
   ([Component build target](https://github.com/Runic-Artifex/sdk/blob/v__RAX_NUGET_VERSION__/packages/web/vite-plugin-rax/README.md#component-build-target-experimental)).
   The Angular CLI cannot build one. A component touches no document
   stylesheet, so its Angular components must keep their styles out of the
@@ -444,13 +444,13 @@ and the component build target.
 | `Frontend/src/App.tsx`, `Frontend/src/pages` | Connect generated clients with `useView` from `@runic-artifex/react` and render the page that `WorkspaceViewModel.Main` selects. |
 <!--#endif -->
 <!--#if (frontend == "sveltekit") -->
-| `Frontend/vite.config.ts` | Configures SvelteKit with `raxAdapter()` from `@runic-artifex/sveltekit`, which prerenders the page into `Frontend/dist`, the folder the build copies to `www/`. SvelteKit writes relative URLs, so the page runs below any path. `runic({ html: false })` from `@runic-artifex/vite-plugin-rax` serves the Runic development client that `src/hooks.client.ts` loads, which also loads the Vite DevTools dock that `DevTools()` adds ([The Vite DevTools dock](#the-vite-devtools-dock)), and lets `dotnet rax dev` confirm that the development server on its port is the one it started. |
+| `Frontend/vite.config.ts` | Configures SvelteKit with `raxAdapter()` from `@runic-artifex/sveltekit`, which prerenders the page into `Frontend/dist`, the folder the build copies to `www/`. SvelteKit writes relative URLs, so the page runs below any path. `rax({ html: false })` from `@runic-artifex/vite-plugin-rax` serves the Runic development client that `src/hooks.client.ts` loads, which also loads the Vite DevTools dock that `DevTools()` adds ([The Vite DevTools dock](#the-vite-devtools-dock)), and lets `dotnet rax dev` confirm that the development server on its port is the one it started. |
 <!--#elif (angularVite) -->
-| `Frontend/vite.config.ts` | Builds and serves the page with Vite: `angular()` from `@analogjs/vite-plugin-angular` compiles the components ahead of time, and `runic()` from `@runic-artifex/vite-plugin-rax` adds the Runic development client and lets `dotnet rax dev` confirm that the development server on its port is the one it started, and `DevTools()` the Vite DevTools dock. See [The Angular build](#the-angular-build). |
+| `Frontend/vite.config.ts` | Builds and serves the page with Vite: `angular()` from `@analogjs/vite-plugin-angular` compiles the components ahead of time, and `rax()` from `@runic-artifex/vite-plugin-rax` adds the Runic development client and lets `dotnet rax dev` confirm that the development server on its port is the one it started, and `DevTools()` the Vite DevTools dock. See [The Angular build](#the-angular-build). |
 <!--#elif (frontend == "angular") -->
 | `Frontend/proxy.conf.mjs` | The development server's proxy configuration (`proxyConfig` in `angular.json`). `raxDevSessionProxy()` from `@runic-artifex/vite-plugin-rax` lets `dotnet rax dev` confirm that the development server on its port is the one it started, and receives the reports of the Runic development client, which `src/main.ts` loads under `ng serve` only: Views failures, with their exception type, message and stack, appear in the `ng serve` terminal. Add your own proxy entries next to it. |
 <!--#else -->
-| `Frontend/vite.config.ts` | Adds `runic()` from `@runic-artifex/vite-plugin-rax` for Runic development diagnostics, and so that `dotnet rax dev` can confirm that the development server on its port is the one it started, and `DevTools()` from `@vitejs/devtools` for the Vite DevTools dock ([The Vite DevTools dock](#the-vite-devtools-dock)). |
+| `Frontend/vite.config.ts` | Adds `rax()` from `@runic-artifex/vite-plugin-rax` for Runic development diagnostics, and so that `dotnet rax dev` can confirm that the development server on its port is the one it started, and `DevTools()` from `@vitejs/devtools` for the Vite DevTools dock ([The Vite DevTools dock](#the-vite-devtools-dock)). |
 <!--#endif -->
 | `Frontend/src/generated` | Typed clients generated from the ViewModels, and a typed mock for each (`*.mock.ts`). They import the shared `@runic-artifex/views` runtime. |
 <!--#if (angularVite) -->

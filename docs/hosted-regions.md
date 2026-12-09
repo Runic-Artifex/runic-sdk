@@ -259,16 +259,16 @@ Guest = RaxGuestOptions.FromStandardInput() with
 ```
 
 The guest lists `region-component/1` only for a host it allows. It also needs a **component build**: the `component`
-target of `@runic-artifex/vite-plugin-rax` (experimental: the `runic` of its `./experimental` entry) builds an ES
+target of `@runic-artifex/vite-plugin-rax` (experimental: the `rax` of its `./experimental` entry) builds an ES
 module that defines the guest's element, next to its page:
 
 ```ts
 // vite.config.ts
-import { runic } from "@runic-artifex/vite-plugin-rax/experimental";
+import { rax } from "@runic-artifex/vite-plugin-rax/experimental";
 
 export default defineConfig({
   base: "./",
-  plugins: [runic({ component: { entry: "src/component.ts", name: "service-widget" } })],
+  plugins: [rax({ component: { entry: "src/component.ts", name: "service-widget" } })],
 });
 ```
 

@@ -1626,7 +1626,7 @@ jobs:
           Get-ItemProperty $edge | Format-List HideFirstRunExperience, AutoImportAtFirstRun, BrowserSignin, NonRemovableProfileEnabled, SyncDisabled
       # D066.25 3: the template's WebView2 script debugging (its VS Code configurations; no launch profile since D070.18) in
       # a real Runic Desktop Window, through dotnet run --launch-profile with the configuration's variables and dotnet
-      # runic dev -e: the DevTools Protocol endpoint and page target that VS Code's js-debug attaches to, Runtime.evaluate
+      # rax dev -e: the DevTools Protocol endpoint and page target that VS Code's js-debug attaches to, Runtime.evaluate
       # and Debugger.enable in the Window's page, the application's own browser arguments next to the variable's, and the
       # session file's debugEndpoints (tests/fixtures/application/dev-live-assets).
       # WebView2 ignores WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS in an elevated process, so the Window runs as the standard

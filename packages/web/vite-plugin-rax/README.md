@@ -6,16 +6,16 @@ this plugin does not generate application contracts.
 
 ```ts
 import { defineConfig } from "vite";
-import { runic } from "@runic-artifex/vite-plugin-rax";
+import { rax } from "@runic-artifex/vite-plugin-rax";
 
-export default defineConfig({ plugins: [runic({ desktop: true })] });
+export default defineConfig({ plugins: [rax({ desktop: true })] });
 ```
 
 `desktop: true` inserts the Desktop bootstrap script and sets a relocatable
 production base. `desktop` stays opt-in: Views pages and CS-WebUI do not need
-it. For a CS-WebUI frontend, use `runic({ devtools: false })` or
+it. For a CS-WebUI frontend, use `rax({ devtools: false })` or
 omit the plugin entirely. A Runic Views frontend needs neither: its page loads
-`rax-views.js`, the Views client that every host provides, so `runic()` with
+`rax-views.js`, the Views client that every host provides, so `rax()` with
 `base: "./"` builds one page for Runic Desktop and CS-WebUI. The Views build
 passes the host it builds for as `RAX_APPLICATION_HOST` for a configuration
 that still differs per host. The optional
@@ -28,9 +28,9 @@ F12 or Inspect): register `DevTools()` in your Vite configuration, as the
 ```ts
 import { defineConfig } from "vite";
 import { DevTools } from "@vitejs/devtools";
-import { runic } from "@runic-artifex/vite-plugin-rax";
+import { rax } from "@runic-artifex/vite-plugin-rax";
 
-export default defineConfig({ plugins: [runic(), DevTools()] });
+export default defineConfig({ plugins: [rax(), DevTools()] });
 ```
 
 `devtools` takes `true`, `false` or `"auto"`. `"auto"` is the default and the
@@ -42,7 +42,7 @@ and the Runic dock appears when `DevTools()` is registered. `true` also requires
 
 Under `dotnet rax dev`, a module that does not compile is also printed as an
 MSBuild-form error line, `<file>(<line>,<column>): error RAXVITE008: <message>`,
-which IDE error lists read, and `[runic] Frontend errors cleared` once the
+which IDE error lists read, and `[rax] Frontend errors cleared` once the
 modules compile again
 ([`RAXVITE008`](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#raxvite008)).
 `maxTimelineEntries` sets how many timeline entries the dock keeps: 200 by
@@ -64,7 +64,7 @@ useful, but is bounded and has credential values redacted. Failures stay in
 the dock: `/__rax/state` and the copied diagnostic state leave them out, and
 the other timeline fields stay path-free. An application without a Vite-served `index.html` imports
 the client itself, with `import "@runic-artifex/vite-plugin-rax/client"` (or
-`virtual:rax/client`): `runic()` resolves that import to the same module it
+`virtual:rax/client`): `rax()` resolves that import to the same module it
 injects while serving, and to an empty module in the build and on the server,
 so nothing reaches production output. `devtools: false` turns the client off:
 no injection, and an import of it is empty.
@@ -83,7 +83,7 @@ The warning names the field by its `id` or `name`, never its value. Bind text
 fields with the text-field binding of your framework package
 (`injectTextField` in `@runic-artifex/angular`, `useTextField` in
 `@runic-artifex/react`, `vue` or `svelte`) or a setter. Turn the warning off with
-`runic({ staleInputWarning: false })`, or from the page by setting
+`rax({ staleInputWarning: false })`, or from the page by setting
 `globalThis[Symbol.for("rax.vite.staleInputWarning")] = false`.
 
 While serving, the plugin also makes the `sources` of the module source maps
@@ -153,8 +153,8 @@ which posts it as OTLP/JSON. The page loads no OpenTelemetry code and posts
 nothing cross-origin; a production build contains none of it.
 
 ```ts
-runic({ otlp: false });                                         // never
-runic({ otlp: { url: "http://localhost:4318/v1/traces", serviceName: "notes-page" } });
+rax({ otlp: false });                                         // never
+rax({ otlp: { url: "http://localhost:4318/v1/traces", serviceName: "notes-page" } });
 ```
 
 `url` is the full traces URL; `headers` defaults to `OTEL_EXPORTER_OTLP_HEADERS`,
@@ -205,7 +205,7 @@ loads Vite's modules from Vite's origin, so the dock's own loader (a script
 that loads `/__devtools/embedded.js` relative to the document) finds nothing.
 The development client is one of Vite's modules, so it loads the dock from
 Vite's origin whenever the document's scripts did not; with `html: false`
-(SvelteKit) it always does, and `runic()` removes the dock's HTML hook, which
+(SvelteKit) it always does, and `rax()` removes the dock's HTML hook, which
 SvelteKit would warn about. The first time a page opens the dock, the dock asks
 for the one-time code that Vite DevTools prints in the development server's
 output (shown by `dotnet rax dev`); keep that check on, as it is what keeps
@@ -266,7 +266,7 @@ it.
   `RAX_APPLICATION_DEV_SOURCE_MAP`. Otherwise, or when that file does not
   exist, the plugin takes the newest `rax-bridge/sources.json` under `obj` of
   the project `dotnet rax dev` runs, else of the Vite root or its parent (the
-  project of a `Frontend/` directory). `runic({ sourceMap:
+  project of a `Frontend/` directory). `rax({ sourceMap:
   "../obj/Debug/net10.0/rax-bridge/sources.json" })` names the file, or a
   directory to search, relative to the Vite root. `sourceMap: false` reads no
   map: `/__rax/sources` is gone, and `/__rax/open` opens only frontend
@@ -470,7 +470,7 @@ Runic Inspect is plain DOM in a shadow root, so it works in every engine
 `dotnet rax dev` runs: an installed browser, WebView2, WKWebView and
 WebKitGTK. It is part of the development client, which a build replaces with
 an empty module: `vite build` output is byte-identical with and without it.
-`runic({ inspect: false })` leaves it out of the client (with the translation
+`rax({ inspect: false })` leaves it out of the client (with the translation
 editor) and turns off `/__rax/handlers`. Under the Angular CLI, `raxDevSessionProxy()` answers
 `/__rax/sources`, `/__rax/open` and `/__rax/handlers` too
 ([SvelteKit and Angular](#sveltekit-and-angular)), so the overview has the C#
@@ -571,7 +571,7 @@ RAX_DEV_ALLOW="100.64.0.0/10, fd7a:115c:a1e0::/48" vite dev --host
 ```
 
 ```ts
-runic({ allow: ["100.64.0.0/10", "192.168.1.20", "laptop.tailnet.ts.net"] })
+rax({ allow: ["100.64.0.0/10", "192.168.1.20", "laptop.tailnet.ts.net"] })
 ```
 
 Entries are IPv4 or IPv6 addresses, CIDR networks, or host names (resolved
@@ -649,17 +649,17 @@ page's own document instead of a frame. `component` adds that build next to the
 page. Like the rest of trusted component mode (the .NET side is the experimental
 family `RAXDESK103`), it is experimental
 ([docs/experimental.md](../../../docs/experimental.md#npm-packages)): only the
-`runic` of `@runic-artifex/vite-plugin-rax/experimental` takes the option, with
+`rax` of `@runic-artifex/vite-plugin-rax/experimental` takes the option, with
 `RaxExperimentalViteOptions` and `RaxComponentOptions`, and the root entry's
 `runic` throws for it. Until 0.20 the root entry took it.
 
 ```ts
 // vite.config.ts
-import { runic } from "@runic-artifex/vite-plugin-rax/experimental";
+import { rax } from "@runic-artifex/vite-plugin-rax/experimental";
 
 export default defineConfig({
   base: "./",
-  plugins: [react(), runic({ desktop: true, component: { entry: "src/component.tsx" } })],
+  plugins: [react(), rax({ desktop: true, component: { entry: "src/component.tsx" } })],
 });
 ```
 
@@ -714,20 +714,20 @@ a component's.
 ## SvelteKit and Angular
 
 Angular built with Vite, through the Analog Angular plugin
-(`plugins: [angular({ liveReload: true }), runic()]`), uses `runic()` as the other
+(`plugins: [angular({ liveReload: true }), rax()]`), uses `rax()` as the other
 frameworks do (`dotnet new rax-app --frontend angular --angular-build vite`);
 see the [Angular package](../angular/README.md#building-with-the-angular-cli-or-vite).
 What follows covers SvelteKit and the Angular CLI.
 
 SvelteKit renders its pages itself and warns about every plugin with a
-`transformIndexHtml` hook. Use `runic({ html: false })`: the plugin then has no
+`transformIndexHtml` hook. Use `rax({ html: false })`: the plugin then has no
 such hook, injects nothing into HTML and leaves host scripts alone, and keeps
 everything else: the timeline, the dock, `/__rax/state` and the dev session.
 The page loads the client from its client hooks:
 
 ```ts
 // vite.config.ts
-plugins: [sveltekit({ adapter: raxAdapter() }), runic({ html: false }), DevTools()],
+plugins: [sveltekit({ adapter: raxAdapter() }), rax({ html: false }), DevTools()],
 ```
 
 ```ts
@@ -735,12 +735,12 @@ plugins: [sveltekit({ adapter: raxAdapter() }), runic({ html: false }), DevTools
 import "@runic-artifex/vite-plugin-rax/client";
 ```
 
-With `DevTools()` registered the client loads the dock as well, and `runic()`
+With `DevTools()` registered the client loads the dock as well, and `rax()`
 removes the dock's own HTML hook, which SvelteKit would warn about and never
 run.
 
 `html: false` cannot be combined with `desktop`, whose bootstrap is a script
-tag in the HTML: `runic({ html: false, desktop: true })` throws.
+tag in the HTML: `rax({ html: false, desktop: true })` throws.
 
 The Angular CLI's development server loads no Vite plugins, only a proxy
 configuration. `raxDevSessionProxy()` returns Vite proxy entries that answer
@@ -768,7 +768,7 @@ the build cannot evaluate a function call.
 
 The entries keep the development state in the `ng serve` process and answer:
 
-- `/__rax/state` with that state, as `runic()` does: the connection, the
+- `/__rax/state` with that state, as `rax()` does: the connection, the
   timeline and the Bridge calls (without C# handlers: the Angular CLI's server
   reads no source map) without failures, and under `dotnet rax dev` the session header
   ([Dev session](#dev-session-and-host-scripts)). The answer is `200` with JSON; without `dotnet rax dev` the
@@ -778,13 +778,13 @@ The entries keep the development state in the `ng serve` process and answer:
   message and stack:
 
   ```text
-  [runic] views editorSave failed
+  [rax] views editorSave failed
     System.InvalidOperationException: Disk full.
       at Notes.Editor.Save() in /src/Notes/Editor.cs:line 12
   ```
 
 For [Runic Inspect](#runic-inspect), the entries also answer
-`/__rax/sources` (the development source map, found as `runic()` finds it,
+`/__rax/sources` (the development source map, found as `rax()` finds it,
 relative to the `ng serve` working directory), `/__rax/open` (a C# location,
 opened through the Angular development server's `/__open-in-editor`) and
 `/__rax/handlers` (the handler analysis of a component and its
@@ -793,18 +793,18 @@ opened through the Angular development server's `/__open-in-editor`) and
 `/__rax/handlers` ([Runic Inspect from another machine](#runic-inspect-from-another-machine)).
 
 `raxDevSessionProxy({ maxTimelineEntries, printFailures, sourceMap, inspect, allow })`
-takes the same timeline limit as `runic()`, `printFailures: false` to keep the
-terminal quiet, `sourceMap` as `runic({ sourceMap })` takes it (`false` turns
+takes the same timeline limit as `rax()`, `printFailures: false` to keep the
+terminal quiet, `sourceMap` as `rax({ sourceMap })` takes it (`false` turns
 off `/__rax/sources` and `/__rax/open`), `inspect: false` to turn off
-`/__rax/handlers`, and `allow` as `runic({ allow })` takes it. The `stale-input` warning works the same as with `runic()`; turn it off
+`/__rax/handlers`, and `allow` as `rax({ allow })` takes it. The `stale-input` warning works the same as with `rax()`; turn it off
 from the page with the registered symbol above.
 
 ### The client's channel
 
-Loaded by `runic()`, the client reports over Vite's HMR connection. Loaded
+Loaded by `rax()`, the client reports over Vite's HMR connection. Loaded
 otherwise, it posts each report as `{ "event", "data" }` JSON to
 `/__rax/diagnostics` on its own origin, one at a time and in order, and keeps
-at most 100 waiting. `runic()` answers that endpoint too. The endpoint accepts
+at most 100 waiting. `rax()` answers that endpoint too. The endpoint accepts
 only a `POST` with `Content-Type: application/json` and an `Origin` of the
 server itself (a cross-site page would need a CORS preflight, which it never
 grants), rejects a `Sec-Fetch-Site` other than `same-origin` and a body over
@@ -827,7 +827,7 @@ times out with `RAXDEV1007`.
 `raxDevSessionProxy()` answers the session for the Angular CLI (above).
 `dotnet rax dev` expects the answer from an Angular frontend whose
 `package.json` declares this package. `raxDevSession()`, which answered only
-the session, was removed in 0.15: SvelteKit uses `runic({ html: false })`
+the session, was removed in 0.15: SvelteKit uses `rax({ html: false })`
 (above).
 
 The `rax-app` template's SvelteKit and Angular frontends are set up this way.

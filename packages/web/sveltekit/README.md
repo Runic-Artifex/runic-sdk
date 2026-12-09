@@ -16,13 +16,13 @@ export default defineConfig({
 });
 ```
 
-For Runic development diagnostics, add `runic({ html: false })` from
+For Runic development diagnostics, add `rax({ html: false })` from
 `@runic-artifex/vite-plugin-rax` to the plugins and load its development
 client from `src/hooks.client.ts`, as the template does:
 
 ```ts
 // vite.config.ts
-plugins: [sveltekit({ adapter: raxAdapter() }), runic({ html: false })],
+plugins: [sveltekit({ adapter: raxAdapter() }), rax({ html: false })],
 ```
 
 ```ts
@@ -35,19 +35,19 @@ the plugin's timeline (and its DevTools dock, with `DevTools()` registered) and
 warns about a text field that loses typed characters; the build replaces the
 import with an empty module. The plugin also lets `dotnet rax dev` confirm
 that the development server on its port is the one it started.
-`html: false` drops `runic()`'s `transformIndexHtml` hook, which SvelteKit warns
+`html: false` drops `rax()`'s `transformIndexHtml` hook, which SvelteKit warns
 about. It replaces `raxDevSession()`, which answered only the dev session and
 was removed in 0.15.
 
 The template does not register the DevTools dock, like the other Vite
 templates. To add it, install `@vitejs/devtools` (a peer of this plugin) and
-register `DevTools()` next to `runic()`:
+register `DevTools()` next to `rax()`:
 
 ```ts
 // vite.config.ts
 import { DevTools } from "@vitejs/devtools";
 
-plugins: [sveltekit({ adapter: raxAdapter() }), runic({ html: false }), DevTools()],
+plugins: [sveltekit({ adapter: raxAdapter() }), rax({ html: false }), DevTools()],
 ```
 
 The package requires SvelteKit 3 and `@sveltejs/adapter-static` 4, which take

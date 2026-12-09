@@ -30,12 +30,12 @@ With Vite, the page uses the Vite plugins the other frameworks use:
 // vite.config.ts
 import { defineConfig } from "vite";
 import angular from "@analogjs/vite-plugin-angular";
-import { runic } from "@runic-artifex/vite-plugin-rax";
+import { rax } from "@runic-artifex/vite-plugin-rax";
 import { raxTranslations } from "@runic-artifex/vite-plugin-rax-translations";
 
 export default defineConfig({
   base: "./",
-  plugins: [angular({ liveReload: true }), runic(), raxTranslations()],
+  plugins: [angular({ liveReload: true }), rax(), raxTranslations()],
 });
 ```
 
@@ -338,7 +338,7 @@ is not written; what the user types reaches the control as usual; `setValue`,
 `patchValue` and `reset` write through to the View when they change the value (a
 `null` from `reset()` of a nullable control is ignored for a non-nullable field);
 `disable()` disables the element; and the control has the error
-`{ runic: errors }` while the View reports validation messages for the member:
+`{ rax: errors }` while the View reports validation messages for the member:
 
 ```ts
 import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -366,7 +366,7 @@ export class EditorPage {
 `raxFieldModel(handle)` is a `WritableSignal` over a field for `form()` from
 `@angular/forms/signals`: it reads `value`, and `set`/`update` call `input`.
 `validateRaxField(path, handle)` adds the field's `errors` to the schema as
-errors of kind `runic` with the message:
+errors of kind `rax` with the message:
 
 ```ts
 import { form, FormField } from "@angular/forms/signals";
@@ -1012,16 +1012,16 @@ Add `RaxHostedRegion` to the component's `imports`.
 In [trusted component mode](../../../docs/hosted-regions.md#component-mode) a
 guest's Views render as a custom element in the host application's page. A
 guest built with Vite and the Analog plugin builds its component with the
-`component` target of `runic()` from `@runic-artifex/vite-plugin-rax/experimental`, and `raxComponentMount` from
+`component` target of `rax()` from `@runic-artifex/vite-plugin-rax/experimental`, and `raxComponentMount` from
 `@runic-artifex/angular/experimental` is the entry's mount function:
 
 ```ts
 // vite.config.ts
-import { runic } from "@runic-artifex/vite-plugin-rax/experimental";
+import { rax } from "@runic-artifex/vite-plugin-rax/experimental";
 
 export default defineConfig({
   base: "./",
-  plugins: [angular(), runic({ component: { entry: "src/component.ts", name: "service-widget" } })],
+  plugins: [angular(), rax({ component: { entry: "src/component.ts", name: "service-widget" } })],
 });
 ```
 

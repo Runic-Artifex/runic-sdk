@@ -92,7 +92,7 @@ parented through `RunicArtifex.Platform.Linux.Gtk4`, so KDE uses its own picker.
 
 A window shows `DesktopHostOptions.MenuBar` above the page as a
 `GtkPopoverMenuBar` built from a `GMenu`, with one action per item in the
-window's `runic` action group, and reports `DesktopWindowCapabilities.MenuBar`
+window's `rax` action group, and reports `DesktopWindowCapabilities.MenuBar`
 and `ContextMenu`. Runic does not use `gtk_application_set_menubar` or
 application accelerators, which run before the page: an item's shortcut is
 shown through the menu's `accel` attribute and answered only after the page left

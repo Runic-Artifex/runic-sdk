@@ -44,7 +44,7 @@ builder.Services.AddRaxViews();
 using var host = builder.Build();
 
 // No await before Run: it needs the process main thread.
-return RaxDesktopHost.Run(host.Services, async runic =>
+return RaxDesktopHost.Run(host.Services, async rax =>
 {
     await host.StartAsync();
     try
@@ -101,7 +101,7 @@ sealed class DesktopLifetime : IHostLifetime
   in this setup, so the registration closes the Window when a service calls it;
   `WaitForCloseAsync` then returns and the application stops as above.
 
-`RaxCsWebUiHost.Run(host.Services, async runic => ...)` takes the same callback.
+`RaxCsWebUiHost.Run(host.Services, async rax => ...)` takes the same callback.
 `RaxDesktopHost.Run` logs through the `ILoggerFactory` that Generic Host
 registers, until it returns.
 `GenericHostChecks` in

@@ -612,7 +612,7 @@ that references both hosts sets `RaxApplicationHost` (`desktop` or
 [the host of a page](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#the-host-of-a-page).
 Since 0.23 the build no longer copies the client as `rax-desktop-views.js`
 (deprecated in 0.22): a page that loads that name gets a 404 and no Bridge, and
-the build reports warning `RAXBRIDGE019`. `runic({ desktop: true })`
+the build reports warning `RAXBRIDGE019`. `rax({ desktop: true })`
 is not needed for a Views page. The adapter uses the same host-neutral client
 contract as the CS-WebUI adapter, and its build defaults match
 `RunicArtifex.Application.Views.CsWebUi`, so `AddRaxViews()` is generated in

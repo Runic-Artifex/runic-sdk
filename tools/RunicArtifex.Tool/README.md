@@ -100,10 +100,10 @@ server as ready only when its `/__rax/state` answers with that value, so
 
 | Frontend | What answers `/__rax/state` | When `dev` requires the answer |
 | --- | --- | --- |
-| React, Vue, Svelte | `runic()` in `vite.config.ts` | The resolved Vite configuration has `runic()` |
-| SvelteKit | `runic({ html: false })` in `vite.config.ts`, next to `sveltekit()` (without `html: false`, SvelteKit warns about `runic()`'s `transformIndexHtml` hook) | The same |
+| React, Vue, Svelte | `rax()` in `vite.config.ts` | The resolved Vite configuration has `rax()` |
+| SvelteKit | `rax({ html: false })` in `vite.config.ts`, next to `sveltekit()` (without `html: false`, SvelteKit warns about `rax()`'s `transformIndexHtml` hook) | The same |
 | Angular | `raxDevSessionProxy()` in `proxy.conf.mjs`, the serve target's `proxyConfig` in `angular.json` (the Angular CLI loads no Vite plugins) | `package.json` declares `@runic-artifex/vite-plugin-rax` |
-| Angular with Vite (`--angular-build vite`) | `runic()` in `vite.config.ts`, next to `angular()` from `@analogjs/vite-plugin-angular`; the project has no `angular.json`, so `dev` starts Vite | The resolved Vite configuration has `runic()` |
+| Angular with Vite (`--angular-build vite`) | `rax()` in `vite.config.ts`, next to `angular()` from `@analogjs/vite-plugin-angular`; the project has no `angular.json`, so `dev` starts Vite | The resolved Vite configuration has `rax()` |
 
 A Vite project with the external frontend compiler, where `dev` does not
 resolve the Vite configuration, is also checked when `package.json` declares
@@ -125,7 +125,7 @@ window an HTML page as its entry module.
 A Vite or Angular development server also gets `RAX_APPLICATION_DEV_SOURCE_MAP`
 (0.20): the path of the development source map that the Bridge generator writes
 to the project's intermediate directory (`obj/<Configuration>/<TargetFramework>/rax-bridge/sources.json`),
-which `runic()` and, under the Angular CLI, `raxDevSessionProxy()` serve at
+which `rax()` and, under the Angular CLI, `raxDevSessionProxy()` serve at
 `/__rax/sources` and open in the editor through `/__rax/open` (see "Source
 map and open in editor" in the `@runic-artifex/vite-plugin-rax` README).
 
@@ -1331,7 +1331,7 @@ contract: they keep their form within `rax.application.tool.dev-session/1`.
 | `[dev] Browser: Window serves at <url>` | With `--browser` (since 0.21), each time the Window process serves a Window: the first at `dev`'s root address, later ones at `/windows/<n>` ([Debug the page in Chrome](#debug-the-page-in-chrome---browser)). Since 0.23 the URL carries the current one-time code (`?code=…`), which admits one browser; the session file's `browser.codeFile` opens the address with the newest code. One form for every Window; match it with `^\[dev\] Browser: Window serves at (?<url>http://\S+)$`. Other `[dev] Browser:` lines are human text. |
 | `[dev] Window exited: process <pid>` | When that process exits, for example before `dotnet watch` restarts it. A debugger attached to it has ended. |
 | `[dev] Evaluating` (line prefix) | Once, when `dev` starts evaluating the project, before it builds or starts anything: `[dev] Evaluating Views Window project...`, and `[dev] Evaluating Views Window project completed in <time>.` when that is done. Since 0.21 in the contract. |
-| `[vite] [runic] Frontend errors cleared` | Since 0.23, after a frontend module that did not compile (a `RAXVITE008` line, below) compiles again: the frontend errors printed since the last such line no longer apply. Printed by the Runic Vite plugin, so only for a Vite frontend. |
+| `[vite] [rax] Frontend errors cleared` | Since 0.23, after a frontend module that did not compile (a `RAXVITE008` line, below) compiles again: the frontend errors printed since the last such line no longer apply. Printed by the Runic Vite plugin, so only for a Vite frontend. |
 | `[dev] Reloading` (line prefix) | Each time `dev` itself restarts the Window process, for example after a frontend compiler change that hot reload cannot apply: `[dev] Reloading the Runic Views Window application.`, after the old process stopped and before the new one starts. `Window started` and `Ready` follow. Since 0.21 in the contract. |
 
 **Stopping `dev`.** Stop `dev` as a terminal does, with Ctrl+C or SIGINT/SIGTERM.
@@ -1471,7 +1471,7 @@ absolute and the position 1-based, as in the build's lines:
 ```
 
 The message starts with the Vite plugin that failed. Once the modules that
-failed compile again, `[vite] [runic] Frontend errors cleared` follows, and an
+failed compile again, `[vite] [rax] Frontend errors cleared` follows, and an
 IDE removes the `RAXVITE008` errors it took from the lines before. There is no
 type check: a type error that Vite compiles is not one. This pattern matches
 all of them, for other tools:
@@ -1482,7 +1482,7 @@ all of them, for other tools:
 
 ### Session file
 
-`dev` writes `dev-session.json` in the `runic` folder of the project's
+`dev` writes `dev-session.json` in the `rax` folder of the project's
 `BaseIntermediateOutputPath`: `obj/rax/dev-session.json` next to the project
 file by default. A project that sets `BaseIntermediateOutputPath` (for example in
 `Directory.Build.props`) has it at `<BaseIntermediateOutputPath>/rax/dev-session.json`;
