@@ -523,9 +523,10 @@ Before releasing a new NuGet package ID:
    families `RunicArtifex.Application*`, `RunicArtifex.Assets*`,
    `RunicArtifex.Create`, `RunicArtifex.Desktop*`, `RunicArtifex.Navigation*`,
    `RunicArtifex.Platform*`, `RunicArtifex.Spelling` and `RunicArtifex.Tool*`,
-   which cover every ID in `eng/workspace.json`, beside the former `Runic.*` and <!-- rax-rename: keep -->
-   `dotnet-runic*` until those IDs are deprecated; an ID outside them needs a new <!-- rax-rename: keep -->
-   glob. The forks' and Translations' `RunicArtifex.*` IDs belong to their own
+   which cover every ID in `eng/workspace.json`; an ID outside them needs a new
+   glob. The former `Runic.*` and `dotnet-runic*` globs were removed on <!-- rax-rename: keep -->
+   2026-12-09, after every former ID was deprecated and unlisted (the rename's
+   step R6). The forks' and Translations' `RunicArtifex.*` IDs belong to their own
    policies.
 2. Update `nuget-policy.json` in the same pull request that adds the package, so it
    stays an exact copy of the policy.
