@@ -8,6 +8,6 @@ type RaxSameContract<Package extends Application, Application extends string> = 
 
 /** Each imported client's contract in its library's module, which must be the one this application's Bridge carries. */
 export type RaxClientModuleCheck = [
-  RaxSameContract<typeof SharedUi.about, "SharedUi.AboutViewModel:59BD262627E77B57D380E9F40FFCFBAE605054B146F527F8551AD7D68AFAAF32">,
-  RaxSameContract<typeof SharedUi.support, "SharedUi.SupportViewModel:62C6585AA56B889E10B9B0D69FF89D4D62ECC940429BC3D488A9BD7B2A697503">,
+  RaxSameContract<typeof SharedUi.about, "SharedUi.AboutViewModel:DFE80135947EFF5C8503C2BB0B40B7AF28EA80583BDC4D61EFBF734B8D698B67">,
+  RaxSameContract<typeof SharedUi.support, "SharedUi.SupportViewModel:22C2E5BFC6A0FF21E3DEB69B0FF2E37C041553D34ADE628E0ED115EDD4617C84">,
 ];

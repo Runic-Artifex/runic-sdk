@@ -18,7 +18,7 @@ const members: BridgeMemberDecoders<DocumentsState> = {
   canNewDocument: (wire: unknown) => bridgeWire.boolean(wire),
   isNewDocumentExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "DocumentTabs.DocumentsViewModel:C66AE96C9F5114086269605D5B5F8C87C7CD1A9A46E96B891E5C116EB9478CBE";
+const bridgeContract = "DocumentTabs.DocumentsViewModel:8F5A7D7137E4EFFC1C2CFB84D532CD71B2614996E1F60411F0E6DBCC2B5B29BC";
 const newDocumentOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 
 /**

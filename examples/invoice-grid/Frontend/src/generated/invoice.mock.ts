@@ -34,7 +34,7 @@ export interface InvoiceMock extends MockTypedView<InvoiceMockState, InvoiceClie
 const spec: MockTypedViewSpec = {
   kind: "invoice",
   route: "invoice",
-  contract: "InvoiceGrid.InvoiceViewModel:D607D48AEAEEAD6D46DD2A49CC6C7E9768FAD6CC33CAB19FB5FB9934278B7EAE",
+  contract: "InvoiceGrid.InvoiceViewModel:F1040C868E21FAD3C63AE6D4693B89AFB2B67F68EC315CBB97DE50CAD4A27B1F",
   fields: {
     address: { encode: (value: unknown) => { const typed = value as InvoiceAddress; return { ["street"]: typed["street"], ["postalCode"]: typed["postalCode"], ["city"]: typed["city"] }; }, decode: (wire: unknown) => bridgeWire.object<InvoiceAddress>(wire, value => ({ street: bridgeWire.string(value["street"]), postalCode: bridgeWire.string(value["postalCode"]), city: bridgeWire.string(value["city"])})) },
     lines: { encode: (value: unknown) => { const typed = value as readonly InvoiceLine[]; return typed.map(item => ({ ["id"]: item["id"], ["product"]: item["product"], ["quantity"]: item["quantity"], ["price"]: item["price"] })); }, decode: (wire: unknown) => bridgeWire.array(wire, item => bridgeWire.object<InvoiceLine>(item, value => ({ id: bridgeWire.integer(value["id"], -2147483648, 2147483647), product: bridgeWire.string(value["product"]), quantity: bridgeWire.integer(value["quantity"], -2147483648, 2147483647), price: bridgeWire.decimal(value["price"])}))) },

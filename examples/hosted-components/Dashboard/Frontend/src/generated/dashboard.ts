@@ -14,7 +14,7 @@ const members: BridgeMemberDecoders<DashboardState> = {
   scopedRegistries: (wire: unknown) => bridgeWire.string(wire),
   isReportEngineExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "HostedDashboard.DashboardViewModel:130972536EDC6F6AD52BE42D4A897A01CAB80EFB29615374568FA55174C00800";
+const bridgeContract = "HostedDashboard.DashboardViewModel:7170BF084C9AB38B7E59FF78A67EF62F736E293DD7E4DEA462A070F79965F39B";
 const reportEngineOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 
 /**

@@ -15,7 +15,7 @@ const members: BridgeMemberDecoders<ConfirmNavigationState> = {
   canCancel: (wire: unknown) => bridgeWire.boolean(wire),
   isCancelExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "NotesWindowViews.ConfirmNavigationViewModel:E98F128D2EDFC0470871AEFE9771573346C654BB114D191973F20A1F7E3D00AF";
+const bridgeContract = "NotesWindowViews.ConfirmNavigationViewModel:02B944EF26F5BCDC48CC92A852F566EA35F479643EC26C571E35CD30219C1EE8";
 const confirmOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const cancelOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

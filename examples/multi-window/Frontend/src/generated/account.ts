@@ -15,7 +15,7 @@ const members: BridgeMemberDecoders<AccountState> = {
   canCancel: (wire: unknown) => bridgeWire.boolean(wire),
   isCancelExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "MultiWindow.AccountViewModel:83B16F0DEAEB6321DD543ABE914A54DA44FE9477523EFDD54C9163D5846664A6";
+const bridgeContract = "MultiWindow.AccountViewModel:8FDF1D8DE3516E9539D2E0534DB2E5F104EFE1E720077AE16462263CA8D525E6";
 const chooseOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const cancelOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

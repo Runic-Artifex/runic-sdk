@@ -21,7 +21,7 @@ export interface ShellMock extends MockTypedView<ShellMockState, ShellClient, "s
 const spec: MockTypedViewSpec = {
   kind: "shell",
   route: "shell",
-  contract: "NotesWindowViews.ShellViewModel:26D9AD8C50AB2E08E6429F66A83C23B687DBECB76614383891D0CA33F8CBC9F7",
+  contract: "NotesWindowViews.ShellViewModel:4E00C8B26161A1A7B4A0DE173FC4C3AE92CA1B7B3562719CD14FE910C67DAFCD",
   fields: {},
   defaults: {},
 };

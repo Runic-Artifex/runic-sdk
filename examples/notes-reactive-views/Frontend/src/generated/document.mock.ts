@@ -40,7 +40,7 @@ export interface DocumentMock extends MockTypedView<DocumentMockState, DocumentC
 const spec: MockTypedViewSpec = {
   kind: "document",
   route: "document",
-  contract: "NotesReactiveViews.DocumentViewModel:1819B07C0DD286376A084F1330BA43FC262942C0F2BA8775AA155EAFB85F7480",
+  contract: "NotesReactiveViews.DocumentViewModel:B0BA8CF97AB789B9365346605DCF914C1CE470F383C0BE422017317AB8B750F4",
   fields: {
     activePane: { encode: (value: unknown) => { const typed = value as DocumentPane; return typed; }, decode: (wire: unknown) => bridgeWire.enumName<DocumentPane>(wire, ["Editor", "Preview"]) },
     status: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

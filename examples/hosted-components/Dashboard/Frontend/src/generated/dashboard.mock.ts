@@ -31,7 +31,7 @@ export interface DashboardMock extends MockTypedView<DashboardMockState, Dashboa
 const spec: MockTypedViewSpec = {
   kind: "dashboard",
   route: "dashboard",
-  contract: "HostedDashboard.DashboardViewModel:130972536EDC6F6AD52BE42D4A897A01CAB80EFB29615374568FA55174C00800",
+  contract: "HostedDashboard.DashboardViewModel:7170BF084C9AB38B7E59FF78A67EF62F736E293DD7E4DEA462A070F79965F39B",
   fields: {
     indexer: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     sync: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

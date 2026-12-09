@@ -27,7 +27,7 @@ export interface DocumentMock extends MockTypedView<DocumentMockState, DocumentC
 const spec: MockTypedViewSpec = {
   kind: "document",
   route: "document",
-  contract: "MultiWindow.DocumentViewModel:51CD18A466BC35A16E398B5AE4D0C48FE4F4F452C91A83DB3336829853D66B5A",
+  contract: "MultiWindow.DocumentViewModel:174DDFF3B5DC27796499809B65C58556700F169D6DE623791E0EB95FF8214882",
   fields: {
     path: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     projectTitle: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

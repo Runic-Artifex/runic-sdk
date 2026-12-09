@@ -33,7 +33,7 @@ export interface AccountMock extends MockTypedView<AccountMockState, AccountClie
 const spec: MockTypedViewSpec = {
   kind: "account",
   route: "account",
-  contract: "MultiWindow.AccountViewModel:83B16F0DEAEB6321DD543ABE914A54DA44FE9477523EFDD54C9163D5846664A6",
+  contract: "MultiWindow.AccountViewModel:8FDF1D8DE3516E9539D2E0534DB2E5F104EFE1E720077AE16462263CA8D525E6",
   fields: {
     accounts: { encode: (value: unknown) => { const typed = value as readonly string[]; return typed.map(item => item); }, decode: (wire: unknown) => bridgeWire.array(wire, item => bridgeWire.string(item)) },
     current: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

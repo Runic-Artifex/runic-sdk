@@ -34,7 +34,7 @@ export interface DocumentMock extends MockTypedView<DocumentMockState, DocumentC
 const spec: MockTypedViewSpec = {
   kind: "document",
   route: "document",
-  contract: "DocumentTabs.DocumentViewModel:605BFB3E839F9488947D7DFE86E76C4F046663DA41A8545D9879B8A4529392DE",
+  contract: "DocumentTabs.DocumentViewModel:F6D84987CD943B2CD84E3506C9527FB04C9D7A8D28454736AF6FE0AF177CA312",
   fields: {
     id: { encode: (value: unknown) => { const typed = value as number; return typed; }, decode: (wire: unknown) => bridgeWire.integer(wire, -2147483648, 2147483647) },
     isDirty: { encode: (value: unknown) => { const typed = value as boolean; return typed; }, decode: (wire: unknown) => bridgeWire.boolean(wire) },

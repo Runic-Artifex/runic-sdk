@@ -18,7 +18,7 @@ export interface HomeMock extends MockTypedView<HomeMockState, HomeClient, "home
 const spec: MockTypedViewSpec = {
   kind: "home",
   route: "home",
-  contract: "NotesReactiveViews.HomeViewModel:29F1DAF179A1759C31B67D136289887135C4EA8DFE32E14ABEE9DD78CC35C51B",
+  contract: "NotesReactiveViews.HomeViewModel:4D2816087F348388B62B1DA55A61E5C82E60B40BE832C80853B94B49B0292D5A",
   fields: {
     greeting: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     lastResult: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

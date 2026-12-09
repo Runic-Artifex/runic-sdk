@@ -20,7 +20,7 @@ const members: BridgeMemberDecoders<ShellState> = {
   main: (wire: unknown) => { if (wire === null) return null; const reference = contentReference(wire); return reference.kind === "document" ? pageDocument(reference.id) : reference.kind === "home" ? pageHome(reference.id) : (() => { throw new BridgeError("failed", "Unknown main kind."); })(); },
   dialog: (wire: unknown) => { if (wire === null) return null; const reference = contentReference(wire); return reference.kind === "confirmNavigation" ? pageConfirmNavigation(reference.id) : (() => { throw new BridgeError("failed", "Unknown dialog kind."); })(); },
 };
-const bridgeContract = "NotesWindowViews.ShellViewModel:26D9AD8C50AB2E08E6429F66A83C23B687DBECB76614383891D0CA33F8CBC9F7";
+const bridgeContract = "NotesWindowViews.ShellViewModel:4E00C8B26161A1A7B4A0DE173FC4C3AE92CA1B7B3562719CD14FE910C67DAFCD";
 
 /**
  * Connects a Shell client. It waits up to `options.timeout` milliseconds (default 5000) for the

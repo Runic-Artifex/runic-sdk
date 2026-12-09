@@ -13,7 +13,7 @@ const members: BridgeMemberDecoders<CounterState> = {
   step: (wire: unknown) => bridgeWire.integer(wire, -2147483648, 2147483647),
   canIncrement: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "FirstWindow.CounterViewModel:30290E998AE62616763B2E6C6BFBD3047E5432B62B7D7EF4391417129987F188";
+const bridgeContract = "FirstWindow.CounterViewModel:4D68B0AB6F0908CEA5492001104AA5EB7251CCB96132F23AB0960B870AF00801";
 const checkedFieldNames = ["step"];
 
 /**

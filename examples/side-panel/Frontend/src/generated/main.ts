@@ -24,7 +24,7 @@ const members: BridgeMemberDecoders<MainState> = {
   canCloseDebug: (wire: unknown) => bridgeWire.boolean(wire),
   isCloseDebugExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "SidePanelSample.MainViewModel:BC864276B77E0AC4D63BE21D96DBB2D7D9EFEC85BA868F88BE649CB817D6A79F";
+const bridgeContract = "SidePanelSample.MainViewModel:66C53D7C1F17C0DC67A9B0BDEC87C8F09DB43B196A312D38784AB57444A32BFB";
 const toggleDebugOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const moveDebugOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const closeDebugOperation: BridgeOperationCodec<void> = { decode: value => undefined };

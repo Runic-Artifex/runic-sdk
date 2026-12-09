@@ -18,7 +18,7 @@ const members: BridgeMemberDecoders<AboutState> = {
   status: (wire: unknown) => bridgeWire.string(wire),
   canCheckForUpdates: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "SharedUi.AboutViewModel:59BD262627E77B57D380E9F40FFCFBAE605054B146F527F8551AD7D68AFAAF32";
+const bridgeContract = "SharedUi.AboutViewModel:DFE80135947EFF5C8503C2BB0B40B7AF28EA80583BDC4D61EFBF734B8D698B67";
 const checkedFieldNames = ["channel"];
 
 /**

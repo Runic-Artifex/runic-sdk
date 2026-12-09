@@ -33,7 +33,7 @@ export interface CheckMock extends MockTypedView<CheckMockState, CheckClient, "c
 const spec: MockTypedViewSpec = {
   kind: "check",
   route: "check",
-  contract: "CheckTool.CheckViewModel:2589F8E1D2CF0497687996D644787484E26CD79D66C71E28341DFD30900A9360",
+  contract: "CheckTool.CheckViewModel:8B6A6847ABA4ED14B14B4F76B55CEB2FD3187B29AD6A92483B2E8F9F87E361C9",
   fields: {
     space: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     spaceDetail: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

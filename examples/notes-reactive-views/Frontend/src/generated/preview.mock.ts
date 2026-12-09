@@ -18,7 +18,7 @@ export interface PreviewMock extends MockTypedView<PreviewMockState, PreviewClie
 const spec: MockTypedViewSpec = {
   kind: "preview",
   route: "preview",
-  contract: "NotesReactiveViews.PreviewViewModel:AFA3B0E370F04854948C5124324EB3374E419A4AD032252903B0672B09C55853",
+  contract: "NotesReactiveViews.PreviewViewModel:8F1885D44F7C2AD8E213D32DFB24FF35211165F1A4722678B13EAE973F5A0B7D",
   fields: {
     heading: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     body: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

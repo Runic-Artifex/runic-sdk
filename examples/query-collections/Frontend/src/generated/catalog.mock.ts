@@ -40,7 +40,7 @@ export interface CatalogMock extends MockTypedView<CatalogMockState, CatalogClie
 const spec: MockTypedViewSpec = {
   kind: "catalog",
   route: "catalog",
-  contract: "QueryCollectionsExample.CatalogViewModel:2B7A99767FCCE9AE5C4AC78515DA9C6A617675401817344D619FCA1C8DBE6D65",
+  contract: "QueryCollectionsExample.CatalogViewModel:979B854EEEF8EA09938A34C910977DA8F3C6AA0B1055F3046295968FB8CEE580",
   fields: {},
   defaults: { isRestockExecuting: false, canAdd: true, isAddExecuting: false },
   queries: {
