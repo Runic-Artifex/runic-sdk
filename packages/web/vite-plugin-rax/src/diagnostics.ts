@@ -8,8 +8,8 @@ export type RaxTraceKind =
   | "error";
 
 /**
- * The Runic subsystem an entry comes from: a short lowercase name. `views`, `assets` and
- * `translations` are reserved for the Runic packages of those names; another plugin uses its own.
+ * The Runic Artifex subsystem an entry comes from: a short lowercase name. `views`, `assets` and
+ * `translations` are reserved for the Runic Artifex packages of those names; another plugin uses its own.
  */
 export type RaxDiagnosticSource = string;
 

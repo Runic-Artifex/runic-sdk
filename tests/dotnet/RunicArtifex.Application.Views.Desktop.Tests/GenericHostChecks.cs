@@ -8,9 +8,9 @@ using RunicArtifex.Application.Views.Desktop;
 using RunicArtifex.Desktop;
 using TUnit.Core;
 
-// I-208 (D042): Runic has no configuration API; an application configures itself with Generic Host and hands its
+// I-208 (D042): Runic Artifex has no configuration API; an application configures itself with Generic Host and hands its
 // services to RaxDesktopHost.Run. This is the setup of docs/configuration.md: the content root is the application's
-// directory, configuration files are not watched (#606), Runic Desktop keeps Ctrl+C and SIGTERM, hosted services run
+// directory, configuration files are not watched (#606), Runic Artifex Desktop keeps Ctrl+C and SIGTERM, hosted services run
 // inside the host callback, StopApplication closes the Window, and the host is disposed after Run returns.
 internal sealed class GenericHostChecks
 {
@@ -93,7 +93,7 @@ internal sealed class GenericHostChecks
         public string Text { get; set; } = "";
     }
 
-    // Starting and stopping belong to the host callback; Runic Desktop owns Ctrl+C, SIGTERM and SIGHUP.
+    // Starting and stopping belong to the host callback; Desktop owns Ctrl+C, SIGTERM and SIGHUP.
     private sealed class DesktopLifetime : IHostLifetime
     {
         public Task WaitForStartAsync(CancellationToken cancellationToken) => Task.CompletedTask;

@@ -8,7 +8,7 @@ namespace RunicArtifex.Platform.Windows;
 // Per-user URL protocols and file types under HKCU\Software\Classes, as docs/design/platform/open-activation.md lists them: a protocol key
 // and a ProgID <applicationId>.<extension> whose command is "<exe>" "%1", the extension's OpenWithProgids entry, and
 // Capabilities registered under RegisteredApplications so Settings > Default apps lists the application. The
-// extension's default is never set: the user chooses defaults. Every key Runic writes carries the application ID, so
+// extension's default is never set: the user chooses defaults. Every key Runic Artifex writes carries the application ID, so
 // an earlier registration of the same application updates; a key without it, or one in HKLM, that names another
 // command belongs to another application and is a conflict, checked for every item before anything is written.
 [SupportedOSPlatform("windows")]

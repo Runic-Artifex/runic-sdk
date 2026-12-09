@@ -146,7 +146,7 @@ internal sealed class PlainExecuteTests
             foreach (var caller in new[] { "propagates", "wraps", "wraps-aggregate", "handles", "fire-and-forget", "helper-propagates",
                 "helper-handles", "run-async-propagates", "run-async-wraps", "run-async-handles" })
             {
-                // Logged: the remaining case (the caller handled it, which Runic cannot tell from fire-and-forget) and a
+                // Logged: the remaining case (the caller handled it, which Runic Artifex cannot tell from fire-and-forget) and a
                 // fire-and-forget failure, when the Bridge call ends.
                 var expected = caller is "handles" or "fire-and-forget";
                 Collect(failures, await InBridgeCallAsync(context, scheduler, caller, expected));
@@ -184,7 +184,7 @@ internal sealed class PlainExecuteTests
             throw new InvalidOperationException("disk full " + id);
         }, null, SchedulerOf(context, scheduler));
 
-    // Called once Runic has decided about the native command's failure: it was delivered on ThrownExceptions
+    // Called once Runic Artifex has decided about the native command's failure: it was delivered on ThrownExceptions
     // (ThrownExceptionsProbe) and every call that could hold it had ended, or the expected entry arrived. The settle
     // then gives an unexpected later entry the time these cases always gave it, so the checks are no less strict.
     private static async Task SettleAsync(RaxModelContext context)

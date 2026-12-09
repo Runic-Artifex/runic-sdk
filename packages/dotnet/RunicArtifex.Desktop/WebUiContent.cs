@@ -2,7 +2,7 @@ using System.Text;
 
 namespace RunicArtifex.Desktop;
 
-/// <summary>Handles one URL-decoded path before Runic Desktop falls back to its local root.</summary>
+/// <summary>Handles one URL-decoded path before Runic Artifex Desktop falls back to its local root.</summary>
 /// <param name="path">The requested absolute path, beginning with <c>/</c>.</param>
 /// <param name="cancellationToken">Cancelled when the HTTP request is aborted or the managed window closes.</param>
 /// <returns>Virtual content, or <see langword="null"/> to use the configured local content.</returns>
@@ -12,10 +12,10 @@ internal delegate ValueTask<WebUiContent?> WebUiFileHandler(
 
 /// <summary>Opens one streaming response body for the current request.</summary>
 /// <param name="cancellationToken">Cancelled when the request or managed window closes.</param>
-/// <returns>A readable stream that Runic Desktop owns and disposes after the response ends.</returns>
+/// <returns>A readable stream that Desktop owns and disposes after the response ends.</returns>
 internal delegate ValueTask<Stream> WebUiStreamFactory(CancellationToken cancellationToken);
 
-/// <summary>Represents a fixed or streaming virtual response returned by a Runic Desktop file handler.</summary>
+/// <summary>Represents a fixed or streaming virtual response returned by a Desktop file handler.</summary>
 internal sealed class WebUiContent
 {
     private readonly WebUiStreamFactory? _streamFactory;
@@ -73,7 +73,7 @@ internal sealed class WebUiContent
     /// <summary>Gets the HTTP status code.</summary>
     public int StatusCode { get; }
 
-    /// <summary>Gets optional response headers applied after Runic Desktop's compatibility headers.</summary>
+    /// <summary>Gets optional response headers applied after Desktop's compatibility headers.</summary>
     public IReadOnlyDictionary<string, string>? Headers { get; }
 
     /// <summary>Creates UTF-8 text content.</summary>
@@ -85,7 +85,7 @@ internal sealed class WebUiContent
 
     /// <summary>Creates a response whose readable stream is opened once for the current request.</summary>
     /// <remarks>
-    /// Runic Desktop disposes the returned stream after success, failure, or cancellation.
+    /// Desktop disposes the returned stream after success, failure, or cancellation.
     /// The factory is not invoked for a <c>HEAD</c> request.
     /// </remarks>
     public static WebUiContent FromStream(

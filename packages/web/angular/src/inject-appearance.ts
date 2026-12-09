@@ -9,9 +9,9 @@ export interface InjectAppearanceOptions {
 }
 
 /**
- * The appearance of the injection context's Runic instance (`appearance` from `@runic-artifex/views`) as a signal for the lifetime of the injection
+ * The appearance of the injection context's Runic Artifex instance (`appearance` from `@runic-artifex/views`) as a signal for the lifetime of the injection
  * context: the colour scheme, contrast and reduced motion of the page's engine combined with the desktop's values that a
- * Runic host pushes (`appearance/1`), which also carry the text scale, the accent colour and the forced-colours palette.
+ * Runic Artifex host pushes (`appearance/1`), which also carry the text scale, the accent colour and the forced-colours palette.
  * Every member is `null` under server rendering.
  *
  * ```ts

@@ -38,7 +38,7 @@ export interface MenuBarHandle {
 }
 
 /**
- * Follows the window's declared menu bar (Runic Desktop's `DesktopMenuBarPresentation.Page`) as a shallow ref, as
+ * Follows the window's declared menu bar (Runic Artifex Desktop's `DesktopMenuBarPresentation.Page`) as a shallow ref, as
  * headless state for the application's own menubar component, through `createMenuBarController`, until the current
  * effect scope is disposed. Call it in `setup()` or `effectScope().run()`: outside an effect scope it is never
  * released (development builds warn). Server rendering creates no controller and stays `connecting`.
@@ -63,7 +63,7 @@ export function useMenuBar(options: UseMenuBarOptions = {}): MenuBarHandle {
       handleKeyDown: () => false,
     };
   }
-  // The menu bar of the component's Runic instance.
+  // The menu bar of the component's Runic Artifex instance.
   const controller = useRaxInstance().run(() => createMenuBarController(controllerOptions));
   const state = shallowRef(controller.current);
   controller.subscribe(() => { state.value = controller.current; });

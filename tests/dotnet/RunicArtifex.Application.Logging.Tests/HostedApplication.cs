@@ -160,7 +160,7 @@ internal static partial class HostedApplication
     }
 }
 
-// A process that poses as a guest, written without Runic's protocol code, from the spec. By default it does not know the
+// A process that poses as a guest, written without Runic Artifex's protocol code, from the spec. By default it does not know the
 // offer's nonce, as one that took a gone guest's port would: it answers the host's hello with a guest proof computed
 // from another nonce. With MismatchArgument it is a guest that answers protocol-mismatch with the right proof.
 internal static class FakeGuest

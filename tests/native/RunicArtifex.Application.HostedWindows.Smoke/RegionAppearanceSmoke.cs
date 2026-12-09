@@ -77,7 +77,7 @@ internal static class RegionAppearanceSmoke
         // Recorded, before any assertion, so that a failure never hides them: whether the first appearance push also came
         // before the first animation frame after the hello's reply (stricter than the protocol's guarantee), and the
         // frame's media query under the color-scheme the content set, then under each value the page sets after the load,
-        // as hosted-region-update would ("only <scheme>" is never sent by Runic's element).
+        // as hosted-region-update would ("only <scheme>" is never sent by Runic Artifex's element).
         var beforeFrame = first is null || painted is null ? "unknown"
             : Lower(first["beforePaint"]!.GetValue<bool>() && painted["appearanceBefore"]!.GetValue<bool>());
         Console.WriteLine($"ENGINE-RECORD {toolkit} appearance-before-first-frame={beforeFrame}");

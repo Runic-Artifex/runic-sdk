@@ -1,6 +1,6 @@
 # `@runic-artifex/angular`
 
-Angular outlet and signals for generated Runic View clients. The generated
+Angular outlet and signals for generated Runic Artifex View clients. The generated
 modules import `@runic-artifex/views`, which this package also builds on, so
 install both:
 
@@ -11,7 +11,7 @@ bun add @runic-artifex/angular@preview @runic-artifex/views@preview
 ```
 
 Previews are published under the `preview` dist-tag. Install the versions that
-match your Runic SDK packages. Angular 22 is supported.
+match your Runic Artifex SDK packages. Angular 22 is supported.
 
 ## Building with the Angular CLI or Vite
 
@@ -20,7 +20,7 @@ it: the Angular CLI (`@angular/build`), and Vite through the Analog Angular
 plugin (`@analogjs/vite-plugin-angular`). `dotnet new rax-app --frontend
 angular` starts with the Angular CLI, and `--angular-build vite` with Vite.
 
-The Angular CLI runs no Vite plugins, so the Runic development tools come in
+The Angular CLI runs no Vite plugins, so the Runic Artifex development tools come in
 through `raxDevSessionProxy()` in the dev server's `proxyConfig` and an
 import in `main.ts`
 ([`@runic-artifex/vite-plugin-rax`, "SvelteKit and Angular"](../vite-plugin-rax/README.md#sveltekit-and-angular)).
@@ -411,7 +411,7 @@ const registry = { document: DocumentPage } satisfies ViewRegistry<DocumentRefer
 The outlet's projected content renders while there is no reference, like
 React's `fallback`, Vue's default slot and Svelte's `fallback` snippet.
 
-`ViewOutlet` is the outlet's name in every Runic frontend package (React, Vue,
+`ViewOutlet` is the outlet's name in every Runic Artifex frontend package (React, Vue,
 Svelte and Angular); its element keeps Angular's prefix convention,
 `<rax-view-outlet>`. Before 0.7.0-preview.7 the Angular class was
 `RaxViewOutlet`. That name is still exported as a deprecated alias of the
@@ -640,13 +640,13 @@ not observe and stays `connecting`. An invalid `lostAfter` throws a `RangeError`
 
 ## In-page menu bar
 
-`injectMenuBar(options?)` follows the declared menu bar of a Runic Desktop
+`injectMenuBar(options?)` follows the declared menu bar of a Runic Artifex Desktop
 window that leaves it to the page (`DesktopMenuBarPresentation.Page`) for the
 lifetime of the injection context. It wraps `createMenuBarController` from
 `@runic-artifex/views` (see [In-page menu bar](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#in-page-menu-bar))
 and returns `{ state, invoke, handleKeyDown }`, where `state` is a signal of a
 `MenuBarState`. The bar is rendered by the application's own menubar, for
-example the CDK Menu's `cdkMenuBar`. Runic ships no menubar component.
+example the CDK Menu's `cdkMenuBar`. Runic Artifex ships no menubar component.
 
 ```ts
 import { injectMenuBar } from "@runic-artifex/angular";
@@ -726,7 +726,7 @@ follow a language switch. Connect the page's Translations runtime once with
 `injectWindowLocale()` reads the window's locale. `textLocaleSignal()` is the
 locale that text is shown in, as one signal for the page that needs no injection
 context; in a component or service, `injectTextLocale()` returns the same signal
-for the injection context's Runic instance (or `{ injector }`'s); when the locale resolver reads it, templates that call `m.*()`, also
+for the injection context's Runic Artifex instance (or `{ injector }`'s); when the locale resolver reads it, templates that call `m.*()`, also
 `OnPush` ones, render again on a language switch, and during development also
 when an edited message updates in place (it then notifies with the same locale):
 
@@ -764,7 +764,7 @@ with `resolveTextReference` and the request's locale.
 `injectAppearance()` is the page's appearance as a signal for the lifetime of the
 injection context: the colour scheme, contrast and reduced motion of the page's
 engine, combined with the desktop's text scale, accent colour, forced-colours
-palette, contrast and motion that a Runic host pushes
+palette, contrast and motion that a Runic Artifex host pushes
 ([Appearance](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#appearance)). On the server every member is `null`.
 
 ```ts
@@ -793,7 +793,7 @@ readonly message = computed(() => describeBridgeError(this.view.error()));
 lists the kinds. Any other value, such as an exception that your own connect
 function or command callback throws, arrives unchanged.
 
-The signals run in the browser or webview that a Runic host serves. `injectView`
+The signals run in the browser or webview that a Runic Artifex host serves. `injectView`
 connects in an effect, which Angular also runs in a server render: render the
 components that use it on the client only.
 
@@ -1035,7 +1035,7 @@ export default raxComponentMount(Widget);
 
 The entry imports `@angular/platform-browser`, an optional peer of this package
 that every browser application has. Each element gets an Angular application of
-its own (`createApplication`, zoneless), whose `RAX_INSTANCE` is the element's Runic instance, so
+its own (`createApplication`, zoneless), whose `RAX_INSTANCE` is the element's Runic Artifex instance, so
 `injectView` and the other helpers connect to the guest's Window, never to the
 host page's. The standalone component renders in the element's shadow root.
 `raxComponentMount(Widget, { providers })` adds providers to each

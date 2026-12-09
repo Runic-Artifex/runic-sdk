@@ -26,7 +26,7 @@ internal sealed class BridgeSymbols
         QueryCollection = compilation.GetTypeByMetadataName("RunicArtifex.Application.Views.RaxQueryCollection`2");
         NavigationRegion = compilation.GetTypeByMetadataName("RunicArtifex.Navigation.NavigationRegion`1");
         NavigationSelection = compilation.GetTypeByMetadataName("RunicArtifex.Navigation.NavigationSelection");
-        // The Runic ReactiveUI adapter this compilation references, as the targets pass --reactiveui-flavor from
+        // The Runic Artifex ReactiveUI adapter this compilation references, as the targets pass --reactiveui-flavor from
         // ReferencePath (RAXBRIDGE023 reports both).
         var references = new HashSet<string>(compilation.ReferencedAssemblyNames.Select(name => name.Name), StringComparer.Ordinal);
         ReactiveAdapter = references.Contains("RunicArtifex.Application.Views.ReactiveUI.Reactive") ? ReactiveFlavor.SystemReactive
@@ -76,7 +76,7 @@ internal sealed class BridgeSymbols
         compilation.GetTypeByMetadataName("RunicArtifex.Application.Views.RaxView`1") is { } raxView
             ? new BridgeSymbols(compilation, raxView) : null;
 
-    /// <summary>The ViewModel of a Runic Window or View: the type argument of its RaxView&lt;T&gt; base class.</summary>
+    /// <summary>The ViewModel of a Runic Artifex Window or View: the type argument of its RaxView&lt;T&gt; base class.</summary>
     internal INamedTypeSymbol? ViewModelOf(INamedTypeSymbol type)
     {
         for (var current = type.BaseType; current is not null; current = current.BaseType)
@@ -183,7 +183,7 @@ internal sealed class BridgeSymbols
         && attribute.ConstructorArguments[0].Value as string == ClientLibraryMetadataKey
         && attribute.ConstructorArguments[1].Value as string == "1");
 
-    /// <summary>A Runic Window: a RaxWindow&lt;T&gt; in the base classes (Program.cs IsWindow).</summary>
+    /// <summary>A Runic Artifex Window: a RaxWindow&lt;T&gt; in the base classes (Program.cs IsWindow).</summary>
     internal bool IsWindow(INamedTypeSymbol view)
     {
         for (var current = view.BaseType; current is not null; current = current.BaseType)

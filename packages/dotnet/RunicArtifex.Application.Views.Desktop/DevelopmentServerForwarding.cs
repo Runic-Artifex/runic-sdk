@@ -5,7 +5,7 @@ namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
 /// Forwards what a Window's own origin cannot serve to the frontend's development server, the internal contract between
-/// <c>dotnet rax dev</c> and the Runic Desktop and CS-WebUI hosts (#1085, #1086). With a Vite or Angular development
+/// <c>dotnet rax dev</c> and the Runic Artifex Desktop and CS-WebUI hosts (#1085, #1086). With a Vite or Angular development
 /// server, <c>dev</c> writes a development document into <c>www/</c> that loads the page's modules from the server, and
 /// the Window's origin serves only <c>www/</c>. A URL that the page builds at run time against its document, such as
 /// <c>&lt;img src="brand/logo.svg"&gt;</c> or the Vite DevTools dock's <c>/__devtools-assets/</c> icons, would 404 there.
@@ -32,7 +32,7 @@ namespace RunicArtifex.Application.Views.Desktop;
 /// would answer the Window's page without the provenance headers they judge, so only the dock's <c>__devtools</c> and
 /// <c>__devtools-assets</c> pass, at the root. Requests carry no cookies, credentials, <c>Origin</c> or
 /// <c>Sec-Fetch-*</c>; redirects are not followed; only successful answers come back, with their type, cache headers and
-/// <c>nosniff</c>, within a size and time limit (DevelopmentServerProxy, Runic Desktop only). WebSockets are not forwarded. Another local process that learns a
+/// <c>nosniff</c>, within a size and time limit (DevelopmentServerProxy, Desktop only). WebSockets are not forwarded. Another local process that learns a
 /// Window's random path reads through it what it could read from the server directly.
 /// </para>
 /// </remarks>
@@ -127,7 +127,7 @@ internal sealed class DevelopmentServerForwarding
     /// <summary>
     /// The Window's answer to <see cref="DockScriptPath"/>: a module that imports the dock's script from the server.
     /// Vite serves the dock's inline loader as a module of its own (<c>index.html?html-proxy</c>), whose root-relative
-    /// <c>/__devtools/embedded.js</c> names the Window's origin, and the Runic development client loads the same script
+    /// <c>/__devtools/embedded.js</c> names the Window's origin, and the Runic Artifex development client loads the same script
     /// from the server. A redirect would evaluate the script under two URLs, defining its element twice; this module
     /// imports it under the server's URL, so the page runs it once, whichever loader comes first.
     /// </summary>

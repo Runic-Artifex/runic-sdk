@@ -1086,7 +1086,7 @@ describe("useBridgeConnection", () => {
   });
 });
 
-// A menu bar as Runic Desktop reports it on Linux (specs/desktop/menu-bar-page.md), served by the mock host routes.
+// A menu bar as Runic Artifex Desktop reports it on Linux (specs/desktop/menu-bar-page.md), served by the mock host routes.
 // The lowest-peer run copies only this package, so the spec's fixture is not used here.
 const menuBarFixture: { readonly menus: readonly MenuBarMenu[] } = {
   menus: [

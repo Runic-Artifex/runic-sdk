@@ -13,7 +13,7 @@ bun tests/fixtures/application/operations-consumer/package-smoke.mjs
 
 The existing Linux package-consumer CI job runs these focused journeys:
 
-- Shared DTOs have no Runic dependency. An unconditional computed `[JsonIgnore]`
+- Shared DTOs have no Runic Artifex dependency. An unconditional computed `[JsonIgnore]`
   property leaves the contract by default, and `[assembly: RaxIncludeJsonIgnored]`
   keeps it (generation then rejects it); conditional JSON rules and root model
   members remain in the contract.

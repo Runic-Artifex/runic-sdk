@@ -6,7 +6,7 @@ namespace RunicArtifex.Desktop.Internal;
 // off for one window (DesktopWindowOptions.SpellChecking) is spellcheck="false" in its documents.
 internal sealed partial class MacOsWkWebViewHost
 {
-    // Whether Runic selected a language, which no languages then undoes.
+    // Whether Runic Artifex selected a language, which no languages then undoes.
     private static bool s_spellingLanguageSelected;
 
     private Action<DesktopDiagnostic>? _reportDiagnostic;

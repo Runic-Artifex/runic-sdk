@@ -1,10 +1,10 @@
-// Editing a translation on the page (#957) under `vite dev` in a browser: select a text in Runic Inspect, open "Edit",
+// Editing a translation on the page (#957) under `vite dev` in a browser: select a text in Runic Artifex Inspect, open "Edit",
 // change its MF2 source and save. The page shows the new text without a reload, the `.ramf2` file changes only in that
 // message, and the card keeps its selection. A text that does not compile shows the diagnostics; a file that changed
 // since the read shows its text and lets the user reapply. From another machine (this machine's LAN address), nothing is
 // readable or editable without configuration, and everything but `/__rax/open` is with `RAX_DEV_ALLOW`.
 //
-// Unreleased Runic Translations is not installed in this repository, so a stand-in plays its dev server, as in
+// Unreleased Runic Artifex Translations is not installed in this repository, so a stand-in plays its dev server, as in
 // inspect.browser.test.mjs: the text-change channel with `markers` (translations#184), the in-page editing
 // API with its replies, hash check, 409 and 422 (#182), a source-preserving write of the `.ramf2` entry, and the in-place
 // update on the channel (#179). It admits clients as #182's plugin does, through RAX_DEV_ALLOW (read with this

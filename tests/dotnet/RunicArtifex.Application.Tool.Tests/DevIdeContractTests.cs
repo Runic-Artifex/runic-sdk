@@ -42,7 +42,7 @@ internal sealed partial class ToolTests
         Equal("[dev] Ready", DevApplication.ReadyLine);
         True(Regex.IsMatch(DevApplication.WindowStartedLine(17), @"^\[dev\] Window started: process (\d+)$"),
             "The documented Window line pattern does not match.");
-        // The two prefix lines (since 0.21) that the template's tasks.json and rax-editors' problem matcher begin on.
+        // The two prefix lines (since 0.21) that the template's tasks.json and editors' problem matcher begin on.
         Equal("[dev] Evaluating Views Window project...", PhaseTimer.StartLine(DevApplication.EvaluatingPhase));
         True(DevApplication.ReloadingLine.StartsWith("[dev] Reloading", StringComparison.Ordinal),
             "The reload line no longer starts with the documented prefix.");
@@ -85,7 +85,7 @@ internal sealed partial class ToolTests
         Equal("CS1002", rebuild.Groups["code"].Value);
         Equal("[host] /src/App/CounterViewModel.cs",
             Regex.Match("[host] /src/App/CounterViewModel.cs(18,5): error CS1002: ; expected", MsCompilePattern).Groups[1].Value);
-        // A frontend module that does not compile, from the Runic Vite plugin after dev's [vite] label (#1160).
+        // A frontend module that does not compile, from the Runic Artifex Vite plugin after dev's [vite] label (#1160).
         Match frontend = Regex.Match("[vite] /src/App/Frontend/src/App.tsx(29,50): error RAXVITE008: [vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'.",
             DocumentedDiagnosticPattern);
         Equal(("/src/App/Frontend/src/App.tsx", "29", "50", "RAXVITE008"),

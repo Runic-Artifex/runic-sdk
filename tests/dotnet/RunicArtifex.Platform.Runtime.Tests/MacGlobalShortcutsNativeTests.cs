@@ -39,7 +39,7 @@ internal sealed partial class MacAppKitNativeTests
             && listed.SequenceEqual(bindings), "ListAsync reports the bindings.");
         Pass("Carbon hot keys bind, refuse the standard menus' keys and report a repeated key as a conflict");
 
-        // Finding: macOS's own answer to an Option+Shift-only hot key, which Runic passes on (OSStatus 0 on macOS 26.6).
+        // Finding: macOS's own answer to an Option+Shift-only hot key, which Runic Artifex passes on (OSStatus 0 on macOS 26.6).
         await MacOsMainQueue.InvokeAsync(static () =>
         {
             nint reference;

@@ -361,7 +361,7 @@ internal sealed class WindowsWebView2Controller : IDisposable
         // Extensions are an option of the environment, which every window of the user data folder shares: the list is the
         // process's (DevToolsExtensionFolders), not the window's, so two windows of one folder in this process never ask
         // for different options. Empty outside Development and for hosted windows. Another process that holds the folder
-        // with extensions off (a production run, or an older Runic) refuses the option: the window then opens without
+        // with extensions off (a production run, or an older Runic Artifex) refuses the option: the window then opens without
         // extensions rather than not at all, and reports it.
         nint environment;
         Exception? extensionsRefused = null;
@@ -724,7 +724,7 @@ internal sealed class WindowsWebView2Controller : IDisposable
     }
 
     // Dropped files reach the host as the File objects of the page's drop event, which carry their paths only on this
-    // side: Runic's document-start script, which WebView2 runs in every frame, hands them over
+    // side: Runic Artifex's document-start script, which WebView2 runs in every frame, hands them over
     // (FileDropSupport.WebView2Script). The top-level document and the frames of the presented origin are heard, with the
     // script's token; a frame's messages arrive on the frame (ICoreWebView2Frame2), which FrameCreated hands over. A
     // drop in an attached region's frame goes to its guest (RegionFrames; D059.3), never to the window; every other
@@ -1387,7 +1387,7 @@ internal sealed partial class WebViewEnvironmentOptions(string? arguments, strin
     public int SetAreBrowserExtensionsEnabled(int value) { _browserExtensions = value; return 0; }
 }
 
-// The frames of a WebView2 document, each listened to for Runic's drop messages until it is destroyed or the window
+// The frames of a WebView2 document, each listened to for Runic Artifex's drop messages until it is destroyed or the window
 // closes. Nested frames arrive through ICoreWebView2Frame7 where the runtime has it. Window thread only: it is created
 // there, and releases a destroyed frame through that thread's synchronization context.
 // permissionRequested: a frame's PermissionRequested (ICoreWebView2Frame3) with the frame's address, as its latest

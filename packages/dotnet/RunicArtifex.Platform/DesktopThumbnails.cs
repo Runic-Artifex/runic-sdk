@@ -53,7 +53,7 @@ public interface IDesktopThumbnails
     /// <remarks>The token is required so that a call with three arguments, such as
     /// <c>GetThumbnailAsync(path, 256, default)</c>, keeps binding to the overload without a scale. The default
     /// implementation asks <see cref="GetThumbnailAsync(string, int, CancellationToken)"/> for the
-    /// device-pixel size, which is what every Runic provider does.</remarks>
+    /// device-pixel size, which is what every Runic Artifex provider does.</remarks>
     /// <exception cref="ArgumentException"><paramref name="path"/> is empty, relative, contains NUL or names a root directory.</exception>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="size"/> or <paramref name="scale"/> is outside its range.</exception>
     ValueTask<PlatformResult<DesktopThumbnail?>> GetThumbnailAsync(string path, int size, int scale, CancellationToken cancellationToken)

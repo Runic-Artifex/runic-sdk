@@ -10,7 +10,7 @@ namespace RunicArtifex.Application.Views;
 /// Both keys come from the window's transport, which authenticated the connection, never from the page's requests, so a
 /// page cannot claim another page's keys. They are opaque: compare them, keep them as dictionary keys, but do not parse
 /// them or show them to users. A reload is a new connection with a new <see cref="ConnectionKey"/>. On CS-WebUI the
-/// <see cref="ClientKey"/> is WebUI's client id; on Runic Desktop it identifies the window's page.
+/// <see cref="ClientKey"/> is WebUI's client id; on Runic Artifex Desktop it identifies the window's page.
 /// </remarks>
 /// <param name="ConnectionKey">The connection's key, unique among the Window's connections.</param>
 /// <param name="ClientKey">The browser client's key. Several connections can share one, as a page's reconnects do.</param>
@@ -97,7 +97,7 @@ public sealed class RaxConnectionEventArgs(RaxConnection connection) : EventArgs
 /// <remarks>
 /// <para>
 /// <see cref="RaxWindowServiceCollectionExtensions.AddRaxWindowService"/> registers it per scope.
-/// <c>OpenWindowAsync</c> binds it to the Window it opens when the Window's Bridge attaches, on Runic Desktop and
+/// <c>OpenWindowAsync</c> binds it to the Window it opens when the Window's Bridge attaches, on Desktop and
 /// CS-WebUI; <c>RaxWindowTestHost.Create</c> binds it to the test window. Resolved anywhere else, for example in a
 /// WPF <c>RaxViewHost</c>, which creates no Window scope, it lists no connections and raises no events.
 /// </para>
@@ -112,7 +112,7 @@ public sealed class RaxConnectionEventArgs(RaxConnection connection) : EventArgs
 /// <see cref="Disconnected"/>.
 /// </para>
 /// <para>
-/// A CS-WebUI window with WebUI's <c>MultiClient</c> configuration can have several connections; Runic Desktop's
+/// A CS-WebUI window with WebUI's <c>MultiClient</c> configuration can have several connections; Desktop's
 /// window has one page connection, a new one after each reload. Only the page decides who connects; see the CS-WebUI
 /// package's security notes before letting several clients share a window.
 /// </para>

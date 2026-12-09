@@ -7,10 +7,12 @@ to run on 1.0. An application still on a 0.7 or 0.8 preview starts with
 every breaking change planned before 1.0; 0.11.0 only
 added APIs but changed some defaults; 0.12.0 changed macOS behaviour and macOS
 packaging, which needed breaking changes; 0.13.0 replaced Views protocol 3 with
-protocol 4, which 1.0 keeps; 0.21.0 renamed APIs added since 0.12 after the API
-review before 1.0; the `1.0.0-rc.N` releases and 1.0.0 take fixes only.
-An application on 0.y needs every section from its own release on: one on 0.23
-needs only [From 0.23 to 0.24](#from-023-to-024), one on 0.12 every section from
+protocol 4, which 0.25.0 raised to 5 with the rename; 0.21.0 renamed APIs added since 0.12 after the API
+review before 1.0; 0.25.0 renamed every package, namespace and build name once,
+from `Runic` to `RunicArtifex` and `rax` ([From 0.24 to 0.25](#from-024-to-025));
+the `1.0.0-rc.N` releases and 1.0.0 take fixes only.
+An application on 0.y needs every section from its own release on: one on 0.24
+needs only [From 0.24 to 0.25](#from-024-to-025), one on 0.12 every section from
 [From 0.12 to 0.13](#from-012-to-013), and one on 0.11 also
 [From 0.11 to 0.12](#from-011-to-012). Each section links
 the release notes, which give the full detail and the pull requests:
@@ -132,7 +134,7 @@ the release notes, which give the full detail and the pull requests:
 ## Before you start
 
 1. Update every Runic NuGet and npm package to the same release, then rebuild and
-   regenerate. Views protocol 4 is a strict match: a page and a .NET host from
+   regenerate. Views protocol 5 (4 before 0.25) is a strict match: a page and a .NET host from
    different protocol versions do not connect (`BridgeError` kind `failed` with
    one `protocol` diagnostic). `Runic.Application.Views.CsWebUi` keeps a
    prerelease version of its own; take the one listed in the release notes.
@@ -1788,3 +1790,163 @@ Applications created from the 0.23 template keep working. These rows bring one u
 | One project | `--library <Name>` creates a solution with the application and a client library ([`dotnet new runic-app --library`](../eng/release/notes/0.24.0.md#a-solution-with-a-client-library-dotnet-new-runic-app---library)); an existing application adds one as [Share ViewModels and their clients through a library](../packages/dotnet/RunicArtifex.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library) describes |
 
 Details: 0.24.0 [Upgrading from 0.23](../eng/release/notes/0.24.0.md#upgrading-from-023).
+
+## From 0.24 to 0.25
+
+0.25.0 is the Runic Artifex rename (D079), made once before 1.0 while the users are few. Every package, namespace,
+assembly, type prefix, build name, diagnostic code, environment variable, file name, tool command, template and
+protocol name moves from `Runic`: registry IDs, namespaces and assemblies take the long form `RunicArtifex`, and
+commands, files, type prefixes, build names, diagnostic codes, variables and wire names take the short form `rax`,
+`Rax` or `RAX`. Apart from the names, 0.25 changes no API; the one other change is Views protocol 5, below.
+
+Move every NuGet and npm package to 0.25.0 together under its new name, rebuild, and commit the regenerated clients.
+`RunicArtifex.Application.Views.CsWebUi` and `RunicArtifex.Spelling` are `0.25.0-preview.1`. An application that uses
+Runic Artifex Translations moves every Translations package, NuGet and npm, to `RunicArtifex.Translations*` 0.17.0,
+Translations' own rename release
+([Translations 0.17.0 notes](https://github.com/Runic-Artifex/translations/blob/v0.17.0/eng/release/notes/0.17.0.md#upgrading-from-016));
+one that uses Runic Artifex Command Line itself moves to `RunicArtifex.CommandLine` 0.16.0
+([Command Line 0.16.0 release](https://github.com/Runic-Artifex/command-line/releases/tag/v0.16.0)). The tools bundle
+Command Line 0.16.0. Update the editor extensions, Runic Artifex DevKit, to the release that follows 0.25 once it is
+published. The GitHub repositories moved too: `Runic-Artifex/runic-sdk` is `Runic-Artifex/sdk`, and
+`runic-cli-sdk`, `runic-translations-sdk`, `runic-editors` and `runic-site` are `command-line`, `translations`,
+`editors` and `site`; GitHub redirects the old addresses.
+
+### Move a project with `rax migrate`
+
+`migrate`, a command of the core tool, makes the rename in a project. The tool's README describes every file kind it
+rewrites, its options and its report, in
+[Migrate a project to the Runic Artifex names](../tools/RunicArtifex.Tool/README.md#migrate-a-project-to-the-runic-artifex-names). The steps:
+
+1. Commit your work first. `migrate` refuses a Git working tree with uncommitted changes, and a folder outside Git,
+   unless you pass `--force` (`RAXTOOL1015`, `RAXTOOL1016`); `--dry-run` refuses them too, so use `--force --dry-run`
+   to preview a dirty tree. It moves files with `git mv`, so the diff shows each move.
+2. From the solution or project root, run it through `dnx`, since the tool manifest still names `dotnet-runic`:
+
+   ```sh
+   dnx RunicArtifex.Tool@0.25.0 migrate --dry-run   # prints the plan, line by line
+   dnx RunicArtifex.Tool@0.25.0 migrate
+   ```
+
+   Add `--include-scripts` to rewrite scripts as well (below). Once the manifest names `RunicArtifex.Tool`, the same
+   command is `dotnet rax migrate`, or `rax migrate` with the tool installed globally; a second run has nothing to do.
+3. `migrate` rewrites the names that 0.25 renamed and only those:
+   - package references and versions, which it sets to this release's (0.25.0, Command Line 0.16.0, Translations
+     0.17.0), and the tool manifest (`dotnet-runic` becomes `RunicArtifex.Tool` with the command `rax`, and
+     `dotnet-runic-translations` becomes `RunicArtifex.Translations.Tool` with `rax-translations`);
+   - `using` directives and qualified names, the packages' public types and members, build properties, items and
+     targets, and diagnostic codes in `NoWarn`, `WarningsAsErrors`, `#pragma` and `.editorconfig`;
+   - Translations' catalogs (`runic.json` to `rax.json`, `*.rmf2` to `*.ramf2`, the `runic:` markup and function
+     names; it never changes message text), the `.runic` folders and `.gitignore`;
+   - `package.json` (the Vite plugins, and every `@runic-artifex/*` version raised to this release's), the Vite
+     configuration (`rax()`), and the names your TypeScript, Svelte, Vue and HTML files import from the packages;
+   - with `--include-scripts`, also scripts, CI workflows, `.env`, `launchSettings.json`, `package.json` scripts and
+     `.vscode/*.json`: `dotnet runic`, `RUNIC_*` variables, task labels, `dnx` and `dotnet new` lines.
+
+   It deletes a `packages.lock.json` that locks a former ID, which the next restore writes again.
+4. **Review its report.** It lists what it rewrote, moved and deleted, and what it found but only reports, because a
+   rewrite could be wrong: scripts without `--include-scripts`, environment variable names inside C# and TypeScript
+   code (such as the template's `RUNIC_LOCALE`), versions that come from an MSBuild property, `.nix` files, upper-case
+   `RUNIC.` and `RUNIC-`, names split inside a regular expression (`Runic(Window|View)`), a bare `dotnet-runic` that
+   could be the command or the package, `nuget.config` package source mappings, Dependabot and Renovate groups,
+   `Runic*` names it does not know, a `runic:` left in a catalog, and the variables 0.25 removed. It neither rewrites
+   nor scans Markdown. It exits with code 0 when it rewrote everything, 2 when something is only reported, and 1 when
+   it refused to run.
+5. Restore, build and commit: `dotnet tool restore`, `dotnet restore --force-evaluate` and `dotnet build`, then commit
+   the regenerated clients and the new lock files with the rewritten sources.
+
+Then take the steps that `migrate` leaves to you; its report ends with them too:
+
+- **Microsoft.Extensions.DependencyInjection.** The 0.24 template pins it at 10.0.14, and 0.25's packages need
+  10.0.15 or later, so the restore fails with `NU1605` until you raise the reference that the error names. `migrate`
+  doesn't change third-party versions.
+- **npm lock files.** After `migrate` changed `package.json`, install once without a frozen lock file (`npm install`,
+  `pnpm install` or `bun install`, not `npm ci`), so `package-lock.json`, `pnpm-lock.yaml` or `bun.lock` names the
+  renamed packages, and commit it.
+- **Templates and global tools.** `dotnet new uninstall Runic.Application.Templates`, then
+  `dotnet new install RunicArtifex.Application.Templates::0.25.0`; the short names are `rax-app` and `rax-view`, and
+  the creator is `dnx RunicArtifex.Create`. For a global tool, `dotnet tool uninstall --global dotnet-runic`, then
+  `dotnet tool install --global RunicArtifex.Tool`.
+- **What the report lists.** Rename what it found in scripts and CI (`dotnet runic` is now `dotnet rax`, `RUNIC_*`
+  variables are `RAX_*`, `dnx Runic.Create` is `dnx RunicArtifex.Create`, `dotnet new runic-app` is
+  `dotnet new rax-app`), and move CI caches whose keys name former paths or files. A `nuget.config` mapping for
+  `Runic.*`, and Dependabot or Renovate groups, need `RunicArtifex.*`.
+- **Variables outside the project.** 0.25 reads only the `RAX_*` spellings, and no build error reports a `RUNIC_*`
+  variable that a shell profile, the machine or a CI secret still sets. Set the new name. Five variables of
+  `dotnet runic dev` had no reader and are gone with no successor (the 0.25.0 notes list them).
+- **Nix.** `buildRunicApplication` is `buildRunicArtifexApplication`, the modules are
+  `nixosModules.rax-applications` and `homeManagerModules.rax-applications`, and their options are under
+  `programs.runic-artifex.applications`. Point the flake input at `github:Runic-Artifex/sdk/v0.25.0`
+  ([Nix](../nix/README.md)).
+- **Runic Artifex DevKit's settings** in VS Code and Visual Studio follow its release after 0.25.
+- **Your own names.** `migrate` changes only the names the packages declared: your own types, namespaces and
+  properties that start with `Runic` stay yours, and it reports a `Runic*` name it does not know.
+
+### What was renamed
+
+| 0.24 | 0.25 |
+| --- | --- |
+| Package IDs, namespaces and assemblies `Runic.*` (`Runic.Application.Views`, `Runic.Desktop`, …) | `RunicArtifex.*` (`RunicArtifex.Application.Views`, `RunicArtifex.Desktop`, …) |
+| The tool `dotnet-runic`, command `dotnet runic` | `RunicArtifex.Tool`, command `dotnet rax` from a tool manifest, `rax` installed globally |
+| `dnx Runic.Create`, templates `Runic.Application.Templates` with `runic-app` and `runic-view` | `dnx RunicArtifex.Create`, `RunicArtifex.Application.Templates` with `rax-app` and `rax-view` |
+| C# types and members with `Runic` (`IRunicView`, `RunicWindow<T>`, `RunicBlob`, `AddRunicViews()`) | `Rax` (`IRaxView`, `RaxWindow<T>`, `RaxBlob`, `AddRaxViews()`) |
+| Build properties, items and targets `Runic*` and `_Runic*` | `Rax*` and `_Rax*` (`RaxApplicationFrontendDirectory`) |
+| Diagnostic codes: `RUNICBRIDGE`, `RUNICDESK`, `RUNICPA`, `RUNICDBUS`, `RUNICNAV`, `RUNICEL`, `RUNICICON`, `RUNICWPF`, `RUNICPLAT`, `RUNICASSETS`, `RAPPDEV`, `RAPPPKG`, `RAPPSIZE`, `RAPPSUP`, `RAPPBUNDLE`, `RCREATE`, `RTKSIZE` | `RAXBRIDGE`, `RAXDESK`, `RAXPA`, `RAXDBUS`, `RAXNAV`, `RAXEL`, `RAXICON`, `RAXWPF`, `RAXPLAT`, `RAXASSETS`, `RAXDEV`, `RAXPKG`, `RAXSIZE`, `RAXSUP`, `RAXBUNDLE`, `RAXCREATE`, `RAXTKSIZE`, with the same numbers ([diagnostics](diagnostics.md)) |
+| `RUNICP` (Vite plugin), `RAPPCLI` (the tool), `RAS` (the asset packer), `RAV` (the administration verifier) | `RAXVITE`, `RAXTOOL`, `RAXAS`, `RAXVIEWS`, with the same numbers |
+| Environment variables `RUNIC_*` | `RAX_*` ([environment](environment.md)) |
+| Files and folders `.runic/`, `.runic-*`, `obj/runic/` | `.rax/`, `.rax-*`, `obj/rax/` |
+| npm `@runic-artifex/vite-plugin-runic` with `runic()` | `@runic-artifex/vite-plugin-rax` with `rax()`; the other npm packages keep their names |
+| TypeScript names with `runic` or `Runic` (`createRunicInstance`, `runicClientContracts`, `RunicBridgeClient`) | `rax` or `Rax` (`createRaxInstance`, `raxClientContracts`, `RaxBridgeClient`) |
+| The page's host bridge `__runicBridge`, host-service routes `runic.*`, routes `/_runic/…`, headers `X-Runic-*` | `__raxBridge`, `rax.*`, `/_rax/…`, `X-Rax-*` |
+| Views protocol 4, producer `Runic.Application.Views`, the interaction member `ownerEpoch` | Views protocol 5, producer `RunicArtifex.Application.Views`, `ownerSequence` ([Versions and compatibility](../specs/application/README.md#versions-and-compatibility)) |
+| JSON contracts `runic.*/n` (`runic.application.tool.doctor/1`, `runic.create/2`, …) | `rax.*/n` (`rax.application.tool.doctor/1`, …), with the same versions |
+| Linux entry markers `X-Runic-Registered`, `X-Runic-Application` | `X-Rax-Registered`, `X-Rax-Application` |
+| Nix `buildRunicApplication`, `nixosModules.runic-applications`, `programs.runic` | `buildRunicArtifexApplication`, `nixosModules.rax-applications`, `programs.runic-artifex` |
+
+Views protocol 5 is the protocol's one change: the producer's name, the `rax.` routes and `ownerSequence`. A client and a
+producer of different protocol versions don't connect, as before, so the page's npm packages and the host's NuGet
+packages move together. A test or tool that writes Views messages itself, such as a hand-written `hello`, sends
+`"protocol":5` and reads `ownerSequence`.
+
+### What keeps working through 1.0.x
+
+- **Old-name guards (D079.11).** A package of a former ID in the package graph is error
+  [`RAXBRIDGE085`](diagnostics.md#raxbridge085), and a former public build property or item that the project still
+  sets is [`RAXBRIDGE017`](diagnostics.md#raxbridge017). Each message names the replacement, and the package error
+  names `rax migrate`. The guards are reported through 1.0.x and removed in 2.0. Environment variables are not guarded
+  (see above).
+- **Desktop and autostart entries that 0.24 wrote on Linux (D098.1).** A 0.25 application writes the `X-Rax-*`
+  markers and still recognises an entry that a 0.24 application marked `X-Runic-Registered` or `X-Runic-Application`
+  as its own: registering or enabling again replaces it, and unregistering or disabling removes it
+  ([Login startup](../packages/dotnet/RunicArtifex.Platform.Linux.Portal/README.md#login-startup),
+  [Registration and D-Bus activation](../packages/dotnet/RunicArtifex.Platform.Linux.Portal/README.md#registration-and-d-bus-activation)).
+  The Windows open registration keeps its registry value's name.
+- **The rename window of the Views protocol.** Through 1.0.x a client treats `Runic.Application.Views` and
+  `RunicArtifex.Application.Views` as the same producer, both route prefixes `runic.` and `rax.` are reserved for
+  host services, a host serves the menu bar page under `runic.menu-bar` and `rax.menu-bar`, and it takes the shortcut
+  lease value `"runic"` as well as `"rax"` ([rename window](../specs/application/README.md#rename-window)). An
+  implementation in another language sends only the new names.
+- **Translations data (D096).** Contract fingerprints are the ones 0.16 computed, review files and XLIFF documents
+  from 0.16 import, and the language server answers DevKit 0.24 in its former names. The
+  [Translations 0.17.0 notes](https://github.com/Runic-Artifex/translations/blob/v0.17.0/eng/release/notes/0.17.0.md#data-from-016-keeps-working-d096)
+  list what library authors rebuild.
+- **Unaffected.** Secrets that the platform stores (the application names them), the spelling dictionaries' folder,
+  WebView2 profiles, the hidden `--output` alias and `dotnet rax support`, both kept until 2.0, and CS-WebUI's own
+  packages `CsWebUi` and `CsWebUi.Native`, which keep their names.
+
+### Mixed versions
+
+- **NuGet and npm packages of different releases.** Views protocol 5 is a strict match, so a page built with 0.24's npm
+  packages doesn't connect to a 0.25 host (`BridgeError` kind `failed` with one `protocol` diagnostic). Under
+  `dotnet rax dev` the development session's names differ too: the session header (`X-Rax-Dev-Session`), the
+  WebSocket subprotocol and the `__rax/state` route. `dotnet rax doctor` reports packages of different releases.
+  Move `@runic-artifex/vite-plugin-runic` to `@runic-artifex/vite-plugin-rax` 0.25.0 with the NuGet packages, which
+  `migrate` does.
+- **Old and new IDs in one graph.** A library that still references a `Runic.*` package brings it into the graph
+  beside the `RunicArtifex.*` ones, which is `RAXBRIDGE085`. Rebuild such a library against 0.25 and publish it
+  again; Runic Artifex packages reference each other at their exact release, as before.
+- **Translations and Command Line.** `RunicArtifex.Application.Views.Translations` 0.25.0 requires
+  `RunicArtifex.Translations` 0.17; the 0.16 packages of the `Runic.Translations*` IDs are a former family in the
+  graph. Command Line is a private dependency of the tools, so an application may use another Command Line version
+  itself.
+- **Runic Artifex DevKit 0.24** finds a 0.25 project's development session in either spelling. Its release after 0.25
+  knows the `rax` names throughout.

@@ -6,7 +6,7 @@
     <AssemblyName>rax-create</AssemblyName>
     <RootNamespace>RunicArtifex.Create</RootNamespace>
     <PackageId>RunicArtifex.Create</PackageId>
-    <Description>Guided creator for Runic applications. Run it with dnx RunicArtifex.Create.</Description>
+    <Description>Guided creator for Runic Artifex applications. Run it with dnx RunicArtifex.Create.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>rax-create</ToolCommandName>

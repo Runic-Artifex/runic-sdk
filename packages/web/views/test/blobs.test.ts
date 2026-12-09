@@ -63,7 +63,7 @@ test("upload rejects without a grant, over the limit, at capacity and when abort
 });
 
 test("without a host upload, upload POSTs the file with the connection's token and reports progress", async () => {
-  // A host bridge that grants uploads in its hello but sends none itself, as Runic Desktop and CS-WebUI.
+  // A host bridge that grants uploads in its hello but sends none itself, as Runic Artifex Desktop and CS-WebUI.
   const bridge: RaxBridgeClient = {
     isConnected: () => true,
     request: async text => {

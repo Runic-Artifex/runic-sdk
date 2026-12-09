@@ -13,7 +13,7 @@ namespace RunicArtifex.Application.Testing;
 /// </summary>
 /// <remarks>
 /// <para>
-/// The Window opens as on Runic Desktop: in a new scope of the application's services, with its parameter, its result,
+/// The Window opens as on Runic Artifex Desktop: in a new scope of the application's services, with its parameter, its result,
 /// its <see cref="IRaxWindowContext"/> and its close guard. <see cref="RequestUserCloseAsync"/> is the user's close
 /// button, which asks <see cref="RaxWindow{TViewModel}.CanCloseAsync"/> when the Window guards its close. Each Window
 /// has a <see cref="RaxTestWindowPresentation"/>, so <see cref="IRaxWindowService.ActivateAsync"/> and
@@ -21,7 +21,7 @@ namespace RunicArtifex.Application.Testing;
 /// </para>
 /// <para>
 /// An owned Window (<see cref="RaxWindowOptions.Owner"/>) closes when its owner closes, and a window-modal one
-/// sets <see cref="IsBlocked"/> on its owner while it is open, as on Runic Desktop.
+/// sets <see cref="IsBlocked"/> on its owner while it is open, as on Desktop.
 /// </para>
 /// </remarks>
 public sealed class RaxTestWindow : IAsyncDisposable
@@ -109,7 +109,7 @@ public sealed class RaxTestWindow : IAsyncDisposable
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The Windows it owns are asked first, innermost first, as Runic Desktop does: one that refuses keeps this Window
+    /// The Windows it owns are asked first, innermost first, as Desktop does: one that refuses keeps this Window
     /// open, and a window-modal one that agrees closes before this Window's own guard is asked. A request while another
     /// request or <see cref="IRaxWindow.RequestCloseAsync"/> is being decided waits for the same decision. A closed
     /// Window returns <see langword="true"/>. The Windows it owns close with it.
@@ -232,7 +232,7 @@ internal sealed class RaxTestWindowApplication(IServiceProvider services, RaxWin
     // The owned Windows that their owner hid with it, shown again with it.
     private readonly Dictionary<RaxTestWindow, List<RaxTestWindow>> _hiddenWithOwner = [];
 
-    // SetVisibleAsync of an owner: its owned Windows hide and show with it, as on Runic Desktop.
+    // SetVisibleAsync of an owner: its owned Windows hide and show with it, as on Desktop.
     internal void OwnerVisibilitySet(RaxTestWindow owner, bool visible)
     {
         List<RaxTestWindow> windows;
@@ -258,7 +258,7 @@ internal sealed class RaxTestWindowApplication(IServiceProvider services, RaxWin
         }
     }
 
-    // Closes the open Windows owner owns, without asking, as Runic Desktop does when an owner closes.
+    // Closes the open Windows owner owns, without asking, as Desktop does when an owner closes.
     internal async Task CloseOwnedAsync(IRaxWindow owner)
     {
         RaxTestWindow[] owned;
@@ -321,7 +321,7 @@ internal sealed class RaxTestWindowApplication(IServiceProvider services, RaxWin
                     TimeProvider = _time,
                     CreateId = options.CreateId ?? (() => Interlocked.Increment(ref _nextId).ToString(CultureInfo.InvariantCulture)),
                     IncludeFailureDetail = opening.Options.IncludeFailureDetail ?? options.IncludeFailureDetail,
-                    // As Runic Desktop and CS-WebUI: the Window scope's RaxValidationOptions (TextFor,
+                    // As Desktop and CS-WebUI: the Window scope's RaxValidationOptions (TextFor,
                     // configureFieldErrorText's reasons) unless the test host's options name others.
                     Validation = options.Validation ?? provider.GetService<RaxValidationOptions>(),
                     FlowCultureFromLocale = opening.Options.FlowCultureFromLocale ?? options.FlowCultureFromLocale,
@@ -427,7 +427,7 @@ internal sealed class TestBridgeWindow<TViewModel>(RaxTestWindowApplication appl
         }
     }
 
-    // As Runic Desktop's embedded window: the guard decides, then the window closes; an application close meanwhile ends
+    // As Desktop's embedded window: the guard decides, then the window closes; an application close meanwhile ends
     // the decision.
     // With a close drain, the decision returns once the guards agreed and the window stays open while it drains; a request
     // meanwhile, such as the user's second close, is ignored.
@@ -444,7 +444,7 @@ internal sealed class TestBridgeWindow<TViewModel>(RaxTestWindowApplication appl
         return true;
     }
 
-    // The closing phase of a decided close with a drain (Runic Desktop's, sdk#900): the Window leaves the open Windows,
+    // The closing phase of a decided close with a drain (Desktop's, sdk#900): the Window leaves the open Windows,
     // admission stops, the page gets closing with draining: true and stays attached, and the window closes when its work
     // has ended or the drain's timeout passed.
     // The drain starts before the decision returns, so its timeout runs from then on the Window's clock.
@@ -462,7 +462,7 @@ internal sealed class TestBridgeWindow<TViewModel>(RaxTestWindowApplication appl
         start.RunSynchronously(TaskScheduler.Default);
     }
 
-    // As Runic Desktop's owner close: the owned Windows first, innermost first; a window-modal one that agrees closes
+    // As Desktop's owner close: the owned Windows first, innermost first; a window-modal one that agrees closes
     // before this Window's own guard is asked, so that guard never asks behind it.
     public async Task<bool> AskToCloseAsync(CancellationToken cancellationToken)
     {
@@ -533,7 +533,7 @@ internal sealed class TestBridgeWindow<TViewModel>(RaxTestWindowApplication appl
     {
         if (Interlocked.Exchange(ref _disposed, 1) != 0) return;
         var closed = await CloseAsync(TimeSpan.Zero).ConfigureAwait(false);
-        // Durable work is never asked to cancel, so the Window's scope stays until it ended, as on Runic Desktop.
+        // Durable work is never asked to cancel, so the Window's scope stays until it ended, as on Desktop.
         if (closed.RemainingDurableWork > 0) await closed.Completion.ConfigureAwait(false);
         try { host.Dispose(); }
         finally { await opening.Scope.DisposeAsync().ConfigureAwait(false); }

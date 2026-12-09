@@ -1,12 +1,12 @@
 # RunicArtifex.Platform.Administration.Windows
 
 Host-independent Windows administration for .NET 10. Construct a capability client
-directly; no Runic Desktop, Application host, UI framework, dependency injection,
+directly; no Runic Artifex Desktop, Application host, UI framework, dependency injection,
 automatic elevation or helper process is required.
 
 ## Support
 
-The package is supported and follows the Runic compatibility rules
+The package is supported and follows the Runic Artifex compatibility rules
 ([support policy](https://github.com/Runic-Artifex/sdk/blob/main/eng/release/README.md)).
 Its behaviour is accepted on disposable fixtures: local writes and denied
 writes on Windows 11 x64, and LDAP/AD, DNS and Group Policy against a Windows

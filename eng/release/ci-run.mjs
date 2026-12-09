@@ -65,7 +65,7 @@ export async function selectCiRun(runs, {repository, sha}, jobsOf, onMain = asyn
 }
 
 // The marker artifact of a CI run built against the train feed (eng/ci/train-feed.mjs). That run used unpublished
-// Runic Command Line or Runic Translations candidates, which are not the packages nuget.org serves, and restored
+// Runic Artifex Command Line or Runic Artifex Translations candidates, which are not the packages nuget.org serves, and restored
 // without its lock files: it is never published.
 export const TRAIN_FEED_ARTIFACT = 'train-feed';
 

@@ -7,7 +7,7 @@ using RunicArtifex.Desktop.Internal;
 
 namespace RunicArtifex.Desktop.Tests;
 
-// The profiles Runic generates when the application names none: only this user can open them (on Windows through an
+// The profiles Runic Artifex generates when the application names none: only this user can open them (on Windows through an
 // explicit ACL), and a later run sweeps the ones a crash left, never one a run holds.
 public sealed class GeneratedProfileFoldersTests
 {

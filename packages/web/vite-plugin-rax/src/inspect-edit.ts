@@ -1,5 +1,5 @@
-// Runic Inspect's translation editor (#957): the state of the "Edit" panel of a message, without the DOM. It reads the
-// message from Runic Translations' in-page editing API (`GET /__rax-translations/message`, vite-plugin-rax-translations
+// Runic Artifex Inspect's translation editor (#957): the state of the "Edit" panel of a message, without the DOM. It reads the
+// message from Runic Artifex Translations' in-page editing API (`GET /__rax-translations/message`, vite-plugin-rax-translations
 // 0.12 under `vite dev`), keeps an edited text per locale, and writes one locale with the file hash it read (`POST`). The
 // API answers 422 with diagnostics when the text does not compile, 409 with the current message when the file changed
 // since the read, and 403 when this client is not allowed. The page then updates in place through the Translations

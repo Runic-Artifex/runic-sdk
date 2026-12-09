@@ -245,7 +245,7 @@ internal sealed class FileDialogOptionsTests
         }
     }
 
-    // A directory picker that implements the request overloads, as Runic's own pickers do.
+    // A directory picker that implements the request overloads, as Runic Artifex's own pickers do.
     private sealed class TitledDirectoryPicker : INativeFilePicker, INativeDirectoryPicker
     {
         internal NativeFileDialogRequest? Request;

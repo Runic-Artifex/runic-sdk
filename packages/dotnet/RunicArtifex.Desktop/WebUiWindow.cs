@@ -12,7 +12,7 @@ using Microsoft.Extensions.Logging;
 
 namespace RunicArtifex.Desktop;
 
-/// <summary>Owns one Runic Desktop server and its browser connections.</summary>
+/// <summary>Owns one Runic Artifex Desktop server and its browser connections.</summary>
 internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
 {
     private const string BridgePath = "/webui.js";
@@ -80,8 +80,8 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
     private readonly string _sessionCredential;
     private string? _frameAncestorsPolicy;
     private Process? _browserProcess;
-    // The browser process Runic started when it exited before its first request (#1097): a browser that restarts
-    // itself, such as Edge leaving a compatibility layer or elevation, hands its window off to a new copy that Runic
+    // The browser process Runic Artifex started when it exited before its first request (#1097): a browser that restarts
+    // itself, such as Edge leaving a compatibility layer or elevation, hands its window off to a new copy that Runic Artifex
     // did not start. The presentation then lives on its connection, not on a process (MonitorHandedOffBrowserAsync).
     private Process? _handedOffProcess;
     private Task _browserOutputClosed = Task.CompletedTask;
@@ -1830,7 +1830,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
 
     private void RecordMenuBarPlacement(IWebUiEmbeddedHost host) => Volatile.Write(ref _loggedPlacement, (int)host.MenuBarPlacement);
 
-    // macOS document conventions on Runic's own window; nothing for another presentation.
+    // macOS document conventions on Runic Artifex's own window; nothing for another presentation.
     internal ValueTask SetRepresentedFileAsync(string? path, CancellationToken cancellationToken) =>
         Volatile.Read(ref _embeddedHost) is MacOsWkWebViewHost { IsOpen: true } host ? host.SetRepresentedFileAsync(path, cancellationToken) : ValueTask.CompletedTask;
 
@@ -2581,7 +2581,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         }
     }
 
-    // The browser presentation ended: a process Runic started exited, or a handed-off window's page went away.
+    // The browser presentation ended: a process Runic Artifex started exited, or a handed-off window's page went away.
     private Task CloseBrowserPresentationAsync() =>
         _runtimeOptions is null ? CloseCoreAsync(CancellationToken.None) : StopBrowserAsync();
 
@@ -2592,7 +2592,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         && ReferenceEquals(Volatile.Read(ref _browserProcess), process);
 
     // A browser can restart itself at launch: Edge does when its environment carries a compatibility layer, and to
-    // shed elevation (#1097). The process Runic started then exits before the new copy requests the launch address.
+    // shed elevation (#1097). The process Runic Artifex started then exits before the new copy requests the launch address.
     // While the window waits for its connection and nothing has requested the page, that exit is a hand-off, not a
     // close: the launch code stays pending, still single-use, and the connection deadline that already bounds it
     // decides (WaitForConnectionAsync). Elevation is not kept with --do-not-de-elevate, which would leave the browser
@@ -2635,7 +2635,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
 
     private static readonly TimeSpan HandOffPollInterval = TimeSpan.FromMilliseconds(250);
 
-    // No process of Runic's own shows a handed-off window, so its close is its page's: once the window connected and
+    // No process of Runic Artifex's own shows a handed-off window, so its close is its page's: once the window connected and
     // then had no authenticated page for HandOffReconnectGrace, the presentation closes as if the browser exited.
     // Before it connects, the connection deadline ends the wait instead.
     private async Task MonitorHandedOffBrowserAsync(Process process)
@@ -2753,7 +2753,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
             catch (InvalidOperationException)
             {
             }
-            // The copy a browser handed off to can hold the pipes it inherited for as long as it runs; Runic cannot stop
+            // The copy a browser handed off to can hold the pipes it inherited for as long as it runs; Runic Artifex cannot stop
             // it, and the profile's deletion is retried below.
             catch (TimeoutException) when (handedOff)
             {
@@ -3202,7 +3202,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         var handedOff = IsHandedOff(browserProcess);
         if (handedOff)
         {
-            // The process Runic started exited before any request (TryAcceptHandOff); a browser that failed to start
+            // The process Runic Artifex started exited before any request (TryAcceptHandOff); a browser that failed to start
             // looks the same, so the exit code is reported.
             subject = "The browser handed off to another process and no window connected";
             process = $"; the browser process Runic started exited{DescribeExitCode(browserProcess!)} before its first request, as a browser that restarts itself does";
@@ -4191,7 +4191,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
     }
 
     // rax-host/1 hosted mode: a host application's window loads this surface through a one-time launch code, as a
-    // browser Runic launched does (BrowserLaunchBinding), so its page is admitted through the client cookie and the
+    // browser Runic Artifex launched does (BrowserLaunchBinding), so its page is admitted through the client cookie and the
     // surface's credential never leaves this process. A new launch replaces an earlier code. connection completes after
     // the page's Connected event, as a shown window's does (#1383); a launch conflict faults it, and a wait that nothing
     // awaits, as a region window's, is observed.

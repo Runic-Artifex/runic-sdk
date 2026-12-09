@@ -1,4 +1,4 @@
-// Runic instances: two guests in one document, each a component that provides its own instance, connect the same route
+// Runic Artifex instances: two guests in one document, each a component that provides its own instance, connect the same route
 // to their own Bridges and show their own state, connection state, translated text and window locale.
 import "@angular/compiler";
 import { Component, createEnvironmentInjector, EnvironmentInjector, runInInjectionContext, type Type } from "@angular/core";

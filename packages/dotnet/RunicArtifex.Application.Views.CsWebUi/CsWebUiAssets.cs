@@ -59,7 +59,7 @@ internal static class CsWebUiAssets
         WebUiFileHandlerResult.FromResponse(Encoding.ASCII.GetBytes(string.Create(CultureInfo.InvariantCulture,
             $"HTTP/1.1 {code} {reason}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")));
 
-    // Web build output is UTF-8; the same rule as the Desktop and ASP.NET Core adapters of Runic Assets.
+    // Web build output is UTF-8; the same rule as the Desktop and ASP.NET Core adapters of Runic Artifex Assets.
     private static string WithUtf8Charset(string mediaType) =>
         mediaType.StartsWith("text/", StringComparison.OrdinalIgnoreCase)
             && !mediaType.Contains("charset=", StringComparison.OrdinalIgnoreCase)

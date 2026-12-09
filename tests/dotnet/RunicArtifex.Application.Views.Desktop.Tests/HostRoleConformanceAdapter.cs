@@ -9,7 +9,7 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Application.Views.Desktop.Tests;
 
-// The .NET host of the Runic host protocol for the conformance driver (eng/conformance/PROTOCOL.md, "Host protocol";
+// The .NET host of the Runic Artifex host protocol for the conformance driver (eng/conformance/PROTOCOL.md, "Host protocol";
 // the host.host.* ops of HostConformanceAdapter). The driver plays the guest: it reads the offer, writes the launch
 // lines and owns the channel. This adapter starts IRaxHostedApplications on a headless Desktop host (HostFixture),
 // with this suite's executable as the relay guest (HostedGuestProgram.RunPuppet), which connects to the driver's relay

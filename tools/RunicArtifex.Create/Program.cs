@@ -35,7 +35,7 @@ internal static class Program
         return CreateApp(new SpectreCommandConsole(), Environment.GetEnvironmentVariable).RunAsync(arguments);
     }
 
-    // Command Line's default exit codes are those of every Runic tool: 0, 1, 2, 3 and 130.
+    // Command Line's default exit codes are those of every Runic Artifex tool: 0, 1, 2, 3 and 130.
     internal static CommandApp CreateApp(ICommandConsole console, Func<string, string?> getEnvironmentVariable)
     {
         TemplateOptionModel model = TemplateOptionModel.Load();

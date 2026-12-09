@@ -1,13 +1,13 @@
-# Runic Application Views protocol
+# Runic Artifex Application Views protocol
 
-This is the Runic Application Views protocol, version 5, between a **producer** (the backend that owns a window's
+This is the Runic Artifex Application Views protocol, version 5, between a **producer** (the backend that owns a window's
 Views and their state) and a **client** (the page runtime that shows them). It is a message protocol: the client
 sends requests and receives one reply per request, and the producer pushes messages to the client.
 
-Runic ships and supports one producer, the generated .NET bridges of `RunicArtifex.Application.Views`, and one client,
+Runic Artifex ships and supports one producer, the generated .NET bridges of `RunicArtifex.Application.Views`, and one client,
 `@runic-artifex/views` with the generated TypeScript clients. The protocol is specified so that other implementations
 are possible, in any language; this document does not claim that any exist. The specification is normative, and the
-[conformance corpus](conformance/README.md) lets an implementation check itself. How Runic's implementations map the
+[conformance corpus](conformance/README.md) lets an implementation check itself. How Runic Artifex's implementations map the
 protocol to .NET and TypeScript is in the [language mappings](language-mappings.md).
 
 | Document | Content |
@@ -21,7 +21,7 @@ protocol to .NET and TypeScript is in the [language mappings](language-mappings.
 | [collection-deltas.md](collection-deltas.md) | Protocol 3's collection delta frames, kept with their fixtures while the .NET state tracker's tests read them |
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. The independent MessageFormat 2 specification is
-maintained by [Runic Translations](https://github.com/Runic-Artifex/translations).
+maintained by [Runic Artifex Translations](https://github.com/Runic-Artifex/translations).
 
 ## Conventions
 
@@ -151,9 +151,9 @@ state through these keys.
 | `rax.views.instance` | A `RaxInstance` | A non-enumerable property: the instance's slots, so a copy that did not create the instance finds them. Since 0.18. |
 | `rax.views.client-languages` | `globalThis` | `false` while `configureClientLanguages({ send: false })` is in effect. Since 0.18. |
 
-#### Runic instances
+#### Runic Artifex instances
 
-Since 0.18 the page runtime belongs to a **Runic instance**, so that several Runic guests, or a guest inside a host page,
+Since 0.18 the page runtime belongs to a **Runic Artifex instance**, so that several Runic Artifex guests, or a guest inside a host page,
 can share one document.
 
 - The **page instance** is the document's own. Its slots are `globalThis`: its Bridge is `__raxBridge`, which the served
@@ -190,7 +190,7 @@ The first request on each connection is `hello`:
 
 ```json
 {"kind":"hello","protocol":5,"session":"6f1c2a9e-0d4b-4c51-9a83-5d2f7e1b0c44","client":{"name":"@runic-artifex/views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
-{"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
+{"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.25.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
 ```
 
 | Member | Contract |
@@ -198,7 +198,7 @@ The first request on each connection is `hello`:
 | `protocol` | The protocol version the sender implements: `5`. |
 | `session` | An identifier the client chooses for this connection. A client MUST send a new session for each connection. |
 | `client`, `implementation` | `{name, version}`: the name of the client or producer implementation (1 to 128 characters) and its version (1 to 64 characters, SemVer without build metadata recommended). They are informational. |
-| `release` | Optional, in a reply: the Runic release the producer belongs to, the version of the release train whose packages it ships with, such as `0.24.0` (1 to 64 characters, SemVer without build metadata). A Runic producer in any language sends it; another producer omits it. Since 0.24. |
+| `release` | Optional, in a reply: the Runic Artifex release the producer belongs to, the version of the release train whose packages it ships with, such as `0.24.0` (1 to 64 characters, SemVer without build metadata). A Runic Artifex producer in any language sends it; another producer omits it. Since 0.24. |
 | `features` | Optional: the [features](#features) the sender implements, in the request and in a successful reply. Absent means none. |
 | `languages` | Optional, in the request, with [`client-languages/1`](#client-languages): the page's preferred languages. |
 
@@ -241,18 +241,18 @@ Client rules:
   `failed` error whose message names both versions and the fix (use the producer and client of one release, rebuild so
   the generated clients are regenerated, and reload). It reports this with one diagnostic with code `protocol`, once per
   page, and with no other diagnostic, and sends no request after the reply.
-- A client of a Runic release MAY compare the reply's `release` with its own release. Without `release`, it MAY
+- A client of a Runic Artifex release MAY compare the reply's `release` with its own release. Without `release`, it MAY
   compare `implementation.version` when `implementation.name` names the producer it is released with.
   `@runic-artifex/views` reports a diagnostic with code `version` once per page, and keeps working, when the reply's
   `release` differs from its own release, whatever `implementation.name` is, or when the reply has no `release`,
-  `implementation.name` is one of the names of Runic's producer (`Runic.Application.Views`, and during the <!-- rax-rename: keep -->
+  `implementation.name` is one of the names of Runic Artifex's producer (`Runic.Application.Views`, and during the <!-- rax-rename: keep -->
   [rename window](#rename-window) `RunicArtifex.Application.Views`) and the version differs from its own. It reports no
   version diagnostic for other producers. A client reads a reply whose `release` is present but not a string as an
   invalid response.
 
 ### Rename window
 
-0.25 renames Runic's names on the wire (D079.27, D079.21): the producer `Runic.Application.Views` becomes <!-- rax-rename: keep -->
+0.25 renames Runic Artifex's names on the wire (D079.27, D079.21): the producer `Runic.Application.Views` becomes <!-- rax-rename: keep -->
 `RunicArtifex.Application.Views`, and the reserved route prefix `runic.` becomes `rax.`, so the menu bar's route <!-- rax-rename: keep -->
 `runic.menu-bar` becomes `rax.menu-bar`. [Feature names](#features) carry no prefix and keep their names. From 0.24 <!-- rax-rename: keep -->
 through the last 1.0.x release, the **rename window**, every implementation accepts both spellings, so that a client
@@ -260,21 +260,21 @@ and a producer on either side of the rename agree on these names:
 
 | Today's name (sent through 0.24) | Renamed (sent from 0.25) | Where it is matched |
 | --- | --- | --- |
-| `Runic.Application.Views` | `RunicArtifex.Application.Views` | `implementation.name` in the `hello` reply: a client treats both as Runic's producer ([client rules](#handshake)) <!-- rax-rename: keep --> |
+| `Runic.Application.Views` | `RunicArtifex.Application.Views` | `implementation.name` in the `hello` reply: a client treats both as Runic Artifex's producer ([client rules](#handshake)) <!-- rax-rename: keep --> |
 | route prefix `runic.` | route prefix `rax.` | [route names](#routes-and-members): both prefixes are reserved for host services <!-- rax-rename: keep --> |
 | `runic.menu-bar` | `rax.menu-bar` | the [menu bar page protocol](../desktop/menu-bar-page.md)'s route <!-- rax-rename: keep --> |
 | `"shortcuts": "runic"` | `"shortcuts": "rax"` | the value of `menu-bar-shortcuts` that returns the menu bar's [shortcut lease](../desktop/menu-bar-page.md#shortcut-lease) <!-- rax-rename: keep --> |
 
 The lease value joined the window in 0.25: a 0.24 host accepts only `"runic"`, so pages keep sending `"runic"` through 1.0.x. <!-- rax-rename: keep -->
 
-- **Sending.** An implementation sends one spelling: today's through 0.24, the renamed one from 0.25 on. An
+- **Sending.** An implementation sends one spelling: the former one through 0.24, the renamed one from 0.25 on. An
   implementation first released after the rename, such as one in another language, sends the renamed one.
 - **Receiving.** Through 1.0.x an implementation accepts both spellings and treats them as one name. A producer serves
   a reserved route under both names, with the same handler and state, and answers and pushes under the name the
   connection used: a watch of `rax.menu-bar` is pushed with `"route":"rax.menu-bar"`.
-- **Ends.** The window ends with 2.0, together with the old-name build guards of D079.11. From then on, today's
-  spellings are ordinary names: a producer named `RunicArtifex.Application.Views` is another producer, and a route that starts
-  with `rax.` is not a route.
+- **Ends.** The window ends with 2.0, together with the old-name build guards of D079.11. From then on, the former
+  spellings are ordinary names: a producer named `Runic.Application.Views` is another producer, and a route that starts <!-- rax-rename: keep -->
+  with `runic.` is not a route. <!-- rax-rename: keep -->
 - The window does not change any other rule: a client refuses a producer of another protocol version
   ([client rules](#handshake)) whatever its names. The page globals (`__raxBridge`, the
   [shared keys](#shared-globals) `rax.views.*`) are not matched between a client and a producer and are not part of
@@ -357,7 +357,7 @@ including a `receive` that would drain that connection's mailbox.
   and replaces nothing. A valid one closes the connection as if the transport had reported it closed (its
   presentations, operation watches, pending interactions and mailbox are released) and is handled on a new connection
   with a new identity. The transport's next report that the key closed is the old connection's, and the producer
-  ignores it. A transport whose keys never repeat, such as Runic Desktop's, gives every new page a new key, so there a
+  ignores it. A transport whose keys never repeat, such as Runic Artifex Desktop's, gives every new page a new key, so there a
   second `hello` is `invalid-request` and nothing is replaced.
 - **Without the feature** nothing changes: a second `hello` is `invalid-request`, and a request acts for the
   connection whatever it names. A page and a producer of 0.15 keep that behaviour, so on CS-WebUI a new page can still
@@ -867,7 +867,7 @@ progress, such as an asynchronous rule that asks a server whether a name is take
 ### `text`
 
 With the feature `translation-text/1`, an error may have a member `text`: its message as a
-[text reference](values.md#text-reference) of Runic Translations, which the page shows in the window's language
+[text reference](values.md#text-reference) of Translations, which the page shows in the window's language
 ([translated text](#translated-text)). `message` stays the error's text and is the fallback where the page cannot
 translate the reference.
 
@@ -1380,7 +1380,7 @@ menu opens.
 ## Translated text
 
 Text that the application produces, such as a status line or a validation message, can be a
-[text reference](values.md#text-reference) of Runic Translations instead of a formatted sentence: a member, field,
+[text reference](values.md#text-reference) of Translations instead of a formatted sentence: a member, field,
 command result or other value of the type `text-reference`, and the [`text`](#text) of a validation error. The page
 formats each reference in the window's language with the Translations runtime of the page. When the language changes,
 the page formats the references it has again; no message crosses the wire per string.
@@ -1652,7 +1652,7 @@ region**, which the application chooses. A route path is a string of segments se
 `navigationPath` and `navigation-path` only to connections that use the feature.
 
 A producer may withhold the feature from a connection whose page keeps an address of its own: its `hello` reply then
-does not list `navigation-path/1`, so the page neither follows nor drives the window's route path. Runic Desktop
+does not list `navigation-path/1`, so the page neither follows nor drives the window's route path. Desktop
 withholds it from a window's **side panel** connection, a second page of the window's surface beside its page that
 connects to the same window; every other feature is granted to it as to the page.
 
@@ -1702,7 +1702,7 @@ replaces the current one otherwise, and on `replace` it replaces the current ent
   an entry it wrote, or reconnects, shows the window's path instead.
 - A client that uses the feature may also map the mouse's Back button and keyboard shortcuts for Back to
   `action: "back"`; while it keeps its history in step, it goes back in its history instead, so a Back runs once.
-- How a route path appears in the URL is the client's choice; the Runic client uses the fragment, `#/customers/42`,
+- How a route path appears in the URL is the client's choice; the Runic Artifex client uses the fragment, `#/customers/42`,
   and keeps each entry's index and path in `history.state`.
 
 ## Operations
@@ -1716,7 +1716,7 @@ find again, for example after a reload.
 - `contract` is `{view}:{fingerprint}`. `view` is a stable name of the View that the producer chooses. `fingerprint` is
   an opaque string of 1 to 128 characters from U+0021 to U+007E without `:`. Two builds whose generated client and
   producer differ in anything visible on the wire (members, value types, commands, inputs, results, failures, keys,
-  collection and text fields, content slots) MUST have different fingerprints. A producer MAY cover more. The Runic
+  collection and text fields, content slots) MUST have different fingerprints. A producer MAY cover more. The Runic Artifex
   producers use the View fingerprint of the contract IR, `rax.views.fingerprint/1`
   ([contract IR, Fingerprint](contract-ir.md#fingerprint)), a hash of the View's own contract, from which they also
   derive the contracts of its interactions and view requests.
@@ -2039,10 +2039,10 @@ reconnect, it registers them again once the new `open` succeeded.
 ## Hosted regions
 
 With the feature `hosted-regions/1`, a host page declares **hosted regions**, places in its own document where the host
-application can show a guest application's Window ([regions](../desktop/host-protocol.md#regions-region1) of the Runic
+application can show a guest application's Window ([regions](../desktop/host-protocol.md#regions-region1) of the Runic Artifex
 host protocol), and reports each region's size, visibility and focus to its own producer. The producer tells the page
 what to show in each. The page never talks to the guest: the guest's page loads in the region's frame and connects to
-the guest's own backend. Runic's client is the `<rax-hosted-region>` element of `@runic-artifex/views`.
+the guest's own backend. Runic Artifex's client is the `<rax-hosted-region>` element of `@runic-artifex/views`.
 
 ```json
 {"kind":"hosted-region-declare","name":"check","sizing":"fill"}
@@ -2114,7 +2114,7 @@ Pushes (producer → the connection that declared the region):
   clears it for `null`, also when `hosted-region-content` has no `colorScheme`; an update without the member leaves it.
   A value the client does not know reads as `null`. The engine's rendering at the region's boundary follows it, such
   as the frame's backdrop and scrollbars and a component's form controls; whether the frame's `prefers-color-scheme`
-  follows it depends on the engine, and is best effort until it is recorded for every engine Runic supports. The guest's
+  follows it depends on the engine, and is best effort until it is recorded for every engine Runic Artifex supports. The guest's
   page reads the scheme from its own [appearance](#appearance). The page never receives the rest of the override.
 - **Focus.** On `hosted-region-focus`, the client focuses the frame (`iframe.focus()`) only while the page holds no
   focus: its `document.activeElement` is none, its body or the region; otherwise it does nothing, and the focus stays where
@@ -2177,7 +2177,7 @@ The region's states, and who decides each change:
   passes on to the page's own content. The client removes the frame. A connection that does not use the feature receives
   `reason: "detached"` instead, and no `failure`.
 - **Retry.** The page asks for a failed region again with `hosted-region-retry`; it never names an address. The host
-  application decides: Runic's host loads the region again only when it failed, at most 3 times a minute, with a new
+  application decides: Runic Artifex's host loads the region again only when it failed, at most 3 times a minute, with a new
   frame launch address that the guest gives under the same checks as any attach, and ignores other requests. The page
   sees the outcome as the next `hosted-region-content`. The host application can also load a region again by itself
   (in .NET, `RaxHostedRegion.RetryAsync`).
@@ -2352,7 +2352,7 @@ names another site. Beyond that:
 
 | Host | Blob URLs | Uploads |
 | --- | --- | --- |
-| Runic Desktop and WPF | served below the window's surface (`{surface}/_rax/blobs/{token}`, same origin as the page); only to the browser client that holds the window's client cookie, and in an installed browser only to the client bound to its launch code | `{surface}/_rax/upload`; also only from that client |
+| Desktop and WPF | served below the window's surface (`{surface}/_rax/blobs/{token}`, same origin as the page); only to the browser client that holds the window's client cookie, and in an installed browser only to the client bound to its launch code | `{surface}/_rax/upload`; also only from that client |
 | CS-WebUI | a loopback listener of the window (`http://localhost:{port}/_rax/blobs/{token}`), another origin than WebUI's page, which it grants with CORS; it holds both loopback addresses that `localhost` names on its port (`::1` and `127.0.0.1`), so no other process can listen on either and receive a blob load, an upload or its token; it serves loopback peers only and cannot see WebUI's clients, so a URL is bound to the window, not to a connection or browser | the listener's `/_rax/upload`, with CORS for the page's origin only |
 | Tests (`RunicArtifex.Application.Testing`) | served in memory below `http://rax.test/` | simulated with `UploadAsync` |
 

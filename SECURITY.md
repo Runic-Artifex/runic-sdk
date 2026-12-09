@@ -8,7 +8,7 @@ Report vulnerabilities privately through
 request or discussion for an unfixed vulnerability.
 
 Include the affected package and version, the operating system and host
-(Runic Desktop, CsWebUi or browser), reproduction steps, and the impact you
+(Runic Artifex Desktop, CsWebUi or browser), reproduction steps, and the impact you
 observed. We acknowledge reports as soon as we can, keep you informed while we
 investigate, and credit you in the advisory unless you prefer otherwise.
 
@@ -23,7 +23,7 @@ applies.
 
 ## Building secure applications
 
-The [security guide](docs/security.md) explains what Runic protects by default,
+The [security guide](docs/security.md) explains what Runic Artifex protects by default,
 which options relax it, and what an application must check itself: Bridge input,
 embedded windows and installed browsers, surface admission, framing and
 Content-Security-Policy, permissions, CS-WebUI windows and packed assets.
@@ -32,11 +32,11 @@ Content-Security-Policy, permissions, CS-WebUI windows and packed assets.
 
 This repository covers the `RunicArtifex.*` NuGet packages, the `@runic-artifex/*` npm
 packages, the `dotnet rax` tool and the project templates published from it.
-Report issues in Runic CommandLine, Runic Translations or the website to their
+Report issues in Runic Artifex Command Line, Runic Artifex Translations or the website to their
 own repositories:
-[rax-cli-sdk](https://github.com/Runic-Artifex/command-line/security),
-[rax-translations-sdk](https://github.com/Runic-Artifex/translations/security) and
-[rax-site](https://github.com/Runic-Artifex/site/security).
+[command-line](https://github.com/Runic-Artifex/command-line/security),
+[translations](https://github.com/Runic-Artifex/translations/security) and
+[site](https://github.com/Runic-Artifex/site/security).
 
 ## Verifying releases
 

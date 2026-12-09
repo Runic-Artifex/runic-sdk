@@ -121,7 +121,7 @@ internal sealed partial class LinuxWebKitGtkHost : IWebUiEmbeddedHost
         }
     }
 
-    // DesktopWindow.SetLayoutDirectionAsync: the window, the view and Runic's widgets, as the window's creation sets them
+    // DesktopWindow.SetLayoutDirectionAsync: the window, the view and Runic Artifex's widgets, as the window's creation sets them
     // (GTK widgets do not take their parent's direction); the bar is built again in the new direction.
     public ValueTask SetLayoutDirectionAsync(RunicArtifex.Platform.DesktopLayoutDirection layoutDirection, CancellationToken cancellationToken = default)
         => InvokeWindowAsync(() =>

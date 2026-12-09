@@ -132,7 +132,7 @@ public static class ReactiveNavigationSelectionExtensions
     /// <summary>
     /// Creates a command that selects the region at the command's parameter, an index in
     /// <see cref="NavigationSelection.Regions"/>, through <see cref="NavigationSelection.SelectAsync"/>, and outputs the
-    /// <see cref="NavigationResult{TContent}.Outcome"/>, a <see cref="NavigationOutcome"/> that a Runic View can receive. A
+    /// <see cref="NavigationResult{TContent}.Outcome"/>, a <see cref="NavigationOutcome"/> that a Runic Artifex View can receive. A
     /// veto keeps the selected region and is the output <see cref="NavigationOutcomeKind.Rejected"/>. For a selection that
     /// admits requests with <see cref="NavigationAdmission.RejectWhileBusy"/>, it can't execute while
     /// <see cref="NavigationSelection.IsBusy"/> is <see langword="true"/>; otherwise a later execution supersedes an earlier

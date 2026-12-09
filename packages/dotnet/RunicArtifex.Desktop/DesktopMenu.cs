@@ -4,10 +4,10 @@ namespace RunicArtifex.Desktop;
 
 /// <summary>Runs the commands of menu items for a window or for the application.</summary>
 /// <remarks>
-/// Runic Desktop calls both members on the platform's UI thread, while it shows a menu or matches a shortcut: keep
+/// Runic Artifex Desktop calls both members on the platform's UI thread, while it shows a menu or matches a shortcut: keep
 /// <see cref="CanExecute"/> cheap, for example by answering from state the command updates, and let
 /// <see cref="Execute"/> hand the work to the application's own thread. An item whose
-/// <see cref="DesktopMenuItem.IsEnabled"/> is <see langword="false"/> is disabled without asking. Runic Windows get one for
+/// <see cref="DesktopMenuItem.IsEnabled"/> is <see langword="false"/> is disabled without asking. Runic Artifex Windows get one for
 /// their root ViewModel through <c>IRaxMenuCommandSource</c>.
 /// </remarks>
 public interface IDesktopMenuCommandTarget
@@ -27,7 +27,7 @@ public interface IDesktopMenuCommandTarget
     /// as the default returns, when it has no answer.
     /// </returns>
     /// <remarks>
-    /// Runic Desktop asks it only for items declared with a non-null <see cref="DesktopMenuItem.IsChecked"/>, on the
+    /// Desktop asks it only for items declared with a non-null <see cref="DesktopMenuItem.IsChecked"/>, on the
     /// platform's UI thread, where it asks <see cref="CanExecute"/>: as a menu opens natively, and when the state of an
     /// in-page menu bar is built. Answer from state the command updates. The window's target is asked first and the
     /// application's next; the first non-null answer, also one equal to the declaration, decides, and without one the

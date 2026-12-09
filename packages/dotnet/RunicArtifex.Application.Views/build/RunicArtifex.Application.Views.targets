@@ -2,9 +2,9 @@
   <!-- This file is imported from source during development and from
        buildTransitive when consumed as a package. -->
 
-  <!-- D070, SDK-1: every project of a Runic application (the window project, which references a Views host, and the
-       libraries and tests that reference Runic Views) declares the RaxApplication project capability. Visual Studio
-       reads it as SolutionHasProjectCapability:RaxApplication to load Runic DevKit only in solutions with one. -->
+  <!-- D070, SDK-1: every project of a Runic Artifex application (the window project, which references a Views host, and the
+       libraries and tests that reference Runic Artifex Views) declares the RaxApplication project capability. Visual Studio
+       reads it as SolutionHasProjectCapability:RaxApplication to load Runic Artifex DevKit only in solutions with one. -->
   <ItemGroup>
     <ProjectCapability Include="RaxApplication" />
   </ItemGroup>
@@ -53,7 +53,7 @@
   <Import Project="$(MSBuildThisFileDirectory)RunicArtifex.Sdk.RenamedNames.targets" Condition="'$(_RaxSdkRenamedNamesImported)' != 'true'" />
   <ItemGroup>
     <!-- Removed properties whose value the build now infers. The ReactiveUI flavor of the generated code is the
-         flavor of the Runic ReactiveUI adapter the project references (see _RaxViewsReactiveUiFlavor). -->
+         flavor of the Runic Artifex ReactiveUI adapter the project references (see _RaxViewsReactiveUiFlavor). -->
     <_RaxApplicationFrontendRemovedName Include="RunicApplicationFrontendReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicApplicationFrontendReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
     <_RaxApplicationFrontendRemovedName Include="RunicBridgeReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicBridgeReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
   </ItemGroup>
@@ -803,7 +803,7 @@
           SkipUnchangedFiles="true" />
   </Target>
 
-  <!-- An application uses one ReactiveUI flavor. The resolved references show the Runic adapters that arrive
+  <!-- An application uses one ReactiveUI flavor. The resolved references show the Runic Artifex adapters that arrive
        directly, through packages or through other projects, so a mix fails here whatever brought it. -->
   <Target Name="RaxViewsRejectMixedReactiveUiFlavors" AfterTargets="ResolveAssemblyReferences"
           Condition="'$(DesignTimeBuild)' != 'true' and '$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true'">
@@ -883,7 +883,7 @@
       <_RaxBridgeDirectPackage Include="@(PackageReference)"
         Condition="'%(PackageReference.Identity)' == 'RunicArtifex.Application.Views'" />
     </ItemGroup>
-    <!-- A test project that references a Runic application uses that
+    <!-- A test project that references a Runic Artifex application uses that
          application's generated Bridges. A test project is one with
          IsTestProject (which Microsoft.NET.Test.Sdk and TUnit set), or one that
          references RunicArtifex.Application.Testing directly, such as a console
@@ -1087,7 +1087,7 @@
     <PropertyGroup>
       <_RaxBridgeClientModuleArguments>@(_RaxBridgeClientModule->'--client-module &quot;%(Identity)=%(TrimmedSpecifier)&quot;', ' ')</_RaxBridgeClientModuleArguments>
     </PropertyGroup>
-    <!-- The generated code calls the command helpers of the Runic ReactiveUI adapter that this project compiles
+    <!-- The generated code calls the command helpers of the Runic Artifex ReactiveUI adapter that this project compiles
          against, so that adapter's flavor is the generator's. Package, transitive package and project references
          all resolve to ReferencePath, which ResolveReferences has filled before CoreCompile and before WPF's
          markup passes. Without either adapter the generator reports a ReactiveUI command or interaction as
@@ -1515,7 +1515,7 @@
        referenced projects, this project's frontend output and the host's Views client) in
        $(IntermediateOutputPath)rax-www/ and lets RunicArtifex.Assets pack it into the assembly as RaxAssetsDist, with
        the RunicArtifex.Application.FrontendArchive runtime option naming the resource; the build and publish output get
-       no www/. It needs one Runic host that serves the archive: Runic Desktop or, since 0.15, CS-WebUI (#726).
+       no www/. It needs one Runic Artifex host that serves the archive: Runic Artifex Desktop or, since 0.15, CS-WebUI (#726).
        RAXBRIDGE030 reports an unknown value, no single such host, and a project that sets RaxAssetsDist or
        RaxAssetsEmbeddedArchive itself; the build then continues as Files. A build that does not copy the
        frontend (RaxApplicationFrontendCopyEnabled=false, as dotnet rax dev's development server sets it) is
@@ -1565,7 +1565,7 @@
     <Copy SourceFiles="@(_RaxViewsEmbeddedFile)" DestinationFiles="@(_RaxViewsEmbeddedDestination)" SkipUnchangedFiles="true" />
   </Target>
 
-  <!-- Runic Translations' ESM for a page that imports the generated files itself instead of through the Translations
+  <!-- Runic Artifex Translations' ESM for a page that imports the generated files itself instead of through the Translations
        Vite plugin: a Bun-bundled or Angular page, or the rax-app template's translations option. With
        RaxApplicationFrontendTranslations=true and RunicArtifex.Translations.Build's RaxTranslationsEmitEsm=true, the build
        mirrors the catalog's ESM folder into RaxApplicationFrontendTranslationsDirectory (by default .rax/translations

@@ -109,7 +109,7 @@ export const packageLayouts = {
     // The moved types must come from the matching RunicArtifex.Navigation build (W240-001 §3).
     exactDependencies: ["RunicArtifex.Navigation"],
   },
-  // The optional en/de catalog of Runic's own text (D055.3): the packed catalog for application overrides, the Translations
+  // The optional en/de catalog of Runic Artifex's own text (D055.3): the packed catalog for application overrides, the Translations
   // runtime bounded to its minor, and no dependency on the development-only RunicArtifex.Translations.Build.
   "RunicArtifex.Application.Views.Translations": {
     files: ["README.md", "RunicArtifex.Application.Views.Translations.nuspec", "icon.png",
@@ -125,7 +125,7 @@ export const packageLayouts = {
   },
   // An application's own spell checker (D074.10, preview): the bundled English dictionaries with their licences, which
   // its buildTransitive targets copy into the application as dictionaries/, and WeCantSpell.Hunspell, whose types no API
-  // exposes. No Runic package: it shares RunicArtifex.Desktop's tag matching as source.
+  // exposes. No Runic Artifex package: it shares RunicArtifex.Desktop's tag matching as source.
   "RunicArtifex.Spelling": {
     files: ["README.md", "RunicArtifex.Spelling.nuspec", "icon.png", ...libraryFiles("RunicArtifex.Spelling"),
       "buildTransitive/RunicArtifex.Spelling.targets", "dictionaries/en_US.dic", "dictionaries/en_US.aff", "dictionaries/en_GB.dic",
@@ -137,7 +137,7 @@ export const packageLayouts = {
   "RunicArtifex.Application.Views.Desktop": { includes: ["buildTransitive/RunicArtifex.Application.Views.Desktop.props"] },
   "RunicArtifex.Application.Views.CsWebUi": { includes: ["buildTransitive/RunicArtifex.Application.Views.CsWebUi.props"] },
   "RunicArtifex.Application.Views.Wpf": { includes: ["buildTransitive/RunicArtifex.Application.Views.Wpf.props"] },
-  // Runic Desktop shares its menu model (DesktopMenu, DesktopMenuItem, DesktopShortcut) with status icons through
+  // Runic Artifex Desktop shares its menu model (DesktopMenu, DesktopMenuItem, DesktopShortcut) with status icons through
   // RunicArtifex.Platform, whose internal menu rules it uses (D031.2). RunicArtifex.Platform itself has no dependencies. The Linux
   // global menu exports the bar over D-Bus through RunicArtifex.Platform.Linux.DBus (D036.11), whose wire library NuGet lists
   // as a direct dependency, as for RunicArtifex.Platform.Linux.Portal.
@@ -159,7 +159,7 @@ export const packageLayouts = {
     includes: ["runtime.json", "THIRD-PARTY-NOTICES.md", "buildTransitive/RunicArtifex.Desktop.NativeServer.props",
       "buildTransitive/RunicArtifex.Desktop.NativeServer.HelpLinks.props", "buildTransitive/RunicArtifex.Desktop.NativeServer.targets"],
   },
-  // ASP.NET Core Kestrel for Runic Desktop: its props announce it to RunicArtifex.Desktop's targets, which select it.
+  // ASP.NET Core Kestrel for Desktop: its props announce it to RunicArtifex.Desktop's targets, which select it.
   "RunicArtifex.Desktop.Kestrel": {
     requires: ["RunicArtifex.Desktop"],
     exactDependencies: ["RunicArtifex.Desktop"],
@@ -227,7 +227,7 @@ export function verifyPackageLayout(nupkg, name, version, layout = packageLayout
   for (const id of layout.requires ?? []) assert.ok(dependencies.includes(id), `${name} does not depend on ${id}`);
   for (const pattern of layout.forbidden ?? [])
     assert.ok(!dependencies.some(id => pattern.test(id)), `${name} depends on ${dependencies.filter(id => pattern.test(id)).join(", ")}`);
-  // Runic Translations' library range before 1.0: [N, next minor-0.0), which keeps the next minor's previews out too.
+  // Runic Artifex Translations' library range before 1.0: [N, next minor-0.0), which keeps the next minor's previews out too.
   for (const id of layout.minorBounded ?? []) {
     const ranges = nupkgDependencyVersions(nupkg).get(id) ?? [];
     assert.ok(ranges.length > 0 && ranges.every(range => /^\[0\.(\d+)\.\d+, 0\.(\d+)\.0-0\.0\)$/.test(range)
@@ -393,7 +393,7 @@ async function verifyConsumers(directory, packageName) {
   for (const p of packageName ? libraries : packedNuget()) {
     const nupkg = join(nuget, `${p.name}.${packageVersion(workspace, p.name)}.nupkg`);
     verifyPackageLayout(nupkg, p.name, workspace.version);
-    // Core packages keep no Runic Translations dependency (D055.3); the generator recognizes TranslationReference by name.
+    // Core packages keep no Translations dependency (D055.3); the generator recognizes TranslationReference by name.
     if (p.name !== viewsTranslations)
       assert.ok(!nupkgDependencies(nupkg).some(id => /^RunicArtifex\.Translations/i.test(id)), `${p.name} depends on Runic Translations`);
   }
@@ -402,7 +402,7 @@ async function verifyConsumers(directory, packageName) {
     assert.ok(readdirSync(npm).includes(file), `Pack ${p.name} first`);
     return [p.name, resolve(npm, file)];
   });
-  // The temporary tree has no parent workspace, source references, or reusable Runic package cache. During a train,
+  // The temporary tree has no parent workspace, source references, or reusable Runic Artifex package cache. During a train,
   // the Command Line and Translations candidates come from the train feed (eng/ci/train-feed.mjs).
   const train = trainFeedSource();
   writeFileSync(

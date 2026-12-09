@@ -1,4 +1,4 @@
-// translation-text/1 against the real Runic Translations ESM: the state the .NET producer writes
+// translation-text/1 against the real Runic Artifex Translations ESM: the state the .NET producer writes
 // (fixtures/translations/producer-state.json, TranslatedTextTests.TheProducersReferencesAreThePageFixture) is decoded by
 // the generated client's decoders and resolved with the generated `resolveTextReference` of a small catalog
 // (fixtures/translations/catalog, generated with rax-translations 0.16.0 into fixtures/translations/generated), and
@@ -117,7 +117,7 @@ test("references of an application's and a library's catalog resolve by catalog,
     assert.equal(root.getAttribute("dir"), "ltr");
 
     // Arabic: the library declares it, the application's catalog does not and shows English. A catalog that declares a
-    // right-to-left locale isolates placeholders (FSI/LRI/RLI … PDI) in its formatted text since Runic Translations 0.9.
+    // right-to-left locale isolates placeholders (FSI/LRI/RLI … PDI) in its formatted text since Translations 0.9.
     current = "ar";
     for (const listener of [...listeners]) listener(current);
     const arabic = resolveText(selection);

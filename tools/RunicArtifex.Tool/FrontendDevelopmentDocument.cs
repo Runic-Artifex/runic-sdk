@@ -61,9 +61,9 @@ internal static partial class FrontendDevelopmentDocument
         document = DevelopmentAssetAttribute().Replace(document, match =>
         {
             string path = match.Groups["path"].Value;
-            // The native host serves webui.js and the Runic Desktop bootstrap that
-            // rax({ desktop: true }) inserts, and the Runic host packages copy
-            // their client scripts into the runtime web root. Runic Desktop serves
+            // The native host serves webui.js and the Runic Artifex Desktop bootstrap that
+            // rax({ desktop: true }) inserts, and the Runic Artifex host packages copy
+            // their client scripts into the runtime web root. Desktop serves
             // each Window below its own path, so keep them relative to the base
             // and point a nested page back at the web root.
             if (HostScriptName(path) is { } hostScript)

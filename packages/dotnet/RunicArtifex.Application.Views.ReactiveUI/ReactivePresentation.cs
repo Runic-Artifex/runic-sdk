@@ -19,7 +19,7 @@ namespace RunicArtifex.Application.Views.ReactiveUI;
 #endif
 
 /// <summary>
-/// A logical Runic View with ReactiveUI's typed ViewModel and mount activation.
+/// A logical Runic Artifex View with ReactiveUI's typed ViewModel and mount activation.
 /// Each instance owns one activation lease, so a presentation-aware content
 /// session can resolve several Views for the same ViewModel safely.
 /// </summary>
@@ -134,7 +134,7 @@ internal sealed class ReactiveMount<TViewModel> where TViewModel : class
     }
 }
 
-/// <summary>Adapts ReactiveUI's AOT-safe typed view lookup to Runic presentation.</summary>
+/// <summary>Adapts ReactiveUI's AOT-safe typed view lookup to Runic Artifex presentation.</summary>
 public sealed class ReactiveRaxViewLocator(IViewLocator locator) : IRaxViewLocator
 {
     /// <inheritdoc />

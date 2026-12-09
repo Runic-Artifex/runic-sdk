@@ -20,9 +20,9 @@ import { trainFeedNpm } from "../ci/train-feed.mjs";
 import { firstPartyScope, minimumReleaseAge, publishedBefore } from "./release-age.mjs";
 
 const toolchain = readToolchain(root);
-// D038 (release-age.mjs): third-party packages resolve to versions published at least a day ago. The Runic packages
+// D038 (release-age.mjs): third-party packages resolve to versions published at least a day ago. The Runic Artifex packages
 // come from the candidate registry, which lists no publish times; the age check skips them. The independently released
-// Runic packages (the Translations Vite plugin of the --translations variants) are first-party too: the registry passes
+// Runic Artifex packages (the Translations Vite plugin of the --translations variants) are first-party too: the registry passes
 // them through from npm, or from the train feed, without publish times.
 const raxPackages = workspace.npm.map(entry => entry.name);
 const independentArchives = Object.values(trainFeedNpm()).map(item => item.file);
@@ -37,7 +37,7 @@ function independentRaxPackages(manifests) {
     Object.keys({ ...manifest.dependencies, ...manifest.devDependencies }).filter(isIndependentRaxPackage)))];
 }
 const content = join(root, "tools/RunicArtifex.Application.Templates/content");
-// The Runic packages of this repository at the checkout's version; an independently released package keeps the published
+// The Runic Artifex packages of this repository at the checkout's version; an independently released package keeps the published
 // version the template pins.
 async function readManifest(file) {
   const manifest = JSON.parse(await readFile(join(content, file), "utf8"));

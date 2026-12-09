@@ -1,7 +1,7 @@
 // Trusted component mode (host-protocol.md, `region-component/1`): the Bridge of a component, a WebSocket from the host
 // page's document to the guest's surface. The guest admits the upgrade only with the component token as its subprotocol
 // (`rax-desktop.<token>`) and with the host page's origin as `Origin`; no cookie takes part. Over the socket it speaks
-// the same wire as the guest's own page (Runic Desktop's webui.js): binary packets with an 8-byte header, Views
+// the same wire as the guest's own page (Runic Artifex Desktop's webui.js): binary packets with an 8-byte header, Views
 // requests as calls of `__raxViews`, and Views pushes as raw data for `__raxViewsPush`. A component never runs
 // script that the guest sends and never navigates the host page.
 import type { RaxBridgeClient } from "./transport.js";

@@ -4,7 +4,7 @@ using System.Net.WebSockets;
 namespace RunicArtifex.Desktop.Internal;
 
 // One request to a presentation server and its response, as the host core and the surfaces see it. The native server
-// implements it directly (NativeExchange); RunicArtifex.Desktop.Kestrel adapts an ASP.NET Core HttpContext. Runic Desktop serves
+// implements it directly (NativeExchange); RunicArtifex.Desktop.Kestrel adapts an ASP.NET Core HttpContext. Runic Artifex Desktop serves
 // GET and HEAD, so there is no request body. Header names are case-insensitive; a header sent more than once reads as
 // its values joined with commas, as ASP.NET Core's StringValues does.
 internal abstract class PresentationExchange

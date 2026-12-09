@@ -28,7 +28,7 @@ public static class ReactiveCommandExecutionExtensions
     /// Use it in hand-written code that runs a command on behalf of a Bridge call or inside a model turn, such as a
     /// wrapper command that a Bridge presents and that runs a native command whose input has no wire form, when the
     /// code handles the command's failure itself, runs outside any Bridge call, or needs completion without a value.
-    /// A failure of the execution is rethrown unchanged, and Runic counts it as received by this call: it is never
+    /// A failure of the execution is rethrown unchanged, and Runic Artifex counts it as received by this call: it is never
     /// logged as <c>ReactiveCommandFailed</c> (Views event 1042), whether the caller lets it propagate, wraps it or
     /// handles it, inside or outside a Bridge call. Failures of other executions of the command that arrive while this
     /// one runs are held until it ends and are logged then, as during a Bridge call.

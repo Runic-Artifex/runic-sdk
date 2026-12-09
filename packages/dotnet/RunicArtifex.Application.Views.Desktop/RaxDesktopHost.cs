@@ -10,7 +10,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// Opens Runic Windows in native Runic Desktop windows with the embedded WebView, falling back to an installed
+/// Opens Runic Artifex Windows in native Runic Artifex Desktop windows with the embedded WebView, falling back to an installed
 /// browser. Start it with <see cref="Run(IServiceProvider, DesktopHostOptions, RaxDesktopHostOptions, Func{RaxDesktopHost, Task{int}})"/>
 /// and open Windows with <see cref="RaxWindowHostExtensions.OpenWindowAsync{TWindow}"/>:
 /// <code>
@@ -181,7 +181,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
     internal static bool IsRegionHostSupported => !AppContext.TryGetSwitch(RegionHostSwitch, out var enabled) || enabled;
 
     /// <summary>
-    /// Starts other Runic applications as guests and shows their Windows in native windows of this host (the Runic host
+    /// Starts other Runic Artifex applications as guests and shows their Windows in native windows of this host (the Runic Artifex host
     /// protocol, <c>rax-host/1</c>, in window mode).
     /// </summary>
     /// <remarks>
@@ -209,7 +209,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
     private Hosting.HostedGuest? _guest;
 
     /// <summary>
-    /// Whether this host runs in hosted mode (<see cref="RaxDesktopHostOptions.Guest"/>): another Runic application
+    /// Whether this host runs in hosted mode (<see cref="RaxDesktopHostOptions.Guest"/>): another Runic Artifex application
     /// started it and shows its Windows in its own windows.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.Experimental("RAXDESK103", UrlFormat = RaxReleaseLinks.ExperimentalUrlFormat)]
@@ -272,7 +272,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
     /// <inheritdoc />
     public IServiceProvider Services { get; }
 
-    /// <summary>The Runic Desktop host that presents the windows.</summary>
+    /// <summary>The Desktop host that presents the windows.</summary>
     public DesktopHost Desktop { get; }
 
     /// <summary>The Desktop options of every window: <see cref="RaxDesktopHostOptions.WindowOptions"/>.</summary>
@@ -517,7 +517,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
 
     private const string InvalidOptionCode = "window-option-invalid";
 
-    // The Runic Desktop codes for a presentation prerequisite this machine or process lacks: a runtime, a display, an
+    // The Desktop codes for a presentation prerequisite this machine or process lacks: a runtime, a display, an
     // installed browser, the main thread. Everything else, such as an invalid option, an unsupported browser or a
     // missing provider reference, is the application's configuration.
     // A HashSet rather than a FrozenSet: no other code in a Desktop application needs System.Collections.Frozen's set
@@ -675,7 +675,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
                 windowOptions = windowOptions with { Placement = placement };
             windowOptions = OwnedWindowOptions(opening, windowOptions);
             var presentation = await surface.OpenWindowAsync(windowOptions, cancellationToken).ConfigureAwait(false);
-            // A browser fallback opens without close confirmation; Runic Desktop reports
+            // A browser fallback opens without close confirmation; Desktop reports
             // close-confirmation-unavailable for the options, and this names the Window.
             var confirmsClose = windowOptions.ConfirmCloseAsync is not null &&
                 presentation.Capabilities.HasFlag(DesktopWindowCapabilities.CloseConfirmation);

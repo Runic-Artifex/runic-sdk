@@ -2,7 +2,7 @@ namespace RunicArtifex.Application.Views;
 
 // The lines a host writes to standard output when a Window serves in serve-only mode (RunicArtifex.Application.Views.Desktop
 // README, "Automation"): RAX_APPLICATION_URL=<url>, which every release writes, then
-// RAX_APPLICATION_WINDOW=<url> <type>, whose fields a parser splits at spaces. Runic Desktop and CS-WebUI share it.
+// RAX_APPLICATION_WINDOW=<url> <type>, whose fields a parser splits at spaces. Runic Artifex Desktop and CS-WebUI share it.
 internal static class ServeOnlyAnnouncement
 {
     internal const string UrlPrefix = "RAX_APPLICATION_URL=";

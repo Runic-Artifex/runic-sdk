@@ -142,7 +142,7 @@ public sealed partial class RaxHostedApplication
     private static async Task SetMenuBarAsync(HostRequest request, RaxHostedWindow window)
     {
         var menu = request.Message["menu"] as JsonArray;
-        // Rules the shape check leaves to Runic's menus, such as a radio group name or two File menus.
+        // Rules the shape check leaves to Runic Artifex's menus, such as a radio group name or two File menus.
         try { CheckBar(menu is null ? [] : HostedWire.ReadEntries(menu)); }
         catch (ArgumentException error)
         {

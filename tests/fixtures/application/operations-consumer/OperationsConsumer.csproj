@@ -14,7 +14,7 @@
     <PackageReference Include="RunicArtifex.Application.Views.Desktop" Version="$(RaxPackageVersion)" />
     <PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="$(RaxPackageVersion)" />
     <PackageReference Include="RunicArtifex.Application.Views.ReactiveUI" Version="$(RaxPackageVersion)" />
-    <!-- The shared library is built independently; it has no Runic reference. -->
+    <!-- The shared library is built independently; it has no Runic Artifex reference. -->
     <Reference Include="SharedContracts"><HintPath>contracts/SharedContracts.dll</HintPath></Reference>
     <Compile Remove="SharedContracts/**/*.cs" />
     <Compile Remove="OptOut.cs" Condition="'$(EnableJsonIgnoreOptOut)' != 'true'" />

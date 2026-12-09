@@ -36,7 +36,7 @@ if (mode === "unpackaged") {
 } else if (platform === "windows") {
   expect(new RegExp(`^${id.replace(/\./g, "\\.")}_[a-z0-9]{13}!App$`).test(receipt.packageIdentity ?? ""),
     `the MSIX package's AppUserModelID is ${receipt.packageIdentity}`);
-  // Runic shows toasts under the package's AppUserModelID, which Windows registered at install.
+  // Runic Artifex shows toasts under the package's AppUserModelID, which Windows registered at install.
   expect(receipt.notifications === "Success", `notifications in the package report ${receipt.notifications}`);
   // The package's desktop:StartupTask (LoginStartup), off at install, turned on and off again.
   expect(receipt.loginStartup === "Success(False)", `login startup in the package reports ${receipt.loginStartup}`);

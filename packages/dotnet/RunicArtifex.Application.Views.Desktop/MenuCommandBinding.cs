@@ -20,7 +20,7 @@ namespace RunicArtifex.Application.Views.Menus;
 // reach only that page's presentation; one that the native bar or a host shortcut ran has no page, and runs in the
 // window scope, which reaches the Window's one page presentation that handles them, as during a close decision. Shared
 // with RunicArtifex.Application.Views.CsWebUi, like
-// MenuBarPageRoutes; on Runic Desktop it is also the window's IDesktopMenuCommandTarget (MenuCommandBinding.Desktop.cs).
+// MenuBarPageRoutes; on Runic Artifex Desktop it is also the window's IDesktopMenuCommandTarget (MenuCommandBinding.Desktop.cs).
 internal sealed partial class MenuCommandBinding : IDisposable
 {
     private readonly IRaxModelContext? _context;
@@ -267,7 +267,7 @@ internal sealed partial class MenuCommandBinding : IDisposable
         }
     }
 
-    // CommunityToolkit.Mvvm's IAsyncRelayCommand.ExecutionTask, read by name because Runic references no MVVM library. A
+    // CommunityToolkit.Mvvm's IAsyncRelayCommand.ExecutionTask, read by name because Runic Artifex references no MVVM library. A
     // trimmed or AOT application whose command lost the property's metadata reads null, and the invocation ends when
     // Execute returns, as for any other command.
     private static readonly ConditionalWeakTable<Type, PropertyInfoHolder> ExecutionTaskProperties = new();

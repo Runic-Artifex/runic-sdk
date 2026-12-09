@@ -1,4 +1,4 @@
-// Runic Inspect: an element's framework component, from each framework's own development metadata. Nothing here is
+// Runic Artifex Inspect: an element's framework component, from each framework's own development metadata. Nothing here is
 // an API of the frameworks; each lookup is best effort and gives up quietly.
 //
 // - React 19: the element's fiber (`__reactFiber$…`), its owning components, and its `_debugStack` (the stack where

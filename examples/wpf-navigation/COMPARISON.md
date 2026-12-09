@@ -1,16 +1,16 @@
-# WPF navigation: Runic compared with Prism, ReactiveUI and CrissCross
+# WPF navigation: Runic Artifex compared with Prism, ReactiveUI and CrissCross
 
 The same four-scenario notes app was written with each library, then measured
 for size and vocabulary and probed for what happens when Back is pressed
-twice. The Runic app is [NotesNavigation](NotesNavigation/), and
+twice. The Runic Artifex app is [NotesNavigation](NotesNavigation/), and
 [NotesNavigation.ReactiveUI](NotesNavigation.ReactiveUI/) is the same app
 with ReactiveUI ViewModels. The others, the race probes and the counting
 script are in [comparison/](comparison/).
 
 | Library | Version | Packages used |
 | --- | --- | --- |
-| Runic | 0.7.0-preview.4 (RunicArtifex.Navigation.Wpf is available from this release) | RunicArtifex.Navigation.Wpf (with RunicArtifex.Navigation), CommunityToolkit.Mvvm 8.4.2, Microsoft.Extensions.DependencyInjection 10.0.12 |
-| Runic with ReactiveUI | 0.7.0-preview.4 | RunicArtifex.Navigation.Wpf, RunicArtifex.Navigation.ReactiveUI, ReactiveUI.WPF 26.0.1, Microsoft.Extensions.DependencyInjection 10.0.12 |
+| Runic Artifex | 0.7.0-preview.4, the first release with the WPF navigation package (as `Runic.Navigation.Wpf`; the `RunicArtifex.*` IDs start with 0.25.0) <!-- rax-rename: keep --> | RunicArtifex.Navigation.Wpf (with RunicArtifex.Navigation), CommunityToolkit.Mvvm 8.4.2, Microsoft.Extensions.DependencyInjection 10.0.12 |
+| Runic Artifex with ReactiveUI | 0.7.0-preview.4 | RunicArtifex.Navigation.Wpf, RunicArtifex.Navigation.ReactiveUI, ReactiveUI.WPF 26.0.1, Microsoft.Extensions.DependencyInjection 10.0.12 |
 | Prism | 9.0.537 | Prism.DryIoc (with Prism.Wpf and Prism.Core) |
 | CrissCross | 5.0.0 | CrissCross.WPF (with ReactiveUI 26.0.1) |
 | ReactiveUI RoutingState | 26.0.1 | ReactiveUI.WPF |
@@ -18,7 +18,7 @@ script are in [comparison/](comparison/).
 | .NET MAUI Shell | .NET 10 | Not built: MAUI has no WPF host |
 
 All apps target .NET 10 on Windows and were measured on 2026-10-08; the
-ReactiveUI variant of the Runic app was added and measured on 2026-10-12.
+ReactiveUI variant of the Runic Artifex app was added and measured on 2026-10-12.
 CrissCross must target `net10.0-windows10.0.19041.0`; with `net10.0-windows`
 NuGet falls back to its .NET Framework asset (NU1701).
 
@@ -27,7 +27,7 @@ NuGet falls back to its .NET Framework asset (NU1701).
 How each library handles what the scenarios exercise. Sextant and MAUI Shell
 are from their documentation and source, not from a built app.
 
-| | Runic (Toolkit or ReactiveUI) | Prism | CrissCross | ReactiveUI RoutingState | Sextant | .NET MAUI Shell |
+| | Runic Artifex (Toolkit or ReactiveUI) | Prism | CrissCross | ReactiveUI RoutingState | Sextant | .NET MAUI Shell |
 | --- | --- | --- | --- | --- | --- | --- |
 | History holds | Entries: ViewModel instance and typed input | URIs and parameters | ViewModel types | ViewModel instances | ViewModel instances, per page and modal stack | Routes and query parameters |
 | Parameters | The ViewModel type and a typed input, or a constructor through `NavigationTarget.Create` | `NavigationParameters` dictionary | `NavigationRequestOptions.Parameter` (object), not replayed on Back | The constructor | `INavigationParameter` dictionary | Query string, `IQueryAttributable` or `[QueryProperty]` |
@@ -59,7 +59,7 @@ Each app is idiomatic for its library, following its documentation and
 samples, and not golfed. Each uses the same ListBox, buttons and TextBox, and
 plain property-change and command helpers: Prism's `BindableBase` and
 `DelegateCommand`, ReactiveUI's `ReactiveObject` and `ReactiveCommand`, and
-for Runic CommunityToolkit.Mvvm's `ObservableObject` and `RelayCommand`
+for Runic Artifex CommunityToolkit.Mvvm's `ObservableObject` and `RelayCommand`
 without its source generators. In every app Open and Delete are disabled
 without a selection, and Back is disabled without history. The CrissCross
 shell's window template follows upstream's `SplitNavigationWindowStyle`
@@ -81,21 +81,21 @@ The rules:
   lines, `using` and `namespace` lines, and XAML lines that only declare an
   `xmlns`.
 - **Which scenario:** a file's folder decides: `S1/`, `S2/` and `S3/`, which
-  the Runic app names `Notes/`, `Dialogs/` and `Settings/`. A trailing
+  the Runic Artifex app names `Notes/`, `Dialogs/` and `Settings/`. A trailing
   `// [Sn]` or `<!-- [Sn] -->` moves one line of a shared file to that
   scenario. Other lines of `App.*` and `Shell/` are Setup.
-- **Excluded:** the shared domain, `bin/` and `obj/`, and the Runic app's
+- **Excluded:** the shared domain, `bin/` and `obj/`, and the Runic Artifex app's
   tests.
 - **Linked files:** a file that a `.csproj` links from another project counts
   at its link path. The ReactiveUI variant links its domain, `Shell/`,
   `ConfirmView` and the settings Views from `NotesNavigation/`, so they count
-  in both Runic columns.
+  in both Runic Artifex columns.
 - Layout XAML that is the same in every app is still counted, so compare the
   differences rather than the totals.
 
 Lines as C# / XAML / **total**:
 
-| Part | Runic | Runic with ReactiveUI | Prism | CrissCross | ReactiveUI RoutingState |
+| Part | Runic Artifex | Runic Artifex with ReactiveUI | Prism | CrissCross | ReactiveUI RoutingState |
 | --- | --- | --- | --- | --- | --- |
 | Setup: bootstrap, shell, registrations | 33 / 8 / **41** | 34 / 8 / **42** | 26 / 9 / **35** | 29 / 27 / **56** | 29 / 8 / **37** |
 | S1 master-detail with a guard | 52 / 16 / **68** | 55 / 16 / **71** | 64 / 16 / **80** | 69 / 18 / **87** | 70 / 18 / **88** |
@@ -107,7 +107,7 @@ Lines as C# / XAML / **total**:
 The totals are within about 20% of each other, so size alone doesn't separate
 the libraries. Where the lines go does:
 
-- **Runic with ReactiveUI** is the same app for a ReactiveUI team. Its S1 is
+- **Runic Artifex with ReactiveUI** is the same app for a ReactiveUI team. Its S1 is
   16 lines shorter than CrissCross's and 17 shorter than RoutingState's,
   with a guard on every exit and a commit-bound discard. Its guard is
   `ReactiveLeaveConfirmation.WithInteraction`: the View answers the
@@ -118,7 +118,7 @@ the libraries. Where the lines go does:
   constructor. It is still a ViewModel in a dialog region, so Delete awaits a
   typed `PushForResult<bool>`.
 
-- **S1** is shortest in Runic, because `LeaveConfirmation.InDialog` is the
+- **S1** is shortest in Runic Artifex, because `LeaveConfirmation.InDialog` is the
   guard, the dialog and the commit-bound discard in one call. The S1 lines
   also hide behaviour. Prism's guard covers every exit. CrissCross's guard is
   synchronous, so an async confirm must cancel and re-issue the navigation;
@@ -127,11 +127,11 @@ the libraries. Where the lines go does:
   bind the selection to a property that Open and Delete act on, because
   `ReactiveCommand`'s CanExecute is an observable rather than a function of a
   command parameter.
-- **S2** is longer in the Toolkit Runic app than in the others. The dialog is a ViewModel and
+- **S2** is longer in the Toolkit Runic Artifex app than in the others. The dialog is a ViewModel and
   View in a dialog region, the same as any page, and answers with
   `entry.CompleteAsync(true)`. ReactiveUI's `Interaction<string, bool>` with a
   handler that opens a window is shorter.
-- **S3** is now shortest in Runic, close to Prism. The page owns a child
+- **S3** is now shortest in Runic Artifex, close to Prism. The page owns a child
   region; one `NavigationSelector.Region` binding adapts the TabControl to
   borrowed Replace requests. The adapter restores rejected selection and
   supplies a default `NavigationHost` content template. It removes the
@@ -141,7 +141,7 @@ the libraries. Where the lines go does:
   mapping without creating navigation entries.
 - **S4:** Prism's shell re-queries its Back command on each navigation, so
   that it is disabled without history.
-- **Setup:** Runic's `AppRegions` service, which holds the window's regions,
+- **Setup:** Runic Artifex's `AppRegions` service, which holds the window's regions,
   is in Setup. CrissCross needs a NavigationWindow template that hosts its
   router.
 
@@ -154,8 +154,8 @@ only what the app uses is listed. Treat the counts as ±3.
 
 | Library | Count | Concepts |
 | --- | --- | --- |
-| Runic | 19 | `AddRaxWpfNavigation` with `UseViewNamingConvention`; `RaxNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` (`CompleteAsync`, `DismissAsync`); `INavigationResume`; `INavigationDepartureGuard`; `LeaveConfirmation.InDialog`; `PushForResult<T>` with `NavigationCompletion<T>`; `NavigationResult<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; CommunityToolkit's `ObservableObject` with `SetProperty`; `RelayCommand` / `AsyncRelayCommand` |
-| Runic with ReactiveUI | 24 (15 Runic, 8 ReactiveUI, and dependency injection); 17 in S1 with its setup and Back | `RxAppBuilder` with `WithWpf`; `AddRaxWpfNavigation` with `UseViewNamingConvention`; `RaxNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` with `WhenNavigatedTo`; `CreateCompleteCommand` / `CreateDismissCommand` with `NavigationOutcome`; `INavigationDepartureGuard`; `ReactiveLeaveConfirmation.WithInteraction`; `PushForResult<T>` with `NavigationCompletion<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; `ReactiveObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `ReactiveCommand` and its CanExecute observable; `Interaction<TIn, TOut>` with `RegisterHandler`; `ReactiveUserControl<T>` through a non-generic base, bound with `ViewModel="{Binding}"`; `WhenActivated` with `MultipleDisposable`; `RxVoid` |
+| Runic Artifex | 19 | `AddRaxWpfNavigation` with `UseViewNamingConvention`; `RaxNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` (`CompleteAsync`, `DismissAsync`); `INavigationResume`; `INavigationDepartureGuard`; `LeaveConfirmation.InDialog`; `PushForResult<T>` with `NavigationCompletion<T>`; `NavigationResult<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; CommunityToolkit's `ObservableObject` with `SetProperty`; `RelayCommand` / `AsyncRelayCommand` |
+| Runic Artifex with ReactiveUI | 24 (15 Runic Artifex, 8 ReactiveUI, and dependency injection); 17 in S1 with its setup and Back | `RxAppBuilder` with `WithWpf`; `AddRaxWpfNavigation` with `UseViewNamingConvention`; `RaxNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` with `WhenNavigatedTo`; `CreateCompleteCommand` / `CreateDismissCommand` with `NavigationOutcome`; `INavigationDepartureGuard`; `ReactiveLeaveConfirmation.WithInteraction`; `PushForResult<T>` with `NavigationCompletion<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; `ReactiveObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `ReactiveCommand` and its CanExecute observable; `Interaction<TIn, TOut>` with `RegisterHandler`; `ReactiveUserControl<T>` through a non-generic base, bound with `ViewModel="{Binding}"`; `WhenActivated` with `MultipleDisposable`; `RxVoid` |
 | Prism | 25 | `PrismApplication` (`CreateShell`, `RegisterTypes`, `OnInitialized`); `IContainerRegistry`; `RegisterForNavigation`; `RegionManager.RegionName`; `IRegionManager` (`Regions`, `ContainsRegionWithName`); `RequestNavigate`; `NavigationParameters`; `NavigationContext`; `IRegionAware` (`OnNavigatedTo`, `OnNavigatedFrom`); `IConfirmNavigationRequest` with its continuation; `IRegionMemberLifetime` / `KeepAlive`; `IRegionNavigationJournal` (`GoBack`, `CanGoBack`); `IRegionNavigationService.Navigated`; view reuse through `IsNavigationTarget`; `RegisterViewWithRegion`; the TabControl region adapter with a `TabItem` header bound through `DataContext`; `IDialogService.ShowDialog` with its callback; `ShowDialogAsync`; `RegisterDialog`; `IDialogAware`; `DialogCloseListener`; `DialogParameters` / `IDialogParameters` with `ButtonResult`; `BindableBase` with `SetProperty`; `DelegateCommand` / `AsyncDelegateCommand` with `RaiseCanExecuteChanged`; `ViewModelLocator.AutoWireViewModel` |
 | CrissCross, with the ReactiveUI it builds on | 17 | `RxAppBuilder` with `WithWpf` and `RegisterView`; Splat `AppLocator` and `SetupComplete`; ViewModel lifetimes (`RegisterLazySingleton` vs `Register`, because history stores types); `RxObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `NavigationWindow` with its `HostName` template; `ViewModelRoutedViewHost`; `NavigationKeyRequest<T>` with `NavigationRequestOptions.Parameter`; `NavigateToView` / `NavigateBack` / `CanNavigateBack`; `WhenNavigatedTo` / `WhenNavigating`; `IViewModelNavigatingEventArgs.Cancel`; `ReactiveUserControl<T>` and `DataContext` wiring; `WhenActivated` with `MultipleDisposable`; `ReactiveCommand`; `Interaction<TIn, TOut>` with `RegisterHandler` and `Handle`; `ViewModelViewHost`; `RxVoid` |
 | ReactiveUI RoutingState | 15, plus the app's own guard | `RxAppBuilder` with `WithWpf` and `RegisterView`; `IScreen`; `RoutingState` (`Navigate`, `NavigateBack`, `CanNavigateBack`, `GetCurrentViewModel`); `IRoutableViewModel` (`HostScreen`, `UrlPathSegment`); `RoutedViewHost`; `ViewModelViewHost`; `ReactiveObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `ReactiveUserControl<T>` and `DataContext` wiring; `IActivatableViewModel` with `ViewModelActivator` and `WhenActivated`; `ReactiveCommand` and its CanExecute observable; `Interaction<TIn, TOut>` with `RegisterHandler` and `Handle`; awaiting an `IObservable` with `FirstAsync`; `MultipleDisposable`; `RxVoid`. Plus the app-defined leave-guard interface |
@@ -169,19 +169,19 @@ confirm is open.
 How each library answers this is partly a design choice. Prism's and
 RoutingState's Back commits synchronously inside the click when no guard is
 pending, so there is no "while the first is under way" and each click is a
-complete Back. Runic's navigation is asynchronous, so it disables Back from
+complete Back. Runic Artifex's navigation is asynchronous, so it disables Back from
 the moment a Back is admitted and lets a second Back join the first.
 Both are consistent; the table shows the consequences.
 
 Every app shows its confirm modally (Prism's `DialogService` and the
-ReactiveUI and CrissCross apps use `Window.ShowDialog`; Runic's `NavigationDialogHost` is
+ReactiveUI and CrissCross apps use `Window.ShowDialog`; Runic Artifex's `NavigationDialogHost` is
 application-modal by default), so a second click can't reach Back while the
 confirm is open. The confirm rows apply to a non-modal or overlay confirm, a
 keyboard or mouse Back button, or code.
 
 How the evidence was gathered:
 
-- **[T] tested:** Runic by the example's [scenario tests](Tests/ScenarioTests.cs)
+- **[T] tested:** Runic Artifex by the example's [scenario tests](Tests/ScenarioTests.cs)
   on a WPF dispatcher, and by the engine's
   [Back race tests](../../tests/dotnet/RunicArtifex.Navigation.Tests/BackRaceTests.cs).
   ReactiveUI by a headless probe in [comparison/probes/](comparison/probes/)
@@ -196,7 +196,7 @@ How the evidence was gathered:
 
 Run the probes with `dotnet run --project comparison/probes`.
 
-| Case | Runic | Prism 9.0.537 | ReactiveUI RoutingState 26.0.1 | CrissCross 5.0.0 [S] |
+| Case | Runic Artifex | Prism 9.0.537 | ReactiveUI RoutingState 26.0.1 | CrissCross 5.0.0 [S] |
 | --- | --- | --- | --- | --- |
 | Two clicks on Back, 3 pages deep, no guard pending | A second click before the first Back commits is ignored: Back can't execute from admission [T]. A click after the commit pops again. | Not reachable without a pending guard: Back commits inside the click, so a second click is a new Back [M, P1] | Not reachable without a pending guard: Back commits inside the click, so a second click is a new Back [T, R1, R2] | Two Backs before the posted work runs read the same stack, which becomes `[List, A, A]`: a duplicate entry instead of a pop |
 | Back twice from code | Before the first commits: one pop, and both calls get the same result. After it: a second pop. With no history left, Back is rejected with `NoHistory` [T] | Two pops, each a complete Back [M, P1] | Two pops; at 2 pages deep the stack becomes empty, and the next Back throws `ArgumentOutOfRangeException` [T, R4] | As for two clicks |
@@ -222,7 +222,7 @@ Sources, at the released versions:
 - **CrissCross:** `ViewModelRoutedViewHost.cs:85-91`, `:89`, `:153`, `:301-331`,
   `:382-385`, `:433`, `:517-534`.
 
-Runic's guarantees, from the
+Runic Artifex's guarantees, from the
 [RunicArtifex.Navigation README](../../packages/dotnet/RunicArtifex.Navigation/README.md):
 a region admits one request at a time and sets `IsTransitioning`
 synchronously, and the WPF host's Back checks it. Another Back to the same
@@ -240,9 +240,9 @@ the first has committed is a new request and pops again.
   ones. RunicArtifex.Navigation.Wpf needs .NET 10.
 - **Prism** is mature and widely deployed. Its modules and region adapters
   make regions a general composition tool: a TabControl becomes a region with
-  one attached property. Its S3 is close to Runic's selector adapter. It has forward
+  one attached property. Its S3 is close to Runic Artifex's selector adapter. It has forward
   history, and `KeepAlive` keeps a page's View, so scroll position and
-  selection survive Back; Runic keeps the ViewModel and builds a new View, so
+  selection survive Back; Runic Artifex keeps the ViewModel and builds a new View, so
   that state must live in the ViewModel. Its dialog service is mature.
 - **ReactiveUI** is mature and widely used, with a large ecosystem. It makes a typed question to the View cheap with
   `Interaction<TIn, TOut>`, the shortest S2 here. Its VM-first navigation,
@@ -254,7 +254,7 @@ the first has committed is a new request and pops again.
   hosts for WPF, Avalonia, MAUI and WinForms, plus page transitions, WebView2
   integration and a Fluent UI kit. RunicArtifex.Navigation's engine is UI-free, but
   its only desktop host is WPF.
-- **Runic's constraints.** Runic is a preview, so its navigation API can still
+- **Runic Artifex's constraints.** Runic Artifex is a preview, so its navigation API can still
   change before 1.0. It requires Microsoft.Extensions.DependencyInjection.
   Its navigation is asynchronous, so a Back commits after the click returns,
   where Prism and RoutingState commit synchronously. It is a new project with
@@ -277,7 +277,7 @@ the first has committed is a new request and pops again.
   moved it to ReactiveUI.Primitives, where `Unit` became `RxVoid` in the
   default packages; the `.Reactive` family keeps `Unit`.
 - **Sextant** is MIT and built against ReactiveUI 22.3.1.
-- **Runic** is MIT.
+- **Runic Artifex** is MIT.
 
 The competitor apps in [comparison/](comparison/) are our own code written
 against each library's public API; no library source is copied. They restore

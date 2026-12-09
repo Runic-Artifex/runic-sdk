@@ -11,7 +11,7 @@ using static HostedApplicationTests;
 using DisplayNameAttribute = TUnit.Core.DisplayNameAttribute;
 
 // region-appearance/1 (host-protocol.md, Appearance in a region): the guest merges a region window's override with the
-// host's desktop appearance for that window's pages only, and Runic's host sends the override from
+// host's desktop appearance for that window's pages only, and Runic Artifex's host sends the override from
 // RaxHostedRegionOptions.Appearance and RaxHostedRegion.SetAppearanceAsync, and its colour scheme to the host page.
 internal sealed class HostedRegionAppearanceTests
 {
@@ -197,7 +197,7 @@ internal sealed class HostedRegionAppearanceTests
         Check(await host.Exited.WaitScaledAsync(Timeout) == 0, $"The guest did not exit cleanly:\n{host.StandardError}");
     }
 
-    // ----- Runic's host
+    // ----- Runic Artifex's host
 
     private sealed class AppearancePolicy(string region, RaxHostedAppearance? appearance) : IRaxHostedWindowPolicy
     {
@@ -210,7 +210,7 @@ internal sealed class HostedRegionAppearanceTests
         }
     }
 
-    // Runic's host and guest: the policy's override reaches the guest's page before its first content and the host page's
+    // Runic Artifex's host and guest: the policy's override reaches the guest's page before its first content and the host page's
     // frame as its colour scheme; SetAppearanceAsync changes both, coalesces, works detached, survives a move, and
     // answers false once the region ended.
     [Test]

@@ -21,7 +21,7 @@ import { pageInstance, slotsOf } from "./scope.js";
 import { reportBridgeError, waitForBridgeIn, type RaxBridgeClient } from "./transport.js";
 
 // The page's Views connection: the only place this module reaches the page runtime. A host page's regions belong to the
-// page instance (specs/application/README.md, "Runic instances"), whose slots these three functions use.
+// page instance (specs/application/README.md, "Runic Artifex instances"), whose slots these three functions use.
 const pageConnection = {
   waitForBridge: (): Promise<RaxBridgeClient> => waitForBridgeIn(slotsOf(pageInstance())),
   runtime: (bridge: RaxBridgeClient): SharedRuntime => sharedRuntimeFor(slotsOf(pageInstance()), bridge),

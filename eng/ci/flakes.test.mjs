@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { root } from '../run.mjs';
 import { collect, failingTests, firstError, format, messageHead, normalizeError, platforms, report, sinceDate, stepLog, withSmallerPages } from './flakes.mjs';
 
-// Recorded, trimmed gh api responses of rax-sdk's ci.yml runs on 2026-11-16 and 17:
+// Recorded, trimmed gh api responses of sdk's ci.yml runs on 2026-11-16 and 17:
 // - the VoiceOver return (#1093, closed) and PathWatcher (#1008, reopened) flakes twice each, both passing on a rerun;
 // - a Windows test session that hit its --timeout;
 // - a merge queue entry whose two jobs failed the same bun test;
@@ -97,7 +97,7 @@ test('a step whose log names no test takes its first meaningful ##[error] line, 
   assert.equal(firstError(read('log-133503092706.txt')).slice(0, 60), 'error RAXBRIDGE016: The frontend install \'pnpm install --fro');
 });
 
-// Failure texts from rax-sdk ci.yml job logs of 2026-10-22 to 2026-11-18 (M2's 31 days), trimmed.
+// Failure texts from sdk ci.yml job logs of 2026-10-22 to 2026-11-18 (M2's 31 days), trimmed.
 test('a step error is the cause the log printed, not an echo, a wrapper or a follow-up error', () => {
   const at = text => text.split('\n').map((line, index) => `2026-11-12T10:00:${String(index).padStart(2, '0')}.1234567Z ${line}`).join('\n');
   // Windows message boxes (job 128362699302): a passing case's captured stderr is echoed; the step then exited 127.

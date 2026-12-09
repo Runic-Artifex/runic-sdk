@@ -1,5 +1,5 @@
 <script lang="ts">
-  // The window's in-page menu bar with Bits UI's Menubar. Runic provides the state, invoke and the keyboard requests
+  // The window's in-page menu bar with Bits UI's Menubar. Runic Artifex provides the state, invoke and the keyboard requests
   // (useMenuBar); Bits UI provides the WAI-ARIA menubar: roles, roving focus, arrow keys, typeahead and Escape.
   import { Menubar } from "bits-ui";
   import { SvelteMap } from "svelte/reactivity";

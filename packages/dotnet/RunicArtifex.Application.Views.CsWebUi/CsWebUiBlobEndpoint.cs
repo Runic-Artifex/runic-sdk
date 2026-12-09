@@ -11,7 +11,7 @@ namespace RunicArtifex.Application.Views.CsWebUi;
 // blobs/1 on CS-WebUI. WebUI's file handler sees only a path and answers with one buffered response, so it can neither
 // stream a blob nor read an upload. Each window therefore serves its blobs and uploads from a loopback listener of its
 // own, at http://localhost:{port}/_rax/blobs/{token} and /_rax/upload. The listener is http.sys (HttpListener) on
-// Windows and Runic's own loopback HTTP/1.1 server elsewhere (LoopbackHttpServer), whose parser refuses what it does not
+// Windows and Runic Artifex's own loopback HTTP/1.1 server elsewhere (LoopbackHttpServer), whose parser refuses what it does not
 // need: the managed HttpListener of other systems keeps the TLS stack and an HttpClient in every NativeAOT application.
 //
 // - The page's origin is WebUI's (another port), so the listener answers CORS for that origin only, and with

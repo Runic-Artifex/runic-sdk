@@ -286,7 +286,7 @@ A View's `fingerprint`, format `rax.views.fingerprint/1`, is the **uppercase hex
 the [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) canonical form of the View's [projection](#projection). It
 identifies what the View exposes on the wire. A producer derives the View's contracts from it
 ([below](#derived-contracts)). It computes the fingerprint from the descriptions it writes the IR from: at build time
-for the IR, and at run time for its own contracts if it does not embed the values. Every Runic producer writes this
+for the IR, and at run time for its own contracts if it does not embed the values. Every Runic Artifex producer writes this
 format since 0.24. Before that, the .NET producer wrote one hash over every View of the assembly
 (`rax-bridge-contract-v6`).
 

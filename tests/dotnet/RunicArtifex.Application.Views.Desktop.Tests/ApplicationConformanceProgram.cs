@@ -18,7 +18,7 @@ namespace RunicArtifex.Application.Views.Desktop.Tests;
 // (development-host-profile.md). It runs RaxDesktopHost with one Main Window, whose start page is index.html or
 // app/index.html of a web root it writes, and no surface options of its own, as an application that dotnet rax dev starts. The process's
 // environment decides serve-only and Development; the presentation argument decides the rest:
-// - window: Runic Desktop windows without a screen (HeadlessWindowHostFactory), which load no page, so the runner is the
+// - window: Runic Artifex Desktop windows without a screen (HeadlessWindowHostFactory), which load no page, so the runner is the
 //   page; the control channel reports the address each window loads;
 // - webview: the platform's own windows and web engine, for the inspector variables.
 // The control channel is a loopback connection to the adapter (RAX_TEST_CONTROL_PORT), one JSON object per line: the
@@ -72,7 +72,7 @@ internal static partial class ApplicationConformanceProgram
             desktopOptions = desktopOptions with
             {
                 ConfigureServices = server => server.AddLogging(logging => logging.AddProvider(new ControlLoggerProvider(control))),
-                // Runic Desktop's diagnostics, such as why a presentation was unavailable, as warnings of the log.
+                // Desktop's diagnostics, such as why a presentation was unavailable, as warnings of the log.
                 DiagnosticSink = diagnostic => control.Send(new JsonObject
                 {
                     ["event"] = "log",
@@ -268,7 +268,7 @@ internal static partial class ApplicationConformanceProgram
             });
     }
 
-    // Runic Desktop windows without a screen: each reports the address it would load on the control channel, and loads
+    // Desktop windows without a screen: each reports the address it would load on the control channel, and loads
     // nothing, so the runner connects as its page.
     private sealed class HeadlessWindowHostFactory(Control control) : IDesktopWindowHostFactory
     {

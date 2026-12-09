@@ -9,7 +9,7 @@ using RunicArtifex.Platform;
 using TUnit.Core;
 using CsWebUiWindowPresentation = cswebui::RunicArtifex.Application.Views.CsWebUi.CsWebUiWindowPresentation;
 
-// sdk#864, P5 (side-panel/DESIGN.md §3.2, §3.5; D062.8): a Runic Window's IRaxWindowPresentation opens the side panel of
+// sdk#864, P5 (side-panel/DESIGN.md §3.2, §3.5; D062.8): a Runic Artifex Window's IRaxWindowPresentation opens the side panel of
 // its DesktopWindow, and every other presentation refuses it with Unsupported.
 internal sealed class SidePanelPresentationChecks
 {

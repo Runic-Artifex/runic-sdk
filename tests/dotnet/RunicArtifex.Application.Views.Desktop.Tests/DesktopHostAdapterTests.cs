@@ -414,7 +414,7 @@ internal sealed class DesktopWindowTests
         }
     }
 
-    // A Runic Desktop configuration error surfaces as the exception every host throws, with the Desktop one inside,
+    // A Runic Artifex Desktop configuration error surfaces as the exception every host throws, with the Desktop one inside,
     // and releases the Window's scope.
     [Test, NotInParallel(Order = 10)]
     public async Task DesktopConfigurationErrorsUseTheSharedException()

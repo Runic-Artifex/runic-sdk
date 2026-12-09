@@ -29,7 +29,7 @@ subscriptions made before a request (Request.Response across the sender's
 request-path namespace and the namespace-filtered Settings.SettingChanged),
 returned-handle validation, file descriptors, portal version guards, deadlines,
 cancellation, permission mapping and application callbacks remain handwritten. Generated members
-for newer portal versions do not mean the public Runic API uses those features.
+for newer portal versions do not mean the public Runic Artifex API uses those features.
 
 Run `direnv exec . node eng/portals/check-protocol.mjs` from the SDK root for an
 offline integrity check. To update, select a reviewed upstream commit, download

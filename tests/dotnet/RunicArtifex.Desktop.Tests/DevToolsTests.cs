@@ -79,7 +79,7 @@ public sealed class DevToolsTests
         Assert.False(await host.OpenDevToolsAsync());
     }
 
-    // D067.6: Runic removes from a profile the extensions it installed whose folders are no longer listed, and only those.
+    // D067.6: Runic Artifex removes from a profile the extensions it installed whose folders are no longer listed, and only those.
     [Test]
     public void ExtensionsNoLongerListedAreRemovedAndOnlyRunicsOwn()
     {

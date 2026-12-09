@@ -307,7 +307,7 @@ public sealed partial class BridgeShapeAnalyzer
     private sealed partial class ViewModelAnalysis
     {
         // ReactiveUICodegenConvention.InspectCommand and InspectInteraction (RAXBRIDGE025): a ReactiveUI member needs
-        // the Runic ReactiveUI adapter whose helpers the generated Bridge calls, and an interaction of its flavor.
+        // the Runic Artifex ReactiveUI adapter whose helpers the generated Bridge calls, and an interaction of its flavor.
         private void CheckReactiveAdapter(List<IPropertySymbol> commands, IPropertySymbol[] declared)
         {
             var adapter = symbols.ReactiveAdapter;

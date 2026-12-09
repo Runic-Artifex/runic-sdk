@@ -52,7 +52,7 @@ keeps telemetry in memory only.
 
 ### 2. Export the .NET spans
 
-Runic records spans with the `ActivitySource` named `RunicArtifex.Application.Views` but ships no exporter. Add the
+Runic Artifex records spans with the `ActivitySource` named `RunicArtifex.Application.Views` but ships no exporter. Add the
 OpenTelemetry SDK and its OTLP exporter to the application:
 
 ```sh
@@ -127,7 +127,7 @@ The export needs the development client (`devtools` not `false`). The Angular CL
   ids of the Bridge spans in your telemetry. The values are bounded (256 characters for `traceparent`, 512 for
   `tracestate`), one that does not parse is ignored, and handler timing stays Development-only. Treat trace ids from
   the page as untrusted, as you would those of an incoming HTTP request. The ViewModel's spans
-  follow, because Runic runs model turns in the `ExecutionContext` of the request that queued them.
+  follow, because Runic Artifex runs model turns in the `ExecutionContext` of the request that queued them.
 - The page's span is a client span from the call's start (the click) to the moment the page reached the reply's
   revision. The .NET span is a server span inside it.
 - The [Views protocol](../specs/application/README.md#trace-context) describes the feature, and the

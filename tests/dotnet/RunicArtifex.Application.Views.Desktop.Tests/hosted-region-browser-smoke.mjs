@@ -87,7 +87,7 @@ try {
 
   browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, headless: true });
   const context = await browser.newContext();
-  // Other local applications' cookies, on every loopback name the frame could use; one named like Runic's own.
+  // Other local applications' cookies, on every loopback name the frame could use; one named like Runic Artifex's own.
   const cookies = [];
   for (const site of ["http://127.0.0.1", "http://localhost", "http://[::1]"]) {
     cookies.push({ name: "other-app-strict", value: "1", url: `${site}/`, httpOnly: true, sameSite: "Strict" });

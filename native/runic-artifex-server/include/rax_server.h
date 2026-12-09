@@ -1,5 +1,5 @@
 /*
- * The C ABI of the experimental native Runic Desktop server (native/runic-artifex-server, src/ffi.rs). ABI version 6.
+ * The C ABI of the experimental native Runic Artifex Desktop server (native/runic-artifex-server, src/ffi.rs). ABI version 6.
  *
  * Threading: every function may be called from any thread. Callbacks run on the server's threads, never while a
  * caller waits inside a rax_server_* function, and none starts after rax_server_stop returned. A callback must
@@ -31,7 +31,7 @@
  * without a response. Without on_admit every connection is served.
  *
  * Names (ABI 6): the library is librax_server (rax_server.dll on Windows), its functions, types and macros take the
- * rax_server_, Rax and RAX_SERVER_ prefixes, and the behaviour is ABI 5's. ABI 1 to 5 were rax_server.
+ * rax_server_, Rax and RAX_SERVER_ prefixes, and the behaviour is ABI 5's. ABI 1 to 5 were "runic_server". rax-rename: keep
  */
 #ifndef RAX_SERVER_H
 #define RAX_SERVER_H

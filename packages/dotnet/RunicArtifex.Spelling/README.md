@@ -3,7 +3,7 @@
 An application's own spell checker: Hunspell dictionaries and a checker that marks the misspelled words of a text in the
 language it is written in, leaving out the ranges the application names, such as placeholders and markup.
 
-> **Preview.** RunicArtifex.Spelling ships on a prerelease version of its own (`0.24.0-preview.1`) and is outside the 1.0
+> **Preview.** RunicArtifex.Spelling ships on a prerelease version of its own (`0.25.0-preview.1`) and is outside the 1.0
 > compatibility promise, as `RunicArtifex.Application.Views.CsWebUi` is: its API may change in any release.
 
 A webview's spell checker cannot do this for an application. On WebKitGTK and macOS it belongs to the process and checks
@@ -22,7 +22,7 @@ var dictionaries = new SpellingDictionaries(new SpellingDictionariesOptions
 {
     UserLanguages = RunicArtifex.Platform.DesktopLanguages.Preferred, // optional: the region of a tag without one
 });
-var userWords = await SpellingUserWords.OpenAsync(); // shared by every Runic application of the user
+var userWords = await SpellingUserWords.OpenAsync(); // shared by every Runic Artifex application of the user
 
 var availability = dictionaries.GetAvailability("de-CH");
 if (availability.Installed is { } dictionary)
@@ -57,7 +57,7 @@ else if (availability.Download is { } download)
 - Known words count as spelled right: one written with a capital must be written so, one in lower case may also start a
   sentence, and either may be written all in capitals or with `'s`.
 - `SpellingUserWords` is the user's own word list: a UTF-8 file of one word per line, by default `user-words.txt` in the
-  directory all Runic applications share (below), or a file the application names. `AddAsync` and `RemoveAsync` keep the
+  directory all Runic Artifex applications share (below), or a file the application names. `AddAsync` and `RemoveAsync` keep the
   words another application added; a checker sees a change at once. Only the user can read the file: each write replaces
   it with a new file of mode 0600 on Linux and macOS, or with an access list of the user alone on Windows, and a
   directory created for it is 0700.
@@ -71,10 +71,10 @@ dictionary whose `.aff` names a code page in its `SET` line, such as ISO8859-15,
 | Source | What | Directories |
 | --- | --- | --- |
 | Bundled | The application's own: the package's English dictionaries, which its build targets copy into the build and publish output, and `SpellingDictionariesOptions.ApplicationDirectories` | `RAX_SPELLING_DICTIONARIES`, then `dictionaries/` beside the program (on macOS also the bundle's `Contents/Resources/dictionaries`, where `dotnet rax package macos` puts it) |
-| Downloaded | Dictionaries of the catalog, downloaded when the user asks, shared by every Runic application of the user | Linux: `$XDG_DATA_HOME/rax/dictionaries` (`~/.local/share/rax/dictionaries`); Windows: `%LOCALAPPDATA%\Runic\dictionaries`; macOS: `~/Library/Application Support/Runic/dictionaries`; or `SpellingDictionariesOptions.DownloadDirectory` |
+| Downloaded | Dictionaries of the catalog, downloaded when the user asks, shared by every Runic Artifex application of the user | Linux: `$XDG_DATA_HOME/rax/dictionaries` (`~/.local/share/rax/dictionaries`); Windows: `%LOCALAPPDATA%\Runic\dictionaries`; macOS: `~/Library/Application Support/Runic/dictionaries`; or `SpellingDictionariesOptions.DownloadDirectory` |
 | System | Hunspell dictionaries already on the computer (`UseSystemDictionaries = false` leaves them out) | Linux: `$DICPATH`; `hunspell/`, `myspell/` and `myspell/dicts/` under `$XDG_DATA_HOME` and each `$XDG_DATA_DIRS` entry; `/usr/share/hunspell`, `/usr/share/myspell`. macOS: `~/Library/Spelling`, `/Library/Spelling`. Windows: each language's directory under `%APPDATA%\Microsoft\Spelling` |
 
-On NixOS the profiles are on `$XDG_DATA_DIRS`, and an application built with Runic's Nix builder finds the dictionaries
+On NixOS the profiles are on `$XDG_DATA_DIRS`, and an application built with Runic Artifex's Nix builder finds the dictionaries
 its `spellingDictionaries` names there too.
 
 **Precedence.** When several sources have a dictionary of the same name, the first wins: the application's own (with
@@ -89,7 +89,7 @@ British, Canadian with American, Austrian, Luxembourg and Belgian German with Ge
 Switzerland's); for a tag without a region, the region of each of the user's languages that is this language; the
 language's usual region (`en_US`, `de_DE`); the language alone (`de`); then any other of the language's. A language is
 never checked with another language's dictionary, and a script stays apart (`sr-Latn` never reads with Cyrillic `sr`).
-Runic Desktop names the platform checkers' dictionaries from the same code, more strictly: a region there never reads
+Runic Artifex Desktop names the platform checkers' dictionaries from the same code, more strictly: a region there never reads
 with another region's dictionary.
 
 **Availability.** `GetAvailability(tag)` says what checks a language now (`Bundled`, `Downloaded`, `System`), or that a
@@ -102,7 +102,7 @@ downloads by itself.
 
 The catalog (`SpellingCatalog.Default`) lists 90 Hunspell dictionaries, each pinned to a commit of its source: every
 file by its `raw.githubusercontent.com` address at that commit, with its SHA-256 and size, and each dictionary's license
-(`SpellingCatalogEntry.License`, an SPDX expression). `eng/spelling/generate-catalog.mjs` in the Runic SDK repository
+(`SpellingCatalogEntry.License`, an SPDX expression). `eng/spelling/generate-catalog.mjs` in the Runic Artifex SDK repository
 generates it and checks every file against the commit's Git tree.
 
 - [wooorm/dictionaries](https://github.com/wooorm/dictionaries) for every language but German: it names every

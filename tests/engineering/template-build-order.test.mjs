@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { templateFrontendDirectory, templateFrontends } from "../../eng/release/template-locks.mjs";
 
-// A Vite plugin can generate modules a type check needs, such as the Runic Translations
+// A Vite plugin can generate modules a type check needs, such as the Runic Artifex Translations
 // virtual:rax-translations/... declarations, which exist only once Vite has run. On a clean
 // checkout the template's build must therefore bundle before it type-checks
 // (translations#84).

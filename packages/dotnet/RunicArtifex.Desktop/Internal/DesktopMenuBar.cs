@@ -9,7 +9,7 @@ internal static class DesktopMenuBar
     internal const string DuplicateCode = "menu-shortcut-duplicate";
     internal const string UnsupportedCode = "menu-bar-unsupported";
 
-    // The key equivalents of the standard menus Runic Desktop provides on macOS, with their items.
+    // The key equivalents of the standard menus Runic Artifex Desktop provides on macOS, with their items.
     internal static (DesktopShortcut Shortcut, string Item)[] Reserved => DesktopMenuPlanner.ReservedMacOS;
 
     internal const string RadioCheckedCode = "menu-radio-checked";

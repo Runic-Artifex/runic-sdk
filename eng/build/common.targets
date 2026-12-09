@@ -1,5 +1,5 @@
 <Project>
-  <!-- Wrappers map their Runic<Component>ShippingProject flag to RaxPolicyShippingProject. -->
+  <!-- Wrappers map their Runic Artifex<Component>ShippingProject flag to RaxPolicyShippingProject. -->
   <!-- RaxTrimmable=false opts a test-only shipping package out of trimming and its analyzers. -->
   <PropertyGroup Condition="'$(RaxPolicyShippingProject)' == 'true' and '$(RaxTrimmable)' != 'false'">
     <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == '' and ('$(RaxVerificationBuild)' == 'true' or '$(PublishTrimmed)' == 'true' or '$(PublishAot)' == 'true')">true</EnableTrimAnalyzer>

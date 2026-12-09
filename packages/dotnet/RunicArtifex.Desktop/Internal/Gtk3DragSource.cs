@@ -9,7 +9,7 @@ namespace RunicArtifex.Desktop.Internal;
 //   primary button press on the view as its trigger event (kept by the menus' trigger handler). GTK grabs the pointer
 //   from WebKit's implicit grab. The targets are GTK's URI targets (text/uri-list, and the FileTransfer portal's
 //   application/vnd.portal.files and application/vnd.portal.filetransfer when the portal runs, which GTK 3.24.37 and
-//   later serialize itself, so a Flatpak application drags files out without Runic's help) and its text targets
+//   later serialize itself, so a Flatpak application drags files out without Runic Artifex's help) and its text targets
 //   (UTF8_STRING, text/plain;charset=utf-8 and the legacy ones).
 // - The drag's drag-data-get, drag-failed and drag-end handlers on the web view are connected for that drag only and
 //   act only for its context, so WebKit's own drags are unaffected.

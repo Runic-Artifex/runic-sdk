@@ -7,7 +7,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Views.Translations.Tests;
 
-// The rax-views catalog: English matches the English Runic shows without it, German covers every text.
+// The rax-views catalog: English matches the English Runic Artifex shows without it, German covers every text.
 public sealed class CatalogTests
 {
     [Test]
@@ -15,7 +15,7 @@ public sealed class CatalogTests
     {
         Require(RaxViewsTranslations.CatalogId == RaxViewsTextCatalog.CatalogId
             && ReferenceEquals(RaxViewsTranslations.CatalogRegistration, RaxViewsTextCatalog.Registration), "The public catalog members differ.");
-        // The generated classes are internal: their shape is the Translations generator's, not Runic's public API.
+        // The generated classes are internal: their shape is the Translations generator's, not Runic Artifex's public API.
         Require(!typeof(RaxViewsText).IsPublic && !typeof(RaxViewsTextCatalog).IsPublic && !typeof(RaxViewsTextMessages).IsPublic,
             "A generated catalog class is public.");
         Require(RaxViewsTextCatalog.CatalogId == "rax-views" && RaxViewsTextCatalog.DefaultLocale == "en",
@@ -24,7 +24,7 @@ public sealed class CatalogTests
             $"Locales: {string.Join(", ", RaxViewsTextCatalog.SupportedLocales)}.");
     }
 
-    // The English texts are the defaults of DesktopPlatformTexts, with the key names Runic writes in English.
+    // The English texts are the defaults of DesktopPlatformTexts, with the key names Runic Artifex writes in English.
     [Test]
     public void EnglishPlatformTextsAreRunicsDefaults()
     {
@@ -54,7 +54,7 @@ public sealed class CatalogTests
         DesktopPlatformTexts.Current = null!;
     }
 
-    // The README's mapping to DesktopStandardMenuTitles: English gives Runic's defaults, German retitles every menu.
+    // The README's mapping to DesktopStandardMenuTitles: English gives Runic Artifex's defaults, German retitles every menu.
     [Test]
     public void TheMenuTitlesCoverEveryStandardMenu()
     {
@@ -70,7 +70,7 @@ public sealed class CatalogTests
             $"RaxViewsMenuTitles: {string.Join(", ", names)}");
     }
 
-    // As in the README: the members have the same names; {0} stays for the application's name, which Runic inserts.
+    // As in the README: the members have the same names; {0} stays for the application's name, which Runic Artifex inserts.
     internal static DesktopStandardMenuTitles StandardMenuTitles(RaxViewsMenuTitles titles) => new()
     {
         About = titles.About, Hide = titles.Hide, HideOthers = titles.HideOthers, ShowAll = titles.ShowAll, Quit = titles.Quit,

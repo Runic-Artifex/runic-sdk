@@ -15,7 +15,7 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="Microsoft.Extensions.Logging.Console" />
     <PackageReference Include="ReactiveUI" />
-    <!-- Runic Translations: one catalog, Frontend/translations/rax.json, for the page and C#. The build generates
+    <!-- Runic Artifex Translations: one catalog, Frontend/translations/rax.json, for the page and C#. The build generates
          ProjectText (messages, References factories, ProjectTextCatalog.Registration) and the page's ESM. -->
     <PackageReference Include="RunicArtifex.Translations" />
     <PackageReference Include="RunicArtifex.Translations.Build" PrivateAssets="all" />

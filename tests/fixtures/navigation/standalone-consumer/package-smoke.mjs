@@ -1,4 +1,4 @@
-// Proves that the packed RunicArtifex.Navigation installs and runs on its own: no Runic
+// Proves that the packed RunicArtifex.Navigation installs and runs on its own: no Runic Artifex
 // build targets, generator, Node or host (W240-001 §11). Restores the consumer
 // in a temporary copy from the packed feed, checks the package layout and the
 // restored graph, runs it with JIT, then publishes and runs it with NativeAOT on Linux.
@@ -97,12 +97,12 @@ try {
   const env = environment();
   run(dotnet, ["restore", "StandaloneConsumer.csproj", ...properties], env);
 
-  // 2. RunicArtifex.Navigation is the only Runic library in the restored graph.
+  // 2. RunicArtifex.Navigation is the only Runic Artifex library in the restored graph.
   const assets = JSON.parse(readFileSync(join(directory, "obj/project.assets.json"), "utf8"));
   const rax = Object.keys(assets.libraries).filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library));
   assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`], `Unexpected Runic libraries: ${rax.join(", ")}`);
 
-  // 3. NuGet imports no Runic build assets, and no Bridge build property is defined.
+  // 3. NuGet imports no Runic Artifex build assets, and no Bridge build property is defined.
   for (const file of readdirSync(join(directory, "obj")).filter(name => /\.nuget\.g\.(props|targets)$/.test(name))) {
     const imports = [...readFileSync(join(directory, "obj", file), "utf8").matchAll(/<Import\s+Project="([^"]+)"/g)].map(([, path]) => path);
     assert.ok(!imports.some(path => /runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(path)), `${file} imports a Runic package: ${imports.join(", ")}`);

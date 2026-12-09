@@ -46,14 +46,14 @@ internal sealed partial class LinuxWebKitGtkHost
     private void ReleaseRestoreBounds() => _restore.Reset(_restore.Current);
     // Which wait the one-second fallback belongs to, so an earlier wait's fallback cannot end a later one.
     private int _maximizeAtSizeWait;
-    // GTK thread only: when Runic last asked GTK to maximize the shown window (Environment.TickCount64), until GTK reports
-    // it maximized or Runic unmaximizes it. On its way to maximized, Openbox reports the window normal at another frame,
+    // GTK thread only: when Runic Artifex last asked GTK to maximize the shown window (Environment.TickCount64), until GTK reports
+    // it maximized or Runic Artifex unmaximizes it. On its way to maximized, Openbox reports the window normal at another frame,
     // which is not the bounds it restores to (#1004); a window manager may also refuse the maximize, so it counts as
     // pending for MaximizeRequestWait at most.
     private long? _maximizeRequestedAt;
     private const long MaximizeRequestWait = 3000;
 
-    // GTK thread only: Runic asked for a maximize that GTK does not report yet.
+    // GTK thread only: Runic Artifex asked for a maximize that GTK does not report yet.
     private bool MaximizePending => _maximizeRequestedAt is { } at && Environment.TickCount64 - at < MaximizeRequestWait;
 
     // GTK thread only: gtk_window_maximize and gtk_window_unmaximize, with the request recorded for MaximizePending.

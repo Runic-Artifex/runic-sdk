@@ -1,4 +1,4 @@
-// The Runic Desktop presentation contract's portable cases (specs/desktop/conformance): its behavioral scenarios and
+// The Runic Artifex Desktop presentation contract's portable cases (specs/desktop/conformance): its behavioral scenarios and
 // codec vectors as one list, scenarios first, each in path order. A case's set is its `area`, its role `host` (the
 // presentation host under test), and its requirements a scenario's `requires`. A vector names its wire `profile`.
 import { readdirSync, readFileSync } from "node:fs";

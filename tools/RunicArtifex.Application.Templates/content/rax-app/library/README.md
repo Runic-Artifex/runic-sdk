@@ -1,7 +1,7 @@
 # RaxWindowApp
 
 A .NET 10 desktop application with a __FRONTEND_NAME__ frontend, and a library
-beside it, RaxCoreLibrary, created from the Runic application template with
+beside it, RaxCoreLibrary, created from the Runic Artifex application template with
 `--library RaxCoreLibrary`. The library holds ViewModels and Views that more
 than one application can present. Its build generates their TypeScript clients
 into the library's own frontend package, which the application's page imports

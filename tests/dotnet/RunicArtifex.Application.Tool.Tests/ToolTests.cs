@@ -543,8 +543,8 @@ internal sealed partial class ToolTests
         True(ViteBuildInputs.ParseRaxPlugin("RAX_VITE_INPUTS={\"root\":\"/app\",\"inputs\":[],\"rax\":false}") == false, "A configuration without rax() is reported.");
         True(ViteBuildInputs.ParseRaxPlugin("RAX_VITE_INPUTS={\"root\":\"/app\",\"inputs\":[]}") is null, "An older probe says nothing.");
         Contains(ViteBuildInputs.CreateProbe(""), "plugin?.name === \"rax\"");
-        // raxDevSession() ("rax:dev-session") was removed in 0.15; a configuration that still imports it fails to load.
-        DoesNotContain(ViteBuildInputs.CreateProbe(""), "rax:dev-session");
+        // `runicDevSession()` ("runic:dev-session") was removed in 0.15; a configuration that still imports it fails to load.  // rax-rename: keep
+        DoesNotContain(ViteBuildInputs.CreateProbe(""), "runic:dev-session");  // rax-rename: keep
 
         True(ViteDevelopmentServer.ConfirmsSession(configuration with { UsesRaxVitePlugin = true }), "The resolved configuration decides.");
         False(ViteDevelopmentServer.ConfirmsSession(configuration with { UsesRaxVitePlugin = false }), "Without rax() nothing can confirm.");
@@ -851,7 +851,7 @@ internal sealed partial class ToolTests
         var watching = new DevOptions(null, "Debug", true, true, true, false, []);
         Equal($"[dev] Assets: {noServer.FrontendOutputDirectory} (served live; windows reload on change)",
             DevApplication.DescribeAssets(noServer, watching));
-        // Both hosts referenced: Runic Desktop serves it live.
+        // Both hosts referenced: Runic Artifex Desktop serves it live.
         Equal($"[dev] Assets: {noServer.FrontendOutputDirectory} (served live; windows reload on change)",
             DevApplication.DescribeAssets(noServer with { ApplicationHosts = ["cswebui", "desktop"] }, watching));
         Equal("[dev] Assets: the CS-WebUI host shows the initial build; restart to see frontend changes",
@@ -986,7 +986,7 @@ internal sealed partial class ToolTests
         }
     }
 
-    // #1087: the compatibility set defines the train's packages: rax-sdk's exactly, and the Command Line and
+    // #1087: the compatibility set defines the train's packages: sdk's exactly, and the Command Line and
     // Translations packages by the train gate's patterns. Other packages, RunicArtifex forks included, are not checked.
     [Test, DisplayName("doctor checks exactly the release train's packages")]
     public void DoctorChecksTrainPackagesOnly()
@@ -1023,7 +1023,7 @@ internal sealed partial class ToolTests
             ["RunicArtifex.DynamicData"] = "10.0.0",
             ["RunicArtifex.ReactiveUI.Validation"] = "9.0.0",
             ["RunicArtifex.ReactiveUI.Validation.Reactive"] = "9.0.0",
-            // Another author's package under the Runic prefix, and an @runic-artifex package of no train repository.
+            // Another author's package under the Runic Artifex prefix, and an @runic-artifex package of no train repository.
             ["RunicArtifex.Unrelated"] = "1.0.0",
             ["RunicArtifex.CommandLine"] = commandLine,
             ["RunicArtifex.CommandLine.Spectre"] = commandLine,
@@ -1034,7 +1034,7 @@ internal sealed partial class ToolTests
         Equal(DoctorStatus.Pass, forks.Status);
         Contains(forks.Message, $"match {authority.Id}");
 
-        // rax-sdk's packages need the exact version, RunicArtifex.Application.Views.Translations included.
+        // sdk's packages need the exact version, RunicArtifex.Application.Views.Translations included.
         DoctorCheck sdk = Inspect(new() { ["RunicArtifex.Application.Views.Translations"] = "0.1.0", ["RunicArtifex.DynamicData"] = "10.0.0" });
         Equal(DoctorStatus.Failure, sdk.Status);
         Contains(sdk.Message, "RunicArtifex.Application.Views.Translations 0.1.0 (expected");
@@ -1052,7 +1052,7 @@ internal sealed partial class ToolTests
         Contains(drift.Message, "@runic-artifex/vite-plugin-rax-translations ^0.1.0");
     }
 
-    // #1087 and D056: membership never rests on a Runic or RunicArtifex prefix, so it holds once the train's packages
+    // #1087 and D056: membership never rests on a Runic Artifex or RunicArtifex prefix, so it holds once the train's packages
     // are renamed to RunicArtifex.*, next to the RunicArtifex.DynamicData and RunicArtifex.ReactiveUI.Validation forks.
     [Test, DisplayName("train membership does not depend on a package id prefix")]
     public void TrainMembershipIsExplicit()
@@ -1063,7 +1063,7 @@ internal sealed partial class ToolTests
         Equal(Train(authority, "Translations"), authority.TrainRepositoryOfNuGetPackage("RunicArtifex.Translations.Tool"));
         Equal(Train(authority, "Translations"), authority.TrainRepositoryOfNpmPackage("@runic-artifex/vite-plugin-rax-translations"));
         Equal(Train(authority, "Command Line"), authority.TrainRepositoryOfNuGetPackage("RunicArtifex.CommandLine"));
-        // rax-sdk's own package, although its id contains Translations.
+        // sdk's own package, although its id contains Translations.
         Equal<TrainRepository?>(null, authority.TrainRepositoryOfNuGetPackage("RunicArtifex.Application.Views.Translations"));
         foreach (string other in new[] { "RunicArtifex.DynamicData", "RunicArtifex.ReactiveUI.Validation", "RunicArtifex.TranslationsExtra", "RunicArtifex.Unrelated", "Runic" })
             Equal<TrainRepository?>(null, authority.TrainRepositoryOfNuGetPackage(other));
@@ -1192,7 +1192,7 @@ internal sealed partial class ToolTests
         Equal(DoctorStatus.Warning, Check(sdk12, "dotnet-sdk").Status);
         Equal(DoctorStatus.Failure, Check(sdk12, "dotnet-runtime").Status);
 
-        // Runic Desktop on Kestrel also needs the ASP.NET Core runtime.
+        // Desktop on Kestrel also needs the ASP.NET Core runtime.
         DoctorProjectConfiguration kestrel = CreateDoctorProject(workspace, DoctorProjectConfiguration.DesktopPackage, out _) with { DesktopServer = "Kestrel" };
         DoctorCheck aspNetCore = Check(Inspect(kestrel, "11.0.100", withNet10), "dotnet-runtime");
         Equal(DoctorStatus.Failure, aspNetCore.Status);
@@ -1523,7 +1523,7 @@ internal sealed partial class ToolTests
     [Test, DisplayName("every Runic tool exit code follows one table")]
     public void ExitCodesFollowTheRaxTable()
     {
-        // dotnet rax uses Command Line's default policy, whose codes are the Runic tool table.
+        // dotnet rax uses Command Line's default policy, whose codes are the Runic Artifex tool table.
         RunicArtifex.CommandLine.DefaultExitCodePolicy policy = RunicArtifex.CommandLine.DefaultExitCodePolicy.Instance;
         Equal(0, policy.GetExitCode(RunicArtifex.CommandLine.CommandExitCategory.Success));
         Equal(1, policy.GetExitCode(RunicArtifex.CommandLine.CommandExitCategory.CommandFailure));

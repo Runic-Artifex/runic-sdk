@@ -7,7 +7,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Views;
 
 /// <summary>
-/// A host that opens application Windows: Runic Desktop (<c>RaxDesktopHost</c>) or CS-WebUI
+/// A host that opens application Windows: Runic Artifex Desktop (<c>RaxDesktopHost</c>) or CS-WebUI
 /// (<c>RaxCsWebUiHost</c>). Application code opens Windows with
 /// <see cref="RaxWindowHostExtensions.OpenWindowAsync{TWindow}"/>, which is the same on every host.
 /// </summary>
@@ -40,7 +40,7 @@ public interface IRaxWindowHost
     /// <remarks>
     /// Open a Window for a launch with the launch's activation context, such as <c>ApplicationLaunch.PlatformContext</c>
     /// of a launch the running instance received: Wayland compositors such as KWin give a new window focus only with the
-    /// activation token of the launch it answers. Runic Desktop presents its native window with the context; a host
+    /// activation token of the launch it answers. Desktop presents its native window with the context; a host
     /// that cannot use it, such as CS-WebUI or a browser, opens the Window and ignores the context, as this default
     /// implementation does.
     /// </remarks>
@@ -150,7 +150,7 @@ public sealed record RaxWindowOptions
 
     /// <summary>
     /// The directory of the built frontend. <see langword="null"/>, the default, is the web root next to the
-    /// application (<see cref="AppContext.BaseDirectory"/>), where the Runic build places it: <c>www</c>, or the
+    /// application (<see cref="AppContext.BaseDirectory"/>), where the Runic Artifex build places it: <c>www</c>, or the
     /// directory that the build property <c>RaxApplicationFrontendWebRoot</c> names. On macOS, an application in a
     /// bundle without that directory uses <c>Contents/Resources/www</c> (or the web root), where a bundle keeps it.
     /// </summary>
@@ -193,7 +193,7 @@ public sealed record RaxWindowOptions
     /// </summary>
     /// <remarks>
     /// <para>
-    /// On Runic Desktop an owned Window stays above its owner, has no taskbar button of its own, and hides and shows with
+    /// On Desktop an owned Window stays above its owner, has no taskbar button of its own, and hides and shows with
     /// it. A guarded owner's close asks its owned Windows' guards first, innermost first; any other close of the owner
     /// closes them without asking. See <c>DesktopWindowOptions.Owner</c>. A host that cannot own
     /// Windows, such as CS-WebUI, a browser fallback or serve-only mode, opens it on its own and logs
@@ -243,7 +243,7 @@ public sealed record RaxWindowOptions
     /// <see cref="RaxCloseDrain.None"/> unless the host's options set another.
     /// </summary>
     /// <remarks>
-    /// Hosts read it when the window opens. Runic Desktop's embedded windows (<c>RaxDesktopHostOptions.CloseDrain</c>),
+    /// Hosts read it when the window opens. Desktop's embedded windows (<c>RaxDesktopHostOptions.CloseDrain</c>),
     /// a hosted application's Windows and <c>RaxWindowTestHost</c> (<c>RaxWindowTestHostOptions.CloseDrain</c>) drain.
     /// A presentation that cannot keep its window open, such as an installed browser, serve-only mode or CS-WebUI, closes
     /// it at once and logs <c>WindowCloseDrainUnavailable</c> (event 1055); the Window's scope still waits for durable
@@ -260,7 +260,7 @@ public sealed record RaxWindowOptions
         ContentRoot ?? DefaultContentRoot(AppContext.BaseDirectory, OperatingSystem.IsMacOS(), Directory.Exists, DefaultWebRoot);
 
     /// <summary>
-    /// The runtime configuration option that the Runic build sets when <c>RaxApplicationFrontendWebRoot</c> names
+    /// The runtime configuration option that the Runic Artifex build sets when <c>RaxApplicationFrontendWebRoot</c> names
     /// another directory than <c>www</c>, so the application serves the directory the build copied the frontend to.
     /// RunicArtifex.Application.Views.Wpf reads the same option.
     /// </summary>
@@ -468,7 +468,7 @@ internal static class RaxWindowOpening
         }
         cancellationToken.ThrowIfCancellationRequested();
         // Before the ViewModel creates its commands: for example, the ReactiveUI adapter logs through the
-        // application's logger factory from here on, and reports a main-thread scheduler that is not Runic's.
+        // application's logger factory from here on, and reports a main-thread scheduler that is not Runic Artifex's.
         RaxWindowOpeningObservers.Notify(services, services.GetService<ILoggerFactory>());
         // IRaxWindowService opens further Windows on this host, also from the ViewModel resolved below.
         (services.GetService(typeof(RaxWindowService)) as RaxWindowService)?.Bind(host);
@@ -655,7 +655,7 @@ public sealed record RaxWindowValidationResult(IReadOnlyList<RaxWindowDiagnostic
 /// <remarks>
 /// <see cref="RaxWindowHostExtensions.OpenWindowAsync{TWindow}"/> and
 /// <see cref="RaxWindowValidationResult.ThrowIfInvalid"/> throw it. A host that rejects its own configuration,
-/// such as Runic Desktop's window options, reports its diagnostics here too, with its own exception as the inner exception.
+/// such as Desktop's window options, reports its diagnostics here too, with its own exception as the inner exception.
 /// </remarks>
 public sealed class RaxWindowConfigurationException : InvalidOperationException
 {

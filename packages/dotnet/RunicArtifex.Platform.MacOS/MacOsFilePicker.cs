@@ -314,7 +314,7 @@ internal sealed partial class MacOsFilePicker(INativeWindowOwner owner) : INativ
         if (SendBool(panel, Sel("isVisible")) != 0) Send(panel, Sel("orderFrontRegardless"));
     }
 
-    // Whether an AppKit event loop delivers a panel's events: Runic Desktop's, whose delegate is NSApp's, or [NSApp run],
+    // Whether an AppKit event loop delivers a panel's events: Runic Artifex Desktop's, whose delegate is NSApp's, or [NSApp run],
     // such as WebUI's for its WKWebView windows. Reads NSApp without creating it, so any thread may ask.
     private static unsafe bool HasEventLoop()
     {

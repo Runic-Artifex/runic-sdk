@@ -9,7 +9,7 @@ export const variable = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS";
 // dev's session file lists it in this form (debugEndpoints, tools/RunicArtifex.Tool/DevSession.cs).
 export const cdpEndpoint = port => `http://127.0.0.1:${port}/`;
 
-// A template JSON file as `dotnet new rax-app` generates it for Runic Desktop, but for the project name: the
+// A template JSON file as `dotnet new rax-app` generates it for Runic Artifex Desktop, but for the project name: the
 // //#if (<symbol>), //#if (<symbol> == "<value>"), //#else and //#endif blocks evaluated with `symbols` (by default
 // desktopHost, without --library), then whole-line comments removed, as the template's JSONC has them. A symbol missing
 // from `symbols` throws.

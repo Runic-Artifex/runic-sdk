@@ -153,8 +153,8 @@ internal sealed record DevProjectConfiguration(
     internal IReadOnlyList<string> ApplicationHosts { get; init; } = [];
 
     /// <summary>
-    /// Whether the application runs on CS-WebUI only, which serves the initial build. Runic Desktop serves the
-    /// frontend output directory live; an unrestored project is assumed to be on Runic Desktop.
+    /// Whether the application runs on CS-WebUI only, which serves the initial build. Runic Artifex Desktop serves the
+    /// frontend output directory live; an unrestored project is assumed to be on Desktop.
     /// </summary>
     internal bool RunsOnCsWebUiOnly => ApplicationHosts.Count != 0 && !ApplicationHosts.Contains("desktop");
 

@@ -7,13 +7,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsAotCompatible>true</IsAotCompatible>
     <PackageId>RunicArtifex.Platform.Windows.Elevation</PackageId>
-    <Description>Declared privileged actions for Runic applications on Windows: a UAC-elevated NativeAOT helper started with runas, with output and cancellation over a named pipe.</Description>
+    <Description>Declared privileged actions for Runic Artifex applications on Windows: a UAC-elevated NativeAOT helper started with runas, with output and cancellation over a named pipe.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The targets report RAXEL diagnostics with links to docs/diagnostics.md at the release tag. -->
     <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
   </PropertyGroup>
   <ItemGroup>
-    <!-- WindowsElevationOptions.Owner takes the window owner of Runic's hosts. -->
+    <!-- WindowsElevationOptions.Owner takes the window owner of Runic Artifex's hosts. -->
     <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
     <InternalsVisibleTo Include="RunicArtifex.Platform.Windows.Elevation.Tests" />
     <None Include="README.md" Pack="true" PackagePath="/" />

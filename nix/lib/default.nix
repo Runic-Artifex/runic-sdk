@@ -1,4 +1,4 @@
-# The Runic SDK's Nix library, exported by the flake as `lib`. Each function takes the consumer's nixpkgs first:
+# The Runic Artifex SDK's Nix library, exported by the flake as `lib`. Each function takes the consumer's nixpkgs first:
 #
 #   rax-sdk.lib.buildRunicArtifexApplication pkgs { pname = "my-app"; ... }
 #   rax-sdk.lib.mkDevShell pkgs { hosts = [ "desktop" ]; }

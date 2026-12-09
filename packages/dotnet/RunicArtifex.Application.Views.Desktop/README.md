@@ -1,8 +1,8 @@
 # RunicArtifex.Application.Views.Desktop
 
-Present Runic Windows and Views with
-[Runic Desktop](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md):
-native windows, embedded WebViews or browser presentations, and the Runic
+Present Runic Artifex Windows and Views with
+[Runic Artifex Desktop](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md):
+native windows, embedded WebViews or browser presentations, and the Runic Artifex
 platform services.
 
 ```sh
@@ -127,14 +127,14 @@ The same Window and `async host => ...` body run on CS-WebUI with
   `DesktopHost.Validate` accepts the window options. It returns every problem
   as a `RaxWindowDiagnostic` with a stable code and remediation: an error
   `bridge-not-registered`, the
-  [Runic Desktop codes](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md),
+  [Desktop codes](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md),
   and a warning `viewmodel-not-registered` when the container does not report
   the ViewModel through `IServiceProviderIsService`. A container can resolve
   services it does not report, so only the Bridge check fails; a container
   without `IServiceProviderIsService` is not checked. `ThrowIfInvalid()` throws
   a `RaxWindowConfigurationException`. `OpenWindowAsync` runs the same checks
   before it creates a surface and throws the same exception; a
-  `DesktopConfigurationException` from Runic Desktop becomes its
+  `DesktopConfigurationException` from Desktop becomes its
   `InnerException`. A missing Bridge is logged as event 1050 through the
   provider's `ILoggerFactory`.
 - `DesktopBridgeWindow<TViewModel>`, the Window's `Host`, owns the Window's scope, surface, and attachment.
@@ -361,7 +361,7 @@ The same Window and `async host => ...` body run on CS-WebUI with
   grant before it changes the file, and `CommitAsync`
   returns `NotCommitted(Conflict)` when the file changed or appeared since
   selection. A `false` result therefore means the file was not changed: tell the
-  user and offer Save As to another destination. Runic never falls back to
+  user and offer Save As to another destination. Runic Artifex never falls back to
   overwriting the file in place. The
   [portal guide](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Platform.Linux.Portal/README.md)
   describes the document-view mechanism and the GTK 3 opt-in. CS-WebUI's
@@ -467,7 +467,7 @@ The same Window and `async host => ...` body run on CS-WebUI with
   AppUserModelID your installer registers with the shell (an MSIX package's
   process uses the package's AppUserModelID instead), on Linux the
   reverse-DNS ID of the installed desktop entry (`org.example.Notes` for
-  `org.example.Notes.desktop`); macOS uses the bundle identifier. Runic does
+  `org.example.Notes.desktop`); macOS uses the bundle identifier. Runic Artifex does
   not derive it from the assembly or the GTK application ID. The overload
   checks it for the running system and throws `ArgumentException` when it is
   invalid there. Without an ID, `AddRaxPlatformServices()` lets the Linux
@@ -598,7 +598,7 @@ The same Window and `async host => ...` body run on CS-WebUI with
 The surface owns authenticated browser or embedded WebView sessions and
 removable capability bindings; the application Window owns its ViewModel scope
 and logical View lifetimes. `DesktopHostOptions` and `DesktopWindowOptions`
-select the browser or embedded backend; the Runic Desktop guide lists the
+select the browser or embedded backend; the Desktop guide lists the
 native prerequisites for each platform.
 
 The package's build targets copy its Views client into `www/` as
@@ -610,7 +610,7 @@ CS-WebUI, whose package copies its own client as `rax-views.js`. A project
 that references both hosts sets `RaxApplicationHost` (`desktop` or
 `cswebui`); see
 [the host of a page](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#the-host-of-a-page).
-Since 0.23 the build no longer copies the client as `rax-desktop-views.js`
+Since 0.23 the build no longer copies the client as `runic-desktop-views.js` <!-- rax-rename: keep -->
 (deprecated in 0.22): a page that loads that name gets a 404 and no Bridge, and
 the build reports warning `RAXBRIDGE019`. `rax({ desktop: true })`
 is not needed for a Views page. The adapter uses the same host-neutral client
@@ -618,13 +618,13 @@ contract as the CS-WebUI adapter, and its build defaults match
 `RunicArtifex.Application.Views.CsWebUi`, so `AddRaxViews()` is generated in
 `<RootNamespace>.RaxViewsComposition`.
 
-The [First Window on Runic Desktop](https://github.com/Runic-Artifex/sdk/tree/main/examples/first-window-desktop)
+The [First Window on Desktop](https://github.com/Runic-Artifex/sdk/tree/main/examples/first-window-desktop)
 example is a complete application. See the
 [host selection guide](https://docs.runic-artifex.eu/guides/desktop/host-selection/)
 to choose between this host and CS-WebUI.
 
 An exception from the application body passed to `Run` closes the windows,
-disposes the host and is rethrown by `Run`; Runic does not log it. The
+disposes the host and is rethrown by `Run`; Runic Artifex does not log it. The
 [crash reporting guide](https://docs.runic-artifex.eu/guides/desktop/crash-reporting/)
 shows how to log such crashes, capture a dump and keep NativeAOT symbols.
 
@@ -697,7 +697,7 @@ lists what each way of opening a window provides.
 An application with a command line, such as `my-app ui` next to other commands,
 starts its Window from a
 [RunicArtifex.CommandLine](https://www.nuget.org/packages/RunicArtifex.CommandLine) command
-with Runic Command Line 0.7.0-preview.2 or later (see its guide,
+with Runic Artifex Command Line 0.7.0-preview.2 or later (see its guide,
 [Start a UI host on the main thread](https://github.com/Runic-Artifex/runic-cli-sdk/blob/v0.7.0-preview.2/packages/dotnet/Runic.CommandLine/README.md#start-a-ui-host-on-the-main-thread)). `RaxDesktopHost.Run`
 and `DesktopEventLoop.Run` must be called on the process main thread before any
 `await`, and a command runs asynchronously, so the command does not start the
@@ -761,13 +761,13 @@ thread, or start the application in serve-only mode with
 
 ## Hosted applications
 
-A Runic Desktop application, the **host**, can show the Windows of another
-Runic Desktop application, the **guest**, in native windows of its own. Typical
+A Desktop application, the **host**, can show the Windows of another
+Desktop application, the **guest**, in native windows of its own. Typical
 hosts are launchers, suite shells and IDE-like applications that run tools as
 separate processes. Each guest keeps its own process, ViewModels, translations
-and Runic version, so a guest that crashes takes only its own windows with it.
+and Runic Artifex version, so a guest that crashes takes only its own windows with it.
 The two talk over the
-[Runic host protocol](../../../specs/desktop/host-protocol.md), `rax-host/1`.
+[Runic Artifex host protocol](../../../specs/desktop/host-protocol.md), `rax-host/1`.
 The [hosted windows example](../../../examples/hosted-windows/README.md) is a
 shell that hosts a counter.
 
@@ -806,7 +806,7 @@ An application changes behaviour only when it opts in. An application without a
 guest code path cannot be hosted, and one that never calls `StartAsync` hosts
 nothing.
 
-**Opt-in and policy.** Runic defines no flag or environment variable for hosted
+**Opt-in and policy.** Runic Artifex defines no flag or environment variable for hosted
 mode, so the processes a guest starts never inherit it. The host decides what a
 guest may do with `IRaxHostedWindowPolicy`: which windows open and how, its
 presentation requests, menus, dialogs and window services. Without a policy,
@@ -840,7 +840,7 @@ details.
 
 **Platform notes.**
 
-- Hosts and guests run on Runic Desktop only. A CS-WebUI or hosted application
+- Hosts and guests run on Desktop only. A CS-WebUI or hosted application
   cannot host. A serve-only application hosts only in regions of its pages
   ([browser hosts](#browser-serve-only-hosts)).
 - Hosted windows have no browser fallback: a browser tab would send the user's
@@ -1078,8 +1078,8 @@ var exitCode = await tool.Exited;
   so with it set the guest can open it later, while the user works elsewhere, and still have it counted as the
   user's.
 - **Limits.** `IRaxHostedWindowPolicy.Limits` (`RaxHostedLimits`) bounds a window's menu requests (20 a second by
-  default; Runic's guest sends its latest menus again when one is turned away), the dialogs a guest shows at once,
-  across its windows (one by default; another reports `ResourceBusy` to a Runic guest), its clipboard and monitor
+  default; Runic Artifex's guest sends its latest menus again when one is turned away), the dialogs a guest shows at once,
+  across its windows (one by default; another reports `ResourceBusy` to a Runic Artifex guest), its clipboard and monitor
   requests (20 a second), the files and links it opens (5 per ten seconds), its requests that can activate a window
   (present, minimize, set-visible, set-full-screen, toggle-maximized, maximize, restore and set-placement: 2 a second after a burst of 3) and its announcements (2 a second after a burst of 5). The host rebuilds a window's native bar
   at most every 50 milliseconds, however many changes arrive.
@@ -1127,9 +1127,9 @@ windows only if its window host implements `IDesktopEphemeralDataStoreWindowHost
 
 ### Showing a guest's window in a region
 
-With `region/1`, which Runic's guests of 0.18 and later implement (`RaxHostedWindowRequest.CanEmbed`), the policy
+With `region/1`, which Runic Artifex's guests of 0.18 and later implement (`RaxHostedWindowRequest.CanEmbed`), the policy
 can show a guest's Window in a region of one of the host's own pages instead of in a window of its own, such as an
-installer whose step page shows a check tool between its header and footer. The page declares the region with Runic's
+installer whose step page shows a check tool between its header and footer. The page declares the region with Runic Artifex's
 `<rax-hosted-region name="check">` element, and the region shows the guest's page in a frame from the guest's own
 loopback origin ([specification](../../../specs/desktop/host-protocol.md#regions-region1)). The
 [hosted regions guide](../../../docs/hosted-regions.md) covers both sides and troubleshooting, and the
@@ -1261,7 +1261,7 @@ ValueTask.FromResult(request.CanEmbedComponent
 
 #### Appearance in a region
 
-With `region-appearance/1` (0.19), which Runic's guests of 0.19 and later implement
+With `region-appearance/1` (0.19), which Runic Artifex's guests of 0.19 and later implement
 (`RaxHostedWindowRequest.CanOverrideAppearance`), the host gives a region window an **appearance override**, such as a
 wizard step in the design the user picked: each member of a `RaxHostedAppearance` that is not `null` replaces the host's
 desktop value for that window's pages, and `null` keeps it
@@ -1440,8 +1440,8 @@ The serve-only protocol, the same on both hosts:
   space-separated fields; a later release may add more after them.
 - **Stop.** Writing a line to standard input ends serving for every window
   serving at that moment; end of input, such as `</dev/null`, does not. On
-  Runic Desktop a window the application opens after that line serves until
-  the next one; on CS-WebUI the line ends the application. On Runic Desktop on Linux and
+  Desktop a window the application opens after that line serves until
+  the next one; on CS-WebUI the line ends the application. On Desktop on Linux and
   macOS, SIGTERM or Ctrl+C also requests shutdown. On Windows a test cannot
   send another process a termination signal, and killing it skips the
   application's cleanup, so write the line.
@@ -1451,7 +1451,7 @@ The serve-only protocol, the same on both hosts:
 `RaxServeOnlyApplication` in
 [RunicArtifex.Application.Testing](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Testing/README.md#the-whole-application-in-a-browser)
 implements it for browser tests. A headless Chromium, as in the
-[First Window on Runic Desktop](https://github.com/Runic-Artifex/sdk/tree/main/examples/first-window-desktop)
+[First Window on Desktop](https://github.com/Runic-Artifex/sdk/tree/main/examples/first-window-desktop)
 browser smoke, does not exercise the embedded WebView engine.
 
 To drive the embedded View itself from an in-process test, run script in it

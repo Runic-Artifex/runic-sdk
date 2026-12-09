@@ -5,7 +5,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Desktop.Tests;
 
-// B-3 (D045.3): the macOS host's one conversion between AppKit's bottom-left screen coordinates and Runic's top-left
+// B-3 (D045.3): the macOS host's one conversion between AppKit's bottom-left screen coordinates and Runic Artifex's top-left
 // ones. The native side, a window moved and restored on a real screen, is covered by
 // tests/native/RunicArtifex.Desktop.WebViewSmoke --monitors on the macOS CI runner.
 public sealed class MacOsCoordinatesTests
@@ -106,7 +106,7 @@ public sealed class MacOsCoordinatesTests
     [Test]
     public void LegacyPlacementRestoresToTheSamePlaceAndReportsTopLeft()
     {
-        // As Runic 0.11 saved it on macOS: the frame's bottom-left corner in AppKit points, the content size, no Origin.
+        // As Runic Artifex 0.11 saved it on macOS: the frame's bottom-left corner in AppKit points, the content size, no Origin.
         var legacy = JsonSerializer.Deserialize<DesktopWindowPlacement>(
             """{"X":100,"Y":200,"Width":800,"Height":600,"Maximized":false,"FullScreen":false}""")!;
         Assert.Null(legacy.Origin);

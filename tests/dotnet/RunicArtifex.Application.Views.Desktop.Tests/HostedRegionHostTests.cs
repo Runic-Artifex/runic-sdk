@@ -6,7 +6,7 @@ using RunicArtifex.Application.Views.Desktop.Hosting;
 using RunicArtifex.Desktop;
 using TUnit.Core;
 
-// region/1 on the host, end to end: Runic's host embeds the window of Runic's guest in a region of a host page that the test plays
+// region/1 on the host, end to end: Runic Artifex's host embeds the window of Runic Artifex's guest in a region of a host page that the test plays
 // (HostedRegionTestPage), and loads the frame launch address the guest answers without a browser.
 internal sealed class HostedRegionHostTests
 {

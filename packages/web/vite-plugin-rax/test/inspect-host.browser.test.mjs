@@ -1,4 +1,4 @@
-// Runic Inspect under `dotnet rax dev` (#1012): the window's document is the .NET host's page, served from its own
+// Runic Artifex Inspect under `dotnet rax dev` (#1012): the window's document is the .NET host's page, served from its own
 // origin, which loads Vite's modules from Vite's origin (tools/RunicArtifex.Tool/FrontendDevelopmentDocument.cs). Relative
 // URLs such as /__rax/sources name the host, so Inspect asks the Vite server over Vite's HMR connection instead: the
 // overview shows the command's C# location from the source map, its link opens it in the editor (a LAUNCH_EDITOR

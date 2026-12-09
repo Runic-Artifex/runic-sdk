@@ -8,7 +8,7 @@ using RunicArtifex.Application.Views;
 /// <summary>
 /// Loading the application assembly in the generator, which runs on
 /// Microsoft.NETCore.App only. The application may also use other shared
-/// frameworks: every Runic Desktop application uses Microsoft.AspNetCore.App,
+/// frameworks: every Runic Artifex Desktop application uses Microsoft.AspNetCore.App,
 /// which RunicArtifex.Desktop references, and a WPF application uses
 /// Microsoft.WindowsDesktop.App.
 /// </summary>
@@ -72,7 +72,7 @@ static class BridgeLoading
     private static readonly ConcurrentDictionary<string, bool> SharedFrameworkAssemblies = new(StringComparer.OrdinalIgnoreCase);
 
     // Whether an assembly of this name is in an installed shared framework, of
-    // any version. None of them can declare a Runic View base class. Each name
+    // any version. None of them can declare a Runic Artifex View base class. Each name
     // is looked up where it would be, not in a listing of every framework's
     // files: that listing reads thousands of directory entries, which took
     // more than 30 seconds on a cold Windows runner (#348).
@@ -106,9 +106,9 @@ static class BridgeLoading
     /// The application's types that load. A WPF or Windows Forms project also
     /// declares its Application, windows and controls, which derive from
     /// Windows Desktop framework types this process cannot load; other types
-    /// may need a framework or assembly that is missing too. Runic Views and
+    /// may need a framework or assembly that is missing too. Runic Artifex Views and
     /// ViewModels must not depend on them, so the types that load are
-    /// inspected. A Runic View that does not load (because of its ViewModel, or
+    /// inspected. A Runic Artifex View that does not load (because of its ViewModel, or
     /// its own base) is reported, naming the missing assemblies, and so is a
     /// type whose base class is in a missing assembly that may declare a View
     /// base. Types skipped for an assembly that is not a Windows Desktop one
@@ -161,7 +161,7 @@ static class BridgeLoading
         ? " Runic Views and ViewModels cannot depend on Windows Desktop (WPF or Windows Forms) types."
         : "";
 
-    // The full names of the types that did not load and are Runic Views, found
+    // The full names of the types that did not load and are Views, found
     // in metadata: a View derives from RaxView<TViewModel> (or RaxWindow),
     // directly, through a base class in the same assembly, or through a base
     // class in another assembly that loads.
@@ -211,7 +211,7 @@ static class BridgeLoading
     // A base class in another assembly, such as an application's shared View
     // base in a library. If it cannot be loaded, it may be one, unless its
     // assembly is a Windows Desktop or other shared framework assembly, which
-    // cannot reference Runic (WPF's Window, ASP.NET Core's BackgroundService).
+    // cannot reference Runic Artifex (WPF's Window, ASP.NET Core's BackgroundService).
     private static bool? ExternalBaseIsView(MetadataReader reader, TypeReferenceHandle handle, string? name)
     {
         var reference = reader.GetTypeReference(handle);

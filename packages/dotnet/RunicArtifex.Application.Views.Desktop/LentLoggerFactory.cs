@@ -78,7 +78,7 @@ internal sealed class LentLoggerFactory(ILoggerFactory factory) : ILoggerFactory
     }
 }
 
-// Without a usable factory, Information and above go to System.Diagnostics.Trace, as Runic Desktop writes them
+// Without a usable factory, Information and above go to System.Diagnostics.Trace, as Runic Artifex Desktop writes them
 // without a logger: the shutdown notice as TraceInformation, warnings and errors as TraceWarning and TraceError.
 internal sealed class DesktopTraceFallbackLogger : ILogger
 {

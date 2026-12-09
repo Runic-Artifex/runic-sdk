@@ -12,7 +12,7 @@ application directory (RID publish) or its `runtimes/win-*/native` subdirectory
 No managed WebView2 assembly or WPF/WinForms control is required.
 
 Windows x64/ARM64 NativeAOT publishes instead link the pinned SDK's
-`WebView2LoaderStatic.lib` through Runic's transitive targets and direct P/Invoke
+`WebView2LoaderStatic.lib` through Runic Artifex's transitive targets and direct P/Invoke
 imports. The published executable needs no adjacent loader DLL and does not
 extract one at startup. This applies to package consumers as well as source
 project references. The Edge WebView2 Runtime must still be installed; linking

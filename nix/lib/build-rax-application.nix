@@ -1,4 +1,4 @@
-# buildRunicArtifexApplication: a Runic application built with nixpkgs' buildDotnetModule, without network access in
+# buildRunicArtifexApplication: a Runic Artifex application built with nixpkgs' buildDotnetModule, without network access in
 # the sandbox. See nix/README.md for the arguments and an example flake.
 {
   lib,
@@ -37,7 +37,7 @@
   # build instead of being resolved again. The lock files must then have a section for the runtime identifier
   # (<RuntimeIdentifiers>linux-x64</RuntimeIdentifiers>), which is checked at evaluation.
   nugetLockedMode ? nugetLockFiles != [ ],
-  # The frontend that the Runic MSBuild targets build:
+  # The frontend that the Runic Artifex MSBuild targets build:
   #   directory       relative to src; default: Frontend beside the project
   #   packageManager  npm, pnpm or bun: the dependencies are installed with it, and the build runs with it
   #   hash            the fixed-output hash of the dependencies; optional for npm, which can fetch each package
@@ -506,7 +506,7 @@ buildDotnetModule (
       ++ lib.optional nativeServer' "-p:RaxDesktopNativeServerLibraryDirectory=${runicArtifexServer'}/lib"
       ++ lib.optionals (frontend' != null && frontend'.nodeModules != null) [
         "-p:RaxApplicationFrontendNodeModulesDirectory=${frontend'.nodeModules}/node_modules"
-        # RunicArtifex.Application.Views before 0.8.0-preview.1 knows only this property; the link below serves it.
+        # The Views package before 0.8.0-preview.1 knows only this property; the link below serves it.
         "-p:RaxApplicationFrontendInstallEnabled=false"
       ];
 
@@ -551,7 +551,7 @@ buildDotnetModule (
     checkPhase = testingPlatformCheckPhase;
   }
   // lib.optionalAttrs (nativeAot && !(args ? installPhase)) {
-    # buildDotnetModule publishes with --no-build. RunicArtifex.Application.Views 0.8.0-preview.1 and earlier then build
+    # buildDotnetModule publishes with --no-build. The Views package of 0.8.0-preview.1 and earlier then builds
     # the bridge's bootstrap pass again for NativeAOT, which --no-build refuses (NETSDK1085), so publish lets
     # MSBuild skip what the build phase left up to date instead. Later versions reuse the generated code under
     # --no-build (#278); keep this while the builder supports applications on the earlier versions.

@@ -1,5 +1,5 @@
 <Project>
-  <!-- Platform services belong to Runic Desktop, so their packages carry its icon. -->
+  <!-- Platform services belong to Runic Artifex Desktop, so their packages carry its icon. -->
   <PropertyGroup>
     <RaxPolicyIcon>$(MSBuildThisFileDirectory)../branding/desktop/icon.png</RaxPolicyIcon>
   </PropertyGroup>

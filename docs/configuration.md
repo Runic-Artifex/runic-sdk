@@ -1,6 +1,6 @@
 # Configuration and settings
 
-Runic has no configuration or settings API. `RaxDesktopHost.Run` and
+Runic Artifex has no configuration or settings API. `RaxDesktopHost.Run` and
 `RaxCsWebUiHost.Run` take any `IServiceProvider`, so an application configures
 itself with standard .NET and passes its services to the host: a plain
 `ServiceCollection`, as the `rax-app` template does, or Generic Host
@@ -9,9 +9,9 @@ options and hosted services. This guide shows the Generic Host setup that suits 
 desktop application, how to ship configuration files, and where to store what the
 user changes.
 
-## Generic Host with a Runic host
+## Generic Host with a Runic Artifex host
 
-A Runic Desktop application on `RunicArtifex.Desktop.Kestrel` already has
+A Runic Artifex Desktop application on `RunicArtifex.Desktop.Kestrel` already has
 `Microsoft.Extensions.Hosting`: Kestrel references the ASP.NET Core shared
 framework, which contains it. An application on the native server
 (`RunicArtifex.Desktop.NativeServer`) or on CS-WebUI adds the
@@ -35,7 +35,7 @@ var settings = new HostApplicationBuilderSettings
 // Read appsettings.json once at start instead of watching it.
 settings.Configuration.AddInMemoryCollection([new("hostBuilder:reloadConfigOnChange", "false")]);
 var builder = Host.CreateApplicationBuilder(settings);
-// Runic Desktop handles Ctrl+C, SIGTERM and SIGHUP itself.
+// Runic Artifex Desktop handles Ctrl+C, SIGTERM and SIGHUP itself.
 builder.Services.AddSingleton<IHostLifetime, DesktopLifetime>();
 builder.Services.Configure<EditorOptions>(builder.Configuration.GetSection("Editor"));
 builder.Services.AddHostedService<SyncService>();
@@ -85,10 +85,10 @@ sealed class DesktopLifetime : IHostLifetime
   user changes while the application runs belong in [per-user settings](#per-user-settings),
   which the application reads and writes itself.
 - **Signals.** Generic Host's default `ConsoleLifetime` cancels Ctrl+C and
-  SIGTERM and only calls `StopApplication`. Runic Desktop handles these signals:
+  SIGTERM and only calls `StopApplication`. Desktop handles these signals:
   it closes the open windows, lets a second Ctrl+C end a shutdown that hangs, and
   leaves the default action to a signal that arrives while no window is open.
-  The `IHostLifetime` above does nothing, so Runic Desktop keeps them. CS-WebUI
+  The `IHostLifetime` above does nothing, so Desktop keeps them. CS-WebUI
   handles no signals; keep `ConsoleLifetime` there, and Ctrl+C reaches the
   application through `ApplicationStopping`.
 - **Order.** Build the host synchronously and call `Run` before any `await`.
@@ -210,7 +210,7 @@ parsed, and serialize with a `JsonSerializerContext` for trimming and NativeAOT.
 
 ## Window placement
 
-Runic Desktop restores a Window's size, position, maximized and full-screen
+Desktop restores a Window's size, position, maximized and full-screen
 state from a `DesktopWindowPlacement` that the application saves with its
 per-user state: `RaxDesktopHostOptions.Placement` supplies it when a Window
 opens, and `DesktopPlatformServices.GetWindowState(window)` reads it after the

@@ -6,7 +6,7 @@ namespace RunicArtifex.Desktop.Internal;
 // DesktopHost and DesktopWindow.SetColorSchemeAsync on GTK 3 and GTK 4 (RunicArtifex.Desktop.Gtk4 links this file). GTK has no
 // per-window scheme: the settings below, or with libadwaita its style manager, belong to the process. WebKitGTK's
 // prefers-color-scheme follows gtk-application-prefer-dark-theme, which the libadwaita style manager sets too, and with
-// GTK 4.20 or later gtk-interface-color-scheme. NoPreference undoes Runic's value with gtk_settings_reset_property
+// GTK 4.20 or later gtk-interface-color-scheme. NoPreference undoes Runic Artifex's value with gtk_settings_reset_property
 // (GTK 3.20 and GTK 4), so the settings follow the desktop's again, also when it changes later. GTK thread only.
 internal static unsafe partial class GtkColorScheme
 {
@@ -19,7 +19,7 @@ internal static unsafe partial class GtkColorScheme
     // AdwColorScheme: DEFAULT, FORCE_LIGHT, PREFER_LIGHT, PREFER_DARK, FORCE_DARK.
     private const int AdwDefault = 0, AdwForceLight = 1, AdwForceDark = 4;
 
-    // The settings before Runic changed them, for a GTK older than 3.20 without gtk_settings_reset_property: -1 until
+    // The settings before Runic Artifex changed them, for a GTK older than 3.20 without gtk_settings_reset_property: -1 until
     // the first change.
     private static int s_original = -1;
 

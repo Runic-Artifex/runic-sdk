@@ -3,7 +3,7 @@ using RunicArtifex.Application.Views;
 
 namespace NotesWindowViews;
 
-// An optional ReactiveUI adapter: the Runic core does not depend on ReactiveUI.
+// An optional ReactiveUI adapter: the Runic Artifex core does not depend on ReactiveUI.
 // These .NET objects describe view identity, context, and presentation lifetime.
 // Their HTML and component lifetimes remain in the frontend.
 public abstract class ReactiveRaxView<TViewModel> : RaxView<TViewModel>,

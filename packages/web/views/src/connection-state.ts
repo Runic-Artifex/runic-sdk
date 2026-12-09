@@ -32,7 +32,7 @@ const pollInterval = 50;
  * `listener` with the current state at once,
  * then after each change, until the returned function is called.
  *
- * A host script reports a dropped transport as it happens (Runic Desktop and CS-WebUI within
+ * A host script reports a dropped transport as it happens (Runic Artifex Desktop and CS-WebUI within
  * about 250 ms of the WebSocket closing), so the page learns that the host ended without making
  * a call. A host script without `onConnectionChange` reports only the first connection and each
  * reconnect. The page stops reporting while it unloads, so a reload or navigation does not show

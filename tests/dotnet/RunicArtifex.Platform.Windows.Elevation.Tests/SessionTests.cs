@@ -43,7 +43,7 @@ internal sealed class SessionTests
             && parsed.Skip(2).SequenceEqual(["report", .. ProtocolTests.AwkwardArguments.Take(8)]), $"command line {host.CommandLine}");
     }
 
-    // el-03 (W319-003 D33): the prompt's owner is a Runic window owner, whose handle is read on its thread when the
+    // el-03 (W319-003 D33): the prompt's owner is a Runic Artifex window owner, whose handle is read on its thread when the
     // prompt is shown; without an owner, or once it has closed, the prompt has none.
     [Test, DisplayName("session: the owner window's handle parents the prompt")]
     public async Task OwnerParentsThePromptAsync()

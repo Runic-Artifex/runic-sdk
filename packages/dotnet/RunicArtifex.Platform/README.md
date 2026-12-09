@@ -1,6 +1,6 @@
 # RunicArtifex.Platform
 
-Host-independent native-service contracts for Runic applications.
+Host-independent native-service contracts for Runic Artifex applications.
 
 Preview API targeting .NET 10. Native providers are explicitly selected; this package has no Desktop or ASP.NET Core dependency.
 RunicArtifex.Application.Views.Desktop selects one for each window with `services.AddRaxPlatformServices()`.
@@ -24,7 +24,7 @@ no paths.
 
 These services report what happens on the desktop as results and throw only for a
 caller mistake (`ArgumentException`), caller cancellation (`OperationCanceledException`)
-and use after disposal. Runic's administration APIs and the Desktop window host do the
+and use after disposal. Runic Artifex's administration APIs and the Desktop window host do the
 opposite and throw exceptions that keep the native error: they are called for one
 operation at a time, where a failure ends the operation, while a host capability is
 asked for by an application that must carry on when the desktop cannot help.
@@ -127,7 +127,7 @@ var pictures = new FileDialogFilter("Pictures", ["png", "jpg", "webp"]) { MimeTy
 ```
  Filters and the initial folder are hints to the
 dialog: a folder that does not exist is ignored, and the user can still choose or
-type a name that matches no filter on some platforms. Runic does not reject such
+type a name that matches no filter on some platforms. Runic Artifex does not reject such
 a selection or add an extension to a saved name, so check the content you read.
 The options check their values when they are set and throw `ArgumentException`
 for an empty or wildcard extension, a relative folder or a `null` filter.
@@ -173,17 +173,17 @@ without a `Title` shows the platform's title where it has one; the
 xdg-desktop-portal FileChooser and the GTK 3 chooser need one and take it from
 `DesktopPlatformTexts` (below).
 
-## Runic's own text
+## Runic Artifex's own text
 
-Runic shows a few texts of its own where the platform has none: the Linux dialog
+Runic Artifex shows a few texts of its own where the platform has none: the Linux dialog
 titles above, the name a save dialog suggests when a request names none, the
 title of the macOS panel that chooses an application, the label of the Secret
-Service collection Runic creates when the user has no default keyring yet, the
+Service collection Runic Artifex creates when the user has no default keyring yet, the
 modifier names in the shortcut labels it writes itself (the Windows menus and
-the in-page menu bar), and the error pages of Runic Desktop's browser windows.
+the in-page menu bar), and the error pages of Runic Artifex Desktop's browser windows.
 They are English by default. `DesktopPlatformTexts.Current` replaces them for
 the whole process; set it again after a language switch, from the application's
-own translations, such as its Runic Translations catalog:
+own translations, such as its Runic Artifex Translations catalog:
 
 ```csharp
 DesktopPlatformTexts.Current = new DesktopPlatformTexts
@@ -208,11 +208,11 @@ characters, no NUL and is not only white space; setting an invalid one throws
 The modifier names of a shortcut label come from one source, so a label does not
 mix two languages. Once the application sets one of `ControlKeyName`,
 `ShiftKeyName` and `AltKeyName`, labels use its names, with English for the ones
-it leaves out. Without them, Runic Desktop's Windows windows take the names of
+it leaves out. Without them, Desktop's Windows windows take the names of
 the keyboard layout the user types with (`GetKeyNameText` on the window's
 thread, `Strg+Umschalt+S` on a German layout), and their menu bars, including
 the in-page bar, are laid out again when the user switches layout. The CS-WebUI
-in-page bar, which has no Runic window to read the layout on, and Linux show
+in-page bar, which has no Runic Artifex window to read the layout on, and Linux show
 English names. Set all three names to match the application's language whatever
 the layout; key names such as `Del` and `Page Up` stay English. GTK and AppKit
 draw their own menus' shortcut labels.
@@ -276,9 +276,9 @@ entries), and Linux in the recent files of GTK and KDE file choosers
 (`recently-used.xbel`, under the application ID or else the entry assembly's
 name; clearing removes only this application's entries, a write keeps the newest
 500, and a file that is not a bookmark file is left alone and reported as
-`Failed(IOError)`). Runic Desktop registers it for Runic Windows; CS-WebUI and
-serve-only Runic Desktop, by `RaxDesktopHostOptions.ServeOnly` or
-`RAX_APPLICATION_SERVE_ONLY=1`, report `Unavailable`. On macOS, Runic Desktop also marks the window's
+`Failed(IOError)`). Desktop registers it for Runic Artifex Windows; CS-WebUI and
+serve-only Desktop, by `RaxDesktopHostOptions.ServeOnly` or
+`RAX_APPLICATION_SERVE_ONLY=1`, report `Unavailable`. On macOS, Desktop also marks the window's
 represented file and unsaved changes
 ([Document apps on macOS](../RunicArtifex.Desktop/README.md#document-apps-on-macos)).
 In the App Sandbox those lists give no access: keep each bookmark with the
@@ -386,7 +386,7 @@ application's settings and skip the box when it is set.
 A box without a window, such as for a fatal error before the first window
 opens, comes from `IApplicationPlatformServices.MessageBoxes`. It asks for
 `OwnerPolicy.PreferOwner`; with the default `RequireOwner` it reports
-`OwnerUnavailable`, as the application has no window to own it. Runic Desktop
+`OwnerUnavailable`, as the application has no window to own it. Desktop
 shows a task dialog on an STA thread of the application's own on Windows
 (captioned with the executable's name when `Title` is `null`), an
 application-modal alert on macOS, which needs the main thread (the Desktop
@@ -407,7 +407,7 @@ await platform.MessageBoxes.ShowAsync(new DesktopMessageBox("The settings cannot
 ### Clipboard
 
 `Clipboard` reads and writes bounded Unicode text (`ITextClipboard`). The
-clipboard of Runic's hosts is also an `IDesktopClipboard`, which a ViewModel can
+clipboard of Runic Artifex's hosts is also an `IDesktopClipboard`, which a ViewModel can
 take directly or reach with `services.Clipboard as IDesktopClipboard`: HTML,
 Rich Text Format, PNG images and lists of local files, from C# code such as a
 command or a background export. A page can still use the browser's clipboard,
@@ -467,7 +467,7 @@ await services.SetProgressAsync(new DesktopProgress(done / (double)total));
 await services.SetProgressAsync(null);
 ```
 
-On Windows both belong to the window's taskbar button: Runic draws the badge as
+On Windows both belong to the window's taskbar button: Runic Artifex draws the badge as
 an overlay icon at the window's scale, with `Description` as its accessible
 text, and colours the bar for `DesktopProgressState.Paused` and `Error`; the state
 comes back after Explorer restarts. On macOS both belong to the application's
@@ -531,7 +531,7 @@ The launcher of a window is `IWindowPlatformServices.FileLauncher`. Code without
 window, such as a help link handler, a menu command several windows share or a
 background download, takes `IApplicationPlatformServices` instead: its
 `FileLauncher` has the same rules and results and needs no window, also before
-the first window opens. Runic Desktop registers it (`DesktopPlatformServices.ForApplication()`);
+the first window opens. Desktop registers it (`DesktopPlatformServices.ForApplication()`);
 CS-WebUI registers one that reports `ProviderNotConfigured`.
 
 ```csharp
@@ -643,7 +643,7 @@ untrusted activation against the application's own state before acting on them.
 ### Hosts without a native owner
 
 One `services.AddRaxPlatformServices()` call registers every service above on
-both hosts, so a ViewModel that takes any of them resolves on Runic Desktop and on
+both hosts, so a ViewModel that takes any of them resolves on Desktop and on
 CS-WebUI. Window services need the window's native owner; application services
 need none. A window has no native owner when it is shown in an installed browser
 after an embedded-window fallback, served under `RAX_APPLICATION_SERVE_ONLY=1`,
@@ -696,7 +696,7 @@ if (await files.OpenFileAsync(options) is PickerResult<IReadFileLease>.Selected(
     await using (backup) { /* restore */ }
 ```
 
-On Runic Desktop the application services behave the same with or without a
+On Desktop the application services behave the same with or without a
 native owner. The macOS settings, notifications and status icon need the AppKit
 event loop that the Desktop host runs, as their providers describe. Linux inhibition sends no parent window, so the desktop does not tie it to a
 window. CS-WebUI selects no native provider; register one before calling
@@ -741,7 +741,7 @@ ViewModel's scheduler before changing its state.
 ## Menus
 
 Status icon menus (`DesktopStatusIconState.Menu`), context menus
-(`IWindowPlatformServices.ShowContextMenuAsync`) and the Runic Desktop menu bar
+(`IWindowPlatformServices.ShowContextMenuAsync`) and the Desktop menu bar
 (`DesktopHostOptions.MenuBar`) share one model:
 
 | Type | Is |
@@ -768,17 +768,17 @@ The title comes first. A title is literal user-visible text: not blank, at most
 128 characters and without NUL. It has no mnemonic markers: providers show `&`
 and `_` as written. A command id is an application-owned routing key, never a
 command line: 1 to 64 ASCII letters, digits, dots, underscores or hyphens. Ids
-starting with `rax.`, in any letter case, are reserved for Runic's standard
+starting with `rax.`, in any letter case, are reserved for Runic Artifex's standard
 commands. `CommandParameter` is passed to the command with the item: at most 1024
 characters without NUL, application-owned like the id. `AccessKey` is one letter
-or digit, which Windows and Linux underline: Runic places the marker, or shows
+or digit, which Windows and Linux underline: Runic Artifex places the marker, or shows
 the key in parentheses after a title without it. Items with the same
 `RadioGroup` in one menu level are a radio group: the name follows the command id
 rule, each item needs `IsChecked`, and at most one is checked. Each surface checks
 these rules when it receives a menu and throws an `ArgumentException` that names
 the id or title and the rule.
 
-| | Status icon menu | Context menu | Menu bar (Runic Desktop) |
+| | Status icon menu | Context menu | Menu bar (Desktop) |
 | --- | --- | --- | --- |
 | Command ids | Unique with their `CommandParameter` in the menu | May repeat | May repeat |
 | Limits | Four nested submenus, 256 entries | Four nested submenus, 256 entries, at least one entry | None beyond the rules above |
@@ -866,7 +866,7 @@ and the result is still `Success`. `ListAsync` returns the current bindings, and
 The Linux portal needs the application's ID: outside Flatpak and Snap, pass the
 installed desktop ID (`AddRaxPlatformServices("org.example.App")` or
 `new PortalApplication("org.example.App")`); without one it reports
-`Failed(PermissionDenied)`. Runic does not grab keys on X11 itself: without a
+`Failed(PermissionDenied)`. Runic Artifex does not grab keys on X11 itself: without a
 GlobalShortcuts portal there are no global shortcuts on Linux.
 `DesktopShortcutModifiers` has no Super or Windows-key modifier, because the
 desktops keep most of those combinations for themselves.
@@ -874,7 +874,7 @@ desktops keep most of those combinations for themselves.
 On Windows and macOS the application owns the binding: record the user's choice
 in a settings page with `shortcutFromEvent` from `@runic-artifex/views`, keep its
 `DesktopShortcut.ToString()` text in the application's settings and pass it as
-`PreferredShortcut` at startup. Runic stores nothing. Only key presses are
+`PreferredShortcut` at startup. Runic Artifex stores nothing. Only key presses are
 reported, not releases, and a held key reports one press. `Activated` and
 `BindingsChanged` are raised on a worker thread; present a window through its
 presentation, passing `PlatformContext` where there is one.
@@ -1342,7 +1342,7 @@ await services.GetRequiredService<IRaxApplicationLocale>().SetLocaleAsync(langua
 
 When the system lists none, the list holds `CultureInfo.CurrentUICulture`'s
 name, and is empty for the invariant culture. `IRaxApplicationLocale` is in
-RunicArtifex.Application.Views, and `ResolveLocale` in a catalog generated by Runic
+RunicArtifex.Application.Views, and `ResolveLocale` in a catalog generated by Runic Artifex
 Translations 0.9.
 
 ## Network status
@@ -1398,17 +1398,17 @@ await foreach (var result in power.WatchAsync(cancellationToken))
 }
 ```
 
-`Suspending` is a hint: the application gets little or no time, and Runic does not
+`Suspending` is a hint: the application gets little or no time, and Runic Artifex does not
 delay the sleep, so save what must not be lost as it changes.
 
 | Platform | Source |
 | --- | --- |
 | Windows | `WM_POWERBROADCAST` on a hidden window (with `RegisterSuspendResumeNotification`, also on modern standby), `WTSRegisterSessionNotification` for lock and unlock, and `GetSystemPowerStatus` for the battery and Battery Saver, read again on each power status or saver change |
-| macOS | `NSWorkspace`'s will-sleep and did-wake notifications and the screen lock notifications, delivered at once also while the application is inactive, on the main run loop that Runic Desktop's event loop runs; IOKit's providing power source and `NSProcessInfo`'s Low Power Mode (macOS 12) |
+| macOS | `NSWorkspace`'s will-sleep and did-wake notifications and the screen lock notifications, delivered at once also while the application is inactive, on the main run loop that Desktop's event loop runs; IOKit's providing power source and `NSProcessInfo`'s Low Power Mode (macOS 12) |
 | Linux | logind's `PrepareForSleep` and the session's `Lock`, `Unlock` and `LockedHint`, UPower's `OnBattery`, and the `power-saver` profile, on the system bus. Each source is optional; none answering is `Unavailable(BackendUnavailable)` with the `power-events-unavailable` diagnostic. When a source's daemon restarts, the watch reports `Unavailable` for the few seconds until it reconnects, then the current state: events in that gap, such as a sleep and wake, are missed. Inside Flatpak, allow the names with `--system-talk-name` |
 
 `DesktopPlatformServices.CreatePowerEvents()` and `AddRaxPlatformServices()`
-create one instance for the application; serve-only Runic Desktop (by
+create one instance for the application; serve-only Desktop (by
 `RaxDesktopHostOptions.ServeOnly`, decided on first use, or
 `RAX_APPLICATION_SERVE_ONLY=1`) and CS-WebUI register
 `DesktopPowerEvents.Unavailable(reason)`.
@@ -1450,7 +1450,7 @@ has the per-platform behaviour and its verification.
 
 ## Screenshots and colour picking
 
-Runic has no screenshot or screen colour-picking API: both let the user choose
+Runic Artifex has no screenshot or screen colour-picking API: both let the user choose
 what to capture, and each desktop has its own tool for that. Use the page, the
 clipboard or the desktop portal instead:
 

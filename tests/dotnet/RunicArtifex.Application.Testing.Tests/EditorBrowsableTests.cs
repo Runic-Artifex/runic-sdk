@@ -120,7 +120,7 @@ internal sealed class EditorBrowsableTests
             "A Window diagnostic must still default to Error.");
     }
 
-    // D38 Views-10 and D21: the hot-reload notification is a standard event on a Runic* type.
+    // D38 Views-10 and D21: the hot-reload notification is a standard event on a Runic Artifex* type.
     [Test]
     public void HotReloadRestartIsAnEventHandler()
     {

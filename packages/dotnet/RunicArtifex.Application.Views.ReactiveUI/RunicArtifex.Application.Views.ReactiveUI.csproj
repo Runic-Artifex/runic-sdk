@@ -5,7 +5,7 @@
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>RunicArtifex.Application.Views.ReactiveUI</PackageId>
-    <Description>ReactiveUI 28 (Primitives flavor) model-context scheduling, routing, view location, and activation for Runic Views.</Description>
+    <Description>ReactiveUI 28 (Primitives flavor) model-context scheduling, routing, view location, and activation for Runic Artifex Views.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>

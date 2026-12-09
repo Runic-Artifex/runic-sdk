@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace RunicArtifex.Desktop;
 
 /// <summary>
-/// The titles of the standard macOS menus and their items, which Runic adds to the application's main menu
+/// The titles of the standard macOS menus and their items, which Runic Artifex adds to the application's main menu
 /// (<see cref="DesktopHostOptions.StandardMenuTitles"/>). Every title defaults to the English one.
 /// </summary>
 /// <remarks>

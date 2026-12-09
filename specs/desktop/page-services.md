@@ -2,8 +2,8 @@
 
 Besides the transport (`__raxBridge`, the [host bridge](../application/README.md#host-bridge-page)), an embedded
 Desktop window gives its page a few services. This section states what a page and its user observe. How a host provides
-each one, in its bootstrap script, natively or both, is up to the host: the wire Runic Desktop uses for them is private
-([wire profile](wire-profile.md)). The "in .NET" notes say where Runic Desktop implements each service; they are not
+each one, in its bootstrap script, natively or both, is up to the host: the wire Runic Artifex Desktop uses for them is private
+([wire profile](wire-profile.md)). The "in .NET" notes say where Desktop implements each service; they are not
 normative.
 
 A host that provides a service provides it as written here. A host that does not provide one says so in its

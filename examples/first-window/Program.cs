@@ -3,7 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RunicArtifex.Application.Views;
 using RunicArtifex.Application.Views.CsWebUi;
 
-// RAX_SMOKE_TRACE=1 (browser-smoke.mjs): without an ILoggerFactory, Runic logs its errors to Trace, which this writes
+// RAX_SMOKE_TRACE=1 (browser-smoke.mjs): without an ILoggerFactory, Runic Artifex logs its errors to Trace, which this writes
 // to standard error so that the smoke sees them.
 if (Environment.GetEnvironmentVariable("RAX_SMOKE_TRACE") == "1")
     System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.ConsoleTraceListener(useErrorStream: true));

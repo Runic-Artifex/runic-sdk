@@ -3,8 +3,8 @@ using RunicArtifex.Application.Views.Desktop;
 using RunicArtifex.Desktop;
 using TUnit.Core;
 
-// hosted-region-loading/1 on the host (specs/application/README.md, "Loading and failure"; sdk#1377): Runic's host embeds
-// the window of Runic's guest in a region of a host page that the test plays (HostedRegionTestPage). The host counts the
+// hosted-region-loading/1 on the host (specs/application/README.md, "Loading and failure"; sdk#1377): Runic Artifex's host embeds
+// the window of Runic Artifex's guest in a region of a host page that the test plays (HostedRegionTestPage). The host counts the
 // frame loads its page reports until the guest's page connects, tells the page when it did, and the application decides
 // when the region failed and when it loads again; the page may ask for a failed region again within the host's limits.
 internal sealed class HostedRegionLoadingTests
@@ -141,7 +141,7 @@ internal sealed class HostedRegionLoadingTests
         Check(await TestTimeouts.UntilAsync(() => hosted.State == RaxHostedRegionState.Ended, Timeout), $"The region is {hosted.State}.");
     }
 
-    // A host window whose page declares the region "check", and Runic's guest whose window the host embeds there: the region
+    // A host window whose page declares the region "check", and Runic Artifex's guest whose window the host embeds there: the region
     // loads the frame launch address the page shows.
     private static async Task<(HostedRegionTestPage Page, RaxHostedWindow Window, RaxHostedRegion Region, string Src)> EmbedAsync(HostFixture fixture)
     {

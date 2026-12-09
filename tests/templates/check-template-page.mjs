@@ -9,7 +9,7 @@
 // the document must have none (CS-WebUI sends no headers). --meta-policy requires a <meta> policy, which SvelteKit's
 // kit.csp adds. The check waits for the Bridge, shows the Counter View, increments it and fails when the page
 // reported a violation event or Chromium logged a policy message, or when the page threw an uncaught error, such as
-// Angular's "JIT compiler unavailable" for a library that a production build left unlinked. A serve-only Runic Desktop application starts
+// Angular's "JIT compiler unavailable" for a library that a production build left unlinked. A serve-only Runic Artifex Desktop application starts
 // without DISPLAY and WAYLAND_DISPLAY, as it needs none; CS-WebUI calls gtk_init and keeps them. --host comes first
 // because Bun drops a leading "--" from a script's arguments.
 // --self-check serves a page with a blocked inline style and fails unless the collector reports it.
@@ -131,7 +131,7 @@ async function checkPage(url, expectedHeader, metaPolicy) {
 async function exercisePage(page, csp, url, expectedHeader, metaPolicy, failed) {
   const response = await page.goto(url, { waitUntil: "load", timeout });
   if (!response?.ok()) throw new Error(`The page answered ${response?.status()}: ${url}`);
-  // Runic Desktop adds a policy of its own (frame-ancestors 'self'); the browser enforces every header.
+  // Desktop adds a policy of its own (frame-ancestors 'self'); the browser enforces every header.
   const headers = await response.headerValues("content-security-policy");
   if (expectedHeader ? !headers.includes(expectedHeader) : headers.length > 0)
     throw new Error(`The page's Content-Security-Policy headers are ${JSON.stringify(headers)}; expected ${
@@ -158,7 +158,7 @@ async function exercisePage(page, csp, url, expectedHeader, metaPolicy, failed) 
   await page.waitForTimeout(1_000);
   // A production page has none of the development globals of @runic-artifex/views (README, "Development build"):
   // no Bridge-call channel and no Translations text channel (#975). Angular's zone tags its own tasks with
-  // console.createTask: the frontends' bundles are checked for the Bridge-call channel, which Runic's tagging needs
+  // console.createTask: the frontends' bundles are checked for the Bridge-call channel, which Runic Artifex's tagging needs
   // (Test-Templates.sh).
   // Its connection uses neither development feature of the Views protocol (#958): the .NET host lists trace-context/1
   // always, so the production client's hello must not.

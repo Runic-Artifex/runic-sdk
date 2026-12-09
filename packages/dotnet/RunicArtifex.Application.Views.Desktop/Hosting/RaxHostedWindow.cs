@@ -10,7 +10,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// One Window of a guest application that the host shows (the Runic host protocol, <c>rax-host/1</c>): in a native
+/// One Window of a guest application that the host shows (the Runic Artifex host protocol, <c>rax-host/1</c>): in a native
 /// window of the host (window mode), or in a region of one of the host's pages (<c>region/1</c>, <see cref="Region"/>).
 /// </summary>
 /// <remarks>

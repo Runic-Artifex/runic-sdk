@@ -5,9 +5,9 @@ namespace RunicArtifex.Desktop.Internal;
 
 // The processes that still use a generated browser profile. Chromium passes --user-data-dir to every helper it starts
 // (zygotes, GPU, network and storage services, renderers), so on Linux a process whose command line carries the
-// profile's own argument is a process of that browser. Runic's barrier on the browser's output pipes does not cover
+// profile's own argument is a process of that browser. Runic Artifex's barrier on the browser's output pipes does not cover
 // them all: Google Chrome's Linux launcher puts its standard output and error behind two `cat` processes before it starts
-// the browser, so only those hold Runic's pipes, and a kill of the browser's tree that ends them first closes the pipes
+// the browser, so only those hold Runic Artifex's pipes, and a kill of the browser's tree that ends them first closes the pipes
 // while the network service still writes its cache into the profile (#1273).
 internal static class BrowserProfileProcesses
 {

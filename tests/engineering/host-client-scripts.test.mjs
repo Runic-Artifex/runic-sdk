@@ -82,7 +82,7 @@ for (const script of scripts) {
 }
 
 // ---------------------------------------------------------------------------
-// Runic Desktop: webui.js installs __raxDesktopViews with the Views messages
+// Runic Artifex Desktop: webui.js installs __raxDesktopViews with the Views messages
 // and the connection's transitions; the script adds no poll.
 
 function fakeDesktop({ connected = true } = {}) {
@@ -679,7 +679,7 @@ test("rax-cswebui.js restarts the mailbox on the next connection", async () => {
 });
 
 // The all-events binding delivers disconnects, but WebUI then also sends a click
-// event for each element with an id. Runic does not use them, so the script
+// event for each element with an id. Runic Artifex does not use them, so the script
 // saves that traffic by marking the elements as WebUI does once it has attached
 // a listener.
 test("rax-cswebui.js stops WebUI from sending click events for elements with ids", () => {

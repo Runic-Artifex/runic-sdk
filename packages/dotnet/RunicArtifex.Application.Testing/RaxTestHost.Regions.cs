@@ -189,7 +189,7 @@ public sealed partial class RaxTestHostedWindow
     /// </summary>
     /// <param name="embedder">The origin of the host page that loads the component, such as <c>http://127.0.0.1:5173</c>.</param>
     /// <param name="allowSameSite">
-    /// Whether the guest may serve the component from the embedder's own site, as Runic's embedded hosts allow; without
+    /// Whether the guest may serve the component from the embedder's own site, as Runic Artifex's embedded hosts allow; without
     /// it, a component for a <c>127.0.0.1</c> page comes from <c>[::1]</c>.
     /// </param>
     /// <param name="cancellationToken">Cancels the wait for the reply.</param>

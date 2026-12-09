@@ -165,7 +165,7 @@ See [Container-resolved targets](#container-resolved-targets).
   `Rejected`, `Superseded` or `Failed`), for a rejection its `Rejection`
   reason, and for a commit its `Arrival` state (`None`, `Completed`,
   `Failed` or `Cancelled`, as in `Committed.Arrival`). It holds no .NET
-  content or exception, so a ViewModel can return it to a Runic View, which
+  content or exception, so a ViewModel can return it to a Runic Artifex View, which
   cannot receive a `NavigationResult<TContent>`.
 - `NavigationRequestOptions.ExpectedCurrent` makes a request conditional. It
   is rejected as `NotCurrent` if that entry is not current at admission or at
@@ -187,7 +187,7 @@ See [Container-resolved targets](#container-resolved-targets).
   it, `false` rebuilds it, `null` (the default) follows the presentation's own
   setting. The entry reports it as `NavigationEntry.RetainView`. It never
   changes the entry's lifetime. `NavigationHost` in RunicArtifex.Navigation.Wpf reads
-  it in place of its `RetainViews`; Runic Views pages, whose frontend owns the
+  it in place of its `RetainViews`; Runic Artifex Views pages, whose frontend owns the
   DOM, ignore it.
 - A region exposes `Current`, `CurrentEntry`, `History`, `CanGoBack`,
   `IsTransitioning` and `IsBusy`. It raises `PropertyChanged` for them inside a
@@ -729,7 +729,7 @@ var result = await page.Tabs.SelectAsync(page.Reports); // a guarded switch
   selected without being asked.
 - A request on behalf of a page in a region that isn't selected
   (`NavigationRequestOptions.Requester`) is rejected as `NotCurrent`.
-- Runic Views presents a selection whose regions change at run time as a
+- Views presents a selection whose regions change at run time as a
   [region collection](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#region-collections)
   (since 0.16): the page selects and closes tabs by key, through `SelectAsync`
   and `RemoveAsync`.
@@ -1008,7 +1008,7 @@ model context. `RaxNavigator.AttachPresentation` is for presentation
 integrations only: retirement calls `INavigationPresentation.ForgetAsync` once
 for each attached presentation and owned entry. Its default implementation
 calls `Forget` and completes at once. A presentation that keeps work for the
-content, such as a Runic Views operation declared
+content, such as a Views operation declared
 `RaxOperationRetirement.Cancel` or `Drain`, returns a task that completes
 when that work has ended (since 0.11). The navigator then disposes the
 content, its entry scope and its model-context lease when the task completes,
@@ -1201,7 +1201,7 @@ _registration = Main.AddDepartureGuard(new UnsavedWorkGuard(workspace));
   registration removes the guard; one removed before its turn is not asked.
   Navigator disposal asks none.
 - A window close that clears its regions one after another, such as WPF's
-  `GuardWindowClose` or a Runic View's `CanCloseAsync`, asks a navigator guard
+  `GuardWindowClose` or a Runic Artifex View's `CanCloseAsync`, asks a navigator guard
   once per region with entries. Register an "unsaved anywhere" guard on the
   window's main region instead, or let it remember its answer. A
   `BeforeEntries` guard that vetoes is asked for the first region with
@@ -1310,7 +1310,7 @@ operations that its owned content started, and then disposes that content.
 To ask the guards before a user closes the window, opt in on the window:
 `GuardClose` on a `RaxWindow<T>`
 ([RunicArtifex.Application.Views](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#guarding-a-user-close),
-Runic Desktop's embedded window) or `GuardWindowClose` on a WPF
+Runic Artifex Desktop's embedded window) or `GuardWindowClose` on a WPF
 `NavigationHost` (RunicArtifex.Navigation.Wpf). Either clears the window's regions
 before it closes, and a guard that rejects or fails keeps the window open.
 In WPF, `WindowCloseConfirmation` (since 0.11) turns a region guard into one
@@ -1509,7 +1509,7 @@ public async Task ConfirmCompletesTheRequest()
 | 1074 | `NavigationBackJoined` | Debug | A Back joins the pending Back of its region instead of superseding it. | `Region`, `RegionId` |
 | 1075 | `NavigationEntryNotificationFailed` | Error | A `NavigationEntryContext.StateChanged` handler or an `INavigationAware` method throws; the other handlers still run, and the change stands. `Notification` is `StateChanged`, `OnNavigatedTo` or `OnNavigatedFrom`. | `Region`, `RegionId`, `Operation`, `EntryType`, `Notification`, `ErrorType` |
 | 1076 | `NavigationArrivalFailed` | Error | An `INavigationArrived` or `INavigationArrived<TInput>` hook throws; the commit stands and reports `Arrival = Failed`. | `Region`, `RegionId`, `Operation`, `EntryType`, `ErrorType` |
-| 1077 | `NavigationContentReleaseOverdue` | Warning | `DisposeAsync` stopped waiting after `CloseTimeout` for work that a presentation keeps for retired content (`INavigationPresentation.ForgetAsync`), such as a Runic Views operation declared `RaxOperationRetirement.Drain`; the content, its entry scope and its lease are released when that work ends. | `Region`, `RegionId`, `EntryType` |
+| 1077 | `NavigationContentReleaseOverdue` | Warning | `DisposeAsync` stopped waiting after `CloseTimeout` for work that a presentation keeps for retired content (`INavigationPresentation.ForgetAsync`), such as a Views operation declared `RaxOperationRetirement.Drain`; the content, its entry scope and its lease are released when that work ends. | `Region`, `RegionId`, `EntryType` |
 | 1220 | `NavigationRestoreSkipped` | Information | `RestoreAsync` left out a part of the path (see [Routes, saved paths and deep links](#routes-saved-paths-and-deep-links)). | `Location`, `Kind` |
 | 1221 | `NavigationRouteUnmatched` | Debug | `OpenRouteAsync` got a route path that no route matches for the region. | `Region`, `RegionId` |
 

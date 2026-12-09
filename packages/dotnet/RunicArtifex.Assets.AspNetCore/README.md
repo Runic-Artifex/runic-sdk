@@ -1,6 +1,6 @@
 # RunicArtifex.Assets.AspNetCore
 
-Serve a Runic Assets manifest through ASP.NET Core GET and HEAD endpoints without
+Serve a Runic Artifex Assets manifest through ASP.NET Core GET and HEAD endpoints without
 recreating its media types, cache policy, content lengths, or entity tags.
 
 ## Install
@@ -60,7 +60,7 @@ absolute base, such as Vite's `base: "/ui/"`.
 
 The Desktop adapter in `RunicArtifex.Assets.Desktop` resolves paths with the same
 `AssetManifest.TryResolveRequestPath` rules and defaults, so one archive routes
-identically on both hosts. The hosts differ outside the adapters: Runic Desktop
+identically on both hosts. The hosts differ outside the adapters: Runic Artifex Desktop
 answers other methods with `405` and decodes `%2F` in request paths, while
 ASP.NET Core leaves both to the application. Pass `AssetRoutingOptions` to
 change the rules:
@@ -156,7 +156,7 @@ adapter never serves files outside the manifest.
 
 ## Documentation and support
 
-- [Runic Assets documentation](https://docs.runic-artifex.eu/products/runic-assets)
+- [Assets documentation](https://docs.runic-artifex.eu/products/runic-assets)
 - [Vite archive consumer example](https://github.com/Runic-Artifex/sdk/tree/main/tests/fixtures/assets/RunicArtifex.Assets.PackageConsumer)
 - [Issues and support](https://github.com/Runic-Artifex/sdk/issues)
 - [MIT License](https://github.com/Runic-Artifex/sdk/blob/main/LICENSE)

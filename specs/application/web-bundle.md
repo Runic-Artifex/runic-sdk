@@ -43,7 +43,7 @@ build write their entries side by side. Each project replaces its own folder and
 writes it, or written by builds of the same solution; a fragment that an earlier build left there stays in the manifest.
 
 `www/` holds the page's files only. The host's Views client (`rax-views.js`) is not in it: the publishing build
-copies its own, of its own Runic release, as for a page it built itself.
+copies its own, of its own Runic Artifex release, as for a page it built itself.
 
 ## Manifest
 
@@ -52,7 +52,7 @@ copies its own, of its own Runic release, as for a page it built itself.
 | Member | Content |
 | --- | --- |
 | `format` | `rax.web-bundle/1` |
-| `producer` | `{name, version}` of the build integration that wrote it, such as `RunicArtifex.Application.Views` `0.24.0` |
+| `producer` | `{name, version}` of the build integration that wrote it, such as `RunicArtifex.Application.Views` `0.25.0` |
 | `createdBy` | `os` (the runtime identifier of the writing machine, `linux-x64`), `dotnet` (the .NET SDK version) and `node` (the Node.js version on `PATH`, when there is one) |
 | `source` | The Git `commit` of the checkout and whether tracked files differed from it (`dirty`); absent outside a Git checkout |
 | `projects` | The entries, sorted by assembly name |

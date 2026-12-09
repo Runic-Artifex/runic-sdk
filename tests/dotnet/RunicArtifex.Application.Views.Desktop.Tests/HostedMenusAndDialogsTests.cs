@@ -116,7 +116,7 @@ internal sealed class HostedMenusAndDialogsTests
         Check(await application.Exited.WaitScaledAsync(Timeout) == 0, $"The guest did not exit cleanly:\n{fixture.GuestErrors}");
     }
 
-    // The host's rate turns away the guest's empty bar, which declares that the window shows no menus: Runic's guest
+    // The host's rate turns away the guest's empty bar, which declares that the window shows no menus: Runic Artifex's guest
     // sends it again, so the host does not keep showing the bar before, whose items the guest no longer runs.
     [Test, NotInParallel(Order = 65)]
     public async Task AnEmptyBarTheHostsRateTurnedAwayIsSentAgain()
@@ -339,7 +339,7 @@ internal sealed class HostedMenusAndDialogsTests
             ["message"] = "Hi",
             ["buttons"] = new JsonArray(new JsonObject { ["id"] = "a", ["label"] = "A", ["role"] = "default" }, new JsonObject { ["id"] = "b", ["label"] = "B", ["role"] = "default" }),
         }), "Two default buttons are accepted.");
-        // Runic's guest shortens a longer text to the limit, never in the middle of a surrogate pair.
+        // Runic Artifex's guest shortens a longer text to the limit, never in the middle of a surrogate pair.
         Check(HostedWire.Shorten("abc", 5) == "abc" && HostedWire.Shorten("abcdef", 4) == "abcd", "Shorten does not cut at the limit.");
         Check(HostedWire.Shorten("ab\U0001F600", 3) == "ab", "Shorten split a surrogate pair.");
         await Task.CompletedTask;

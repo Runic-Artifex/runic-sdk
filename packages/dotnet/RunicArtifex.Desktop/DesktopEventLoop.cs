@@ -52,7 +52,7 @@ public static class DesktopEventLoop
     /// <para>
     /// On macOS, Quit (Command and Q), the Dock's Quit and logging out take the same order after
     /// <see cref="DesktopHostOptions.ConfirmQuitAsync"/> and each window's close guard agreed, also with no window open;
-    /// the call then returns the application's result. Runic sets the application delegate before the application
+    /// the call then returns the application's result. Runic Artifex sets the application delegate before the application
     /// starts; see <see cref="MacOSDesktopOptions.ForwardingApplicationDelegate"/>.
     /// </para>
     /// </remarks>
@@ -133,7 +133,7 @@ public static class DesktopEventLoop
     /// <para>
     /// The low-level loop for a process that uses native platform services but starts no Desktop host, such as a
     /// tool that shows a status icon or calls AppKit APIs on macOS. Call it from the synchronous process entry point.
-    /// On macOS it creates the shared <c>NSApplication</c> with Runic's application delegate before
+    /// On macOS it creates the shared <c>NSApplication</c> with Runic Artifex's application delegate before
     /// <paramref name="application"/> starts, runs AppKit's own loop (<c>[NSApp run]</c>) on the main thread until
     /// <paramref name="application"/> completes, and then runs the main-thread work it queued last, such as native
     /// release; other platforms join the task.
@@ -188,7 +188,7 @@ public static class DesktopEventLoop
             }
             return;
         }
-        // NSApp and Runic's application delegate exist before the application's code runs; the main thread then runs
+        // NSApp and Runic Artifex's application delegate exist before the application's code runs; the main thread then runs
         // AppKit's own loop, which sends finishLaunching once and runs queued main-thread work in every mode.
         var nativeApplication = MacOsApplication.Start();
         Volatile.Write(ref _appKitPumping, 1);
@@ -210,7 +210,7 @@ public static class DesktopEventLoop
     /// <para>
     /// For native interop without a window, such as AppKit calls of an application behind a status icon; window-bound work
     /// uses <see cref="DesktopWindow.InvokeNativeAsync"/>. The action runs through the main dispatch queue, in order with
-    /// Runic's own main-thread work, also while a menu is open, a window is resized live or a modal panel runs. Called on
+    /// Runic Artifex's own main-thread work, also while a menu is open, a window is resized live or a modal panel runs. Called on
     /// the main thread, it runs at once. From another thread it needs <see cref="Run(Func{Task})"/> or
     /// <see cref="Run(DesktopHostOptions, Func{DesktopHost, Task{int}})"/> to run, with or without a window; work still
     /// queued when the loop ends fails with <see cref="InvalidOperationException"/>. Keep the action short: the main thread

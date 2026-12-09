@@ -14,7 +14,7 @@ namespace RunicArtifex.Application.Tool.Packaging;
 /// <summary>
 /// <c>package macos</c>: an .app bundle (code in Contents/MacOS; the frontend, icon and other files in Contents/Resources)
 /// signed inside out with the hardened runtime, in a disk image. Ad-hoc signed unless the consumer passes a Developer ID with
-/// <c>--sign</c>; notarized and stapled with <c>--notary-profile</c>. For osx-arm64 only: Runic does not target Intel Macs.
+/// <c>--sign</c>; notarized and stapled with <c>--notary-profile</c>. For osx-arm64 only: Runic Artifex does not target Intel Macs.
 /// <c>--sandbox</c> (<c>RaxMacSandbox</c>) signs it for the App Sandbox, <c>--provisioning-profile</c> embeds a profile
 /// and its identifiers, and <c>--pkg</c> also writes an installer package with productbuild, as App Store Connect
 /// takes it (D045.5, D045.6). Nothing is uploaded.
@@ -53,7 +53,7 @@ internal static class MacOSPackager
         string resources = Path.Combine(app, "Contents", "Resources");
         string published = Path.Combine(output, $"publish-{context.Runtime}");
         await context.PublishAsync(context.Runtime, published, cancellationToken).ConfigureAwait(false);
-        // Code in Contents/MacOS, everything else in Contents/Resources: the frontend, which Runic finds in
+        // Code in Contents/MacOS, everything else in Contents/Resources: the frontend, which Runic Artifex finds in
         // Contents/Resources/www, and other files with a link in Contents/MacOS. An application that embeds its frontend
         // (RaxApplicationFrontendDelivery=Embedded) publishes none.
         IReadOnlyList<NestedCode> nested = MacOSBundleLayout.Place(published, app, identity.Executable);
@@ -134,7 +134,7 @@ internal static class MacOSPackager
         }
     }
 
-    /// <summary>The App Sandbox entitlements that a Runic Desktop application needs.</summary>
+    /// <summary>The App Sandbox entitlements that a Runic Artifex Desktop application needs.</summary>
     /// <remarks>
     /// Every page is served from a loopback listener with a WebSocket bridge, also to WKWebView, so the process listens
     /// (network.server) and WebKit connects to it (network.client). File dialogs grant the selected files

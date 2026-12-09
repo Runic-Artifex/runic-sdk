@@ -1,4 +1,4 @@
-// Proves that WPF applications generate their Runic bridge from the packed packages
+// Proves that WPF applications generate their Runic Artifex bridge from the packed packages
 // alone, with no RaxApplicationFrontendGenerationEnabled, on every platform (EnableWindowsTargeting):
 //  1. Single: one UseWPF project that references only RunicArtifex.Application.Views.Wpf, declares a
 //     RaxView and calls AddRaxViews(). It also has WPF's ThemeInfo and XmlnsDefinition

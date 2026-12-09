@@ -17,7 +17,7 @@ internal static class InstalledDictionaryCheck
 
     // The dictionary's .dic and .aff with the size and SHA-256 they must have, or null when its source.json does not say
     // what was installed. The catalog's pin when the dictionary was installed from it; one of another pin, which an
-    // application with another release of this package installed in the directory all Runic applications of the user
+    // application with another release of this package installed in the directory all Runic Artifex applications of the user
     // share, by the record that its download wrote beside it from its own catalog.
     internal static IReadOnlyList<InstalledFile>? Expected(string folder, string name, SpellingCatalog catalog)
     {

@@ -1,5 +1,5 @@
 // `dotnet rax dev` without a Vite or Angular development server (its mode 2): the frontend watcher (`bun run dev`)
-// writes Frontend/dist, and the Runic Desktop host serves that directory live and reloads its window when it changes.
+// writes Frontend/dist, and the Runic Artifex Desktop host serves that directory live and reloads its window when it changes.
 // `--browser` (#1031) serves the window's surface without a native window (serve-only), through dev's proxy at the
 // session's own origin, http://<label>.localhost:<port> (#1187, D077.15). Headless Chromium opens the address with the
 // one-time code from the `[dev] Browser:` line, as the code page of the template's "Window in Chrome" configuration does,

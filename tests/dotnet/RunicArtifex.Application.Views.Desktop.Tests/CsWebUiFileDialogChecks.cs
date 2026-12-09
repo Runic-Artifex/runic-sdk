@@ -10,7 +10,7 @@ using WindowLocality = cswebui::RunicArtifex.Application.Views.CsWebUi.CsWebUiWi
 
 // CS-WebUI windows have no native owner. With a platform's unowned file dialogs (CreateUnownedFileDialogs of the Windows
 // and macOS providers, or the portal's CreateUnparentedFileDialogs), each window's IFileDialogs shows them for
-// OwnerPolicy.PreferOwner, as Runic Desktop does for a window without native dispatch (#712), while no other computer can
+// OwnerPolicy.PreferOwner, as Runic Artifex Desktop does for a window without native dispatch (#712), while no other computer can
 // reach the window (CsWebUiWindowLocality, which RaxCsWebUiHost attaches when it shows the window); the window's scope
 // ends them.
 internal sealed class CsWebUiFileDialogChecks

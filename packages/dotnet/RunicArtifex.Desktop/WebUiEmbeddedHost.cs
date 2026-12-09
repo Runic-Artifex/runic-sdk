@@ -3,7 +3,7 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Desktop;
 
-/// <summary>Creates an embedded platform WebView host for a Runic Desktop window.</summary>
+/// <summary>Creates an embedded platform WebView host for a Runic Artifex Desktop window.</summary>
 internal interface IWebUiEmbeddedHostFactory
 {
     /// <summary>Gets whether the required platform WebView runtime is available.</summary>
@@ -13,7 +13,7 @@ internal interface IWebUiEmbeddedHostFactory
     IWebUiEmbeddedHost Create();
 }
 
-/// <summary>Hosts one Runic Desktop page in a platform-native embedded WebView window.</summary>
+/// <summary>Hosts one Desktop page in a platform-native embedded WebView window.</summary>
 internal interface IWebUiEmbeddedHost : IAsyncDisposable
 {
     /// <summary>Whether user close requests invoke the configured CloseRequested callback instead of closing.</summary>

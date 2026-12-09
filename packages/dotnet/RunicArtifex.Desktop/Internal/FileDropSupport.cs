@@ -13,7 +13,7 @@ internal static class FileDropSupport
     internal static readonly TimeSpan LabelWait = TimeSpan.FromMilliseconds(500);
 
     // The part of both scripts that reads data-rax-drop-effect: the nearest marked element under the pointer sets the
-    // dropEffect Runic reports during a file drag; "none" refuses the drop there without navigating. Unmarked pages
+    // dropEffect Runic Artifex reports during a file drag; "none" refuses the drop there without navigating. Unmarked pages
     // set no dropEffect, so the source's own actions apply.
     private const string EffectFunctions = """
           const effects = ["copy", "move", "link", "none"];

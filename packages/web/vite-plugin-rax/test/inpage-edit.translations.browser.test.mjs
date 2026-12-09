@@ -1,6 +1,6 @@
-// Editing a translation on the page (#957) against the real Runic Translations dev server: its Vite plugin (0.13, with
+// Editing a translation on the page (#957) against the real Runic Artifex Translations dev server: its Vite plugin (0.13, with
 // the in-page editing API of translations#182, the markers of #184 and RAX_DEV_ALLOW of #186) and its
-// compiler (`rax-translations serve`). A React page shows `m.heading()`; Runic Inspect selects it, edits and saves.
+// compiler (`rax-translations serve`). A React page shows `m.heading()`; Runic Artifex Inspect selects it, edits and saves.
 // The page shows the new text without a reload, the `.ramf2` file changes only in that entry, a stale edit gives 409,
 // and a client of another machine is refused without configuration and edits with RAX_DEV_ALLOW.
 //

@@ -123,7 +123,7 @@ public static class ReactiveNavigationRegionExtensions
 
     /// <summary>
     /// Creates a command that goes back in <paramref name="region"/> and outputs the
-    /// <see cref="NavigationResult{TContent}.Outcome"/>, a <see cref="NavigationOutcome"/> that a Runic View can
+    /// <see cref="NavigationResult{TContent}.Outcome"/>, a <see cref="NavigationOutcome"/> that a Runic Artifex View can
     /// receive. It can execute while <see cref="NavigationRegion.CanGoBack"/> is <see langword="true"/> and
     /// <see cref="NavigationRegion.IsTransitioning"/> is <see langword="false"/>, and, for a region that admits
     /// requests with <see cref="NavigationAdmission.RejectWhileBusy"/>, while <see cref="NavigationRegion.IsBusy"/>
@@ -132,7 +132,7 @@ public static class ReactiveNavigationRegionExtensions
     /// </summary>
     /// <remarks>
     /// A rejected, superseded or failed Back is an outcome, not an exception, so <c>ThrownExceptions</c>
-    /// reports only defects and cancellation. While a generated Runic Views Bridge presents the command, it logs those
+    /// reports only defects and cancellation. While a generated Runic Artifex Views Bridge presents the command, it logs those
     /// defects; otherwise, without a <c>ThrownExceptions</c> subscriber, ReactiveUI routes them to its default exception
     /// handler.
     /// Code that needs the full <see cref="NavigationResult{TContent}"/>, such as a failure's exception, awaits
@@ -152,7 +152,7 @@ public static class ReactiveNavigationRegionExtensions
     /// </param>
     /// <param name="outputScheduler">
     /// The scheduler of the command's output and <c>IsExecuting</c>, or <see langword="null"/> for ReactiveUI's
-    /// main-thread scheduler, as any <c>ReactiveCommand</c> uses: in a Runic Views app,
+    /// main-thread scheduler, as any <c>ReactiveCommand</c> uses: in a Views app,
     /// <c>AddRaxReactiveModelContext</c> from <c>RunicArtifex.Application.Views.ReactiveUI</c> makes that the model context of
     /// the turn that executes the command, and in a WPF app it is the dispatcher.
     /// </param>

@@ -5,7 +5,7 @@ namespace RunicArtifex.Desktop;
 /// <see cref="DesktopWindow"/>, or a native window of the same toolkit, such as a WPF window.
 /// </summary>
 /// <remarks>
-/// Create it with <see cref="FromWindow"/> for a Runic Desktop window, or with <see cref="FromNativeHandle"/> for a window
+/// Create it with <see cref="FromWindow"/> for a Runic Artifex Desktop window, or with <see cref="FromNativeHandle"/> for a window
 /// of another framework in the same process. The handle is read when the owned window opens.
 /// </remarks>
 public sealed class DesktopWindowOwner
@@ -18,7 +18,7 @@ public sealed class DesktopWindowOwner
         _handle = handle;
     }
 
-    /// <summary>An owner that is a Runic Desktop window.</summary>
+    /// <summary>An owner that is a Desktop window.</summary>
     /// <param name="window">The owner. It must be an open embedded window when the owned window opens.</param>
     public static DesktopWindowOwner FromWindow(DesktopWindow window)
     {
@@ -32,7 +32,7 @@ public sealed class DesktopWindowOwner
     /// GTK version the Linux backend uses.
     /// </summary>
     /// <remarks>
-    /// Runic Desktop does not track a native owner: closing or hiding it does not close or hide the owned window, as it
+    /// Desktop does not track a native owner: closing or hiding it does not close or hide the owned window, as it
     /// does for a <see cref="DesktopWindow"/> owner.
     /// </remarks>
     /// <param name="handle">The native window handle. It must stay valid while the owned window is open.</param>
@@ -43,7 +43,7 @@ public sealed class DesktopWindowOwner
         return new DesktopWindowOwner(null, handle);
     }
 
-    /// <summary>The Runic Desktop window that owns, or <see langword="null"/> for a native owner.</summary>
+    /// <summary>The Desktop window that owns, or <see langword="null"/> for a native owner.</summary>
     public DesktopWindow? Window { get; }
 
     // The handle the owned window's host receives, or zero when the owner window is not open or has no native handle.

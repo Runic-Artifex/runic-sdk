@@ -16,7 +16,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="ReactiveUI" />
-    <!-- Runic Translations: one catalog, Frontend/translations/rax.json, for the page and the menu bar. -->
+    <!-- Runic Artifex Translations: one catalog, Frontend/translations/rax.json, for the page and the menu bar. -->
     <PackageReference Include="RunicArtifex.Translations" />
     <PackageReference Include="RunicArtifex.Translations.Build" PrivateAssets="all" />
     <RaxTranslationProject Include="Frontend/translations/rax.json" />

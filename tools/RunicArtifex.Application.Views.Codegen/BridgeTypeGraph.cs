@@ -901,7 +901,7 @@ internal enum BridgeWireKind
     None, Boolean, Int8, UInt8, Int16, UInt16, Int32, UInt32, Int64, UInt64, Single, Double, Decimal,
     String, Guid, DateOnly, TimeOnly, DateTime, DateTimeOffset, TimeSpan, BigInteger, Enum, Array, List,
     StringDictionary, Dto, Union, Custom,
-    /// <summary>A text reference of Runic Translations: a RaxTextReference or a RunicArtifex.Translations.TranslationReference.</summary>
+    /// <summary>A text reference of Runic Artifex Translations: a RaxTextReference or a RunicArtifex.Translations.TranslationReference.</summary>
     TextReference,
     /// <summary>Any JSON value: a JsonElement or a JsonNode.</summary>
     Json,
@@ -1064,7 +1064,7 @@ internal static class TypeExtensions
 
 /// <summary>
 /// The text reference types (translation-text/1). <c>RunicArtifex.Translations.TranslationReference</c> is recognized by its
-/// name and assembly, so the Views packages need no reference to Runic Translations: the generated code, compiled into
+/// name and assembly, so the Views packages need no reference to Translations: the generated code, compiled into
 /// the application that references it, calls its parser and source-generated serializer.
 /// </summary>
 internal static class BridgeTextReferences

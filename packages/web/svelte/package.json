@@ -1,7 +1,7 @@
 {
   "name": "@runic-artifex/svelte",
   "version": "0.25.0",
-  "description": "Svelte 5 Application Views helpers for Runic",
+  "description": "Svelte 5 Application Views helpers for Runic Artifex",
   "homepage": "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/svelte#readme",
   "bugs": {
     "url": "https://github.com/Runic-Artifex/sdk/issues"

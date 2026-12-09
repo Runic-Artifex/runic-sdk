@@ -19,7 +19,7 @@ export function h(tag, properties = {}, ...children) {
 }
 
 /**
- * A link that opens a location in the editor through the development server, as Runic Inspect's links do; a plain
+ * A link that opens a location in the editor through the development server, as Runic Artifex Inspect's links do; a plain
  * label when there is no location or no opener.
  */
 export function locationLink(location, label, open) {

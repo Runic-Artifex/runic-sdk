@@ -11,7 +11,7 @@ using Microsoft.Extensions.Primitives;
 
 namespace RunicArtifex.Assets.AspNetCore;
 
-/// <summary>Maps a Runic Assets source to ASP.NET Core endpoints.</summary>
+/// <summary>Maps a Runic Artifex Assets source to ASP.NET Core endpoints.</summary>
 public static class RaxAssetEndpointExtensions
 {
     private const string RouteValueName = "raxAssetPath";

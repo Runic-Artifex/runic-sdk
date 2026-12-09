@@ -56,10 +56,10 @@
          reports RUVG009 for other resolved versions (the ReactiveUI 25 AOT fixture's AotGeneratedRulesViewModel). -->
     <PackageVersion Include="RunicArtifex.ReactiveUI.Validation" Version="10.0.0" />
     <PackageVersion Include="RunicArtifex.ReactiveUI.Validation.Reactive" Version="10.0.0" />
-    <!-- RunicArtifex.Application.Views.Translations, the optional en/de catalog of Runic's own text (D055.3), is the only
-         shipped package that references Runic Translations; the core packages recognize TranslationReference by name.
+    <!-- RunicArtifex.Application.Views.Translations, the optional en/de catalog of Runic Artifex's own text (D055.3), is the only
+         shipped package that references Runic Artifex Translations; the core packages recognize TranslationReference by name.
          Plain versions: packing it, RunicArtifex.Translations.Build stamps the RunicArtifex.Translations dependency to the minor it is
-         built with, [0.16.0, 0.17.0-0.0) (before 1.0 a Translations minor may break). That happens after NuGet's pack
+         built with, [0.17.0, 0.18.0-0.0) (before 1.0 a Translations minor may break). That happens after NuGet's pack
          checks, so no NU5104; a range written here would fail them. Hosting keeps an open range: a Hosting of the next
          minor needs a RunicArtifex.Translations outside the stamped range, which NuGet reports (NU1608). eng/workspace.test.mjs checks that the three
          versions and .config/dotnet-tools.json agree. Tests also use RunicArtifex.Translations for TranslationReference members,

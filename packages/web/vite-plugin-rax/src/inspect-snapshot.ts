@@ -1,5 +1,5 @@
-// Runic Inspect's page snapshot: the page's Views with their states and C# ViewModels, and its recent Bridge calls with
-// their timing, outcome and C# handler. Runic Inspect keeps the records from the same development channels as the
+// Runic Artifex Inspect's page snapshot: the page's Views with their states and C# ViewModels, and its recent Bridge calls with
+// their timing, outcome and C# handler. Inspect keeps the records from the same development channels as the
 // overview (`rax.views.inspector`, `rax.views.calls`); `snapshot()` on its API assembles them with the development
 // source map, so the Runic DevTools extension's panel (tools/RunicArtifex.Tool/devtools-extension) and agents read one JSON
 // value. No DOM access here, so the assembly is testable on its own.
@@ -53,7 +53,7 @@ export interface RaxInspectSnapshot {
   readonly notes: readonly string[];
 }
 
-/** What Runic Inspect keeps of a route from the state inspector channel. */
+/** What Inspect keeps of a route from the state inspector channel. */
 export interface ViewRecord {
   readonly state: unknown;
   readonly revision?: number | undefined;
@@ -143,7 +143,7 @@ export interface SnapshotInput {
   readonly sourceMapStatus?: "missing" | "unavailable" | "forbidden" | undefined;
 }
 
-/** Assembles a page snapshot from what Runic Inspect recorded and the development source map. */
+/** Assembles a page snapshot from what Inspect recorded and the development source map. */
 export function assembleSnapshot(input: SnapshotInput): RaxInspectSnapshot {
   const index = input.sourceMap === undefined ? undefined : indexSourceMap(input.sourceMap);
   const viewModelOf = (route: string, contract: string | undefined) => index === undefined ? undefined

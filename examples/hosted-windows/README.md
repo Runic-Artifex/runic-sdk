@@ -1,6 +1,6 @@
 # Hosted windows
 
-A shell application shows another Runic application's windows as its own
+A shell application shows another Runic Artifex application's windows as its own
 ([hosted applications](../../packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#hosted-applications)).
 The counter is a separate executable with its own process, ViewModels and
 translations. The shell starts it and opens a native window for each of its
@@ -17,7 +17,7 @@ projects suppress
 | [`Counter/CounterViewModel.cs`](Counter/CounterViewModel.cs) | Count, Reset… with a message box, and a link to the documentation. It does not know whether it is hosted. |
 | [`Counter/Tests`](Counter/Tests/HostedCounterTests.cs) | The counter in hosted mode without a shell: `RaxTestHost` plays the host and checks the menu bar, the language, the message box and the link. |
 | [`Shell/ShellViewModel.cs`](Shell/ShellViewModel.cs) | Starts the counter with `IRaxHostedApplications.StartAsync(new RaxGuestStartInfo(path, ["hosted"]), …)` and watches it exit. It also switches the language (`IRaxApplicationLocale`) and the theme. |
-| [`Shell/CounterPolicy.cs`](Shell/CounterPolicy.cs) | The shell's `IRaxHostedWindowPolicy`. It puts the counter's name in front of each dialog title and opens only links to the Runic documentation. |
+| [`Shell/CounterPolicy.cs`](Shell/CounterPolicy.cs) | The shell's `IRaxHostedWindowPolicy`. It puts the counter's name in front of each dialog title and opens only links to the Runic Artifex documentation. |
 | [`Shell/Program.cs`](Shell/Program.cs) | Selects an embedded web view on Linux, because hosted windows have no browser fallback. It applies the theme to every window of the shell, including the counter's. |
 
 Run the shell. It builds the counter first:
@@ -39,7 +39,7 @@ shell's window ends both.
 
 - **Opt-in.** The counter decides whether it can be hosted. Only its `hosted`
   parameter reaches `RaxGuestOptions.FromStandardInput()`, which reads the
-  host's offer from standard input. Runic defines no flag or environment
+  host's offer from standard input. Runic Artifex defines no flag or environment
   variable, so an application without such a code path cannot be hosted, and
   the processes it starts do not inherit the mode. Started with `hosted` from a
   terminal, the counter fails with `RaxHostedApplicationException` and exits.
@@ -78,7 +78,7 @@ CI runs the tests in the Window and View journeys job and the probe in the nativ
 job's Linux legs, which have GTK 3 and WebKitGTK 4.1. Without them the probe
 fails with the reason the shell could not open the counter's window.
 
-The example builds the Runic packages from source. To copy it, replace the
+The example builds the Runic Artifex packages from source. To copy it, replace the
 `ProjectReference` and `Import` lines with package references, as
 [First Window](../first-window/README.md#copy-it-into-your-own-project) shows.
 Replace the `CounterTool` path in `HostedShell.csproj` with wherever your shell

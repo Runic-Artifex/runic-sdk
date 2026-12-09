@@ -722,7 +722,7 @@ internal sealed partial class DevSession
 
     /// <summary>
     /// The variables a Window that the IDE starts needs for this session, as dev would set them: a Development
-    /// environment, without a development server the frontend output directory that Runic Desktop serves live, and on
+    /// environment, without a development server the frontend output directory that Runic Artifex Desktop serves live, and on
     /// Linux the WebKit inspector address that dev's CDP adapter attaches to (<see cref="DevOptions.DebugEnvironment"/>), and on
     /// Windows the Runic DevTools extension for WebView2 (<see cref="DevOptions.WindowDevToolsExtension"/>).
     /// </summary>
@@ -760,7 +760,7 @@ internal sealed partial class DevSession
     internal const string WebView2ArgumentsVariable = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS";
 
     /// <summary>
-    /// The Chrome DevTools Protocol endpoint of WebView2 (Runic Desktop on Windows) when the Window's
+    /// The Chrome DevTools Protocol endpoint of WebView2 (Desktop on Windows) when the Window's
     /// <c>WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS</c> has <c>--remote-debugging-port=&lt;port&gt;</c>. The Window's value is
     /// dotnet run's: <c>-e</c>, else the launch profile's <paramref name="profileEnvironment"/>, else dev's own environment
     /// (#1453). dev does not enable remote debugging itself. Outside Development the host removes the variable (D067.15),

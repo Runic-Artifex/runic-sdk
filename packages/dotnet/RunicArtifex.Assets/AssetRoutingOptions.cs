@@ -2,7 +2,7 @@ using System;
 namespace RunicArtifex.Assets;
 
 /// <summary>
-/// Selects how a host adapter maps request paths to manifest assets. The Runic Assets host
+/// Selects how a host adapter maps request paths to manifest assets. The Runic Artifex Assets host
 /// adapters share these rules and defaults, so one archive routes identically on every host.
 /// Disable both options for exact routing, where only declared manifest paths resolve.
 /// </summary>
@@ -30,7 +30,7 @@ public sealed record AssetRoutingOptions
     /// The value is the policy as it appears in the header, such as
     /// <c>default-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'</c>. It must be printable
     /// ASCII: a carriage return, line feed, NUL or other control character throws <see cref="ArgumentException"/>.
-    /// Runic Desktop sends its own <c>frame-ancestors</c> policy as a second header, and a browser enforces both.
+    /// Runic Artifex Desktop sends its own <c>frame-ancestors</c> policy as a second header, and a browser enforces both.
     /// The archive does not carry a policy: script and connect origins are the application's to choose.
     /// </remarks>
     /// <exception cref="ArgumentException">The value is empty or contains a character that a header cannot carry.</exception>

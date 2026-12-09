@@ -638,7 +638,7 @@ export const reusedPlan = url => ({
 //     lines added to Shipped, except that a `*REMOVED*<line>` entry removes <line> from Shipped, and Unshipped gains none;
 //   - a deleted CompatibilitySuppressions.xml (package validation's suppressions against the old baseline);
 //   - eng/dependencies/package-downloads.json, where each changed entry changes only its version, to a package
-//     validation baseline version that eng/Versions.props names, and its contentHash (the Runic baseline packages; a
+//     validation baseline version that eng/Versions.props names, and its contentHash (the Runic Artifex baseline packages; a
 //     .NET runtime pack is not a baseline);
 //   - a version file (versionFiles: those `bun eng/version.mjs bump` rewrites, the regenerated CLI compatibility set and
 //     Markdown outside the notes) whose every changed line differs from the line it replaces only in version numbers.

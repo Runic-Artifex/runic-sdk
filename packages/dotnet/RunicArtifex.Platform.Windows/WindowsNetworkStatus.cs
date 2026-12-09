@@ -36,7 +36,7 @@ internal sealed unsafe class WindowsNetworkStatus : INetworkStateSource
     }
 
     // The hint as a state. Windows reports a captive portal, and a network whose internet check failed otherwise, as
-    // constrained internet access; Runic reports both as a captive portal. A hidden or unknown level is the .NET view.
+    // constrained internet access; Runic Artifex reports both as a captive portal. A hidden or unknown level is the .NET view.
     internal static DesktopNetworkState State(NL_NETWORK_CONNECTIVITY_HINT hint)
     {
         var connectivity = hint.ConnectivityLevel switch

@@ -1,6 +1,6 @@
 # RunicArtifex.Tool
 
-`RunicArtifex.Tool` checks and coordinates a Runic Views Window project. Generated
+`RunicArtifex.Tool` checks and coordinates a Runic Artifex Views Window project. Generated
 projects pin the tool locally, so the first run of a new project is:
 
 ```bash
@@ -27,7 +27,7 @@ selects the build configuration. `dotnet rax <command> --help` describes
 every option.
 
 `dev` requires `RaxApplicationFrontendWindowProject=true` and a CS-WebUI
-(`RunicArtifex.Application.Views.CsWebUi`) or Runic Desktop (`RunicArtifex.Application.Views.Desktop`)
+(`RunicArtifex.Application.Views.CsWebUi`) or Runic Artifex Desktop (`RunicArtifex.Application.Views.Desktop`)
 host. It restores the .NET and JavaScript dependencies, builds the project, and
 runs the native Window alongside the frontend's Vite or Angular development
 server. While the development server runs, the build skips the production
@@ -134,7 +134,7 @@ instead: the `RaxApplicationFrontendDevWatchTarget` MSBuild target, or the
 frontend's `dev` script (for example `vite build --watch`), which writes the
 frontend output directory (`RaxApplicationFrontendOutputDirectory`, by
 default `Frontend/dist`). With `--no-frontend-watch` the build writes it once.
-A Runic Desktop window (`RunicArtifex.Application.Views.Desktop`) then serves that
+A Desktop window (`RunicArtifex.Application.Views.Desktop`) then serves that
 directory live, before the `www/` copy of the initial build, and reloads after
 each change, so frontend edits reach the window without a rebuild:
 
@@ -173,7 +173,7 @@ Since 0.21, on Linux (see [Debug the page's JavaScript on Linux](#debug-the-page
 
 | Option | Effect |
 | --- | --- |
-| `--no-debug-endpoint` | Opens neither WebKit's remote inspector for the Window nor Runic's CDP adapter on port 9222. Since 0.22, on every operating system, it also keeps a CS-WebUI Window's browser from opening its DevTools Protocol endpoint, and wins over `--debug-endpoint` ([CS-WebUI pages](#debug-a-cs-webui-pages-javascript)). |
+| `--no-debug-endpoint` | Opens neither WebKit's remote inspector for the Window nor Runic Artifex's CDP adapter on port 9222. Since 0.22, on every operating system, it also keeps a CS-WebUI Window's browser from opening its DevTools Protocol endpoint, and wins over `--debug-endpoint` ([CS-WebUI pages](#debug-a-cs-webui-pages-javascript)). |
 | `--webkit-inspector` | Opens WebKit's own Web Inspector over HTTP for a browser instead of the CDP adapter, on WebKitGTK 2.54.3 or later; on an older WebKitGTK, `dev` opens the `inspector://` server and the adapter as usual and says why. |
 
 Since 0.21, on every operating system (see [Debug the page in Chrome](#debug-the-page-in-chrome---browser)):
@@ -201,7 +201,7 @@ Since 0.21, on Windows (see [The Runic DevTools extension](#the-runic-devtools-e
 | `DOTNET_ENVIRONMENT` | `Development`, unless you set it or `ASPNETCORE_ENVIRONMENT`, in the environment or with `-e` |
 | `DOTNET_WATCH_PROCESS_CLEANUP_TIMEOUT_MS` | `5000`, unless you set it |
 | `DOTNET_WATCH_RESTART_ON_RUDE_EDIT` | `1` |
-| `RAX_APPLICATION_DEVELOPMENT_ASSETS` | Without a development server, the absolute frontend output directory; cleared while one runs. An internal contract with the Runic Desktop host, which reads it only in a `Development` environment. |
+| `RAX_APPLICATION_DEVELOPMENT_ASSETS` | Without a development server, the absolute frontend output directory; cleared while one runs. An internal contract with the Desktop host, which reads it only in a `Development` environment. |
 | `RAX_APPLICATION_VITE_*`, `RAX_APPLICATION_FRONTEND_*`, `RAX_APPLICATION_DEV_PROJECT` | The development server's address, entry and compiler integration while one runs; cleared otherwise. Internal. |
 | `RAX_APPLICATION_SERVE_ONLY` | `1` with `--browser`, over a value from `-e` or the environment; otherwise as you set it. |
 | `RAX_DESKTOP_DEVTOOLS_EXTENSIONS` | On Windows, in a `Development` environment, with a development server and without `--browser` or `--no-devtools-extension`: your value from `-e` or the environment, with the [Runic DevTools extension](#the-runic-devtools-extension)'s folder appended after a `;` unless it is listed already. Otherwise as you set it. |
@@ -211,7 +211,7 @@ runtime and package manager, the matching lock file, the configured
 development-server inputs, and, once the project is restored, that the
 project's release-train packages belong to one release train. An unrestored project gets a warning that
 tells you to run `dotnet rax dev` or `dotnet restore`. The browser check
-follows the referenced host: a Runic Desktop project needs no browser, and a
+follows the referenced host: a Desktop project needs no browser, and a
 missing browser is only a warning for a CS-WebUI project because CS-WebUI falls
 back to the platform WebView. Only browser smoke checks require Chromium.
 The .NET SDK passes at a certified version: SDK 10.0.404, or SDK 11.0.100,
@@ -225,7 +225,7 @@ are at the floor, and so is an SDK of a newer major version, while a source-buil
 warns in the build. A newer
 major SDK does not bring the runtime that a `net10.0` application runs on, so
 `dotnet-runtime` checks with `dotnet --list-runtimes` that the .NET 10 runtime
-(`Microsoft.NETCore.App` 10.0, and `Microsoft.AspNetCore.App` 10.0 for Runic
+(`Microsoft.NETCore.App` 10.0, and `Microsoft.AspNetCore.App` 10.0 for Runic Artifex
 Desktop on Kestrel) is installed, unless the project is self-contained or rolls
 forward to a newer major version (`RollForward` or `DOTNET_ROLL_FORWARD` set to
 `Major` or `LatestMajor`). Without it, the application builds but exits with
@@ -233,7 +233,7 @@ code 150 when it starts; `dotnet rax dev` stops before it starts the
 application instead ([`RAXDEV1013`](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#raxdev1013)).
 The JavaScript runtime passes at the certified version and warns for a newer
 release of the same major version. Node 26 is supported as well, with a
-warning, since the starters and the Runic npm packages that run in Node declare
+warning, since the starters and the Runic Artifex npm packages that run in Node declare
 `engines.node` `^24.18.0 || ^26.0.0` (0.11).
 npm passes at the certified npm 12.2.0, and warns for a later npm 12 and,
 since 0.22, for npm 11.12.1 or a later npm 11: no Node release ships npm 12
@@ -249,9 +249,9 @@ the checks that cover it. It warns when the project references none, and says
 that a host is referenced indirectly when only the build flag that every
 adapter's build props set once the project is restored shows an adapter. A project that references both
 `RunicArtifex.Application.Views.CsWebUi` and `RunicArtifex.Application.Views.Desktop` gets the
-CS-WebUI browser check and the Runic Desktop checks. `desktop-runtime` checks
-that this machine can open Runic Desktop's embedded window: `libgtk-3.so.0` and
-`libwebkit2gtk-4.1.so.0` on Linux, the same libraries Runic Desktop probes, the
+CS-WebUI browser check and the Desktop checks. `desktop-runtime` checks
+that this machine can open Desktop's embedded window: `libgtk-3.so.0` and
+`libwebkit2gtk-4.1.so.0` on Linux, the same libraries Desktop probes, the
 WebView2 Runtime on Windows, and WKWebView on macOS. It warns when they are
 missing, because `RaxDesktopHost.Run` then falls back to an installed browser.
 A project on the GTK 4 profile gets `gtk4-profile` instead. A project that
@@ -259,18 +259,18 @@ references `RunicArtifex.Application.Views.Wpf` gets `wpf-runtime`, which warns 
 machine other than Windows or without the WebView2 Runtime.
 
 With `--runtime`, the target checks follow the project's primary host: CS-WebUI when
-the project references it, then Runic Desktop, then WPF. `target-presentation`
+the project references it, then Desktop, then WPF. `target-presentation`
 reports what that host needs. For the other hosts, doctor still runs
 `desktop-runtime`, `gtk4-profile`'s library check and `wpf-runtime` on this
 machine when the target has this machine's operating system, and `wpf-runtime`
 reports a target other than Windows from any machine. When no check can cover a
-host, for example Runic Desktop with `--runtime linux-x64` on Windows,
+host, for example Desktop with `--runtime linux-x64` on Windows,
 `views-hosts` warns and names the machine to run doctor on.
 
 These host checks warn; they never fail. `--fail-on fail`, the default, keeps
 the exit code and JSON envelope success of earlier releases. With `--fail-on warn`, a
 machine without a referenced host's runtime, such as a headless CI image without
-WebKitGTK, or a project without a Runic Views host, now fails. To keep the
+WebKitGTK, or a project without a Views host, now fails. To keep the
 earlier result there, use `--fail-on fail`, or install the runtime the warning
 names.
 
@@ -285,7 +285,7 @@ the library file names on other distributions. With `--runtime`,
 `target-presentation` reports the native libraries instead.
 
 A project on `RunicArtifex.Application.Views.Desktop` or `RunicArtifex.Application.Views.CsWebUi` also
-gets a `platform-services` check. With both hosts it checks Runic Desktop's
+gets a `platform-services` check. With both hosts it checks Desktop's
 providers. It names the provider that
 `AddRaxPlatformServices()` selects on this machine. On Linux, it warns when
 there is no D-Bus session bus or no installed `xdg-desktop-portal` (the
@@ -340,10 +340,10 @@ switches without `--runtime`, is a usage error (`RAXTOOL1011`, exit code 2).
 
 | Check | What it reports |
 | --- | --- |
-| `target-rid` | Reads the support matrix embedded in the compatibility set, which is generated from `eng/support.json` (see [Supported platforms](https://github.com/Runic-Artifex/sdk/blob/main/README.md#supported-platforms)). Passes for CI-verified RIDs of the project's host (`linux-x64`, `win-x64` and `osx-arm64`), where Runic CI builds and runs the host's native window layer for changes that affect it. Warns, with the reason, for RIDs with packaged native support but no CI coverage. Fails for RIDs that the host does not support, such as `win-arm64` and the musl RIDs with CS-WebUI, whose Linux library needs glibc 2.34; for RIDs the matrix does not list; and for version-specific RIDs such as `win10-x64`. Without a known host, doctor assumes the most permissive host and says so. After a failure doctor skips the other target checks. |
+| `target-rid` | Reads the support matrix embedded in the compatibility set, which is generated from `eng/support.json` (see [Supported platforms](https://github.com/Runic-Artifex/sdk/blob/main/README.md#supported-platforms)). Passes for CI-verified RIDs of the project's host (`linux-x64`, `win-x64` and `osx-arm64`), where Runic Artifex CI builds and runs the host's native window layer for changes that affect it. Warns, with the reason, for RIDs with packaged native support but no CI coverage. Fails for RIDs that the host does not support, such as `win-arm64` and the musl RIDs with CS-WebUI, whose Linux library needs glibc 2.34; for RIDs the matrix does not list; and for version-specific RIDs such as `win10-x64`. Without a known host, doctor assumes the most permissive host and says so. After a failure doctor skips the other target checks. |
 | `target-runtime-identifiers` | Warns when the project declares `RuntimeIdentifiers` without the target, which breaks `dotnet publish --no-restore`. |
-| `target-publish` | Without Native AOT, says what target machines need: nothing for a self-contained publish, otherwise the .NET runtime, plus the ASP.NET Core runtime for Runic Desktop on `RunicArtifex.Desktop.Kestrel`. With `PublishAot=true`, fails when the target is another operating system, because Native AOT does not cross operating systems. On the same operating system it checks the native toolchain: clang or gcc and, unless `StripSymbols` is `false`, objcopy on Linux, the Xcode command-line tools on macOS, and the Visual Studio C++ tools for the target architecture on Windows (through `vswhere`). A Linux target with another architecture or C library warns that it needs a sysroot. |
-| `target-presentation` | Names the native runtime that target machines need. Runic Desktop needs the WebView2 Runtime on Windows, GTK 3 and WebKitGTK 4.1 on Linux (GTK 4.12 or newer and WebKitGTK 6.0 when the project references `RunicArtifex.Desktop.Gtk4`), and WKWebView, which macOS includes. CS-WebUI needs an installed browser and falls back to the same platform WebView. When the target has the host's operating system, doctor also inspects this machine and warns when the runtime is missing. It reads the GTK 4 version through `pkg-config` when available. Doctor cannot inspect another operating system, so it reports those requirements as passing. |
+| `target-publish` | Without Native AOT, says what target machines need: nothing for a self-contained publish, otherwise the .NET runtime, plus the ASP.NET Core runtime for Desktop on `RunicArtifex.Desktop.Kestrel`. With `PublishAot=true`, fails when the target is another operating system, because Native AOT does not cross operating systems. On the same operating system it checks the native toolchain: clang or gcc and, unless `StripSymbols` is `false`, objcopy on Linux, the Xcode command-line tools on macOS, and the Visual Studio C++ tools for the target architecture on Windows (through `vswhere`). A Linux target with another architecture or C library warns that it needs a sysroot. |
+| `target-presentation` | Names the native runtime that target machines need. Desktop needs the WebView2 Runtime on Windows, GTK 3 and WebKitGTK 4.1 on Linux (GTK 4.12 or newer and WebKitGTK 6.0 when the project references `RunicArtifex.Desktop.Gtk4`), and WKWebView, which macOS includes. CS-WebUI needs an installed browser and falls back to the same platform WebView. When the target has the host's operating system, doctor also inspects this machine and warns when the runtime is missing. It reads the GTK 4 version through `pkg-config` when available. Doctor cannot inspect another operating system, so it reports those requirements as passing. |
 
 Run doctor with `--runtime` on the machine or CI runner that publishes, and once for
 each target:
@@ -473,7 +473,7 @@ framework. See the paragraph on the .NET SDK above.
 #### `dotnet-runtime`
 
 Fails when `dotnet --list-runtimes` lacks the .NET runtime the application runs
-on (and the ASP.NET Core runtime for Runic Desktop on Kestrel), unless the
+on (and the ASP.NET Core runtime for Desktop on Kestrel), unless the
 project is self-contained or rolls forward to a newer major version. Added in
 0.18.
 
@@ -599,9 +599,9 @@ the publish checks them (`RAXBRIDGE094`).
 #### `compatibility-set`
 
 Once the project is restored, checks the packages of the release train that
-the compatibility set records: rax-sdk's own NuGet and npm packages, which
+the compatibility set records: the SDK's own NuGet and npm packages, which
 must have the exact versions of the set, and the packages of the train's
-Runic Command Line and Runic Translations releases (`RunicArtifex.CommandLine`,
+Runic Artifex Command Line and Runic Artifex Translations releases (`RunicArtifex.CommandLine`,
 `RunicArtifex.CommandLine.*`, `RunicArtifex.Translations`, `RunicArtifex.Translations.*`,
 `RunicArtifex.Translations.Tool` and Translations' npm packages). Those release on
 their own between trains, so a version older than the train's or of another
@@ -628,10 +628,10 @@ Compares the Window's arguments of the evaluated configuration (`--configuration
 Debug by default) on each surface: the project's `StartArguments` and the
 `commandLineArgs` of the `Project` profiles in `Properties/launchSettings.json`.
 Warns when both are set, naming each such profile with what `dotnet run` passes
-(the project's only) and what `dotnet rax dev`, Visual Studio and Runic DevKit
+(the project's only) and what `dotnet rax dev`, Visual Studio and Runic Artifex DevKit
 pass (both, the project's first), as `dev`'s `RAXDEV1020` does. Also warns
 when `launchSettings.json` cannot be read, and when a profile's `rax` object
-has a key or value that Runic DevKit does not read: `dev` is `"no-window"` or
+has a key or value that DevKit does not read: `dev` is `"no-window"` or
 `"off"`, `page` is `true` or `false`, and `devArguments` is an array of
 strings. Otherwise passes, with the arguments and the first profile. See
 [Arguments for Debug builds](https://github.com/Runic-Artifex/sdk/blob/main/docs/debugging.md#arguments-for-debug-builds).
@@ -668,7 +668,7 @@ start with `/` or does not exist below Vite's root, which doctor takes from
 #### `browser`
 
 For a CS-WebUI project, warns when no supported browser is installed (CS-WebUI
-then falls back to the platform WebView). A Runic Desktop project needs none.
+then falls back to the platform WebView). A Desktop project needs none.
 
 #### `views-hosts`
 
@@ -678,7 +678,7 @@ this machine.
 
 #### `desktop-runtime`
 
-Runic Desktop: warns when this machine cannot open its embedded window (GTK 3
+Desktop: warns when this machine cannot open its embedded window (GTK 3
 and WebKitGTK 4.1 on Linux, the WebView2 Runtime on Windows), because the
 application then falls back to an installed browser.
 
@@ -802,7 +802,7 @@ unchanged; publish never changes, and
 needs only `DOTNET_ENVIRONMENT=Development` (DevTools and detailed Bridge
 errors). For a frontend without a development server, set
 `RAX_APPLICATION_DEVELOPMENT_ASSETS` to the absolute path of the frontend's
-output directory as well, so a Runic Desktop window serves it live; the session
+output directory as well, so a Desktop window serves it live; the session
 file's `window.environment` lists both. `--no-window` cannot be combined with
 the options that describe how `dev` starts the Window (`RAXDEV1014`).
 
@@ -905,8 +905,8 @@ debug the "Window (dotnet rax dev --no-window)" launch profile.
 **Visual Studio**: start `dotnet rax dev --no-window` in the Developer
 PowerShell or a terminal, choose the "Window (dotnet rax dev --no-window)"
 profile next to the Start button, and press F5.
-[Runic DevKit for Visual Studio](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs)
-(`runic-artifex.runic-devkit-vs`) does this for you: when F5 starts a Runic
+[DevKit for Visual Studio](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit-vs)
+(`runic-artifex.runic-devkit-vs`) does this for you: when F5 starts a Runic Artifex
 project and no `dev --no-window` runs, it asks whether to start it, and starts
 the Window once `dev` is ready. Its **Debug the Window** command also attaches
 Visual Studio's JavaScript debugger to the page over a DevTools Protocol port,
@@ -917,7 +917,7 @@ names. See
 in the debugging guide.
 
 **VS Code** with
-[Runic DevKit for VS Code](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit)
+[DevKit for VS Code](https://marketplace.visualstudio.com/items?itemName=runic-artifex.runic-devkit)
 (`runic-artifex.runic-devkit`): its `runic` debug type starts
 `dev --no-window`, waits for `Ready` and starts the Window under the debugger
 without the tasks above.
@@ -937,16 +937,16 @@ Also verified by hand, with the 0.22.0 packages:
   configuration above ran the task, waited for `Ready`, started the launch
   profile under the debugger and stopped on a breakpoint in `Program.cs`; the
   Window showed the page from the Vite server and a frontend edit live.
-- **Visual Studio 2026** Community on Windows 11, without Runic DevKit: with
+- **Visual Studio 2026** Community on Windows 11, without DevKit: with
   `dotnet rax dev --no-window` running, F5 on the project's launch profile
   built, stopped on a breakpoint in `Program.cs`, and the WebView2 Window showed
   the page from the Vite server and a frontend edit live.
-- **Visual Studio with Runic DevKit** (0.22, Visual Studio 2026 18.12): Debug
+- **Visual Studio with DevKit** (0.22, Visual Studio 2026 18.12): Debug
   the Window and Attach to the Page, with C# and `Frontend/src` breakpoints in
   one session.
 
-Runic does not test Rider. VS Code on Windows runs the configurations above
-with the `.exe` program; Runic's CI checks the template's WebView2 script
+Runic Artifex does not test Rider. VS Code on Windows runs the configurations above
+with the `.exe` program; Runic Artifex's CI checks the template's WebView2 script
 debugging there, not VS Code's .NET debugger.
 
 ## Debug the page's JavaScript on Linux
@@ -963,7 +963,7 @@ Breakpoints and logpoints also hit code that runs while the page loads, in a
 module that loads after thousands of others too: as Chromium does, the adapter
 stops each script with a source map before it runs until the debugger has its
 source map. When `dotnet watch` restarts the Window after a C# edit, the debugger stays
-attached and continues on the new Window's page with its breakpoints. Runic's CI
+attached and continues on the new Window's page with its breakpoints. Runic Artifex's CI
 runs these scenarios with VS Code's JavaScript debugger on GTK 3 and GTK 4 for
 every change to the adapter. Verified by hand with VS Code 1.144 (RunicArtifex.Tool
 0.22.0): the template's `Window + WebKitGTK (Linux)` stopped on a breakpoint in
@@ -972,7 +972,7 @@ every change to the adapter. Verified by hand with VS Code 1.144 (RunicArtifex.T
 How it works: `dev` starts the Window with `WEBKIT_INSPECTOR_SERVER` on a free
 loopback port (9223 with `--no-window`, which the template's
 `Window with JavaScript debugging (Linux)` configuration sets), the server
-WebKitGTK's own remote inspector clients use. Runic's CDP adapter in `dev`
+WebKitGTK's own remote inspector clients use. Runic Artifex's CDP adapter in `dev`
 translates between the Chrome DevTools Protocol and the WebKit Inspector
 Protocol, and connects to WebKit only while a debugger is attached; in between,
 GNOME Web can open the `inspector://` address that the `[dev] Debugging:` line
@@ -1005,7 +1005,7 @@ names. The session file lists both under `debugEndpoints`.
 - **Not supported.** Setting a variable to an object or a `const` (WebKit has no
   `setVariableValue`; a primitive is assigned in the frame), restarting a frame,
   and the Elements, Network and other panels of a Chrome DevTools window on this
-  endpoint. Rider's JavaScript debugger speaks the same protocol, but Runic does
+  endpoint. Rider's JavaScript debugger speaks the same protocol, but Runic Artifex does
   not test it. On macOS, WKWebView offers Safari's Web Inspector only.
 - **WebKit's own inspector.** WebKit serves either its socket for the adapter or
   its Web Inspector over HTTP (`WEBKIT_INSPECTOR_HTTP_SERVER`), never both.
@@ -1076,7 +1076,7 @@ behaviour in the Window itself.
 
 `dev` starts the Window with `RAX_APPLICATION_SERVE_ONLY=1` (the
 [serve-only mode](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md)
-of Runic Desktop and CS-WebUI) and opens no native window. Everything else is
+of Desktop and CS-WebUI) and opens no native window. Everything else is
 as without `--browser`: the development server or watcher, the build, `dotnet
 watch` restarting the Window after C# edits. Native
 window features are unavailable: platform services such as file dialogs, menus
@@ -1140,7 +1140,7 @@ and a tab keeps it across restarts:
 - **A Window the application closes.** When the application closes a Window
   while its process keeps running, `/` opens the first Window that still serves,
   and `/windows/<n>` of the closed one says that it closed.
-- **Restarts.** After `dotnet watch` restarts the Window, a Runic Desktop page
+- **Restarts.** After `dotnet watch` restarts the Window, a Desktop page
   reloads itself onto the new Window. Its Bridge connects through the same
   address. When the stopping Window tells the page to close, `dev` passes on
   the Bridge's token refusal instead, so the page reloads; it waits at the
@@ -1150,8 +1150,8 @@ and a tab keeps it across restarts:
   CS-WebUI tab after a restart; the address stays the same.
 - **The Window's side.** `dev` sets `RAX_APPLICATION_SERVE_ORIGIN` to the
   address's origin, `http://<label>.localhost:<port>`, in the Window's
-  environment, which other users cannot read: Runic Desktop admits the pages from it and
-  connects their Bridge through it, and Runic's CS-WebUI host admits it at its
+  environment, which other users cannot read: Desktop admits the pages from it and
+  connects their Bridge through it, and Runic Artifex's CS-WebUI host admits it at its
   upload endpoint. Requests keep their `Origin`; `dev` gives the Window its own
   `Host` and moves the Window's redirects onto the address.
 - **More than one CS-WebUI Window.** CS-WebUI Windows each serve at their own
@@ -1183,7 +1183,7 @@ matches the page by URL, such as an attach configuration's `urlFilter`, uses
 
 Breakpoints in the frontend's sources, stepping, conditions, logpoints,
 exceptions, the console, the page's variables, reloads and HMR updates work as
-in any Chrome page, and a Runic Desktop page's breakpoints stop again after a
+in any Chrome page, and a Desktop page's breakpoints stop again after a
 restart. Other IDEs open the same page from their own JavaScript debug
 configuration, such as Rider's "JavaScript Debug" with its `file://` URL, or the
 address with the code from the `[dev] Browser:` line.
@@ -1235,7 +1235,7 @@ opens none, and says so in a `[dev] Debugging:` line.
   sets `RAX_WEBUI_REMOTE_DEBUGGING_PORT=0` for the Window. In Development,
   the CS-WebUI host (`RunicArtifex.Application.Views.CsWebUi`) then starts the browser
   of each Window that runs in a browser with `--remote-debugging-port` on a free
-  loopback port, by the same rules as Runic Desktop. A Window with `UseWebView`
+  loopback port, by the same rules as Desktop. A Window with `UseWebView`
   opens none.
   - The Window prints `RAX_APPLICATION_DEBUG_ENDPOINT=chromium cdp <url>`
     when the browser listens, and `RAX_APPLICATION_DEBUG_ENDPOINT_CLOSED=<url>`
@@ -1265,7 +1265,7 @@ opens none, and says so in a `[dev] Debugging:` line.
 - **Not opened** in these cases:
   - with `--no-debug-endpoint`, which wins over `--debug-endpoint`, or with
     `--browser`;
-  - for a Runic Desktop project;
+  - for a Desktop project;
   - when the Window uses Firefox or the platform WebView.
 
 On a shared machine, use `--no-debug-endpoint`. See
@@ -1281,7 +1281,7 @@ its `devtools-extension` folder, beside its assembly:
 for a local tool. It adds a **Runic** panel (the page's Views with their state
 and C# ViewModels, and the recent Bridge calls with timing, outcome and C#
 handler) and a **Runic** pane in the Elements panel (the selected element's
-bindings and commands, as Runic Inspect shows them). It reads Runic Inspect's
+bindings and commands, as Runic Artifex Inspect shows them). It reads Inspect's
 development API on the page (`snapshot()` and `describe($0)` on
 `globalThis[Symbol.for("rax.vite.inspect")]`), so it works on pages that
 vite-plugin-rax 0.21 or later serves under `vite dev` or `dev`, and asks for
@@ -1331,7 +1331,7 @@ contract: they keep their form within `rax.application.tool.dev-session/1`.
 | `[dev] Browser: Window serves at <url>` | With `--browser` (since 0.21), each time the Window process serves a Window: the first at `dev`'s root address, later ones at `/windows/<n>` ([Debug the page in Chrome](#debug-the-page-in-chrome---browser)). Since 0.23 the URL carries the current one-time code (`?code=…`), which admits one browser; the session file's `browser.codeFile` opens the address with the newest code. One form for every Window; match it with `^\[dev\] Browser: Window serves at (?<url>http://\S+)$`. Other `[dev] Browser:` lines are human text. |
 | `[dev] Window exited: process <pid>` | When that process exits, for example before `dotnet watch` restarts it. A debugger attached to it has ended. |
 | `[dev] Evaluating` (line prefix) | Once, when `dev` starts evaluating the project, before it builds or starts anything: `[dev] Evaluating Views Window project...`, and `[dev] Evaluating Views Window project completed in <time>.` when that is done. Since 0.21 in the contract. |
-| `[vite] [rax] Frontend errors cleared` | Since 0.23, after a frontend module that did not compile (a `RAXVITE008` line, below) compiles again: the frontend errors printed since the last such line no longer apply. Printed by the Runic Vite plugin, so only for a Vite frontend. |
+| `[vite] [rax] Frontend errors cleared` | Since 0.23, after a frontend module that did not compile (a `RAXVITE008` line, below) compiles again: the frontend errors printed since the last such line no longer apply. Printed by the Runic Artifex Vite plugin, so only for a Vite frontend. |
 | `[dev] Reloading` (line prefix) | Each time `dev` itself restarts the Window process, for example after a frontend compiler change that hot reload cannot apply: `[dev] Reloading the Runic Views Window application.`, after the old process stopped and before the new one starts. `Window started` and `Ready` follow. Since 0.21 in the contract. |
 
 **Stopping `dev`.** Stop `dev` as a terminal does, with Ctrl+C or SIGINT/SIGTERM.
@@ -1376,7 +1376,7 @@ SDK 11 forward it too, or send the signal to `dev` itself (the session file's
 `processId`) or to its process group. Ctrl+C in a terminal is not affected: the
 terminal signals every process of its group. The stop on standard input
 (`RAX_DEV_STOP_ON_INPUT=1`) is not affected either, as `dev` reads the input
-it inherits from the `dotnet` process; Runic DevKit for Visual Studio and for VS
+it inherits from the `dotnet` process; DevKit for Visual Studio and for VS
 Code stop `dev` that way. Neither SDK forwards a SIGINT that reaches only the
 `dotnet` process: send a forced stop's SIGINT to `dev` or its process group.
 
@@ -1404,7 +1404,7 @@ as the template's `.vscode/tasks.json` does. VS Code removes a background
 task's problems when its process ends, so a failure that ends `dev` (a failed
 first build, `RAXDEV1018`) would leave Problems empty. Since 0.24 `dev` writes
 that failure into the [session file](#session-file) (`failure`) before it
-exits, and Runic DevKit shows it in Problems and its dependency tree, however
+exits, and DevKit shows it in Problems and its dependency tree, however
 the task was started (F5's `preLaunchTask`, Terminal > Run Task or DevKit's
 **Start dotnet rax dev**). Without DevKit it stays in the task's terminal:
 
@@ -1462,7 +1462,7 @@ which `$msCompile` would file under the sentence. So in the task's pattern the
 file holds no `": "` and the subcategory before `error` no colon.
 
 Since 0.23, a frontend module that Vite cannot compile (a TSX syntax error, an
-import that does not resolve) is also one such line per error, from the Runic
+import that does not resolve) is also one such line per error, from the Runic Artifex
 Vite plugin, besides Vite's own output and the page's overlay. The path is
 absolute and the position 1-based, as in the build's lines:
 
@@ -1583,7 +1583,7 @@ same project write the same file; the later one wins. `--dry-run` writes none.
   ],
   // The unpacked Runic DevTools extension beside this tool, for Load unpacked or a browser's --load-extension;
   // null when the tool has none. Since 0.21.
-  "devtoolsExtension": "/home/me/.nuget/packages/runicartifex.tool/0.21.0/tools/net10.0/any/devtools-extension",
+  "devtoolsExtension": "/home/me/.nuget/packages/runicartifex.tool/0.25.0/tools/net10.0/any/devtools-extension",
   "devtoolsExtensionId": "cddbfcinbkaindmfgcfdgapddkjeadgh", // its fixed id, null without the extension; since 0.21
   // Since 0.24: the frontend packages that the page depends on, dependencies first (Library packages under dev).
   // Empty until dev has read them after the build, and for a page that imports none.
@@ -1673,7 +1673,7 @@ payloads are, under these identifiers:
 `rax.application.tool/1`, the payload of 0.8 and earlier, is gone: its
 `Command`, `ExitCode` and `Output` properties carried the human text.
 
-Every Runic tool (`dotnet rax`, `rax-create`, `rax-translations` and the
+Every Runic Artifex tool (`dotnet rax`, `rax-create`, `rax-translations` and the
 asset packer) uses the same exit codes:
 
 | Code | Meaning |
@@ -1767,7 +1767,7 @@ then from its lock file.
 ## Pack an asset archive
 
 `assets pack` writes a directory, usually a frontend build output such as Vite's
-`dist`, to a canonical Runic Assets archive. It is the command of the asset
+`dist`, to a canonical Runic Artifex Assets archive. It is the command of the asset
 packer that the `RunicArtifex.Assets` build runs, with the same arguments, defaults,
 `RAXAS1xxx` codes and `rax.assets.pack-result/1` payload; it needs no project.
 
@@ -1979,7 +1979,7 @@ default), `--runtime` (`--rid`, `-r`; the host's architecture by default) and
 default). The output directory is not `--output`, which stays the hidden alias
 of `--format`. A target of another operating system, or a runtime identifier of
 another operating system, several runtime identifiers, or a runtime identifier
-that Runic does not support (`osx-x64`), is refused with `RAXPKG1004` before
+that Runic Artifex does not support (`osx-x64`), is refused with `RAXPKG1004` before
 anything is built.
 
 Since 0.24 every target except `flathub` also takes:
@@ -2031,7 +2031,7 @@ editable. Both fill `{{Field}}` from the identity; a field the target does not
 fill is `RAXPKG1006`.
 
 The packages are unsigned or ad-hoc signed: install them to test them, and sign
-them with your own credentials to ship them. Runic signs nothing for you.
+them with your own credentials to ship them. Runic Artifex signs nothing for you.
 
 - **`windows`** writes the publish folder with `AppxManifest.xml` to `msix/` and
   packs `<ApplicationId>_<version>_<arch>.msix` with `makeappx`. The manifest
@@ -2051,7 +2051,7 @@ them with your own credentials to ship them. Runic signs nothing for you.
   Without `--sign` the bundle is ad-hoc signed. `--sign "Developer ID
   Application: …"` signs the bundle and the disk image with your identity, and
   `--notary-profile <name>` then notarizes and staples the disk image with a
-  `notarytool store-credentials` profile. It publishes for `osx-arm64`; Runic
+  `notarytool store-credentials` profile. It publishes for `osx-arm64`; Runic Artifex
   does not target Intel Macs, so `--runtime osx-x64` and universal bundles
   are refused with `RAXPKG1004`. `--sandbox` (or `RaxMacSandbox`) signs it
   for the App Sandbox: `app-sandbox`, `network.server` and `network.client`
@@ -2271,7 +2271,7 @@ lists every renamed name.
 
 ## Tool extensions
 
-`dotnet rax translations …` runs the Runic Translations tool,
+`dotnet rax translations …` runs the Translations tool,
 `rax-translations …`, with the arguments unchanged, and exits with its exit
 code: `dotnet rax translations compile` is `rax-translations compile`, and
 `dotnet rax translations --help` is the Translations tool's help. A leading
@@ -2294,7 +2294,7 @@ installs the Translations release of this compatibility set, with `--local`
 when a tool manifest exists, for example:
 
 ```text
-dotnet tool install RunicArtifex.Translations.Tool --version 0.16.0 --local
+dotnet tool install RunicArtifex.Translations.Tool --version 0.17.0 --local
 ```
 
 It never installs anything itself. `doctor` checks the version of the installed

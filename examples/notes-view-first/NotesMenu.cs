@@ -5,7 +5,7 @@ using RunicArtifex.Platform;
 namespace NotesWindowViews;
 
 // The window's menu bar. A CS-WebUI window has no native bar, so each frontend renders this one with its menubar
-// library (README, "In-page menu bar"); on Runic Desktop the same declaration is DesktopHostOptions.MenuBar.
+// library (README, "In-page menu bar"); on Runic Artifex Desktop the same declaration is DesktopHostOptions.MenuBar.
 public sealed class NotesMenuBar
 {
     private DocumentPane _pane = DocumentPane.Editor;

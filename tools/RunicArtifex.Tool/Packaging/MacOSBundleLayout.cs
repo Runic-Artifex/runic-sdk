@@ -22,7 +22,7 @@ internal sealed record NestedCode(string Path, MachOKind Kind);
 /// <c>Contents/MacOS</c>: Mach-O files go there, every other published file and directory to <c>Contents/Resources</c>
 /// with a relative symbolic link in its place, so an application that reads a file next to its executable
 /// (<see cref="AppContext.BaseDirectory"/>) still finds it. <c>codesign</c> seals a symbolic link as a resource.
-/// The frontend (<c>www</c>) goes to <c>Contents/Resources</c> without a link, where Runic looks for it.
+/// The frontend (<c>www</c>) goes to <c>Contents/Resources</c> without a link, where Runic Artifex looks for it.
 /// </summary>
 internal static class MacOSBundleLayout
 {
@@ -47,7 +47,7 @@ internal static class MacOSBundleLayout
             }
             if (name == webRoot && Directory.Exists(entry))
             {
-                // Runic finds the frontend in Contents/Resources/www (RaxWindowOptions.ResolveContentRoot).
+                // Runic Artifex finds the frontend in Contents/Resources/www (RaxWindowOptions.ResolveContentRoot).
                 PackageTools.CopyDirectory(entry, Path.Combine(resources, name));
                 continue;
             }

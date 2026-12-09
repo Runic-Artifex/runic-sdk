@@ -1,4 +1,4 @@
-# Working on Runic SDK
+# Working on Runic Artifex SDK
 
 Use the locked development environment described in CONTRIBUTING.md and .envrc.
 
@@ -31,5 +31,5 @@ Write a change's release notes as fragments, one file per entry under
 request assembles that file. Run `bun eng/release/notes.mjs check`. The sections,
 names and commands are in eng/release/README.md, "Release notes".
 
-Prefer improving an application that uses Runic over adding speculative SDK
+Prefer improving an application that uses Runic Artifex over adding speculative SDK
 abstractions. Record concrete consumer friction and fix it with a focused change.

@@ -4,7 +4,7 @@ using RunicArtifex.Desktop;
 using RunicArtifex.Platform;
 
 // S10: the desktop's contrast and motion preferences reach the page's CSS media queries (prefers-contrast,
-// forced-colors, prefers-reduced-motion) in each embedded engine, and follow a change while the window is open. Runic
+// forced-colors, prefers-reduced-motion) in each embedded engine, and follow a change while the window is open. Runic Artifex
 // sets none of them; the smoke documents what each engine does (RunicArtifex.Desktop README, "Contrast, forced colors and
 // reduced motion"). Run with --appearance.
 //

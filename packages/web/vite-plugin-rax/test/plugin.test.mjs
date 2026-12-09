@@ -60,7 +60,7 @@ test("exposes a real virtual client and bounded diagnostics endpoint", () => {
     });
     return paths;
   };
-  // Without a map /__rax/open still opens what Runic Inspect links to (frontend files, Translations sources).
+  // Without a map /__rax/open still opens what Runic Artifex Inspect links to (frontend files, Translations sources).
   assert.deepEqual(endpoints({ sourceMap: false }), ["/__rax/state", "/__rax/diagnostics", "/__rax/handlers", "/__rax/open"],
     "sourceMap: false serves no map; Runic Inspect still opens frontend files and Translations sources");
   assert.deepEqual(endpoints({ sourceMap: false, inspect: false }), ["/__rax/state", "/__rax/diagnostics"],
@@ -166,8 +166,8 @@ test("builds host scripts from the web root without bundling warnings, also for 
   const root = await fixtureRoot();
   const hostScripts = [
     `<script src="webui.js"></script>`,
-    `<script src="./rax-desktop-views.js"></script>`,
-    `<script src="/rax-cswebui.js"></script>`,
+    `<script src="./runic-desktop-views.js"></script>`,  // rax-rename: keep
+    `<script src="/runic-cswebui.js"></script>`,  // rax-rename: keep
     `<script src="rax-views.js"></script>`,
   ].join("\n");
   // The native hosts' bootstrap (specs/desktop/native-bridge-wire.md) is a route of the origin, in any spelling.
@@ -214,7 +214,7 @@ ${hostScripts}
 
     for (const [file, prefix] of [["index.html", "./"], ["pages/settings.html", "../"], ["pages/deep/about.html", "../../"]]) {
       const html = await readFile(join(root, "dist", file), "utf8");
-      for (const script of ["rax-desktop.js", "webui.js", "rax-desktop-views.js", "rax-cswebui.js", "rax-views.js"]) {
+      for (const script of ["rax-desktop.js", "webui.js", "runic-desktop-views.js", "runic-cswebui.js", "rax-views.js"]) {  // rax-rename: keep
         assert.ok(html.replace(/<script\s+/g, "<script ").includes(`<script src="${prefix}${script}"></script>`), `${file} loads ${prefix}${script}:\n${html}`);
       }
       // The bootstrap stays at the origin's root from every page, also with base './'.

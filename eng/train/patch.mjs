@@ -1,12 +1,12 @@
 // The patch path (D077.23; eng/train/README.md, "Patch releases"): an upstream patch release (Translations or Command
-// Line x.y.z with z > 0) passes the gate against a rax-sdk whose template still pins an earlier patch of the same
-// line. Instead of requiring rax-sdk main to pin the candidate first (R5), the gate binds the candidate into the
+// Line x.y.z with z > 0) passes the gate against an sdk whose template still pins an earlier patch of the same
+// line. Instead of requiring sdk main to pin the candidate first (R5), the gate binds the candidate into the
 // template application it generates, in its own scratch directory: the RunicArtifex.Translations pins of the project files,
 // the RunicArtifex.Translations.Tool tool of .config/dotnet-tools.json and the Translations npm packages of the frontend's
-// package.json and package-lock.json, as rax-sdk's template tests bind the npm integrities of its own candidates.
+// package.json and package-lock.json, as sdk's template tests bind the npm integrities of its own candidates.
 // Every scenario still runs, with the candidate. A Command Line patch has no template pin: the tools that bundle
-// RunicArtifex.CommandLine privately keep an earlier patch of its line, which S6 accepts. rax-sdk adopts the patch in an
-// ordinary pull request afterwards, where its own CI checks R5 again. Row P-sdk (rax-sdk's own publish) keeps R5
+// RunicArtifex.CommandLine privately keep an earlier patch of its line, which S6 accepts. sdk adopts the patch in an
+// ordinary pull request afterwards, where its own CI checks R5 again. Row P-sdk (sdk's own publish) keeps R5
 // as it is: its template must pin what its Directory.Packages.props builds against.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { compareVersions, parseVersion, sameLine } from './versions.mjs';
 import { npmRepoOf } from './nuget.mjs';
 
-// The rows that publish the upstream release under test; rax-sdk's own publish (P-sdk) is not one.
+// The rows that publish the upstream release under test; sdk's own publish (P-sdk) is not one.
 export const PATCH_ROWS_EXCLUDED = ['P-sdk'];
 
 const isPatch = version => {

@@ -280,12 +280,12 @@ test("exposed third-party packages are bounded to their tested major and referen
   assert.match(effect, /^\^\d+\./, "views-effect bounds effect to its major");
 });
 
-// Runic Translations releases on its own; before its 1.0 a minor may break. The catalog package pins plain versions, and
+// Runic Artifex Translations releases on its own; before its 1.0 a minor may break. The catalog package pins plain versions, and
 // packing it RunicArtifex.Translations.Build stamps the RunicArtifex.Translations dependency to its minor, [0.N.x, 0.N+1.0-0.0), after
 // NuGet's pack checks (verify-packages checks the packed range). A range written in Directory.Packages.props would fail
 // those checks (NU5104), and suppressing them would hide a real prerelease dependency. One compiler builds the catalog:
 // RunicArtifex.Translations.Build for the NuGet package, the RunicArtifex.Translations.Tool tool for the npm package and for Vite
-// builds of the npm package's overrides, so every Runic Translations version here is the same release.
+// builds of the npm package's overrides, so every Translations version here is the same release.
 test("Runic Translations is one release, stamped to its minor when packed", () => {
   const props = readFileSync(resolve(root, "Directory.Packages.props"), "utf8");
   const versionOf = name => props.match(new RegExp(`<PackageVersion Include="${name.replaceAll(".", "\\.")}" Version="([^"]+)"`))?.[1];

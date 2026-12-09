@@ -868,7 +868,7 @@ internal sealed class AssetsTests
         string archive = Path.Combine(directory.Path, "out.rax-assets");
         string missing = Path.Combine(directory.Path, "missing");
 
-        // The Runic tool exit codes: 2 usage or validation, 1 a failed command or a missing resource.
+        // The Runic Artifex tool exit codes: 2 usage or validation, 1 a failed command or a missing resource.
         (int exitCode, JsonElement fault) = await PackJsonAsync(missing, archive).ConfigureAwait(false);
         Equal(1, exitCode);
         Equal("RAXAS1001", fault.GetProperty("code").GetString());

@@ -41,7 +41,7 @@ const engines = [
   { name: "webkit", type: webkit, executablePath: webkitExecutable() },
 ];
 
-// 1. The build: a module, a manifest and a generated tag; Angular and the Runic packages bundled and linked ahead of
+// 1. The build: a module, a manifest and a generated tag; Angular and the Runic Artifex packages bundled and linked ahead of
 // time (the APF build of @runic-artifex/angular, no partial declarations left for a JIT compiler); no stylesheet file.
 const manifest = JSON.parse(await readFile(join(component, "rax-component.json"), "utf8"));
 assert.deepEqual(Object.keys(manifest), ["version", "name", "module", "tag"]);

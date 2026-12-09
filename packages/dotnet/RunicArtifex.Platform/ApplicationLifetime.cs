@@ -105,7 +105,7 @@ public interface IApplicationLaunchReply
     /// <remarks>
     /// Pass this token rather than <see cref="Cancelled"/> to work that should outlive the launching process, such as
     /// an operation a command line started over SSH: it is not cancelled when the connection drops. The default
-    /// implementation returns <see cref="Cancelled"/>, for a reply that cannot tell the two apart; the replies Runic
+    /// implementation returns <see cref="Cancelled"/>, for a reply that cannot tell the two apart; the replies Runic Artifex
     /// creates implement it.
     /// </remarks>
     CancellationToken CancelRequested => Cancelled;
@@ -116,7 +116,7 @@ public interface IApplicationLaunchReply
     /// </summary>
     /// <remarks>
     /// The default implementation returns <see cref="Cancelled"/>, for a reply that cannot tell the two apart; the
-    /// replies Runic creates implement it.
+    /// replies Runic Artifex creates implement it.
     /// </remarks>
     CancellationToken Disconnected => Cancelled;
 

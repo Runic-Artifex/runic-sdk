@@ -1,5 +1,5 @@
 //! The package consumer's own native library: one C function that needs Rust's standard library, including its
-//! unwinding, and with the runic-artifex-server feature the Runic Desktop native server linked into the same library.
+//! unwinding, and with the runic-artifex-server feature the Runic Artifex Desktop native server linked into the same library.
 
 // A crate that nothing names is not linked, so its exported C functions would be missing from this library.
 #[cfg(feature = "runic-artifex-server")]

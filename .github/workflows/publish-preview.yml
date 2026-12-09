@@ -128,7 +128,7 @@ jobs:
         if: ${{ !cancelled() && steps.prepare.outcome == 'success' }}
         run: bun eng/release/cli.mjs tag-latest artifacts/release/packages.json --dry-run
   # Train compatibility gate, row P-sdk (eng/train/README.md): restores, builds and runs consumers of exactly these
-  # rax-sdk candidates (the CI run preflight found) with the published Command Line and Translations releases of
+  # sdk candidates (the CI run preflight found) with the published Command Line and Translations releases of
   # the train, with warnings as errors. Publishing needs it; a dry run runs it too. The gate runs from this commit.
   train:
     needs: [preflight, candidate]
@@ -235,7 +235,7 @@ jobs:
         env:
           VERSION: ${{ inputs.version }}
         run: |
-          echo "Published $VERSION. Refresh the docs catalog from rax-site: bun run docs:release $VERSION (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Published $VERSION. Refresh the docs catalog from the site repository: bun run docs:release $VERSION (see eng/release/README.md)." >> "$GITHUB_STEP_SUMMARY"
       - name: Retain release diagnostics
         if: always()
         continue-on-error: true

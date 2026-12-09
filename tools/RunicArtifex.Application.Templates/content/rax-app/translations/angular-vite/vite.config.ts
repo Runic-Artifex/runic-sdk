@@ -5,9 +5,9 @@ import { rax } from "@runic-artifex/vite-plugin-rax";
 import { raxTranslations } from "@runic-artifex/vite-plugin-rax-translations";
 
 export default defineConfig({
-  // Relative asset URLs keep the published www folder relocatable, and Runic
+  // Relative asset URLs keep the published www folder relocatable, and Runic Artifex
   // Desktop serves each window below its own path. The page names no host, so
-  // one build runs on Runic Desktop and CS-WebUI.
+  // one build runs on Runic Artifex Desktop and CS-WebUI.
   base: "./",
   plugins: [
     // Compiles the Angular components ahead of time with tsconfig.app.json, and the tests with tsconfig.spec.json.

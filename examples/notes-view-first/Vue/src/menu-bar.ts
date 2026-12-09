@@ -7,7 +7,7 @@ import { splitAccessKey } from "@runic-artifex/views";
 import { focusOpenMenu } from "../../Frontend/src/menu-focus.js";
 import { useMenuBar, type MenuBarEntry, type MenuBarItem, type MenuBarMenu } from "../../../../packages/web/vue/src/index.js";
 
-// The window's in-page menu bar with Reka UI's Menubar. Runic provides the state, invoke and the keyboard requests
+// The window's in-page menu bar with Reka UI's Menubar. Runic Artifex provides the state, invoke and the keyboard requests
 // (useMenuBar); Reka UI provides the WAI-ARIA menubar: roles, roving focus, arrow keys, typeahead and Escape.
 // build.mjs swaps this module in for Frontend/src/menu-bar.ts.
 export function mountMenuBar(host: HTMLElement): () => void {

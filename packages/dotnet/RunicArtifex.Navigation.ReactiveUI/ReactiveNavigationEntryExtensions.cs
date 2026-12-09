@@ -83,7 +83,7 @@ public static class ReactiveNavigationEntryExtensions
     /// <summary>
     /// Creates a command that produces a result with <paramref name="produce"/>, then calls
     /// <see cref="NavigationEntryContext.CompleteAsync{TResult}"/> with it, and outputs the
-    /// <see cref="NavigationOutcome"/> of the Back it issues, which a Runic View can receive. This is a Save or OK command.
+    /// <see cref="NavigationOutcome"/> of the Back it issues, which a Runic Artifex View can receive. This is a Save or OK command.
     /// </summary>
     /// <remarks>
     /// <para>

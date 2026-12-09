@@ -4,7 +4,7 @@ A window whose `DesktopWindowOptions.MenuBarPresentation` is `Page` leaves the m
 of `DesktopHost.MenuBar` to the page, which renders it with its own components
 (`createMenuBarController` in `@runic-artifex/views`). The page reads the bar and runs
 its items through four reserved Bridge routes that `RunicArtifex.Application.Views.Desktop`
-binds on every Runic Window's transport. `RunicArtifex.Application.Views.CsWebUi` binds the
+binds on every Runic Artifex Window's transport. `RunicArtifex.Application.Views.CsWebUi` binds the
 same routes, from the same source, for `RaxCsWebUiHostOptions.MenuBar`: a CS-WebUI
 window has no native bar, so its `placement` is `page` while the host declares menus
 (`none` without), and its `shortcuts` is `page`, because WebUI reports no keys to .NET. They are not Views protocol messages: Views
@@ -71,7 +71,7 @@ Other answers:
 - `{ "kind": "released" }`: the window closed.
 - `{ "kind": "invalid-request" }`: the request is not one of the shapes above, for
   example a `revision` or `after` that is not a number.
-- An empty answer (Runic Desktop) or a Views `released` envelope (CS-WebUI) from an earlier host
+- An empty answer (Runic Artifex Desktop) or a Views `released` envelope (CS-WebUI) from an earlier host
   that does not serve the route. The page reports `unavailable`.
 
 ## State
@@ -125,7 +125,7 @@ of unknown kinds and reads an unknown `placement` as `none`, `shortcuts` as `hos
 
 - `checked` is present when the item declares `IsChecked`, and its value is the window's
   command path's answer: the first non-null `IsChecked(item)` of the window's
-  `MenuCommands`, then `DesktopHost.MenuCommands`, else the declaration. A Runic Window's root ViewModel
+  `MenuCommands`, then `DesktopHost.MenuCommands`, else the declaration. A Runic Artifex Window's root ViewModel
   answers through `IRaxMenuCheckedSource`, and the host pushes a new state when the
   answer changes. Each radio item carries its own value; a page shows them as given.
 - `key` is stable while the declaration keeps the entry at its position with the same
@@ -142,7 +142,7 @@ of unknown kinds and reads an unknown `placement` as `none`, `shortcuts` as `hos
 
 The host looks the key up in the bar of the request's revision and runs the item with
 `DesktopWindow.TryExecuteMenuItemAsync`, the native bar's command path: the declaration,
-the window's `MenuCommands` (a Runic Window's root ViewModel) and then
+the window's `MenuCommands` (a Runic Artifex Window's root ViewModel) and then
 `DesktopHost.MenuCommands`, each asked `CanExecute` before `Execute` on the window's UI
 thread. A ViewModel command runs in its model turn.
 
@@ -156,7 +156,7 @@ page invokes only declared items, with the checks of a click on the native bar.
 
 ## Shortcut lease
 
-By default Runic matches the items' shortcuts: the host on its key path after the page
+By default Runic Artifex matches the items' shortcuts: the host on its key path after the page
 saw the key and left it alone, never for an editing key in an editable target or a
 reserved shortcut ([presentation host](presentation-host.md#windows-and-platform-capabilities)),
 or the page's controller in a bubbling `keydown` listener that skips

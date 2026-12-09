@@ -123,7 +123,7 @@ export function lintRanges(sources) {
   return failures;
 }
 
-// The literal pins of rax-sdk's template (R5): RunicArtifex.Translations, .Build and the RunicArtifex.Translations.Tool tool.
+// The literal pins of sdk's template (R5): RunicArtifex.Translations, .Build and the RunicArtifex.Translations.Tool tool.
 // `bound`: earlier patches of the candidate's line that the patch path binds to it (eng/train/patch.mjs, D077.23).
 export function lintTemplatePins(files, translationsVersion, { bound = [] } = {}) {
   const failures = [], found = [];

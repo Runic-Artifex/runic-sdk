@@ -3,11 +3,11 @@ using RunicArtifex.Desktop;
 namespace RunicArtifex.Application.Views.Desktop.Hosting;
 
 // One host window's page as region mode sees it (host-protocol.md, Regions; specs/application/README.md, Hosted
-// regions): the regions it declares, which reach the directory, and the pushes that tell it what each shows. Runic's
+// regions): the regions it declares, which reach the directory, and the pushes that tell it what each shows. Runic Artifex's
 // pages talk hosted-regions/1 through the window's Views connection (DesktopHostedRegionPage); tests play a page.
 internal interface IHostedRegionPage
 {
-    // The host's Window whose page this is, or null for a page of no Runic Window, as in tests.
+    // The host's Window whose page this is, or null for a page of no Runic Artifex Window, as in tests.
     IRaxWindow? Window { get; }
 
     // The host's native window that shows the page, which owns its regions' dialogs and context menus; null for a page in

@@ -43,7 +43,7 @@ internal sealed partial class MacOsWkWebViewHost
     private (double Width, double Height)? _pageMinimum;
     private DesktopWindowBounds? _restoredFrame;
     private (DesktopWindowBounds Expected, DesktopWindowBounds Shrunk)? _restoreShrink;
-    // Any thread: whether a panel is open, and the visible frame of the window's screen in Runic's coordinates, for
+    // Any thread: whether a panel is open, and the visible frame of the window's screen in Runic Artifex's coordinates, for
     // CheckSidePanel.
     private int _panelOpen;
     private StrongBox<ScreenRect>? _workArea;
@@ -137,7 +137,7 @@ internal sealed partial class MacOsWkWebViewHost
         {
             WebViews[view] = this;
             PanelViews[view] = panel;
-            // As the page's: with Runic's WKWebView subclass, which reads the drop's paths and promised files.
+            // As the page's: with Runic Artifex's WKWebView subclass, which reads the drop's paths and promised files.
             if (WebViewClass != 0)
                 panel.Drops = new FileDropPairing(drop => FilesDropped?.Invoke(this, drop), FileDropSupport.LabelWait, sidePanel: true);
             if (_webContent is { } rules && Api.RespondsToSelector(view, "setInspectable:"))
@@ -646,7 +646,7 @@ internal sealed partial class MacOsWkWebViewHost
         internal bool IsClosed { get; set; }
         internal int Crashes { get; set; }
         internal MacOsWindowChrome.DragRegions DragRegions = MacOsWindowChrome.DragRegions.Empty;
-        // The panel's drops, marked InSidePanel; null without Runic's WKWebView subclass.
+        // The panel's drops, marked InSidePanel; null without Runic Artifex's WKWebView subclass.
         internal FileDropPairing? Drops { get; set; }
         // The window's bounds without the panel, and the bounds the last open, move or width change gave it.
         internal DesktopWindowBounds? Before { get; set; }

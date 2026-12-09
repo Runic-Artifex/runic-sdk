@@ -1,4 +1,4 @@
-<!-- The UDisks2 members Runic uses, written from the UDisks2 D-Bus API reference
+<!-- The UDisks2 members Runic Artifex uses, written from the UDisks2 D-Bus API reference
      (https://storaged.org/doc/udisks2-api/latest/). Not a copy of udisks' introspection data. -->
 <node>
   <interface name="org.freedesktop.UDisks2.Block">

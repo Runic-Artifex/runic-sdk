@@ -4,7 +4,7 @@ import { join, relative, resolve } from "node:path";
 import { test } from "node:test";
 import { root } from "../../eng/run.mjs";
 
-// docs/msbuild.md lists every MSBuild property and item that a Runic package reads from an application's project
+// docs/msbuild.md lists every MSBuild property and item that a Runic Artifex package reads from an application's project
 // (#1169). This test reads the packages' props and targets and fails for a public name (one without the `_Rax`
 // prefix) that the page does not mention. Former names, which the targets only read to report their rename or
 // removal, are not settings; the targets declare them, so they are recognized from there.

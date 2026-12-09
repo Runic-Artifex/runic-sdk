@@ -1,4 +1,4 @@
-# Runic Spelling tests
+# Runic Artifex Spelling tests
 
 TUnit tests of RunicArtifex.Spelling:
 

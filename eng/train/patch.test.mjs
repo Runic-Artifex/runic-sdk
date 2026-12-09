@@ -13,7 +13,7 @@ const pins = (...versions) => versions.map(version => ({ name: 'RaxWindowApp.csp
 const versions = (translations, cli = '0.14.0') => ({ translations, cli, sdk: '0.24.0' });
 
 test('a Translations patch binds the earlier patches of its line that the template pins: the 0.15.1 case', () => {
-  // rax-sdk main pins Translations 0.15.0 (template and tool manifest); the candidate is 0.15.1 (the 11-20 patch).
+  // sdk main pins Translations 0.15.0 (template and tool manifest); the candidate is 0.15.1 (the 11-20 patch).
   expect(patchBinding({ row: 'P-tr', versions: versions('0.15.1'), templatePins: pins('0.15.0', '0.15.0') }))
     .toEqual({ translations: { from: ['0.15.0'], to: '0.15.1' }, cli: null });
   expect(patchBinding({ row: 'N-pub', versions: versions('0.15.2'), templatePins: pins('0.15.0', '0.15.1') }).translations)
@@ -25,7 +25,7 @@ test('a Translations patch binds the earlier patches of its line that the templa
     ['a pin later than the candidate', { row: 'P-tr', versions: versions('0.15.1'), templatePins: pins('0.15.2') }],
     ['a prerelease', { row: 'P-tr', versions: versions('0.15.1-rc.1'), templatePins: pins('0.15.0') }],
     ['no pins', { row: 'P-tr', versions: versions('0.15.1'), templatePins: [] }],
-    // rax-sdk's own publish: its template must pin what Directory.Packages.props builds against.
+    // sdk's own publish: its template must pin what Directory.Packages.props builds against.
     ['row P-sdk', { row: 'P-sdk', versions: versions('0.15.1'), templatePins: pins('0.15.0') }],
   ]) expect(patchBinding(input).translations, why).toBeNull();
 });
@@ -51,7 +51,7 @@ test('S6 accepts the bound template pins and still refuses any other', () => {
   expect(lintTemplatePins(files, '0.16.0', { bound: [] }).failures[0].message).toContain('(R5)');
 });
 
-// A generated --translations React application as rax-sdk main would make it with Translations 0.15.0 pinned: the
+// A generated --translations React application as sdk main would make it with Translations 0.15.0 pinned: the
 // template's own files, with its Translations pins (whatever release the template pins now) set back to 0.15.0.
 function generatedApplication(directory) {
   const current = /<PackageReference Include="RunicArtifex\.Translations" Version="([^"]+)"/.exec(readFileSync(join(template, 'RaxWindowApp.csproj'), 'utf8'))[1];
@@ -78,7 +78,7 @@ test('the gate binds the 0.15.1 candidate into a template application that pins 
     const lockFile = join(directory, 'Frontend/package-lock.json');
     const plugin = '@runic-artifex/vite-plugin-rax-translations';
     const lock = () => JSON.parse(readFileSync(lockFile, 'utf8'));
-    // The candidates the gate's registry serves: rax-sdk's npm packages as locked, and the Translations candidate.
+    // The candidates the gate's registry serves: sdk's npm packages as locked, and the Translations candidate.
     const candidates = new Map(Object.entries(lock().packages).filter(([path]) => path.includes('node_modules/@runic-artifex/'))
       .map(([path, entry]) => [path.slice(path.lastIndexOf('node_modules/') + 13), { version: entry.version, integrity: entry.integrity }]));
     candidates.set(plugin, { version: '0.15.1', integrity: 'sha512-candidate' });

@@ -2,7 +2,7 @@
 
 An application that starts without a window: only its icon in the desktop's
 status area. A click on the icon, or **Open window** in its menu, opens the
-counter from [First Window on Runic Desktop](../first-window-desktop/README.md);
+counter from [First Window on Runic Artifex Desktop](../first-window-desktop/README.md);
 closing the window, or its **Hide to the status icon** button, leaves the
 application running, and **Quit** ends it.
 **Start at login** starts it again after the next login, and launching it while
@@ -11,7 +11,7 @@ it runs brings the counter forward instead of starting a second copy.
 | File | What it does |
 | --- | --- |
 | [`Program.cs`](Program.cs) | Claims the single instance, takes `IDesktopStatusIcon` and `IDesktopLoginStartup` from `AddRaxPlatformServices(id)`, shows the icon, and opens, reuses or presents the Window as activations and launches arrive. |
-| [`CounterViewModel.cs`](CounterViewModel.cs), [`CounterWindow.cs`](CounterWindow.cs) | The counter Window from First Window on Runic Desktop, with a Hide command that hides it through `IRaxWindowPresentation`. |
+| [`CounterViewModel.cs`](CounterViewModel.cs), [`CounterWindow.cs`](CounterWindow.cs) | The counter Window from First Window on Desktop, with a Hide command that hides it through `IRaxWindowPresentation`. |
 
 ```sh
 dotnet run --project examples/status-icon -c Release
@@ -23,7 +23,7 @@ exits; the primary instance raises `IApplicationInstance.Launched`, and
 `window.Presentation.PresentAsync(context)` brings the open Window forward with
 that token, showing it again when its Hide command hid it. The ViewModel takes
 the same `IRaxWindowPresentation` from its scope (`AddRaxWindowService()`),
-so neither names Runic Desktop's types.
+so neither names Desktop's types.
 Without an open Window, `RaxDesktopHost.OpenWindowAsync(options, context)`
 opens one and presents it with the token, so that Wayland compositors such as
 KWin give it focus.

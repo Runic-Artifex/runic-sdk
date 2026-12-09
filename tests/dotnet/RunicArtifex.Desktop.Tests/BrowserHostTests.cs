@@ -891,8 +891,8 @@ public sealed class BrowserHostTests
     }
 
     // Google Chrome's Linux launcher puts the browser's standard output and error behind two `cat` processes before it
-    // starts the browser, so its helpers hold those cats' pipes, not Runic's (#1273). A kill of the browser's tree ends
-    // the cats first; their exit closes Runic's pipes while the network service still writes the profile. Closing must
+    // starts the browser, so its helpers hold those cats' pipes, not Runic Artifex's (#1273). A kill of the browser's tree ends
+    // the cats first; their exit closes Runic Artifex's pipes while the network service still writes the profile. Closing must
     // wait for every process that names the profile, not only for the pipes.
     [Test]
     public async Task ClosingBrowserWaitsForHelpersThatDoNotHoldItsPipes()
@@ -935,7 +935,7 @@ public sealed class BrowserHostTests
             while (!File.Exists(Path.Combine(folder.FullName, "ready")))
                 await Task.Delay(10, timeout.Token);
 
-            // The tree kill reaches the launcher's cats first: Runic's pipes close while the helper still runs.
+            // The tree kill reaches the launcher's cats first: Runic Artifex's pipes close while the helper still runs.
             foreach (var cat in ChildProcesses(processId).Where(child => child.Name == "cat"))
                 Process.GetProcessById(cat.Id).Kill();
             await File.WriteAllTextAsync(Path.Combine(folder.FullName, "exit-parent"), string.Empty, timeout.Token);

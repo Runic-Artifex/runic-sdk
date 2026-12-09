@@ -14,7 +14,7 @@ Reference a host adapter; it brings this package and its build targets:
 
 ```sh
 dotnet add package RunicArtifex.Application.Views.CsWebUi --prerelease  # CS-WebUI browser or WebView window
-dotnet add package RunicArtifex.Application.Views.Desktop --prerelease  # or: Runic Desktop native host
+dotnet add package RunicArtifex.Application.Views.Desktop --prerelease  # or: the Runic Artifex Desktop native host
 dotnet add package CommunityToolkit.Mvvm                         # or ReactiveUI with RunicArtifex.Application.Views.ReactiveUI
 dotnet add package Microsoft.Extensions.DependencyInjection      # ServiceCollection; the adapters need only the abstractions
 ```
@@ -23,18 +23,18 @@ To start a new application, run the
 [guided creator](https://docs.runic-artifex.eu/getting-started/)
 (`dnx RunicArtifex.Create@<VERSION>`) or the `dotnet new rax-app` template, then
 `dotnet tool restore` and `dotnet rax dev`. The template defaults to a native
-Runic Desktop window and ReactiveUI ViewModels; the minimal Window below keeps
+Runic Artifex Desktop window and ReactiveUI ViewModels; the minimal Window below keeps
 to the shortest program, CS-WebUI (which opens a browser window) with
 CommunityToolkit.Mvvm, as in the First Window example.
 
 ## Glossary
 
-These words name one concept each across the Runic packages and frontends.
+These words name one concept each across the Runic Artifex packages and frontends.
 
 - **Window**: a top-level application window and its root ViewModel, declared
   as a partial `RaxWindow<TViewModel>`. The same declaration opens on every
   host with `host.OpenWindowAsync<TWindow>()`. A Window is also a View.
-  Runic Desktop's `DesktopWindow` is the native window underneath one.
+  Desktop's `DesktopWindow` is the native window underneath one.
 - **View**: a logical .NET presentation object for one ViewModel, a partial
   `RaxView<TViewModel>` with a typed `DataContext`. It owns no DOM: the
   frontend renders a component for it, which `ViewOutlet` selects in React,
@@ -44,7 +44,7 @@ These words name one concept each across the Runic packages and frontends.
   between the ViewModel and its View over the wire protocol. `Bridge*` types
   and the `RAXBRIDGE` diagnostics belong to this generated layer, along with
   the host-adapter contracts `IBridgeWindow`, `IBridgeTransport` and
-  `BridgeSnapshotBatch`. Types an application names are `Runic*`, such as
+  `BridgeSnapshotBatch`. Types an application names are `Rax*`, such as
   `RaxWindowCloseResult`, `RaxValidationMessage` and `RaxCodecAttribute`.
   The types that generated code calls are in the
   `RunicArtifex.Application.Views.Generated` namespace (see
@@ -59,12 +59,12 @@ These words name one concept each across the Runic packages and frontends.
   `DesktopBridgeWindow.Window` (a `DesktopWindow`) or the WebView of a
   `RaxViewHost`. A presentation closes and reopens without changing the
   ViewModel.
-- **Surface**: Runic Desktop's `DesktopSurface`, which serves a Window's web
+- **Surface**: Desktop's `DesktopSurface`, which serves a Window's web
   content (`DesktopSurfaceOptions.Content`), capabilities and browser sessions,
   and opens presentations of it. `DesktopBridgeWindow.Surface` is the Window's
   surface.
 - **Owner**: the native window that platform services, such as file dialogs,
-  the clipboard and file launchers, attach to: `DesktopNativeOwner` for a Runic
+  the clipboard and file launchers, attach to: `DesktopNativeOwner` for a Runic Artifex
   Desktop window, or an `INativeWindowOwner` for another host. Native dialogs
   require one (`OwnerPolicy.RequireOwner`).
 
@@ -135,7 +135,7 @@ lifetimes.
 `Frontend/index.html` loads `webui.js` and `rax-views.js` before the module.
 The host serves `webui.js`, and the host package copies its Views client into
 `www/` as `rax-views.js`, so the page names no host and one frontend build runs
-on Runic Desktop and CS-WebUI (see [The host of a page](#the-host-of-a-page)). The
+on Desktop and CS-WebUI (see [The host of a page](#the-host-of-a-page)). The
 [First Window example](https://github.com/Runic-Artifex/sdk/tree/main/examples/first-window)
 is this application with a complete frontend.
 
@@ -248,7 +248,7 @@ CommunityToolkit.Mvvm ViewModels.
   opening anything and returns a `RaxWindowValidationResult`: an error
   `bridge-not-registered` when `AddRaxViews()` is missing, a warning
   `viewmodel-not-registered` when the container does not report the ViewModel,
-  and the host's own checks, such as Runic Desktop's window options.
+  and the host's own checks, such as Desktop's window options.
   `ThrowIfInvalid()` throws a `RaxWindowConfigurationException`, the same
   exception `OpenWindowAsync` throws on every host.
 - `WaitForCloseAsync(cancellationToken)` completes when the window closes or
@@ -291,7 +291,7 @@ interfaces: it activates an `IActivatableViewModel` on web mount and deactivates
 it on web unmount and detach, and offers `protected virtual` hooks of the same
 names to override without calling `base`.
 
-Runic has no ViewModel lifetime interface. Use `IActivatableViewModel` with
+Runic Artifex has no ViewModel lifetime interface. Use `IActivatableViewModel` with
 `ReactiveRaxView<T>`, `INavigationAware` for navigated content, or set
 CommunityToolkit's `ObservableRecipient.IsActive` from a View's
 `OnWebMounted` and `OnWebUnmounted`.
@@ -336,7 +336,7 @@ public sealed partial class ProjectViewModel(IRaxWindowService windows) : Observ
 
 - `OpenWindowAsync<TWindow>(options, cancellationToken)` has the same
   parameters and checks as the host's, and opens the Window in its own DI scope
-  on the host that runs the application, on Runic Desktop and CS-WebUI alike.
+  on the host that runs the application, on Desktop and CS-WebUI alike.
   On CS-WebUI, `WaitForCloseAsync` completes only when every browser window has
   closed.
 - The service is a singleton, so ViewModels in every Window and singleton
@@ -454,13 +454,13 @@ closes, and needs an owner; the application's other Windows stay usable.
 
 | Host | Owned | Window-modal |
 | --- | --- | --- |
-| Runic Desktop, Windows (WebView2) | The owner's `HWND` is the window's owner: it stays above it and has no taskbar button. | The owner is disabled (`EnableWindow`) while the window is shown, and enabled before it is destroyed, so the owner is activated again. |
-| Runic Desktop, macOS (WKWebView) | A child window of the owner's `NSWindow`: it stays above it and moves with it. | A sheet of the owner's `NSWindow`; it ignores the window's position. A sheet has no title bar, so no close button, and Esc does not close it: give its page a Cancel button (`IRaxWindowContext.RequestCloseAsync`). AppKit shows one sheet of an owner at a time: a second window modal to the same owner is queued and stays invisible until the first ends; `FocusAsync` focuses the visible one. |
-| Runic Desktop, Linux (GTK 3 and GTK 4) | `transient_for` the owner's GTK window. | The owner's GTK window is insensitive while the window is shown. `gtk_window_set_modal` is not used: it would block every window of the application. |
-| WPF | `WpfPlatformServices.ForDesktopWindowOwner(window)` gives a Runic Desktop window a WPF owner. | As on Windows. |
+| Desktop, Windows (WebView2) | The owner's `HWND` is the window's owner: it stays above it and has no taskbar button. | The owner is disabled (`EnableWindow`) while the window is shown, and enabled before it is destroyed, so the owner is activated again. |
+| Desktop, macOS (WKWebView) | A child window of the owner's `NSWindow`: it stays above it and moves with it. | A sheet of the owner's `NSWindow`; it ignores the window's position. A sheet has no title bar, so no close button, and Esc does not close it: give its page a Cancel button (`IRaxWindowContext.RequestCloseAsync`). AppKit shows one sheet of an owner at a time: a second window modal to the same owner is queued and stays invisible until the first ends; `FocusAsync` focuses the visible one. |
+| Desktop, Linux (GTK 3 and GTK 4) | `transient_for` the owner's GTK window. | The owner's GTK window is insensitive while the window is shown. `gtk_window_set_modal` is not used: it would block every window of the application. |
+| WPF | `WpfPlatformServices.ForDesktopWindowOwner(window)` gives a Desktop window a WPF owner. | As on Windows. |
 | CS-WebUI, serve-only mode, a browser fallback | Not available: the Window opens on its own. | Not available. |
 
-On Runic Desktop an owned Window hides and shows with its owner
+On Desktop an owned Window hides and shows with its owner
 (`SetVisibleAsync`). A window-modal Window blocks its owner while it is shown: one
 opened `Hidden` blocks it from its first show, and hiding it lets the owner take
 input again, as everywhere. Several Windows can be modal to one owner, and a
@@ -544,10 +544,10 @@ frontend directory. The object form, `input: { main: "index.html", settings:
 Vite 8 but is deprecated. A page in a folder, such as `pages/settings.html`,
 works the same way with `StartPage = "pages/settings.html"`:
 `@runic-artifex/vite-plugin-rax` points its host scripts (`webui.js` and the
-Runic client script) at the web root.
+Runic Artifex client script) at the web root.
 
 A page that the build does not emit fails before a window waits for it: on
-Runic Desktop, opening the Window throws `RaxWindowConfigurationException`
+Desktop, opening the Window throws `RaxWindowConfigurationException`
 with the code `content-entry-not-found`, which names the page and the pages the
 content root has; `dotnet rax dev` stops with `RAXDEV1009` when a build
 input's file is missing. CS-WebUI does not check the page before it opens
@@ -661,7 +661,7 @@ after a user close.
 - `CloseAsync`, disposal and a host shutdown (Ctrl+C, SIGTERM) are the
   application's own close: they do not ask, and they cancel a pending
   decision's token. A pending `RequestCloseAsync` then returns `true`.
-- On Runic Desktop the embedded window asks, and `RequestCloseAsync` is its
+- On Desktop the embedded window asks, and `RequestCloseAsync` is its
   native close request. A Window that also has
   `WindowOptions.ConfirmCloseAsync` asks its own guard first, then that
   confirmation, for both.
@@ -740,7 +740,7 @@ public sealed partial class EditorViewModel(IRaxWindowContext window) : Observab
   [close drain](#closing-after-the-windows-work-has-drained) it returns `true`
   once the close was approved, while the Window drains, so a "Save and close"
   command does not wait for a drain that waits for it;
-  `IRaxWindow.WaitForCloseAsync` waits for the Window itself. It works on Runic Desktop and on CS-WebUI, where the
+  `IRaxWindow.WaitForCloseAsync` waits for the Window itself. It works on Desktop and on CS-WebUI, where the
   request is guarded although the browser's own close is not.
 - The context belongs to the Window's DI scope. A scoped service that the
   ViewModel takes shares it; a navigation entry created with
@@ -815,7 +815,7 @@ Window's page connections and tells a command which one invoked it:
   ends when the work that entered it does: a bridged command or operation
   when its task completes, and a command the Bridge runs synchronously when
   `Execute` returns. An in-page menu click ends with the command's task when
-  the command is a CommunityToolkit `IAsyncRelayCommand` (Runic reads its
+  the command is a CommunityToolkit `IAsyncRelayCommand` (Runic Artifex reads its
   `ExecutionTask`), and otherwise when `Execute` returns: an async
   ReactiveCommand, or another `ICommand` that starts work it does not return,
   asks the clicking page before its first `await`. Work a command started
@@ -841,7 +841,7 @@ Window's page connections and tells a command which one invoked it:
   System.Reactive and works with both ReactiveUI flavors.
 
 `OpenWindowAsync` binds the service to the Window it opens when the
-Window's Bridge attaches, on Runic Desktop and on CS-WebUI. A Runic Desktop
+Window's Bridge attaches, on Desktop and on CS-WebUI. A Desktop
 window has one page connection, and a new one after each reload; a native
 menu bar or host shortcut has no page, so its command has no `Caller`. A WPF
 `RaxViewHost` creates no Window scope, so the service it would resolve from
@@ -1014,7 +1014,7 @@ public InboxViewModel(IRaxWindowPresentation window)
   window of the application, on Windows the windows that share a WebView2
   profile (`DesktopWindowOptions.ProfilePath`). `ColorScheme` reports what each
   Window shows, also after another Window or the application changed it, and
-  raises `PropertyChanged`. On Runic Desktop the application's scheme
+  raises `PropertyChanged`. On Desktop the application's scheme
   (`DesktopHost.SetColorSchemeAsync`) is applied to a shared scheme last, so it
   wins over the Windows' own, whatever order they are in.
 - Code outside the scope, such as a status icon's handler, reads the same
@@ -1030,10 +1030,10 @@ public InboxViewModel(IRaxWindowPresentation window)
 
 | Host | Present | Minimize | Hide and show | Full screen | Maximize, restore, placement | Document edited | Color scheme | Activity |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Runic Desktop, WebView2 | Yes | Yes | Yes | Yes | Yes | No | Yes; shared by the windows of a configured `ProfilePath` | Yes |
-| Runic Desktop, WKWebView | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Runic Desktop, WebKitGTK (GTK 3, GTK 4) | Yes | Yes | Yes | Yes | Yes; no position on Wayland | No | Yes, shared by every window of the application | Yes; minimized only on X11 |
-| Runic Desktop, an installed browser after a fallback | No | No | No | No | No | No | No | No |
+| Desktop, WebView2 | Yes | Yes | Yes | Yes | Yes | No | Yes; shared by the windows of a configured `ProfilePath` | Yes |
+| Desktop, WKWebView | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Desktop, WebKitGTK (GTK 3, GTK 4) | Yes | Yes | Yes | Yes | Yes; no position on Wayland | No | Yes, shared by every window of the application | Yes; minimized only on X11 |
+| Desktop, an installed browser after a fallback | No | No | No | No | No | No | No | No |
 | A host application's window (`rax-host/1`) | As the host lists | As listed | As listed | As listed | As listed; the host's policy decides | As listed | As listed | As listed |
 | A host application's region | Yes | No | No | No | No | Yes | No | Yes |
 | WPF, `WpfPlatformServices.ForWindowPresentation(window)` | Yes | Yes | Yes | Yes | Yes, in WPF DIPs | No | Title bar and the pages of `RaxViewHost`s | Yes |
@@ -1042,7 +1042,7 @@ public InboxViewModel(IRaxWindowPresentation window)
 A serve-only application's Windows have no native window: every request
 reports `OwnerUnavailable`.
 
-A custom Runic Desktop window host provides the activity and the color scheme
+A custom Desktop window host provides the activity and the color scheme
 through `IDesktopActivityWindowHost` and `IDesktopColorSchemeWindowHost`; a
 custom Window host gives the Window its own presentation with
 `RaxWindowOpening<TViewModel>.UsePresentation` once the native window exists.
@@ -1072,7 +1072,7 @@ _settings.WindowPlacement = _window.Placement;
 ```
 
 - **Units.** The values are the host's, as a placement saved from the same
-  host reads them; save placements per host rather than convert them. On Runic
+  host reads them; save placements per host rather than convert them. On Runic Artifex
   Desktop they are those of `DesktopWindowState.Placement` (physical `X/Y`
   and device-independent `Width/Height` on Windows, points on macOS, logical
   pixels on Linux), and RunicArtifex.Application.Views.Desktop converts with
@@ -1085,7 +1085,7 @@ _settings.WindowPlacement = _window.Placement;
   [Window placement](../RunicArtifex.Application.Views.CsWebUi/README.md#window-placement).
   An open side panel is not part of the bounds.
 - **Keeping or fitting.** `X` and `Y` both `null` keep the position, and a
-  `Width` or `Height` of zero or less keeps that dimension. Runic Desktop keeps
+  `Width` or `Height` of zero or less keeps that dimension. Desktop keeps
   the bounds on a monitor that exists now, as at open, so `Placement` can report
   other bounds than the ones passed. A host application's policy may refuse a
   request (`PermissionDenied`) or clamp the placement.
@@ -1094,7 +1094,7 @@ _settings.WindowPlacement = _window.Placement;
   `Placement` reads there. A minimized window on Wayland comes back only with
   `PresentAsync`.
 - **Activation on Windows.** Windows activates a window that it maximizes or
-  brings back from minimized, as it does when the user does so; Runic does not
+  brings back from minimized, as it does when the user does so; Runic Artifex does not
   hide this. Restoring a visible maximized window, and a placement that keeps
   the window's state, leave the activation alone.
 - **Completion.** A request completes when the window was asked: macOS
@@ -1104,7 +1104,7 @@ _settings.WindowPlacement = _window.Placement;
 - A kiosk window stays full-screen: the requests that would leave full screen
   report `Conflict`.
 
-A custom Runic Desktop window host supports them by implementing
+A custom Desktop window host supports them by implementing
 `IDesktopShowStateWindowHost` and reporting `DesktopWindowCapabilities.Placement`.
 
 #### A side panel beside the Window's page
@@ -1163,11 +1163,11 @@ private async Task ShowDebugAsync()
 
 | Host | Side panel |
 | --- | --- |
-| Runic Desktop, WebView2 | Yes |
-| Runic Desktop, WKWebView | Yes |
-| Runic Desktop, WebKitGTK (GTK 3, GTK 4) | Yes; on Wayland the right edge only (the left edge refuses with `PositionUnavailable`) |
-| Runic Desktop, an installed browser after a fallback; a serve-only application | `Unsupported` |
-| A custom Runic Desktop window host (other than `RunicArtifex.Desktop.Gtk4`'s); WPF | `Unsupported`: the WPF application owns its layout and can place a second `RaxWebView` |
+| Desktop, WebView2 | Yes |
+| Desktop, WKWebView | Yes |
+| Desktop, WebKitGTK (GTK 3, GTK 4) | Yes; on Wayland the right edge only (the left edge refuses with `PositionUnavailable`) |
+| Desktop, an installed browser after a fallback; a serve-only application | `Unsupported` |
+| A custom Desktop window host (other than `RunicArtifex.Desktop.Gtk4`'s); WPF | `Unsupported`: the WPF application owns its layout and can place a second `RaxWebView` |
 | CS-WebUI | `Unsupported` |
 | A hosted application's Window or region (`rax-host/1`) | `Unsupported` |
 
@@ -1307,11 +1307,11 @@ Where it applies:
 
 | Host | Visible drain | Shutdown (Ctrl+C, SIGTERM, quit) |
 | --- | --- | --- |
-| Runic Desktop's embedded window (WebView2, WKWebView, WebKitGTK with GTK 3 and GTK 4), `RaxDesktopHostOptions.CloseDrain` for every Window | Yes | Drains visibly for up to `DesktopHostOptions.ShutdownDrainTimeout` (30 s), then closes; `ShutdownRequested` follows the drains |
+| Desktop's embedded window (WebView2, WKWebView, WebKitGTK with GTK 3 and GTK 4), `RaxDesktopHostOptions.CloseDrain` for every Window | Yes | Drains visibly for up to `DesktopHostOptions.ShutdownDrainTimeout` (30 s), then closes; `ShutdownRequested` follows the drains |
 | A window the application opens itself (`DesktopPlatformServices.AttachWindowServices`) | With `DesktopWindowOptions.CloseDrainAsync` | As above |
 | A hosted application's Window (rax-host/1) and its regions | Yes: it reports `window-closed` after the drain, and the host keeps its window until then | Within the guest's `ShutdownDrainTimeout`; the host's stop timeout still ends it |
 | CS-WebUI's `UseWebView` window on Windows (WebView2) and Linux (WebKitGTK), `RaxCsWebUiHostOptions.CloseDrain` for every Window (since 0.23) | Yes | The CS-WebUI host handles no termination signal: the process ends |
-| Serve-only mode (`RAX_APPLICATION_SERVE_ONLY=1`) on Runic Desktop and CS-WebUI (since 0.23) | When serving ends (a line on standard input): the server keeps serving the Window's pages until the work has ended; a closing tab is no close | Runic Desktop: a termination signal ends serving and the drain at once |
+| Serve-only mode (`RAX_APPLICATION_SERVE_ONLY=1`) on Desktop and CS-WebUI (since 0.23) | When serving ends (a line on standard input): the server keeps serving the Window's pages until the work has ended; a closing tab is no close | Desktop: a termination signal ends serving and the drain at once |
 | An installed browser; a CS-WebUI browser window, macOS WebView or `ShowWindow` window | No: the window closes at once, with `WindowCloseDrainUnavailable` (event 1055) | The Window's scope still waits for durable work |
 | WPF (`RaxViewHost`) | No: the application owns its window's `Closing` (below) | The application's own |
 | `RaxWindowTestHost` | `RaxWindowTestHostOptions.CloseDrain`, `RaxTestWindow.IsDraining` | |
@@ -1337,7 +1337,7 @@ private async void OnClosing(object? sender, CancelEventArgs e)
 
 A Window's root ViewModel runs the menu bar's commands while its Window is the
 key window by implementing `IRaxMenuCommandSource`. The host's menu bar
-(Runic Desktop's `DesktopHostOptions.MenuBar`) names each command by id:
+(Desktop's `DesktopHostOptions.MenuBar`) names each command by id:
 
 ```csharp
 public sealed partial class EditorViewModel : ObservableObject, IRaxMenuCommandSource
@@ -1408,12 +1408,12 @@ A failure is logged as event 2004, `DesktopMenuCommandFailed` (2102,
 `CsWebUiMenuCommandFailed`, on CS-WebUI). An id the
 ViewModel returns `null` for goes to the application's commands,
 `RaxDesktopHost.UseApplicationMenu`, such as New or Settings…, which also run
-while no Window is open. Runic Desktop shows the menu bar natively on macOS, in
+while no Window is open. Desktop shows the menu bar natively on macOS, in
 the Windows window and in GTK 3 and GTK 4 windows. A
 Window whose `DesktopWindowOptions.MenuBarPresentation` is `Page` renders the
 bar in its page instead and runs its items through
 `DesktopWindow.TryExecuteMenuItemAsync`, which uses the same commands; see
-[the Desktop guide](../RunicArtifex.Desktop/README.md#where-the-bar-is-shown). A Runic
+[the Desktop guide](../RunicArtifex.Desktop/README.md#where-the-bar-is-shown). A Runic Artifex
 Window's page does this with `createMenuBarController` from
 `@runic-artifex/views` and its own menubar component; see
 [In-page menu bar](../../web/views/README.md#in-page-menu-bar). A CS-WebUI
@@ -1522,7 +1522,7 @@ is logged as event 1054, `WindowFileDropFailed`, and the Window stays open.
 `RaxFileDrop.Files` lists each dropped file or directory as a
 `RaxDroppedFile` with its absolute `Path`, `Name` and `IsDirectory`.
 
-The paths come from the native window, never from the page. Runic Desktop's
+The paths come from the native window, never from the page. Desktop's
 embedded window (WebView2, WKWebView, GTK 3 and GTK 4) and the WPF child web
 View deliver drops; CS-WebUI and an installed browser have no native window
 that could, so there the page only gets HTML5 `File` objects without paths. The
@@ -1583,7 +1583,7 @@ private async Task DragItemAsync(string key)
 ```
 
 The result is the drop's effect, or `None` when the drag was cancelled or no
-button was held. Runic Desktop's WebView2 and WKWebView windows and WPF windows
+button was held. Desktop's WebView2 and WKWebView windows and WPF windows
 (`WpfPlatformServices.ForWindow`) start drags; see
 [the Desktop guide](../RunicArtifex.Desktop/README.md#dragging-files-out).
 
@@ -1605,7 +1605,7 @@ Use it for what the page cannot do: a command from a menu or a shortcut, work
 that finishes after the click, such as copying an export, and file lists. The
 page's own `navigator.clipboard` stays the simple choice for text and images it
 already has, under a user gesture and the web view's permission rules; it cannot
-copy files. Runic Desktop windows (Windows, macOS, GTK 3 and GTK 4) and WPF windows
+copy files. Desktop windows (Windows, macOS, GTK 3 and GTK 4) and WPF windows
 provide the formats; CS-WebUI reports them unavailable.
 
 ### Moved and renamed since 0.7.0-preview.6
@@ -1656,14 +1656,14 @@ in `PackageReference` and `Directory.Packages.props`; namespaces are unchanged.
 | `RunicBridgeModelAssembly` | `RaxApplicationFrontendModelAssembly` |
 | `RunicBridgeReactiveUiFlavor` | removed; the ReactiveUI flavor is inferred (see `RunicApplicationFrontendReactiveUiFlavor` below) |
 | `RunicBridgeDocumentation` | `RaxApplicationFrontendDocumentationEnabled` |
-| `RaxBridgeBootstrap` (set in the bootstrap pass) | `RaxApplicationFrontendBootstrap`; the bootstrap pass no longer sets the old name |
+| `RunicBridgeBootstrap` (set in the bootstrap pass) | `RaxApplicationFrontendBootstrap`; the bootstrap pass no longer sets the old name <!-- rax-rename: keep --> |
 | `RunicViewsWindowProject` | `RaxApplicationFrontendWindowProject` |
 | `RunicBridgeFrontendInput` items | `RaxApplicationFrontendInput` items |
-| `RunicApplicationId` (`rax-app` template, 0.8 and earlier) | `ApplicationId`, which `RunicArtifex.Platform.MacOS` and `RunicArtifex.Platform.Linux.Polkit` read too |
-| `RunicApplicationName` (`rax-app` template, 0.8 and earlier) | `ApplicationTitle` |
+| `RunicApplicationId` (`runic-app` template, 0.8 and earlier) | `ApplicationId`, which `RunicArtifex.Platform.MacOS` and `RunicArtifex.Platform.Linux.Polkit` read too <!-- rax-rename: keep --> |
+| `RunicApplicationName` (`runic-app` template, 0.8 and earlier) | `ApplicationTitle` <!-- rax-rename: keep --> |
 | `RaxViewOutlet` (`@runic-artifex/angular`) | `ViewOutlet`, as in React, Vue and Svelte; the element stays `<rax-view-outlet>` |
 
-Runic Desktop's window lifecycle is asynchronous too: see the
+Desktop's window lifecycle is asynchronous too: see the
 [RunicArtifex.Desktop guide](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md)
 for `DesktopWindow.WaitForCloseAsync` and signed window positions.
 
@@ -1925,7 +1925,7 @@ A command, setter or checked write often changes another View than the one
 it was called on, such as a page command that adds a document to its shell's
 list. A reply carries no state: it names the `revision` of the first state of
 its route that includes the call's effects, and every View's state travels as
-pushed states and frames. Runic sends every push that the call produced, on
+pushed states and frames. Runic Artifex sends every push that the call produced, on
 every route of the window, before it sends the reply (read-your-writes), and
 the client resolves the call once its route has reached that revision. When
 the page's call resolves, the other Views' clients have already applied those
@@ -1942,7 +1942,7 @@ const document = shell.snapshot.documents.at(-1); // includes what load added
   change that work outside the command makes later, such as a timer or a
   `Task.Run` that commits afterwards, arrives as an ordinary frame.
 - The guarantee covers the `command`, `set` and `write` requests of awaited
-  and synchronous commands, setters and checked writes on Runic Desktop,
+  and synchronous commands, setters and checked writes on Desktop,
   CS-WebUI, WPF and `RunicArtifex.Application.Testing`'s in-memory transport. An
   operation's admission (`start`) also names a revision; its status follows the
   [operation rules](#operation-results-and-parameterised-queries).
@@ -1955,7 +1955,7 @@ const document = shell.snapshot.documents.at(-1); // includes what load added
   cannot be captured until that turn ends.
 - A custom `IBridgeTransport` keeps the guarantee when `BroadcastAsync` (and
   `IBridgeConnectionTransport.SendAsync`) returns once the push is on the
-  connection ahead of later sends, as Runic's hosts do (see
+  connection ahead of later sends, as Runic Artifex's hosts do (see
   [Custom window hosts](../RunicArtifex.Application.Testing/README.md#custom-window-hosts)).
 
 The rules are in the protocol's
@@ -2028,7 +2028,7 @@ C# accessibility is the contract, and the View decides what it binds two-way.
 A property with a public getter is state every View can read. A property with a
 public setter is also what any View, whether WPF, Avalonia or the web frontend,
 may set, so its generated client gets a `set<Property>` member. A `private set`
-keeps the property read-only to every View. Runic adds no attribute of its own.
+keeps the property read-only to every View. Runic Artifex adds no attribute of its own.
 
 Give status that the ViewModel computes, such as `IsDirty`, `Error`, a status
 message or a collection, a private setter, and keep form fields publicly
@@ -2527,7 +2527,7 @@ suppress it with `NoWarn`.
 
 By default the build copies the frontend to `www/` next to the application.
 With `RaxApplicationFrontendDelivery` set to `Embedded`, it packs the same
-files into the application assembly as a Runic Assets archive instead, so the
+files into the application assembly as a Runic Artifex Assets archive instead, so the
 build and publish output have no `www/`, and a single-file or NativeAOT
 executable carries its frontend:
 
@@ -2555,7 +2555,7 @@ var archive = AssetArchive.ReadEmbedded(typeof(Program).Assembly, "Frontends.rax
 var options = new RaxDesktopHostOptions { Assets = archive.Subdirectory("settings") };
 ```
 
-`Embedded` needs one host that serves the archive: Runic Desktop
+`Embedded` needs one host that serves the archive: Desktop
 (`RunicArtifex.Application.Views.Desktop`) or CS-WebUI
 (`RunicArtifex.Application.Views.CsWebUi`), both of which bring RunicArtifex.Assets. A project
 that references both sets `RaxApplicationHost`; otherwise the build uses
@@ -2578,7 +2578,7 @@ are extension points: a project may run its own targets before or after them
 (`BeforeTargets`/`AfterTargets`), and they keep their names and order. Other
 `RaxViews*` target names are implementation details and may change in any
 release. `RaxViewsGetFrontendFiles` and `RaxViewsGetFrontendPackage`, which
-an application calls on the projects it references, are a protocol between Runic
+an application calls on the projects it references, are a protocol between Runic Artifex
 packages of one release, not extension points. `RaxViewsGetFrontendDependencies`
 returns an application's frontend packages as data ([Library packages](#library-packages)).
 
@@ -2605,7 +2605,7 @@ returns an application's frontend packages as data ([Library packages](#library-
 | `RaxApplicationFrontendTranslationsDirectory` | `<frontend>/.rax/translations` | Where `RaxApplicationFrontendTranslations` mirrors the ESM; the page imports `messages.js`, `runtime.js` and `transport.js` from it. Keep it out of version control. |
 | `RaxApplicationToolRestoreEnabled` | `true` | For a project that declares a `RaxTranslationProject` and whose nearest tool manifest lists `RunicArtifex.Translations.Tool`, the build runs `dotnet tool restore` before `RunicArtifex.Translations.Build` or the Translations Vite plugin runs the tool (since 0.25), so a fresh clone builds with `dotnet build` alone; with the tools restored it takes a tenth of a second and needs no network. Set `false` when something else restores the tools. A failed restore is [`RAXBRIDGE097`](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#raxbridge097). |
 | `RaxApplicationFrontendWebRoot` | `www` | The directory below the build and publish output that receives the frontend and the hosts serve. Another name reaches the hosts as the `RunicArtifex.Application.FrontendWebRoot` runtime option; `RaxWindowOptions.ContentRoot` and WPF's `RaxViewHost.ContentRoot` still win. |
-| `RaxApplicationFrontendDelivery` | `Files` | `Files` copies the frontend to the web root. `Embedded` packs the same tree (referenced projects' frontends, this project's output and the host's `rax-views.js`) into the assembly with RunicArtifex.Assets, and the Runic Desktop, WPF and CS-WebUI hosts serve it; see [Ship the frontend inside the executable](#ship-the-frontend-inside-the-executable). Closed: another value, no single Desktop or CS-WebUI host, or a project that sets `RaxAssetsDist` itself warns with [`RAXBRIDGE030`](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#raxbridge030) and builds as `Files`. |
+| `RaxApplicationFrontendDelivery` | `Files` | `Files` copies the frontend to the web root. `Embedded` packs the same tree (referenced projects' frontends, this project's output and the host's `rax-views.js`) into the assembly with RunicArtifex.Assets, and the Desktop, WPF and CS-WebUI hosts serve it; see [Ship the frontend inside the executable](#ship-the-frontend-inside-the-executable). Closed: another value, no single Desktop or CS-WebUI host, or a project that sets `RaxAssetsDist` itself warns with [`RAXBRIDGE030`](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#raxbridge030) and builds as `Files`. |
 | `RaxApplicationHost` | the only host adapter referenced | `desktop` or `cswebui`: whose Views client the build copies to `rax-views.js` in the web root. Set it when a project references both hosts. The frontend build receives it as `RAX_APPLICATION_HOST`. |
 | `RaxApplicationFrontendCompositionType` | `<RootNamespace>.RaxViewsComposition` (host adapters), with the namespace made a valid C# name | Generated composition class. |
 | `RaxApplicationFrontendModelAssembly` | the project itself | Inspect a separately built ViewModel assembly instead of a bootstrap build. |
@@ -2757,7 +2757,7 @@ frontend only when one of its inputs changed.
   build.
 
 The ReactiveUI flavor of the generated code is not a setting. The build infers it
-from the Runic ReactiveUI adapter the project compiles against, by package or
+from the Runic Artifex ReactiveUI adapter the project compiles against, by package or
 project reference, directly or transitively: System.Reactive with
 `RunicArtifex.Application.Views.ReactiveUI.Reactive`, otherwise ReactiveUI.Primitives. A
 project that still sets `RunicApplicationFrontendReactiveUiFlavor`, removed in
@@ -2853,13 +2853,13 @@ what the targets check. A project that reaches `RunicArtifex.Application.Views` 
 another project, such as a library that references a model project, does not
 generate; if it declares a Window or View anyway, the build warns with
 `RAXBRIDGE015`. A test project (`IsTestProject` is `true`, which
-`Microsoft.NET.Test.Sdk` and TUnit set) that references a Runic application
+`Microsoft.NET.Test.Sdk` and TUnit set) that references a Runic Artifex application
 uses the application's generated Bridges: when it declares no Window or View
 of its own and has no frontend `package.json`, `RaxApplicationFrontendInput`
 items or `RaxApplicationFrontendModelAssembly`, generation stays off there without a
 diagnostic or a bootstrap build. Any other project keeps the diagnostics
 below. That default is optional:
-when the assembly declares no Runic Window or View, for example an application
+when the assembly declares no Runic Artifex Window or View, for example an application
 that only uses the navigator, the build generates nothing (and removes stale
 generated C# and TypeScript), skips the frontend install, build and copy steps,
 and succeeds with a normal-importance message. A publish that reuses an earlier
@@ -2898,17 +2898,17 @@ Views client, which the host package copies into `www/` under that name:
 `RunicArtifex.Application.Views.Desktop` (and so `RunicArtifex.Application.Views.Wpf`) copies
 its Desktop client, `RunicArtifex.Application.Views.CsWebUi` its CS-WebUI client.
 Since 0.23 neither is copied under a host-named file name any more
-(`rax-desktop-views.js`, `rax-cswebui.js`, deprecated in 0.22): a page that
+(`runic-desktop-views.js`, `runic-cswebui.js`, deprecated in 0.22): a page that <!-- rax-rename: keep -->
 still loads one of those gets a 404 and no Bridge, and the build reports warning
 `RAXBRIDGE019`. Load `rax-views.js` instead. Neither `index.html` nor the Vite
 configuration names a host, so the same `dist/` runs on every host, and
 switching hosts changes the host package and `Program.cs`, not the frontend.
 `rax({ desktop: true })` from `@runic-artifex/vite-plugin-rax` is not needed
-for Views: it adds the Runic Desktop bootstrap script, which CS-WebUI does not
+for Views: it adds the Desktop bootstrap script, which CS-WebUI does not
 serve.
 
 A project that references both hosts, for example to ship on CS-WebUI and
-compare on Runic Desktop, chooses the client with `RaxApplicationHost`:
+compare on Desktop, chooses the client with `RaxApplicationHost`:
 
 ```sh
 dotnet run -p:RaxApplicationHost=desktop
@@ -2928,7 +2928,7 @@ only same-origin scripts and connections and no `'unsafe-eval'`, such as
 `default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'`.
 The host's scripts are served from the page's origin, and Bridge requests,
 replies and pushes are data: JSON text that the client parses with
-`JSON.parse`. Runic Desktop sends the policy as a header
+`JSON.parse`. Desktop sends the policy as a header
 (`RaxDesktopHostOptions.ContentSecurityPolicy`); a CS-WebUI page carries it
 in a `<meta>` element. APIs that run your own script in the page, such as
 `DesktopSurface.ExecuteJavaScriptAsync`, still need `'unsafe-eval'`. See the
@@ -3003,7 +3003,7 @@ contract IR, the build checks the entry:
 the check. Both directory properties are also read from environment variables,
 so `RaxApplicationFrontendPrebuiltDirectory=web-bundle dotnet rax package
 windows` publishes the MSIX from a bundle. Write the bundle with the same
-commit, configuration and Runic release as the publish.
+commit, configuration and Runic Artifex release as the publish.
 
 `dotnet rax bundle` builds and checks the bundle in one step, and
 `dotnet rax package <target> --frontend-bundle <dir>` publishes from it; see
@@ -3020,7 +3020,7 @@ A Window's frontend can reuse the components, styles and translations of a web
 app in the same repository, without copying them. The frontend stays a package
 of its own; Vite, TypeScript, Tailwind and the .NET build each need to be told
 about the files outside it. This layout puts a Svelte and Tailwind app in `ui/`
-and the Runic project next to it:
+and the Runic Artifex project next to it:
 
 ```text
 my-app/
@@ -3125,7 +3125,7 @@ shared code or the Vite configuration reads as a
   rebuilds the page.
 - **Hosts.** The page loads `rax-views.js`, so it needs no host-specific
   script or Vite configuration; see [The host of a page](#the-host-of-a-page).
-- **Type checking.** `svelte-check` or `tsc` in the Runic frontend also checks
+- **Type checking.** `svelte-check` or `tsc` in the Runic Artifex frontend also checks
   the shared files it imports, without the app's own dependencies and type
   declarations, and can report errors in them that the app's own check does
   not. Check the shared files in the app that owns them.
@@ -3133,10 +3133,10 @@ shared code or the Vite configuration reads as a
   it joins the app's package manager workspace. A workspace member has no lock
   file of its own: the build installs the workspace once at its root, with the
   root's lock file; see [JavaScript workspaces](#javascript-workspaces).
-- **Lists.** Tailwind removes list markers from every list, and Runic Desktop's
+- **Lists.** Tailwind removes list markers from every list, and Desktop's
   WebKitGTK then no longer reports such a list as a list to a screen reader;
   see [RunicArtifex.Desktop accessibility](https://github.com/Runic-Artifex/sdk/tree/main/packages/dotnet/RunicArtifex.Desktop#accessibility).
-- **Screen readers on Linux.** On Runic Desktop's WebKitGTK, live regions and
+- **Screen readers on Linux.** On Desktop's WebKitGTK, live regions and
   changed accessible names are silent under Orca, and a list item whose only
   content is a button can crash the page; see the same section for what to use
   instead.
@@ -4097,16 +4097,16 @@ tests, `RaxViewState.IsValidating(vm => vm.UserName)` and
 Text that a ViewModel produces, such as a status line or a validation
 message, can follow the window's language without a call per string. The
 ViewModel produces a text reference of
-[Runic Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/transport.md)
+[Runic Artifex Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/transport.md)
 (a message key, typed arguments and a fallback text) instead of a sentence, and
 the page formats it with its Translations runtime (the `translation-text/1`
 feature). When the language changes, the page formats the references it has
 again.
 
-The guide [Translate a Runic Views app](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md)
+The guide [Translate a Runic Artifex Views app](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md)
 walks through one catalog for the page and C#, the application's language,
 native text and tests, step by step. This section is the reference. It needs
-Runic Translations 0.16.0 or later. `dotnet new rax-app --translations` starts
+Translations 0.16.0 or later. `dotnet new rax-app --translations` starts
 an application with all of it, and the
 [multi-window example](https://github.com/Runic-Artifex/sdk/tree/main/examples/multi-window)
 shows it in English, German and Arabic.
@@ -4116,8 +4116,8 @@ in the .NET project, which then gets the generated C# API for every message
 ([Strings outside the Views](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-desktop.md#strings-outside-the-views)):
 
 ```xml
-<PackageReference Include="RunicArtifex.Translations" Version="0.16.0" />
-<PackageReference Include="RunicArtifex.Translations.Build" Version="0.16.0" PrivateAssets="all" />
+<PackageReference Include="RunicArtifex.Translations" Version="0.17.0" />
+<PackageReference Include="RunicArtifex.Translations.Build" Version="0.17.0" PrivateAssets="all" />
 <RaxTranslationProject Include="Frontend/translations/rax.json" />
 ```
 
@@ -4159,10 +4159,10 @@ The page gets the same catalog's ESM one of two ways:
 **Values.** A member, DTO member, command input or result of type
 `RunicArtifex.Translations.TranslationReference` crosses the Bridge as the reference's
 transport JSON, and is a `TextReference` in TypeScript. The Views packages do
-not depend on Runic Translations: the generator recognizes the type by name, and
+not depend on Translations: the generator recognizes the type by name, and
 the generated code, compiled into your application, calls
 `TranslationReference.Parse` and
-`TranslationReferenceJsonContext.Default.TranslationReference`, which Runic
+`TranslationReferenceJsonContext.Default.TranslationReference`, which Runic Artifex
 Translations keeps stable. The generated catalog's `References` class creates a
 reference for each plain-text message, with its contract fingerprint, typed
 arguments and the base locale's text as the fallback.
@@ -4291,11 +4291,11 @@ fallback. `{name}Errors` keeps the messages.
 
 - Any other entry of `GetErrors` can implement `IRaxTextReferenceSource`.
 
-**Runic's own text in German.** The optional
+**Runic Artifex's own text in German.** The optional
 [RunicArtifex.Application.Views.Translations](../RunicArtifex.Application.Views.Translations/README.md)
 package (with `@runic-artifex/views-translations` on the page) ships English and
 German text for the built-in validation attributes, field errors,
-`DesktopPlatformTexts` and the standard macOS menus as a Runic Translations
+`DesktopPlatformTexts` and the standard macOS menus as a Translations
 library catalog, `rax-views`. `services.AddRaxViewsTranslations()` sets
 `TextFor` and keeps the platform texts in the application's locale; an
 application overrides single messages in its `rax.json`.
@@ -4336,13 +4336,13 @@ keeps its own until it sets `null` again. A switch first awaits the followers
 registered with `Follow`, such as the C# catalog's Translations context, then
 moves the Windows, then raises `LocaleChanged`, so code that rebuilds the menu
 bar, a status icon or notifications reads text that is already translated. The
-Views packages do not reference Runic Translations: `Follow` takes any
+Views packages do not reference Translations: `Follow` takes any
 `(locale, cancellationToken) => ValueTask`, which a `TranslationContext` or an
 `ITranslationManager`'s `SetLocaleAsync` is.
 
 ```csharp
 // After the services are built, before the first Window opens. A handler runs on the
-// SynchronizationContext it subscribed on: in WPF's startup, the UI thread. A Runic
+// SynchronizationContext it subscribed on: in WPF's startup, the UI thread. A Runic Artifex
 // Desktop body has none, so it runs on the switch's thread; SetMenuBar is thread-safe.
 TranslationContext translations = await TranslationContext.CreateBuilder()
     .AddCatalog(NotesTextCatalog.Registration)       // and the catalogs of your libraries
@@ -4394,7 +4394,7 @@ and before the user's saved choice, as above; `dotnet new rax-app
 --translations` does the same, and saves no choice. Browser tests of a
 serve-only application (`RAX_APPLICATION_SERVE_ONLY=1 RAX_LOCALE=de`),
 screenshots and translators' checks then run the unchanged application in any
-language. The Runic packages do not read it: it is a convention of the
+language. The Runic Artifex packages do not read it: it is a convention of the
 application's startup code, so the application decides where it applies.
 
 `IRaxWindowLocale.Locale` returns the application's locale while the Window
@@ -4454,7 +4454,7 @@ await host.OpenWindowAsync<EditorWindow>(new RaxWindowOptions { FlowCultureFromL
 
 **The page.** Connect the page's Translations runtime once, in `main.ts`, with
 `configureTranslatedText` from `@runic-artifex/views`. With the generated ESM of
-Runic Translations and its Vite plugin (a page that gets the ESM from the .NET
+Translations and its Vite plugin (a page that gets the ESM from the .NET
 build imports `../.rax/translations/messages.js`, `runtime.js` and
 `transport.js` instead):
 
@@ -4477,7 +4477,7 @@ configureTranslatedText({
 syncDocumentLocale();   // <html lang dir> follow the text locale
 ```
 
-`configureSharedLocaleResolver` (Runic Translations 0.9) sets the locale of
+`configureSharedLocaleResolver` (Translations 0.9) sets the locale of
 every generated catalog on the page that has no resolver of its own, so the
 text of component libraries switches with the page's. A page with only its own
 catalog can call that catalog's `configureLocaleResolver` instead.
@@ -4527,7 +4527,7 @@ validation text, resolve them by catalog with the generated transport's
 one of a catalog the page does not list shows its fallback text. One written
 against another release of a catalog is checked key by key: it translates while
 its key and arguments still match, and shows its fallback text otherwise
-([Runic Translations' rules](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/transport.md)):
+([Translations' rules](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/transport.md)):
 
 ```ts
 import * as appTransport from "virtual:rax-translations/app/transport";
@@ -4550,7 +4550,7 @@ catalog is regenerated with the application's `overrides`, so a reference
 resolves to the same text as in C#
 ([Ship translations in a library](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/libraries.md)).
 
-**Right-to-left text.** Since Runic Translations 0.9, a catalog that declares a
+**Right-to-left text.** Since Translations 0.9, a catalog that declares a
 right-to-left locale, such as `ar` or `he`, isolates the placeholders of its
 formatted text with invisible characters (FSI, LRI or RLI before a placeholder,
 PDI after it), also in the English fallback for an Arabic request. Pages show
@@ -4691,7 +4691,7 @@ throughout the ViewModel's DTO graphs, including nested DTOs, collections,
 command values, interactions and declared failures. Generated codecs, TypeScript,
 validation traversal and Hot Reload's contract shape hash use the same exclusions.
 
-For example, a separate Core assembly can keep its DTO free of Runic dependencies:
+For example, a separate Core assembly can keep its DTO free of Runic Artifex dependencies:
 
 ```csharp
 using System.Text.Json.Serialization;
@@ -4823,7 +4823,7 @@ The page receives `{url, type, size, name}` and uses `url` directly:
   `<audio>` need. Create a new `RaxBlob` for new content: a URL's content
   never changes, and the browser caches it as immutable.
 - The URL is a capability of the Window: unguessable, and served only to the
-  Window's page (on Runic Desktop and WPF only to the browser client that holds
+  Window's page (on Desktop and WPF only to the browser client that holds
   the Window's cookie).
 - How long a URL works:
   - A blob in a state property, or in a DTO or list inside it: until the
@@ -4904,7 +4904,7 @@ await client.attach(ref);
 
 | Host | Where blobs and uploads are served | Bound to |
 | --- | --- | --- |
-| Runic Desktop (Kestrel or the native server), WPF `RaxViewHost` | the Window's surface, `/_rax/blobs/` and `/_rax/upload`, same origin as the page | the Window and its browser client (cookie, and the launch code of an installed browser); an upload also to its connection |
+| Desktop (Kestrel or the native server), WPF `RaxViewHost` | the Window's surface, `/_rax/blobs/` and `/_rax/upload`, same origin as the page | the Window and its browser client (cookie, and the launch code of an installed browser); an upload also to its connection |
 | CS-WebUI | a loopback listener of each Window, `http://localhost:{port}/` (the Window holds both loopback addresses of `localhost` on that port, `::1` and `127.0.0.1`, so no other process can answer for it; only `127.0.0.1` where `localhost` cannot be held, such as when it resolves to neither), with CORS for the page's origin, serving loopback peers only | the Window; an upload also to its connection. CS-WebUI's file dialogs are unavailable, so an upload is how a file gets in. A page `Content-Security-Policy` must allow `http://localhost:*` for `img-src`, `media-src` and `connect-src` |
 | `RunicArtifex.Application.Testing` | in memory, `http://rax.test/` | `RaxWindowTestHost.UploadAsync` and `ReadBlobAsync` |
 
@@ -5175,7 +5175,7 @@ uses all of it.
 
 With the Views feature `navigation-path/1` (since 0.16), a page goes back in
 its window as a Back button does, and can keep its URL in step with the
-window's navigation, on Runic Desktop and CS-WebUI alike.
+window's navigation, on Desktop and CS-WebUI alike.
 
 **Back.** Call `installBackNavigation()` once in the page. The mouse's Back
 button, Alt+Left, Cmd+[ and the keyboard's Browser Back key then run
@@ -5368,19 +5368,19 @@ nix-manager's `IOperationService`:
 - `WaitAsync` lets a command or a Window await the end of a run; stopping that
   wait does not stop the run.
 - Cancellation is the application's decision: a Window asks the service to
-  cancel, and the service decides who may. Runic does not keep a cross-window
+  cancel, and the service decides who may. Runic Artifex does not keep a cross-window
   operation registry.
 
 ## Logging and telemetry
 
 Registering logging is all an application needs: with `services.AddLogging(...)`,
 for example `AddLogging(logging => logging.AddSerilog(...))`, or the Generic
-Host, Runic logs every runtime message through that `ILoggerFactory`, with the
+Host, Runic Artifex logs every runtime message through that `ILoggerFactory`, with the
 categories and event IDs below. `RaxDesktopHost.Run` also passes it to the Desktop host when
 `DesktopHostOptions.LoggerFactory` is not set, until `Run` returns, and
 `RaxViewHost` takes it from its `Services` when it opens. A host message
 after that, such as a browser profile that a minute later still cannot be
-deleted, or one from a factory that was disposed meanwhile, goes to `Trace`. Without a registered factory, Runic falls back to
+deleted, or one from a factory that was disposed meanwhile, goes to `Trace`. Without a registered factory, Runic Artifex falls back to
 `System.Diagnostics.Trace`.
 
 `OpenWindowAsync` passes the scope's
@@ -5396,7 +5396,7 @@ operator, whereas `IncludeFailureDetail` governs only what a Bridge reply shows
 to web content. Exception messages can contain application data, so treat log
 output accordingly. The message properties are listed per event.
 
-Runic does not log an exception that ends the process, such as one thrown by
+Runic Artifex does not log an exception that ends the process, such as one thrown by
 the application body that `RaxDesktopHost.Run` rethrows. The
 [crash reporting guide](https://docs.runic-artifex.eu/guides/desktop/crash-reporting/)
 shows how to log it from `AppDomain.UnhandledException`, capture a dump, keep
@@ -5469,7 +5469,7 @@ trace id; correlate them with the host's spans by time and route.
 | 1015 | `PathWatchProblem` | Warning | A `RaxPathWatcher` started without a `failed` callback meets a problem it works around: lost events, a watch limit or a watch that could not start. Always written to `Trace`. | `Problem` |
 | 1016 | `PathWatchPolling` | Debug | A `RaxPathWatcher` started without a `failed` callback polls for a directory that does not exist yet, such as a state directory created on the first start. Not written to `Trace`. | `Problem` |
 | 1017 | `BridgeOperationRetired` | Debug | The navigation entry whose page started an operation declared `RaxOperationRetirement.Cancel` or `Drain` retires: a `Cancel` operation is asked to cancel, and the page is disposed after the operation ends. | `Member`, `Policy`, `Route` |
-| 1018 | `BridgeProtocolMismatch` | Warning | A page's `hello` names another Views protocol than 4, so the page is refused; use the Runic packages of one release and rebuild the frontend. Once per connection. | `ClientProtocol`, `HostProtocol`, `Connection` |
+| 1018 | `BridgeProtocolMismatch` | Warning | A page's `hello` names another Views protocol than 4, so the page is refused; use the Runic Artifex packages of one release and rebuild the frontend. Once per connection. | `ClientProtocol`, `HostProtocol`, `Connection` |
 | 1019 | `BridgeRequestBeforeHello` | Debug | A request is answered `no-hello`: a `receive` before the connection's `hello`, or a request that waited for a `hello` that failed, closed or did not come within 5 seconds. Once per connection. | `Kind`, `Connection` |
 | 1020 | `ViewMountFailed` | Error | A .NET View fails to mount. | `Route`, `ErrorType` |
 | 1021 | `ViewRemountFailed` | Error | A View fails to mount again after a reconnect. | `Route`, `ErrorType` |
@@ -5487,14 +5487,14 @@ trace id; correlate them with the host's spans by time and route.
 | 1033 | `ModelContextReleaseFailed` | Error | A window session's own model context fails to shut down in the background. | `ErrorType` |
 | 1040, 1041 | Retired | | Reported by `ReactiveRoutedRegion<T>`, removed in 0.9; not reused. | |
 | 1042 | `ReactiveCommandFailed` | Error | A bridged ReactiveUI command reports on `ThrownExceptions` an exception that no Bridge call received, while a generated Bridge presents it, or a command or object observed with `ObserveBridgeExceptions(logger)` reports one; declared `RaxFailureException`s and cancellations are not logged. An exception raised in a Bridge call's flow, such as by a plain `Execute` in a wrapper command, is held until the outermost Bridge call in that flow ends, and not logged if a call received it or an exception wrapping it. Still logged when hand-written code receives and handles it from a plain `Execute`; never when it ran the command with `RunAsync`. A streamed operation holds nothing. Also logged after the Bridge detached, with its logger, for an execution that a Bridge call or `RunAsync` stopped awaiting when it was cancelled, such as an operation that a retiring navigation entry cancels. | `Source` (`Model.Command` for the Bridge; the command expression or `sourceName` for `ObserveBridgeExceptions`), `ErrorType` |
-| 1043 | `ReactiveSchedulerOutsideModelTurn` | Warning | Work is scheduled on the model-context main-thread scheduler that `AddRaxReactiveModelContext()` installs, outside a model turn and outside any async flow that a still-open model context's turn started, so it runs on the scheduler it replaced. Logged once per ViewModel type found on the call stack, and once for work with no ViewModel there, such as a timer. Runic Desktop, CS-WebUI and `RaxWindowTestHost.Create` pass the application's logger factory when a window opens; before that, or without one, it goes to `Trace`. | `Source`, `Fallback` |
+| 1043 | `ReactiveSchedulerOutsideModelTurn` | Warning | Work is scheduled on the model-context main-thread scheduler that `AddRaxReactiveModelContext()` installs, outside a model turn and outside any async flow that a still-open model context's turn started, so it runs on the scheduler it replaced. Logged once per ViewModel type found on the call stack, and once for work with no ViewModel there, such as a timer. Desktop, CS-WebUI and `RaxWindowTestHost.Create` pass the application's logger factory when a window opens; before that, or without one, it goes to `Trace`. | `Source`, `Fallback` |
 | 1050 | `WindowRegistrationMissing` | Error | `ValidateWindow` or `OpenWindowAsync` finds a Window's generated Bridge unregistered, on any host. | `Code`, `DiagnosticMessage`, `Remediation` |
 | 1051 | `WindowReleaseFailed` | Error | `IRaxWindowService` fails to release a Window it opened, after that Window closed. | `Window`, `ErrorType` |
 | 1052 | `WindowCloseGuardFailed` | Error | A guarded Window's `CanCloseAsync` throws; the window stays open. A departure guard that throws is logged by the navigator as 1060 instead. | `Window`, `ErrorType` |
 | 1053 | `WindowCloseGuardUnavailable` | Warning | A Window with `GuardClose` opens on a presentation that cannot keep its window open, such as a browser, or CS-WebUI except its WebView on Windows and Linux, so a user close does not ask `CanCloseAsync`. | `Window`, `Presentation` |
 | 1054 | `WindowFileDropFailed` | Error | `IRaxFileDropTarget.OnFilesDroppedAsync` of a Window's root ViewModel threw for a drop of files; later drops still arrive. | `ViewModel`, `FileCount`, `ErrorType` |
 | 1055 | `WindowCloseDrainUnavailable` | Warning | A Window with a close drain (`RaxWindowOptions.CloseDrain`, `RaxDesktopHostOptions.CloseDrain`, `RaxCsWebUiHostOptions.CloseDrain`) opens on a presentation that cannot keep its window open, such as an installed browser, or a CS-WebUI browser window or macOS WebView: the window closes at once, and the Window's scope still waits for durable work. | `Window`, `Presentation` |
-| 1090 | `ReactiveSchedulerKept` | Information | A Runic Desktop, CS-WebUI or test-host window opens while ReactiveUI's main-thread scheduler is one set before `AddRaxReactiveModelContext()`, so Runic's was not installed. Once per scheduler type; a UI dispatcher's scheduler, such as WPF's, is not logged. | `Scheduler` |
+| 1090 | `ReactiveSchedulerKept` | Information | A Desktop, CS-WebUI or test-host window opens while ReactiveUI's main-thread scheduler is one set before `AddRaxReactiveModelContext()`, so Runic Artifex's was not installed. Once per scheduler type; a UI dispatcher's scheduler, such as WPF's, is not logged. | `Scheduler` |
 | 1091 | `ReactiveSchedulerReplaced` | Warning | Such a window opens after another scheduler replaced the installed one, for example a later `RxAppBuilder` `BuildApp()` with `WithPlatformServices()`. Call `WithRaxModelContext()` on that builder. Once per scheduler type; a UI dispatcher's scheduler is not logged. | `Scheduler` |
 | 1100 | `HotReloadRestartRequired` | Error | A Hot Reload edit changed a generated Bridge contract; restart the application. The `RAX_IDE_CONTRACT_RESTART_REQUIRED` line also goes to standard error. | `Mismatch` |
 | 1101 | `HotReloadRestartNotificationFailed` | Warning | A `RaxViewsHotReload.RestartRequired` handler throws. | `ErrorType` |
@@ -5503,7 +5503,7 @@ trace id; correlate them with the host's spans by time and route.
 | 1201 | `UploadRejected` | Information | The window refused an upload: no valid token, too large, no room, idle for 30 seconds, or the connection closed. | `Reason`, `Detail` |
 | 1202 | `UploadReceiveFailed` | Warning | An upload could not be stored: the client went away, the disk is full, or no private upload folder could be created. Its slot, bytes and partial file are freed. | `ErrorType` |
 | 1203 | `UploadExpired` | Debug | An upload that no command claimed within 10 minutes was deleted. | `Length` |
-| 1204 | `BlobRequestDenied` | Warning | A blob or upload request came from another origin or site than the window's page (CS-WebUI; Runic Desktop reports it as a Desktop diagnostic). | `Request`, `Reason` |
+| 1204 | `BlobRequestDenied` | Warning | A blob or upload request came from another origin or site than the window's page (CS-WebUI; Desktop reports it as a Desktop diagnostic). | `Request`, `Reason` |
 | 1205 | `BlobsUnavailable` | Warning | A `RaxBlob` crossed the Bridge, but the window's host serves no blobs, so its URL is empty. Once per window. | |
 | 1206 | `BlobCleanupFailed` | Warning | A stored upload could not be deleted. | `ErrorType` |
 | 1207 | `BlobEndpointFailed` | Warning | CS-WebUI could not start a window's blob endpoint; the window opens without blobs and uploads. | `ErrorType` |
@@ -5529,7 +5529,7 @@ trace id; correlate them with the host's spans by time and route.
 | 1211 | `BridgeRegionRequestUnresolved` | Debug | A page's `select{Name}` or `close{Name}` named a key that the region collection no longer has, such as a tab that closed meanwhile; the call rejects with `unresolved-key`. | `Model`, `Member`, `Route`, `Key` |
 | 1230 | `ConnectionHandlerFailed` | Error | A handler of `IRaxConnections.Connected` or `Disconnected` throws; the other handlers still run ([Who is connected, and who called](#who-is-connected-and-who-called)). | `Event`, `ErrorType` |
 | 1231 | `ConnectionStateDisposeFailed` | Error | A value of a `RaxConnectionState<T>` throws from `Dispose`, on its connection's disconnect or the state's disposal; the other values are still disposed. | `ValueType`, `ErrorType` |
-| 2000 | `DesktopSnapshotDeliveryFailed` | Error | Runic Desktop cannot deliver a push to a page. | `ErrorType` |
+| 2000 | `DesktopSnapshotDeliveryFailed` | Error | Desktop cannot deliver a push to a page. | `ErrorType` |
 | 2002 | `DesktopWindowCloseAfterOpen` | Warning | `RAX_APPLICATION_CLOSE_AFTER_OPEN=1` closed a Desktop window right after it opened. | `Variable` |
 | 2003 | `DesktopPortalDiagnostic` | Warning or Debug | On Linux, xdg-desktop-portal reports a diagnostic for the portal services `AddRaxPlatformServices()` registers (notifications, status icon, login startup and inhibition): Warning for a rejected identity, an unavailable portal or a denied request, Debug for an accepted request or registration. | `Code`, `DiagnosticMessage`, `Remediation` |
 | 2004 | `DesktopMenuCommandFailed` | Error | A menu bar command of a Window's root ViewModel (`IRaxMenuCommandSource`) or of `RaxDesktopHost.UseApplicationMenu` threw, or binding the menu bar's ids failed. | `CommandId`, `ErrorType` |
@@ -5538,7 +5538,7 @@ trace id; correlate them with the host's spans by time and route.
 | 2007 | `DesktopDevelopmentReloadFailed` | Debug | A window did not reload after the directory changed, for example because it closed meanwhile. | |
 | 2008 | `DesktopLayoutDirectionFailed` | Warning | An embedded window did not change its native direction after its window locale (`IRaxWindowLocale`) changed. | `ErrorType` |
 | 2009 | `DesktopAppearanceWatchFailed` | Warning | Watching the desktop's appearance settings (`IDesktopSettings`) for the Windows' pages (`appearance/1`) failed; the pages keep the last appearance read, and the next Window that opens watches again. | `ErrorType` |
-| 2010 | `DesktopHostedStartFailed` | Error | Hosted mode (`RaxGuestOptions`, Runic host protocol) did not start; `RaxDesktopHost.Run` throws `RaxHostedApplicationException` with the same code. An elevation refusal names its decision: `guest-elevated`, `guest-elevated-host-not-elevated` or `guest-other-user`. | `Code`, `Reason` |
+| 2010 | `DesktopHostedStartFailed` | Error | Hosted mode (`RaxGuestOptions`, Runic Artifex host protocol) did not start; `RaxDesktopHost.Run` throws `RaxHostedApplicationException` with the same code. An elevation refusal names its decision: `guest-elevated`, `guest-elevated-host-not-elevated` or `guest-other-user`. | `Code`, `Reason` |
 | 2011 | `DesktopHostedShutdown` | Information | A hosted application's host went away or asked it to shut down; its Windows close. | `Reason` |
 | 2012 | `DesktopHostedExit` | Warning | A hosted application's body did not return within 10 seconds after its host went away, so the process exits. | `Seconds` |
 | 2013 | `DesktopHostedChannelFailed` | Warning | Handling a message of the host channel, closing a hosted Window, or an event handler of a hosted Window's presentation failed. | `ErrorType` |
@@ -5559,17 +5559,17 @@ trace id; correlate them with the host's spans by time and route.
 | 2030 | `DesktopHostedRegionAppearanceUnavailable` | Warning | The host gave a region window an appearance override (`RaxHostedRegionOptions.Appearance`, `RaxHostedRegion.SetAppearanceAsync`), but the guest does not implement `region-appearance/1`, such as a 0.18 guest: the window shows the desktop's appearance. Once per window. | `Name`, `Region` |
 | 2031 | `DesktopHostedRegionRetryRefused` | Warning | The host page asked for a failed region again (`hosted-region-retry`) more than 3 times within a minute; the region stays failed until the application calls `RaxHostedRegion.RetryAsync`. | `Region` |
 | 2100 | `CsWebUiWindowShowFailed` | Error | CS-WebUI cannot show a window: it finds no browser, the selected browser does not exist or start, its page does not connect in time, or the WebView does not start. `OpenWindowAsync` fails with a `RaxWindowConfigurationException`. | `Window`, `Code`, `Browser`, `BrowserPath`, `DiagnosticMessage` |
-| 2101 | `CsWebUiNativeLibraryUnchecked` | Warning | CS-WebUI loads a WebUI library that the application selected through `CSWEBUI_NATIVE_LIBRARY` or `WebUiNativeLibrary.SetLibraryPath`, whose version Runic cannot check; it needs WebUI commit `efac0e24` or later and is tested with `8a55352c2` (CsWebUi 2.5.0-beta.4.11). Once per process, before the first window opens. | `Path` |
+| 2101 | `CsWebUiNativeLibraryUnchecked` | Warning | CS-WebUI loads a WebUI library that the application selected through `CSWEBUI_NATIVE_LIBRARY` or `WebUiNativeLibrary.SetLibraryPath`, whose version Runic Artifex cannot check; it needs WebUI commit `efac0e24` or later and is tested with `8a55352c2` (CsWebUi 2.5.0-beta.4.11). Once per process, before the first window opens. | `Path` |
 | 2102 | `CsWebUiMenuCommandFailed` | Error | A menu bar command of a CS-WebUI Window's root ViewModel (`IRaxMenuCommandSource`, `RaxCsWebUiHostOptions.MenuBar`) threw, or binding the menu bar's ids failed. | `CommandId`, `ErrorType` |
 | 2103 | `CsWebUiBlobEndpointPortsHeld` | Warning | Another process held, or answered on, one loopback address of `localhost` (`Address`) on `Count` of the `Tried` ports a CS-WebUI Window's blob endpoint tried, so the endpoint gave up `Host`. On Windows, where http.sys refuses to listen on a port that another socket holds, `Address` is `localhost` when no single address shows which socket holds it. Its URLs then fall back to `127.0.0.1`, whose loads the page makes cross-site and the endpoint refuses; on Windows, which has no fallback, the Window opens without blobs and uploads (event 1207). | `Address`, `Count`, `Tried`, `Host` |
 | 2104 | `CsWebUiBlobEndpointPortsReserved` | Warning | On Windows, URL reservations of http.sys (`Reservations`, the reserved URL prefixes) named `Count` of the `Tried` ports a CS-WebUI Window's blob endpoint tried for `Host`, so the endpoint gave up `Host`. A reservation lets the users that its access list names register URLs under the endpoint's, so the endpoint does not use a port that one names, whatever its host or path. The Window then opens without blobs and uploads (event 1207). | `Reservations`, `Count`, `Tried`, `Host` |
 | 2105 | `CsWebUiBlobEndpointAcceptFailed` | Warning | Outside Windows, a CS-WebUI Window's blob endpoint (its loopback server or the relay on the other loopback address) could not accept a connection, as when the process has run out of file descriptors (`Error`, the socket error). It accepts again after 100 ms, growing to 1 s while the failures last, so its blobs and uploads resume once the condition clears. Once per run of failures. | `Error` |
-| 3000 | `WindowCloseCancellationCallbackFailed` | Error | A Runic Desktop close-cancellation callback throws. | `ErrorType` |
-| 3001 | `WindowCloseConfirmationFailed` | Error | A Runic Desktop close confirmation throws; the Window stays open. | `ErrorType` |
+| 3000 | `WindowCloseCancellationCallbackFailed` | Error | A Desktop close-cancellation callback throws. | `ErrorType` |
+| 3001 | `WindowCloseConfirmationFailed` | Error | A Desktop close confirmation throws; the Window stays open. | `ErrorType` |
 | 3002 | `DesktopConfigurationInvalid` | Error | `DesktopHost.Validate` finds a check that fails the window request. | `Code`, `Option`, `DiagnosticMessage`, `Remediation` |
 | 3003 | `DesktopConfigurationLimited` | Warning | `DesktopHost.Validate` finds an option the presentation ignores or narrows, or a browser fallback opens without a permission grant. | `Code`, `Option`, `DiagnosticMessage`, `Remediation` |
-| 3004 | `BrowserLaunchStalled` | Warning | A browser was still running but had requested nothing after `ConnectionTimeout`, so Runic Desktop relaunched it (`DesktopHostOptions.BrowserLaunchAttempts`). | `Attempt` (the attempt that stalled), `Attempts`, `TimeoutSeconds` |
-| 3005 | `BridgeHandshakeExpired` | Warning | A Bridge WebSocket sent no token check, so Runic Desktop closed it and the page reconnects: after 10 seconds, or after 2 seconds when a newer WebSocket needs the only connection. | `ConnectionId`, `SilentSeconds`, `Reason` |
+| 3004 | `BrowserLaunchStalled` | Warning | A browser was still running but had requested nothing after `ConnectionTimeout`, so Desktop relaunched it (`DesktopHostOptions.BrowserLaunchAttempts`). | `Attempt` (the attempt that stalled), `Attempts`, `TimeoutSeconds` |
+| 3005 | `BridgeHandshakeExpired` | Warning | A Bridge WebSocket sent no token check, so Desktop closed it and the page reconnects: after 10 seconds, or after 2 seconds when a newer WebSocket needs the only connection. | `ConnectionId`, `SilentSeconds`, `Reason` |
 | 3006 | `DesktopShutdownRequested` | Information | Ctrl+C, SIGTERM or SIGHUP asks `DesktopEventLoop.Run` to close the Desktop windows. | `Reason` |
 | 3007 | `DesktopShutdownFailed` | Error | Closing the Desktop windows for that shutdown throws. | `ErrorType` |
 | 3008 | `BrowserProfileNotDeleted` | Warning | A generated browser profile still cannot be deleted a minute after its browser closed; it stays in the temporary folder. | |
@@ -5585,7 +5585,7 @@ trace id; correlate them with the host's spans by time and route.
 | 3018 | `DesktopQuitRequested` | Information | On macOS, Quit, the Dock's Quit or logging out quits the application after `DesktopHostOptions.ConfirmQuitAsync` and the close guards agreed: `ShutdownRequested` is cancelled and the windows close. | `Reason` |
 | 3019 | `DesktopQuitConfirmationFailed` | Error | `DesktopHostOptions.ConfirmQuitAsync` threw; the application keeps running. | `ErrorType` |
 | 3020 | `DesktopReopenHandlerFailed` | Error | A `DesktopHost.ReopenRequested` handler threw; later handlers still run. | `ErrorType` |
-| 3021 | `EmbeddedConnectionDeadlineExtended` | Warning | An embedded WebView had requested nothing after `ConnectionTimeout` but was still loading the page, so Runic Desktop kept waiting, up to four times the timeout. Once per presentation, also when the page then connects. | `TimeoutSeconds`, `Progress` (what the WebView was doing), `LimitSeconds` |
+| 3021 | `EmbeddedConnectionDeadlineExtended` | Warning | An embedded WebView had requested nothing after `ConnectionTimeout` but was still loading the page, so Desktop kept waiting, up to four times the timeout. Once per presentation, also when the page then connects. | `TimeoutSeconds`, `Progress` (what the WebView was doing), `LimitSeconds` |
 | 3022 | `WindowCloseDrainFailed` | Error | A window's `DesktopWindowOptions.CloseDrainAsync` threw; the window closes. | `ErrorType` |
 | 3023 | `DesktopShutdownDraining` | Information | A shutdown waits for windows that drain (`DesktopWindowOptions.CloseDrainAsync`) before it closes them, for up to `DesktopHostOptions.ShutdownDrainTimeout`. | `Count`, `LimitSeconds` |
 | 3040 | `WindowActivityHandlerFailed` | Error | A `DesktopWindow.ActivityChanged` handler threw; later handlers and events still run. | `ErrorType` |

@@ -1,6 +1,6 @@
-# Package a Runic application with Nix
+# Package a Runic Artifex application with Nix
 
-The SDK's flake exports a builder for Runic applications, a development shell,
+The SDK's flake exports a builder for Runic Artifex applications, a development shell,
 and NixOS and Home Manager modules that install them. The builder wraps nixpkgs'
 `buildDotnetModule`: it restores NuGet packages and the frontend's packages from
 lock files, builds in the Nix sandbox without network access, and installs the
@@ -29,8 +29,8 @@ git init && git add -A
 nix develop              # the .NET SDK, Node and the package manager, from the new flake
 ```
 
-The app runs RunicArtifex.Create of the tag's version (`v0.11.0` runs
-`RunicArtifex.Create@0.11.0`), which installs the template of the same version, whose
+The app runs RunicArtifex.Create of the tag's version (`v0.25.0` runs
+`RunicArtifex.Create@0.25.0`), which installs the template of the same version, whose
 flake uses the SDK flake of that tag. Without `--` arguments, or without
 `--yes`, it asks its questions as `dnx RunicArtifex.Create` does. It downloads
 RunicArtifex.Create and the template from nuget.org (`dotnet dnx`), so it needs the
@@ -109,7 +109,7 @@ Arguments that `buildDotnetModule` also takes (`dotnetFlags`, `runtimeDeps`,
 | `nugetDeps` | `null` | More NuGet packages: a `deps.json`, a package derivation or a list of them, as `buildDotnetModule` takes. |
 | `nugetLockedMode` | `true` with lock files | Restore with `RestoreLockedMode`, so a lock file that no longer matches the project fails the build. |
 | `dotnetTools` | `null` | Local .NET tools the build runs, restored offline from their manifest: `manifest` (relative to `src`, or a path; default `.config/dotnet-tools.json` beside the project) and `hashes`. See [Local .NET tools](#local-net-tools). |
-| `frontend` | `null` | The frontend that the Runic MSBuild targets build: `directory` (relative to `src`; default `Frontend` beside the project), `packageManager` (`npm`, `pnpm` or `bun`, required), `hash`, `pnpmFetcherVersion` (default 4), or `nodeModules`. See below. |
+| `frontend` | `null` | The frontend that the Runic Artifex MSBuild targets build: `directory` (relative to `src`; default `Frontend` beside the project), `packageManager` (`npm`, `pnpm` or `bun`, required), `hash`, `pnpmFetcherVersion` (default 4), or `nodeModules`. See below. |
 | `host` | `"desktop"` | `desktop` (GTK 3, WebKitGTK 4.1), `desktop-gtk4` (GTK 4, WebKitGTK 6.0), `cswebui`, or `null`: which libraries the host loads at run time. |
 | `withMedia` | `false` | GStreamer plugins for audio and video in WebKitGTK. |
 | `withSpeechSynthesis` | `true` | WebKitGTK with speech synthesis. `false` uses one built without it; see [Without speech synthesis](#without-speech-synthesis). |
@@ -257,7 +257,7 @@ frontend's `package.json` and lock file only, so changing the frontend's
 sources does not download them again. The build links the frontend's
 `node_modules` to it and passes
 `-p:RaxApplicationFrontendNodeModulesDirectory=<it>/node_modules`, so the
-Runic targets build the frontend without installing.
+Runic Artifex targets build the frontend without installing.
 
 | Package manager | How the packages are fetched | `hash` |
 | --- | --- | --- |
@@ -411,7 +411,7 @@ dependencies, never bundled. The program in `bin` is a binary wrapper (from
 `XDG_DATA_DIRS` to their GSettings schemas, `GIO_EXTRA_MODULES` to
 glib-networking, and, for JIT builds, `DOTNET_ROOT`. Run the application
 through the wrapper: the program behind it in `lib/<pname>` finds no GTK or
-WebKitGTK, and Runic Desktop then reports `webkitgtk-runtime-missing` and opens
+WebKitGTK, and Runic Artifex Desktop then reports `webkitgtk-runtime-missing` and opens
 a browser instead. A wrapper that needs `--run` (`useDotnetFromEnv`) is a shell
 script instead, which is not fit to be a privileged action's program.
 
@@ -429,7 +429,7 @@ installed.
 
 ### Spell checking
 
-Runic Desktop turns WebKitGTK's spell checker on in every window, with the
+Desktop turns WebKitGTK's spell checker on in every window, with the
 languages of `DesktopHostOptions.SpellCheckingLanguages` or the user's
 ([Spell checking](../packages/dotnet/RunicArtifex.Desktop/README.md#spell-checking)).
 It checks with hunspell dictionaries that enchant finds in `share/hunspell` of
@@ -616,7 +616,7 @@ GIO modules. `cswebui` and `browserTests = true` add Chromium as
 `CSWEBUI_BROWSER_PATH`, so CS-WebUI windows open in that Chromium and fall back
 to no other browser. (WebUI itself reads no browser variable, and never read
 `WEBUI_BROWSER_PATH`.) A shell for both
-Runic Desktop and CS-WebUI has the Desktop libraries, so run headless CS-WebUI
+Desktop and CS-WebUI has the Desktop libraries, so run headless CS-WebUI
 in a shell without them. `dotnet-sdk` (default the .NET 10 SDK) and `nodejs`
 (default Node 24) select the toolchain: pass the ones an existing shell or the
 package uses, such as `nodejs = pkgs.nodejs_22;`, so that the shell and the
@@ -663,7 +663,7 @@ build agree; `buildRunicArtifexApplication` takes the same two arguments. Other
 - `tests/templates/Test-NixTemplate.sh candidates artifacts/packages npm pnpm bun aot`
   creates `--nix` projects from the template packed from this checkout
   (`bun eng/run.mjs pack`) and builds their flakes with this checkout's builder
-  against the packed NuGet and npm packages. Their locked Runic NuGet packages
+  against the packed NuGet and npm packages. Their locked Runic Artifex NuGet packages
   are added to the store as the fixed-output paths the builder would download,
   and a loopback registry serves the npm archives to the sandbox's fixed-output
   downloads. Pull requests and main run this mode, so a change to API that the

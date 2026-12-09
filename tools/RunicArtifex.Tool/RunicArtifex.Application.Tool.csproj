@@ -6,7 +6,7 @@
     <AssemblyName>RunicArtifex.Tool</AssemblyName>
     <RootNamespace>RunicArtifex.Application.Tool</RootNamespace>
     <PackageId>RunicArtifex.Tool</PackageId>
-    <Description>Generated-command development coordination for Runic Views Window projects.</Description>
+    <Description>Generated-command development coordination for Runic Artifex Views Window projects.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackAsTool>true</PackAsTool>
     <ToolCommandName>rax</ToolCommandName>

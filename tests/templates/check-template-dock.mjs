@@ -1,6 +1,6 @@
-// Checks the Vite DevTools dock and Runic Inspect of a generated CommunityToolkit.Mvvm project under `dotnet rax dev`:
+// Checks the Vite DevTools dock and Runic Artifex Inspect of a generated CommunityToolkit.Mvvm project under `dotnet rax dev`:
 // the Counter button's command is a row `command CounterViewModel.increment → Increment() <n> ms` of the Runic dock's
-// Bridge calls, whose button opens the [RelayCommand] method in the editor (#954), and Runic Inspect, on the .NET host's
+// Bridge calls, whose button opens the [RelayCommand] method in the editor (#954), and Inspect, on the .NET host's
 // page, shows the button's command with that C# location and its link opens it too (#1012).
 //
 //   bun check-template-dock.mjs --host desktop|cswebui --project <directory> -- <command>...
@@ -98,7 +98,7 @@ async function check(url, project, record) {
     if (file !== expected || Number(line) !== incrementLine(project))
       throw new Error(`The dock opened ${file}:${line}, not ${expected}:${incrementLine(project)}.`);
 
-    // Runic Inspect on the same page: the button's command with its C# location, which its link opens.
+    // Inspect on the same page: the button's command with its C# location, which its link opens.
     const located = await page.evaluate(async () => {
       const button = [...document.querySelectorAll("button")].find((candidate) => candidate.textContent.trim() === "Increment");
       const inspect = globalThis[Symbol.for("rax.vite.inspect")];

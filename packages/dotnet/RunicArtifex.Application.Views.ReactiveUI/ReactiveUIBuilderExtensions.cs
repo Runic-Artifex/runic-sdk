@@ -10,14 +10,14 @@ using ReactiveUI.Builder;
 namespace RunicArtifex.Application.Views.ReactiveUI;
 #endif
 
-/// <summary>Configures ReactiveUI's builder for Runic windows.</summary>
+/// <summary>Configures ReactiveUI's builder for Runic Artifex windows.</summary>
 public static class ReactiveUIBuilderExtensions
 {
     /// <summary>
     /// Makes ReactiveUI's main-thread scheduler the model-context scheduler that
     /// <see cref="ReactiveServiceCollectionExtensions.AddRaxReactiveModelContext"/> installs, as <c>WithAvalonia()</c>,
     /// <c>WithMaui()</c> and <c>WithWpf()</c> set their platform's scheduler. Use it when the application already
-    /// builds ReactiveUI with <c>RxAppBuilder.CreateReactiveUIBuilder()</c>: <c>BuildApp()</c> then keeps Runic's
+    /// builds ReactiveUI with <c>RxAppBuilder.CreateReactiveUIBuilder()</c>: <c>BuildApp()</c> then keeps Runic Artifex's
     /// scheduler instead of replacing it with ReactiveUI's default.
     /// </summary>
     /// <remarks>

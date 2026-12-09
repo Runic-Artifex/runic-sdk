@@ -290,7 +290,7 @@ test("--angular-build vite builds Angular with Vite and leaves the Angular CLI t
   }
 });
 
-// G10: --translations adds one Runic Translations catalog for the page and C#, the C# side of the language and each
+// G10: --translations adds one Runic Artifex Translations catalog for the page and C#, the C# side of the language and each
 // frontend's overlay files, and leaves the projects without it unchanged.
 test("--translations scaffolds a translated application for every frontend", () => {
   const directory = mkdtempSync(join(tmpdir(), "rax-template-translations-"));
@@ -638,8 +638,8 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     assert.deepEqual(create("none", "--editor", "none"), plain);
     for (const [path, text] of Object.entries(plain)) assert.doesNotMatch(text, /\/\/#(if|else|endif)/, path);
 
-    // The profile dotnet run uses (D066.25 2). Runic Desktop has no WebView2 script-debugging profile since 0.22
-    // (D070.18): Visual Studio's JavaScript adapter dropped its variables; Runic DevKit's Debug the Window replaces it.
+    // The profile dotnet run uses (D066.25 2). Runic Artifex Desktop has no WebView2 script-debugging profile since 0.22
+    // (D070.18): Visual Studio's JavaScript adapter dropped its variables; Runic Artifex DevKit's Debug the Window replaces it.
     const profiles = JSON.parse(plain["Properties/launchSettings.json"]).profiles;
     assert.deepEqual(Object.keys(profiles), ["Ide.App"]);
     assert.deepEqual(profiles["Ide.App"], { commandName: "Project", environmentVariables: environment });
@@ -700,7 +700,7 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
         ["/src/Ide.App/WorkspaceViewModel.cs", "19,24", "error", "CS1002", "; expected [/src/Ide.App/Ide.App.csproj]"]],
       ["[app] /src/Ide.App/WorkspaceViewModel.cs(7,1): warning CS0168: The variable 'x' is declared but never used",
         ["/src/Ide.App/WorkspaceViewModel.cs", "7,1", "warning", "CS0168", "The variable 'x' is declared but never used"]],
-      // A frontend module that does not compile, from the Runic Vite plugin (#1160).
+      // A frontend module that does not compile, from the Runic Artifex Vite plugin (#1160).
       ["[vite] /src/Ide.App/Frontend/src/App.tsx(29,50): error RAXVITE008: [vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'.",
         ["/src/Ide.App/Frontend/src/App.tsx", "29,50", "error", "RAXVITE008", "[vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'."]],
       // A frontend package's failed build (D081.6): the RAXDEV1018 line is the project's, not the embedded path's.
@@ -766,7 +766,7 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
       file: `\${workspaceFolder}/obj/rax/${codeFile}`, webRoot: "${workspaceFolder}/Frontend",
     });
     // Windows: the Window with WebView2's DevTools Protocol for script debugging (D066.25 3), and js-debug on its port.
-    // WebView2 appends the variable to Runic's own AdditionalBrowserArguments.
+    // WebView2 appends the variable to Runic Artifex's own AdditionalBrowserArguments.
     const webView2Window = configuration["Window with WebView2 debugging (Windows)"];
     assert.equal(webView2Window.program, `${program}.exe`);
     const webView2Arguments = webView2Window.env.WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS;
@@ -809,9 +809,9 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     assert.match(cswebui["README.md"], /`Ide\.App \(CS-WebUI script debugging\)`.*http:\/\/127\.0\.0\.1:9225\//);
     assert.doesNotMatch(plain["README.md"], /CS-WebUI script debugging/);
     for (const readme of [plain["README.md"], cswebui["README.md"]]) assert.doesNotMatch(readme, /WebView2 script debugging|jsWebView2Debugging/);
-    // Runic DevKit's Debug the Window debugs both hosts' pages (WebView2, and CS-WebUI's Chromium on port 9225).
+    // DevKit's Debug the Window debugs both hosts' pages (WebView2, and CS-WebUI's Chromium on port 9225).
     for (const readme of [plain["README.md"], cswebui["README.md"]])
-      assert.match(readme, /\*\*Debug the\s+Window\*\* of \[Runic DevKit for Visual Studio\]/);
+      assert.match(readme, /\*\*Debug the\s+Window\*\* of \[Runic Artifex DevKit for Visual Studio\]/);
     // Its page in Chrome or Edge (dotnet rax dev --browser) uses Visual Studio's JavaScript debugger too.
     assert.equal(cswebui[".vsconfig"], plain[".vsconfig"]);
     const cswebuiLaunch = parseJsonc(cswebui[".vscode/launch.json"]);

@@ -2027,7 +2027,7 @@ static class BridgeDiagnosticCodes
     internal const string SkippedTypes = "RAXBRIDGE020";
     /// <summary>An internal generator error: an exception that is not one of the diagnostics above.</summary>
     internal const string Internal = "RAXBRIDGE024";
-    /// <summary>A ReactiveUI command or interaction without the Runic ReactiveUI adapter of its flavor.</summary>
+    /// <summary>A ReactiveUI command or interaction without the Runic Artifex ReactiveUI adapter of its flavor.</summary>
     internal const string ReactiveUiAdapter = "RAXBRIDGE025";
     // Reported by RunicArtifex.Application.Views.targets, as are RAXBRIDGE001 for a missing generator
     // and RAXBRIDGE024 for a generator run that failed without reporting an error.
@@ -2047,7 +2047,7 @@ static class BridgeDiagnosticCodes
     internal const string NodeModulesLink = "RAXBRIDGE021";
     /// <summary>NoBuild=true finds no generated Bridge code to reuse.</summary>
     internal const string NoBuildReuse = "RAXBRIDGE022";
-    /// <summary>The application references Runic ReactiveUI adapters of both ReactiveUI flavors.</summary>
+    /// <summary>The application references Runic Artifex ReactiveUI adapters of both ReactiveUI flavors.</summary>
     internal const string ReactiveUiFlavors = "RAXBRIDGE023";
     /// <summary>The frontend, or its JavaScript workspace, declares dependencies but has no lock file for the default install.</summary>
     internal const string FrontendLock = "RAXBRIDGE026";
@@ -2065,7 +2065,7 @@ static class BridgeDiagnosticCodes
     internal const string UnrecognizedValidation = "RAXBRIDGE031";
     /// <summary>Warning: an observable collection of DTO rows is not a RaxCollection.</summary>
     internal const string CollectionWithoutKey = "RAXBRIDGE032";
-    /// <summary>Warning: the .NET SDK or Bun is older than the Runic release supports.</summary>
+    /// <summary>Warning: the .NET SDK or Bun is older than the Runic Artifex release supports.</summary>
     internal const string Toolchain = "RAXBRIDGE033";
     /// <summary>Warning: a RaxPresentationScoped declaration reaches no Bridge command.</summary>
     internal const string PresentationScoped = "RAXBRIDGE034";
@@ -2073,10 +2073,10 @@ static class BridgeDiagnosticCodes
     internal const string ViewMember = "RAXBRIDGE035";
     /// <summary>A ViewModel does not match a [RaxSharedClient] interface it implements, or the declaration is invalid.</summary>
     internal const string SharedClient = "RAXBRIDGE036";
-    /// <summary>RaxApplicationFrontendTranslations has no Runic Translations ESM to copy, or its directory holds other files.</summary>
+    /// <summary>RaxApplicationFrontendTranslations has no Runic Artifex Translations ESM to copy, or its directory holds other files.</summary>
     internal const string FrontendTranslations = "RAXBRIDGE037";
     // Reported by the RunicArtifex.Application.Views runtime (RaxBridgeContractException.DiagnosticId).
-    /// <summary>Generated Bridges were built against another Runic release than the running runtime.</summary>
+    /// <summary>Generated Bridges were built against another Runic Artifex release than the running runtime.</summary>
     internal const string ContractMismatch = "RAXBRIDGE038";
     /// <summary>A [RaxRowEditor] method matches no keyed collection, or several, or has an unsupported signature.</summary>
     internal const string RowEditor = "RAXBRIDGE050";
@@ -2152,7 +2152,7 @@ static class BridgeDiagnosticCodes
     internal const string WebBundleHost = "RAXBRIDGE095";
     /// <summary>Warning: an optimized build takes a development build of a prebuilt frontend (D082).</summary>
     internal const string WebBundleDevelopment = "RAXBRIDGE096";
-    /// <summary>The build's dotnet tool restore of the Runic Translations tool failed (#1451).</summary>
+    /// <summary>The build's dotnet tool restore of the Translations tool failed (#1451).</summary>
     internal const string TranslationsToolRestore = "RAXBRIDGE097";
 
     // Every code with its severity and title, in ID order: the source of the machine-readable list

@@ -42,7 +42,7 @@ internal sealed partial class ToolTests
         True(CsWebUiDebugging.NoWindowHint(CsWebUiDebugging.Endpoint(9225)).StartsWith("[dev] Debugging: ", StringComparison.Ordinal), "the hint is a [dev] line");
         True(CsWebUiDebugging.OpenedHint(CsWebUiDebugging.Endpoint(41625)).Contains("Any local process can attach", StringComparison.Ordinal), "the line names the exposure");
 
-        // Not for Runic Desktop, --no-debug-endpoint (which wins) or --browser (no browser of the Window's own).
+        // Not for Runic Artifex Desktop, --no-debug-endpoint (which wins) or --browser (no browser of the Window's own).
         Equal(null, CsWebUiPort(CsWebUiDebugging.WindowEnvironment(csWebUi with { ApplicationHosts = ["desktop"] }, ide)));
         Equal(null, CsWebUiPort(CsWebUiDebugging.WindowEnvironment(csWebUi, ide with { DebugEndpoint = false })));
         Equal(null, CsWebUiPort(CsWebUiDebugging.WindowEnvironment(csWebUi, ide with { Browser = true })));

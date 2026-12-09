@@ -10,7 +10,7 @@ namespace RunicArtifex.Platform;
 /// the user opened it and after Save As. A path is a fully qualified local path, supplied by trusted application code.
 /// </para>
 /// <para>
-/// macOS: <c>NSDocumentController</c> on the main thread, which Runic Desktop's event loop serves; in the App Sandbox,
+/// macOS: <c>NSDocumentController</c> on the main thread, which Runic Artifex Desktop's event loop serves; in the App Sandbox,
 /// note the path while the document's lease is open. Windows: <c>SHAddToRecentDocs</c>, which also fills the Recent
 /// category of the application's Jump List where the application is registered for the file type, and
 /// <see cref="ClearAsync"/> removes the application's Jump List destinations without touching other applications'.
@@ -20,7 +20,7 @@ namespace RunicArtifex.Platform;
 /// newest 500 entries, and a file that is not a bookmark file is left as it is and reported as
 /// <see cref="PlatformFailureCode.IOError"/>. Inside Flatpak that file is the application's own. A path is made
 /// absolute before it is noted. Hosts without a desktop, such as CS-WebUI and serve-only
-/// Runic Desktop, report <see cref="PlatformResult{T}.Unavailable"/>.
+/// Desktop, report <see cref="PlatformResult{T}.Unavailable"/>.
 /// </para>
 /// </remarks>
 public interface IDesktopRecentDocuments

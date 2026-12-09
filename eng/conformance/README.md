@@ -10,7 +10,7 @@ spike).
 | Views protocol 5 (`views/5`) | [`specs/application/conformance`](../../specs/application/conformance/README.md) | `dotnet-views` (the .NET producer), `ts-client` (the TypeScript client) |
 | Assets archives (`assets/2`) | [`specs/assets/vectors`](../../specs/assets/vectors/README.md) | `dotnet-assets` (the .NET reader) |
 | Desktop server (`desktop-server/1`) | [`specs/desktop/server`](../../specs/desktop/server/README.md) | `rax-server` (runic-artifex-server) |
-| Runic host protocol and desktop applications (`host/1`) | [`specs/desktop/host-conformance`](../../specs/desktop/host-conformance/README.md) | `dotnet-desktop` (the .NET guest and host, and Runic Desktop's application host) |
+| Runic Artifex host protocol and desktop applications (`host/1`) | [`specs/desktop/host-conformance`](../../specs/desktop/host-conformance/README.md) | `dotnet-desktop` (the .NET guest and host, and Runic Artifex Desktop's application host) |
 | Desktop presentation (`desktop.presentation/1`) | [`specs/desktop/conformance`](../../specs/desktop/conformance/README.md) | `dotnet-desktop-presentation` (RunicArtifex.Desktop) |
 
 ## Run it
@@ -108,12 +108,12 @@ example `known-failure` with the issue of the follow-up pull request, or `unsupp
 
 | Path | Content |
 | --- | --- |
-| [`cli.ts`](cli.ts) | the command's entry point, which registers rax-sdk's corpus modules |
-| [`core/`](core/README.md) | the parts every corpus and repository shares: the command (runs, receipts, the status check, `cases`, `lint`), the adapter process client, cases, outcomes, status files and their comparison, the format names. rax-cli-sdk and rax-translations-sdk vendor it unchanged |
+| [`cli.ts`](cli.ts) | the command's entry point, which registers sdk's corpus modules |
+| [`core/`](core/README.md) | the parts every corpus and repository shares: the command (runs, receipts, the status check, `cases`, `lint`), the adapter process client, cases, outcomes, status files and their comparison, the format names. Command Line and Translations vendor it unchanged |
 | [`views/`](views) | the Views protocol 5 module: corpus loading, message writing and matching, producer steps, client steps, vectors |
 | [`assets/`](assets) | the Assets archive module: corpus loading and the `assets.read` comparison |
 | [`server/`](server) | the Desktop server module: corpus loading, and the client that runs a case's steps over sockets and checks the server's responses and frames |
-| [`host/`](host) | the Runic host protocol module: corpus loading, the guest role's steps (the driver plays the host over a real WebSocket), the host role's steps (the driver plays the guest through a relay guest and its own channel listener), the page-transport profiles of the region steps, and the application role's steps (`application.ts`: the driver plays the development tool, the window's page over its page transport (`page-client.ts`) and HTTP (`http.ts`), and the development server (`dev-server.ts`)) |
+| [`host/`](host) | the Runic Artifex host protocol module: corpus loading, the guest role's steps (the driver plays the host over a real WebSocket), the host role's steps (the driver plays the guest through a relay guest and its own channel listener), the page-transport profiles of the region steps, and the application role's steps (`application.ts`: the driver plays the development tool, the window's page over its page transport (`page-client.ts`) and HTTP (`http.ts`), and the development server (`dev-server.ts`)) |
 | [`presentation/`](presentation) | the Desktop presentation module: corpus loading, and the comparison of a scenario's events, states and outcomes |
 | [`implementations.json`](implementations.json) | each implementation: corpus, roles, adapter build and command, status file |
 | [`packages/web/views/test/conformance-adapter.ts`](../../packages/web/views/test/conformance-adapter.ts) | the TypeScript client's adapter, on the package's production build, with the test Views and scripted host of [`test/support/conformance-client.ts`](../../packages/web/views/test/support/conformance-client.ts) |

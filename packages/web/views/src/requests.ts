@@ -44,7 +44,7 @@ export interface ViewRequestDefinition {
 /** The presentation one set of view request handlers belongs to. Created by `connectView`. */
 export interface ViewRequestScope {
   readonly route: string;
-  /** @internal The slots of the View's Runic instance. */
+  /** @internal The slots of the View's Runic Artifex instance. */
   readonly slots: Slots;
   /** The presentation id, which stays the same across reconnects. */
   readonly presentation: string;

@@ -1,7 +1,7 @@
 // Builds and tests the WPF navigation example against the packed packages, as a WPF team would consume
 // them (W240-007). It copies NotesNavigation/ and Tests/ to a temporary directory, restores
 // RunicArtifex.Navigation.Wpf from the packed feed with package source mapping, asserts that the restored graph
-// holds RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf as its only Runic packages, builds, and on Windows runs
+// holds RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf as its only Runic Artifex packages, builds, and on Windows runs
 // the headless scenario tests. Other platforms stop after the build, because WPF runs only on Windows.
 // Usage: bun examples/wpf-navigation/package-smoke.mjs [nuget-feed] [--keep]
 import assert from "node:assert/strict";
@@ -83,7 +83,7 @@ ${Object.entries(versions).map(([id, v]) => `    <PackageVersion Include="${id}"
   const tests = join("Tests", "NotesNavigation.Tests.csproj");
   run(["restore", tests, ...properties]);
 
-  // Only RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf are Runic libraries, for the app and its tests.
+  // Only RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf are Runic Artifex libraries, for the app and its tests.
   for (const project of ["NotesNavigation", "Tests"]) {
     const assets = JSON.parse(readFileSync(join(directory, project, "obj/project.assets.json"), "utf8"));
     const rax = Object.keys(assets.libraries)

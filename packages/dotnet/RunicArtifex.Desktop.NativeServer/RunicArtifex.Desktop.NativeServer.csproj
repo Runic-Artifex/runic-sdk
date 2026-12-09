@@ -6,8 +6,8 @@
        assembly of its own. Released with the SDK (eng/workspace.json), with RunicArtifex.Desktop.NativeServer.Static.<rid>. -->
   <PropertyGroup>
     <PackageId>RunicArtifex.Desktop.NativeServer</PackageId>
-    <Title>Runic Desktop native server</Title>
-    <Description>Serves Runic Desktop surfaces from a native Rust (axum) HTTP and WebSocket server instead of ASP.NET Core Kestrel.</Description>
+    <Title>Runic Artifex Desktop native server</Title>
+    <Description>Serves Runic Artifex Desktop surfaces from a native Rust (axum) HTTP and WebSocket server instead of ASP.NET Core Kestrel.</Description>
     <PackageTags>runic-artifex;desktop;webview;rust;axum</PackageTags>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <!-- The shipping policy of eng/build/desktop.props; the package has no assembly. -->

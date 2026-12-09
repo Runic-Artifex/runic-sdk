@@ -12,7 +12,8 @@ imports it from its own targets, once even when both are referenced) through 1.0
 
 Each name is reported once, and the message names the new name; a package error also names `rax migrate`. The codes
 are in [docs/diagnostics.md](../../../../docs/diagnostics.md#raxbridge085). 0.24 lists only the `RAXBRIDGE017`
-names of 0.7.0-preview.6 and 0.8; the rename release fills the package and environment lists.
+names of 0.7.0-preview.6 and 0.8. 0.25, the rename release, lists 0.24's package IDs and build names too; the
+environment list stays empty until the variables that are still read in both spellings are reviewed.
 
 ## Changing the list
 
@@ -51,5 +52,5 @@ The input, version 1:
 Package IDs compare without case. A family may list the old IDs of another family's
 packages that its own packages cannot work beside.
 
-The same `old-names.mjs` is in rax-translations-sdk and rax-cli-sdk (`eng/rename/`), with each repository's family
+The same `old-names.mjs` is in Translations and Command Line (`eng/rename/`), with each repository's family
 settings in its input; keep the copies identical.

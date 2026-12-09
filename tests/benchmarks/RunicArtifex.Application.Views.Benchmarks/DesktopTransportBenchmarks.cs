@@ -8,7 +8,7 @@ using RunicArtifex.Desktop;
 
 namespace RunicArtifex.Application.Views.Benchmarks;
 
-// Desktop host performance (0.14, batch T2). One Views request and its reply through a Runic Desktop surface: the page's
+// Desktop host performance (0.14, batch T2). One Views request and its reply through a Runic Artifex Desktop surface: the page's
 // WebSocket frame, the surface's dispatch, DesktopBridgeTransport and the reply frame, over loopback. The page side
 // reuses its buffers, so the allocations measured are the host's. The handler replies with a fixed message, so the
 // producer is not measured.

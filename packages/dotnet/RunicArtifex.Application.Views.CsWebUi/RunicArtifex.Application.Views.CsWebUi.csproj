@@ -9,7 +9,7 @@
     <PackageVersion>$(RaxCsWebUiPackageVersion)</PackageVersion>
     <!-- Validated against its own last release, not the train's (eng/build/public-api.targets). -->
     <PackageValidationBaselineVersion Condition="'$(RaxPackageValidationBaselineMissing)' != 'true'">$(RaxCsWebUiPackageValidationBaselineVersion)</PackageValidationBaselineVersion>
-    <Description>CS-WebUI host adapter for Runic Window and View applications.</Description>
+    <Description>CS-WebUI host adapter for Runic Artifex Window and View applications.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The macOS main run loop's wake source (CsWebUiMacMainQueue): a CoreFoundation callback and source context. -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -29,14 +29,14 @@
     <!-- RaxCsWebUiHostOptions.Assets, and the build's embedded frontend (RaxApplicationFrontendDelivery=Embedded),
          which RunicArtifex.Assets' build targets pack. -->
     <ProjectReference Include="../RunicArtifex.Assets/RunicArtifex.Assets.csproj" />
-    <!-- The in-page menu bar (D036.14) shares Runic Desktop's routes, command binding, planner and shortcut modifier names
+    <!-- The in-page menu bar (D036.14) shares Runic Artifex Desktop's routes, command binding, planner and shortcut modifier names
          as source, without a reference to RunicArtifex.Desktop; the menu rules and shortcut keys are RunicArtifex.Platform.Runtime's
          (InternalsVisibleTo). -->
     <Compile Include="../RunicArtifex.Application.Views.Desktop/MenuBarPageRoutes.cs" Link="Shared/MenuBarPageRoutes.cs" />
     <Compile Include="../RunicArtifex.Application.Views.Desktop/MenuCommandBinding.cs" Link="Shared/MenuCommandBinding.cs" />
     <Compile Include="../RunicArtifex.Desktop/Internal/DesktopMenuPlanner.cs" Link="Shared/DesktopMenuPlanner.cs" />
     <Compile Include="../RunicArtifex.Desktop/Internal/ShortcutModifierNames.cs" Link="Shared/ShortcutModifierNames.cs" />
-    <!-- sdk#1221: a browser window's Development DevTools Protocol endpoint, by Runic Desktop's rules and checks
+    <!-- sdk#1221: a browser window's Development DevTools Protocol endpoint, by Desktop's rules and checks
          (CsWebUiRemoteDebugging; WebContentRules.IsDevelopment is CsWebUiDevelopment.cs's). -->
     <Compile Include="../RunicArtifex.Desktop/Internal/WebUiRemoteDebugging.cs" Link="Shared/WebUiRemoteDebugging.cs" />
     <!-- sdk#1490: the owner file a run holds in its per-run profile (CsWebUiRemoteDebugging.Session). -->

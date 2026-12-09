@@ -12,7 +12,7 @@ using static DesktopChecks;
 using PropertyDescriptor = RunicArtifex.Application.Views.Generated.PropertyDescriptor;
 
 
-// RaxWindow.GuardClose on Runic Desktop: a user close of the embedded window asks the departure guards of the
+// RaxWindow.GuardClose on Runic Artifex Desktop: a user close of the embedded window asks the departure guards of the
 // navigation regions the Window presents (W250-036). The window host is headless; UserClose calls the
 // CloseRequested callback the way GTK's delete-event, WebView2's WM_CLOSE and AppKit's windowShouldClose do.
 internal sealed class CloseGuardTests
@@ -418,7 +418,7 @@ sealed class GuardFixture : IAsyncDisposable
     public RecordingLoggerFactory Logs { get; }
     public ConfirmingWindowHost Native { get; }
 
-    // The Runic Desktop host the Window opened on, for its shutdown.
+    // The Desktop host the Window opened on, for its shutdown.
     public DesktopHost Desktop => _host;
 
     public static async Task<GuardFixture> OpenAsync<TWindow>(Func<CancellationToken, ValueTask<bool>>? confirmClose = null,

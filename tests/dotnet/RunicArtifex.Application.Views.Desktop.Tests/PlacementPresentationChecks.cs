@@ -6,7 +6,7 @@ using RunicArtifex.Desktop;
 using RunicArtifex.Platform;
 using TUnit.Core;
 
-// sdk#897, W1b: a ViewModel's IRaxWindowPresentation maximizes, restores and places its Runic Desktop window through
+// sdk#897, W1b: a ViewModel's IRaxWindowPresentation maximizes, restores and places its Runic Artifex Desktop window through
 // DesktopWindow's own requests, in DesktopWindowState.Placement's units, and reports the window's placement.
 internal sealed class PlacementPresentationChecks
 {

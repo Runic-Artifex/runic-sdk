@@ -1,15 +1,15 @@
 # RunicArtifex.Desktop.Kestrel
 
-Serves [Runic Desktop](../RunicArtifex.Desktop/README.md) surfaces from ASP.NET Core Kestrel on a loopback port.
+Serves [Runic Artifex Desktop](../RunicArtifex.Desktop/README.md) surfaces from ASP.NET Core Kestrel on a loopback port.
 
 Since 0.15, `RunicArtifex.Desktop` carries no presentation server and no reference to the ASP.NET Core shared framework. A
-Runic Desktop application references one server package. New applications use the native server,
+Desktop application references one server package. New applications use the native server,
 `RunicArtifex.Desktop.NativeServer`, which needs no ASP.NET Core at all and is the default from 1.0 on. This package is the
 opt-in for an
 application that uses ASP.NET Core itself:
 
 ```xml
-<PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="0.15.0" />
+<PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="0.25.0" />
 ```
 
 Without either, the build fails with [`RAXDESK004`](../../../docs/diagnostics.md#RAXDESK004).

@@ -1,6 +1,6 @@
 # `@runic-artifex/views`
 
-Shared browser runtime for the TypeScript clients that Runic Views generates
+Shared browser runtime for the TypeScript clients that Runic Artifex Views generates
 from .NET ViewModels. Generated modules import it; applications use it for
 error handling and for development without a .NET host.
 
@@ -11,7 +11,7 @@ bun add @runic-artifex/views@preview
 ```
 
 Previews are published under the `preview` dist-tag. Install the version that
-matches your Runic SDK packages.
+matches your Runic Artifex SDK packages.
 
 ## Generated clients
 
@@ -313,7 +313,7 @@ component mode from the `/component` entry, which it removed, to `/experimental`
 .NET packages: code that a release generated keeps working with the runtime of
 any later release of the same major, but their shape is not for hand-written
 code. A framework binding depends on the exact same release. Use the .NET and
-npm packages of one release together: a producer of another Runic release,
+npm packages of one release together: a producer of another Runic Artifex release,
 which its `hello` reply names, is reported as a diagnostic with code `version`
 (see [Handshake](../../../specs/application/README.md#handshake)), and a client does not connect to a
 host of another Views protocol version (see
@@ -331,7 +331,7 @@ export condition) has the development tools that would otherwise run on every
 page: [Bridge-call reports and async stack tagging](#bridge-calls-in-the-browsers-developer-tools),
 with the C# handler timing and trace context that a followed call asks for and
 carries (the Views protocol features `handler-timing/1` and `trace-context/1`),
-the Runic Translations [text channel](#translated-text) that updates an
+the Runic Artifex Translations [text channel](#translated-text) that updates an
 edited message in place, the descriptions of connected clients that the
 bindings' DevTools labels show, and (since 0.24) the **contract check**: with a
 .NET host of 0.24 or later (the Views protocol feature `view-contract/1`), a
@@ -345,7 +345,7 @@ its state is decoded with the wrong members. The **production build** (`dist/`, 
 call-reporting code, tags no call, creates no global for them, and its `hello`
 lists none of these features, so no request or reply carries their members, and
 a page connects without comparing contracts, as before 0.24. Everything
-else, including the development state inspector that Runic Inspect reads, is
+else, including the development state inspector that Runic Artifex Inspect reads, is
 the same in both.
 
 > [!IMPORTANT]
@@ -357,7 +357,7 @@ the same in both.
 > bundle size and a property read per call). The Views MSBuild targets run the
 > frontend build of an optimized build (`dotnet build -c Release`,
 > `dotnet publish`) with `NODE_ENV=production` unless the environment sets
-> `NODE_ENV`, so a Bun-built frontend of a Runic application gets the production
+> `NODE_ENV`, so a Bun-built frontend of a Runic Artifex application gets the production
 > build there and the development build in Debug.
 
 | Tool | Resolves the development build |
@@ -884,7 +884,7 @@ shown in (`textLocale()`, the window's locale when the application sets one) and
 the English message. `resolveText(error)`, the framework packages' `useText` (`useText(name.error)` in React,
 `useText(() => name.error)` in Vue and Svelte), `injectText` and `{{ name.error() | raxText }}` (Angular), `texts`
 (Effect) and `describeBridgeError` then show it, and show it again when the language changes. With the generated ESM
-of Runic Translations, with one message per reason in your catalog:
+of Translations, with one message per reason in your catalog:
 
 ```ts
 import { configureFieldErrorText } from "@runic-artifex/views";
@@ -1186,13 +1186,13 @@ shortcut, and `formatShortcut("Primary+S")` shows it as the platform does:
 Apple platforms and Ctrl elsewhere, `Alt` is Option, and `Control` is the
 Control key on Apple platforms and the same Ctrl elsewhere; matching requires
 exactly the shortcut's modifiers and ignores keys an input method is composing.
-The text is the same as RunicArtifex.Platform's `DesktopShortcut`, which Runic
+The text is the same as RunicArtifex.Platform's `DesktopShortcut`, which Runic Artifex
 Desktop's macOS menu items use, and both are checked against the cases in
 [specs/desktop/fixtures/shortcuts.json](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/fixtures/shortcuts.json).
 Pass `{ apple: true }` or `{ apple: false }` to choose the platform rule
 instead of detecting it from `navigator`. Key and modifier names (`Ctrl`,
 `Page Up`, `Del`, and `Space` on Apple platforms) follow the window's language
-with Runic's text (`configureRaxViewsText()` gives `Strg+Umschalt+Bild-ab` in
+with Runic Artifex's text (`configureRaxViewsText()` gives `Strg+Umschalt+Bild-ab` in
 German; `configureRaxText` takes your own for the `shortcut.*` and
 `platform.*_key` keys). See the
 [shortcut guide](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#keyboard-shortcuts-in-the-page)
@@ -1218,18 +1218,18 @@ input.addEventListener("keydown", (event) => {
 
 ## In-page menu bar
 
-A Runic Desktop window with `MenuBarPresentation = DesktopMenuBarPresentation.Page`
+A Runic Artifex Desktop window with `MenuBarPresentation = DesktopMenuBarPresentation.Page`
 leaves its menu bar to the page, so the bar can match the application's look; a
 CS-WebUI window, which has no native bar, always does with
 `RaxCsWebUiHostOptions.MenuBar`. `createMenuBarController()` follows the
 window's declared bar (`DesktopHost.MenuBar` or `RaxCsWebUiHost.MenuBar`)
 as headless state; the page renders it with the menubar component of its own UI
 library (Base UI, Radix, Reka UI, Bits UI, Angular CDK Menu or its own markup).
-Runic ships no menubar component. The framework adapters wrap the controller as
+Runic Artifex ships no menubar component. The framework adapters wrap the controller as
 reactive state: `useMenuBar` in `@runic-artifex/react`, `@runic-artifex/vue` and
 `@runic-artifex/svelte`, and `injectMenuBar` in `@runic-artifex/angular`.
 
-| Runic provides | The application provides |
+| Runic Artifex provides | The application provides |
 | --- | --- |
 | `current`: the menus in the platform's order, with keys, labels and access keys, separators, submenus, checked and radio state, `enabled` (the declaration and the command's `CanExecute`), roles and shortcuts (`shortcut`, `shortcutText`, `ariaKeyShortcuts`); `subscribe` for changes | The menubar component, markup, styling, icons and animation |
 | `invoke(item)`: the native bar's command path, with the window's and then the application's commands | Calling `invoke` from the component's select or click handler |
@@ -1254,7 +1254,7 @@ await bar.invoke(item); // "executed", "disabled" or "stale"
 - `status` is `connecting`, then `ready`; `unavailable` on a host that does not
   serve the in-page menu bar (the reserved route `rax.menu-bar`), and `failed`
   with `error` otherwise. `placement` is `page`, `window`, `global` or `none`.
-- By default Runic keeps the items' shortcuts, so they work whichever component
+- By default Runic Artifex keeps the items' shortcuts, so they work whichever component
   renders the bar: the host matches them after the page saw the key
   (`shortcuts` `host`), or, where the host has no key path such as an installed
   browser or CS-WebUI, the controller matches them in a bubbling `keydown` listener
@@ -1653,12 +1653,12 @@ take the method's typed failure.
 ## Errors and diagnostics
 
 `describeBridgeError(error)` turns anything a binding reports as `error` into one sentence for a status line or an
-alert, instead of `String(error)` ("BridgeError: …"): a `BridgeError` gets Runic's sentence for its reason, such as
+alert, instead of `String(error)` ("BridgeError: …"): a `BridgeError` gets Runic Artifex's sentence for its reason, such as
 `invalid-input` ("The input is not valid.") or `capacity`, or else for its kind (`disconnected`, `released`,
 `failed`, …); a `FieldError` shows the application's text for it, such as a setter's validation message. A
 `BridgeError`'s own `message` is the producer's diagnostic text, such as `Count has an invalid value.`, and is not
 shown (since 0.18; before, a `rejected` or `failed` error showed it). Development `detail` is never included. The
-sentences are English unless the page has Runic's text in its language: `configureRaxViewsText()` of
+sentences are English unless the page has Runic Artifex's text in its language: `configureRaxViewsText()` of
 [`@runic-artifex/views-translations`](../views-translations/README.md) adds English and German, and
 `configureRaxText((key, locale) => …)` takes the application's own text for each `RaxTextKey` (`bridge.failed`,
 `bridge.disconnected`, …; `raxTextKeys` lists them). `isBridgeError(error, kind?)`
@@ -1802,7 +1802,7 @@ reader of the development **Bridge-call channel**; the development client of
   development server exports. [Tracing Bridge calls](https://github.com/Runic-Artifex/sdk/blob/main/docs/tracing.md)
   sets it up with a local viewer.
 
-The channel is `globalThis[Symbol.for("rax.views.calls")]` (one per [Runic instance](#runic-instances), in its
+The channel is `globalThis[Symbol.for("rax.views.calls")]` (one per [Runic Artifex instance](#runic-artifex-instances), in its
 slots; see the [shared globals](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/README.md#shared-globals)):
 `{ listeners, requested, devtools?, sequence?, trace? }`. A reader creates it if absent, adds a function to the
 `listeners` `Set` and sets `requested: true`. `devtools: false` keeps the reports without developer tools integration:
@@ -1851,17 +1851,17 @@ channel.listeners.add((event: BridgeCallEvent) => {
 channel.requested = true;
 ```
 
-### Runic Inspect
+### Runic Artifex Inspect
 
 Under `vite dev` and `dotnet rax dev`, press **Alt+Shift+X** in the page to
-turn on **Runic Inspect**, the select mode of the
-[`@runic-artifex/vite-plugin-rax`](../vite-plugin-rax/README.md#runic-inspect)
+turn on **Inspect**, the select mode of the
+[`@runic-artifex/vite-plugin-rax`](../vite-plugin-rax/README.md#runic-artifex-inspect)
 development client, and click an element: an overview shows its framework
 component, the ViewModel members it binds with their current values and C#
 members, the commands it calls with their C# handlers, its recent Bridge
 calls with their timing, the texts its ViewModel sent as text references, and
 the messages of generated `m.*()` calls it shows with their `.ramf2` lines, each
-with an "open in editor" link. Message keys need Runic Translations' Vite plugin
+with an "open in editor" link. Message keys need Translations' Vite plugin
 0.12, which marks message text only while select mode is on; `configureTranslatedText`
 follows its text-change channel, so the page renders again with and without the
 markers. **Edit** next to a message edits its MF2 source in every locale and
@@ -1880,7 +1880,7 @@ works in every engine, and production builds contain none of it.
 
 ## Translated text
 
-Text that a ViewModel produces as a Runic Translations text reference, such as a
+Text that a ViewModel produces as a Translations text reference, such as a
 status line (a `TextReference` member) or a validation error's `text`, shows in
 the window's language (`translation-text/1`). Connect the page's Translations
 runtime once; the window's locale, which the application sets with
@@ -2002,7 +2002,7 @@ member that leaves the list returns to the rules above. `engine` still reports
 the media queries, which an override cannot change in a frame
 (`prefers-contrast`, `forced-colors` and `prefers-reduced-motion` cannot be set
 from outside it). Such a page therefore styles from the appearance rather than
-from media queries. Runic sets nothing on the page's root, so map it there
+from media queries. Runic Artifex sets nothing on the page's root, so map it there
 yourself, once at the start and on each change (`onAppearance` calls its
 listener only on a change):
 
@@ -2069,7 +2069,7 @@ const stop = onBridgeConnection(state => {
 | `lost` | No connection for `lostAfter` milliseconds (default 5000; `0` makes a drop `lost` at once), or none since the page loaded. Not terminal: it becomes `connected` when the host comes back. |
 | `closed` | The application closed this window ([Presented states and window close](#presented-states-and-window-close); a .NET host of 0.15 or later). The connection drop that follows keeps it `closed`, not `reconnecting` or `lost`; a new connection reports `connected` again. Added in 0.15: an exhaustive `switch` or `Record<BridgeConnectionState, …>` needs the new case. |
 
-Runic Desktop and CS-WebUI report a dropped WebSocket within about 250 ms, for
+Desktop and CS-WebUI report a dropped WebSocket within about 250 ms, for
 example when the host process ends or is killed. Neither sends a heartbeat, so a
 connection that silently stops passing data (a remote CS-WebUI browser behind a
 broken network path) is seen only when the transport notices it. While the page
@@ -2084,16 +2084,16 @@ framework packages wrap it for components: `useBridgeConnection` in
 `@runic-artifex/vite-plugin-rax` shows the page's state on its DevTools dock from
 page load.
 
-## Runic instances
+## Runic Artifex instances
 
-The runtime of a page belongs to a Runic instance. A page that does nothing about
+The runtime of a page belongs to a Runic Artifex instance. A page that does nothing about
 instances uses the **page instance**: its Bridge is `window.__raxBridge`, which the
 .NET host's script installs, and everything works as in earlier releases.
 
 `createRaxInstance({ bridge })` creates another instance on a Bridge you give it.
 Two instances share nothing: not the connection, Views, connection state,
 diagnostics, translated text and window locale, appearance, fields or kept clients.
-This is the base for running several Runic guests, or a guest inside a host page, in
+This is the base for running several Runic Artifex guests, or a guest inside a host page, in
 one document.
 
 ```ts
@@ -2116,7 +2116,7 @@ starts keeps the instance. Code after an `await` inside `fn` does not, so call
 `@runic-artifex/svelte`, and `CurrentRaxInstance` in `@runic-artifex/views-effect`.
 The page's history (`installNavigationPath`, `installBackNavigation`) and its
 uncaught errors (`installErrorReporting`) stay with the page instance. See
-[Runic instances](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/README.md#rax-instances).
+[Runic Artifex instances](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/README.md#rax-instances).
 
 ### Components (experimental)
 
@@ -2169,9 +2169,9 @@ when the host shows a guest as a component.
 
 ## Hosted regions (experimental)
 
-A host application can show another Runic application's Window, a **guest**, in a
+A host application can show another Runic Artifex application's Window, a **guest**, in a
 region of its own page instead of in a window of its own
-([regions](../../../specs/desktop/host-protocol.md#regions-region1) of the Runic host
+([regions](../../../specs/desktop/host-protocol.md#regions-region1) of the Runic Artifex host
 protocol). The page marks the region with `<rax-hosted-region>`, from
 `@runic-artifex/views/experimental`; the host's .NET policy decides what shows in it
 (`RaxHostedWindowDecision.Embed`, experimental family `RAXDESK103`):
@@ -2235,7 +2235,7 @@ entries, which define the element themselves.
   instead of a frame, in the page's own document: the page's CSS custom properties
   reach it, and Tab moves through it as through the page. The page's
   Content-Security-Policy must allow the guest's origin in `script-src` and
-  `connect-src` (`http://127.0.0.1:*` and `ws://127.0.0.1:*` in a Runic window);
+  `connect-src` (`http://127.0.0.1:*` and `ws://127.0.0.1:*` in a Runic Artifex window);
   without it the element shows its fallback as `unsupported`. The guest's code runs
   in the page's realm: embed components only of applications you trust as your own
   page.
@@ -2246,7 +2246,7 @@ entries, which define the element themselves.
   region's boundary follows it: the frame's backdrop and scrollbars, and a
   component's form controls. Whether the guest page's `prefers-color-scheme`
   follows it depends on the engine and is best effort until it is recorded for
-  every engine Runic supports. The guest's page reads its scheme from
+  every engine Runic Artifex supports. The guest's page reads its scheme from
   [`appearance()`](#appearance) either way. A component lives in the host page's
   document, so its media queries are the host page's: style a component from
   `appearance()`, never from `prefers-color-scheme`.

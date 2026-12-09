@@ -1,4 +1,4 @@
-// The two ReactiveUI distributions get one Runic adapter API each (vrx-09, nrxr-03): the System.Reactive flavor
+// The two ReactiveUI distributions get one Runic Artifex adapter API each (vrx-09, nrxr-03): the System.Reactive flavor
 // of each adapter package declares the same public API as the default flavor, apart from its namespace and the
 // ReactiveUI types that differ between the distributions.
 import { test, expect } from 'bun:test';
@@ -43,7 +43,7 @@ test('the flavor mapping changes only flavor spellings', () => {
   expect(toDefaultFlavor('RunicArtifex.Navigation.NavigationArrival')).toBe('RunicArtifex.Navigation.NavigationArrival');
 });
 
-// I-004: the generated code's ReactiveUI flavor is inferred from the Runic ReactiveUI adapter the project compiles
+// I-004: the generated code's ReactiveUI flavor is inferred from the Runic Artifex ReactiveUI adapter the project compiles
 // against, not set. The removed RunicApplicationFrontendReactiveUiFlavor property is reported as RAXBRIDGE017.
 // Without an adapter the generator gets "none" and reports ReactiveUI members as RAXBRIDGE025.
 test('the ReactiveUI flavor is inferred from the referenced adapter', () => {

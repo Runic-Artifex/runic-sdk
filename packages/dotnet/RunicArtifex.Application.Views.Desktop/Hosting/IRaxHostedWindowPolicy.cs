@@ -6,7 +6,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// A host's rules for what a guest application may do with the windows the host shows for it (the Runic host protocol,
+/// A host's rules for what a guest application may do with the windows the host shows for it (the Runic Artifex host protocol,
 /// <c>rax-host/1</c>): which windows open, with which native options, which presentation requests apply, which menus
 /// and dialogs the guest shows, and which window services it uses.
 /// </summary>
@@ -146,7 +146,7 @@ public interface IRaxHostedWindowPolicy
 }
 
 /// <summary>
-/// The limits of a guest's menu, dialog, presentation and window service requests (the Runic host protocol,
+/// The limits of a guest's menu, dialog, presentation and window service requests (the Runic Artifex host protocol,
 /// <c>rax-host/1</c>), which keep a guest from flooding the host's user interface (<see cref="IRaxHostedWindowPolicy.Limits"/>).
 /// </summary>
 /// <remarks>Experimental; see <c>docs/experimental.md</c>.</remarks>
@@ -158,7 +158,7 @@ public sealed record RaxHostedLimits
 
     /// <summary>
     /// How many menu requests (<c>set-menu-bar</c>, <c>update-menu-items</c>, <c>show-context-menu</c>) one window may
-    /// make per second, after a burst of as many; 20 by default. A request over the rate is turned away, which Runic's
+    /// make per second, after a burst of as many; 20 by default. A request over the rate is turned away, which Runic Artifex's
     /// guest answers by sending its latest menus again a little later.
     /// </summary>
     /// <exception cref="ArgumentOutOfRangeException">The value is less than 1.</exception>
@@ -885,7 +885,7 @@ public sealed class RaxHostedWindowDecision
     /// </para>
     /// <para>
     /// A host page with a <c>Content-Security-Policy</c> must allow the guest's origin for its scripts and its
-    /// connection. Runic serves an embedded host's components from <c>127.0.0.1</c> on a port that changes with each
+    /// connection. Runic Artifex serves an embedded host's components from <c>127.0.0.1</c> on a port that changes with each
     /// run, so such a policy names <c>http://127.0.0.1:*</c> in <c>script-src</c> and <c>ws://127.0.0.1:*</c> in
     /// <c>connect-src</c>. The component also has every permission of the host page.
     /// </para>
@@ -942,7 +942,7 @@ public sealed class RaxHostedWindowDecision
     public static RaxHostedWindowDecision Refuse(string? message = null) => new(false, null, message);
 }
 
-/// <summary>The kind of a guest's presentation request (the Runic host protocol's presentation requests).</summary>
+/// <summary>The kind of a guest's presentation request (the Runic Artifex host protocol's presentation requests).</summary>
 /// <remarks>
 /// Open: a later release can add kinds for later protocol requests; a policy treats a kind it does not know as it sees
 /// fit. Experimental; see <c>docs/experimental.md</c>.

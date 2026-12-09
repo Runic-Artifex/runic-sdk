@@ -6,7 +6,7 @@ namespace RunicArtifex.Platform;
 /// <summary>An entry of a menu: a <see cref="DesktopMenuItem"/>, a <see cref="DesktopMenuSeparator"/> or a submenu.</summary>
 /// <remarks>
 /// <para>
-/// One model serves the Runic Desktop menu bar (<c>DesktopHostOptions.MenuBar</c>), context menus
+/// One model serves the Runic Artifex Desktop menu bar (<c>DesktopHostOptions.MenuBar</c>), context menus
 /// (<see cref="IWindowPlatformServices.ShowContextMenuAsync"/>) and status icon menus
 /// (<see cref="DesktopStatusIconState.Menu"/>).
 /// </para>
@@ -38,7 +38,7 @@ public sealed record DesktopMenu(string Title, ImmutableArray<DesktopMenuEntry> 
 
     /// <summary>Gets the menu's access key, a letter or digit of the title's language, or <see langword="null"/> for none.</summary>
     /// <remarks>
-    /// Windows and Linux underline it in the title and open the menu with Alt and the key; Runic places the marker, so
+    /// Windows and Linux underline it in the title and open the menu with Alt and the key; Runic Artifex places the marker, so
     /// the title stays literal text. When the title does not contain the key, it is shown after the title, as in
     /// <c>Fichier (F)</c>. macOS and status icon menus ignore it.
     /// </remarks>
@@ -52,7 +52,7 @@ public sealed record DesktopMenu(string Title, ImmutableArray<DesktopMenuEntry> 
 /// </param>
 /// <param name="CommandId">
 /// The command the item runs: an application-owned routing key, never a command line. It has 1 to 64 ASCII letters,
-/// digits, dots, underscores or hyphens; ids starting with <c>rax.</c> are reserved for Runic's standard commands, of
+/// digits, dots, underscores or hyphens; ids starting with <c>rax.</c> are reserved for Runic Artifex's standard commands, of
 /// which a menu bar item may name <see cref="OpenDevToolsCommandId"/>.
 /// </param>
 /// <remarks>
@@ -68,7 +68,7 @@ public sealed record DesktopMenuItem(string Title, string CommandId) : DesktopMe
     /// with the reserved <c>rax.</c> prefix that a menu bar item may name.
     /// </summary>
     /// <remarks>
-    /// Runic Desktop runs it itself, before the window's and the application's command targets: it opens WebView2's
+    /// Desktop runs it itself, before the window's and the application's command targets: it opens WebView2's
     /// DevTools window on Windows and WebKit's Web Inspector on Linux (GTK 3 and GTK 4). The item is disabled outside
     /// Development, in a window whose developer tools are off (<c>DesktopWebContentPolicy.DevTools</c>), on macOS
     /// (WKWebView opens its Web Inspector only from Safari), in an installed browser, on CS-WebUI and in a custom window
@@ -97,7 +97,7 @@ public sealed record DesktopMenuItem(string Title, string CommandId) : DesktopMe
     /// <summary>Gets the text passed to the item's command, or <see langword="null"/> for none: at most 1024 characters, without NUL.</summary>
     /// <remarks>
     /// The command target receives the item and reads it with <see cref="CommandId"/>, so one command can serve several
-    /// items, such as a recent file or a zoom level per item. Runic Windows pass it to the ViewModel command's
+    /// items, such as a recent file or a zoom level per item. Runic Artifex Windows pass it to the ViewModel command's
     /// <c>CanExecute</c> and <c>Execute</c>. Like the command id it is an application-owned value: never a command line
     /// or a path the application has not checked.
     /// </remarks>
@@ -105,7 +105,7 @@ public sealed record DesktopMenuItem(string Title, string CommandId) : DesktopMe
 
     /// <summary>Gets the item's access key, a letter or digit of the title's language, or <see langword="null"/> for none.</summary>
     /// <remarks>
-    /// Windows and Linux underline it in the title and choose the item with the key while its menu is open; Runic places
+    /// Windows and Linux underline it in the title and choose the item with the key while its menu is open; Runic Artifex places
     /// the marker, so the title stays literal text. When the title does not contain the key, it is shown after the
     /// title, as in <c>Enregistrer (S)</c>. macOS and status icon menus ignore it.
     /// </remarks>
@@ -116,7 +116,7 @@ public sealed record DesktopMenuItem(string Title, string CommandId) : DesktopMe
     /// The group name follows the command id rule. A radio item needs a non-null <see cref="IsChecked"/>; the items of a
     /// group are those of one menu level with the same name, and at most one of them is checked
     /// (<c>menu-radio-checked</c> otherwise). Windows and Linux show a radio mark; macOS shows the check mark, as AppKit
-    /// has no radio look. Runic shows the state as declared: choosing an item runs its command, which updates the
+    /// has no radio look. Runic Artifex shows the state as declared: choosing an item runs its command, which updates the
     /// state and declares the menu again.
     /// </remarks>
     public string? RadioGroup { get; init; }

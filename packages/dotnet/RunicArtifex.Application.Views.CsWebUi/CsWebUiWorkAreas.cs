@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace RunicArtifex.Application.Views.CsWebUi;
 
 // sdk#1149: the work areas of the monitors that exist now, in the units of WebUiWindow.TryGetPlacement, so a saved
-// placement is kept on one of them (CsWebUiPlacement.Fit, Runic Desktop's rule). Windows: each monitor's
+// placement is kept on one of them (CsWebUiPlacement.Fit, Runic Artifex Desktop's rule). Windows: each monitor's
 // rcWork in screen coordinates, read on any thread. Linux: GDK's monitor work areas on GTK's main loop, in GTK's logical
 // pixels; Wayland reports each monitor's full area. Nothing elsewhere, or before GTK has a display.
 internal static unsafe partial class CsWebUiWorkAreas

@@ -40,7 +40,7 @@ internal sealed partial class Gtk3MessageBoxes(INativeWindowOwner owner, bool un
                 SetString(dialog, "text", messageBox.Message);
                 if (messageBox.Detail is { } detail) SetString(dialog, "secondary-text", detail);
                 if (messageBox.Title is { } title) SetTitle(dialog, title);
-                // The window's direction, such as a right-to-left Runic Desktop window, also for the dialog.
+                // The window's direction, such as a right-to-left Runic Artifex Desktop window, also for the dialog.
                 if (parent != 0) SetDirection(dialog, GetDirection(parent));
                 foreach (var button in ordered)
                 {

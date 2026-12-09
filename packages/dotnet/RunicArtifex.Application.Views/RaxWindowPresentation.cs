@@ -28,7 +28,7 @@ namespace RunicArtifex.Application.Views;
 /// <remarks>
 /// <para>
 /// <see cref="RaxWindowServiceCollectionExtensions.AddRaxWindowService"/> registers it per scope, next to
-/// <see cref="IRaxWindowContext"/>. It works on every host without naming one: Runic Desktop's embedded windows
+/// <see cref="IRaxWindowContext"/>. It works on every host without naming one: Runic Artifex Desktop's embedded windows
 /// (WebView2, WKWebView, WebKitGTK with GTK 3 or GTK 4), a WPF window through
 /// <c>WpfPlatformServices.ForWindowPresentation</c>, and CS-WebUI as far as it can. <see cref="Features"/> says what
 /// the host can do; a request it cannot do returns <see cref="PlatformResult{T}.Unavailable"/> with
@@ -71,7 +71,7 @@ public interface IRaxWindowPresentation : INotifyPropertyChanged
     bool IsVisible { get; }
 
     /// <summary>
-    /// Gets the light or dark appearance the Window shows now, as Runic set it: its own scheme, the application's, or
+    /// Gets the light or dark appearance the Window shows now, as Runic Artifex set it: its own scheme, the application's, or
     /// the last one set for every Window that shares it (<see cref="RaxWindowPresentationFeatures.PerWindowColorScheme"/>);
     /// <see cref="DesktopColorScheme.NoPreference"/> when it follows the system.
     /// </summary>
@@ -143,7 +143,7 @@ public interface IRaxWindowPresentation : INotifyPropertyChanged
     /// profile share its scheme, so the call changes all of them and <see cref="ColorScheme"/> of each reports it.
     /// </para>
     /// <para>
-    /// On Runic Desktop, <c>DesktopHost.SetColorSchemeAsync</c> switches the whole application; on such a shared scheme
+    /// On Desktop, <c>DesktopHost.SetColorSchemeAsync</c> switches the whole application; on such a shared scheme
     /// it wins over the Windows' own, whatever order they were set in.
     /// </para>
     /// </remarks>
@@ -248,7 +248,7 @@ public interface IRaxWindowPresentation : INotifyPropertyChanged
     /// <remarks>
     /// <para>
     /// Save it when the Window closes and pass it to <see cref="SetPlacementAsync"/> to put the Window back where it was.
-    /// On Runic Desktop it is the window's <c>DesktopWindowState.Placement</c>, converted with
+    /// On Desktop it is the window's <c>DesktopWindowState.Placement</c>, converted with
     /// <c>ToRaxPlacement()</c> of RunicArtifex.Application.Views.Desktop, so a placement saved by either reads in the other.
     /// </para>
     /// <para>
@@ -273,7 +273,7 @@ public interface IRaxWindowPresentation : INotifyPropertyChanged
     /// <remarks>
     /// <para>
     /// The panel's page is a second connection of the Window and binds to the same ViewModel tree, for example to a
-    /// <c>SidePanel</c> property of the root ViewModel; its address and history are its own. Runic Desktop's own
+    /// <c>SidePanel</c> property of the root ViewModel; its address and history are its own. Desktop's own
     /// windows open one on Windows (WebView2), macOS (WKWebView) and Linux (WebKitGTK, on GTK 3 and GTK 4); every other
     /// presentation refuses with <see cref="RaxSidePanelRefusal.Unsupported"/>: an installed browser, a serve-only
     /// application, a custom window host, WPF, CS-WebUI and a hosted application's Window or region.
@@ -386,7 +386,7 @@ public enum RaxWindowPresentationFeatures
 /// host where it was; save it per host rather than convert it:
 /// </para>
 /// <list type="bullet">
-/// <item><description>On Runic Desktop, those of <c>DesktopWindowPlacement</c> as <c>DesktopWindowState.Placement</c>
+/// <item><description>On Desktop, those of <c>DesktopWindowPlacement</c> as <c>DesktopWindowState.Placement</c>
 /// reports it: on Windows <see cref="X"/> and <see cref="Y"/> are physical pixels of the virtual screen and
 /// <see cref="Width"/> and <see cref="Height"/> device-independent pixels of the outer frame; on macOS points, the
 /// top-left corner of the frame and the content size; on Linux logical pixels, the frame's corner and the content size,

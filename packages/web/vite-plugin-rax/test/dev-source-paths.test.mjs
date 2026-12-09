@@ -91,7 +91,7 @@ test("the development server sends module maps with absolute sources, for TS, TS
     // A second request (Vite's cached transform result) keeps the absolute sources.
     const again = inlineSourceMap(await fetch(`${base}/src/main.ts`).then((response) => response.text()));
     assert.ok(again.sources.includes(`${sourceRoot}/src/main.ts`));
-    // Runic Inspect maps a stack frame through such a map to the original file, as with Vite's relative sources.
+    // Runic Artifex Inspect maps a stack frame through such a map to the original file, as with Vite's relative sources.
     const fetchText = (url) => fetch(url).then((response) => response.text());
     const location = await resolveFrame({ url: `${base}/src/pages/greet.ts`, line: 2, column: 3 }, sourceRoot, fetchText);
     assert.equal(location.file, `${sourceRoot}/src/pages/greet.ts`);

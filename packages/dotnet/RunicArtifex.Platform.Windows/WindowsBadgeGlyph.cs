@@ -1,6 +1,6 @@
 namespace RunicArtifex.Platform.Windows;
 
-// The overlay icon of a taskbar badge, drawn by Runic: white digits on a red circle for one digit, on a red rounded
+// The overlay icon of a taskbar badge, drawn by Runic Artifex: white digits on a red circle for one digit, on a red rounded
 // rectangle for two or "99+", and a smaller red circle for a dot. The digits come from a 3×5 pixel font scaled by whole pixels, so
 // they stay sharp at every size; the shapes are antialiased. Portable: nothing here calls native code.
 internal static class WindowsBadgeGlyph

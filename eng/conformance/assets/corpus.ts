@@ -1,4 +1,4 @@
-// The Runic Assets archive vectors (specs/assets/vectors) as a list of cases: one per vector case, in file and case
+// The Runic Artifex Assets archive vectors (specs/assets/vectors) as a list of cases: one per vector case, in file and case
 // order. A case's set is its file's id, such as `assets.crafted`, and every case has the role `reader`.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";

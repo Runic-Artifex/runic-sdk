@@ -1,6 +1,6 @@
 # `@runic-artifex/vite-plugin-rax`
 
-Vite 8 integration for Runic Desktop bootstrap, development diagnostics, and
+Vite 8 integration for Runic Artifex Desktop bootstrap, development diagnostics, and
 optional Vite DevTools. The .NET Views build owns generated TypeScript clients;
 this plugin does not generate application contracts.
 
@@ -14,9 +14,9 @@ export default defineConfig({ plugins: [rax({ desktop: true })] });
 `desktop: true` inserts the Desktop bootstrap script and sets a relocatable
 production base. `desktop` stays opt-in: Views pages and CS-WebUI do not need
 it. For a CS-WebUI frontend, use `rax({ devtools: false })` or
-omit the plugin entirely. A Runic Views frontend needs neither: its page loads
+omit the plugin entirely. A Runic Artifex Views frontend needs neither: its page loads
 `rax-views.js`, the Views client that every host provides, so `rax()` with
-`base: "./"` builds one page for Runic Desktop and CS-WebUI. The Views build
+`base: "./"` builds one page for Desktop and CS-WebUI. The Views build
 passes the host it builds for as `RAX_APPLICATION_HOST` for a configuration
 that still differs per host. The optional
 `@vitejs/devtools` peer enables the Runic panel of the Vite DevTools dock (in
@@ -275,7 +275,7 @@ it.
   `{ "file", "line", "column" }` in a file of an entry (`column` defaults to 1;
   a .NET stack frame's line) or in a frontend file Vite serves to the page
   (`server.fs.allow`, without `server.fs.deny`; an absolute, normalized path,
-  such as a component that [Runic Inspect](#runic-inspect) links to), opens that
+  such as a component that [Runic Artifex Inspect](#runic-artifex-inspect) links to), opens that
   location with [launch-editor](https://github.com/vitejs/launch-editor), the
   package behind Vite's own editor launcher (`LAUNCH_EDITOR`, else a running
   editor such as VS Code or a JetBrains IDE like Rider, else
@@ -290,7 +290,7 @@ it.
   });
   ```
 
-- **What it refuses.** Vite's `/__open-in-editor` opens any path; the Runic
+- **What it refuses.** Vite's `/__open-in-editor` opens any path; the Runic Artifex
   action opens only a file the map lists or a frontend file Vite serves (with
   `server.fs.strict: false`, any file, as Vite then serves any), at a positive
   line and column, and only while the file exists, so a page cannot open
@@ -301,7 +301,7 @@ it.
   address), else 403; an id or file the map does not list, an entry
   without a location, and a file that no longer exists answer 404. The map
   itself answers only same-origin requests from this machine too, unless
-  other machines are allowed ([Runic Inspect from another machine](#runic-inspect-from-another-machine));
+  other machines are allowed ([Inspect from another machine](#runic-artifex-inspect-from-another-machine));
   the open action stays loopback-only, as it launches the editor on this
   machine.
 - **Only development servers.** Both endpoints exist only on the development
@@ -323,9 +323,9 @@ can call an action, which takes the place of the endpoint's origin checks.
 With `sourceMap: false` it opens nothing. It does not open frontend files:
 the dock links only what the map lists.
 
-## Runic Inspect
+## Runic Artifex Inspect
 
-**Runic Inspect** is a select mode of the development client: press
+**Inspect** is a select mode of the development client: press
 **Alt+Shift+X** in the page (or call `toggle()`, below), hover an element to
 outline it, and click it to see how it is connected. The selecting click
 reaches no handler of the page: while the mode is on, a transparent layer of
@@ -366,12 +366,12 @@ them. **Esc** or Alt+Shift+X turns it off. The overview shows:
 C# locations and frontend files open in your editor through
 [`/__rax/open`](#source-map-and-open-in-editor): a C# location by its source
 map id, a frontend file by its path, which the endpoint opens only when Vite
-serves that file to the page. Runic Inspect does not use Vite's
+serves that file to the page. Inspect does not use Vite's
 `/__open-in-editor`, which opens any path for any page.
 
 **Under `dotnet rax dev`** the window's document is the .NET host's page,
 which loads Vite's modules from Vite's origin, so a relative URL such as
-`/__rax/sources` names the host. Runic Inspect therefore asks the Vite server
+`/__rax/sources` names the host. Inspect therefore asks the Vite server
 over the development client's HMR connection instead of HTTP: a
 `rax:request` event (`{ id, kind }` with `kind` `sources`, `handlers` with a
 `file`, `message` with a `target` `{ catalog, key }`, or `open` with a
@@ -390,7 +390,7 @@ endpoints, which also serve tools such as `curl`.
 
 **Before the first click.** The development server reads the element's
 component file and finds which of its event handlers reach which client call:
-directly (`client.save()`, `client.command("save")`), through Runic's helpers
+directly (`client.save()`, `client.command("save")`), through Runic Artifex's helpers
 (`useCommand`, `useOperation`, `injectCommand`, `injectOperation`), or through
 other declarations of the same file (a function, a variable, a destructured
 `run`, a class method, `this.x`). The overview lists the calls that are
@@ -466,7 +466,7 @@ while select mode is on: call `toggle(true)` and let the page render once
 before `describe`. With `chrome-devtools-mcp` or Playwright, evaluate it in
 the page.
 
-Runic Inspect is plain DOM in a shadow root, so it works in every engine
+Inspect is plain DOM in a shadow root, so it works in every engine
 `dotnet rax dev` runs: an installed browser, WebView2, WKWebView and
 WebKitGTK. It is part of the development client, which a build replaces with
 an empty module: `vite build` output is byte-identical with and without it.
@@ -479,7 +479,7 @@ handlers and the commands before the first click there as well.
 ### Messages of `m.*()` calls
 
 A generated message function returns a plain string, so nothing in the page
-says which message a text came from. Runic Inspect asks Runic Translations to
+says which message a text came from. Inspect asks Runic Artifex Translations to
 mark it, **only while select mode is on**:
 
 - Turning select mode on calls `markers.set(true)` on the Translations
@@ -512,8 +512,8 @@ earlier plugin, the overview has no messages and its notes say why.
 
 ### Edit a translation on the page
 
-Select a text in Runic Inspect and press **Edit** next to its message. The
-panel below the overview reads the message from Runic Translations' in-page
+Select a text in Inspect and press **Edit** next to its message. The
+panel below the overview reads the message from Translations' in-page
 editing API (`GET /__rax-translations/message`) and shows:
 
 - a **locale** list, base locale first, starting with the locale the page
@@ -529,7 +529,7 @@ editing API (`GET /__rax-translations/message`) and shows:
   and document messages are edited as their whole source.
 
 **Save** (or Ctrl+Enter, ⌘+Enter) posts the text with the hash of the file it
-was read from. Runic Translations compiles it with the rest of the catalog and
+was read from. Translations compiles it with the rest of the catalog and
 writes it with the Translations Editor's source-preserving writer: only that
 entry changes, and the file keeps its comments, formatting and order. The dev
 server then updates the page **in place**, as for a save in an editor: no
@@ -558,13 +558,13 @@ project mode (the `project` option), with `inPageEditing` on, which is the
 default under `vite dev`. Without it, the overview lists messages without
 **Edit**.
 
-### Runic Inspect from another machine
+### Runic Artifex Inspect from another machine
 
 The development server can serve a page to another machine: a laptop on the
 same [Tailscale](https://tailscale.com/kb/1015/100.x-addresses) network, or
 the browser of a laptop that shows a page of a dev server an agent runs on a
 local server. Start Vite on a reachable address (`server.host`, `vite --host`)
-and name the machines that may use Runic Inspect's data there:
+and name the machines that may use Inspect's data there:
 
 ```sh
 RAX_DEV_ALLOW="100.64.0.0/10, fd7a:115c:a1e0::/48" vite dev --host
@@ -581,9 +581,9 @@ and a network's own resolver answers instead, it can point the name at another
 machine. Prefer addresses and networks, such as Tailscale's `100.64.0.0/10`. The environment variable
 takes the same entries separated by commas or spaces and adds to the option.
 An invalid entry stops the dev server with its name, and a non-empty list is
-logged at start. `RAX_DEV_ALLOW` is one setting for both plugins: Runic
+logged at start. `RAX_DEV_ALLOW` is one setting for both plugins: Runic Artifex
 Translations' in-page editing API reads it too (its `inPageEditing: { allow }`
-adds to it; Translations 0.13 removed the former `RAX_TRANSLATIONS_EDIT_ALLOW`), so
+adds to it; Translations 0.13 removed the former `RUNIC_TRANSLATIONS_EDIT_ALLOW`), so <!-- rax-rename: keep -->
 the same variable lets that machine read the source map and handler analysis
 and edit translations.
 
@@ -591,9 +591,9 @@ and edit translations.
 | --- | --- | --- | --- |
 | `/__rax/sources`, `/__rax/handlers` | yes | yes | 403 |
 | `/__rax/state`, `/__rax/diagnostics` | yes | yes | 403 |
-| Runic's HMR events: the state the server sends, the views, calls, diagnostics and spans the page sends | yes | yes | not sent, ignored |
-| Runic Inspect's requests over HMR (source map, handlers, messages) | yes | yes | 403 |
-| `/__rax-translations/message` (Runic Translations) | yes | yes | 403 |
+| Runic Artifex's HMR events: the state the server sends, the views, calls, diagnostics and spans the page sends | yes | yes | not sent, ignored |
+| Inspect's requests over HMR (source map, handlers, messages) | yes | yes | 403 |
+| `/__rax-translations/message` (Translations) | yes | yes | 403 |
 | `/__rax/open`, open over HMR | your account only | 403 | 403 |
 
 `/__rax/open` launches an editor **on the development machine**, so it stays
@@ -612,13 +612,13 @@ setting that allows it.
   itself (`Sec-Fetch-Site`, `Origin`), so another site cannot read the data or
   write a translation. Pages of other `localhost` origins (another dev server,
   Storybook, a notebook) are not kept out entirely: Vite's default CORS lets
-  them load `/@vite/client` with its HMR token, and over HMR they get Runic
+  them load `/@vite/client` with its HMR token, and over HMR they get Runic Artifex
   Inspect's reads and its open action. Writes to translations are not on the HMR
   channel. Do not run untrusted local web apps beside the dev server.
 - **Host check.** Vite's host check (`server.allowedHosts`) runs first and
   refuses DNS-rebinding hosts; allow the host names your other machines use
   there (IP addresses are allowed by default). With `allowedHosts: true`, Vite
-  answers any name, so Runic's endpoints and HMR events then check `Host`
+  answers any name, so Runic Artifex's endpoints and HMR events then check `Host`
   themselves: they answer IP addresses, `localhost` (and names below it) and the
   host names of `allow`/`RAX_DEV_ALLOW`, and refuse other names. The dev
   server logs this at start. `raxDevSessionProxy()` sees no server
@@ -626,7 +626,7 @@ setting that allows it.
   `allowedHosts` a list of names.
 - **Other users of this machine.** Loopback admits every account on the
   machine, and a program, unlike a browser, sends any `Origin` it likes. Vite
-  itself serves the frontend sources to them, and Runic's reads are no
+  itself serves the frontend sources to them, and Runic Artifex's reads are no
   different. On Linux, the open action (`/__rax/open` and over HMR) checks
   that the client's socket belongs to the account that runs the dev server
   (`/proc/net/tcp`), so another account cannot launch your editor. macOS and
@@ -639,7 +639,7 @@ setting that allows it.
   (View states and the Bridge call timeline), and change the catalog's
   translation sources.
 - **Development only.** Nothing of it is in `vite build` or `vite preview`
-  output: the build is byte-identical with and without Runic Inspect, the
+  output: the build is byte-identical with and without Inspect, the
   editor and the allow list.
 
 ## Component build target (experimental)
@@ -698,7 +698,7 @@ then builds every environment, as `vite build --app` does, and after them the
   a shadow root have no effect in Chromium: use the host page's fonts.
 - **Addresses.** Chunks, assets and the CSS's `url()` references resolve against
   the module's own URL, so they load from the guest's origin, absolutely, in the
-  host page's document. Runic Desktop serves the guest's `_rax_component/` with
+  host page's document. Desktop serves the guest's `_rax_component/` with
   CORS for exactly the origin of the host page that embeds it, and refuses it to
   every other origin. This requires base `./`, which
   `component` sets when the configuration has none.
@@ -783,14 +783,14 @@ The entries keep the development state in the `ng serve` process and answer:
       at Notes.Editor.Save() in /src/Notes/Editor.cs:line 12
   ```
 
-For [Runic Inspect](#runic-inspect), the entries also answer
+For [Inspect](#runic-artifex-inspect), the entries also answer
 `/__rax/sources` (the development source map, found as `rax()` finds it,
 relative to the `ng serve` working directory), `/__rax/open` (a C# location,
 opened through the Angular development server's `/__open-in-editor`) and
 `/__rax/handlers` (the handler analysis of a component and its
 `templateUrl`), each for pages of this machine only, unless `allow` or
 `RAX_DEV_ALLOW` admits other machines to `/__rax/sources` and
-`/__rax/handlers` ([Runic Inspect from another machine](#runic-inspect-from-another-machine)).
+`/__rax/handlers` ([Inspect from another machine](#runic-artifex-inspect-from-another-machine)).
 
 `raxDevSessionProxy({ maxTimelineEntries, printFailures, sourceMap, inspect, allow })`
 takes the same timeline limit as `rax()`, `printFailures: false` to keep the
@@ -809,7 +809,7 @@ only a `POST` with `Content-Type: application/json` and an `Origin` of the
 server itself (a cross-site page would need a CORS preflight, which it never
 grants), rejects a `Sec-Fetch-Site` other than `same-origin` and a body over
 64 KiB, and sanitizes every entry like any other timeline entry. If the first
-report gets no `204` answer, the page has no Runic development server, and the
+report gets no `204` answer, the page has no Runic Artifex development server, and the
 client stops and removes its listeners. Without Vite's HMR context the client
 installs the `stale-input` warning only after that first answer.
 
@@ -834,8 +834,8 @@ The `rax-app` template's SvelteKit and Angular frontends are set up this way.
 
 The native host serves `webui.js` and its client script (`rax-desktop.js` or
 `rax-views.js`) from the root of the web content, outside the Vite build. The
-plugin also recognizes `rax-cswebui.js` and `rax-desktop-views.js`, the
-host-named copies that Runic 0.23 no longer copies to the web root; a page that
+plugin also recognizes `runic-cswebui.js` and `runic-desktop-views.js`, the <!-- rax-rename: keep -->
+host-named copies that Runic Artifex 0.23 no longer copies to the web root; a page that
 still loads one of them gets no Bridge, so load `rax-views.js`. The plugin leaves those classic script tags
 unbundled, so `vite build` prints no "can't be bundled without
 type="module"" warning, and points them at the web root from every page: a
@@ -865,7 +865,7 @@ raxPlugin?.api.reportDiagnostic({ source: "my-plugin", kind: "event", label: "Ca
 ```
 
 `source` is a short lowercase name; `views`, `assets` and `translations` are
-reserved for the Runic packages of those names. `kind` is one of `command`,
+reserved for the Runic Artifex packages of those names. `kind` is one of `command`,
 `receipt`, `event`, `operation`, `connection` and `error` (a closed set); only an
 `error` entry keeps its `failure`. The plugin bounds and redacts every entry.
 

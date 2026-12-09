@@ -1,6 +1,6 @@
 # Train compatibility gate
 
-Runic Command Line (rax-cli-sdk), Runic Translations (rax-translations-sdk) and Runic SDK release as one train
+Runic Artifex Command Line (command-line), Runic Artifex Translations (translations) and Runic Artifex SDK release as one train
 (D060, D043.7: Command Line, then Translations, then SDK). This gate restores, builds and runs real consumers of one
 combination of the three repositories' packages with warnings as errors, before any of them is published (D061.11 to
 D061.20). The audit that designed it and the incompatibilities it names (I1 to I7) are in
@@ -21,7 +21,7 @@ Each repository gets one input:
 | Input | Packages |
 | --- | --- |
 | `published` | The newest version on nuget.org (of `RunicArtifex.CommandLine`, `RunicArtifex.Translations`, `RunicArtifex.Application.Views`) |
-| `published:<version>` | That version on nuget.org. A package on its own prerelease line joins with its newest prerelease of that release (`RunicArtifex.Application.Views.CsWebUi` 0.17.1-preview.1 for 0.17.1). |
+| `published:<version>` | That version on nuget.org. A package on its own prerelease line joins with its newest prerelease of that release (`RunicArtifex.Application.Views.CsWebUi` 0.25.1-preview.1 for 0.25.1). |
 | `run@<commit>` | The package artifact of the newest successful `ci.yml` run on `main` at or after that commit (a full SHA); for Command Line and Translations a full run (below) |
 | `run:<ci run id>` | The package artifact of that successful `ci.yml` run |
 | `run` | The package artifact of the newest successful `ci.yml` run on `main`, whatever commit it built. Only for the nightly N-main row and custom runs: the rows T, P-tr and P-sdk refuse it. |
@@ -52,7 +52,7 @@ under a busy merge queue no push run finishes for hours (I6). `run@<commit>` (`s
      release commit run every job and upload the `ci-full-run` marker artifact (their `CONTRIBUTING.md`, "CI triggers
      and macOS jobs"). `fullRunVerdict()` takes a run with the marker, or one whose jobs all succeeded with none
      skipped (every run from before the marker), and passes over the rest as `not a full run`. During a train the
-     frozen release commit's push run is full, and so is every nightly. rax-sdk's own runs are not checked.
+     frozen release commit's push run is full, and so is every nightly. sdk's own runs are not checked.
 3. Without one, fail with an error that names X and every run considered and why it was passed over (`not a
    success`, `behind`/`diverged`, no artifact, `not a full run`, a queue run of a commit not on `main`, another
    version). Usually X has not merged yet, or its queue run failed; once it merges its queue run is there. Otherwise
@@ -62,7 +62,7 @@ under a busy merge queue no push run finishes for hours (I6). `run@<commit>` (`s
    App of E1) have no `actions: write` on the upstream repositories.
 
 `run` (the N-main row) takes the newest such run with an artifact, a queue run of a commit on `main` included, and
-`run:<id>` also accepts a merge queue run, which is what rax-sdk's publish passes when the release's queue run is
+`run:<id>` also accepts a merge queue run, which is what sdk's publish passes when the release's queue run is
 the run it found (`eng/release/ci-run.mjs`).
 
 A descendant is accepted, not only X's own run, because the train needs *a* green run that includes X, and before
@@ -73,8 +73,8 @@ Publish uses the stricter rule of its own commit: `eng/release/ci-run.mjs` (and 
 `eng/release/ci-artifact.mjs find-ci`) take only a successful `main` run **of the commit being published**
 (`head_sha`, unfiltered listing), because those are the bytes it publishes.
 
-The artifacts are `command-line-packages` (rax-cli-sdk), `rax-translations-packages` (rax-translations-sdk)
-and `rax-sdk-<run id>` (rax-sdk). The gate downloads them through the REST API with `GH_TOKEN`, records each
+The artifacts are `command-line-packages` (command-line), `rax-translations-packages` (translations)
+and `rax-sdk-<run id>` (sdk). The gate downloads them through the REST API with `GH_TOKEN`, records each
 file's SHA-256 and gives each repository with a `run:` input its own local feed. The package set of a published
 version is every package of the `runic-artifex` nuget.org account that has that release.
 
@@ -84,20 +84,20 @@ NuGet HTTP cache, `DOTNET_CLI_HOME` (so also its own tool resolver cache) and np
 packages to sources: `RunicArtifex.CommandLine*` to the Command Line feed, `RunicArtifex.Translations*` and
 `RunicArtifex.Translations.Tool` to the Translations feed, every other `RunicArtifex.*` and `RunicArtifex.Tool` to the SDK feed, and
 everything else to nuget.org. A repository whose input is `published` maps to nuget.org. A candidate can therefore
-never be replaced by a nuget.org package with the same id and version. rax-sdk's npm candidates are served by
+never be replaced by a nuget.org package with the same id and version. sdk's npm candidates are served by
 `tests/templates/template-npm-registry.mjs`, and the template's `package-lock.json` is bound to their integrities as
-in rax-sdk's template tests. Translations' npm packages have no `@runic-artifex` peers and no consumer here.
+in sdk's template tests. Translations' npm packages have no `@runic-artifex` peers and no consumer here.
 
 ## Train feed
 
-Before the first publish of a train, rax-sdk's `main` builds and tests against the Command Line and Translations
+Before the first publish of a train, sdk's `main` builds and tests against the Command Line and Translations
 releases of that train, which are not on nuget.org yet (COMPATIBILITY.md 3.4). `Directory.Packages.props` names them
 (`RunicArtifex.CommandLine`, `RunicArtifex.Translations`); the template's pins and `.config/dotnet-tools.json` follow.
 
 - **`eng/ci/train-feed.mjs prepare`** (the `plan` job of `ci.yml`; `setup-sdk` with `train-feed: prepare` in
   `nix.yml` and `dependency-audit.yml`) checks nuget.org for each of the two versions. A version that nuget.org lacks
   names the upstream commit of the train candidate on its `PackageVersion`, after `Version`:
-  `<PackageVersion Include="RunicArtifex.Translations" Version="0.14.0" TrainCommit="<full SHA>" />` (only the anchor
+  `<PackageVersion Include="RunicArtifex.Translations" Version="0.18.0" TrainCommit="<full SHA>" />` (only the anchor
   package needs it). The feed downloads the package artifact of the newest successful `ci.yml` run on that
   repository's `main` **at or after that commit** with exactly that version ("Run selection by commit";
   `--cli run@<commit>|run:<id>`, `--translations run@<commit>|run:<id>` override it), with `GITHUB_TOKEN` as the
@@ -129,7 +129,7 @@ releases of that train, which are not on nuget.org yet (COMPATIBILITY.md 3.4). `
   (`tests/fixtures/nix/completions/App`) stays on the published Command Line, because Nix fetches by lock-file hash
   from nuget.org; `nix/examples.nix` leaves out `RunicArtifex.Application.Views.Translations`' lock file for the same reason.
 
-**Once Command Line and Translations are published** (D043.7 steps 2 and 3), before rax-sdk's publish:
+**Once Command Line and Translations are published** (D043.7 steps 2 and 3), before sdk's publish:
 
 1. Delete the candidates from the NuGet cache (above), unset `RAX_TRAIN_FEED`, drop the `TrainCommit`
    attributes, and run `bun run lock:nuget`: the
@@ -144,10 +144,10 @@ releases of that train, which are not on nuget.org yet (COMPATIBILITY.md 3.4). `
 **`eng/ci/train-feed.mjs exit`** computes steps 1 and 2. Every `PackageVersion` with a `TrainCommit` leaves the
 feed, all at once:
 
-- It reads `train-feed.json` of the newest successful rax-sdk `main` run at or after the commit that last changed
+- It reads `train-feed.json` of the newest successful sdk `main` run at or after the commit that last changed
   `Directory.Packages.props` whose feed serves each of those versions ("Run selection by commit").
 - It waits up to `--wait` minutes (default 70) until nuget.org's flat container lists every NuGet package that feed
-  served and npm has every npm package (the rule of rax-sdk's own `indexed` job). A release that is still missing
+  served and npm has every npm package (the rule of sdk's own `indexed` job). A release that is still missing
   fails it with the missing packages: the exit never leaves part of the feed.
 - It fails when npm serves other bytes (SHA-256) than the feed's candidate: the template locks then need rebinding,
   which is agent work.
@@ -194,7 +194,7 @@ gh workflow run train-feed-exit.yml -R Runic-Artifex/sdk --ref main -f dry-run=f
   up to 60 minutes until the pull request's macOS jobs (`eng/ci/plan.mjs --files`) fit under the cap of 5
   (`eng/ci/runner-wait.py --cap-only`; D077.26(1)). A dry run only reports the cap.
 - **`open`** (environment `train`, which admits `main` only; skipped while the repository variable
-  `TRAIN_HANDOFF` is `off`) mints the train App's token for rax-sdk, read-only on a dry run, and runs only `git`,
+  `TRAIN_HANDOFF` is `off`) mints the train App's token for sdk, read-only on a dry run, and runs only `git`,
   `gh` and `jq`. It checks out `base-sha` and fails if `main` moved since (real runs). It applies the patch and checks
   the same allowlist again. Then it commits as `runic-artifex-train[bot]` and pushes `train-bot/feed-exit` with
   `--force-with-lease`, the token passed through a one-shot credential helper. Last, it opens the pull request, or
@@ -217,7 +217,7 @@ The rehearsals read the `train-feed` artifacts of those runs, which expire on 20
 
 ## Scenarios
 
-All consumers build with `TreatWarningsAsErrors` and NuGet audit on, outside the repository (no rax-sdk
+All consumers build with `TreatWarningsAsErrors` and NuGet audit on, outside the repository (no sdk
 `Directory.Build.props`, central package management or `global.json` applies).
 
 | Id | Consumer | Checks |
@@ -247,14 +247,14 @@ Command Line 0.12.0 a package without `text-keys.json` fails S2.
 
 | Row | Command Line | Translations | SDK | When | Blocks |
 | --- | --- | --- | --- | --- | --- |
-| T | `run:<id>` | `run@<commit>` | `run@<gate SHA>` | rax-cli-sdk's publish of the train | yes |
-| P-tr | `published:<train>` | `run:<id>` | `run@<gate SHA>` | rax-translations-sdk's publish | yes |
-| P-sdk | `published:<train>` | `published:<train>` | `run:<id>` | rax-sdk's publish | yes |
+| T | `run:<id>` | `run@<commit>` | `run@<gate SHA>` | Command Line's publish of the train | yes |
+| P-tr | `published:<train>` | `run:<id>` | `run@<gate SHA>` | Translations' publish | yes |
+| P-sdk | `published:<train>` | `published:<train>` | `run:<id>` | sdk's publish | yes |
 | N-pub | `published` | `published` | `published` | nightly, and pull requests that change the gate | the pull request only |
 | N-main | `run` | `run` | `run` | nightly, and pull requests that change the gate | no (informational) |
 
 The `<id>` is the CI run whose packages the publish workflow is about to publish. The other repositories' inputs
-name a commit: for rax-sdk the gate's own pinned SHA (`gate-ref`, the commit the train candidate merged as or a
+name a commit: for sdk the gate's own pinned SHA (`gate-ref`, the commit the train candidate merged as or a
 later `main` commit), for Translations in row T its train commit. The rows T, P-tr and P-sdk refuse a bare `run`.
 
 ```sh
@@ -273,7 +273,7 @@ The gate writes `train-result.json`, `summary.md` (also the job summary) and one
 workflow uploads them as `train-result-<run id>-<row>`. `train-result.json` records the row, the gate's commit and
 run, every input with its resolved version, CI run (id, URL, commit, artifact id) and each package's id, version
 and SHA-256, the status of each scenario with its failures and notes, the expected failures that applied and the
-verdict, and `trainCandidate`: the movement check ("Choreography", step 5) with the rax-sdk run, whether it had
+verdict, and `trainCandidate`: the movement check ("Choreography", step 5) with the sdk run, whether it had
 a train feed, and what it checked or refused. The exit code is 0 when no required scenario has an unexpected failure, 1 when one has, and 3 when a CI
 artifact was refused.
 
@@ -303,7 +303,7 @@ workflow already prefers when it exists (`train-result.json` records which one w
 ## Publish workflows
 
 A publish workflow calls the gate as a reusable workflow and makes its publishing job need it; a dry run runs it
-too. `eng/release/README.md` describes rax-sdk's.
+too. `eng/release/README.md` describes sdk's.
 
 ```yaml
   train:
@@ -311,7 +311,7 @@ too. `eng/release/README.md` describes rax-sdk's.
     permissions:
       contents: read
       actions: read
-    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@<rax-sdk commit SHA> # main
+    uses: Runic-Artifex/sdk/.github/workflows/train-compat.yml@<sdk commit SHA> # main
     with:
       row: P-tr
       cli: published:0.12.0
@@ -324,14 +324,14 @@ too. `eng/release/README.md` describes rax-sdk's.
 
 Follow-up per repository:
 
-- **rax-cli-sdk** (`publish-preview.yml`): a `train` job as above with `row: T`,
+- **command-line** (`publish-preview.yml`): a `train` job as above with `row: T`,
   `cli: run:<the CI run id the preflight job found>`, `translations: run@<Translations commit of the train>`,
-  `sdk: run@<the gate SHA>`; the publishing job needs it. Pin the reusable workflow to a rax-sdk SHA. The dry run
+  `sdk: run@<the gate SHA>`; the publishing job needs it. Pin the reusable workflow to an sdk SHA. The dry run
   runs it too. Its pin (6584dc375) predates `run@`; moving the pin past this change needs the two inputs changed.
-- **rax-translations-sdk** (`publish-preview.yml`): the same with `row: P-tr`,
+- **translations** (`publish-preview.yml`): the same with `row: P-tr`,
   `cli: published:<RaxCommandLineVersion from eng/Versions.props>`, `translations: run:<its CI run id>`,
   `sdk: run@<the gate SHA>`.
-- **rax-sdk** (`publish-preview.yml`): a `train` job with `row: P-sdk`,
+- **sdk** (`publish-preview.yml`): a `train` job with `row: P-sdk`,
   `cli: published:<RunicArtifex.CommandLine>`, `translations: published:<RunicArtifex.Translations>` (the versions in
   `Directory.Packages.props`, which the preflight job reads with `trainVersions()` from `eng/ci/train-feed.mjs`) and
   `sdk: run:<the CI run id preflight found>`. It calls `./.github/workflows/train-compat.yml`, so the gate runs from
@@ -343,38 +343,38 @@ Follow-up per repository:
 
 The version rules (COMPATIBILITY.md 3.6) decide it, not the size of the change:
 
-- **R1 lockstep.** Each Translations minor supports exactly one Command Line minor, and rax-sdk's
+- **R1 lockstep.** Each Translations minor supports exactly one Command Line minor, and sdk's
   `RunicArtifex.Application.Views.Translations` follows each Translations minor (its range is `[x.y.0, x.(y+1).0-0.0)`).
-- **R5 literal pins.** rax-sdk's template pins `RunicArtifex.Translations`, `.Build`, the `RunicArtifex.Translations.Tool`
+- **R5 literal pins.** sdk's template pins `RunicArtifex.Translations`, `.Build`, the `RunicArtifex.Translations.Tool`
   tool and the Translations Vite plugin's npm version literally, and the gate checks them against the release under
   test (S5, S6).
 
 So:
 
-| Upstream release | rax-sdk must pin it before it publishes? | Path |
+| Upstream release | sdk must pin it before it publishes? | Path |
 | --- | --- | --- |
-| A **patch** of Translations or Command Line (`x.y.z`, z > 0) | No: the gate binds it ("Patch releases" below) | Publish on its own; rax-sdk adopts it afterwards |
-| A Command Line **minor** | Yes: R1 needs a Translations minor that covers it in the same train | A train (Command Line, then Translations, then rax-sdk) |
+| A **patch** of Translations or Command Line (`x.y.z`, z > 0) | No: the gate binds it ("Patch releases" below) | Publish on its own; sdk adopts it afterwards |
+| A Command Line **minor** | Yes: R1 needs a Translations minor that covers it in the same train | A train (Command Line, then Translations, then sdk) |
 | A Translations **minor** | Yes: R1 (Views.Translations' range names the previous minor) and R5 (the template pins it) | A train ("A Translations-then-SDK train") |
 | A **breaking** change across repositories | Yes, as for its minor | A train, made smaller by D069.3's one-minor transition |
 
 **A train is unavoidable for every Command Line or Translations minor** while R1 and R5 hold, whether or not it
-breaks anything: P-tr and T run against rax-sdk `main`, and `main` still names the previous minor. Translations
+breaks anything: P-tr and T run against sdk `main`, and `main` still names the previous minor. Translations
 0.14.0 was planned as a standalone release and became a 13-hour train on exactly this (PLAN-0.22). D069.3's
 transitions (the upstream adds the new name and keeps the old one `[Obsolete]` for one minor) still help: they keep
-the train's rax-sdk candidate to a version and lock change instead of code adaptations, and they let rax-sdk
+the train's sdk candidate to a version and lock change instead of code adaptations, and they let sdk
 move off the old names in an ordinary pull request afterwards. They do not remove the train.
 
-**A patch needs no train** (D077.23): it publishes like any release, P-tr (or T) passes against rax-sdk `main`
-through the patch path, and rax-sdk adopts it in an ordinary pull request.
+**A patch needs no train** (D077.23): it publishes like any release, P-tr (or T) passes against sdk `main`
+through the patch path, and sdk adopts it in an ordinary pull request.
 
 ### Patch releases
 
-For an upstream patch, a Translations or Command Line release `x.y.z` with z > 0, the gate does not require rax-sdk
+For an upstream patch, a Translations or Command Line release `x.y.z` with z > 0, the gate does not require sdk
 `main` to pin the candidate first (D077.23, which amends R5 for patches; `eng/train/patch.mjs`):
 
 - **Translations.** When the packed template pins an earlier patch of the candidate's line (the 0.15.1 case:
-  rax-sdk `main` pins 0.15.0, the candidate is 0.15.1), the gate binds the candidate into each template application
+  sdk `main` pins 0.15.0, the candidate is 0.15.1), the gate binds the candidate into each template application
   it generates (S3, S4, S5), in its own scratch directory: the `RunicArtifex.Translations` and `.Build` pins of the project,
   `RunicArtifex.Translations.Tool` in `.config/dotnet-tools.json`, and the Translations npm packages in the frontend's
   `package.json` and `package-lock.json`, with the candidate archive's integrity (or npm's, for a published patch),
@@ -383,18 +383,18 @@ For an upstream patch, a Translations or Command Line release `x.y.z` with z > 0
 - **Command Line.** The template pins no Command Line version; the tools bundle `RunicArtifex.CommandLine` privately. S6
   accepts a bundled earlier patch of the candidate's line and notes it. S1, S3 and S7 build against the candidate.
 - **Not bound:** a minor (R5 holds; a train), a pin on another line or later than the candidate, a prerelease, and
-  row P-sdk: rax-sdk's own publish needs its template to pin what its `Directory.Packages.props` builds against.
+  row P-sdk: sdk's own publish needs its template to pin what its `Directory.Packages.props` builds against.
 - The result (`train-result.json`, `patchBinding`) and the summary say what was bound.
 
-After the patch publishes, rax-sdk adopts it in an ordinary pull request (`Directory.Packages.props`, lock files,
+After the patch publishes, sdk adopts it in an ordinary pull request (`Directory.Packages.props`, lock files,
 template pins and locks), whose CI and the next P-sdk check R5 as before. A security patch is adopted promptly, with a
-rax-sdk patch release when the template pins the affected version exactly; other patches are adopted by the next
+sdk patch release when the template pins the affected version exactly; other patches are adopted by the next
 regular release (D077.23).
 
 ### A Translations-then-SDK train
 
-The loop to break (I4): rax-sdk builds against the Translations candidate through the train feed; Translations'
-publish needs a green rax-sdk run that used it; and every Translations commit packs a different candidate. The
+The loop to break (I4): sdk builds against the Translations candidate through the train feed; Translations'
+publish needs a green sdk run that used it; and every Translations commit packs a different candidate. The
 steps are in order; the coordinator owns them.
 
 1. **Freeze Translations `main`** when its release pull request (version, notes) is ready to merge. From that merge
@@ -402,15 +402,15 @@ steps are in order; the coordinator owns them.
    changes. While archives are not reproducible (H1), every commit changes the candidate's bytes; afterwards a
    commit that leaves the packages alone passes step 5, but the freeze stays the rule.
 2. **Pin the gate in the release pull request, not after it.** The release pull request also moves
-   `publish-preview.yml`'s `train-compat.yml@<SHA>`, its `gate-ref` and `sdk: run@<SHA>` to one rax-sdk commit
-   that has the gate the release needs (normally rax-sdk `main`). A separate pin pull request after the release
-   moves Translations `main` and with it the candidate (0.20, 0.21 needed two). If rax-sdk's train candidate has
-   not merged yet, pin to the commit it will descend from (rax-sdk `main` now): `run@` takes the newest green
+   `publish-preview.yml`'s `train-compat.yml@<SHA>`, its `gate-ref` and `sdk: run@<SHA>` to one sdk commit
+   that has the gate the release needs (normally sdk `main`). A separate pin pull request after the release
+   moves Translations `main` and with it the candidate (0.20, 0.21 needed two). If sdk's train candidate has
+   not merged yet, pin to the commit it will descend from (sdk `main` now): `run@` takes the newest green
    `main` run at or after it, which will be the train candidate's merge queue run once it merged.
-3. **rax-sdk's train candidate** (one pull request): `Directory.Packages.props` names the Translations version
+3. **sdk's train candidate** (one pull request): `Directory.Packages.props` names the Translations version
    with `TrainCommit=` the frozen Translations `main` commit from step 1; the adaptations to the break; the lock
    files written with the feed. Its CI uses the train feed and uploads the `train-feed` artifact. Merge it.
-4. **A green rax-sdk `main` run that includes it: its merge queue run** (D077.22). The candidate changes a
+4. **A green sdk `main` run that includes it: its merge queue run** (D077.22). The candidate changes a
    `TrainCommit`, so its queue entry runs every job on every Windows and macOS leg and is never reused from its pull request run
    ([eng/ci/README.md](../ci/README.md), "Merge queue"). When the queue merges it, that run is the green `main` run;
    nothing waits for a push run, and the queue need not stop. Only when no queue run of it passed (an admin merge)
@@ -419,20 +419,20 @@ steps are in order; the coordinator owns them.
 5. **Translations dry run, then publish** (`publish-preview.yml` on the frozen commit; the dry run first). Its P-tr
    gate resolves `sdk: run@<gate SHA>` to that green run (the candidate's queue run, or a later one that includes
    it), and before building anything **checks that Translations
-   `main` did not move**: the rax-sdk run's `train-feed.json` names the Translations run and commit its feed
+   `main` did not move**: the sdk run's `train-feed.json` names the Translations run and commit its feed
    served; the gate's Translations input (the CI run of the commit being published) must be that commit, or, when
    `main` moved, every package the feed served must be byte-identical in the candidate (same SHA-256; with H1's
    reproducible archives a commit that changed no package input passes). Otherwise the gate fails at once with
-   "main moved since rax-sdk's train candidate used it" and names both runs: publish the commit the candidate
-   used, or move `TrainCommit` and rebuild rax-sdk's candidate. A rax-sdk run without a train feed (no train)
+   "main moved since sdk's train candidate used it" and names both runs: publish the commit the candidate
+   used, or move `TrainCommit` and rebuild sdk's candidate. An sdk run without a train feed (no train)
    skips the check.
 6. **Feed exit** right after the publish, as soon as nuget.org and npm serve the packages ("Train feed", "Once
    Command Line and Translations are published"): drop `TrainCommit`, delete the cached candidates, rewrite the lock
    files against nuget.org (`eng/ci/train-feed.mjs exit`, then `bun run lock:nuget` and `exit-report`). Until it
-   merges every rax-sdk pull request still builds on the feed.
-7. **Unfreeze Translations `main`** after its publish. Its gate pin stays valid; move it to rax-sdk `main` with
+   merges every sdk pull request still builds on the feed.
+7. **Unfreeze Translations `main`** after its publish. Its gate pin stays valid; move it to sdk `main` with
    the next Translations change that needs a newer gate.
-8. rax-sdk publishes from the feed exit's commit or later (row P-sdk, `published:` Translations).
+8. sdk publishes from the feed exit's commit or later (row P-sdk, `published:` Translations).
 
 A Command Line train adds the same steps before Translations (row T: `translations: run@<Translations commit>`,
 `sdk: run@<gate SHA>`), and the movement check covers Command Line's input the same way.

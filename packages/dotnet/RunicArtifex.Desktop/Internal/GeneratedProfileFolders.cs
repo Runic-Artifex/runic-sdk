@@ -5,7 +5,7 @@ using System.Security.Principal;
 
 namespace RunicArtifex.Desktop.Internal;
 
-// The browser profiles Runic generates when the application names none (DesktopWindowOptions.ProfilePath): the user data
+// The browser profiles Runic Artifex generates when the application names none (DesktopWindowOptions.ProfilePath): the user data
 // folder of one window's WebView2 or launched browser (rax-desktop-<browser>-*, such as rax-desktop-webview-*) and
 // the WebView2 folder of a rax-host/1 session (rax-desktop-hosted-*, EphemeralDataStores). Each is a new directory
 // in the temporary folder that holds the profile's cookies, storage and cache, deleted when its window or session ends.
@@ -14,7 +14,7 @@ namespace RunicArtifex.Desktop.Internal;
 //   is created with an explicit protected ACL instead: this user and SYSTEM, with full control of the folder and what
 //   it contains, owned by this user, nothing inherited. A directory of that name that existed before is not used. The
 //   upload folder (RunicArtifex.Application.Views BridgeUploadFolder) is created the same way.
-// - The marker file names the folder as one Runic generated, so the sweep never deletes a folder the application named.
+// - The marker file names the folder as one Runic Artifex generated, so the sweep never deletes a folder the application named.
 //   The run holds it open without sharing (HeldFiles) until it deletes the folder (Release), so another run can tell a
 //   folder in use from one a crash left, whatever browser uses it and also while none runs (sdk#1490).
 // - The sweep: at the first generated profile of the process, every marked rax-desktop-* directory of the temporary

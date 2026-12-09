@@ -3,7 +3,7 @@ using static RunicArtifex.Spelling.Tests.Check;
 
 namespace RunicArtifex.Spelling.Tests;
 
-// The system's Hunspell folders and the shared Runic folders on each operating system, with fake folders and
+// The system's Hunspell folders and the shared Runic Artifex folders on each operating system, with fake folders and
 // environment variables.
 public sealed class SystemFolderTests
 {

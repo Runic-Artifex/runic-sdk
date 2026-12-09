@@ -26,7 +26,7 @@ public sealed class MacOsDragOperationTests
         Assert.Equal(DesktopDragEffects.Move, MacOsDragOperations.FromOperation(MacOsDragOperations.Generic));
         Assert.Equal(DesktopDragEffects.Move, MacOsDragOperations.FromOperation(MacOsDragOperations.Move));
         Assert.Equal(DesktopDragEffects.Copy | DesktopDragEffects.Link, MacOsDragOperations.FromOperation(3));
-        // NSDragOperationPrivate and Delete are no effect of a Runic drag.
+        // NSDragOperationPrivate and Delete are no effect of a Runic Artifex drag.
         Assert.Equal(DesktopDragEffects.None, MacOsDragOperations.FromOperation(8 | 32));
     }
 

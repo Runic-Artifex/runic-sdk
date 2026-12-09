@@ -114,7 +114,7 @@ internal sealed class SecretPortalTests
         Check(diagnostics.Any(d => d.Code == "secret-file-invalid") && diagnostics.All(d => !(d.Message + d.Remediation).Contains(Service)), "diagnosed without names");
     }
 
-    // libsecret's own client against a file Runic wrote, and the reverse: secret-tool with libsecret's file backend and
+    // libsecret's own client against a file Runic Artifex wrote, and the reverse: secret-tool with libsecret's file backend and
     // a test password, which never touches a keyring daemon (CI installs libsecret-tools).
     [Test, Explicit, Category("SecretService"), DisplayName("secret portal: secret-tool's file backend reads what Runic wrote, and Runic reads what secret-tool wrote")]
     public async Task SecretToolFileBackendAsync()
@@ -134,8 +134,8 @@ internal sealed class SecretPortalTests
             $"secret-tool sees the label and schema: {search}");
         SecretTool(secretTool, scratch.Keyring, password, "from-secret-tool", "store", "--label=x", "service", Service, "account", "tool");
         Check(await store.GetAsync(Service, "tool"), r => r is PlatformResult<string?>.Success { Value: "from-secret-tool" }, "Runic reads secret-tool's item");
-        // secret-tool stores without the schema attribute, so libsecret adds a second item next to Runic's (its replace
-        // matches the whole attribute set); a read returns the newer one, and Runic's next write replaces both.
+        // secret-tool stores without the schema attribute, so libsecret adds a second item next to Runic Artifex's (its replace
+        // matches the whole attribute set); a read returns the newer one, and Runic Artifex's next write replaces both.
         SecretTool(secretTool, scratch.Keyring, password, "newer-from-tool", "store", "--label=x", "service", Service, "account", Account);
         Check(await store.GetAsync(Service, Account), r => r is PlatformResult<string?>.Success { Value: "newer-from-tool" }, "the newer item is read");
         Check(await store.SetAsync(Service, Account, "rax-again"), r => r is PlatformResult<PlatformUnit>.Success

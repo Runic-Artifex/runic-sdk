@@ -1,4 +1,4 @@
-// Checks the Runic Assets archive vectors (specs/assets/vectors):
+// Checks the Runic Artifex Assets archive vectors (specs/assets/vectors):
 // - crafted.json and packer.json are what generate.mjs writes;
 // - every vector file against vector.schema.json, with unique case ids;
 // - the manifest of every valid archive against specs/assets/manifest.schema.json, and that the schema rejects the

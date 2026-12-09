@@ -15,13 +15,13 @@ internal sealed class ReactiveUICodegenConvention : MvvmCodegenConvention
     private const string FlavorOption = "--reactiveui-flavor";
 
     /// <summary>
-    /// The flavour of the Runic ReactiveUI adapter the project references, which the build passes. A command's type
+    /// The flavour of the Runic Artifex ReactiveUI adapter the project references, which the build passes. A command's type
     /// does not reveal it: both distributions share ReactiveUI.Core's IReactiveCommand. Interactions take theirs from
     /// their own interface (ReactiveUI.Binding or ReactiveUI.Binding.Reactive).
     /// </summary>
     internal ReactiveUiFlavor Flavor { get; private set; } = ReactiveUiFlavor.Default;
 
-    // "none": the build found no Runic ReactiveUI adapter, so a ReactiveUI member has no helpers to call.
+    // "none": the build found no Runic Artifex ReactiveUI adapter, so a ReactiveUI member has no helpers to call.
     private bool _noAdapter;
 
     // The build named the adapter's flavor, so an interaction of the other flavor is a mix. A direct

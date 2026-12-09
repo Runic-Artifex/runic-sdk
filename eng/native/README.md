@@ -14,7 +14,7 @@ WebKit window lifetimes expose steady native allocation growth even after the
 GTK windows, WebKit contexts, and WebView children have been finalized.
 
 The patch releases the sender's message reference after sending. Accessibility
-remains enabled. It does not change Runic's managed lifetime logic, disable
+remains enabled. It does not change Runic Artifex's managed lifetime logic, disable
 compositing or accessibility, or force garbage collection/allocator trimming.
 
 Upstream source:

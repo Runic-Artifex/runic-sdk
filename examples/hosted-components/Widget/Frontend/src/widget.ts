@@ -1,7 +1,7 @@
 import { connectWidget } from "./generated/widget";
 
 // The widget's view, for its own page (main.ts) and its component (component.ts). It connects the Window's ViewModel in
-// the Runic instance that is current when it is called: the page's, or in a component the element's own.
+// the Runic Artifex instance that is current when it is called: the page's, or in a component the element's own.
 export async function renderWidget(container: HTMLElement, signal?: AbortSignal): Promise<string> {
   const widget = await connectWidget({ signal });
   signal?.addEventListener("abort", () => widget.dispose(), { once: true });

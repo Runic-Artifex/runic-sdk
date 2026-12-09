@@ -11,14 +11,14 @@ public sealed class SpellingDictionariesOptions
     public IReadOnlyList<string>? ApplicationDirectories { get; init; }
 
     /// <summary>The directory downloaded dictionaries are installed in and read from. <see langword="null"/>, the default:
-    /// the directory all Runic applications of the user share (<see cref="SpellingDictionaries.SharedDownloadDirectory"/>).</summary>
+    /// the directory all Runic Artifex applications of the user share (<see cref="SpellingDictionaries.SharedDownloadDirectory"/>).</summary>
     public string? DownloadDirectory { get; init; }
 
     /// <summary>Whether the computer's Hunspell dictionaries are used. Default <see langword="true"/>.</summary>
     public bool UseSystemDictionaries { get; init; } = true;
 
     /// <summary>The user's languages, most preferred first, as BCP 47 tags or POSIX locales (<c>de_CH.UTF-8</c>): they
-    /// choose the region of a language asked for without one, such as <c>en_GB</c> for <c>en</c>. Runic applications pass
+    /// choose the region of a language asked for without one, such as <c>en_GB</c> for <c>en</c>. Runic Artifex applications pass
     /// <c>RunicArtifex.Platform.DesktopLanguages.Preferred</c>. <see langword="null"/>, the default: the current UI culture.</summary>
     public IReadOnlyList<string>? UserLanguages { get; init; }
 

@@ -5,7 +5,7 @@
 // the window (the push's `override`), whose value then wins.
 //
 // The page runtime keeps only the raw push (appearance-push.ts); this module reads it when a page asks, so a page that
-// never reads the appearance does not bundle it. The state belongs to one Runic instance and is shared by every copy of
+// never reads the appearance does not bundle it. The state belongs to one Runic Artifex instance and is shared by every copy of
 // this package on the page, like the connection state.
 import { appearancePushChannel, type AppearancePushChannel } from "./appearance-push.js";
 import { reportBridgeError } from "./transport.js";
@@ -279,7 +279,7 @@ export const unknownAppearance: Appearance = Object.freeze({
 
 /**
  * The appearance of the current instance (the page's, outside `RaxInstance.run`) now: the colour scheme, contrast and reduced motion of the page's engine combined with the
- * desktop's appearance that a Runic host pushes (`appearance/1`, `RaxDesktopHost` in .NET), which also carries the
+ * desktop's appearance that a Runic Artifex host pushes (`appearance/1`, `RaxDesktopHost` in .NET), which also carries the
  * text scale, the accent colour and the forced-colours palette; `engine` and `host` report each source alone. The same
  * frozen object until something changes. Under server rendering every member is `null`.
  */

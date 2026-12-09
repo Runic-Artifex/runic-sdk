@@ -5,8 +5,8 @@
        restore of <rid>; its targets take the library from here and keep it out of the output. -->
   <PropertyGroup>
     <PackageId>RunicArtifex.Desktop.NativeServer.Static.$(_RaxNativeServerRuntime)</PackageId>
-    <Title>Runic Desktop native server, static library for $(_RaxNativeServerRuntime)</Title>
-    <Description>The static library of the native Runic Desktop server for NativeAOT on $(_RaxNativeServerRuntime). Referenced by RunicArtifex.Desktop.NativeServer; do not reference it directly.</Description>
+    <Title>Runic Artifex Desktop native server, static library for $(_RaxNativeServerRuntime)</Title>
+    <Description>The static library of the native Runic Artifex Desktop server for NativeAOT on $(_RaxNativeServerRuntime). Referenced by RunicArtifex.Desktop.NativeServer; do not reference it directly.</Description>
     <PackageTags>runic-artifex;desktop;rust;axum;nativeaot</PackageTags>
     <IncludeBuildOutput>false</IncludeBuildOutput>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>

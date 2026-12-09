@@ -15,7 +15,7 @@ export const NUGET_OWNER = 'runic-artifex';
 export const CI_WORKFLOW = 'ci.yml';
 const CI_EVENTS = ['push', 'schedule', 'workflow_dispatch'];
 // A merge queue entry's ci.yml run: the queue moves main to exactly the commit it tested, so a passed run of a commit
-// on main counts as that commit's main run (D077.22; eng/ci/README.md, "Merge queue"). Only rax-sdk has a queue.
+// on main counts as that commit's main run (D077.22; eng/ci/README.md, "Merge queue"). Only sdk has a queue.
 export const QUEUE_EVENT = 'merge_group';
 const QUEUE_BRANCH = 'gh-readonly-queue/main/';
 
@@ -83,7 +83,7 @@ export async function downloadNupkg(id, version, directory, options = {}) {
 }
 
 // The version of a package that belongs to a release: the release itself, or the newest prerelease of it for a
-// package that ships on its own prerelease line (RunicArtifex.Application.Views.CsWebUi 0.17.1-preview.1).
+// package that ships on its own prerelease line (RunicArtifex.Application.Views.CsWebUi 0.25.1-preview.1).
 export function versionForRelease(versions, release) {
   if (versions.some(version => version.toLowerCase() === release.toLowerCase())) return versions.find(v => v.toLowerCase() === release.toLowerCase());
   const base = releaseOf(release);
@@ -128,7 +128,7 @@ async function runArtifact(repo, run, options) {
 // every run that runs every job uploads the ci-full-run marker artifact (their CONTRIBUTING.md, "CI triggers and
 // macOS jobs"). A train input of those repositories (`fullRun` in nuget.mjs) takes only a full run. A run without the
 // marker counts as full when every one of its jobs succeeded and none was skipped: the runs from before the marker
-// existed all ran every job, and a run that skipped its macOS jobs is never taken. rax-sdk's own runs are not
+// existed all ran every job, and a run that skipped its macOS jobs is never taken. sdk's own runs are not
 // checked; its plan and the merge queue decide their coverage (D077.22).
 export const FULL_RUN_ARTIFACT = 'ci-full-run';
 export async function fullRunVerdict(repo, run, options = {}) {
@@ -323,7 +323,7 @@ export async function resolveRun(repo, spec, directory, options) {
   };
 }
 
-// The train-feed.json of a rax-sdk CI run that built against the train feed (eng/ci/train-feed.mjs), or null for a
+// The train-feed.json of an sdk CI run that built against the train feed (eng/ci/train-feed.mjs), or null for a
 // run without the `train-feed` artifact.
 export const TRAIN_FEED_ARTIFACT = 'train-feed';
 export async function runTrainFeed(repo, runId, directory, options = {}) {
@@ -342,8 +342,8 @@ export async function runTrainFeed(repo, runId, directory, options = {}) {
   return JSON.parse(entry.read().toString('utf8'));
 }
 
-// H5 (the lessons' C4): an upstream candidate of this gate run must be the one rax-sdk's train candidate built
-// against. `feed` is the train-feed.json of the rax-sdk run; `sources` the resolved inputs. For each upstream with
+// H5 (the lessons' C4): an upstream candidate of this gate run must be the one sdk's train candidate built
+// against. `feed` is the train-feed.json of the sdk run; `sources` the resolved inputs. For each upstream with
 // a CI-run input whose version the feed also serves, the commits must match, or, if the upstream's main moved
 // (I4), every package the feed served must be byte-identical in the candidate (reproducible archives, H1: a commit
 // that changed no package input). Returns `{ checked, problems }`, one text each.
@@ -353,7 +353,7 @@ export function upstreamMovement(feed, sources) {
     const source = sources[key];
     if (!source?.run || source.version !== upstream.version) continue;
     const from = upstream.run?.headSha, to = source.run.headSha;
-    const where = `${source.repository} ${upstream.version}: rax-sdk's train candidate built against run ${upstream.run?.id} (${from})`;
+    const where = `${source.repository} ${upstream.version}: sdk's train candidate built against run ${upstream.run?.id} (${from})`;
     if (from === to) { checked.push(`${where}, the same commit as this candidate`); continue; }
     const have = new Map([...source.packages.map(item => [`nuget:${item.id}@${item.version}`.toLowerCase(), item.sha256]),
       ...source.npm.map(item => [`npm:${item.name}@${item.version}`, item.sha256])]);
@@ -366,9 +366,9 @@ export function upstreamMovement(feed, sources) {
       checked.push(`${where}; this candidate is ${to}, but every package is byte-identical`);
       continue;
     }
-    problems.push(`${source.repository} main moved since rax-sdk's train candidate used it: the feed served run ${upstream.run?.id} on ${from}, ` +
+    problems.push(`${source.repository} main moved since sdk's train candidate used it: the feed served run ${upstream.run?.id} on ${from}, ` +
       `this candidate is run ${source.run.id} on ${to}, and ${[...differ, ...extra].slice(0, 5).join(', ') || 'no package'}${differ.length + extra.length > 5 ? ', ...' : ''} ` +
-      'differ. Publish the commit the train candidate used, or rebuild rax-sdk\'s candidate on this one (eng/train/README.md, "Choreography").');
+      'differ. Publish the commit the train candidate used, or rebuild sdk\'s candidate on this one (eng/train/README.md, "Choreography").');
   }
   return { checked, problems };
 }

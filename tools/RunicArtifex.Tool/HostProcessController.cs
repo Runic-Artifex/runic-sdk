@@ -331,7 +331,7 @@ internal sealed class HostProcessController : IAsyncDisposable
         readEnvironment ??= Environment.GetEnvironmentVariable;
         var variables = new Dictionary<string, string?>(StringComparer.Ordinal)
         {
-            // Without a development server (its environment is empty), the Runic Desktop host serves the frontend
+            // Without a development server (its environment is empty), the Runic Artifex Desktop host serves the frontend
             // output directory live and reloads its windows on change. With one, the variable is cleared.
             [DevelopmentAssetsVariable] = developmentEnvironment.Count == 0
                 ? System.IO.Path.GetFullPath(configuration.FrontendOutputDirectory)
@@ -383,7 +383,7 @@ internal sealed class HostProcessController : IAsyncDisposable
         if (browser)
         {
             variables[BrowserEntry.ServeOnlyVariable] = "1";
-            // The Window admits --browser's address as an origin of its pages, and a Runic Desktop page's Bridge connects
+            // The Window admits --browser's address as an origin of its pages, and a Desktop page's Bridge connects
             // through it (D077.14).
             variables[BrowserEntry.ServeOriginVariable] = browserOrigin;
         }

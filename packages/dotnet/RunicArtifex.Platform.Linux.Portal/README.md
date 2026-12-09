@@ -3,8 +3,8 @@
 The Linux provider of the application-scoped RunicArtifex.Platform services, built on XDG
 desktop portals, D-Bus services and freedesktop.org specifications, independent of
 GTK. It also serves the portal file dialogs, file handoff and URI opening that
-Runic's hosts create for each window. The session portal chooses the desktop
-backend: a GTK Runic window can therefore use KDE's file chooser on Plasma. This
+Runic Artifex's hosts create for each window. The session portal chooses the desktop
+backend: a GTK Runic Artifex window can therefore use KDE's file chooser on Plasma. This
 package makes its D-Bus calls through RunicArtifex.Platform.Linux.DBus, with NativeAOT-compatible
 proxies generated at build time from pinned upstream portal XML.
 Every type is annotated `[SupportedOSPlatform("linux")]`, and `PortalApplication`
@@ -42,7 +42,7 @@ window's `IFileDialogs` shows them for `OwnerPolicy.PreferOwner`.
 
 The services of a process share one session-bus connection per desktop identity:
 the application's ID, or desktop-inferred identity for the window services that
-Runic's hosts create (inside Flatpak and Snap the sandbox supplies the identity, so
+Runic Artifex's hosts create (inside Flatpak and Snap the sandbox supplies the identity, so
 there is one). Volumes use one system-bus connection. A connection that closes is
 replaced on the next request; the shared connections stay open for the process.
 Calls are bound to a specific portal service owner. An interrupted operation
@@ -176,7 +176,7 @@ closure. It does not automate a desktop backend's chooser UI.
 same three fields as `RaxWindowDiagnostic` and `DesktopDiagnostic`, and a
 `Severity`: `Warning` for a problem, `Information` for what a service did. They are
 for logs only: the codes and text may change in any release, so branch on the
-services' results, not on these. Use `Severity` to choose a log level; Runic
+services' results, not on these. Use `Severity` to choose a log level; Runic Artifex
 Desktop logs `Warning` entries as warnings and `Information` entries at debug
 level. A sink receives informational entries too, and is called on whichever
 thread the service is on; an exception it throws is ignored.
@@ -205,7 +205,7 @@ thread the service is on; an exception it throws is ignored.
 | `login-startup-identity-unspecified` | Warning | Login startup outside a sandbox needs an application ID. |
 | `login-startup-foreign-entry` | Warning | Another autostart entry uses the application's name. |
 | `login-startup-portal-unavailable` | Warning | The Background portal is missing or failed. |
-| `open-registration-foreign-entry` | Warning | A desktop entry or MIME definition of the application's ID that Runic did not write exists; nothing was registered. |
+| `open-registration-foreign-entry` | Warning | A desktop entry or MIME definition of the application's ID that Runic Artifex did not write exists; nothing was registered. |
 | `dbus-activation-name-taken` | Warning | Another process owns the application's ID on the session bus, so D-Bus activation is not served. |
 | `secret-service-unavailable` | Warning | No Secret Service answers on the session bus. |
 | `secret-service-plain-session` | Information | The Secret Service offered only an unencrypted session. |
@@ -315,7 +315,7 @@ The portal requires an application ID: outside Flatpak and Snap, create the
 `PermissionDenied` and `global-shortcuts-unavailable`. KDE Plasma 5.27 and later,
 GNOME 48 and later and Hyprland have a backend; elsewhere, including X11 sessions
 without one, requests report `BackendUnavailable` and `global-shortcuts-unavailable`.
-Runic does not grab keys on X11 itself.
+Runic Artifex does not grab keys on X11 itself.
 
 ## Login startup
 
@@ -508,7 +508,7 @@ is `IsLowPower`. Each source is optional; a value without one is `null`. Reads a
 `Unavailable(BackendUnavailable)`, with the `power-events-unavailable` diagnostic,
 only while none answers. When a source's owner leaves, a watch reports
 `Unavailable`, opens the sources again after a few seconds and reports the
-current state; sleeps, wakes and lock changes in that gap are missed. Runic takes no logind delay
+current state; sleeps, wakes and lock changes in that gap are missed. Runic Artifex takes no logind delay
 lock, so the system does not wait for the application before it sleeps. It needs
 no window and no GTK. Inside Flatpak it needs `--system-talk-name` for
 `org.freedesktop.login1`, `org.freedesktop.UPower` and

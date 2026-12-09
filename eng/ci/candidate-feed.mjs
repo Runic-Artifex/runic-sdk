@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // The release candidate feed (D077.24; eng/release/README.md, "The editors checklist on the candidate"): serves the
-// packages a rax-sdk release would publish to a Windows machine over SSH, so the rax-editors checklist runs against
+// packages an sdk release would publish to a Windows machine over SSH, so the editors checklist runs against
 // them while the publish and nuget.org's indexing are still ahead. A coordinator runs it; CI never does.
 //
 //   bun eng/ci/candidate-feed.mjs prepare (--commit <sha> | --run <id>) [--editors-commit <sha> | --editors-run <id>] [--output <dir>]
@@ -12,7 +12,7 @@
 // --commit it takes exactly the run and artifact that Publish preview would publish for that commit
 // (eng/release/ci-run.mjs, findCiPackages): after a release pull request's merge queue run passed, those are its bytes.
 // --run takes a given successful ci.yml run and says whether the publish would take it. --editors-* add the
-// vscode-vsix and visualstudio-vsix artifacts of a rax-editors ci.yml run. GH_TOKEN or GITHUB_TOKEN reads them.
+// vscode-vsix and visualstudio-vsix artifacts of an editors ci.yml run. GH_TOKEN or GITHUB_TOKEN reads them.
 //
 // push copies the NuGet packages, the VSIX files and the scripts of eng/ci/candidate-feed/ to <remote> on the machine
 // (default rax-candidate in the SSH user's home) and writes the configuration there: NuGet.config (the candidate
@@ -20,7 +20,7 @@
 // scope from the forwarded registry, with their own caches). A project uses them through Use-Candidate.ps1, so nothing
 // outside <remote> changes. A folder of an earlier push is replaced; any other existing folder is refused.
 //
-// serve runs rax-sdk's candidate npm registry (tests/templates/template-npm-registry.mjs) on the host and forwards
+// serve runs sdk's candidate npm registry (tests/templates/template-npm-registry.mjs) on the host and forwards
 // 127.0.0.1:<port> on the machine to it (ssh -R) until it is stopped; its tarball URLs name the port the machine asked
 // (the request's Host), so an unbound lock fetches through the tunnel too. clean removes <remote> and the machine's .NET tool
 // resolver cache entries that point into it. SSH runs with BatchMode and strict host key checking against the given
@@ -52,8 +52,8 @@ export const windowsPath = path => path.replaceAll('\\', '/').replace(/\/+$/, ''
 export const scpPath = path => /^[A-Za-z]:\//.test(path) ? `/${path}` : path;
 const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
-// The machine's NuGet.config: nuget.org and the candidate folder for rax-sdk's package ids. Both sources serve those
-// ids, because the editors' fixtures restore published Runic releases too; until the publish only the folder has the
+// The machine's NuGet.config: nuget.org and the candidate folder for sdk's package ids. Both sources serve those
+// ids, because the editors' fixtures restore published Runic Artifex releases too; until the publish only the folder has the
 // candidate's version. The packages go to a folder of their own, so a candidate never stands in for the published
 // package of the same version in the user's global packages folder.
 export function machineNugetConfig(remote) {
@@ -167,9 +167,9 @@ export async function prepare(values, { token = process.env.GH_TOKEN ?? process.
       editors: values['editors-commit'] || values['editors-run'] ? await editorsCandidate(values, output, token) : null,
     };
     writeFileSync(join(output, 'candidate.json'), `${JSON.stringify(marker, null, 2)}\n`);
-    console.log(`rax-sdk ${resolved.version}: ${marker.sdk.packages.length} NuGet and ${npm.length} npm packages from ${resolved.run.url}, artifact ${resolved.run.artifact.id} (${resolved.run.headSha}, ${resolved.run.event}).`);
+    console.log(`sdk ${resolved.version}: ${marker.sdk.packages.length} NuGet and ${npm.length} npm packages from ${resolved.run.url}, artifact ${resolved.run.artifact.id} (${resolved.run.headSha}, ${resolved.run.event}).`);
     console.log(publish.note);
-    if (marker.editors) console.log(`rax-editors: ${marker.editors.files.map(file => file.name).join(', ')} from ${marker.editors.run.url} (${marker.editors.run.headSha}).`);
+    if (marker.editors) console.log(`editors: ${marker.editors.files.map(file => file.name).join(', ')} from ${marker.editors.run.url} (${marker.editors.run.headSha}).`);
     console.log(`Candidate in ${output}.`);
     return marker;
   } finally {
@@ -261,7 +261,7 @@ export function push(values) {
     rmSync(join(staging, '..'), { recursive: true, force: true });
   }
   writeFileSync(machineFile(output), `${JSON.stringify({ host: machine.host, identity: resolve(machine.identity), knownHosts: resolve(machine.knownHosts), remote, port: machine.port }, null, 2)}\n`);
-  console.log(`Pushed rax-sdk ${marker.sdk.version}${marker.editors ? ' and the editors VSIX files' : ''} to ${machine.host}:${remote}. ` +
+  console.log(`Pushed sdk ${marker.sdk.version}${marker.editors ? ' and the editors VSIX files' : ''} to ${machine.host}:${remote}. ` +
     `Serve the npm registry with: bun eng/ci/candidate-feed.mjs serve --output ${output}`);
   return { remote, port: machine.port };
 }

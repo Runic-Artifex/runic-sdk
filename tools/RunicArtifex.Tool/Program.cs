@@ -29,7 +29,7 @@ internal static partial class Program
     internal const int Cancelled = 130;
 
     /// <summary>
-    /// Selects human or JSON output, as in every Runic tool. <c>--output</c> is its former spelling, a hidden alias
+    /// Selects human or JSON output, as in every Runic Artifex tool. <c>--output</c> is its former spelling, a hidden alias
     /// until 2.0 that help and completion do not list.
     /// </summary>
     internal const string FormatOptionName = "--format";
@@ -61,7 +61,7 @@ internal static partial class Program
             arguments = [.. leading, extension!.Name];
         }
         arguments = RewriteMigrateJson(RewritePropertyArguments(arguments));
-        // Command Line handles Ctrl+C, SIGTERM and SIGQUIT and reports 0, 1, 2, 3 and 130 as every Runic tool does;
+        // Command Line handles Ctrl+C, SIGTERM and SIGQUIT and reports 0, 1, 2, 3 and 130 as every Runic Artifex tool does;
         // dev protects its cleanup from a repeated signal with CommandExecutionContext.ProtectShutdown.
         return await new CommandApp(CreateCatalog())
         {

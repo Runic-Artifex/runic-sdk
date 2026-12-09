@@ -1,6 +1,6 @@
 # RunicArtifex.Application.Testing
 
-Test a generated Runic Window contract and its routed Views without a browser or
+Test a generated Runic Artifex Window contract and its routed Views without a browser or
 native window. `RaxWindowTestHost<TViewModel>` owns an in-memory transport, a real
 `WindowContentSession`, and the generated root Bridge attachment, so tests run the
 real ViewModels and generated .NET handlers. The caller owns the ViewModel and its
@@ -378,7 +378,7 @@ using var arabic = RaxWindowTestHost.Create<EditorViewModel>(services,
     new RaxWindowTestHostOptions { Locale = "ar" });
 ```
 
-**Translated text.** The Testing package does not reference Runic
+**Translated text.** The Testing package does not reference Runic Artifex
 Translations. To check the text a user sees, read a `TranslationReference`
 member and resolve it with the application's `TranslationContext` in the same
 locale. A catalog with a right-to-left locale isolates placeholders with
@@ -403,7 +403,7 @@ RAX_APPLICATION_SERVE_ONLY=1 RAX_LOCALE=de dotnet run --project src/App
 ```
 
 `RAX_LOCALE` is a convention of the application's startup code, not read by
-the Runic packages; see
+the Runic Artifex packages; see
 [the application's language](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text).
 
 ### Navigation
@@ -706,7 +706,7 @@ scope's presentation, and a ViewModel built by hand can take a
 at once on the calling thread, inside the request, and keeps answering after
 the scope ends; a change its own handlers cause is still raised after them.
 
-The fake also decides a side panel (`OpenSidePanelAsync`) as a Runic Desktop
+The fake also decides a side panel (`OpenSidePanelAsync`) as a Runic Artifex Desktop
 window on Windows does. It is an 860-wide
 window at `WindowX` 530 on a 1920-wide work area: an open panel grows
 `WindowWidth` on its edge (and moves `WindowX` on the left edge), moving it and
@@ -760,7 +760,7 @@ Assert.True(shell.IsBlocked);
 
 - `RequestUserCloseAsync()` is the user's close button: a Window with
   `GuardClose` asks `CanCloseAsync`, and the result tells whether it closed. It
-  shares one decision with `IRaxWindow.RequestCloseAsync`, as on Runic Desktop.
+  shares one decision with `IRaxWindow.RequestCloseAsync`, as on Desktop.
 - `OpenedWindows` lists the Windows opened after this one, including closed
   ones, each with `Window`, `ViewModel`, `Parameter`, `Key`, `Owner`,
   `Modality`, `IsOpen` and its `Root<TViewModel>()` driver;
@@ -769,7 +769,7 @@ Assert.True(shell.IsBlocked);
   Window's `RaxWindowTestHost<TViewModel>`.
 - Each Window has a `RaxTestWindowPresentation` (`Presentation`), the one its
   scope registers or a new one, so activation shows as `PresentCount`.
-- As on Runic Desktop: an owned Window closes when its owner closes, hides and
+- As on Desktop: an owned Window closes when its owner closes, hides and
   shows with its owner's `SetVisibleAsync`, and an owner's close asks its owned
   Windows' guards first, innermost first. `IsBlocked` is `true` while a
   window-modal Window it owns is open. The test host does not pass where the
@@ -947,14 +947,14 @@ generated TypeScript client or a rendering framework. Test the frontend with the
 generated typed mocks of `@runic-artifex/views/mock`; see its
 [Testing guide](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#testing).
 To drive the whole application in a browser, use `RaxServeOnlyApplication`
-(below); to run script in the embedded Runic Desktop View from an in-process
+(below); to run script in the embedded Desktop View from an in-process
 test, use `DesktopBridgeWindow<TViewModel>.Surface.ExecuteJavaScriptAsync`. See the
 [RunicArtifex.Application.Views.Desktop automation](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#automation)
 section.
 
 ### Custom window hosts
 
-Runic Desktop, CS-WebUI, WPF and this package carry the Views protocol over an
+Desktop, CS-WebUI, WPF and this package carry the Views protocol over an
 `IBridgeTransport` from `RunicArtifex.Application.Views`. A host of your own, such as
 one that serves pages over its own WebSocket, implements the same interface;
 the protocol it carries is in the
@@ -1102,7 +1102,7 @@ A ViewModel test without a window uses `RaxUpload.FromBytes` and
 `RaxWindowTestHost` runs the ViewModels without a page. To test the real page
 against the real ViewModels, start the built application in serve-only mode with
 `RaxServeOnlyApplication` and point a browser at its URL. It works with an
-application on Runic Desktop or CS-WebUI and with any browser driver. With
+application on Desktop or CS-WebUI and with any browser driver. With
 [Playwright for .NET](https://playwright.dev/dotnet/) and TUnit:
 
 ```csharp
@@ -1255,10 +1255,10 @@ unknown service, does not fail the application's call: it is recorded as a
 
 ### A hosted application
 
-An application that can be hosted in another Runic application's windows
+An application that can be hosted in another Runic Artifex application's windows
 ([hosted mode](../RunicArtifex.Application.Views.Desktop/README.md#hosted-mode)) is
 tested without a native host: `RaxTestHost` plays the host of the
-[Runic host protocol](../../../specs/desktop/host-protocol.md). It starts the
+[Runic Artifex host protocol](../../../specs/desktop/host-protocol.md). It starts the
 application with the parameter that selects its hosted mode, completes the
 handshake, answers each Window's `window-open` and exposes the Window's one-time
 launch address, which the browser under test opens once, as the host's window
@@ -1341,7 +1341,7 @@ public async Task ClosesWhenTheHostAsks()
 - Window services (`window-services/1`, listed by default): `RaxTestHost.Clipboard`
   is the host's clipboard (a `RaxTestClipboard`: `SetText` what the user
   copied, read `Writes` after the application wrote), read only for an active
-  window unless `ClipboardReadsOnlyActiveWindow` is `false`, as Runic's host does;
+  window unless `ClipboardReadsOnlyActiveWindow` is `false`, as Runic Artifex's host does;
   `Monitors` (`RaxTestHostOptions.Monitors`, one 1920 × 1080 monitor by
   default) are the host's, and `SetMonitorsAsync` changes them, which the
   application's monitor watch follows; each file or link the application opens is

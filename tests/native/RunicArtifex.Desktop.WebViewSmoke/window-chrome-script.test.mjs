@@ -21,7 +21,7 @@ afterAll(async () => { await browser?.close(); });
 beforeEach(async () => {
   page = await browser.newPage({ viewport: { width: 800, height: 600 } });
   files = {};
-  // The page's own origin, as the loopback server of a Runic window; other origins are not served.
+  // The page's own origin, as the loopback server of a Runic Artifex window; other origins are not served.
   await page.route("**/*", route => {
     const url = new URL(route.request().url());
     const body = url.origin === origin ? files[url.pathname] : undefined;

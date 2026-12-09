@@ -280,7 +280,7 @@ internal sealed class ClipboardTests
         Console.WriteLine("PASS GTK3 native directory chooser completes and presentation shutdown drains after the GTK loop stopped.");
     }
 
-    // HTML, RTF, PNG and files written in one ownership and read back, by Runic and by an independent GTK process, and
+    // HTML, RTF, PNG and files written in one ownership and read back, by Runic Artifex and by an independent GTK process, and
     // the owner-change watch when another process takes the clipboard.
     private static async Task FormatsAsync(LinuxTextClipboard clipboard)
     {

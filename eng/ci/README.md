@@ -119,7 +119,7 @@ because CS-WebUI ships no native library there; `RunicArtifex.Platform.Administr
 and the IDE reload check run on Windows x64 only. The `windows-11-arm` image starts
 its session with Windows' full-screen "Microsoft account" prompt (`WWAHost.exe`) over the
 desktop; while it is up, Explorer refuses `Shell_NotifyIcon(NIM_ADD)` with `E_FAIL` and
-`DoDragDrop` never starts its loop, also outside Runic (#373). The native and WPF jobs
+`DoDragDrop` never starts its loop, also outside Runic Artifex (#373). The native and WPF jobs
 close it first (`eng/ci/windows-dismiss-oobe.ps1`), so the status icon runs on both
 Windows legs. The runner still delivers no `SendInput` to WebView2 on arm64, so the drops
 onto and drags out of WebView2 stay unverified there (#391). The WPF job runs its hosts on
@@ -815,7 +815,7 @@ The build job packs the package candidates after archiving its outputs, independ
 of test completion, and uploads them as `rax-sdk-<run>`. The package-consumer,
 template and WPF jobs validate these candidates. The two template lanes each run two
 frameworks as named steps. Every template lane installs Chromium and opens each
-frontend's production page, served by the Runic Desktop and CS-WebUI projects with
+frontend's production page, served by the Runic Artifex Desktop and CS-WebUI projects with
 their real Content-Security-Policy, and fails on any policy violation
 (`RAX_TEMPLATE_BROWSER_CHECK=1`, `tests/templates/check-template-page.mjs`).
 Only the final `verify` gate succeeding means all required jobs have passed.

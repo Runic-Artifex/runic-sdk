@@ -11,7 +11,7 @@
 // <implementation> names an entry of implementations.json: its corpus, adapter build and command, and status file. A
 // run builds the adapter, runs every case of the corpus through it, prints each failure with its rerun flag, writes a
 // receipt to artifacts/conformance and compares the outcomes with the status file. It exits 1 on a blocking finding.
-// The command is core/driver.ts; this file registers rax-sdk's corpus modules.
+// The command is core/driver.ts; this file registers sdk's corpus modules.
 import { resolve } from "node:path";
 import { loadAssetsCorpus } from "./assets/corpus";
 import { runAssetsVector } from "./assets/read";

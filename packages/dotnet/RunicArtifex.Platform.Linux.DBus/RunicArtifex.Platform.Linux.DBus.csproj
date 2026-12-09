@@ -5,7 +5,7 @@
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>RunicArtifex.Platform.Linux.DBus</PackageId>
-    <Description>D-Bus client and service API for Runic applications on Linux: connections, typed values, proxies, exported objects, signals and properties.</Description>
+    <Description>D-Bus client and service API for Runic Artifex applications on Linux: connections, typed values, proxies, exported objects, signals and properties.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>

@@ -8,7 +8,7 @@ using RunicArtifex.Desktop;
 
 namespace RunicArtifex.Assets.Desktop;
 
-/// <summary>Adapts authoritative asset snapshots to Runic Desktop request-scoped delivery.</summary>
+/// <summary>Adapts authoritative asset snapshots to Runic Artifex Desktop request-scoped delivery.</summary>
 public static class DesktopAssetExtensions
 {
     /// <summary>

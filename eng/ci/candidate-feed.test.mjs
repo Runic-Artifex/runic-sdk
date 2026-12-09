@@ -10,14 +10,14 @@ import { bindNpmLock } from './candidate-feed/bind-npm-lock.mjs';
 
 const remote = 'C:/Users/TestUser/rax-candidate';
 
-test('the machine NuGet.config adds the candidate folder for rax-sdk ids next to nuget.org, with its own packages folder', () => {
+test('the machine NuGet.config adds the candidate folder for sdk ids next to nuget.org, with its own packages folder', () => {
   const config = machineNugetConfig(remote);
   assert.match(config, /<add key="globalPackagesFolder" value="C:\/Users\/TestUser\/rax-candidate\/packages" \/>/);
   assert.match(config, /<clear \/>/);
   assert.match(config, /<add key="rax-candidate" value="C:\/Users\/TestUser\/rax-candidate\/nuget" \/>/);
   const sources = Object.fromEntries([...config.matchAll(/<packageSource key="([^"]+)">([\s\S]*?)<\/packageSource>/g)]
     .map(([, key, body]) => [key, [...body.matchAll(/pattern="([^"]+)"/g)].map(match => match[1])]));
-  // The editors' fixtures restore published Runic releases, so nuget.org serves rax-sdk's ids too; only the folder has
+  // The editors' fixtures restore published Runic Artifex releases, so nuget.org serves sdk's ids too; only the folder has
   // the candidate's version until the publish.
   for (const pattern of ['RunicArtifex.*', 'RunicArtifex.Tool']) {
     assert.ok(sources['rax-candidate'].includes(pattern), pattern);
@@ -88,7 +88,7 @@ test('an npm lock binds every @runic-artifex entry to the registry and checks th
 test('an npm lock entry that pins no bytes is bound to the candidate\'s; an unpinned non-candidate is refused', () => {
   const candidates = [{ name: '@runic-artifex/views', version: '0.24.0', integrity: 'sha512-views' }];
   const lock = packages => JSON.stringify({ name: 'app', lockfileVersion: 3, packages: { '': { name: 'app' }, ...packages } });
-  // examples/split-ci locks its Runic entries without resolved and integrity.
+  // examples/split-ci locks its Runic Artifex entries without resolved and integrity.
   const { text, bound } = bindNpmLock(lock({ 'node_modules/@runic-artifex/views': { version: '0.24.0', license: 'MIT' } }), candidates, 'http://127.0.0.1:48731');
   assert.equal(bound, 1);
   assert.deepEqual(JSON.parse(text).packages['node_modules/@runic-artifex/views'],

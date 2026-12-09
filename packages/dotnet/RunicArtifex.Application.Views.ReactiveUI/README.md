@@ -1,20 +1,20 @@
-# ReactiveUI integration for Runic Views
+# ReactiveUI integration for Runic Artifex Views
 
-`RunicArtifex.Application.Views.ReactiveUI` is the default ReactiveUI 28 adapter for Runic
+`RunicArtifex.Application.Views.ReactiveUI` is the default ReactiveUI 28 adapter for Runic Artifex
 Views. It references ReactiveUI's `ReactiveUI.Primitives` flavor and has no
 CommunityToolkit dependency. It provides:
 
 - model-context scheduling: `AddRaxReactiveModelContext()` makes commands
   created without a scheduler deliver on the Window's model context (see
   [Model-context scheduling](#model-context-scheduling));
-- `ReactiveRaxView<T>`, which implements `IViewFor<T>` over a typed Runic
+- `ReactiveRaxView<T>`, which implements `IViewFor<T>` over a typed Runic Artifex
   `DataContext` and activates an `IActivatableViewModel` while its web component
   is mounted. Override the `protected virtual` hooks `OnAttached`, `OnDetached`,
   `OnWebMounted` and `OnWebUnmounted` to add work; the activation runs either way,
   so an override does not call `base` (see
   [View lifetime hooks](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#view-lifetime-hooks)). Windows derive from `RaxWindow<T>` in
   `RunicArtifex.Application.Views` with ReactiveUI ViewModels too: the
-  `ReactiveRaxWindow<T>` base was removed in 0.7.0-preview.7, so the same Window
+  `ReactiveRunicWindow<T>` base was removed in 0.7.0-preview.7, so the same Window <!-- rax-rename: keep -->
   class opens on every host with either MVVM library;
 - `ReactiveRaxViewLocator`, adapting explicit ReactiveUI view mappings and
   contracts;
@@ -22,7 +22,7 @@ CommunityToolkit dependency. It provides:
 - typed command and interaction adapters used by
   the compiled-model generator.
 
-One browser presentation gets one logical Runic View and activation lease. A
+One browser presentation gets one logical Runic Artifex View and activation lease. A
 shared ViewModel stays activated while any presentation remains mounted.
 `WindowContentSession.AttachPresentation` creates those logical views for
 generated content routes. The [Reactive Notes](https://github.com/Runic-Artifex/sdk/blob/main/examples/notes-reactive-views/README.md)
@@ -56,13 +56,13 @@ This package targets ReactiveUI **28.1.0** (`[28.1.0, 29)`), Binding **12.2.0**,
 Primitives and Disposables **10.4.1**, SourceGenerators **7.2.0** and Splat
 **22.1.1**. Primitives 10.4.1 is the floor: 10.4.0 has a scheduler race
 ([reactiveui/Primitives#285](https://github.com/reactiveui/Primitives/pull/285)).
-Runic's adapter API and generated contracts are unchanged; move the app's own
+Runic Artifex's adapter API and generated contracts are unchanged; move the app's own
 ReactiveUI references to the same majors and rebuild it (since 0.25; 0.24 used
 ReactiveUI 26). What changed on the way from ReactiveUI 26:
 
 - **Targets.** ReactiveUI 27, Binding 10, Primitives 10 and Splat 22 target
   .NET 10 and .NET 11 and drop .NET 8, .NET 9 and .NET Framework 4.6.2, which
-  Runic never targeted.
+  Runic Artifex never targeted.
 - **Implicit usings** (ReactiveUI 27). ReactiveUI's global usings follow the
   project's `ImplicitUsings`: a project that doesn't enable them writes
   `using ReactiveUI;` and the binding namespaces it uses.
@@ -73,7 +73,7 @@ ReactiveUI 26). What changed on the way from ReactiveUI 26:
   and the untyped `ISuspensionHost` members. Reference `ReactiveUI.Unsafe` (or the
   platform's `.Unsafe` package, such as `ReactiveUI.Wpf.Unsafe`), or use the
   generated alternatives of SourceGenerators 7: `[RegisterView]` with
-  `RegisterGeneratedViews()`, `[AutoPersist]` and `[ReactiveValidation]`. Runic
+  `RegisterGeneratedViews()`, `[AutoPersist]` and `[ReactiveValidation]`. Runic Artifex
   uses none of them, and `ViewModelViewHost` and `RoutedViewHost` stay.
 - **Property paths are delegates** (Binding 11). `WhenAnyValue`, `WhenChanged`,
   `Bind`, `OneWayBind`, `BindCommand`, `BindInteraction`, `InvokeCommand` and the
@@ -98,7 +98,7 @@ makes `BindCommandUnsafe` and `BindInteractionUnsafe` dispose the binding they
 replace when the control chain changes.
 
 When moving from ReactiveUI 24, note that ReactiveUI 25 moved `IViewFor<T>` and
-`IViewLocator` to `ReactiveUI.Binding`, so upgrade the Runic adapter, app, and
+`IViewLocator` to `ReactiveUI.Binding`, so upgrade the Runic Artifex adapter, app, and
 generated web client together. An adapter binary compiled against ReactiveUI
 24 can fail at runtime against ReactiveUI 25 or later even if a dependency
 override compiles.
@@ -242,10 +242,10 @@ it left the turn, for example after `ConfigureAwait(false)`, in `Task.Run`, or
 from a timer or `Interval` created in the turn, also runs on that turn's context
 (since 0.10). Work whose flow never ran in a turn, for example from a timer or
 service started outside any turn, and work of a context that has closed, runs on
-the scheduler the extension replaced, ReactiveUI's task pool. Runic logs that as
+the scheduler the extension replaced, ReactiveUI's task pool. Runic Artifex logs that as
 `ReactiveSchedulerOutsideModelTurn` (Views event 1043, Warning), once per
 ViewModel type found on the call stack, named in its `Source` property, and once
-for work with no ViewModel there. Runic Desktop, CS-WebUI and
+for work with no ViewModel there. Runic Artifex Desktop, CS-WebUI and
 `RaxWindowTestHost.Create` pass the application's `ILoggerFactory` to the
 scheduler when a window opens, so the warning reaches the application's logs;
 before that, or without a factory, it goes to `Trace`. To fix it, observe the
@@ -277,11 +277,11 @@ application or UI platform set, such as WPF's dispatcher or a test scheduler, is
 kept, and `InstallMainThreadScheduler()` returns `false`. To opt out, set
 `RxSchedulers.MainThreadScheduler`, or call `WithMainThreadScheduler` on
 ReactiveUI's builder, before `AddRaxReactiveModelContext()`, or replace it
-afterwards. When a Runic Desktop, CS-WebUI or test-host window opens while
-another scheduler is in effect, Runic logs it once per scheduler type: as
+afterwards. When a Desktop, CS-WebUI or test-host window opens while
+another scheduler is in effect, Runic Artifex logs it once per scheduler type: as
 `ReactiveSchedulerKept` (Views event 1090, Information) when it was set before
 `AddRaxReactiveModelContext()`, and as `ReactiveSchedulerReplaced` (1091,
-Warning) when it replaced Runic's afterwards. A UI dispatcher's scheduler, such
+Warning) when it replaced Runic Artifex's afterwards. A UI dispatcher's scheduler, such
 as WPF's, is not logged. Commands read the scheduler when they are created, so
 register the model context before the ViewModels create their commands.
 
@@ -379,7 +379,7 @@ it or an exception that wraps it. A fire-and-forget failure during a Bridge call
 is therefore logged when the call ends, not at once. A streamed operation's flow
 holds nothing, so a failure during a long stream is logged when it happens.
 
-Runic cannot tell an execution whose hand-written caller received and handled
+Runic Artifex cannot tell an execution whose hand-written caller received and handled
 the exception from a fire-and-forget one: ReactiveUI does not report which
 observer received an error. So event 1042 is still logged when hand-written
 code awaits a bridged command with a plain `Execute` and handles the exception
@@ -398,7 +398,7 @@ reaches ReactiveUI's default handler. Another failure that such an execution
 reports after the call stopped awaiting it reached no caller, so it is logged
 as event 1042 with the logger of the Bridge that detached last (through `Trace`
 when no Bridge presented the command). A cancelled `CreateFromObservable`
-execution ends without telling Runic, so its command stays observed while it
+execution ends without telling Runic Artifex, so its command stays observed while it
 exists. Otherwise a command that no Bridge presents, such as one on a retained
 page or in a WPF View, keeps ReactiveUI's behaviour. Subscribe to its
 `ThrownExceptions`, or set ReactiveUI's handler with the builder's
@@ -506,7 +506,7 @@ the command's owner, such as a service, another page or a parent's region.
 Start with the [ReactiveUI navigation walkthrough](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Navigation.ReactiveUI/README.md#walkthrough):
 pages, a leave guard, results and a guarded window close, with code from the
 [Reactive Notes](https://github.com/Runic-Artifex/sdk/blob/main/examples/notes-reactive-views/README.md)
-example. This section covers what is specific to Runic Views.
+example. This section covers what is specific to Views.
 
 The observables and back command for `RaxNavigator` regions
 (`WhenCurrentChanged`, `WhenCurrentEntryChanged` and `CreateBackCommand`) are in the

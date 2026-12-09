@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Built only by ../package-smoke.mjs from the packed packages (I-153, #1173). A WPF application with ReactiveUI.WPF
-       and the Runic ReactiveUI adapter whose bridged ReactiveObject has a ReactiveCommand. The build infers the
+       and the Runic Artifex ReactiveUI adapter whose bridged ReactiveObject has a ReactiveCommand. The build infers the
        generator's ReactiveUI flavor from the adapter in the resolved references, and WPF's markup pass (the local
        XAML type makes it compile a *_wpftmp assembly) needs the generated code first; a flavor inferred any later
        leaves the command without its adapter, RAXBRIDGE025. -->

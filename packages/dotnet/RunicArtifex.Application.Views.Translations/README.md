@@ -1,17 +1,17 @@
 # RunicArtifex.Application.Views.Translations
 
-Optional English and German text for Runic's own messages: validation messages of
+Optional English and German text for Runic Artifex's own messages: validation messages of
 the built-in DataAnnotations attributes, field errors, the page's error sentences
 (`describeBridgeError`) and shortcut labels (`formatShortcut`), Linux dialog
 titles, the suggested "Untitled" file name, shortcut key names, the error pages
-of a Runic Desktop browser window, the title of a window until its page has one,
+of a Runic Artifex Desktop browser window, the title of a window until its page has one,
 and the standard macOS menus. It is a
-[Runic Translations](https://github.com/Runic-Artifex/translations)
+[Runic Artifex Translations](https://github.com/Runic-Artifex/translations)
 library catalog, `rax-views`, so it follows the application's locale and an
 application changes single messages, or adds a language, in its own `rax.json`.
 
-The core packages keep no Runic Translations dependency: without this package,
-Runic shows its English text and takes yours through the same hooks
+The core packages keep no Translations dependency: without this package,
+Runic Artifex shows its English text and takes yours through the same hooks
 (`RaxValidationOptions.TextFor`, `DesktopPlatformTexts`,
 `DesktopHost.SetStandardMenuTitles`, `configureFieldErrorText`, `configureRaxText`). The page side is
 the npm package
@@ -25,8 +25,8 @@ dotnet add package RunicArtifex.Application.Views.Translations
 npm install @runic-artifex/views-translations
 ```
 
-The package depends on `RunicArtifex.Translations` `[0.16.0, 0.17.0-0.0)` (before its
-1.0, a Runic Translations minor may break), `RunicArtifex.Translations.Hosting` 0.16.0 or
+The package depends on `RunicArtifex.Translations` `[0.17.0, 0.18.0-0.0)` (before its
+1.0, a Translations minor may break), `RunicArtifex.Translations.Hosting` 0.17.0 or
 later, and the `RunicArtifex.Application.Views` of its release.
 
 **It has English and German only, so your language list shrinks to them.**
@@ -51,7 +51,7 @@ using RunicArtifex.Translations.Hosting;
 services.AddRaxWindowService();
 services.AddRaxTranslations(options => options.InitialLocale = settings.Language)
     .AddCatalog(AppTextCatalog.Registration, context => new AppText(context));
-services.AddRaxViewsTranslations();   // Runic's own text, in the same context
+services.AddRaxViewsTranslations();   // Runic Artifex's own text, in the same context
 ```
 
 and let the context follow the application's locale, as for any catalog:
@@ -71,10 +71,10 @@ await locale.SetLocaleAsync("de");
   window's language;
 - keeps `DesktopPlatformTexts.Current` in the context's locale from the first window
   on (dialog titles, "Untitled", the keyring label, Ctrl/Shift/Alt in shortcut
-  labels, the error pages of a Runic Desktop browser window, and, since 0.23,
+  labels, the error pages of a Desktop browser window, and, since 0.23,
   CS-WebUI's 404 and 500 pages and connection banners; WebUI's own pages stay
   English, see
-  [Runic's own text](../RunicArtifex.Application.Views.CsWebUi/README.md#runics-own-text)).
+  [Runic Artifex's own text](../RunicArtifex.Application.Views.CsWebUi/README.md#runic-artifexs-own-text)).
   A switch changes them before
   `IRaxApplicationLocale.LocaleChanged` is raised. A text the platform refuses,
   such as an overridden file name with `/`, is logged as event 1260
@@ -127,12 +127,12 @@ in C#. `ValidationReference` returns the same text as a `TranslationReference`.
 
 ### Standard macOS menus
 
-Runic Desktop's standard menus take their titles from
+Desktop's standard menus take their titles from
 `DesktopHost.SetStandardMenuTitles`, a `RunicArtifex.Desktop` type that this package
-does not reference, so that CS-WebUI applications do not depend on Runic Desktop.
+does not reference, so that CS-WebUI applications do not depend on Desktop.
 `RaxViewsTranslations.MenuTitles(context)` returns them in the context's
 locale, with members named as `DesktopStandardMenuTitles`'s; set them in your
-`LocaleChanged` handler. `{0}` stays for the application's name, which Runic
+`LocaleChanged` handler. `{0}` stays for the application's name, which Runic Artifex
 inserts:
 
 ```csharp
@@ -202,7 +202,7 @@ platform {
 
 `SupportedLocales` then lists `de`, `en`, `es` and `fr` again. Instead, an application may negotiate
 against its own catalog's locales (`translations.Catalogs[i].SupportedLocales`)
-and accept English Runic text in the others. The
+and accept English Runic Artifex text in the others. The
 [consumer fixture](../../../tests/fixtures/application/views-translations-consumer/README.md)
 adds French this way, and CI checks it against the packed package.
 
@@ -247,15 +247,15 @@ release notes.
 | `bridge` | `unavailable`, `timeout`, `disconnected`, `released`, `cancelled`, `rejected`, `failed` (by `BridgeError` kind); `action_unavailable`, `busy`, `invalid_input`, `item_not_found`, `protocol_mismatch`, `state_withheld` (by reason); `outcome_unknown`, `value_not_saved` | the page's `describeBridgeError` (since 0.18) |
 | `shortcut` | `enter`, `escape`, `tab`, `space`, `backspace`, `delete`, `up`, `down`, `left`, `right`, `home`, `end`, `page_up`, `page_down`; with `platform.control_key`, `shift_key` and `alt_key` | the page's `formatShortcut` (since 0.18) |
 
-The English text is the English that Runic shows without the package. The page
+The English text is the English that Runic Artifex shows without the package. The page
 names its texts `bridge.failed`, `shortcut.page_up` and so on (`RaxTextKey`,
 `raxTextKeys` in `@runic-artifex/views`). Tests in both packages fail when a
 message lacks English or German, when the German uses other inputs than the
-English, or when a message is left that Runic no longer shows. The
+English, or when a message is left that Runic Artifex no longer shows. The
 generated catalog classes are internal; `RaxViewsTranslations.CatalogId` and
 `CatalogRegistration` are the catalog's public members.
 
 ## Compatibility and status
 
-This package targets .NET 10 and is versioned with the Runic SDK. Licensed under
+This package targets .NET 10 and is versioned with the Runic Artifex SDK. Licensed under
 the [MIT License](../../../LICENSE).

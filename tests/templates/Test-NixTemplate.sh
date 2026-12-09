@@ -10,7 +10,7 @@
 #   projects are created from that template, whose locks are bound to those archives, and built with this
 #   checkout's buildRunicArtifexApplication and the SDK's locked nixpkgs. The sandbox's fixed-output downloads cannot
 #   reach the candidates in the registries, so:
-#   - NuGet: the projects restore the Runic packages from the candidate feed (a NuGet.config above them maps
+#   - NuGet: the projects restore the Runic Artifex packages from the candidate feed (a NuGet.config above them maps
 #     their IDs to it), and each locked candidate is added to the store as the fixed-output path that
 #     buildRunicArtifexApplication would download, which Nix then does not download.
 #   - npm: a loopback registry (template-npm-registry.mjs) serves the candidate archives. The projects' .npmrc

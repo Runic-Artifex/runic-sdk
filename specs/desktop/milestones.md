@@ -24,7 +24,7 @@ platform evidence are .NET-specific additions.
 
 ## Product integration expectations
 
-Runic Application Views, Assets, Translations, Vite, Svelte, Angular, templates,
+Runic Artifex Application Views, Assets, Translations, Vite, Svelte, Angular, templates,
 examples, and the Translations Editor are separate product boundaries. Current
 Views composition uses its explicit CS-WebUI adapter. Desktop remains usable as
 an independent presentation product; future integrations must use named adapter

@@ -13,7 +13,7 @@ public enum SpellingAvailabilityStatus
     /// <summary>The application's own dictionary serves it.</summary>
     Bundled,
 
-    /// <summary>A dictionary downloaded earlier, by this or another Runic application, serves it.</summary>
+    /// <summary>A dictionary downloaded earlier, by this or another Runic Artifex application, serves it.</summary>
     Downloaded,
 
     /// <summary>A dictionary of the computer serves it.</summary>

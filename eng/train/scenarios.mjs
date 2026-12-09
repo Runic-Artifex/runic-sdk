@@ -1,6 +1,6 @@
 // The consumer scenarios of the train gate (eng/train/README.md). Each one builds or inspects real consumers of
-// one combination of Command Line, Translations and rax-sdk packages, with warnings as errors, outside the
-// repository (no Directory.Build.props, central package management or global.json of rax-sdk applies).
+// one combination of Command Line, Translations and sdk packages, with warnings as errors, outside the
+// repository (no Directory.Build.props, central package management or global.json of sdk applies).
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -17,7 +17,7 @@ export const scenarios = [
   { id: 'S5', title: "Tools of the template's manifest: RunicArtifex.Tool and RunicArtifex.Translations.Tool", required: true, run: tools },
   { id: 'S6', title: 'Version ranges and pins of every candidate package', required: true, run: ranges },
   { id: 'S7', title: 'WPF consumer restore and build (EnableWindowsTargeting, Linux)', required: true, run: wpf },
-  { id: 'S8', title: 'Translations editor built against the rax-sdk candidate (informational)', required: false, run: editor },
+  { id: 'S8', title: 'Translations editor built against the sdk candidate (informational)', required: false, run: editor },
 ];
 
 // ---- running commands ---------------------------------------------------------------------------------------------
@@ -171,7 +171,7 @@ async function keyCoverageScenario(context) {
     const response = await fetch(url);
     if (!response.ok) { context.fail('S2', 'key-list', `No key list: RunicArtifex.CommandLine ${cli} has no text-keys.json and ${url} returned ${response.status}`); return; }
     keys = keysFromMarkdown(await response.text());
-    context.note('S2', `RunicArtifex.CommandLine ${cli} ships no text-keys.json (D061.19 adds it in 0.12.0; rax-cli-sdk train/cli-catalog). `
+    context.note('S2', `RunicArtifex.CommandLine ${cli} ships no text-keys.json (D061.19 adds it in 0.12.0; Command Line train/cli-catalog). `
       + `Using the key table of docs/guides/command-line/text-keys.md at ${ref} instead (${keys.required.size} keys).`);
   }
   const adapter = await context.packageFile('translations', 'RunicArtifex.Translations.CommandLine');
@@ -200,7 +200,7 @@ async function templateApp(context, scenario, name, extra) {
   const created = context.run(scenario, 'dotnet', ['new', 'rax-app', '-n', name, '-o', output, '--debug:custom-hive', hive, ...extra]);
   if (created.code !== 0) { context.fail(scenario, 'create', `dotnet new rax-app ${extra.join(' ')} failed: ${errorLines(created.output)[0] ?? created.log}`); return null; }
   // The patch path (D077.23): an upstream Translations patch is bound into this scratch application, so every scenario
-  // builds, tests and runs the candidate although rax-sdk's template still pins an earlier patch of its line.
+  // builds, tests and runs the candidate although sdk's template still pins an earlier patch of its line.
   const binding = context.binding?.translations;
   if (binding) {
     try {
@@ -208,15 +208,15 @@ async function templateApp(context, scenario, name, extra) {
       context.note(scenario, `Patch path (D077.23): Translations ${binding.from.join(', ')} -> ${binding.to} in ${changed.length} files of the generated application.`);
     } catch (error) { context.fail(scenario, 'patch-binding', error.message); return null; }
   }
-  // A rax-sdk CI candidate's npm packages come from a local registry; the template's npm lock is bound to their
-  // integrities exactly as rax-sdk's template tests do (tests/templates).
+  // An sdk CI candidate's npm packages come from a local registry; the template's npm lock is bound to their
+  // integrities exactly as sdk's template tests do (tests/templates).
   if (context.npmRegistry && existsSync(join(output, 'Frontend/package.json'))) {
     const frontend = join(output, 'Frontend');
     context.run(scenario, 'npm', ['config', 'set', '--location=project', '@runic-artifex:registry', context.npmRegistry.url], { cwd: frontend });
     context.run(scenario, 'npm', ['config', 'set', '--location=project', 'fetch-timeout', '60000'], { cwd: frontend });
     const bound = context.run(scenario, 'bun', [join(context.root, 'tests/templates/bind-template-candidate-integrities.mjs'), join(frontend, 'package-lock.json'), ...context.npmRegistry.archives],
       { env: { RAX_TEMPLATE_NPM_REGISTRY: context.npmRegistry.url } });
-    if (bound.code !== 0) { context.fail(scenario, 'npm', `The template's npm lock does not match the rax-sdk npm candidates: ${bindingError(bound.output)}`); return null; }
+    if (bound.code !== 0) { context.fail(scenario, 'npm', `The template's npm lock does not match the sdk npm candidates: ${bindingError(bound.output)}`); return null; }
   }
   return output;
 }
@@ -326,7 +326,7 @@ async function tools(context) {
     if (result.code !== 0 || !result.output.split(/\s+/).includes(expected))
       context.fail('S5', 'run', `dotnet tool run ${command} --version: exit code ${result.code}, '${result.output.trim().split('\n')[0]}'; expected ${expected}`);
   }
-  // doctor checks the restored Runic package set (compatibility-set); what the runner lacks, such as WebKitGTK for
+  // doctor checks the restored Runic Artifex package set (compatibility-set); what the runner lacks, such as WebKitGTK for
   // desktop-runtime, is the machine's business, not the train's.
   if (!dotnet(context, 'S5', 'restore', ['restore'], { cwd: output })) return;
   const doctor = context.run('S5', 'dotnet', ['tool', 'run', 'rax', 'doctor'], { cwd: output });
@@ -439,5 +439,5 @@ async function editor(context) {
     `-p:RaxSdkDependencyVersion=${context.versions.sdk}`, `-p:RaxSdkCsWebUiDependencyVersion=${cswebui}`,
     '-p:RaxApplicationFrontendInstallEnabled=false', '-p:RaxApplicationFrontendBuildEnabled=false',
     `-p:RestoreConfigFile=${config}`, '-p:RestoreLockedMode=false'], { cwd: checkout });
-  context.note('S8', `Translations editor at ${ref} with rax-sdk ${context.versions.sdk} (Views.CsWebUi ${cswebui}); informational, never fails the gate.`);
+  context.note('S8', `Translations editor at ${ref} with sdk ${context.versions.sdk} (Views.CsWebUi ${cswebui}); informational, never fails the gate.`);
 }

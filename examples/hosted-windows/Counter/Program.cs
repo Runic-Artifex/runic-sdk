@@ -16,7 +16,7 @@ await using var provider = new ServiceCollection().AddCounter().BuildServiceProv
 var translations = provider.GetRequiredService<TranslationContext>();
 
 // Hosted mode is the counter's choice: it defines the parameter, `hosted`, which its usage would not list, and only this
-// code path accepts a host. Runic defines no flag or environment variable for it, so an application without such a path
+// code path accepts a host. Runic Artifex defines no flag or environment variable for it, so an application without such a path
 // cannot be hosted, and nothing the counter starts inherits it.
 if (args is ["hosted"])
 {
@@ -35,7 +35,7 @@ if (args is ["hosted"])
     }
     catch (RaxHostedApplicationException error)
     {
-        // Started with `hosted` but not by a Runic host, such as from a terminal.
+        // Started with `hosted` but not by a Runic Artifex host, such as from a terminal.
         Console.Error.WriteLine($"The counter runs hosted only when a Runic application starts it ({error.Code}): {error.Message}");
         return 1;
     }

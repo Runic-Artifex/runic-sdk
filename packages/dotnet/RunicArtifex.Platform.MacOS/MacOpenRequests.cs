@@ -10,19 +10,19 @@ namespace RunicArtifex.Platform.MacOS;
 // in the bundle's Info.plist, before and after launch, and universal links: NSUserActivity web-browsing activities,
 // which AppKit hands only to the application delegate.
 //
-// Under RunicArtifex.Desktop's DesktopEventLoop.Run, Runic Desktop's application delegate owns the Apple event handlers from
+// Under RunicArtifex.Desktop's DesktopEventLoop.Run, Runic Artifex Desktop's application delegate owns the Apple event handlers from
 // before the application's code runs and keeps the events and links until a handler attaches
 // (raxAttachOpenEventHandler:); the handler here then receives them in order, so the open requests can be created
 // at any time, on any thread.
 //
-// Without it, the handlers here replace AppKit's, which would look for an NSApplication delegate that Runic does not
+// Without it, the handlers here replace AppKit's, which would look for an NSApplication delegate that Runic Artifex does not
 // set. finishLaunching installs AppKit's handlers and then dispatches the launch's own open event, so they are
 // installed again when it posts NSApplicationWillFinishLaunchingNotification, and creating them after launch is
-// refused. With web link hosts, a Runic application delegate (or, when the application set its own, a method added to
+// refused. With web link hosts, a Runic Artifex application delegate (or, when the application set its own, a method added to
 // its class) receives universal links, before or after launch.
 internal static partial class MacOpenEvents
 {
-    // The selectors of Runic Desktop's application delegate (RunicArtifex.Desktop's MacOsApplication).
+    // The selectors of Desktop's application delegate (RunicArtifex.Desktop's MacOsApplication).
     private const string AttachSelector = "raxAttachOpenEventHandler:", DetachSelector = "raxDetachOpenEventHandler:";
     // AEEventClass and AEEventID four-character codes.
     internal const uint CoreEventClass = 0x61657674, OpenDocuments = 0x6F646F63; // 'aevt', 'odoc'
@@ -38,7 +38,7 @@ internal static partial class MacOpenEvents
 
     internal static void Install(OpenRequestQueue queue, DesktopOpenOptions options)
     {
-        // Runic Desktop's event loop owns the application: its delegate keeps the events until this handler attaches.
+        // Desktop's event loop owns the application: its delegate keeps the events until this handler attaches.
         if (LifecycleOwner() is not 0 and var owner)
         {
             lock (Gate)
@@ -78,7 +78,7 @@ internal static partial class MacOpenEvents
         }
     }
 
-    // Universal links reach only the application delegate: Runic's, or the method added to the application's own.
+    // Universal links reach only the application delegate: Runic Artifex's, or the method added to the application's own.
     internal static unsafe void SetDelegate()
     {
         var application = Send(Class("NSApplication"), Sel("sharedApplication"));
@@ -153,7 +153,7 @@ internal static partial class MacOpenEvents
             s_queue = null; s_options = null;
             owner = s_owner; s_owner = 0;
         }
-        // Runic Desktop's delegate keeps later events for the next open requests.
+        // Desktop's delegate keeps later events for the next open requests.
         if (owner != 0) Arg(owner, Sel(DetachSelector), s_handler);
         // Events that arrive later find no queue and are ignored; the handlers stay installed so AppKit's do not
         // look for a delegate.
@@ -167,7 +167,7 @@ internal static partial class MacOpenEvents
         if (type == 0) throw new InvalidOperationException("The open event handler class already exists.");
         AddMethod(type, Sel("handleEvent:withReplyEvent:"), (nint)(delegate* unmanaged[Cdecl]<nint, nint, nint, nint, void>)&Handle, "v@:@@");
         AddMethod(type, Sel("willFinishLaunching:"), (nint)(delegate* unmanaged[Cdecl]<nint, nint, nint, void>)&WillFinishLaunching, "v@:@");
-        // The universal links that Runic Desktop's application delegate hands on.
+        // The universal links that Desktop's application delegate hands on.
         AddMethod(type, Sel(ContinueActivity), (nint)(delegate* unmanaged[Cdecl]<nint, nint, nint, nint, nint, byte>)&Continue, ContinueTypes);
         RegisterClass(type);
         return type;
@@ -224,7 +224,7 @@ internal static partial class MacOpenEvents
         catch { /* An Apple event handler must not throw into AppKit; a malformed event opens nothing. */ }
     }
 
-    // NSApp's delegate when it is Runic Desktop's, which exists while DesktopEventLoop.Run runs. Reads NSApp without
+    // NSApp's delegate when it is Desktop's, which exists while DesktopEventLoop.Run runs. Reads NSApp without
     // creating it, so any thread may ask.
     internal static unsafe nint LifecycleOwner()
     {

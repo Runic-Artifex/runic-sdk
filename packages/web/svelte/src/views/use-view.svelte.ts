@@ -46,7 +46,7 @@ export interface UseViewOptions<TClient extends ViewClient> {
 
 export function useView<TClient extends ViewClient>(source: () => ViewSource<TClient>, options: UseViewOptions<TClient> = {}): ViewHandle<TClient> {
   const instance = getRaxInstance();
-  // The controller connects in the component's Runic instance, also when it retries.
+  // The controller connects in the component's Runic Artifex instance, also when it retries.
   const controller = instance.run(() => createViewController<TClient>({
     ...(options.release ? { release: options.release } : {}),
     ...(options.keepAlive === undefined ? {} : { keepAlive: options.keepAlive }),

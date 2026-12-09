@@ -1,13 +1,13 @@
 # @runic-artifex/views-translations
 
-Optional English and German text for Runic's own page messages: field errors (a
+Optional English and German text for Runic Artifex's own page messages: field errors (a
 number, date or time field that cannot read the user's text), the sentences of
 `describeBridgeError`, the key names of `formatShortcut`, and the validation
 texts that the NuGet package
 [`RunicArtifex.Application.Views.Translations`](../../dotnet/RunicArtifex.Application.Views.Translations/README.md)
 gives the built-in DataAnnotations attributes. It is the page side of the
-`rax-views` [Runic Translations](https://github.com/Runic-Artifex/translations)
-library catalog: prebuilt ES modules that need no Runic Translations package and
+`rax-views` [Runic Artifex Translations](https://github.com/Runic-Artifex/translations)
+library catalog: prebuilt ES modules that need no Translations package and
 follow the window's language.
 
 ```sh
@@ -67,7 +67,7 @@ cannot resolve a reference shows its English fallback.
 ## Change single messages
 
 The package declares its catalog (`raxTranslations` in `package.json`, and the
-`./rax-translations` export), so the Vite plugin of Runic Translations with
+`./rax-translations` export), so the Vite plugin of Translations with
 `dependencies: 'auto'` regenerates it with the application's `rax.json`
 `overrides` and languages, the same overrides the .NET build applies:
 
@@ -81,7 +81,7 @@ raxTranslations({ project: 'translations', dependencies: 'auto' })
 
 The catalog has English and German. A language of your page that it lacks gets
 an override file, `translations/overrides/rax-views/<locale>.ramf2`, with the
-messages you translate; the others show in English. Without one, Runic's text in
+messages you translate; the others show in English. Without one, Runic Artifex's text in
 that language is English. See
 [Change single messages](../../dotnet/RunicArtifex.Application.Views.Translations/README.md#change-single-messages),
 [Your other languages](../../dotnet/RunicArtifex.Application.Views.Translations/README.md#your-other-languages)

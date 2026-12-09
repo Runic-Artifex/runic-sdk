@@ -1,7 +1,7 @@
 # Attachments
 
 A profile window that shows binary content from .NET and takes files from the
-page, on Runic Desktop with a CommunityToolkit.Mvvm ViewModel (Views feature
+page, on Runic Artifex Desktop with a CommunityToolkit.Mvvm ViewModel (Views feature
 `blobs/1`, see
 [Blobs and uploads](../../packages/dotnet/RunicArtifex.Application.Views/README.md#blobs-and-uploads)).
 

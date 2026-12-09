@@ -469,7 +469,7 @@ internal static partial class MonitorSmoke
 
             // Saved and restored: the same position, top-left.
             await RequireRestoresAsync(host, saved, saved, savedFrame, "a saved top-left placement");
-            // As Runic 0.11 saved it: the frame's AppKit bottom-left corner and no Origin. It opens at the same place and
+            // As Runic Artifex 0.11 saved it: the frame's AppKit bottom-left corner and no Origin. It opens at the same place and
             // then reports the top-left placement.
             var legacy = new DesktopWindowPlacement
             {
@@ -618,7 +618,7 @@ internal static partial class MonitorSmoke
             ? SendRect(target, Sel(selector))
             : SendRectStret(target, Sel(selector));
 
-        // The standard menus Runic completed carry the application's titles, and DesktopHost.SetStandardMenuTitles
+        // The standard menus Runic Artifex completed carry the application's titles, and DesktopHost.SetStandardMenuTitles
         // retitles them while the application runs (S3).
         internal static async Task CheckTitlesAsync(DesktopHost host)
         {

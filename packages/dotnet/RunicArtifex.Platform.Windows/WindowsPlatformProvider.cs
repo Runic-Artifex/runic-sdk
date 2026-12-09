@@ -8,7 +8,7 @@ namespace RunicArtifex.Platform.Windows;
 /// Every factory throws <see cref="PlatformNotSupportedException"/> on another operating system or before Windows 8.
 /// The application ID that notifications and login startup require is the AppUserModelID and the Run value name: Windows
 /// has no other identity for a process outside an MSIX package. Window services (file dialogs, the clipboard and file
-/// handoff) belong to a window: Runic's hosts create them for each window, such as <c>DesktopPlatformServices.ForWindow</c> of
+/// handoff) belong to a window: Runic Artifex's hosts create them for each window, such as <c>DesktopPlatformServices.ForWindow</c> of
 /// RunicArtifex.Application.Views.Desktop.
 /// </remarks>
 [SupportedOSPlatform("windows")]
@@ -219,7 +219,7 @@ public static class WindowsPlatformProvider
     /// <see cref="IFileDialogs"/> show these dialogs for <see cref="OwnerPolicy.PreferOwner"/>, or call it directly.
     /// </para>
     /// <para>
-    /// Each dialog runs on a single-threaded apartment thread of its own, which Runic starts for it and ends when it
+    /// Each dialog runs on a single-threaded apartment thread of its own, which Runic Artifex starts for it and ends when it
     /// closes; call from any thread. Dialogs that several windows show at once are independent: each answers and closes
     /// on its own. Windows' foreground rules apply to a dialog without an owner: when another application, such as the
     /// browser that showed the request, is in the foreground, the dialog may open behind it with its taskbar button
@@ -249,7 +249,7 @@ public static class WindowsPlatformProvider
     /// <para>
     /// Windows reports the connectivity of its own internet check and the cost of the preferred connection
     /// (<c>GetNetworkConnectivityHint</c>, watched with <c>NotifyNetworkConnectivityHintChange</c>). A captive portal, and
-    /// a network whose check failed in another way, is constrained internet access, which Runic reports as
+    /// a network whose check failed in another way, is constrained internet access, which Runic Artifex reports as
     /// <see cref="DesktopNetworkConnectivity.CaptivePortal"/>. A fixed or variable cost, a connection over its data limit
     /// and roaming are metered.
     /// </para>
@@ -273,7 +273,7 @@ public static class WindowsPlatformProvider
     /// current session, and <c>GetSystemPowerStatus</c>, read again on each power status or Battery Saver change, the
     /// battery and saver state. A read takes the lock state from <c>WTSQuerySessionInformation</c>.
     /// </para>
-    /// <para>Windows gives an application about two seconds after <c>Suspending</c>; Runic does not delay the sleep. It
+    /// <para>Windows gives an application about two seconds after <c>Suspending</c>; Runic Artifex does not delay the sleep. It
     /// needs no window of the application.</para>
     /// </remarks>
     public static IDesktopPowerEvents CreatePowerEvents()

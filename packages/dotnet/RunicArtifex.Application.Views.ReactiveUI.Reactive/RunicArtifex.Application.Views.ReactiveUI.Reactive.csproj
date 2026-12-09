@@ -5,7 +5,7 @@
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>RunicArtifex.Application.Views.ReactiveUI.Reactive</PackageId>
-    <Description>System.Reactive-flavor ReactiveUI model-context scheduling, routing, view location, and activation for Runic Views.</Description>
+    <Description>System.Reactive-flavor ReactiveUI model-context scheduling, routing, view location, and activation for Runic Artifex Views.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- Selects the System.Reactive namespaces in the source shared with
          RunicArtifex.Application.Views.ReactiveUI. Only the scheduler adapter differs. -->

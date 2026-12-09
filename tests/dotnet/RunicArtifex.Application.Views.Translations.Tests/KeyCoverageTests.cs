@@ -8,7 +8,7 @@ using static RunicArtifex.Application.Views.Translations.Tests.CatalogTests;
 namespace RunicArtifex.Application.Views.Translations.Tests;
 
 // The key coverage of rax-views (sdk#881): every message has English and German text with the same arguments, and
-// every message has a consumer, so a text Runic adds fails here until it has German, and a message Runic stops using
+// every message has a consumer, so a text Runic Artifex adds fails here until it has German, and a message Runic Artifex stops using
 // fails until it is removed. The page's groups (field, bridge, shortcut) are checked against the page's keys by the
 // tests of @runic-artifex/views-translations; the shared platform.*_key modifier names are used by both.
 public sealed class KeyCoverageTests

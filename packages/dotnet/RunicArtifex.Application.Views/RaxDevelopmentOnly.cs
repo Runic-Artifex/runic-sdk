@@ -77,7 +77,7 @@ public static class RaxDevelopmentOnly
     }
 }
 
-// The InvalidOperationException of RaxDevelopmentOnly.Removed. Its message is Runic's own and names only the ViewModel
+// The InvalidOperationException of RaxDevelopmentOnly.Removed. Its message is Runic Artifex's own and names only the ViewModel
 // type, so a page may show it in every configuration.
 internal sealed class RaxDevelopmentOnlyRemovedException(Type viewModel) : InvalidOperationException(
     $"{viewModel.FullName} is development-only ([RaxDevelopmentOnly]), and this build turned development-only views off "

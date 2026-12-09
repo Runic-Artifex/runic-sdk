@@ -2,9 +2,9 @@
 
 The macOS provider of the RunicArtifex.Platform services for macOS arm64. `MacOSPlatformProvider` creates the application-scoped services, including the status icon and login startup, without a window; the services take no application ID because macOS identifies the application by its bundle. Every factory is annotated `[SupportedOSPlatform("macos")]` and throws `PlatformNotSupportedException` on another operating system; the privileged actions report unavailable instead, because generated code registers them everywhere. The window services (AppKit file dialogs, the clipboard, file handoff, message boxes and the Dock tile's badge and progress) belong to a window: RunicArtifex.Application.Views.Desktop's `DesktopPlatformServices.ForWindow` and `AddRaxPlatformServices()` create them for each window. Native handles and selected paths remain in C#.
 
-A presentation without a native window, such as a CS-WebUI browser window or a menu-bar-only application, uses `MacOSPlatformProvider.CreateUnownedFileDialogs()`: `NSOpenPanel` and `NSSavePanel` as panels of their own, with the same options as a window's sheets. Pass it to RunicArtifex.Application.Views.CsWebUi's `services.AddRaxPlatformServices(...)` so each window's `IFileDialogs` shows them for `OwnerPolicy.PreferOwner`, or call it directly from any thread. The panels run on the main thread through the main dispatch queue, which Runic Desktop's event loop and `RaxCsWebUiHost.Run` serve. Under an AppKit event loop (`[NSApp run]`) a panel does not block it (`beginWithCompletionHandler:`), so two panels may be shown at once and each closes on its own; without one the panel runs modally (`runModal`) until it closes, and another panel or unowned alert requested meanwhile waits until it has closed, as AppKit's modal sessions end only in the reverse order of their start. Cancellation closes a shown panel, also a modal one, through the main run loop, and ends a waiting request at once. The application activates for the panel (`activate` on macOS 14 and later, where activation succeeds when the active application yields), and the panel is ordered in front of other applications' windows either way.
+A presentation without a native window, such as a CS-WebUI browser window or a menu-bar-only application, uses `MacOSPlatformProvider.CreateUnownedFileDialogs()`: `NSOpenPanel` and `NSSavePanel` as panels of their own, with the same options as a window's sheets. Pass it to RunicArtifex.Application.Views.CsWebUi's `services.AddRaxPlatformServices(...)` so each window's `IFileDialogs` shows them for `OwnerPolicy.PreferOwner`, or call it directly from any thread. The panels run on the main thread through the main dispatch queue, which Runic Artifex Desktop's event loop and `RaxCsWebUiHost.Run` serve. Under an AppKit event loop (`[NSApp run]`) a panel does not block it (`beginWithCompletionHandler:`), so two panels may be shown at once and each closes on its own; without one the panel runs modally (`runModal`) until it closes, and another panel or unowned alert requested meanwhile waits until it has closed, as AppKit's modal sessions end only in the reverse order of their start. Cancellation closes a shown panel, also a modal one, through the main run loop, and ends a waiting request at once. The application activates for the panel (`activate` on macOS 14 and later, where activation succeeds when the active application yields), and the panel is ordered in front of other applications' windows either way.
 
-File panels are owned sheets. Filters restrict the panel to the union of their extensions and MIME types through `UTType` content types (macOS 11 and later; `image/*` and the other top-level wildcards map to their abstract types), and a save panel may add the first allowed extension to a name typed without one. AppKit shows no filter pop-up of its own: with `ShowFilterChoice`, Runic adds an `NSPopUpButton` accessory listing the filters, which switches the panel to the chosen filter's types and is reported as the result's `SelectedFilter`; without it the user cannot switch between filters and `SelectedFilter` is `null`. `OpenFilesAsync` and `OpenDirectoriesAsync` use `allowsMultipleSelection`, with security-scoped access for each selected URL, and the initial folder sets `directoryURL`. The retained selected NSURL keeps its security-scoped access until its lease closes; each successful scope start has exactly one stop. A sandboxed selection, or one requiring a security scope, cannot authorize sibling staging: its lease stages each write in the volume's item replacement directory (`NSItemReplacementDirectory`) and replaces the file with `NSFileManager.replaceItemAtURL`, which keeps the file's metadata, as `NSDocument` does; a new file is renamed into place with `renamex_np(RENAME_EXCL)`, which never replaces a name that appeared since selection. Keeping access across launches is `CreateFileBookmarks()` (below); a lease's `CreateBookmarkAsync` creates the same `NSURL` bookmark, and `OpenDocumentAsync` reopens it as a document ([Document apps](../RunicArtifex.Platform/README.md#document-apps)).
+File panels are owned sheets. Filters restrict the panel to the union of their extensions and MIME types through `UTType` content types (macOS 11 and later; `image/*` and the other top-level wildcards map to their abstract types), and a save panel may add the first allowed extension to a name typed without one. AppKit shows no filter pop-up of its own: with `ShowFilterChoice`, Runic Artifex adds an `NSPopUpButton` accessory listing the filters, which switches the panel to the chosen filter's types and is reported as the result's `SelectedFilter`; without it the user cannot switch between filters and `SelectedFilter` is `null`. `OpenFilesAsync` and `OpenDirectoriesAsync` use `allowsMultipleSelection`, with security-scoped access for each selected URL, and the initial folder sets `directoryURL`. The retained selected NSURL keeps its security-scoped access until its lease closes; each successful scope start has exactly one stop. A sandboxed selection, or one requiring a security scope, cannot authorize sibling staging: its lease stages each write in the volume's item replacement directory (`NSItemReplacementDirectory`) and replaces the file with `NSFileManager.replaceItemAtURL`, which keeps the file's metadata, as `NSDocument` does; a new file is renamed into place with `renamex_np(RENAME_EXCL)`, which never replaces a name that appeared since selection. Keeping access across launches is `CreateFileBookmarks()` (below); a lease's `CreateBookmarkAsync` creates the same `NSURL` bookmark, and `OpenDocumentAsync` reopens it as a document ([Document apps](../RunicArtifex.Platform/README.md#document-apps)).
 
 Clipboard reads distinguish no text (`null`) from empty text, enforce a UTF-16 character bound before copying to managed memory, and detect concurrent pasteboard replacement. The clipboard uses ApplicationServices C Pasteboard APIs and CoreFoundation to report OSStatus failures without Objective-C exception unwinding. Writes use the native API's actual outcome once native mutation begins. Presentation dispatch must stop accepting new work before scoped shutdown; existing panel cancellation and native resource release drain on AppKit's main queue even after the owner becomes unavailable.
 
@@ -21,8 +21,8 @@ Native clipboard ABI references: [Apple Pasteboard functions](https://developer.
 `dotnet rax package macos --sandbox`, or `RaxMacSandbox` in the project,
 signs the bundle for the App Sandbox, which the Mac App Store requires
 ([packaging guide](../../../docs/packaging.md#app-sandbox-and-the-mac-app-store)).
-Sandboxing is opt-in. A sandboxed Runic Desktop application opens its windows
-as usual: the page comes from Runic's loopback server and talks to it over the
+Sandboxing is opt-in. A sandboxed Desktop application opens its windows
+as usual: the page comes from Runic Artifex's loopback server and talks to it over the
 bridge, which the `network.server` and `network.client` entitlements allow.
 CI runs such an application (`tests/native/RunicArtifex.Sandbox.Probe`). What the
 sandbox changes:
@@ -40,7 +40,7 @@ sandbox changes:
   available as outside the sandbox. A document app cannot create sibling
   files, such as lock files or a backup beside the document: that needs
   related-item declarations (`NSIsRelatedItemType`) and an `NSFilePresenter`,
-  which Runic does not provide. Recent files need
+  which Runic Artifex does not provide. Recent files need
   `com.apple.security.files.bookmarks.app-scope`, which `--sandbox` adds:
   store the bytes of the lease's `CreateBookmarkAsync` and reopen them with
   `CreateFileBookmarks().OpenDocumentAsync`, whose lease keeps the bookmark's
@@ -48,25 +48,25 @@ sandbox changes:
   way three times and reopens it in a second launch; a file chosen in a panel
   outside the container needs a person to choose it.
 - **Privileged actions** are not supported in the sandbox: the Mac App Store
-  does not accept a bundle with a launch daemon, and Runic does not test the
+  does not accept a bundle with a launch daemon, and Runic Artifex does not test the
   daemon's registration or its XPC connection from a sandboxed application.
   Ship an application that needs them outside the sandbox, signed with a
   Developer ID.
 - **Volumes.** Listing reads Disk Arbitration. Mounting, unmounting and
   ejecting ask Disk Arbitration to act for the application, and `UnlockAsync`
   runs `diskutil`, which inherits the sandbox; expect them to fail with
-  `PermissionDenied` or `Other` there. Runic does not test them in the sandbox.
+  `PermissionDenied` or `Other` there. Runic Artifex does not test them in the sandbox.
   An application that manages disks ships outside the sandbox.
 - **Other programs.** A program the application starts inherits its sandbox.
 
 ## Supported macOS versions
 
-Runic supports macOS 15 and later on Apple silicon (`osx-arm64`); Intel Macs
+Runic Artifex supports macOS 15 and later on Apple silicon (`osx-arm64`); Intel Macs
 (`osx-x64`) are not supported ([release policy](../../../eng/release/README.md#supported-platforms)).
 macOS 15, the oldest macOS .NET 10 supports, stays the documented minimum, but
 CI tests only the latest macOS on Apple silicon.
 Every service of this package works on those versions. The sections below name
-the older macOS version some services need; Runic does not test or support
+the older macOS version some services need; Runic Artifex does not test or support
 those older versions:
 
 | Service | Needs |
@@ -223,7 +223,7 @@ launch and while the application runs, and the arguments of launches from a
 terminal. The events arrive while the Desktop event loop runs. URLs with
 schemes not in the options are ignored.
 
-Under Runic Desktop's `DesktopEventLoop.Run`, Runic's application delegate
+Under Desktop's `DesktopEventLoop.Run`, Runic Artifex's application delegate
 receives the open events and universal links from before the application's code
 runs and keeps them (up to 64) until open requests exist. Create them on any
 thread, also after the first window or status icon: the launch's own event,
@@ -236,8 +236,8 @@ as the application finishes launching, so creating them later throws
 
 With `WebLinkHosts`, universal links to those hosts are requests too. AppKit
 hands a universal link (an `NSUserActivity` of type
-`NSUserActivityTypeBrowsingWeb`) only to the application delegate: Runic
-Desktop's under the Desktop event loop. Without it, Runic sets a delegate that
+`NSUserActivityTypeBrowsingWeb`) only to the application delegate: Runic Artifex
+Desktop's under the Desktop event loop. Without it, Runic Artifex sets a delegate that
 implements `application:continueUserActivity:restorationHandler:` and
 `applicationSupportsSecureRestorableState:` (YES) and nothing else; an
 application with its own delegate, set before or after, gets the first method

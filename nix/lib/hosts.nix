@@ -1,8 +1,8 @@
-# What each Runic host loads at run time on Linux. The libraries are loaded with dlopen, so they are
+# What each Runic Artifex host loads at run time on Linux. The libraries are loaded with dlopen, so they are
 # runtime dependencies on the wrapper's LD_LIBRARY_PATH, never bundled.
 #
-#   desktop       Runic Desktop on GTK 3 and WebKitGTK 4.1
-#   desktop-gtk4  Runic Desktop on GTK 4 and WebKitGTK 6.0
+#   desktop       Runic Artifex Desktop on GTK 3 and WebKitGTK 4.1
+#   desktop-gtk4  Desktop on GTK 4 and WebKitGTK 6.0
 #   cswebui       CS-WebUI, which opens an installed browser. GTK and WebKitGTK stay off the library path:
 #                 CS-WebUI initialises GTK whenever it can load it, even when serving without a display.
 #   null          no host, such as a command-line program

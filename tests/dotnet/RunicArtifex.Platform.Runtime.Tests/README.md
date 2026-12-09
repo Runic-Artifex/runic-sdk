@@ -2,7 +2,7 @@
 
 This non-packable TUnit test application (Microsoft.Testing.Platform) verifies the host-neutral
 `RunicArtifex.Platform.Runtime` contracts and the Windows, Linux, and macOS provider integrations. It has no
-dependency on the Runic Application Views API.
+dependency on the Runic Artifex Application Views API.
 
 Run the deterministic conformance suite from the locked development environment. The explicit
 native cases below are skipped unless a filter selects them:

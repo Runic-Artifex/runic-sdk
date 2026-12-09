@@ -30,7 +30,7 @@ internal static class MacOsMainMenu
         new(titles.HideOthers, "hideOtherApplications:", "h", Command | Option),
         new(titles.ShowAll, "unhideAllApplications:", "", 0),
         Separator,
-        // Under the Desktop event loop, AppKit's terminate:, which takes Runic's one quit path
+        // Under the Desktop event loop, AppKit's terminate:, which takes Runic Artifex's one quit path
         // (DesktopHostOptions.ConfirmQuitAsync, then each close guard); without it, asks each window to close.
         new(titles.Quit, QuitAction, "q", Command, OwnTarget: true),
     ];
@@ -58,7 +58,7 @@ internal static class MacOsMainMenu
 
     internal static readonly string[] FileActions = ["performClose:"];
 
-    // Open Recent (MacOSDesktopOptions.OpenRecentMenu), first in the standard File menu: a submenu that Runic fills from
+    // Open Recent (MacOSDesktopOptions.OpenRecentMenu), first in the standard File menu: a submenu that Runic Artifex fills from
     // NSDocumentController's recent documents as it opens, above Clear Menu, which sends clearRecentDocuments: to the
     // document controller. A chosen document is delivered as an open-documents event (MacOsApplication.OpenFileUrls).
     internal const string OpenRecentIdentifier = "rax.menu.file.openRecent";

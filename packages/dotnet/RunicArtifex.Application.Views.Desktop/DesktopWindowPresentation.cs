@@ -4,7 +4,7 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Application.Views.Desktop;
 
-// IRaxWindowPresentation of a Runic Window on Runic Desktop: its DesktopWindow, embedded or an installed browser after
+// IRaxWindowPresentation of a Runic Artifex Window on Runic Artifex Desktop: its DesktopWindow, embedded or an installed browser after
 // a fallback. RaxDesktopHost gives it to the Window once the window opened (RaxWindowOpening.UsePresentation); the
 // Window raises its changes in its model turns.
 internal sealed class DesktopWindowPresentation : IRaxWindowPresentation

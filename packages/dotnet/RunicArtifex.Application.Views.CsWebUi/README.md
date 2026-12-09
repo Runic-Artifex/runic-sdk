@@ -1,9 +1,9 @@
 # RunicArtifex.Application.Views.CsWebUi
 
-Present Runic Windows and Views with [CS-WebUI](https://github.com/Runic-Artifex/cs-webui).
+Present Runic Artifex Windows and Views with [CS-WebUI](https://github.com/Runic-Artifex/cs-webui).
 New projects select it with `dotnet new rax-app --host cswebui`; it opens the
 app in a browser window and is supported on a best-effort basis. The template
-defaults to the native [Runic Desktop](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md) host.
+defaults to the native [Runic Artifex Desktop](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md) host.
 
 ```sh
 dotnet add package RunicArtifex.Application.Views.CsWebUi --prerelease
@@ -56,10 +56,10 @@ while `CanCloseAsync` decides the user's close; elsewhere it opens unguarded
 
 `ValidateWindow<TWindow>` checks at startup that the generated Bridge for the
 ViewModel is registered and returns a `RaxWindowValidationResult`, the same
-result Runic Desktop returns. `OpenWindowAsync` repeats the check before it
+result Desktop returns. `OpenWindowAsync` repeats the check before it
 creates the native window. A missing `AddRaxViews()` throws a
 `RaxWindowConfigurationException` (an `InvalidOperationException`) whose
-diagnostic has the code `bridge-not-registered`, the same code Runic Desktop
+diagnostic has the code `bridge-not-registered`, the same code Desktop
 reports, and a remediation, instead of a dependency-injection error. It is
 logged as event 1050 through the provider's `ILoggerFactory`.
 `ValidateWindow` asks the container through `IServiceProviderIsService`; a
@@ -110,11 +110,11 @@ browser, with no fallback. WebUI itself reads no browser variable such as
 
 On macOS this package has no native window mode, and none is planned: a window
 is a browser window, or with `UseWebView` the WKWebView window that WebUI creates
-and runs from its own main-thread loop. Runic does not run AppKit for it, so
-CS-WebUI windows on macOS get no Runic window features (native menu bar, close
+and runs from its own main-thread loop. Runic Artifex does not run AppKit for it, so
+CS-WebUI windows on macOS get no Runic Artifex window features (native menu bar, close
 confirmation, file drops, window-owned platform services), as on the other
-platforms, and Runic's CI does not exercise `UseWebView` there. An application
-that needs a native macOS window uses Runic Desktop, whose `RaxDesktopHost.Run`
+platforms, and Runic Artifex's CI does not exercise `UseWebView` there. An application
+that needs a native macOS window uses Desktop, whose `RaxDesktopHost.Run`
 runs the Desktop event loop on the macOS main thread; the same Windows and
 ViewModels run on both hosts. For native
 windows and platform services, use
@@ -125,7 +125,7 @@ ViewModels that take them resolve on both hosts. CS-WebUI windows have no native
 owner, so every operation, `AnnounceAsync` included, and the capability snapshot report
 `Unavailable(OwnerUnavailable)`. It also registers one `IDesktopSettings`,
 `IDesktopNotifications`, `IDesktopStatusIcon`, `IDesktopLoginStartup` and
-`IDesktopInhibition`, the same application services as Runic Desktop, whose
+`IDesktopInhibition`, the same application services as Desktop, whose
 requests return `Unavailable(ProviderNotConfigured)`: this package selects no
 native provider. They need no window, so register a platform provider's service,
 such as `WindowsPlatformProvider.CreateSettings()` or
@@ -136,7 +136,7 @@ lists each service's result on both hosts.
 
 File dialogs need no owner window on the user's own desktop. Pass a provider's
 unowned dialogs to `AddRaxPlatformServices`, and each window's `IFileDialogs`
-shows them for `OwnerPolicy.PreferOwner`, as Runic Desktop does for a window
+shows them for `OwnerPolicy.PreferOwner`, as Desktop does for a window
 without native dispatch:
 
 ```csharp
@@ -157,7 +157,7 @@ if (await files.OpenDirectoryAsync(new(OwnerPolicy.PreferOwner) { Title = "Open 
 
 The application references the provider packages it passes (RunicArtifex.Platform.Windows,
 RunicArtifex.Platform.MacOS, RunicArtifex.Platform.Linux.Portal); this package still selects
-none. Open, multiple, directory, document and save selection work as on Runic
+none. Open, multiple, directory, document and save selection work as on Runic Artifex
 Desktop, with the request's title, filters, initial directory and suggested name;
 the buttons are the platform's own. Cancellation closes a shown dialog. A
 `RequireOwner` request, the options' default, still reports `OwnerUnavailable`,
@@ -214,12 +214,12 @@ and a Window opened with `RaxWindowOptions.Owner` or `Modality` opens on its
 own and logs `WindowOwnerIgnored` (event 1180). `ValidateWindow` reports the
 warning `window-owner-unsupported` (`RaxCsWebUiHost.OwnerUnsupportedCode`).
 `IRaxWindowService.FindOrOpenAsync`, `ActivateAsync` and `OpenForResultAsync`
-work as on Runic Desktop, with the activation this host has.
+work as on Desktop, with the activation this host has.
 
 When WebUI cannot show a window, because it finds no browser, the selected
 browser does not exist or does not start, or the page does not connect within
 the connection timeout, `OpenWindowAsync` throws a
-`RaxWindowConfigurationException`, as Runic Desktop does when no presentation
+`RaxWindowConfigurationException`, as Desktop does when no presentation
 can open. Its diagnostic names the browser, its path and the reason, with the
 code `browser-not-found`, `browser-not-started`, `browser-not-connected`,
 `webview-not-started` or, for another WebUI error such as an unusable
@@ -248,7 +248,7 @@ until a line is read from standard input or the process ends, so a test
 harness or remote browser can drive the unchanged application. Write the line
 on Windows too; the
 [serve-only protocol](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#automation)
-is the same as on Runic Desktop, and `RaxServeOnlyApplication` in
+is the same as on Desktop, and `RaxServeOnlyApplication` in
 [RunicArtifex.Application.Testing](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Testing/README.md#the-whole-application-in-a-browser)
 implements it for browser tests. In serve-only mode `ValidateWindow` checks no
 browser. On Linux with GTK 3 and WebKitGTK 4.1 installed, WebUI initializes
@@ -289,7 +289,7 @@ application has no fallback for such a path either.
 Since 0.23 (#1148) a `UseWebView` window asks before it closes on Windows and
 Linux: when the user closes a Window with `GuardClose`, with the close button,
 Alt+F4 or the window manager, the window stays open while `CanCloseAsync`
-decides in a model turn, as on Runic Desktop. When it allows, the host closes
+decides in a model turn, as on Desktop. When it allows, the host closes
 the window with `WebUiWindow.Close`, which CS-WebUI never sends through the
 close handler again; when it refuses, the window stays as it was. A second
 close while the guard asks is ignored. `window.RequestCloseAsync()` asks the
@@ -321,7 +321,7 @@ close handler before `ConfigureWindow` runs, so an application that calls
 Since 0.23 (#1190) a Window with a close drain (`RaxWindowOptions.CloseDrain`,
 or `RaxCsWebUiHostOptions.CloseDrain` for every Window) keeps a `UseWebView`
 window on Windows and Linux open after its close was decided, the user's once
-the guard agreed or `RequestCloseAsync`'s, as Runic Desktop's embedded window
+the guard agreed or `RequestCloseAsync`'s, as Desktop's embedded window
 does: operation admission stops, the page receives `closing` with
 `draining: true` and stays connected, and the window closes through
 `WebUiWindow.Close` once the Window's operations, awaited commands and
@@ -344,7 +344,7 @@ ignored.
 | `UseWebView` on Windows (WebView2) and Linux (WebKitGTK) | Yes |
 | `RAX_APPLICATION_SERVE_ONLY=1` | Yes, when serving ends |
 | `UseWebView` on macOS (WKWebView) | No: the window closes at once, event 1055; WebUI learns of the close only afterwards |
-| Browser window | No: event 1055; the browser closes its window without asking, and no Runic host can keep an installed browser's window open (D077.3) |
+| Browser window | No: event 1055; the browser closes its window without asking, and no Runic Artifex host can keep an installed browser's window open (D077.3) |
 | `RaxCsWebUiHostOptions.ShowWindow` | No: event 1055; the host cannot tell how the window is shown |
 
 The CS-WebUI host handles no termination signal (Ctrl+C, SIGTERM): the process
@@ -358,7 +358,7 @@ placement, the restored bounds and whether it is maximized, in
 `IRaxWindowPresentation.Placement`, and takes one with `SetPlacementAsync`,
 `MaximizeAsync` and `RestoreAsync`; `Features` has `Placement` and `Maximize`.
 Save the placement when the Window closes and pass it back with
-`RaxCsWebUiHostOptions.Placement` at the next start, as with Runic Desktop's
+`RaxCsWebUiHostOptions.Placement` at the next start, as with Desktop's
 `RaxDesktopHostOptions.Placement`:
 
 ```csharp
@@ -385,7 +385,7 @@ Linux. `PropertyChanged` reports a change in a model turn, so a drag reaches
 the ViewModel as a few changes, not one per pixel. A placement, the initial one
 included, is kept on a monitor that exists now: bounds off every monitor's
 work area move onto the one they are nearest, and bounds larger than it shrink
-to fit, by Runic Desktop's rule.
+to fit, by Desktop's rule.
 
 | Window | Reported | Taken |
 | --- | --- | --- |
@@ -399,7 +399,7 @@ to fit, by Runic Desktop's rule.
 - The units are CS-WebUI's (`WebUiWindowPlacement`): on Windows the outer
   window rectangle in screen coordinates, scaled as the process's DPI
   awareness scales them; on Linux GTK's window size, without the frame, and the
-  frame's position. They are not Runic Desktop's, so save a placement per host.
+  frame's position. They are not Desktop's, so save a placement per host.
 - Before a window shows, WebUI takes positions from 0 × 0 to 3000 × 1800 and
   sizes from 100 to 3840 pixels only; a WebView window takes the whole
   placement, a negative position included, once it is shown.
@@ -431,10 +431,10 @@ when the browser process WebUI started holds its listener. See
 ## Menu bar
 
 A CS-WebUI window has no native menu bar, so the page renders the host's bar
-with its own menubar component, as a Runic Desktop window with
+with its own menubar component, as a Desktop window with
 `DesktopMenuBarPresentation.Page` does. Declare the menus with
 `RaxCsWebUiHostOptions.MenuBar`, the same `DesktopMenu` model and rules as
-Runic Desktop's `DesktopHostOptions.MenuBar`, and run them with the Window's
+Desktop's `DesktopHostOptions.MenuBar`, and run them with the Window's
 root ViewModel (`IRaxMenuCommandSource`):
 
 ```csharp
@@ -453,7 +453,7 @@ The page reads the bar with `createMenuBarController()` from
 adapters; see
 [In-page menu bar](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#in-page-menu-bar).
 The bar is served on the reserved route `rax.menu-bar`, with menu bar page
-protocol 2 as on Runic Desktop
+protocol 2 as on Desktop
 ([specs/desktop/menu-bar-page.md](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/menu-bar-page.md)),
 from the same source, so the same frontend runs on both hosts. Its pushes to
 one connection travel through the connection's mailbox
@@ -490,11 +490,11 @@ path the source does not declare answers 404, and a Window whose
 file handler turns WebUI's authentication cookie off for the whole process,
 the host turns it back on after installing its handler (see [Security](#security)). Load `webui.js` (served by WebUI) and
 `rax-views.js` before the generated client in `index.html`; the same page then
-runs on Runic Desktop, whose package copies its own client as `rax-views.js`.
+runs on Desktop, whose package copies its own client as `rax-views.js`.
 A project that references both hosts sets `RaxApplicationHost` (`cswebui` or
 `desktop`); see
 [the host of a page](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#the-host-of-a-page).
-Since 0.23 the build no longer copies the client as `rax-cswebui.js`
+Since 0.23 the build no longer copies the client as `runic-cswebui.js` <!-- rax-rename: keep -->
 (deprecated in 0.22): a page that loads that name gets a 404 and no Bridge, and
 the build reports warning `RAXBRIDGE019`. The script adapts
 `window.webui` to the generated client's transport contract, `__raxBridge`.
@@ -506,7 +506,7 @@ connection state itself. Loaded after WebUI created `window.webui`, the script
 checks the connection every 250 ms instead.
 
 The script sends each Bridge request as soon as the page makes it, so several
-requests can reach WebUI at once. Runic relies on WebUI's fix for concurrent calls
+requests can reach WebUI at once. Runic Artifex relies on WebUI's fix for concurrent calls
 (webui-dev/webui#721): before it, native WebUI could assign one event slot to
 two calls that arrive together. One call could then run with the other's
 arguments or receive the other's reply, and one of them could receive no reply
@@ -520,7 +520,7 @@ cs-webui#33). An application that loads its own WebUI through
 `CSWEBUI_NATIVE_LIBRARY` or `WebUiNativeLibrary.SetLibraryPath` needs
 `efac0e24d` or later for concurrent calls, and `8a55352c2` or later for the
 behaviour this package is tested with.
-WebUI reports no version or commit that Runic could check, so the host logs
+WebUI reports no version or commit that Runic Artifex could check, so the host logs
 event 2101 `CsWebUiNativeLibraryUnchecked` (Warning) once, before the first
 window opens, when such a library is configured.
 Applications that keep their own copy of the client must update it: the
@@ -625,10 +625,10 @@ the window's language only, and do not log or store them. A page can stop
 sending them with `configureClientLanguages({ send: false })` from
 `@runic-artifex/views`, called in `main.ts` before it connects.
 
-## Runic's own text
+## Runic Artifex's own text
 
-The text Runic itself shows in a CS-WebUI application follows the same hooks
-as on Runic Desktop: validation messages take `RaxValidationOptions.TextFor`
+The text Runic Artifex itself shows in a CS-WebUI application follows the same hooks
+as on Desktop: validation messages take `RaxValidationOptions.TextFor`
 in every window, and the platform services' dialogs (where the platform has no
 translated text of its own) and the in-page bar's shortcut labels take
 `DesktopPlatformTexts.Current` (the bar shows English Ctrl/Shift/Alt unless the
@@ -662,11 +662,11 @@ window, and WebUI's **Resource Not Available** for a file a web root folder
 (`RaxWindowOptions.ContentRoot`, `www/`) does not have. WebUI sends them
 itself, before or without the file handler, and has no way to replace them, so
 `DesktopPlatformTexts`' `AccessDeniedTitle` and `ContentInUseMessage` apply to
-Runic Desktop's browser windows only.
+Desktop's browser windows only.
 
 ## Security
 
-This host adds no admission of its own. Runic Desktop checks the `Origin` of
+This host adds no admission of its own. Desktop checks the `Origin` of
 each connection, requires a per-surface session credential and binds an
 installed browser with a client cookie; in a CS-WebUI window, who can connect
 is decided by native WebUI alone: its local server, the token it writes into
@@ -685,7 +685,7 @@ decisions:
   the browser. It receives the page, WebUI's authentication cookie and the
   token in `webui.js`, so it can call the window's Bridge as the application's
   user, and WebUI refuses the browser's page. This holds for every CS-WebUI
-  window. On a machine shared with other users, prefer Runic Desktop.
+  window. On a machine shared with other users, prefer Desktop.
 - **Serve-only mode.** With `RAX_APPLICATION_SERVE_ONLY=1` the window writes
   its URL to standard output and waits for a client. The first local client to
   connect gets the window, as above, and on a shared machine that can be another
@@ -699,8 +699,8 @@ decisions:
 - **Your own WebUI build.** A library from `CSWEBUI_NATIVE_LIBRARY` or
   `WebUiNativeLibrary.SetLibraryPath` must include WebUI commit `efac0e24d`:
   with an older WebUI, Bridge calls that arrive together can run with each
-  other's arguments or receive each other's replies. Runic is tested with
-  `8a55352c2`, which CsWebUi 2.5.0-beta.4.11 bundles (see above). Runic cannot
+  other's arguments or receive each other's replies. Runic Artifex is tested with
+  `8a55352c2`, which CsWebUi 2.5.0-beta.4.11 bundles (see above). Runic Artifex cannot
   check a custom build, so the host logs event 2101 when one is configured.
 
 - **Embedded frontends and file handlers.** WebUI turns its authentication
@@ -727,9 +727,9 @@ decisions:
   window is connected (the host sizes a window before it shows it). An
   application that uses them needs `'unsafe-eval'`.
 
-Runic does not review native WebUI's admission. For a page that shows
-untrusted content, or a machine shared with other users, prefer Runic Desktop
-(`RunicArtifex.Application.Views.Desktop`), whose admission Runic implements and
+Runic Artifex does not review native WebUI's admission. For a page that shows
+untrusted content, or a machine shared with other users, prefer Desktop
+(`RunicArtifex.Application.Views.Desktop`), whose admission Runic Artifex implements and
 documents.
 
 See the [RunicArtifex.Application.Views package guide](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md)

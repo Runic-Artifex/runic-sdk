@@ -1,7 +1,7 @@
 # RaxWindowApp
 
 A .NET 10 desktop application with a __FRONTEND_NAME__ frontend, created from the
-Runic application template. C# owns the application state and commands;
+Runic Artifex application template. C# owns the application state and commands;
 __FRONTEND_NAME__ renders it.
 
 ## Run it
@@ -29,7 +29,7 @@ or the .NET 11 SDK together with the .NET 10 runtime, which the application
 runs on.
 
 If something is missing, `dotnet rax doctor` checks the .NET SDK and
-runtime, Node.js or Bun, __PACKAGE_MANAGER_NAME__, the lock file, and the Runic
+runtime, Node.js or Bun, __PACKAGE_MANAGER_NAME__, the lock file, and the Runic Artifex
 package versions. It works before the first restore.
 
 `dotnet build` and `dotnet run` also work without the tool. The first build
@@ -108,18 +108,18 @@ the first one:
 | --- | --- |
 | `RaxWindowApp` | The Window with `DOTNET_ENVIRONMENT=Development`: the browser's developer tools on the page (F12 or Inspect) and detailed Bridge errors. |
 <!--#if (host == "cswebui") -->
-| `RaxWindowApp (CS-WebUI script debugging)` | The same, with the DevTools Protocol of the Window's Chrome or Edge on `http://127.0.0.1:9225/` (`RAX_WEBUI_REMOTE_DEBUGGING_PORT`, honoured in Development only). In Visual Studio, start it, then use Runic DevKit's Attach to the Page (JavaScript), or Debug > Attach to Process with the connection type "JavaScript and TypeScript (Chrome DevTools/V8 Inspector)", target `http://127.0.0.1:9225/`, and pick the page. Firefox and the platform WebView fallback open no port. Any local process can attach to the port while the Window runs. |
+| `RaxWindowApp (CS-WebUI script debugging)` | The same, with the DevTools Protocol of the Window's Chrome or Edge on `http://127.0.0.1:9225/` (`RAX_WEBUI_REMOTE_DEBUGGING_PORT`, honoured in Development only). In Visual Studio, start it, then use Runic Artifex DevKit's Attach to the Page (JavaScript), or Debug > Attach to Process with the connection type "JavaScript and TypeScript (Chrome DevTools/V8 Inspector)", target `http://127.0.0.1:9225/`, and pick the page. Firefox and the platform WebView fallback open no port. Any local process can attach to the port while the Window runs. |
 <!--#endif -->
 
 To stop at breakpoints in `Frontend/src` in Visual Studio, use **Debug the
-Window** of [Runic DevKit for Visual Studio](https://github.com/Runic-Artifex/editors/blob/main/visualstudio/README.md)
+Window** of [Runic Artifex DevKit for Visual Studio](https://github.com/Runic-Artifex/editors/blob/main/visualstudio/README.md)
 (Tools > Runic). It starts `dotnet rax dev --no-window`, starts the Window
 under the .NET debugger with a DevTools Protocol port, and attaches Visual
 Studio's JavaScript debugger to the page, so C# and page breakpoints stop in
-one session. With Runic DevKit, F5 also asks whether to start
+one session. With DevKit, F5 also asks whether to start
 `dotnet rax dev --no-window` when it does not run (step 1 below). Install it
 from the Visual Studio Marketplace (Extensions > Manage Extensions, "Runic
-DevKit") or from the [rax-editors releases](https://github.com/Runic-Artifex/editors/releases).
+DevKit") or from the [editors releases](https://github.com/Runic-Artifex/editors/releases).
 
 `.vsconfig` names the Visual Studio components that debugging needs: the .NET
 desktop development workload and JavaScript diagnostics, the optional component
@@ -144,7 +144,7 @@ In Rider, you can add `dotnet rax dev --no-window` to the run configuration's
 To pass an argument to Debug builds only, such as a `/mock` mode, set it in the
 project file's `StartArguments`, in a `PropertyGroup` with
 `Condition="'$(Configuration)' == 'Debug'"`. `dotnet run`, `dotnet rax dev`,
-Visual Studio and Runic DevKit read it, and Release builds don't get it.
+Visual Studio and DevKit read it, and Release builds don't get it.
 <!--#if (editor == "vscode") -->
 VS Code's `coreclr` configurations below don't read the project file: add the
 argument to their `args` too.
@@ -168,7 +168,7 @@ Window. Chromium browsers (Chrome, Edge) and Firefox open names under
 `.localhost`. The page runs on Chromium rather than the Window's WebView
 (WebKit on Linux and macOS), and native window features such as file dialogs and
 menus are unavailable there. The tab keeps its address when `dotnet watch`
-restarts the Window: a Runic Desktop page reloads itself, and a CS-WebUI page
+restarts the Window: a Runic Artifex Desktop page reloads itself, and a CS-WebUI page
 needs a reload.
 <!--#if (host == "cswebui") -->
 
@@ -202,7 +202,7 @@ Kit is not needed. Choose a configuration in Run and Debug:
 The tasks (Terminal > Run Task) are `rax: dev`, `rax: dev --no-window`,
 `rax: dev --browser`, `build` and `rax: doctor`. While `dotnet rax dev` runs, its failures (its
 `RAXDEV` codes) and build errors appear in the Problems panel. VS Code removes a task's problems when `dev`
-ends; a failure that stops `dev`, such as a failed first build, goes into `dev`'s session file, and Runic DevKit
+ends; a failure that stops `dev`, such as a failed first build, goes into `dev`'s session file, and DevKit
 keeps it in Problems. Without DevKit it stays in the task's terminal. The `dev` tasks keep running
 after a debug session ends, so the next F5 starts faster; stop them with
 Terminal > Terminate Task. The launch configurations start the build output in
@@ -224,7 +224,7 @@ debuggers on port 9222, as WebView2 does on Windows: VS Code's
 `Attach to the page (JavaScript)` works on both, and `[dev] Debugging:` and the
 session file's `debugEndpoints` name the port. Turn it off with
 `dotnet rax dev --no-debug-endpoint`. Rider's JavaScript debugger speaks the same
-protocol, but Runic does not test it; Visual Studio debugs the page on Windows
+protocol, but Runic Artifex does not test it; Visual Studio debugs the page on Windows
 only. On macOS the page has Safari's Web Inspector (Safari ▸ Develop)
 and no endpoint for IDE debuggers.
 <!--#endif -->
@@ -238,7 +238,7 @@ the same on every host; only the `Run` call and its options choose the host.
 
 <!--#if (gtk4) -->
 `Program.cs` runs the application with `RaxDesktopHost.Run`, which starts a
-Runic Desktop host on the event loop each platform needs, and opens the Window
+Desktop host on the event loop each platform needs, and opens the Window
 in a native window with the platform's embedded WebView: the Edge WebView2
 Runtime on Windows, WKWebView on macOS, or GTK 4 with WebKitGTK 6 on Linux.
 `WithGtk4()` selects the GTK 4 backend and its window provider together, and
@@ -250,7 +250,7 @@ Without an embedded WebView it falls back to an installed browser. See the
 for the GTK 4 backend and platform services.
 <!--#elif (desktopHost) -->
 `Program.cs` runs the application with `RaxDesktopHost.Run`, which starts a
-Runic Desktop host on the event loop each platform needs, and opens the Window
+Desktop host on the event loop each platform needs, and opens the Window
 in a native window with the platform's embedded WebView: the Edge WebView2
 Runtime on Windows, WKWebView on macOS, or GTK 3 with WebKitGTK 4.1 on Linux.
 Without an embedded WebView it falls back to an installed browser. To choose
@@ -261,7 +261,7 @@ for native prerequisites and platform services. Create the project with
 `--linux-gtk 4` to use GTK 4 and WebKitGTK 6 on Linux.
 <!--#if (nativeServer) -->
 
-The page is served by the native Runic Desktop server
+The page is served by the native Desktop server
 (`RunicArtifex.Desktop.NativeServer`), so the application needs no ASP.NET Core. To use
 ASP.NET Core Kestrel instead, replace the package with `RunicArtifex.Desktop.Kestrel`
 of the same version.
@@ -297,7 +297,7 @@ browser works best; Firefox works without app mode), falls back to the default
 browser, and then to the platform WebView: the Edge WebView2 Runtime on
 Windows, GTK 3 with WebKitGTK 4.1 on Linux, or WKWebView on macOS.
 Applications that need native windows, dialogs, or platform services can use
-the template's default Runic Desktop host (create the project without
+the template's default Desktop host (create the project without
 `--host`); see the
 [host selection guide](https://docs.runic-artifex.eu/guides/desktop/host-selection/).
 <!--#endif -->
@@ -341,7 +341,7 @@ has an open, read and atomic-save example.
 <!--#else -->
 CS-WebUI windows have no native owner, so these services return
 `Unavailable(OwnerUnavailable)`. The same ViewModels get native dialogs and the
-clipboard on the default Runic Desktop host (create the project without
+clipboard on the default Desktop host (create the project without
 `--host`); see the
 [RunicArtifex.Application.Views.Desktop guide](https://github.com/Runic-Artifex/sdk/blob/v__RAX_NUGET_VERSION__/packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md).
 <!--#endif -->
@@ -350,7 +350,7 @@ clipboard on the default Runic Desktop host (create the project without
 ## The Angular build
 
 Vite builds, serves and tests this Angular frontend, through the Analog
-Angular plugin (`@analogjs/vite-plugin-angular`), with the Runic Vite plugin
+Angular plugin (`@analogjs/vite-plugin-angular`), with the Runic Artifex Vite plugin
 the other frontends use. The project was created with `--angular-build vite`;
 the template's default is the Angular CLI. What Vite adds:
 
@@ -365,8 +365,8 @@ the template's default is the Angular CLI. What Vite adds:
   sets it up), a message you edit under `dotnet rax dev` reaches the page
   without a build.
 <!--#endif -->
-- **The Vite DevTools dock**: `rax()` adds the Runic development client to
-  the page while Vite serves it, and `DevTools()` the dock with its Runic
+- **The Vite DevTools dock**: `rax()` adds the Runic Artifex development client to
+  the page while Vite serves it, and `DevTools()` the dock with its Runic Artifex
   panel ([The Vite DevTools dock](#the-vite-devtools-dock)).
 - **The component build target** (experimental): `rax({ component: { entry: "src/component.ts" } })`,
   with `rax` from `@runic-artifex/vite-plugin-rax/experimental`, also builds the page as a component for trusted component mode
@@ -389,7 +389,7 @@ package that uses the Angular compiler's internal API: update Angular and
 
 The Angular CLI builds, serves and tests this Angular frontend (`ng build`,
 `ng serve`, `ng test`). It runs no Vite plugins, so `proxy.conf.mjs` and
-`src/main.ts` connect the Runic development tools instead. A project created
+`src/main.ts` connect the Runic Artifex development tools instead. A project created
 with `--angular-build vite` builds with Vite and the Analog Angular plugin
 instead, and adds the Translations development loop, the Vite DevTools dock
 and the component build target.
@@ -414,9 +414,9 @@ and the component build target.
 <!--#endif -->
 <!--#if (withTranslations) -->
 <!--#if (translationsVitePlugin) -->
-| `Frontend/translations/` | The [Runic Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md) catalog for the page and C#: `rax.json`, `en.ramf2` and `de.ramf2`. The .NET build generates `AppText` for C#, and `raxTranslations()` in `Frontend/vite.config.ts` compiles the page's modules into `Frontend/.rax/translations`. See [Translate it](#translate-it). |
+| `Frontend/translations/` | The [Runic Artifex Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md) catalog for the page and C#: `rax.json`, `en.ramf2` and `de.ramf2`. The .NET build generates `AppText` for C#, and `raxTranslations()` in `Frontend/vite.config.ts` compiles the page's modules into `Frontend/.rax/translations`. See [Translate it](#translate-it). |
 <!--#else -->
-| `Frontend/translations/` | The [Runic Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md) catalog for the page and C#: `rax.json`, `en.ramf2` and `de.ramf2`. The build generates `AppText` for C# and the page's ESM in `Frontend/.rax/translations`. See [Translate it](#translate-it). |
+| `Frontend/translations/` | The [Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md) catalog for the page and C#: `rax.json`, `en.ramf2` and `de.ramf2`. The build generates `AppText` for C# and the page's ESM in `Frontend/.rax/translations`. See [Translate it](#translate-it). |
 <!--#endif -->
 <!--#endif -->
 | `Properties/launchSettings.json` | Launch profiles for Visual Studio, Rider and `dotnet run`. See [Debug it in your IDE](#debug-it-in-your-ide). |
@@ -435,7 +435,7 @@ and the component build target.
 <!--#elif (frontend == "sveltekit") -->
 | `Frontend/src/routes/+page.svelte`, `Frontend/src/lib/pages` | The root route connects generated clients with `useView` and renders the page that `WorkspaceViewModel.Main` selects with `ViewOutlet`, both from `@runic-artifex/svelte`. `+layout.ts` prerenders it as an empty shell (`ssr = false`): it renders in the window, where the Views client connects. |
 | `Frontend/src/hooks.ts` | Routes `index.html`, the file a Window opens, to the root route. |
-| `Frontend/src/hooks.client.ts` | Loads the Runic development client under `vite dev`: it reports Views failures to the development server and warns about a text field that loses typed characters. The build leaves it out. |
+| `Frontend/src/hooks.client.ts` | Loads the Runic Artifex development client under `vite dev`: it reports Views failures to the development server and warns about a text field that loses typed characters. The build leaves it out. |
 <!--#elif (frontend == "svelte") -->
 | `Frontend/src/App.svelte`, `Frontend/src/pages` | Connect generated clients with `useView` and render the page that `WorkspaceViewModel.Main` selects with `ViewOutlet`, both from `@runic-artifex/svelte`. |
 <!--#elif (frontend == "vue") -->
@@ -444,13 +444,13 @@ and the component build target.
 | `Frontend/src/App.tsx`, `Frontend/src/pages` | Connect generated clients with `useView` from `@runic-artifex/react` and render the page that `WorkspaceViewModel.Main` selects. |
 <!--#endif -->
 <!--#if (frontend == "sveltekit") -->
-| `Frontend/vite.config.ts` | Configures SvelteKit with `raxAdapter()` from `@runic-artifex/sveltekit`, which prerenders the page into `Frontend/dist`, the folder the build copies to `www/`. SvelteKit writes relative URLs, so the page runs below any path. `rax({ html: false })` from `@runic-artifex/vite-plugin-rax` serves the Runic development client that `src/hooks.client.ts` loads, which also loads the Vite DevTools dock that `DevTools()` adds ([The Vite DevTools dock](#the-vite-devtools-dock)), and lets `dotnet rax dev` confirm that the development server on its port is the one it started. |
+| `Frontend/vite.config.ts` | Configures SvelteKit with `raxAdapter()` from `@runic-artifex/sveltekit`, which prerenders the page into `Frontend/dist`, the folder the build copies to `www/`. SvelteKit writes relative URLs, so the page runs below any path. `rax({ html: false })` from `@runic-artifex/vite-plugin-rax` serves the Runic Artifex development client that `src/hooks.client.ts` loads, which also loads the Vite DevTools dock that `DevTools()` adds ([The Vite DevTools dock](#the-vite-devtools-dock)), and lets `dotnet rax dev` confirm that the development server on its port is the one it started. |
 <!--#elif (angularVite) -->
-| `Frontend/vite.config.ts` | Builds and serves the page with Vite: `angular()` from `@analogjs/vite-plugin-angular` compiles the components ahead of time, and `rax()` from `@runic-artifex/vite-plugin-rax` adds the Runic development client and lets `dotnet rax dev` confirm that the development server on its port is the one it started, and `DevTools()` the Vite DevTools dock. See [The Angular build](#the-angular-build). |
+| `Frontend/vite.config.ts` | Builds and serves the page with Vite: `angular()` from `@analogjs/vite-plugin-angular` compiles the components ahead of time, and `rax()` from `@runic-artifex/vite-plugin-rax` adds the Runic Artifex development client and lets `dotnet rax dev` confirm that the development server on its port is the one it started, and `DevTools()` the Vite DevTools dock. See [The Angular build](#the-angular-build). |
 <!--#elif (frontend == "angular") -->
-| `Frontend/proxy.conf.mjs` | The development server's proxy configuration (`proxyConfig` in `angular.json`). `raxDevSessionProxy()` from `@runic-artifex/vite-plugin-rax` lets `dotnet rax dev` confirm that the development server on its port is the one it started, and receives the reports of the Runic development client, which `src/main.ts` loads under `ng serve` only: Views failures, with their exception type, message and stack, appear in the `ng serve` terminal. Add your own proxy entries next to it. |
+| `Frontend/proxy.conf.mjs` | The development server's proxy configuration (`proxyConfig` in `angular.json`). `raxDevSessionProxy()` from `@runic-artifex/vite-plugin-rax` lets `dotnet rax dev` confirm that the development server on its port is the one it started, and receives the reports of the Runic Artifex development client, which `src/main.ts` loads under `ng serve` only: Views failures, with their exception type, message and stack, appear in the `ng serve` terminal. Add your own proxy entries next to it. |
 <!--#else -->
-| `Frontend/vite.config.ts` | Adds `rax()` from `@runic-artifex/vite-plugin-rax` for Runic development diagnostics, and so that `dotnet rax dev` can confirm that the development server on its port is the one it started, and `DevTools()` from `@vitejs/devtools` for the Vite DevTools dock ([The Vite DevTools dock](#the-vite-devtools-dock)). |
+| `Frontend/vite.config.ts` | Adds `rax()` from `@runic-artifex/vite-plugin-rax` for Runic Artifex development diagnostics, and so that `dotnet rax dev` can confirm that the development server on its port is the one it started, and `DevTools()` from `@vitejs/devtools` for the Vite DevTools dock ([The Vite DevTools dock](#the-vite-devtools-dock)). |
 <!--#endif -->
 | `Frontend/src/generated` | Typed clients generated from the ViewModels, and a typed mock for each (`*.mock.ts`). They import the shared `@runic-artifex/views` runtime. |
 <!--#if (angularVite) -->
@@ -489,14 +489,14 @@ The generated clients are not committed: `.gitignore` excludes
 them again. Until the first build, your editor and
 `__PACKAGE_MANAGER_NAME__ run typecheck` report the missing modules.
 <!--#if (translationsVitePlugin) -->
-The page's Runic Translations modules and their types are not committed either:
+The page's Translations modules and their types are not committed either:
 `.gitignore` excludes `Frontend/.rax`, which the Translations Vite plugin
 writes from the catalog whenever Vite runs (`dotnet build`, `dotnet rax dev`,
 the frontend's `build` script and its test). The `build` script runs
 `vite build` before the type check, so they exist when the check runs on a
 clean checkout.
 <!--#elif (withTranslations) -->
-The page's Runic Translations modules are not committed either: `.gitignore`
+The page's Translations modules are not committed either: `.gitignore`
 excludes `Frontend/.rax`, and `dotnet build` writes them from the catalog, so
 build once before the type check or the frontend test.
 <!--#elif (!angularCli) -->
@@ -509,7 +509,7 @@ checkout.
 ## Translate it
 
 The application shows one language in every window, English or German. Its
-text lives in one Runic Translations catalog, `Frontend/translations`, which
+text lives in one Translations catalog, `Frontend/translations`, which
 the page and C# share; `dotnet build` checks every translation on both sides.
 
 - **ViewModels** produce text references, not sentences:
@@ -557,7 +557,7 @@ does not reload messages.
 <!--#endif -->
 Native text such as menus, a tray icon and dialogs
 formats from the same catalog in C#: `new AppText(translations).Messages`.
-See [Translate a Runic Views app](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md).
+See [Translate a Runic Artifex Views app](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md).
 
 <!--#endif -->
 ## Test it
@@ -637,7 +637,7 @@ scheduler deliver a command's results and `IsExecuting` on the model context
 of the Window that runs it. Create commands without a scheduler, as
 `WorkspaceViewModel.cs` does. Code that schedules from outside a model turn, for
 example after `ConfigureAwait(false)`, runs on ReactiveUI's default scheduler;
-Runic logs that once. For System.Reactive, use `RunicArtifex.Application.Views.ReactiveUI.Reactive`
+Runic Artifex logs that once. For System.Reactive, use `RunicArtifex.Application.Views.ReactiveUI.Reactive`
 instead; see the
 [ReactiveUI adapter](https://github.com/Runic-Artifex/sdk/blob/v__RAX_NUGET_VERSION__/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md).
 <!--#endif -->
@@ -706,7 +706,7 @@ ImageMagick:
 magick -background none -density 384 icons/icon.svg -resize 512x512 icons/icon.png
 ```
 
-`icons/icon.png` is the application's only icon; Runic derives the rest from it:
+`icons/icon.png` is the application's only icon; Runic Artifex derives the rest from it:
 
 - **Windows.** The build writes `obj/<configuration>/<framework>/rax-icon/application.ico`
   (16 to 256 px) and uses it as `ApplicationIcon`, the executable's icon in Explorer
@@ -783,7 +783,7 @@ for each format's tools and for signing.
 | Platform | Package | Without credentials | To ship it |
 | --- | --- | --- | --- |
 | Windows | `<id>_<version>_x64.msix` from `windows/AppxManifest.xml` | Unsigned; Windows installs only signed packages. Sign it with a test certificate to try it. | A code-signing certificate whose subject is `RaxApplicationPublisher`: `--certificate app.pfx` (password in `RAX_SIGNING_PASSWORD`) or `--thumbprint <sha1>` from the certificate store, and `--timestamp-url` from your provider. A cloud signing service signs the unsigned package with its own `signtool` options. The Microsoft Store signs packages itself. |
-| macOS | `<name>.app` and `<name>-<version>.dmg` from `macos/Info.plist` and `entitlements.plist` | Ad-hoc signed with the hardened runtime: it runs on this Mac; Gatekeeper blocks it elsewhere. | An Apple Developer Program membership with a Developer ID Application certificate in the keychain (`--sign "Developer ID Application: Example Ltd (TEAMID)"`), and notarization credentials stored once with `xcrun notarytool store-credentials <profile>` (`--notary-profile <profile>`), which notarizes and staples the disk image. Apple silicon (`osx-arm64`) only; Runic does not target Intel Macs. For the App Sandbox and the Mac App Store, `--sandbox` (or `RaxMacSandbox`), `RaxMacApplicationCategory`, `--provisioning-profile` and `--pkg` with `--installer-sign`; see the packaging guide. |
+| macOS | `<name>.app` and `<name>-<version>.dmg` from `macos/Info.plist` and `entitlements.plist` | Ad-hoc signed with the hardened runtime: it runs on this Mac; Gatekeeper blocks it elsewhere. | An Apple Developer Program membership with a Developer ID Application certificate in the keychain (`--sign "Developer ID Application: Example Ltd (TEAMID)"`), and notarization credentials stored once with `xcrun notarytool store-credentials <profile>` (`--notary-profile <profile>`), which notarizes and staples the disk image. Apple silicon (`osx-arm64`) only; Runic Artifex does not target Intel Macs. For the App Sandbox and the Mac App Store, `--sandbox` (or `RaxMacSandbox`), `RaxMacApplicationCategory`, `--provisioning-profile` and `--pkg` with `--installer-sign`; see the packaging guide. |
 | Linux | `<id>.flatpak` and a repository from `linux/flatpak.yml`, `app.desktop` and `app.metainfo.xml` | Unsigned: install the bundle with `flatpak install --user <id>.flatpak`. | A GPG key for your own repository (`--gpg-sign <key id>`). |
 | Linux | `<Name>-<version>-<arch>.AppImage` | Unsigned; it uses the system's GTK and WebKitGTK. | `appimagetool --sign` with your key; see the packaging guide. |
 | Linux | `<package>_<version>_<arch>.deb` and `<package>-<version>-1.<arch>.rpm` | Unsigned; they depend on the distribution's GTK and WebKitGTK. | Sign the apt repository, or the rpm with `rpmsign`. |
@@ -797,14 +797,14 @@ deb and rpm depend on GTK 3 and WebKitGTK 4.1, or on GTK 4 and WebKitGTK 6 with
 ### Identity on each platform
 
 - **Windows**: the package name is the application ID, and Windows registers
-  the AppUserModelID `<package family name>!App` that notifications use; Runic
+  the AppUserModelID `<package family name>!App` that notifications use; Runic Artifex
   uses it in the package. An unpackaged copy (a ZIP or another installer)
   registers its AppUserModelID itself, with a Start menu shortcut whose
   `System.AppUserModel.ID` is the ID. The manifest declares a
   `desktop:StartupTask` (`TaskId="LoginStartup"`, off until the application
-  turns it on), which Runic's login startup uses in the package.
+  turns it on), which Runic Artifex's login startup uses in the package.
 - **macOS**: the bundle identifier is the application ID, and the frontend is
-  in `Contents/Resources/www`, where Runic finds it.
+  in `Contents/Resources/www`, where Runic Artifex finds it.
 - **Linux**: the desktop entry, the AppStream metadata and the icons are named
   after the ID.
 
@@ -864,7 +864,7 @@ host in a `uap3:AppUriHandler`, and each host serves
 
 ## Build it with Nix
 
-`flake.nix` builds the application with the Runic SDK's
+`flake.nix` builds the application with the Runic Artifex SDK's
 `buildRunicArtifexApplication`, in the Nix sandbox and without network access. NuGet
 packages come from `packages.lock.json`, which `dotnet restore` writes because
 the project sets `RestorePackagesWithLockFile`, and for the NativeAOT package
@@ -918,7 +918,7 @@ modules.
 
 ## Project settings
 
-The Runic packages supply defaults, so the project file only opts in with
+The Runic Artifex packages supply defaults, so the project file only opts in with
 `RaxApplicationFrontendWindowProject`. Set these properties to change them:
 
 | Property | Default |

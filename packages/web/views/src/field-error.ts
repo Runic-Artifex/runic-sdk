@@ -80,7 +80,7 @@ export class FieldError extends Error {
   /** The producer's field after the write: the incoming value of a `conflict`, the committed one of `committed-with-error`. */
   readonly current?: FieldBaseline<unknown>;
   /**
-   * Why a text does not parse, for an `invalid-text` error of Runic's parsers; `undefined` for the other kinds and for
+   * Why a text does not parse, for an `invalid-text` error of Runic Artifex's parsers; `undefined` for the other kinds and for
    * a text that a field's own `parse` refused.
    */
   readonly reason?: FieldErrorReason;
@@ -115,7 +115,7 @@ const expectedText: Readonly<Record<FieldErrorExpected, string>> = {
   "number": "a number", "whole-number": "a whole number", "date": "a date", "time": "a time", "date-time": "a date and time",
 };
 
-/** @internal The English message of an `invalid-text` reason, as Runic's parsers write it. */
+/** @internal The English message of an `invalid-text` reason, as Runic Artifex's parsers write it. */
 export function fieldErrorMessage(reason: FieldErrorReason, args: FieldErrorArguments = noArguments): string {
   const text = args.text ?? "";
   const hint = args.patterns === undefined || args.patterns.length === 0 ? "" : ` (${args.patterns.join(" or ")})`;
@@ -137,7 +137,7 @@ export function fieldErrorMessage(reason: FieldErrorReason, args: FieldErrorArgu
 }
 
 /**
- * @internal An `invalid-text` error of Runic's parsers, with its English message: `message` when given, otherwise the
+ * @internal An `invalid-text` error of Runic Artifex's parsers, with its English message: `message` when given, otherwise the
  * one {@link fieldErrorMessage} writes for the reason.
  */
 export function invalidText(reason: FieldErrorReason, args?: FieldErrorArguments, message?: string): FieldError {

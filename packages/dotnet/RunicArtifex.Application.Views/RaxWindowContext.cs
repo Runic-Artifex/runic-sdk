@@ -59,7 +59,7 @@ public interface IRaxWindowContext
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The scope keeps accepting work while the Window is open, and a close that a guard refuses changes nothing. Runic
+    /// The scope keeps accepting work while the Window is open, and a close that a guard refuses changes nothing. Runic Artifex
     /// never asks the scope's work to cancel: it counts as <see cref="RaxOperationClose.Durable"/>. Several Windows may
     /// drain one scope, such as an application-wide one; each waits for the work accepted before its own close.
     /// </para>

@@ -6,7 +6,7 @@ namespace RunicArtifex.Application.Testing.Tests;
 
 // Opens Windows on RaxWindowTestHost, so a test drives a Window's routes as its browser does. It has no close request
 // of its own: RequestCloseAsync asks the Window's close guard and then closes it, and UserCloseAsync asks the guard as
-// Runic Desktop's close button does.
+// Runic Artifex Desktop's close button does.
 internal sealed class TestWindowHost(IServiceProvider services) : IRaxWindowHost
 {
     public IServiceProvider Services { get; } = services;

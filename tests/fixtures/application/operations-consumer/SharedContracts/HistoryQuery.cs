@@ -2,7 +2,7 @@ using System.Text.Json.Serialization;
 
 namespace SharedContracts;
 
-// No Runic dependency: the presentation assembly chooses JsonIgnore compatibility.
+// No Runic Artifex dependency: the presentation assembly chooses JsonIgnore compatibility.
 public sealed record HistoryQuery(string Message, string Author, string? Hint)
 {
     [JsonIgnore]

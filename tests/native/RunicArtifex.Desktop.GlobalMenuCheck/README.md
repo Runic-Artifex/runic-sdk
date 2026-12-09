@@ -2,13 +2,13 @@
 
 A manual check of the Linux global menu on a real KDE Plasma session: the Global Menu applet, or the title bar's
 application menu button. CI's `GlobalMenuSmoke` and `GlobalMenuSessionSmoke` (in `RunicArtifex.Desktop.Gtk4.Smoke`) run
-under Xvfb against a fake menu registrar. They check what Runic exports over D-Bus. This app checks what a person
+under Xvfb against a fake menu registrar. They check what Runic Artifex exports over D-Bus. This app checks what a person
 sees: whether Plasma renders the menu, the menu follows focus between windows, the bar returns to the window when
 the applet goes away, and shortcuts, access keys, check marks and unusual titles look right.
 
 The app uses `RunicArtifex.Desktop` directly, with no frontend build. Each window's page shows the current
 `MenuBarPlacement`, a log of every command run from the menu, and a checklist you tick as you go. The console prints
-the same log, including Runic's events 3015 (placement changed) and 3016 (global menu failed).
+the same log, including Runic Artifex's events 3015 (placement changed) and 3016 (global menu failed).
 
 ## Run it
 

@@ -3,14 +3,14 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
-// Every template frontend installs the shared Views runtime and its framework binding, and the Runic Vite plugin.
+// Every template frontend installs the shared Views runtime and its framework binding, and the Runic Artifex Vite plugin.
 // The keys are the frontends' builds: angular builds with the Angular CLI, angular-vite (--angular-build vite) with
 // Vite and the Analog Angular plugin.
 export const templateRaxPackages = Object.freeze({
   react: ['@runic-artifex/react', '@runic-artifex/views', '@runic-artifex/vite-plugin-rax'],
   vue: ['@runic-artifex/vue', '@runic-artifex/views', '@runic-artifex/vite-plugin-rax'],
   svelte: ['@runic-artifex/svelte', '@runic-artifex/views', '@runic-artifex/vite-plugin-rax'],
-  // SvelteKit builds through its own Vite plugin and the Runic SvelteKit adapter; vite-plugin-rax adds the
+  // SvelteKit builds through its own Vite plugin and the Runic Artifex SvelteKit adapter; vite-plugin-rax adds the
   // development client there (rax({ html: false })), as it does for Angular (raxDevSessionProxy()).
   sveltekit: ['@runic-artifex/svelte', '@runic-artifex/sveltekit', '@runic-artifex/views', '@runic-artifex/vite-plugin-rax'],
   angular: ['@runic-artifex/angular', '@runic-artifex/views', '@runic-artifex/vite-plugin-rax'],
@@ -22,7 +22,7 @@ export const templateRaxPackages = Object.freeze({
 export const templateFrontends = Object.freeze(Object.keys(templateRaxPackages));
 export const templateFrontendDirectory = framework => `rax-app/frontends/${framework}`;
 
-// Runic packages that another Runic repository releases on its own (DoctorChecks.IsIndependentlyReleasedNpmIdentity):
+// Runic Artifex packages that another Runic Artifex repository releases on its own (DoctorChecks.IsIndependentlyReleasedNpmIdentity):
 // the template pins a published version, so a lock resolves them from npm, not from this repository's candidates.
 export const isIndependentRaxPackage = name =>
   name === '@runic-artifex/vite-plugin-rax-translations' || name.startsWith('@runic-artifex/translations');
@@ -88,7 +88,7 @@ export function readNpmCandidates(archives) {
 
 // Validate the immutable customer lock before acceptance redirects a download URL.
 // These deliberately narrow parsers match our committed npm/pnpm/Bun lock formats;
-// an unsupported layout fails closed instead of silently skipping Runic entries.
+// an unsupported layout fails closed instead of silently skipping Runic Artifex entries.
 export function verifyTemplateLock(text, filename, candidates, { requireRax = true, expectedPackages = [] } = {}) {
   let count = 0;
   const seen = new Set();
@@ -163,9 +163,9 @@ export function verifyPackagedTemplateLocks(nupkg, archives) {
 }
 
 // Binds a generated template's lock to the acceptance registry, after verifyTemplateLock passed. npm 12 requires
-// explicit local tarball URLs, so package-lock.json's Runic entries point at the registry; pnpm and Bun locks carry no
+// explicit local tarball URLs, so package-lock.json's Runic Artifex entries point at the registry; pnpm and Bun locks carry no
 // URL and resolve the scope's registry from .npmrc. Hashes, versions and dependency declarations stay; the only other
-// change is for the independently released Runic packages (the Translations Vite plugin): the registry passes them
+// change is for the independently released Runic Artifex packages (the Translations Vite plugin): the registry passes them
 // through from npm, but while one is a train candidate (an archive here) it serves that archive instead, so every
 // lock format takes the candidate's integrity, because an upstream commit that changes the plugin's inputs packs the
 // same version with different bytes (its gitHead is the commit that last changed them).

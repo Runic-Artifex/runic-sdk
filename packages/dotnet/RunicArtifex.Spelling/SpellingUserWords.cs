@@ -4,7 +4,7 @@ namespace RunicArtifex.Spelling;
 
 /// <summary>
 /// The user's own words, which every checker given them counts as spelled right: a UTF-8 file of one word per line. By
-/// default the file all Runic applications of the user share (<see cref="SharedPath"/>), so a word added in one is known
+/// default the file all Runic Artifex applications of the user share (<see cref="SharedPath"/>), so a word added in one is known
 /// in all; an application may name its own. Safe to use from several threads.
 /// </summary>
 /// <remarks>Adding and removing read the file again before writing it, so the words another application added since are
@@ -19,7 +19,7 @@ public sealed class SpellingUserWords
 
     private SpellingUserWords(string path) => Path = path;
 
-    /// <summary>The file all Runic applications of the user share: <c>user-words.txt</c> in <c>$XDG_DATA_HOME/rax</c> on
+    /// <summary>The file all Runic Artifex applications of the user share: <c>user-words.txt</c> in <c>$XDG_DATA_HOME/rax</c> on
     /// Linux, <c>%LOCALAPPDATA%\Runic</c> on Windows, <c>~/Library/Application Support/Runic</c> on macOS.</summary>
     public static string SharedPath => System.IO.Path.Combine(SpellingFolders.SharedRaxFolder(SpellingEnvironment.Current), "user-words.txt");
 

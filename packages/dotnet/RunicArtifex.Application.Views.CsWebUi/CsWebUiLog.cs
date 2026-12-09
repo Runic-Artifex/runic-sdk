@@ -62,7 +62,7 @@ internal static partial class CsWebUiLog
             : Environment.GetEnvironmentVariable(NativeLibraryEnvironmentVariable);
 
     // A browser or WebView that cannot show the window fails the open with a Window diagnostic, the same exception
-    // Runic Desktop throws when no presentation can open, and is logged; WebUI's exception stays the inner exception.
+    // Runic Artifex Desktop throws when no presentation can open, and is logged; WebUI's exception stays the inner exception.
     internal static RaxWindowConfigurationException ShowFailed(IServiceProvider services, string window, WebUiException error)
     {
         var show = error as WebUiShowException;

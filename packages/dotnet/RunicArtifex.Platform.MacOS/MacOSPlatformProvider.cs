@@ -8,7 +8,7 @@ namespace RunicArtifex.Platform.MacOS;
 /// <remarks>
 /// Every factory throws <see cref="PlatformNotSupportedException"/> on another operating system. The services take no
 /// application ID: macOS identifies the application by its bundle. Window services (file dialogs, the clipboard and file
-/// handoff) belong to a window: Runic's hosts create them for each window, such as <c>DesktopPlatformServices.ForWindow</c> of
+/// handoff) belong to a window: Runic Artifex's hosts create them for each window, such as <c>DesktopPlatformServices.ForWindow</c> of
 /// RunicArtifex.Application.Views.Desktop. The privileged actions (<see cref="MacPrivilegedActions"/>) report unavailable instead,
 /// because generated code registers them on every platform.
 /// </remarks>
@@ -57,8 +57,8 @@ public static class MacOSPlatformProvider
     /// <param name="instance">The running instance, or <see langword="null"/> without single instance.</param>
     /// <param name="launch">This process's launch, or <see langword="null"/>.</param>
     /// <remarks>
-    /// <para>One instance per process; the events arrive while the Desktop event loop runs. Under Runic Desktop's
-    /// <c>DesktopEventLoop.Run</c>, Runic's application delegate receives the open events and universal links from
+    /// <para>One instance per process; the events arrive while the Desktop event loop runs. Under Runic Artifex Desktop's
+    /// <c>DesktopEventLoop.Run</c>, Runic Artifex's application delegate receives the open events and universal links from
     /// before the application's code runs and keeps them (up to 64) until open requests exist, so call this on any
     /// thread at any time, also after the first window or status icon: the launch's own open event, which the system
     /// sends as the application finishes launching, is then the first request after the launch's arguments. Disposing
@@ -67,7 +67,7 @@ public static class MacOSPlatformProvider
     /// system sends the open event of the launch itself as the application finishes launching.</para>
     /// <para>With <see cref="DesktopOpenOptions.WebLinkHosts"/>, universal links to those hosts are requests too: AppKit
     /// hands them to the application delegate (<c>application:continueUserActivity:restorationHandler:</c>). Under the
-    /// Desktop event loop that is Runic Desktop's delegate. Without it, Runic sets one that answers only that and
+    /// Desktop event loop that is Desktop's delegate. Without it, Runic Artifex sets one that answers only that and
     /// <c>applicationSupportsSecureRestorableState:</c> (YES); an application that sets its own delegate, before or
     /// after, gets the method added to the delegate's class where it has none. The bundle needs the Associated Domains
     /// entitlement (<c>applinks:</c> each host, which a provisioning profile grants) and each host an
@@ -202,9 +202,9 @@ public static class MacOSPlatformProvider
     /// <see cref="IFileDialogs"/> show these panels for <see cref="OwnerPolicy.PreferOwner"/>, or call it directly.
     /// </para>
     /// <para>
-    /// AppKit panels run on the main thread; call from any thread. Runic queues each panel to the main dispatch queue,
-    /// so the main thread must serve it: Runic Desktop's event loop does, and so does <c>RaxCsWebUiHost.Run</c>. While
-    /// AppKit's event loop runs (<c>[NSApp run]</c>, such as under Runic Desktop or a CS-WebUI WKWebView window) the
+    /// AppKit panels run on the main thread; call from any thread. Runic Artifex queues each panel to the main dispatch queue,
+    /// so the main thread must serve it: Desktop's event loop does, and so does <c>RaxCsWebUiHost.Run</c>. While
+    /// AppKit's event loop runs (<c>[NSApp run]</c>, such as under Desktop or a CS-WebUI WKWebView window) the
     /// panel is shown without blocking it (<c>beginWithCompletionHandler:</c>), and two panels may be shown at once;
     /// otherwise, such as in a CS-WebUI process whose windows are browser windows, the panel runs its own modal loop
     /// (<c>runModal</c>) until it closes, and a panel or unowned alert requested meanwhile waits until it has closed. A process whose activation policy allows no UI, such as one outside an
@@ -257,7 +257,7 @@ public static class MacOSPlatformProvider
     /// <see cref="DesktopPowerEventKind.Suspending"/> and <see cref="DesktopPowerEventKind.Resumed"/> follow
     /// <c>NSWorkspaceWillSleepNotification</c> and <c>NSWorkspaceDidWakeNotification</c>, the lock state the distributed
     /// <c>com.apple.screenIsLocked</c> and <c>com.apple.screenIsUnlocked</c>, observed for immediate delivery also while
-    /// the application is inactive, which AppKit delivers on the main run loop that Runic Desktop's event loop runs. The battery state is IOKit's providing power source, followed with
+    /// the application is inactive, which AppKit delivers on the main run loop that Desktop's event loop runs. The battery state is IOKit's providing power source, followed with
     /// <c>com.apple.system.powersources.source</c>, and low power is <c>NSProcessInfo.lowPowerModeEnabled</c> (macOS 12;
     /// <see langword="null"/> before). AppKit does not wait for the application before it sleeps. It needs no window.
     /// </remarks>

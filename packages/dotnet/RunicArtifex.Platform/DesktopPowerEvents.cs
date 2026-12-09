@@ -30,7 +30,7 @@ public enum DesktopPowerEventKind
     StateChanged = 0,
 
     /// <summary>
-    /// The computer is about to sleep or hibernate. The application gets little or no time, and Runic does not delay
+    /// The computer is about to sleep or hibernate. The application gets little or no time, and Runic Artifex does not delay
     /// the sleep: save what must not be lost as it changes, and treat this as a hint, such as to close network
     /// connections.
     /// </summary>
@@ -64,7 +64,7 @@ public sealed record DesktopPowerEvent(DesktopPowerEventKind Kind, DesktopPowerS
 /// session's <c>Lock</c>, <c>Unlock</c> and <c>LockedHint</c>, UPower's <c>OnBattery</c> and the power-saver profile,
 /// on the system bus; inside Flatpak that needs <c>--system-talk-name</c> for <c>org.freedesktop.login1</c>,
 /// <c>org.freedesktop.UPower</c> and <c>org.freedesktop.UPower.PowerProfiles</c>. Hosts without a desktop, such as
-/// CS-WebUI and serve-only Runic Desktop, report <see cref="PlatformResult{T}.Unavailable"/>.
+/// CS-WebUI and serve-only Runic Artifex Desktop, report <see cref="PlatformResult{T}.Unavailable"/>.
 /// </para>
 /// </remarks>
 public interface IDesktopPowerEvents : IAsyncDisposable

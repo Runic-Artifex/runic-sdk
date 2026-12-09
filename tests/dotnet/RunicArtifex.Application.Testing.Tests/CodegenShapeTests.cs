@@ -291,7 +291,7 @@ internal sealed class CodegenShapeTests
         Require(!documented.Contains("setIsDirty", StringComparison.Ordinal) && !documented.Contains("setLayout", StringComparison.Ordinal),
             "A Toolkit property with a private setter became settable from the web View.");
         // The summaries on [Reactive] and [ObservableProperty] partial properties are on their
-        // defining parts, which the XML documentation file omits (rax-sdk #169).
+        // defining parts, which the XML documentation file omits (sdk#169).
         Require(generatedReactive.Contains("  /**\n   * The name to save.\n   *\n   * Calls the producer's setter of `name`.\n   */\n  setName(value: string)", StringComparison.Ordinal)
             && generatedReactive.Contains("  /** Whether the name changed since the last save. */\n  readonly isDirty: boolean;", StringComparison.Ordinal)
             && !generatedReactive.Contains("setIsDirty", StringComparison.Ordinal),

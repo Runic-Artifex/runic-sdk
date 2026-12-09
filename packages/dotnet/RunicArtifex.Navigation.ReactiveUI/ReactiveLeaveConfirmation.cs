@@ -18,7 +18,7 @@ public static class ReactiveLeaveConfirmation
     /// <summary>
     /// Creates a <see cref="LeaveConfirmation"/> whose question is <c>interaction.Handle(prompt())</c>: a handler that sets
     /// <see langword="true"/> lets the entry depart, <see langword="false"/> keeps it. The presentation answers it natively:
-    /// a WPF View with <c>RegisterHandler</c> in <c>WhenActivated</c>, a Runic web View with the generated client's
+    /// a WPF View with <c>RegisterHandler</c> in <c>WhenActivated</c>, a Runic Artifex web View with the generated client's
     /// <c>interactions.&lt;name&gt;.handle</c>, a test with <c>RegisterHandler(context =&gt; context.SetOutput(true))</c>.
     /// </summary>
     /// <remarks>
@@ -29,7 +29,7 @@ public static class ReactiveLeaveConfirmation
     /// </para>
     /// <para>
     /// When the departure is superseded, cancelled or its navigator closes, the guard's token disposes the <c>Handle</c>
-    /// subscription and the guard returns at once. ReactiveUI lets a running .NET handler finish; a Runic web View's
+    /// subscription and the guard returns at once. ReactiveUI lets a running .NET handler finish; a Runic Artifex web View's
     /// handler receives an aborted <c>signal</c>, because a browser request made by a navigation hook ends with the hook's
     /// token (<see cref="RaxNavigator.HookCancellationToken"/>).
     /// </para>
@@ -44,7 +44,7 @@ public static class ReactiveLeaveConfirmation
     /// navigator, in a turn of its own under <see cref="RaxModelContext"/>, which schedules hooks too.
     /// </para>
     /// <para>
-    /// A Runic web View's handler answers a departure that its own window starts: a bridged command of any View in that
+    /// A Runic Artifex web View's handler answers a departure that its own window starts: a bridged command of any View in that
     /// window, such as the page's Close or the shell's Back, asks the presentation mounted by the same browser
     /// connection; a guarded window close asks the window's one presentation with a mounted handler. A departure that
     /// .NET code starts outside both, such as a timer's navigation, reaches only .NET handlers. Handlers run latest

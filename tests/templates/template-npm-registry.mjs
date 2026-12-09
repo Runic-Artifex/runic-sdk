@@ -5,9 +5,9 @@ import { createServer } from "node:http";
 import { basename, resolve } from "node:path";
 import { isIndependentRaxPackage } from "../../eng/release/template-locks.mjs";
 
-// The scope's registry serves the candidate archives. Runic packages that another Runic repository releases on its own,
+// The scope's registry serves the candidate archives. Runic Artifex packages that another Runic Artifex repository releases on its own,
 // such as the Translations Vite plugin of a --translations project, come from npm unless an archive here (a train
-// feed's candidate) provides them; any other unknown Runic package is not found.
+// feed's candidate) provides them; any other unknown Runic Artifex package is not found.
 const upstream = "https://registry.npmjs.org";
 
 const [readyFile, ...archives] = process.argv.slice(2);

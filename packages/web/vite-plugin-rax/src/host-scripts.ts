@@ -1,12 +1,12 @@
-// The Runic hosts serve these classic scripts from the web root: CS-WebUI and
-// Runic Desktop serve webui.js and rax-desktop.js, and the host packages copy
+// The Runic Artifex hosts serve these classic scripts from the web root: CS-WebUI and
+// Runic Artifex Desktop serve webui.js and rax-desktop.js, and the host packages copy
 // their client scripts into www/, the referenced host's also as the
 // host-neutral rax-views.js. Vite cannot bundle them.
 const hostScriptNames = new Set([
   "webui.js",
   "rax-desktop.js",
-  "rax-cswebui.js",
-  "rax-desktop-views.js",
+  "runic-cswebui.js",  // rax-rename: keep (the host-named copies removed in 0.23)
+  "runic-desktop-views.js",  // rax-rename: keep
   "rax-views.js",
 ]);
 
@@ -23,7 +23,7 @@ const ignoreAttribute = /\svite-ignore(?=[\s=>/]|$)/i;
 
 /**
  * The relative prefix from an HTML document to the web root: `./` for a page
- * at the root, `../` for `pages/settings.html`. Runic Desktop serves each
+ * at the root, `../` for `pages/settings.html`. Desktop serves each
  * window below its own path, so the prefix is relative rather than `/`.
  */
 export function webRootPrefix(documentPath: string): string {

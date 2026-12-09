@@ -6,7 +6,7 @@ namespace RunicArtifex.Spelling;
 
 /// <summary>
 /// The Hunspell dictionaries an application can check spelling with, from three sources, and the one a language is
-/// checked with. Safe to use from several threads; each call looks at the directories again, so a dictionary another Runic
+/// checked with. Safe to use from several threads; each call looks at the directories again, so a dictionary another Runic Artifex
 /// application downloaded is found without a restart.
 /// </summary>
 /// <remarks>
@@ -47,7 +47,7 @@ public sealed partial class SpellingDictionaries
         _allowLoopback = options.AllowLoopbackDownloads;
     }
 
-    /// <summary>The directory all Runic applications of the user share for downloaded dictionaries:
+    /// <summary>The directory all Runic Artifex applications of the user share for downloaded dictionaries:
     /// <c>$XDG_DATA_HOME/rax/dictionaries</c> (by default <c>~/.local/share/rax/dictionaries</c>) on Linux,
     /// <c>%LOCALAPPDATA%\Runic\dictionaries</c> on Windows, <c>~/Library/Application Support/Runic/dictionaries</c> on
     /// macOS.</summary>

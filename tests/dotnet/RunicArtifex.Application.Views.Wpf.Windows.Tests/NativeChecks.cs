@@ -543,7 +543,7 @@ internal sealed partial class NativeChecks
         Console.WriteLine("WpfPlatformServices.ForWindow unavailable/bound/closed checks passed.");
     }
 
-    // D09 two-host smoke: two RaxViewHosts in one WPF window and a Runic Desktop window, each with its own Desktop
+    // D09 two-host smoke: two RaxViewHosts in one WPF window and a Runic Artifex Desktop window, each with its own Desktop
     // host and session, open together in one process; closing one leaves the others connected to their own models.
     [Test, NotInParallel("WpfSuite", Order = 18)]
     public async Task TwoHostsAndADesktopWindowShareOneProcess()
@@ -653,7 +653,7 @@ internal sealed partial class NativeChecks
     }
 
     // I-203: while the page of a RaxWebView in the window has the keyboard focus, the window's services announce in
-    // the page's live region, which its Bridge added when the page connected, as Runic Desktop's WebView2 window does
+    // the page's live region, which its Bridge added when the page connected, as Desktop's WebView2 window does
     // (I-184); NVDA ignores the WPF window's notification then. Otherwise the WPF window announces, and the page's
     // regions stay empty. The page holds no other script: the Bridge adds the regions without evaluating any.
     [Test, NotInParallel("WpfSuite", Order = 27)]

@@ -9,7 +9,7 @@ using Bridge = RunicArtifex.Application.Views;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// A region of a host page that shows a guest application's Window (the Runic host protocol, <c>region/1</c>): the
+/// A region of a host page that shows a guest application's Window (the Runic Artifex host protocol, <c>region/1</c>): the
 /// page's <c>&lt;rax-hosted-region name="…"&gt;</c> shows the guest's page in a frame from the guest's own loopback
 /// origin, as part of the host's window.
 /// </summary>
@@ -135,7 +135,7 @@ public sealed class RaxHostedRegion
 
     /// <summary>
     /// The host's Window whose page shows the region, or showed it last; <see langword="null"/> before a page declared it,
-    /// or for a page of no Runic Window.
+    /// or for a page of no Runic Artifex Window.
     /// </summary>
     public IRaxWindow? HostWindow
     {

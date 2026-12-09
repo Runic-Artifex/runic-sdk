@@ -5,7 +5,7 @@
   `@analogjs/vite-plugin-angular` 2.9.8; the starters' locks were generated again with the one-day release-age cutoff.
   The npm packages' peer ranges are unchanged. On NuGet, the Microsoft.Extensions packages move to 10.0.15, the
   `Microsoft.Extensions.TimeProvider.Testing` range of `RunicArtifex.Application.Testing` from `[10.10.0, 11)` to
-  `[10.11.1, 11)`, and Runic Desktop builds against the WebView2 SDK 1.0.4370.26 (target product version
+  `[10.11.1, 11)`, and Runic Artifex Desktop builds against the WebView2 SDK 1.0.4370.26 (target product version
   158.0.4370.26; it only adds COM interfaces). TypeScript stays on 6.0.3 (Angular, svelte-check and
   `@sveltejs/package` don't accept 7) and `@vitejs/devtools` on 0.7.6; ReactiveUI moves separately.
 - **`--angular-build vite` starter without the `vite` override.** It moves to `@angular/build` 22.3.0, which depends

@@ -4,10 +4,10 @@ using RunicArtifex.Desktop.Internal;
 using RunicArtifex.Platform;
 using RunicArtifex.Platform.MacOS;
 
-// M5 (G-6) on the macOS runner: the document conventions of a Runic window and application. The represented file sets
+// M5 (G-6) on the macOS runner: the document conventions of a Runic Artifex window and application. The represented file sets
 // NSWindow.representedURL (the title bar's proxy icon) and clears it; the edited state toggles NSWindow.documentEdited;
 // a noted document is in NSDocumentController.recentDocumentURLs and in the Open Recent submenu that
-// MacOSDesktopOptions.OpenRecentMenu adds to the standard File menu (built and filled by Runic with public API), and
+// MacOSDesktopOptions.OpenRecentMenu adds to the standard File menu (built and filled by Runic Artifex with public API), and
 // choosing it there reaches the application as an open request of RunicArtifex.Platform.MacOS; Clear Menu and
 // ClearRecentDocumentsAsync empty the list, and an empty menu disables Clear Menu. Run with --documents on macOS.
 [System.Runtime.Versioning.SupportedOSPlatform("macos")]
@@ -65,7 +65,7 @@ internal static partial class MacOsDocumentsSmoke
             "the noted document in recentDocumentURLs");
         Pass("AddRecentDocumentAsync adds the document to NSDocumentController.recentDocumentURLs.");
 
-        // Runic's menu delegate fills Open Recent as the menu opens; the smoke asks it to, as menu tracking would.
+        // Runic Artifex's menu delegate fills Open Recent as the menu opens; the smoke asks it to, as menu tracking would.
         var menu = await ReadMenuAsync();
         var index = Array.FindIndex(menu, entry => entry.Title.Contains(name, StringComparison.Ordinal));
         Expect(index >= 0, $"Open Recent lists the noted document: {Describe(menu)}");

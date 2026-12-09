@@ -25,7 +25,7 @@ public sealed record WindowsElevationOptions
     public IReadOnlyDictionary<string, string>? Programs { get; init; }
 
     /// <summary>
-    /// The window that owns the UAC prompt, so the prompt comes to the front, such as a Runic Desktop window's
+    /// The window that owns the UAC prompt, so the prompt comes to the front, such as a Runic Artifex Desktop window's
     /// <c>NativeOwner</c>; null for none. Its handle is read on its own thread when the prompt is shown; a window that
     /// has closed by then leaves the prompt unowned.
     /// </summary>

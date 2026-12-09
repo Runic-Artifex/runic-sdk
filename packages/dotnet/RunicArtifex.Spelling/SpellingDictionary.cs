@@ -9,7 +9,7 @@ public enum SpellingDictionarySource
     /// names, or <see cref="SpellingDictionaries.DirectoryEnvironmentVariable"/>.</summary>
     Bundled,
 
-    /// <summary>Downloaded from the catalog into the directory all Runic applications of the user share.</summary>
+    /// <summary>Downloaded from the catalog into the directory all Runic Artifex applications of the user share.</summary>
     Downloaded,
 
     /// <summary>A Hunspell dictionary of the computer, such as one in <c>/usr/share/hunspell</c>.</summary>

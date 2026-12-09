@@ -23,7 +23,7 @@ export function devSessionValue(value: string | undefined): string | undefined {
 
 /**
  * Answers `/__rax/state` with the path-free state, and with the `dotnet rax dev` session when there is one, to the
- * clients that may read Runic's development data (`mayRead`: this machine, or the hosts and networks `access` admits,
+ * clients that may read Runic Artifex's development data (`mayRead`: this machine, or the hosts and networks `access` admits,
  * and no page of another origin); 403 to any other.
  */
 export async function answerStateRequest(
@@ -104,11 +104,11 @@ export interface RaxDevSessionProxyOptions {
    */
   readonly printFailures?: boolean;
   /**
-   * The development source map for Runic Inspect, as `rax({ sourceMap })` takes it: a path relative to the
+   * The development source map for Runic Artifex Inspect, as `rax({ sourceMap })` takes it: a path relative to the
    * server's working directory, or `false` to answer neither `/__rax/sources` nor `/__rax/open`.
    */
   readonly sourceMap?: string | false;
-  /** `false` turns off `/__rax/handlers`, Runic Inspect's handler analysis. Defaults to `true`. */
+  /** `false` turns off `/__rax/handlers`, Inspect's handler analysis. Defaults to `true`. */
   readonly inspect?: boolean;
   /**
    * Hosts and networks besides this machine whose pages may read `/__rax/state`, `/__rax/sources` and
@@ -127,7 +127,7 @@ export interface RaxDevSessionProxyOptions {
  * - `/__rax/diagnostics`, from the same clients, which the development client (`@runic-artifex/vite-plugin-rax/client`) posts the
  *   page's Views diagnostics, connection state, View states and Bridge calls to. The timeline is bounded, and failures go
  *   to the terminal;
- * - for Runic Inspect: `/__rax/sources` (the development source map), `/__rax/open` (opens a location in a file
+ * - for Inspect: `/__rax/sources` (the development source map), `/__rax/open` (opens a location in a file
  *   the source map lists, with launch-editor as `rax()` does) and `/__rax/handlers` (which event handlers of a
  *   component reach which commands, from its source and template), each for pages of this machine, or of the hosts
  *   and networks `allow` and `RAX_DEV_ALLOW` admit (`/__rax/open` for this machine only).

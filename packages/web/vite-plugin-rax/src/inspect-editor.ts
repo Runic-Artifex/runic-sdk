@@ -1,9 +1,9 @@
-// The "Edit" panel of Runic Inspect's overview (#957): plain DOM inside the overlay's shadow root, rendering the state of
-// inspect-edit.ts. It edits a message's raw MF2 source per locale and saves it through Runic Translations' in-page
+// The "Edit" panel of Runic Artifex Inspect's overview (#957): plain DOM inside the overlay's shadow root, rendering the state of
+// inspect-edit.ts. It edits a message's raw MF2 source per locale and saves it through Runic Artifex Translations' in-page
 // editing API; the page then shows the new text in place, and the overview keeps its selection.
 //
 // Keyboard: Tab moves through the locale list, the text, Save and Revert; Ctrl+Enter (⌘+Enter) saves; Esc closes the
-// panel (Runic Inspect's key handler hands it here) and returns the focus to the message's Edit button.
+// panel (Inspect's key handler hands it here) and returns the focus to the message's Edit button.
 
 import {
   canSave, currentLocale, describeStructure, draftText, editReducer, isDirty, saveRequest, startEdit,
@@ -51,7 +51,7 @@ export interface MessageEditorOptions {
 }
 
 export interface MessageEditor {
-  /** The panel's element; Runic Inspect keeps it in the card while the overview is rendered again. */
+  /** The panel's element; Inspect keeps it in the card while the overview is rendered again. */
   readonly root: HTMLElement;
   readonly state: EditState | undefined;
   /** Opens the panel on a message and reads it. */

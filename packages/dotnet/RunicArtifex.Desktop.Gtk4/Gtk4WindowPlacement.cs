@@ -5,7 +5,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Desktop.Gtk4;
 
 // Full screen and placement on a monitor for the GTK 4 window (IDesktopPlacementWindowHost). Full screen works on X11
-// and Wayland, also on a chosen monitor (gtk_window_fullscreen_on_monitor); moving to a monitor needs X11, where Runic
+// and Wayland, also on a chosen monitor (gtk_window_fullscreen_on_monitor); moving to a monitor needs X11, where Runic Artifex
 // positions windows through Xlib (Gtk4X11Placement).
 [SupportedOSPlatform("linux")]
 internal sealed partial class Gtk4WindowHost

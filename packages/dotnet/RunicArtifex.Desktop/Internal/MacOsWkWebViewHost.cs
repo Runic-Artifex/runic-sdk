@@ -49,7 +49,7 @@ internal sealed partial class MacOsWkWebViewHost : IWebUiEmbeddedHost, IWebUiMai
     internal static void SetApplicationMenuCommands(IDesktopMenuCommandTarget? target) => Volatile.Write(ref s_applicationMenuCommands, target);
 
     // What a DesktopHost sets when it starts, in a class of its own: setting it does not run this type's static
-    // initialization, which loads AppKit and WebKit and registers Runic's Objective-C classes, in a host that opens no
+    // initialization, which loads AppKit and WebKit and registers Runic Artifex's Objective-C classes, in a host that opens no
     // window, such as a serve-only one.
     private static class HostSettings
     {
@@ -373,8 +373,8 @@ internal sealed partial class MacOsWkWebViewHost : IWebUiEmbeddedHost, IWebUiMai
             Api.SendVoidPoint(_window, "setFrameOrigin:", new CGPoint(x, bottom));
         }, cancellationToken);
 
-    // Main thread only. Moves the frame's corner to x, y: its top-left corner in Runic's coordinates, or for a placement
-    // saved by Runic 0.11 or earlier its bottom-left corner in AppKit's, which setFrameOrigin: takes as it is.
+    // Main thread only. Moves the frame's corner to x, y: its top-left corner in Runic Artifex's coordinates, or for a placement
+    // saved by Runic Artifex 0.11 or earlier its bottom-left corner in AppKit's, which setFrameOrigin: takes as it is.
     private void SetFramePosition(int x, int y, bool bottomLeft)
     {
         var frame = Api.SendRect(_window, "frame");
@@ -530,7 +530,7 @@ internal sealed partial class MacOsWkWebViewHost : IWebUiEmbeddedHost, IWebUiMai
 
         var style = MacOsWindowChrome.StyleMask(options);
         var frame = new CGRect(0, 0, options.Width, options.Height);
-        // Runic's NSWindow subclass, so a frameless or kiosk window can become key and take keys.
+        // Runic Artifex's NSWindow subclass, so a frameless or kiosk window can become key and take keys.
         _window = Api.AllocInitWindow(WindowClass, frame, style, BackingBuffered, false);
         if (_window == 0)
         {
@@ -609,7 +609,7 @@ internal sealed partial class MacOsWkWebViewHost : IWebUiEmbeddedHost, IWebUiMai
         }
         else if (options.X is { } x && options.Y is { } y)
         {
-            // X and Y come from the placement when there is one; a placement from Runic 0.11 or earlier converts here,
+            // X and Y come from the placement when there is one; a placement from Runic Artifex 0.11 or earlier converts here,
             // and the window then reports a top-left placement.
             SetFramePosition(x, y, MacOsCoordinates.IsBottomLeft(options.Placement));
         }
@@ -2207,7 +2207,7 @@ internal sealed partial class MacOsWkWebViewHost : IWebUiEmbeddedHost, IWebUiMai
     {
         try
         {
-            // Under the Desktop event loop Quit is AppKit's terminate:, which Runic's application delegate answers with
+            // Under the Desktop event loop Quit is AppKit's terminate:, which Runic Artifex's application delegate answers with
             // the one quit path (DesktopHostOptions.ConfirmQuitAsync); without it, Quit closes the windows.
             if (MacOsApplication.IsOwner) Api.SendVoidNint(Api.SendNint(Api.GetClass("NSApplication"), "sharedApplication"), "terminate:", sender);
             else QuitApplication();

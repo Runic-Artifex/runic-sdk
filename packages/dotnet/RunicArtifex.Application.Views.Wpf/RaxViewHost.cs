@@ -11,7 +11,7 @@ using RunicArtifex.Navigation.Wpf;
 
 namespace RunicArtifex.Application.Views.Wpf;
 
-/// <summary>Presents an existing model through its generated Runic web View, inside the WPF visual tree.</summary>
+/// <summary>Presents an existing model through its generated Runic Artifex web View, inside the WPF visual tree.</summary>
 /// <remarks>
 /// <para>
 /// The host opens the web presentation when it is loaded with a <see cref="ViewModel"/> and <see cref="Services"/>, and
@@ -60,7 +60,7 @@ public class RaxViewHost : Decorator
     public static readonly DependencyProperty ModelContextProperty = DependencyProperty.Register(nameof(ModelContext),
         typeof(IRaxModelContext), typeof(RaxViewHost), new PropertyMetadata(null, Reopen));
 
-    // The runtime configuration option that the Runic build sets for RaxApplicationFrontendWebRoot; the same as
+    // The runtime configuration option that the Runic Artifex build sets for RaxApplicationFrontendWebRoot; the same as
     // RaxWindowOptions in RunicArtifex.Application.Views.
     private static string DefaultWebRoot =>
         AppContext.GetData("RunicArtifex.Application.FrontendWebRoot") is string { Length: > 0 } webRoot ? webRoot : "www";
@@ -166,7 +166,7 @@ public class RaxViewHost : Decorator
 
     /// <summary>
     /// Gets or sets the page to open, relative to <see cref="ContentRoot"/>, or <see langword="null"/> for
-    /// <c>index.html</c>; the same as <c>RaxWindowOptions.StartPage</c> of a Runic Window.
+    /// <c>index.html</c>; the same as <c>RaxWindowOptions.StartPage</c> of a Runic Artifex Window.
     /// </summary>
     public string? StartPage
     {

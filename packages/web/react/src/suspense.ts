@@ -23,7 +23,7 @@ type SuspendedConnection = {
 };
 
 // Suspense discards the state of a component that never mounted, so pending
-// connections live here, per Runic instance and keyed by connect function, until a component claims them.
+// connections live here, per Runic Artifex instance and keyed by connect function, until a component claims them.
 type Suspended = WeakMap<object, SuspendedConnection>;
 const suspendedByInstance = new WeakMap<RaxInstance, Suspended>();
 
@@ -86,7 +86,7 @@ function suspendedConnection(instance: RaxInstance, connector: ViewConnector<Vie
  * Forgets a failed `useSuspenseView` connection, so the next render connects
  * again. Call it from an error boundary's reset before rendering the
  * component again. A connection that is pending or connected is unaffected.
- * Pass the Runic instance of the component (`useRaxInstance()`) when it is not the default instance.
+ * Pass the Runic Artifex instance of the component (`useRaxInstance()`) when it is not the default instance.
  */
 export function retrySuspenseView(source: ViewConnector<ViewClient>, instance: RaxInstance = defaultInstance()): void {
   const suspended = suspendedOf(instance);

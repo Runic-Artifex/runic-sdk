@@ -1,4 +1,4 @@
-# Contributing to Runic SDK
+# Contributing to Runic Artifex SDK
 
 Run all workspace commands from the SDK root. Install the versions in `global.json`,
 `.node-version` and `package.json`, and the .NET 10 runtime and ASP.NET Core runtime
@@ -30,7 +30,7 @@ The compiler tests require a C++20-capable `clang++`.
 | Required consumer inputs and invalid-data fixtures | `tests/fixtures` |
 | Shared contracts, schemas and conformance data | `specs/<component>` |
 | Package guidance and product specifications | Package READMEs, `specs` |
-| Shared portal and portal guides | [rax-site/docs](https://github.com/Runic-Artifex/site/tree/main/docs) |
+| Shared portal and portal guides | [site/docs](https://github.com/Runic-Artifex/site/tree/main/docs) |
 | Build, CI and release tooling | `eng` |
 
 Update `eng/workspace.json` when adding an artifact or changing ownership.
@@ -47,7 +47,7 @@ them; native framework APIs that already compose well need no symmetry wrapper.
 ReactiveUI is the primary MVVM path and CommunityToolkit is supported, but
 general-purpose projects (Views and Navigation cores, Platform, Desktop, Assets
 and tools) depend on neither. Core code understands `ICommand`,
-`INotifyPropertyChanged`, `INotifyDataErrorInfo` and the Runic attributes; a
+`INotifyPropertyChanged`, `INotifyDataErrorInfo` and the Runic Artifex attributes; a
 library's types are known only to its convention module
 (`RunicArtifex.Application.Views/Conventions`, `RunicArtifex.Application.Views.Codegen/Conventions`),
 its generator plug-in and its adapter package. `eng/mvvm-layering.test.mjs` fails
@@ -210,7 +210,7 @@ New API follows the conventions that keep it compatible under the
   Administration APIs and the Desktop window host throw exceptions that keep
   the native error. A `Failed` case carries a `PlatformDiagnostic` with the
   native detail when the provider observed one.
-- **Records.** A positional record is fine for data Runic creates; it gains data
+- **Records.** A positional record is fine for data Runic Artifex creates; it gains data
   later only as optional `init` properties, never through its primary
   constructor.
 - **Enums and string unions.** Say in the type's documentation whether it is
@@ -219,7 +219,7 @@ New API follows the conventions that keep it compatible under the
 - **Dependencies.** A third-party type in a public signature makes its package an
   exposed dependency: reference it directly with a range bounded to its major and
   list it under [Dependencies](eng/release/README.md#dependencies). Using another
-  Runic package's internals needs the exact-version reference that package
+  Runic Artifex package's internals needs the exact-version reference that package
   dependencies already get.
 
 ### Regenerate checked files

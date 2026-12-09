@@ -173,7 +173,7 @@ public sealed class AssetManifest
 
     /// <summary>
     /// Resolves a host request path, relative to where the asset source is mounted, using the
-    /// routing rules shared by every Runic Assets host adapter. An empty path or <c>/</c> resolves
+    /// routing rules shared by every Runic Artifex Assets host adapter. An empty path or <c>/</c> resolves
     /// to the entry point when <see cref="AssetRoutingOptions.ServeEntryPointAtRoot"/> is set.
     /// Other paths may start with one <c>/</c> and resolve to an exact manifest path. A missing
     /// path whose last segment has no file extension resolves to the entry point when

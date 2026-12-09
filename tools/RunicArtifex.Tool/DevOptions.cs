@@ -63,7 +63,7 @@ internal sealed record DevOptions(
     internal IReadOnlyList<KeyValuePair<string, string>> Environment { get; init; } = [];
 
     /// <summary>
-    /// False with <c>--no-debug-endpoint</c>: on Linux, dev opens neither WebKit's remote inspector nor Runic's CDP adapter
+    /// False with <c>--no-debug-endpoint</c>: on Linux, dev opens neither WebKit's remote inspector nor Runic Artifex's CDP adapter
     /// for the Window (<see cref="WebKit.WebKitDebugging"/>), and a CS-WebUI Window's browser opens no DevTools Protocol
     /// port, whatever <see cref="CsWebUiDebugEndpoint"/> says (<see cref="CsWebUiDebugging"/>).
     /// </summary>

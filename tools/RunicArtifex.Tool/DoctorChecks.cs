@@ -478,7 +478,7 @@ internal static class DoctorChecks
         };
 
     /// <summary>
-    /// Checks the default Runic Desktop backend's embedded window on this machine: GTK 3 with WebKitGTK 4.1 on Linux,
+    /// Checks the default Runic Artifex Desktop backend's embedded window on this machine: GTK 3 with WebKitGTK 4.1 on Linux,
     /// the WebView2 Runtime on Windows and WKWebView on macOS. The GTK 4 profile is checked by gtk4-profile.
     /// </summary>
     /// <remarks>
@@ -655,7 +655,7 @@ internal static class DoctorChecks
                 "Run 'dotnet rax dev' or 'dotnet restore', then rerun doctor to check package versions."));
             return;
         }
-        // The set defines the train's packages: rax-sdk's exactly, and those of the train's Command Line and
+        // The set defines the train's packages: sdk's exactly, and those of the train's Command Line and
         // Translations repositories by its patterns. Any other package, Runic-named or not, is not checked (#1087).
         var mismatches = new List<string>();
         var drift = new List<string>();
@@ -730,7 +730,7 @@ internal static class DoctorChecks
             return;
         }
         // Command Line and Translations release on their own between trains, and an application may use them without
-        // a rax-sdk package that depends on them, so a version of another line only warns.
+        // an sdk package that depends on them, so a version of another line only warns.
         if (drift.Count != 0)
         {
             checks.Add(Warn("compatibility-set", $"{Authority.Id} was tested with {DescribeTrain()}, and the project uses {string.Join("; ", drift)}.",
@@ -1013,7 +1013,7 @@ internal static class DoctorChecks
     private static void CheckPlatformServices(List<DoctorCheck> checks, DoctorProjectConfiguration project, IDoctorRuntime runtime)
     {
         const string id = "platform-services";
-        // With both hosts, Runic Desktop owns the native services, so its portal check runs.
+        // With both hosts, Desktop owns the native services, so its portal check runs.
         if (!project.Hosts.Contains(RaxViewsHost.Desktop))
         {
             if (!project.Hosts.Contains(RaxViewsHost.CsWebUi)) return;
@@ -1204,7 +1204,7 @@ internal static class DoctorChecks
         return separator > 0 ? version[..separator] : version;
     }
 
-    // The Runic npm packages that run in Node and the rax-app starters declare engines.node ^24.18.0 || ^26.0.0
+    // The Runic Artifex npm packages that run in Node and the rax-app starters declare engines.node ^24.18.0 || ^26.0.0
     // (D031.3). The compatibility set certifies Node 24; Node 26 is supported too, with a warning that names it.
     internal const string AdditionalNodeBaseline = "26.0.0";
 

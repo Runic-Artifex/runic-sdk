@@ -9,7 +9,7 @@ using Microsoft.Extensions.Primitives;
 namespace RunicArtifex.Assets.AspNetCore;
 
 /// <summary>
-/// Exposes a Runic Assets source as an <see cref="IFileProvider"/>, for <c>UseStaticFiles</c>,
+/// Exposes a Runic Artifex Assets source as an <see cref="IFileProvider"/>, for <c>UseStaticFiles</c>,
 /// <c>UseDefaultFiles</c>, <c>UseDirectoryBrowser</c> and other consumers of ASP.NET Core file providers.
 /// </summary>
 /// <remarks>
@@ -36,7 +36,7 @@ namespace RunicArtifex.Assets.AspNetCore;
 /// </remarks>
 public sealed class RaxAssetFileProvider : IFileProvider
 {
-    // The ZIP timestamp every Runic Assets archive entry carries.
+    // The ZIP timestamp every Assets archive entry carries.
     private static readonly DateTimeOffset FixedTimestamp = new(1980, 1, 1, 0, 0, 0, TimeSpan.Zero);
     private readonly IAssetSource _source;
 

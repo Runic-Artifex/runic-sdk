@@ -1,6 +1,6 @@
 # Diagnostics
 
-Every diagnostic ID that a Runic SDK package reports has an entry here, except
+Every diagnostic ID that a Runic Artifex SDK package reports has an entry here, except
 the experimental API IDs, which [Experimental APIs](experimental.md) describes.
 The [release policy](../eng/release/README.md#what-counts-as-breaking) lists the
 families and what may change in them. Build errors, `dotnet rax`
@@ -13,7 +13,7 @@ Each entry starts with what the ID means. **Fix** says what to change.
 - [Bridge code generator (`RAXBRIDGE`)](#bridge-code-generator)
 - [`dotnet rax` (`RAXTOOL`, `RAXDEV`, `RAXSIZE`, `RAXCLI`)](#dotnet-rax)
 - [Asset packer and RunicArtifex.Assets build (`RAXAS`)](#asset-packer)
-- [Runic Desktop build (`RAXDESK`)](#runic-desktop-build)
+- [Runic Artifex Desktop build (`RAXDESK`)](#runic-artifex-desktop-build)
 - [Application icon (`RAXICON`)](#application-icon)
 - [Navigation ReactiveUI build (`RAXNAV`)](#navigation-reactiveui-build)
 - [RunicArtifex.Create (`RAXCREATE`)](#runicartifexcreate)
@@ -34,7 +34,7 @@ frontend and the build itself. Warnings don't fail the build unless the project
 treats warnings as errors; the warnings the generator reports itself repeat on
 builds that reuse the cached generation. Every other code fails the build, except
 `RAXBRIDGE038`, which the runtime throws when an application runs Bridges
-built against another Runic release. `RAXBRIDGE` errors
+built against another Runic Artifex release. `RAXBRIDGE` errors
 come from this post-compile step: they appear after a build, link to the source
 line, and a warning is suppressed per project with `NoWarn`. Since 0.20 a Roslyn
 analyzer in `RunicArtifex.Application.Views` also reports the errors that the source
@@ -155,7 +155,7 @@ in a project whose build generates its own Bridges
 | `RAXBRIDGE012`, `RAXBRIDGE027` | `[RaxFailure]` or `[RaxCommandKey]` on a ViewModel member that is not a Bridge command or its `[RelayCommand]` method, or on both the command property and its method | None |
 | `RAXBRIDGE012` | A failure type that is `object`, an exception or `Nullable<T>` | None |
 | `RAXBRIDGE027` | `[RaxCommandKey]` beside `[RaxCommandInput]` or on a command without a parameter; a resolver that is missing, overloaded, private or protected, takes other parameters than the key (and a `CancellationToken` when asynchronous), or does not return the command's parameter | None |
-| `RAXBRIDGE025` | A ReactiveUI command or interaction without a Runic ReactiveUI adapter, or an interaction of the other flavor than the adapter's | None |
+| `RAXBRIDGE025` | A ReactiveUI command or interaction without a Runic Artifex ReactiveUI adapter, or an interaction of the other flavor than the adapter's | None |
 | `RAXBRIDGE035` | A `ViewRequest<T>` or `ViewQuestion<TInput, TOutput>` that is not get-only | Make the setter private |
 | `RAXBRIDGE060` | A `RaxQueryCollection<TRow, TKey>` with a public setter, with `[RaxCollection]` or `[RaxAppendOnlyText]`, with a key that is not a `string`, `Guid` or `Int32`, or with rows that are no DTOs | Make the setter private |
 | `RAXBRIDGE065` | A `RaxBlob` the page would send: a command input, an interaction result or a settable member | None |
@@ -277,7 +277,7 @@ for `NewCommand`.
 
 ### RAXBRIDGE005
 
-The model assembly or one of its dependencies could not be loaded, a Runic View
+The model assembly or one of its dependencies could not be loaded, a Runic Artifex View
 could not be loaded, or a ViewModel member that the Bridge exposes has a type
 from an assembly the generator cannot load. The generator runs on
 Microsoft.NETCore.App and loads the shared frameworks that the build references,
@@ -287,7 +287,7 @@ member with such a type is reported at that member.
 
 **Fix:** mark a WPF- or Windows Forms-typed ViewModel member `[RaxIgnore]`, or
 expose a Bridge value instead. Otherwise check the bootstrap output and that
-every Runic package has the same version. `dotnet rax doctor` reports packages
+every Runic Artifex package has the same version. `dotnet rax doctor` reports packages
 from different releases.
 
 ### RAXBRIDGE006
@@ -389,7 +389,7 @@ there, suppress the warning with `<NoWarn>$(NoWarn);RAXBRIDGE013</NoWarn>`.
 ### RAXBRIDGE014
 
 The `RunicArtifex.Application.Views` build targets report this error, not the generator. A
-project declares Runic Views and builds its frontend, but `RaxApplicationFrontendDirectory`
+project declares Runic Artifex Views and builds its frontend, but `RaxApplicationFrontendDirectory`
 does not exist or, with the default frontend build command, has no
 `package.json`. The generated TypeScript client would have no package to build
 in.
@@ -401,7 +401,7 @@ in.
 ### RAXBRIDGE015
 
 A warning from the `RunicArtifex.Application.Views` build targets. A project declares a
-Runic Window or View, but Bridge generation is off by default because it
+Runic Artifex Window or View, but Bridge generation is off by default because it
 references no host adapter (`RunicArtifex.Application.Views.Desktop`,
 `RunicArtifex.Application.Views.CsWebUi` or `RunicArtifex.Application.Views.Wpf`) and does not
 reference `RunicArtifex.Application.Views` directly. No bridge, `AddRaxViews()` or
@@ -432,19 +432,19 @@ An error from the `RunicArtifex.Application.Views` build targets. The project, o
 its imports (such as `Directory.Build.props`) or the command line sets a build
 property or item by a former name, which no longer applies:
 
-- the `RaxBridge*` and `RunicViewsWindowProject` names of 0.7.0-preview.6 and
+- the `RunicBridge*` and `RunicViewsWindowProject` names of 0.7.0-preview.6 and <!-- rax-rename: keep -->
   earlier; since 0.7.0-preview.7 every property of these targets starts with
   `RaxApplicationFrontend`. The
   [renamed-names table](../packages/dotnet/RunicArtifex.Application.Views/README.md#moved-and-renamed-since-070-preview6)
   lists every rename.
 - `RunicApplicationId` without `ApplicationId`, and `RunicApplicationName`
-  without `ApplicationTitle`, which the `rax-app` template of 0.8 and earlier
+  without `ApplicationTitle`, which the `runic-app` template of 0.8 and earlier <!-- rax-rename: keep -->
   declared. The application's identity is MSBuild's `ApplicationId` and
   `ApplicationTitle`, which the template sets since 0.9 and which
   `RunicArtifex.Platform.MacOS` and `RunicArtifex.Platform.Linux.Polkit` read.
 - `RunicApplicationFrontendReactiveUiFlavor` (and its former name
   `RunicBridgeReactiveUiFlavor`), removed in 0.10. The build infers the
-  ReactiveUI flavor from the Runic ReactiveUI adapter the project references:
+  ReactiveUI flavor from the Runic Artifex ReactiveUI adapter the project references:
   System.Reactive with `RunicArtifex.Application.Views.ReactiveUI.Reactive`, otherwise
   ReactiveUI.Primitives.
 
@@ -465,7 +465,7 @@ bootstrap pass no longer sets the old name.
 ### RAXBRIDGE018
 
 The `RunicArtifex.Application.Views` build targets report this error. A project
-declares Runic Views and generates its composition
+declares Views and generates its composition
 (`RaxApplicationFrontendCompositionType`), but a referenced assembly already
 declares a type of the same name. Both would define `AddRaxViews()`, so the
 call would be ambiguous (`CS0121`). A typical case is a WPF application with a
@@ -507,7 +507,7 @@ after `webui.js`).
 A warning. The generator skipped types of the application assembly because an
 assembly they need could not be loaded, and that assembly is not a Windows
 Desktop (WPF or Windows Forms) one, whose types are skipped without a warning.
-None of the skipped types is a Runic View, but the assembly may also be missing
+None of the skipped types is a Runic Artifex View, but the assembly may also be missing
 when the application runs. The generator loads the assemblies of the shared
 frameworks that the build references, such as Microsoft.AspNetCore.App. With
 optional generation and no Views, it reports `RAXBRIDGE005` instead and keeps
@@ -549,7 +549,7 @@ without `--no-build`.
 
 The `RunicArtifex.Application.Views` build targets report this error. The project's
 resolved references, direct or through another package or project, combine
-Runic ReactiveUI adapters of both flavors: `RunicArtifex.Application.Views.ReactiveUI.Reactive`
+Runic Artifex ReactiveUI adapters of both flavors: `RunicArtifex.Application.Views.ReactiveUI.Reactive`
 or `RunicArtifex.Navigation.ReactiveUI.Reactive`, which use ReactiveUI's System.Reactive
 flavor, with `RunicArtifex.Application.Views.ReactiveUI` or `RunicArtifex.Navigation.ReactiveUI`,
 which use ReactiveUI.Primitives. An application uses one flavor. Until 0.9 the
@@ -581,7 +581,7 @@ fixed, changing the member the stack trace points at may avoid it.
 A ViewModel exposes a ReactiveUI command (`IReactiveCommand<TParam, TResult>`)
 or interaction (`ReactiveUI.Binding.IInteraction<TInput, TOutput>` or its
 System.Reactive counterpart), but the project the Bridge is generated for
-references no Runic ReactiveUI adapter, whose helpers the generated Bridge
+references no Runic Artifex ReactiveUI adapter, whose helpers the generated Bridge
 calls. The build takes the ReactiveUI flavor from the adapter it references, so
 the error also reports an interaction whose interface is of the other flavor
 than the adapter. Until 0.9 both were C# compile errors in the generated code.
@@ -692,7 +692,7 @@ A warning from the `RunicArtifex.Application.Views` build targets.
 frontend to the web root (`www/`), as `Files` does. It is reported when:
 
 - the value is neither `Files` nor `Embedded`, compared without case;
-- the value is `Embedded`, but the application runs on no single Runic Desktop
+- the value is `Embedded`, but the application runs on no single Desktop
   or CS-WebUI host (a project that references several hosts sets
   `RaxApplicationHost` to `desktop` or `cswebui`); before 0.15 the CS-WebUI
   host was reported too;
@@ -841,7 +841,7 @@ holds:
   project declares no `RaxTranslationProject`, or `RaxTranslationsEmitEsm`
   is not `true`. The page would import a missing catalog, or the one of an
   earlier build.
-- The directory holds files but no Runic Translations ESM (no
+- The directory holds files but no Translations ESM (no
   `web-module-manifest-v*.json`). The build deletes the files there that the
   catalog does not have, so it stops instead.
 
@@ -860,7 +860,7 @@ that gets the catalog from the Translations Vite plugin does not need
 
 An error of the `RunicArtifex.Application.Views` runtime (since 0.19), thrown as
 `RaxBridgeContractException`, whose `AssemblyName` names the library. An
-assembly's generated Bridges were built against another Runic release than the
+assembly's generated Bridges were built against another Runic Artifex release than the
 running `RunicArtifex.Application.Views`, and the generated-code support API they call
 has changed in between:
 
@@ -878,10 +878,10 @@ It is common after an upgrade that rebuilt the application but not a library
 it references: a separate `RaxApplicationFrontendModelAssembly`, or a
 ViewModel library from another solution or a NuGet package.
 
-**Fix:** rebuild the assembly the message names against the Runic release the
+**Fix:** rebuild the assembly the message names against the Runic Artifex release the
 message names, which regenerates its Bridges, and use the same version of every
-Runic package. A library built against a newer Runic needs the application's
-Runic packages updated to that release instead. See
+Runic Artifex package. A library built against a newer Runic Artifex needs the application's
+Runic Artifex packages updated to that release instead. See
 [From 0.18 to 0.19](migration-1.0.md#from-018-to-019).
 
 ### RAXBRIDGE039
@@ -1177,7 +1177,7 @@ check.
 ### RAXBRIDGE083
 
 A warning from the Bridge generator (since 0.24). A client library that a
-`RaxApplicationFrontendClientModule` item maps declares no Runic Window or
+`RaxApplicationFrontendClientModule` item maps declares no Runic Artifex Window or
 View, so the application imports nothing from it and generates as without the
 item. The warning repeats on builds that reuse the cached generation.
 
@@ -1231,8 +1231,8 @@ It is one of the old-name guards (D079.11), with `RAXBRIDGE017` for build
 properties and items and `RAXBRIDGE086` for environment variables. They are
 reported through 1.0.x and removed in 2.0. The list of old IDs is
 `RunicArtifex.Sdk.RenamedNames.targets`, generated from
-`packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json`; 0.24 lists no
-package.
+`packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json`. 0.24 listed no
+package; 0.25 lists the 41 package IDs that 0.24 published under the former names.
 
 **Fix:** run `rax migrate` (`dnx RunicArtifex.Tool migrate` without a tool
 manifest), which moves the project's references to the new IDs, or replace the
@@ -1244,8 +1244,8 @@ with that package: update it to a release of the new names.
 An error from the build targets of `RunicArtifex.Application.Views` and `RunicArtifex.Desktop`
 (since 0.24): an environment variable that the build read under a former name is
 set. The old name no longer applies, and the message names the new one. It is
-one of the old-name guards (D079.11), like `RAXBRIDGE085`; 0.24 lists no
-environment variable.
+one of the old-name guards (D079.11), like `RAXBRIDGE085`. Neither 0.24 nor 0.25 lists an
+environment variable yet, so a former `RUNIC_*` variable is not reported: set the `RAX_*` name. <!-- rax-rename: keep -->
 
 **Fix:** set the variable by its new name and remove the old one from the
 environment, for example from a `launchSettings.json`, a CI workflow or a shell
@@ -1363,7 +1363,7 @@ reported for a `RaxApplicationFrontendPrebuiltCheck` other than `error` or
 
 **Fix:** point the property at the whole downloaded bundle, written by a build
 of the solution or project that builds the reported assembly, with the same
-Runic release. See [Building the frontend in another job](../packages/dotnet/RunicArtifex.Application.Views/README.md#building-the-frontend-in-another-job).
+Runic Artifex release. See [Building the frontend in another job](../packages/dotnet/RunicArtifex.Application.Views/README.md#building-the-frontend-in-another-job).
 
 ### RAXBRIDGE094
 
@@ -1432,7 +1432,7 @@ unexpected internal failure reports `RAXCLI5000`, exits with code 3 and prints t
 exception to standard error; include it when you report the problem. See
 [Output and exit codes](../tools/RunicArtifex.Tool/README.md#output-and-exit-codes).
 `dotnet rax support` moved to `rax-translations support` in 0.9; its
-`RAXSUP` codes are in the rax-translations-sdk catalog as `RAXTRSUP`.
+`RAXSUP` codes are in the Translations catalog as `RAXTRSUP`.
 
 ### RAXBUNDLE1001
 
@@ -1481,7 +1481,7 @@ again. `dotnet rax doctor` checks the prerequisites.
 MSBuild returned project configuration that is not valid JSON.
 
 **Fix:** run `dotnet build` on the project to see the MSBuild error, and check
-that every Runic package has the same version.
+that every Runic Artifex package has the same version.
 
 ### RAXTOOL1008
 
@@ -1607,14 +1607,14 @@ an argument with a line break; the message says so.
 
 ### RAXDEV1005
 
-The project is not a Runic Views Window project that `dev` can run, or its
+The project is not a Views Window project that `dev` can run, or its
 frontend configuration is invalid. Examples: the project does not set
 `RaxApplicationFrontendWindowProject=true`, has no `RaxApplicationFrontendDirectory` with a
 `package.json`, names an unsupported package manager or development server, or
 a Vite input or development document lies outside the web root. Exit code 1.
 
 **Fix:** set the property or fix the configuration that the message names.
-`dev` runs CS-WebUI and Runic Desktop Window projects only.
+`dev` runs CS-WebUI and Desktop Window projects only.
 
 ### RAXDEV1006
 
@@ -1730,7 +1730,7 @@ names the missing runtime and the installed versions. Exit code 1. Since 0.18.
 
 **Fix:** install that runtime next to the SDK, for example the .NET 10 runtime
 with `dotnet-install --runtime dotnet --channel 10.0` (add `--runtime aspnetcore`
-for Runic Desktop on Kestrel) or your package manager, or install a .NET 10 SDK
+for Desktop on Kestrel) or your package manager, or install a .NET 10 SDK
 with runtime 10.0.15 or later (10.0.115+ or 10.0.404+), which includes it. `dotnet rax doctor` reports the
 same problem in its `dotnet-runtime` check.
 
@@ -1769,7 +1769,7 @@ sandbox or container. See
 
 ### RAXDEV1017
 
-`dev --no-window` on Linux could not open Runic's CDP adapter on port 9222,
+`dev --no-window` on Linux could not open Runic Artifex's CDP adapter on port 9222,
 which the IDE's attach configuration names (the template's
 `Attach to the page (JavaScript)`): another process holds it, often another
 `dotnet rax dev` session or a browser with remote debugging. Without
@@ -1813,14 +1813,14 @@ behaviour: it installs the frontend packages itself and passes
 client library's compiled frontend package is not built and the page can fail
 to resolve it.
 
-**Fix:** update the project's Runic packages to the tool's version. See
+**Fix:** update the project's Runic Artifex packages to the tool's version. See
 [Library packages](../packages/dotnet/RunicArtifex.Application.Views/README.md#library-packages).
 
 ### RAXDEV1020
 
 A warning from `dev` (since 0.24): the project sets `StartArguments` and the
 launch profile that `dev` uses sets `commandLineArgs`. `dotnet run` alone would
-drop the profile's arguments; `dev`, Visual Studio and Runic DevKit pass both,
+drop the profile's arguments; `dev`, Visual Studio and Runic Artifex DevKit pass both,
 the project's first, so `dev` passes the profile's after `--` itself and goes
 on. The line names both values:
 `<project> : warning RAXDEV1020: The project sets StartArguments (/mock) and launch profile 'Acme.App' sets commandLineArgs (/verbose). …`.
@@ -1866,8 +1866,8 @@ checks the Native AOT prerequisites.
 
 The target runs on another operating system (`windows` on Windows, `macos` on
 macOS, the Linux formats on Linux), `--runtime` names a runtime identifier of
-another operating system or one that Runic does not support (`osx-x64`: Intel
-Macs are not a Runic target), or the target got several runtime identifiers.
+another operating system or one that Runic Artifex does not support (`osx-x64`: Intel
+Macs are not a Runic Artifex target), or the target got several runtime identifiers.
 Since 0.12 `macos` also takes one, `osx-arm64`, and makes no universal bundle.
 Exit code 2. Since 0.11.
 
@@ -2107,7 +2107,7 @@ code 1. Since 0.15.
 
 ### RAXAS1007
 
-`RunicArtifex.Assets.Packer verify` read an archive that is not a valid Runic Assets
+`RunicArtifex.Assets.Packer verify` read an archive that is not a valid Runic Artifex Assets
 archive: it is not a ZIP file, its manifest is missing, invalid or of another
 version, it declares an asset it lacks or holds one it does not declare, or an
 asset differs from its manifest's length or SHA-256 digest. The reason follows
@@ -2154,7 +2154,7 @@ above in the build output.
 ### RAXAS2006
 
 The archive that `RaxAssetsEmbeddedArchive` names failed the packer's check
-before it was embedded: it is not a valid Runic Assets archive, or an asset
+before it was embedded: it is not a valid Assets archive, or an asset
 does not match its manifest. The packer's `RAXAS1007` error with the reason is
 above in the build output. The build checks the archive because
 `AssetArchive.ReadEmbedded` does not check digests at run time. The check runs
@@ -2162,7 +2162,7 @@ again when the archive or the packer changes. Since 0.15.
 
 **Fix:** pack the archive again from its source, or correct the path.
 
-## Runic Desktop build
+## Runic Artifex Desktop build
 
 The `RunicArtifex.Desktop` build targets report these errors and the warning
 `RAXDESK007`; `RAXDESK001` comes from
@@ -2193,13 +2193,13 @@ statically, but the restored `Microsoft.Web.WebView2` package has no
 `RaxDesktopServer` has a value other than `Native`, `Kestrel` or `None`.
 
 **Fix:** set it to `Native` for the native server, `Kestrel` for ASP.NET Core
-Kestrel, `None` for an executable that opens no Runic Desktop window, or remove
+Kestrel, `None` for an executable that opens no Desktop window, or remove
 it: with one server package it selects that server, and with both the native
 server.
 
 ### RAXDESK004
 
-The executable references Runic Desktop but no presentation server, or
+The executable references Desktop but no presentation server, or
 `RaxDesktopServer` names a server whose package it does not reference. Since
 0.15 `RunicArtifex.Desktop` carries no server of its own; without one the first window
 would fail with `presentation-server-unavailable`.
@@ -2208,7 +2208,7 @@ would fail with `presentation-server-unavailable`.
 server, without ASP.NET Core, which new applications use) or to
 `RunicArtifex.Desktop.Kestrel` (ASP.NET Core Kestrel, the server of 0.14 and earlier),
 matching the version of `RunicArtifex.Desktop`. An
-executable that opens no Runic Desktop window sets `RaxDesktopServer` to
+executable that opens no Desktop window sets `RaxDesktopServer` to
 `None`. See [Migrating to 1.0](migration-1.0.md#desktop-presentation-server).
 
 ### RAXDESK005
@@ -2243,7 +2243,7 @@ leaves the server to the application's own Rust static library, which links the
 
 A warning: `RaxDesktopServer` is `None`, but the project references
 `RunicArtifex.Desktop.Kestrel` or `RunicArtifex.Desktop.NativeServer`. `None` declares an
-executable that opens no Runic Desktop window, so it uses no presentation
+executable that opens no Desktop window, so it uses no presentation
 server: a trimmed or NativeAOT build keeps neither, and a window would fail with
 `presentation-server-unavailable`. Since 0.22; before, such an executable
 served its windows from Kestrel when it referenced it.
@@ -2831,7 +2831,7 @@ not compile. Numbers below `007` are not assigned. See the
 
 `rax({ devtools: true })` is served without the Vite DevTools dock: the
 plugins array has no `DevTools()` from `@vitejs/devtools`. (The Vite DevTools
-dock is the bar that Vite adds to the page while it serves it, with a Runic
+dock is the bar that Vite adds to the page while it serves it, with a Runic Artifex
 panel; it is not the browser's developer tools, which F12 or Inspect opens.)
 
 **Fix:** install `@vitejs/devtools` and add `DevTools()` to the plugins, as the

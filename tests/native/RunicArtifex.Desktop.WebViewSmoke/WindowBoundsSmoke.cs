@@ -9,7 +9,7 @@ using RunicArtifex.Desktop;
 // - Visible bounds: Windows reports the frame without its invisible resize borders, inside the window rectangle; macOS
 //   the frame itself; X11 the window manager's frame at the window's position. A second window placed with them
 //   touches the first one, without a gap.
-// - Run-time minimum size: SetMinimumSizeAsync grows a smaller window, and a resize from outside Runic, as the user's
+// - Run-time minimum size: SetMinimumSizeAsync grows a smaller window, and a resize from outside Runic Artifex, as the user's
 //   would be, stays at the minimum: SetWindowPos on Windows (WM_GETMINMAXINFO), the window manager's size hints on X11
 //   (and, with --window-manager, an XResizeWindow from another client), contentMinSize on macOS. Removing it lets the
 //   window shrink again.

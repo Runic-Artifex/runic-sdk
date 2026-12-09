@@ -1,4 +1,4 @@
-// Runic Inspect's data: what the overview of a selected element says, assembled from what the development client
+// Runic Artifex Inspect's data: what the overview of a selected element says, assembled from what the development client
 // learned on the page (the Bridge calls an element made, the Views' states), the development source map
 // (`/__rax/sources`) and the element's framework component. No DOM access here, so the assembly is testable on its
 // own; inspect.ts reads the page and draws the overview.
@@ -106,7 +106,7 @@ export interface RaxInspectCall {
   readonly revision?: number;
 }
 
-/** A text the ViewModel sent as a Runic Translations text reference, which the element shows. */
+/** A text the ViewModel sent as a Runic Artifex Translations text reference, which the element shows. */
 export interface RaxInspectText {
   readonly route: string;
   /** Where the reference is in the state: `status`, `items.2.label`. */
@@ -119,7 +119,7 @@ export interface RaxInspectText {
 }
 
 /**
- * A message of a generated `m.*()` call that the element shows. Runic Translations marks the text of these calls while
+ * A message of a generated `m.*()` call that the element shows. Translations marks the text of these calls while
  * select mode is on (the `markers` of its text-change channel), so they are known only then.
  */
 export interface RaxInspectMessage {
@@ -140,7 +140,7 @@ export interface RaxInspectMessage {
   readonly editable?: boolean;
 }
 
-/** What Runic Inspect and `describe(element)` report for an element. */
+/** What Inspect and `describe(element)` report for an element. */
 export interface RaxInspectDescription {
   readonly element: {
     readonly tag: string;
@@ -204,7 +204,7 @@ export interface InspectInput {
   readonly messages?: readonly RaxInspectMessage[] | undefined;
   /**
    * Whether message markers were readable: `on` (select mode had them on), `off` (the page has them, but not on now),
-   * `unsupported` (the page's Runic Translations has no markers), `none` (no Runic Translations text on the page).
+   * `unsupported` (the page's Translations has no markers), `none` (no Translations text on the page).
    */
   readonly markerStatus?: "on" | "off" | "unsupported" | "none" | undefined;
   /**
@@ -216,7 +216,7 @@ export interface InspectInput {
   readonly resolveText?: ((reference: TextReferenceLike) => { readonly text: string; readonly locale?: string } | undefined) | undefined;
 }
 
-/** A Runic Translations text reference on the wire (`@runic-artifex/views` `TextReference`). */
+/** A Translations text reference on the wire (`@runic-artifex/views` `TextReference`). */
 export interface TextReferenceLike {
   readonly version: number;
   readonly catalog: string;
@@ -229,12 +229,12 @@ export interface TextReferenceLike {
 const maximumTextLength = 200;
 
 /**
- * The Runic Translations message markers (its ESM guide, "Message markers"): U+2063, the message ID in U+2061/U+2062
+ * The Translations message markers (its ESM guide, "Message markers"): U+2063, the message ID in U+2061/U+2062
  * bits, U+2064. Only while select mode is on.
  */
 const markerPattern = /\u2063[\u2061\u2062]{1,24}\u2064/gu;
 
-/** Text without Runic Translations message markers. */
+/** Text without Translations message markers. */
 export function stripMarkers(text: string): string {
   return text.replace(markerPattern, "");
 }
@@ -276,7 +276,7 @@ export function groupMessages(found: readonly { readonly message: unknown; reado
 }
 
 /**
- * A message's text and source location in its locale, from the Runic Translations dev server's
+ * A message's text and source location in its locale, from the Translations dev server's
  * `GET /__rax-translations/message` reply (`{ message: { locales: [{ locale, text, source: { path, line, column } }] } }`).
  * A message without a locale (a runtime that does not tell it) takes the base locale, which the reply lists first.
  */

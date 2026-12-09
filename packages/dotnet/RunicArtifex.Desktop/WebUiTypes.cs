@@ -1,6 +1,6 @@
 namespace RunicArtifex.Desktop;
 
-/// <summary>Identifies the browser host used to display a Runic Desktop window.</summary>
+/// <summary>Identifies the browser host used to display a Runic Artifex Desktop window.</summary>
 internal enum WebUiBrowser : uint
 {
     /// <summary>Do not launch a browser.</summary>
@@ -31,7 +31,7 @@ internal enum WebUiBrowser : uint
     WebView,
 }
 
-/// <summary>Identifies an event reported by a Runic Desktop bridge.</summary>
+/// <summary>Identifies an event reported by a Desktop bridge.</summary>
 internal enum WebUiEventType : uint
 {
     /// <summary>A client disconnected from a window.</summary>
@@ -50,7 +50,7 @@ internal enum WebUiEventType : uint
     Callback,
 }
 
-/// <summary>Controls process-wide Runic Desktop behavior.</summary>
+/// <summary>Controls process-wide Desktop behavior.</summary>
 internal enum WebUiConfiguration : uint
 {
     /// <summary>Whether show calls wait for bridge authentication.</summary>
@@ -65,7 +65,7 @@ internal enum WebUiConfiguration : uint
     /// <summary>Whether more than one browser may connect to a window concurrently.</summary>
     MultiClient,
 
-    /// <summary>Whether Runic Desktop authentication cookies are enabled.</summary>
+    /// <summary>Whether Desktop authentication cookies are enabled.</summary>
     UseCookies,
 
     /// <summary>Reserved because managed callbacks are asynchronous by design.</summary>

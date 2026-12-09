@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
-// The train feed (local-planning COMPATIBILITY.md 3.4; eng/train/README.md, "Train feed"): builds rax-sdk against
-// the Runic Command Line and Runic Translations releases of its train before they are on nuget.org.
+// The train feed (local-planning COMPATIBILITY.md 3.4; eng/train/README.md, "Train feed"): builds sdk against
+// the Runic Artifex Command Line and Runic Artifex Translations releases of its train before they are on nuget.org.
 //
 //   bun eng/ci/train-feed.mjs prepare [--output <dir>] [--cli run@<commit>|run:<id>] [--translations run@<commit>|run:<id>]
 //   bun eng/ci/train-feed.mjs exit [--wait <minutes>] [--out <dir>] [--tree <checkout>] [--dry-run]
@@ -27,7 +27,7 @@
 //
 // exit is the feed exit (eng/train/README.md, "Once Command Line and Translations are published"; train-feed-exit.yml).
 // Every PackageVersion with a TrainCommit leaves the feed, all of them at once. It reads train-feed.json of the newest
-// successful rax-sdk main run at or after the commit that last changed Directory.Packages.props, waits up to
+// successful sdk main run at or after the commit that last changed Directory.Packages.props, waits up to
 // --wait minutes (default 70) until nuget.org lists every NuGet package that feed served and npm has every npm
 // package, checks that npm serves the same bytes (SHA-256) as the feed did, then drops the TrainCommit attributes
 // (and moves the Nix completions fixture to the train's Command Line). It writes <out>/exit.json and <out>/pr-body.md
@@ -47,7 +47,7 @@ import { flatVersions, followsMain, json, parseSpec, resolveRun, runTrainFeed, s
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 export const TRAIN_FEED_ARTIFACT = 'train-feed';
 const SCHEMA = 'rax.sdk.train-feed/1';
-// The upstream repositories of rax-sdk in the train, each with the package whose version Directory.Packages.props pins.
+// The upstream repositories of sdk in the train, each with the package whose version Directory.Packages.props pins.
 export const UPSTREAMS = ['cli', 'translations'];
 
 // The train's version of each upstream repository: the central version of its anchor package.
@@ -272,7 +272,7 @@ export async function upstreamTagCommit(repository, tag, options = {}) {
   return ref.object.sha;
 }
 
-// The newest successful rax-sdk main run at or after `commit` whose train-feed artifact serves each leaving
+// The newest successful sdk main run at or after `commit` whose train-feed artifact serves each leaving
 // upstream at the version Directory.Packages.props names (selectRunAtOrAfter's rule; the feed's artifact, not the
 // package artifact, is the one it needs).
 export async function feedRun(commit, versions, keys, options = {}) {
@@ -344,7 +344,7 @@ export function exitBody(record) {
   const npm = upstreams.flatMap(upstream => upstream.npm);
   const lines = [
     record.marker,
-    `${upstreams.map(upstream => `${upstream.title} ${upstream.version}`).join(' and ')} ${upstreams.length > 1 ? 'are' : 'is'} on nuget.org and npm, so rax-sdk leaves the train feed ` +
+    `${upstreams.map(upstream => `${upstream.title} ${upstream.version}`).join(' and ')} ${upstreams.length > 1 ? 'are' : 'is'} on nuget.org and npm, so sdk leaves the train feed ` +
       '(`eng/train/README.md`, "Train feed", "Once Command Line and Translations are published").',
     '',
     '## What changed',
@@ -356,7 +356,7 @@ export function exitBody(record) {
     '',
     '## Evidence',
     '',
-    '| Upstream | Version | TrainCommit | rax-sdk feed run | Upstream run it served | Release tag |',
+    '| Upstream | Version | TrainCommit | sdk feed run | Upstream run it served | Release tag |',
     '| --- | --- | --- | --- | --- | --- |',
     ...upstreams.map(upstream => `| ${upstream.title} | ${upstream.version} | \`${short(upstream.trainCommit)}\` | ${runLink(record.feedRun)} | ${runLink(upstream.servedRun)} | ` +
       `${upstream.tag.commit ? `\`${upstream.tag.name}\` → \`${short(upstream.tag.commit)}\`${upstream.tag.equalsTrainCommit ? ' (the TrainCommit)' : ' (**not** the TrainCommit; the lock files are the check)'}` : `no \`${upstream.tag.name}\` tag`} |`),
@@ -410,7 +410,7 @@ export async function exit(args = [], {
   const leaving = UPSTREAMS.filter(key => commits[key]);
   rmSync(out, { recursive: true, force: true });
   if (!leaving.length) {
-    log(`nothing to exit: ${PROPS} names no TrainCommit, so rax-sdk already restores from nuget.org only.`);
+    log(`nothing to exit: ${PROPS} names no TrainCommit, so sdk already restores from nuget.org only.`);
     setOutput({ exit: 'false' }, environment);
     return null;
   }

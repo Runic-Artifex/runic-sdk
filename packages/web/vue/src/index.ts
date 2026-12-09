@@ -125,8 +125,8 @@ function controllerOptions<TClient extends ViewClient>(options: UseViewOptions<T
 
 export function useView<TClient extends ViewClient>(source: MaybeRefOrGetter<ViewSource<TClient>>,
   options: UseViewOptions<TClient> = {}): ViewHandle<TClient> {
-  // The controller connects in the component's Runic instance, also when its source changes or it retries.
-  // The development build adds the Runic inspector and timeline layer to Vue DevTools when it is on the page.
+  // The controller connects in the component's Runic Artifex instance, also when its source changes or it retries.
+  // The development build adds the Runic Artifex inspector and timeline layer to Vue DevTools when it is on the page.
   if (__RAX_DEVELOPMENT__) {
     const app = getCurrentInstance()?.appContext.app;
     if (app) attachDevtools(app);
@@ -785,7 +785,7 @@ export function useWindowLocale(): Readonly<Ref<string | null>> {
 /**
  * The page's appearance (`appearance` from `@runic-artifex/views`) as a ref that renders, computes and watches again
  * when it changes: the colour scheme, contrast and reduced motion of the page's engine combined with the desktop's values
- * that a Runic host pushes (`appearance/1`), which also carry the text scale, the accent colour and the forced-colours
+ * that a Runic Artifex host pushes (`appearance/1`), which also carry the text scale, the accent colour and the forced-colours
  * palette. Follows them while the calling component or effect scope lives; every member is `null` under server
  * rendering.
  *
@@ -802,12 +802,12 @@ export function useAppearance(): Readonly<Ref<Appearance>> {
   return current;
 }
 
-// One text locale ref per Runic instance.
+// One text locale ref per Runic Artifex instance.
 const textLocales = new WeakMap<RaxInstance, Readonly<Ref<string | undefined>>>();
 
 /**
  * The locale that text is shown in (`textLocale`: the page's Translations locale, which follows the window's locale),
- * as a ref that renders, computes and watches again when it changes. It is one ref for the page (for each Runic instance)
+ * as a ref that renders, computes and watches again when it changes. It is one ref for the page (for each Runic Artifex instance)
  * and needs no effect scope, so the page's locale resolver can read it: a template that calls `m.*()` then renders again on a language
  * switch. `undefined` while the page has no Translations runtime and the application sets no window locale.
  *

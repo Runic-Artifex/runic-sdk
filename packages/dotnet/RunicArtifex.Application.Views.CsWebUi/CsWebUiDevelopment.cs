@@ -1,6 +1,6 @@
 namespace RunicArtifex.Desktop.Internal;
 
-// The one rule of Runic Desktop's WebContentRules that the linked WebUiRemoteDebugging needs (sdk#1221): Development is
+// The one rule of Runic Artifex Desktop's WebContentRules that the linked WebUiRemoteDebugging needs (sdk#1221): Development is
 // DOTNET_ENVIRONMENT, else ASPNETCORE_ENVIRONMENT, as for Bridge failure detail.
 internal static class WebContentRules
 {

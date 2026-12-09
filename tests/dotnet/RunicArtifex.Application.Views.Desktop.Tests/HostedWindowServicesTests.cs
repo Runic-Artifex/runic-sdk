@@ -168,7 +168,7 @@ internal sealed class HostedWindowServicesTests
         }
     }
 
-    // Runic's host: the guest follows its locale and appearance, its window services run with the window's clipboard,
+    // Runic Artifex's host: the guest follows its locale and appearance, its window services run with the window's clipboard,
     // monitors and launcher under the default policy, and a drop onto its window reaches the guest.
     [Test, NotInParallel(Order = 72)]
     public async Task TheHostServesAGuestsWindowServicesWithItsDefaultPolicy()

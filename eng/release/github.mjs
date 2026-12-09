@@ -65,7 +65,7 @@ if (release && !release.isDraft) {
   }
   const noteArguments = existsSync(notes) ? ['--notes-file', notes]
     : ['--notes', `Install matching ${VERSION} packages from NuGet and npm. See the repository README for getting started.`];
-  if (!release) gh(['release', 'create', tag, '--repo', REPOSITORY, '--target', source, '--title', `Runic SDK ${VERSION}`,
+  if (!release) gh(['release', 'create', tag, '--repo', REPOSITORY, '--target', source, '--title', `Runic Artifex SDK ${VERSION}`,
     '--generate-notes', ...noteArguments, ...(prerelease ? ['--prerelease'] : []), '--draft']);
   // Upload while still a draft, so retries can finish an interrupted upload
   // before GitHub makes an immutable public release.

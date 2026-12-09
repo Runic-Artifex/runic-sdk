@@ -252,7 +252,7 @@ internal sealed class ConformanceTests
     // W130-029 M1: a ReactiveCommand also reports a declared failure on
     // ThrownExceptions. Without a subscriber it reaches RxState's default handler;
     // ObserveBridgeExceptions ignores it and still reports unexpected exceptions.
-    // An execution that Runic starts keeps the command observed until it ended (I-188).
+    // An execution that Runic Artifex starts keeps the command observed until it ended (I-188).
     [Test, NotInParallel(Order = 11)]
     public async Task BridgeExceptionSemanticsAsync()
     {
@@ -552,7 +552,7 @@ internal sealed class ConformanceTests
                 "Two scopes shared a scheduler.");
     }
 
-    // W260-015: a Runic Desktop, CS-WebUI or test-host window that opens while AddRaxReactiveModelContext() kept
+    // W260-015: a Runic Artifex Desktop, CS-WebUI or test-host window that opens while AddRaxReactiveModelContext() kept
     // another main-thread scheduler logs event 1090 once per scheduler type; a UI dispatcher's scheduler is silent.
     // It runs first, before AmbientMainThreadSchedulerSemanticsAsync installs the model-context scheduler.
     [Test, NotInParallel(Order = 0)]
@@ -941,7 +941,7 @@ static class ConformanceWait
 
 // Counts the exceptions a command delivers on ThrownExceptions. ReactiveUI notifies ThrownExceptions observers in the
 // order they subscribed, one after the other on the delivering thread, so once a probe subscribed after
-// ReactiveCommandExecution.ObserveFailures has seen a delivery, Runic has handled it: it logged the exception, ignored
+// ReactiveCommandExecution.ObserveFailures has seen a delivery, Runic Artifex has handled it: it logged the exception, ignored
 // it, or held it for a call whose end the case awaits.
 sealed class ThrownExceptionsProbe : IObserver<Exception>, IDisposable
 {

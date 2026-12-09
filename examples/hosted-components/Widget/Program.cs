@@ -5,7 +5,7 @@ using RunicArtifex.Application.Views.ReactiveUI;
 using RunicArtifex.Desktop;
 using WidgetTool;
 
-// `WidgetTool [name]` runs on its own; `WidgetTool hosted <name>` waits for a Runic host (examples/hosted-windows explains
+// `WidgetTool [name]` runs on its own; `WidgetTool hosted <name>` waits for a Runic Artifex host (examples/hosted-windows explains
 // the opt-in).
 var hosted = args is ["hosted", ..];
 var name = (hosted ? args.Skip(1) : args).FirstOrDefault() ?? "Service";

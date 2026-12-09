@@ -1,8 +1,8 @@
-# Runic Assets archive versions 1 and 2
+# Runic Artifex Assets archive versions 1 and 2
 
 Identities: `rax.assets.archive/1` and `rax.assets.archive/2` (since 0.22)
 
-A Runic Assets archive is a ZIP file with two kinds of entries:
+An Assets archive is a ZIP file with two kinds of entries:
 
 - `rax-assets.json` is the canonical UTF-8 JSON manifest.
 - `assets/<relative-path>` contains each manifest-declared asset.

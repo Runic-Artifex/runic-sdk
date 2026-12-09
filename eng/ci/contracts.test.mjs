@@ -253,7 +253,7 @@ test('Views replace the Bridge application gates', () => {
   // W230-002: the navigator through a packaged Bridge window, with JIT and NativeAOT.
   assert.ok(workflow.jobs['package-consumers'].steps.some(step =>
     step.run === 'bun tests/fixtures/application/navigation-consumer/package-smoke.mjs'));
-  // W240-003: the packed RunicArtifex.Navigation alone, with no Runic build assets or Node, with JIT and NativeAOT.
+  // W240-003: the packed RunicArtifex.Navigation alone, with no Runic Artifex build assets or Node, with JIT and NativeAOT.
   assert.ok(workflow.jobs['package-consumers'].steps.some(step =>
     step.run === 'bun tests/fixtures/navigation/standalone-consumer/package-smoke.mjs'));
   // W240-006: the packed ReactiveUI navigation adapters pull in no RunicArtifex.Application.Views.

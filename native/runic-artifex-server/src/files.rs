@@ -1,6 +1,6 @@
 //! File bodies. The host resolved and admitted the path; the server streams the file in bounded chunks and answers a
 //! single byte range (RFC 9110 section 14), which media elements need for seeking. Kestrel's `SendFileAsync` path in
-//! Runic Desktop always sends the whole file.
+//! Runic Artifex Desktop always sends the whole file.
 
 use std::io::SeekFrom;
 use std::path::PathBuf;

@@ -19,7 +19,7 @@ function groups(entries: readonly MenuBarEntry[]): Group[] {
   return result;
 }
 
-// The window's in-page menu bar with the Angular CDK Menu. Runic provides the state, invoke and the keyboard requests
+// The window's in-page menu bar with the Angular CDK Menu. Runic Artifex provides the state, invoke and the keyboard requests
 // (injectMenuBar); the CDK provides the WAI-ARIA menubar: roles, roving focus, arrow keys, typeahead and Escape.
 @Component({
   selector: "notes-menu-bar",

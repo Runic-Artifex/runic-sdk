@@ -6,7 +6,7 @@
     <AssemblyName>RunicArtifex.Assets.Desktop</AssemblyName>
     <RootNamespace>RunicArtifex.Assets.Desktop</RootNamespace>
     <PackageId>RunicArtifex.Assets.Desktop</PackageId>
-    <Description>Request-scoped Runic Desktop delivery for Runic Assets.</Description>
+    <Description>Request-scoped Runic Artifex Desktop delivery for Runic Artifex Assets.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>

@@ -106,5 +106,5 @@ public sealed partial class EditorViewModel : ObservableObject, INavigationIniti
     }
 }
 
-// This is a logical web View, not a Runic Window or a second model owner.
+// This is a logical web View, not a Runic Artifex Window or a second model owner.
 public sealed partial class EditorWebView : RaxView<EditorViewModel>;

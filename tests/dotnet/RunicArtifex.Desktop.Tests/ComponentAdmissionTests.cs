@@ -246,7 +246,7 @@ public sealed class ComponentAdmissionTests
         Assert.Null(await handled.Task.WaitAsync(timeout.Token));
     }
 
-    // A real engine: a Runic host page with a Content-Security-Policy that names http://127.0.0.1:* and
+    // A real engine: a Runic Artifex host page with a Content-Security-Policy that names http://127.0.0.1:* and
     // ws://127.0.0.1:*, as the security guide says, imports the guest's component from the guest's origin, built on the
     // real @runic-artifex/views `experimental` entry, and connects it with the token; the guest counts the connection.
     [Test]

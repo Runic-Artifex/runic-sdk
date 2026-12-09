@@ -7,7 +7,7 @@ namespace RunicArtifex.Desktop.Internal;
 // The one command path of a menu item, for the native bar, a global menu, shortcuts, the page and
 // DesktopWindow.TryExecuteMenuItemAsync: the declaration, then the window's target, then the application's, each asked
 // CanExecute before Execute. A target that throws is logged (event 3014) and counts as unable to run the item. The
-// check mark of a check or radio item comes from the same targets (IsChecked). Runic's standard command
+// check mark of a check or radio item comes from the same targets (IsChecked). Runic Artifex's standard command
 // DesktopMenuItem.OpenDevToolsCommandId runs before them all and never reaches them (#1188, D077.13): the window's host
 // opens its developer tools (DevTools), and the item is disabled where it cannot (StandardCommands).
 // Callers run it on the window's UI thread.

@@ -7,7 +7,7 @@ using RunicArtifex.Application.Views.Desktop;
 
 namespace RunicArtifex.Desktop.ServerBenchmarks;
 
-// One Runic Desktop surface on Kestrel or on the native server (X1), and a page-side WebSocket that speaks the
+// One Runic Artifex Desktop surface on Kestrel or on the native server (X1), and a page-side WebSocket that speaks the
 // surface's packet profile, as rax-desktop-views.js does. Every request runs the surface's dispatch,
 // DesktopBridgeTransport and a handler that replies with a fixed message, so the producer is not measured; what differs
 // between the two servers is HTTP/WebSocket framing, the buffers between socket and session, and their threads.

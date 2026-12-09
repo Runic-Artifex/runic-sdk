@@ -1,9 +1,9 @@
 namespace RunicArtifex.Application.Views.Translations;
 
 /// <summary>
-/// The titles of Runic Desktop's standard macOS menus in one locale, from <see cref="RaxViewsTranslations.MenuTitles"/>.
+/// The titles of Runic Artifex Desktop's standard macOS menus in one locale, from <see cref="RaxViewsTranslations.MenuTitles"/>.
 /// Each member has the name of the <c>DesktopStandardMenuTitles</c> member it fills; <c>{0}</c> stands for the
-/// application's name, which Runic inserts.
+/// application's name, which Runic Artifex inserts.
 /// </summary>
 public sealed class RaxViewsMenuTitles
 {

@@ -105,11 +105,11 @@ public sealed partial class RaxWebView : HwndHost
 
     // The announcer of the Desktop window presented here while its page has the keyboard focus, else null. Then the
     // focus is in WebView2's browser process, and NVDA ignores the WPF window's UI Automation notification, as for
-    // Runic Desktop's own WebView2 window (I-184); WpfPlatformServices announces through the page's live region instead
+    // Runic Artifex Desktop's own WebView2 window (I-184); WpfPlatformServices announces through the page's live region instead
     // (I-203). The same holds while the focus is on this control's child window or WebView2's window inside it, or on
     // the WPF window itself while no WPF element has the keyboard focus: WebView2 activates the WPF window to carry out a
     // UI Automation action from another process, and the focus passes there while the page's element stays the screen
-    // reader's focus (sdk#1203), as Runic Desktop's window decides (WindowsWebView2Host.IsFocusOnPageOrWindow, sdk#1181).
+    // reader's focus (sdk#1203), as Desktop's window decides (WindowsWebView2Host.IsFocusOnPageOrWindow, sdk#1181).
     // On the dispatcher.
     internal Func<string, DesktopAnnouncementPriority, CancellationToken, Task<bool>>? FocusedPageAnnouncer =>
         _presentation is { IsOpen: true, AnnounceInPage: { } announce }
@@ -155,7 +155,7 @@ public sealed partial class RaxWebView : HwndHost
         // Files dropped on the child WebView reach the host, not the WPF shell's Drop event, which the HWND covers.
         public DesktopWindowCapabilities Capabilities => HostCapabilities;
         public IDesktopMenuCommandTarget? MenuCommands { get; set; }
-        // Set by Runic Desktop's window before it opens this presentation.
+        // Set by Desktop's window before it opens this presentation.
         public Func<string, DesktopAnnouncementPriority, CancellationToken, Task<bool>>? AnnounceInPage { get; set; }
         public DesktopMenuBarPlacement MenuBarPlacement => DesktopMenuBarPlacement.None;
         public event EventHandler? MenuBarPlacementChanged { add { } remove { } }

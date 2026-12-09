@@ -1,6 +1,6 @@
 # The application's own Rust static library in the package-consumer test (eng/native/verify-native-server-package.mjs),
 # built the way an application such as Artificer's Storyline builds its one: fat LTO and unwinding panics. A NativeAOT
-# publish that links it beside Runic's librax_server.a fails on two copies of Rust's standard library (#859); with
+# publish that links it beside Runic Artifex's librax_server.a fails on two copies of Rust's standard library (#859); with
 # the runic-artifex-server feature it links the crate itself and re-exports its C ABI
 # (RaxDesktopNativeServerLinkage=Application).
 #

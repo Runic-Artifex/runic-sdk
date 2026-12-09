@@ -104,7 +104,7 @@ test("the managed report and the NativeAOT size budgets each take their own entr
 });
 
 // #1456, #1457 (D088.1): the Desktop fixture's NativeAOT publish on net10.0 (ILC 10) and net11.0 (ILC 11) gives ILC every
-// Runic publish feature switch, and the net11.0 build generates its Bridges with the .NET 10 runtime installed beside.
+// Runic Artifex publish feature switch, and the net11.0 build generates its Bridges with the .NET 10 runtime installed beside.
 test("the Desktop fixtures' ILC response files must have Runic's publish feature switches, and net11.0 its Bridges", () => {
   expect(fixtures.desktop.features).toEqual(publishFeatureSwitches);
   expect(fixtures["desktop-net11"]).toMatchObject({ targetFramework: "net11.0", features: publishFeatureSwitches, bridges: ["Shell"], beside: "10" });
@@ -172,7 +172,7 @@ test("the NativeAOT size check counts Runic's async state machines that a builde
     // An async iterator's, which runtime async keeps.
     "Types\t40\tRunicArtifex.Platform\tRunicArtifex.Platform.DesktopSettings+<WatchAsync>d__7",
     "Methods\t20\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncIteratorMethodBuilder.MoveNext<RunicArtifex.Platform.DesktopSettings+<WatchAsync>d__7>",
-    // A synchronous iterator's state machine and an application's async state machine are not Runic's async ones.
+    // A synchronous iterator's state machine and an application's async state machine are not Runic Artifex's async ones.
     "Types\t30\tRunicArtifex.Navigation\tRunicArtifex.Navigation.RegionPath+<Segments>d__3",
     "Types\t40\tAotSizeNet11\tAotSize.Models.Shell+<LoadAsync>d__30",
     "Types\t80\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder+AsyncStateMachineBox`1<AotSize.Models.Shell+<LoadAsync>d__30>",

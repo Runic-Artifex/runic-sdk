@@ -1,6 +1,6 @@
-# Sandboxed Runic Desktop probe
+# Sandboxed Runic Artifex Desktop probe
 
-A minimal Runic Desktop application for the macOS App Sandbox. The packaging
+A minimal Desktop application for the macOS App Sandbox. The packaging
 job's macOS leg packages it with `dotnet rax package macos --pkg`; the
 project sets `RaxMacSandbox` and `RaxMacApplicationCategory`, so the bundle
 is ad-hoc signed with the sandbox entitlements and an unsigned installer
@@ -16,7 +16,7 @@ payload, and runs the bundle's executable:
 
 Every mode opens one embedded window (`ProbeWindow`): it checks that the
 process is sandboxed (`APP_SANDBOX_CONTAINER_ID`), that WKWebView loaded the
-page from Runic's loopback server and that the page answers over the bridge,
+page from Runic Artifex's loopback server and that the page answers over the bridge,
 then hands the mode the surface, the window and the window's platform
 services. A mode exits 0 when its checks pass and 1 otherwise; a wrong command
 line exits 2.

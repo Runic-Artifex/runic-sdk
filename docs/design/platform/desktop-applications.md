@@ -400,7 +400,7 @@ interfaces are CsWin32's raw vtables, so the provider is NativeAOT-safe
 (UniformTypeIdentifiers), with `objc_msgSend` and the block helper the other
 macOS services use, so it is NativeAOT-safe. Both are thread-safe: requests run
 on the thread pool and need no window or AppKit event loop. Every API used is in
-macOS 12 or earlier; Runic supports macOS 15 and later.
+macOS 12 or earlier; Runic Artifex supports macOS 15 and later.
 
 ### Content types
 

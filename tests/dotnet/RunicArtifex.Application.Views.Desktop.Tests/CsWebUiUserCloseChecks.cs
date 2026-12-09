@@ -15,7 +15,7 @@ internal sealed class CsWebUiUserCloseChecks
         using var fixture = new Fixture();
         Require(!fixture.Close.OnUserClose(), "The handler let a guarded window close before the guard answered.");
         var first = await fixture.NextQuestion();
-        // A second close while the guard asks is ignored, as on Runic Desktop.
+        // A second close while the guard asks is ignored, as on Runic Artifex Desktop.
         Require(!fixture.Close.OnUserClose(), "A second user close during the decision let the window close.");
         first.SetResult(false);
         await WaitUntil(() => !fixture.Close.IsDeciding);

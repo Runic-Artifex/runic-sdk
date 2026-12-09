@@ -29,7 +29,7 @@ internal sealed class CreateTests
     {
         TemplateOptionModel model = TemplateOptionModel.Load();
         Equal("frontend,angular-build,package-manager,host,linux-gtk,desktop-server,view-models,editor", string.Join(',', model.Options.Select(option => option.LongName)));
-        // Runic Desktop and ReactiveUI are the defaults and are listed first (D018.1, D018.9); GTK 3 is the Linux default;
+        // Runic Artifex Desktop and ReactiveUI are the defaults and are listed first (D018.1, D018.9); GTK 3 is the Linux default;
         // the native Desktop server is the default server (D053.24); the Angular CLI builds Angular by default (D066.21).
         Equal("react,cli,npm,desktop,3,native,reactiveui,none", string.Join(',', model.Options.Select(option => option.Default.Value)));
         Equal("react,vue,svelte,sveltekit,angular", string.Join(',', model.Options[0].Choices.Select(choice => choice.Value)));
@@ -200,7 +200,7 @@ internal sealed class CreateTests
         using (JsonDocument document = JsonDocument.Parse(output))
             Equal("4", document.RootElement.GetProperty("payload").GetProperty("options").GetProperty("linux-gtk").GetString());
 
-        // A CS-WebUI project does not use Runic Desktop's GTK, so the creator leaves --linux-gtk out unless it is passed.
+        // A CS-WebUI project does not use Desktop's GTK, so the creator leaves --linux-gtk out unless it is passed.
         (exitCode, output, error) = Run("MyApp", "--host", "cswebui", "--yes", "--dry-run", "--format", "json");
         Equal("0", exitCode.ToString(System.Globalization.CultureInfo.InvariantCulture) + error);
         True(!ResultProperty(output, "reproduceCommand").Contains("--linux-gtk", StringComparison.Ordinal), output);
@@ -368,7 +368,7 @@ internal sealed class CreateTests
     }
 
     // W319-003 D13: 0 success, 1 the project could not be created, 2 usage or validation,
-    // 3 internal failure, 130 cancelled. Runic Command Line's default policy has these codes.
+    // 3 internal failure, 130 cancelled. Runic Artifex Command Line's default policy has these codes.
     [Test, DisplayName("exit codes follow the Runic tool table")]
     public void ExitCodesFollowTheToolTable()
     {

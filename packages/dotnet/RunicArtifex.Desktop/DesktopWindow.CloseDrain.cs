@@ -59,7 +59,7 @@ public sealed partial class DesktopWindow
         }
     }
 
-    // Ends the visible phase: the drain's token is cancelled and the window closes whether or not it returned. Runic
+    // Ends the visible phase: the drain's token is cancelled and the window closes whether or not it returned. Runic Artifex
     // cancels nothing else; what the callback does with the token is the application's.
     internal void EndDrain()
     {

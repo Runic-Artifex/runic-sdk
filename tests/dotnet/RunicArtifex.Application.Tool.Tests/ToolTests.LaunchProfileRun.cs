@@ -25,7 +25,7 @@ internal sealed partial class ToolTests
         """;
 
     /// <summary>
-    /// A Window project that needs no Runic package: dev reads the Window opt-in and the frontend's package.json, and
+    /// A Window project that needs no Runic Artifex package: dev reads the Window opt-in and the frontend's package.json, and
     /// the dev session protocol of 0.24's targets, so it runs no frontend install of its own. The frontend has no
     /// scripts, so dev starts neither a development server nor a watcher.
     /// </summary>

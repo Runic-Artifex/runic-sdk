@@ -304,7 +304,7 @@ try {
     $pickerResult = Find-Element $window (New-Object System.Windows.Automation.PropertyCondition(
         [System.Windows.Automation.AutomationElement]::NameProperty, "Picked: $([IO.Path]::GetFileName($PickerPath)): $pickerContents"))
     $openResultName = $pickerResult.Current.Name
-    # Cancellation must round-trip through Runic and return no selection.
+    # Cancellation must round-trip through Runic Artifex and return no selection.
     ([System.Windows.Automation.InvokePattern]$pickerButton.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)).Invoke()
     $cancelDialog = Find-ActiveDialog $window
     $keyboard.SendKeys('{ESC}')

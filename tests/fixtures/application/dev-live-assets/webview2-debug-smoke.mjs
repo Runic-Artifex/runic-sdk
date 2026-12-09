@@ -1,4 +1,4 @@
-// D066.25 3: the rax-app template's WebView2 script debugging, against a real Runic Desktop Window in WebView2. On
+// D066.25 3: the rax-app template's WebView2 script debugging, against a real Runic Artifex Desktop Window in WebView2. On
 // every OS it first checks that the template's VS Code configurations agree and that the template has no WebView2
 // launch profile (D070.18; webview2-debugging.mjs); off Windows it then skips. On Windows:
 //   1. `dotnet run --launch-profile` with a profile of the VS Code configuration's variables (its
@@ -246,7 +246,7 @@ async function proveEndpoint(base, started) {
     const page = await devtools(selected[0].webSocketDebuggerUrl);
     try {
       const state = await page.evaluate(pageState);
-      // The listed URL is the page's own once the Window shows the fixture's page (not Runic's loading surface).
+      // The listed URL is the page's own once the Window shows the fixture's page (not Runic Artifex's loading surface).
       return state.marker === "one" && state.href === selected[0].url ? { ...selected[0], state } : undefined;
     } finally { page.close(); }
   }, {

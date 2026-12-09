@@ -33,7 +33,7 @@ internal static class ComparisonContent
         </html>
         """;
 
-    // Runic Desktop keeps its capability transport internal (0.10.0), so its baseline makes the same round trip from
+    // Runic Artifex Desktop keeps its capability transport internal (0.10.0), so its baseline makes the same round trip from
     // .NET: it runs page script that answers "pong:comparison" and checks the answer.
     internal const string ScriptedHtml = """
         <!doctype html>

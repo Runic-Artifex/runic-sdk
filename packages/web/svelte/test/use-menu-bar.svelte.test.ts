@@ -12,7 +12,7 @@ import MenuBarOwner from "./fixtures/MenuBarOwner.svelte";
 const host = globalThis as typeof globalThis & { __raxBridge?: RaxBridgeClient };
 afterEach(() => { delete host.__raxBridge; });
 
-// A menu bar as Runic Desktop reports it on Linux (specs/desktop/menu-bar-page.md), served by the mock host routes.
+// A menu bar as Runic Artifex Desktop reports it on Linux (specs/desktop/menu-bar-page.md), served by the mock host routes.
 // The lowest-peer run copies only this package, so the spec's fixture is not used here.
 const menus: readonly MenuBarMenu[] = [
   { kind: "menu", key: "1m", label: "File", accessKey: "F", accessKeyIndex: 0, role: "file", enabled: true, entries: [

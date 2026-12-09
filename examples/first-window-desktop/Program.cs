@@ -13,7 +13,7 @@ await using var provider = services.BuildServiceProvider(new ServiceProviderOpti
 var probeOwner = args.Contains("--probe-owner", StringComparer.Ordinal);
 // --probe-presented (CI, sdk#1193): the page in the native window (WebKitGTK on Linux) connects and presents the
 // counter, and nothing logs an error. Run on the trimmed publish, which leaves Bridge blobs out: this example's Bridges
-// use none. Without an ILoggerFactory, Runic logs its errors to Trace, which the probe writes to standard error.
+// use none. Without an ILoggerFactory, Runic Artifex logs its errors to Trace, which the probe writes to standard error.
 var probePresented = args.Contains("--probe-presented", StringComparer.Ordinal);
 if (probePresented) System.Diagnostics.Trace.Listeners.Add(new System.Diagnostics.ConsoleTraceListener(useErrorStream: true));
 var hostOptions = new DesktopHostOptions { WaitForConnection = !probeOwner };

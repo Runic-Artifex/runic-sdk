@@ -1,4 +1,4 @@
-# Runic SDK
+# Runic Artifex SDK
 
 Build native desktop applications with C# logic and React, Vue, Svelte or Angular.
 Adopt Application Views, Desktop and Assets independently. Command Line and
@@ -16,7 +16,7 @@ dotnet rax dev
 ```
 
 The creator asks for the frontend (React, Vue, Svelte, SvelteKit or Angular), package
-manager (npm, pnpm or Bun), Window host (the default Runic Desktop opens a
+manager (npm, pnpm or Bun), Window host (the default Runic Artifex Desktop opens a
 native window, CS-WebUI opens a browser window) and ViewModel library
 (ReactiveUI by default, or CommunityToolkit.Mvvm), then prints a command
 that recreates the project without questions. The
@@ -112,11 +112,11 @@ set `CONFIGURATION=Release` for release builds.
 | `examples` | First Window and Notes application examples |
 | `tests` | Managed/native suites, package/template consumers and required fixtures |
 | `specs` | Shared protocols, schemas and conformance corpora |
-| `docs` | Link to the shared portal in rax-site |
+| `docs` | Link to the shared portal in the site repository |
 | `eng` | Shared build policy, focused checks, package inventory and release tooling |
 
 Source dependencies use explicit `ProjectReference` and `workspace:*` links.
-They never fall back to a published Runic package when a sibling project is missing.
+They never fall back to a published Runic Artifex package when a sibling project is missing.
 The root Bun lockfile and NuGet configuration own active workspace restores.
 Root `Directory.Packages.props` centralizes shared .NET dependencies; a documented
 translation compiler pin remains local. Product-specific analyzer/build policies
@@ -147,7 +147,7 @@ bun run ci               # Optional: debug the GitHub workflow locally
 bun run affected main    # Changed components plus their dependent components
 ```
 
-Package consumers use a fresh NuGet cache and map Runic identities to the local
+Package consumers use a fresh NuGet cache and map Runic Artifex identities to the local
 candidate feed. npm consumers install tarballs outside the workspace and reject
 source links or unpublished dependency specifiers. Template acceptance additionally
 requires Bash and the npm and pnpm versions from `bun eng/toolchain.mjs`. Artifacts are written to

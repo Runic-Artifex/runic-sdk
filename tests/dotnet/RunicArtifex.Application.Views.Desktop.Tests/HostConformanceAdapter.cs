@@ -13,7 +13,7 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Application.Views.Desktop.Tests;
 
-// The conformance adapter of the .NET guest and host of the Runic host protocol (eng/conformance/PROTOCOL.md, "Host
+// The conformance adapter of the .NET guest and host of the Runic Artifex host protocol (eng/conformance/PROTOCOL.md, "Host
 // protocol"; rax.conformance-adapter/1): `bun run conformance dotnet-desktop` starts this executable with
 // --conformance-adapter. For the guest role the driver plays the host: it writes the offer, connects to the channel and
 // matches every message. This adapter only runs RaxDesktopHost.Run in hosted mode, in this process, with the corpus's
@@ -85,9 +85,9 @@ internal static class HostConformanceAdapter
         return 0;
     }
 
-    // The features are those Runic's guest lists in its hello when its application allows component embedding
+    // The features are those Runic Artifex's guest lists in its hello when its application allows component embedding
     // (HostFeatures.GuestImplemented and RegionComponent), and the host's those of its hello (HostImplemented); the page
-    // transport is RunicArtifex.Desktop's private profile. Runic's host fixes how long an activation after the guest's request
+    // transport is RunicArtifex.Desktop's private profile. Runic Artifex's host fixes how long an activation after the guest's request
     // counts as the guest's (RaxHostedWindow.GuestActivationWindow), so the driver waits at least that long. For the
     // application role, `engine` is the web engine of the platform's windows, and `webview` says that this machine can
     // show one (ConformanceApplication).

@@ -392,7 +392,7 @@ test("the adapter client speaks JSON lines, reports errors and survives a hang",
   }
 });
 
-// rax-cli-sdk and rax-translations-sdk vendor eng/conformance/core unchanged (core/README.md, R7 G11).
+// Command Line and Translations vendor eng/conformance/core unchanged (core/README.md, R7 G11).
 test("the driver core imports only its own files, node:* and bun", () => {
   const dir = resolve(root, "eng/conformance/core");
   const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));

@@ -30,7 +30,7 @@ public static class RaxViewsTelemetry
     /// </summary>
     /// <remarks>
     /// A separate category, so an application can route, filter or forward page errors, for example to a crash reporter,
-    /// apart from the runtime's own entries. The reports come from the page and are untrusted: Runic caps their texts,
+    /// apart from the runtime's own entries. The reports come from the page and are untrusted: Runic Artifex caps their texts,
     /// removes control and bidirectional formatting characters and URL queries, starts every stack line with
     /// <c>"    | "</c>, and logs at most 10 per connection and 30 per window a minute. A page's text still reaches the
     /// log: a plain-text sink shows it as part of the entry, and a reader must not take it for the host's own output.

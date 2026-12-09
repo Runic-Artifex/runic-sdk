@@ -1,31 +1,31 @@
 # Split CI: test and build the web on Linux, package on Windows
 
-A Runic Desktop application whose CI runs the tests and all web work on Linux
+A Runic Artifex Desktop application whose CI runs the tests and all web work on Linux
 runners, and uses the Windows runner only to package. The web build reaches the
 Windows job as an artifact, a **web bundle**, so that job needs neither Node.js
 nor a frontend install (since 0.24, D082).
 
 Unlike the other examples, this one is a repository of its own. It uses the
-published Runic packages and the `RunicArtifex.Tool` tool, and nothing above this
+published Runic Artifex packages and the `RunicArtifex.Tool` tool, and nothing above this
 folder applies to it. Copy the folder to the root of a repository and its
 workflow runs as it is.
 
 | Path | What it is |
 | --- | --- |
-| [`src/Acme.App`](src/Acme.App) | A Runic Desktop application with one Window: [`CounterViewModel.cs`](src/Acme.App/CounterViewModel.cs) (CommunityToolkit.Mvvm) and a Vite page in [`Frontend`](src/Acme.App/Frontend), installed with npm from its lock file |
+| [`src/Acme.App`](src/Acme.App) | A Desktop application with one Window: [`CounterViewModel.cs`](src/Acme.App/CounterViewModel.cs) (CommunityToolkit.Mvvm) and a Vite page in [`Frontend`](src/Acme.App/Frontend), installed with npm from its lock file |
 | [`tests/Acme.App.Tests`](tests/Acme.App.Tests) | Headless Window tests (TUnit, `RunicArtifex.Application.Testing`) that drive the ViewModel through its generated Bridge |
 | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | The workflow for GitHub Actions and Gitea Actions |
 | [`.forgejo/workflows/ci.yml`](.forgejo/workflows/ci.yml) | The same workflow for Forgejo Actions |
 | [`ci/check-workflows.mjs`](ci/check-workflows.mjs) | Checks that the two workflow files differ only where they must, then runs `actionlint` if it is installed |
 | [`ci/local-run.sh`](ci/local-run.sh) | Runs both halves on one Linux machine |
 | [`Directory.Build.props`](Directory.Build.props), [`Directory.Packages.props`](Directory.Packages.props), [`global.json`](global.json), [`.config/dotnet-tools.json`](.config/dotnet-tools.json) | The build settings, the package versions (one `RaxVersion`), the .NET SDK and the pinned `RunicArtifex.Tool` |
-| `package-smoke.mjs` | rax-sdk's own test of the example against its packed packages; delete it from a copy |
+| `package-smoke.mjs` | The sdk repository's own test of the example against its packed packages; delete it from a copy |
 
 ## When this helps
 
 This setup suits a team with many Linux runners and one or a few runners of its
 target OS, such as a self-hosted Gitea with four Linux runners and one Windows
-runner. Most of a Runic application's build runs on any OS:
+runner. Most of a Runic Artifex application's build runs on any OS:
 
 | Runs on Linux | Needs the target OS |
 | --- | --- |
@@ -131,7 +131,7 @@ build and C4212F571CFBD3580C1F987E71902FAE577D37C7DDBA2E243B381BD6FA230679 in th
 same commit, or set RaxApplicationFrontendPrebuiltCheck=warning to publish anyway.
 ```
 
-Write the bundle from the same commit, configuration and Runic release as the
+Write the bundle from the same commit, configuration and Runic Artifex release as the
 package. The MSIX is unsigned. To sign it, pass `--certificate app.pfx` with the
 password in `RAX_SIGNING_PASSWORD`, from repository or organization secrets.
 The [packaging guide](https://github.com/Runic-Artifex/sdk/blob/main/docs/packaging.md)
@@ -234,11 +234,11 @@ The diagnostics are described in
 
 ## Versions and lock files
 
-The example names one Runic release: `RaxVersion` in `Directory.Packages.props`,
+The example names one Runic Artifex release: `RaxVersion` in `Directory.Packages.props`,
 the `RunicArtifex.Tool` version in `.config/dotnet-tools.json` and
 `@runic-artifex/views` in `Frontend/package.json`. Update the three together.
 The third-party npm packages in `Frontend/package-lock.json` have their hashes.
-The `@runic-artifex/views` entry doesn't, because rax-sdk tests the example
+The `@runic-artifex/views` entry doesn't, because the sdk repository tests the example
 with unpublished candidates of that version; `npm ci` takes it from the
 registry. In your copy, run `npm install` once in `src/Acme.App/Frontend` to
 record its hash. Commit NuGet lock files too
@@ -247,7 +247,7 @@ record its hash. Commit NuGet lock files too
 
 ## Before 0.24
 
-Runic 0.23 can already publish a page built elsewhere, with nothing to check it
+Runic Artifex 0.23 can already publish a page built elsewhere, with nothing to check it
 against:
 
 ```sh
@@ -258,7 +258,7 @@ dotnet publish -c Release -r win-x64 -p:RaxApplicationFrontendBuildEnabled=false
 A page built from older ViewModels then publishes silently and fails only at
 run time. 0.24's bundle and its fingerprint check close that gap.
 
-## In rax-sdk
+## In the sdk repository
 
 The package consumers job runs this example against the packed
 packages on every package pull request (`package-smoke.mjs`). The engineering

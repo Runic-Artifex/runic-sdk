@@ -14,7 +14,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Testing;
 
 /// <summary>
-/// Plays the host of the Runic host protocol (<c>rax-host/1</c>) for a guest application in a test, without a native
+/// Plays the host of the Runic Artifex host protocol (<c>rax-host/1</c>) for a guest application in a test, without a native
 /// window: it starts the guest in hosted mode, completes the handshake, answers each Window's <c>window-open</c> and
 /// records its presentation requests, and exposes each Window's one-time launch address for a browser test.
 /// </summary>
@@ -659,7 +659,7 @@ public sealed record RaxTestHostOptions
     /// <remarks>
     /// The guest checks its parent, this test process, itself: an elevated guest is hosted only when the test process runs
     /// elevated as the same user, and refuses with <c>guest-elevated-host-not-elevated</c> otherwise. A guest that does not
-    /// run elevated ignores the offer's opt-in. Unlike Runic's host, the test host does not check that it runs elevated
+    /// run elevated ignores the offer's opt-in. Unlike Runic Artifex's host, the test host does not check that it runs elevated
     /// itself, so it can also show that a guest ignores the opt-in when it does not run elevated.
     /// </remarks>
     public bool AllowElevatedGuest { get; init; }
@@ -750,15 +750,15 @@ public sealed record RaxTestHostOptions
     public Func<RaxTestLaunchRequest, PlatformResult<PlatformUnit>>? Launch { get; init; }
 
     /// <summary>
-    /// Whether a clipboard read for a window that is not active is refused, as Runic's host does by default;
+    /// Whether a clipboard read for a window that is not active is refused, as Runic Artifex's host does by default;
     /// <see langword="true"/> by default. Each window is active when it opens; <see cref="RaxTestHostedWindow.SetActivityAsync"/>
     /// changes it.
     /// </summary>
     /// <remarks>
-    /// Runic's host is stricter: it also refuses clipboard writes and launches for a window the user is not working in,
+    /// Runic Artifex's host is stricter: it also refuses clipboard writes and launches for a window the user is not working in,
     /// and treats a window the guest opened or presented itself as not the user's until the user switches to it
     /// (<c>RaxHostedServiceRequest.IsGuestActivated</c>). The test host does not
-    /// model the user's activation; test those rules against Runic's host.
+    /// model the user's activation; test those rules against Runic Artifex's host.
     /// </remarks>
     public bool ClipboardReadsOnlyActiveWindow { get; init; } = true;
 

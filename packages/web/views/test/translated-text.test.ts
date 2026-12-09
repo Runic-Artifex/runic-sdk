@@ -116,7 +116,7 @@ test("a configured runtime formats references in its locale, and a locale switch
   assert.equal(resolveText({ ...saved, key: "missing", fallbackText: "Fallback" }), "Fallback", "a key the runtime cannot format");
 });
 
-// The Runic Translations text-change channel (Translations 0.12.0, esm.md "Text changes during development"): the Vite
+// The Runic Artifex Translations text-change channel (Translations 0.12.0, esm.md "Text changes during development"): the Vite
 // plugin's development client creates it when it loads, or keeps the one a listener created first, and an in-place
 // update increments `revision` and calls every listener. The channel is followed in a browser only, and by the
 // development build only (README, "Development build").

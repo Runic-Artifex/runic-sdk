@@ -26,7 +26,7 @@ after(() => {
 
 const withLists = lists => ({ ...shipped.input, packages: [], msbuild: [], environment: [], ...lists });
 
-// A list of every kind, with names that no Runic package uses.
+// A list of every kind, with names that no Runic Artifex package uses.
 const testLists = {
   packages: [
     { old: "Runic.Example.Direct", new: "RunicArtifex.Example.Direct" },

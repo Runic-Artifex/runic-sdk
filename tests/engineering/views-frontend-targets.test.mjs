@@ -609,7 +609,7 @@ test("an old property name no longer applies and fails with RAXBRIDGE017", () =>
   assert.ok(!reported.some(line => /RunicApplicationName/.test(line)), output);
 });
 
-// SDK-1 (D070): Visual Studio loads Runic DevKit for a solution whose projects declare RaxApplication.
+// SDK-1 (D070): Visual Studio loads Runic Artifex DevKit for a solution whose projects declare RaxApplication.
 test("the targets declare the RaxApplication project capability, for applications and libraries", () => {
   for (const outputType of ["Exe", "Library"]) {
     const project = join(directory, `capability-${outputType}`);
@@ -1769,7 +1769,7 @@ test("RaxApplicationFrontendDelivery=Embedded stages www/ for RunicArtifex.Asset
   assert.doesNotMatch(result.output, /FrontendArchive/);
 });
 
-// #726: CS-WebUI serves the archive through its file handler, as Runic Desktop does.
+// #726: CS-WebUI serves the archive through its file handler, as Runic Artifex Desktop does.
 test("RaxApplicationFrontendDelivery=Embedded stages the CS-WebUI client", () => {
   for (const [name, hosts, extra] of [["cswebui", ["CsWebUi"], []], ["both-cswebui", ["Desktop", "CsWebUi"], ["-p:RaxApplicationHost=cswebui"]]]) {
     const result = buildDelivery(deliveryProject(`embedded-${name}`, hosts,

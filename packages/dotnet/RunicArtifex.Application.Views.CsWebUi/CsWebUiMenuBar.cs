@@ -19,7 +19,7 @@ namespace RunicArtifex.Application.Views.CsWebUi
     using RunicArtifex.Application.Views.Menus;
 
     // The menu bar of a RaxCsWebUiHost (D036.14). A CS-WebUI window has no native bar, so its page renders this one
-    // through the in-page menu bar routes, which Runic Desktop shares (MenuBarPageRoutes), and the Window's root
+    // through the in-page menu bar routes, which Runic Artifex Desktop shares (MenuBarPageRoutes), and the Window's root
     // ViewModel runs the items' commands (IRaxMenuCommandSource). There are no application commands.
     internal sealed class CsWebUiMenuBar : IMenuBarSource
     {
@@ -40,7 +40,7 @@ namespace RunicArtifex.Application.Views.CsWebUi
         }
 
         // The rules of DesktopHostOptions.MenuBar that make a bar unusable. Shortcuts a platform reserves are left out of
-        // the page's matching by the planner, as on Runic Desktop.
+        // the page's matching by the planner, as on Desktop.
         private static IReadOnlyList<DesktopMenu> Check(IReadOnlyList<DesktopMenu> menus)
         {
             ArgumentNullException.ThrowIfNull(menus);
@@ -85,7 +85,7 @@ namespace RunicArtifex.Application.Views.CsWebUi
     }
 
     // A CS-WebUI window as the window of the in-page menu bar: the bar is always in the page while the host declares one,
-    // and the page matches the items' shortcuts, because WebUI reports no keys to .NET. An item runs as on Runic Desktop:
+    // and the page matches the items' shortcuts, because WebUI reports no keys to .NET. An item runs as on Desktop:
     // its declaration, then the root ViewModel's command, asked CanExecute in its model turn before Execute.
     internal sealed class CsWebUiMenuBarPageWindow(CsWebUiMenuBar bar, MenuCommandBinding? commands) : IMenuBarPageWindow
     {

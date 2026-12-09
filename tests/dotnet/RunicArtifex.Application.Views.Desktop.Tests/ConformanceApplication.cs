@@ -5,7 +5,7 @@ using RunicArtifex.Application.Views.Desktop;
 using RunicArtifex.Desktop;
 using RunicArtifex.Platform;
 
-// The test application of the Runic host protocol corpus (specs/desktop/host-conformance/README.md, Test application),
+// The test application of the Runic Artifex host protocol corpus (specs/desktop/host-conformance/README.md, Test application),
 // which HostConformanceAdapter runs as the guest for the conformance driver.
 sealed class ConformanceMainWindow : RaxWindow<OrderedCollectionModel>;
 

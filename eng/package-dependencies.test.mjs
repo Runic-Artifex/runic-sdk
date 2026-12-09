@@ -112,7 +112,7 @@ test("a RID-specific publish leaves other operating systems' platform packages o
       dotnet("pack", join("src", id), "-c", "Release", "-o", "feed");
     }
     // A build-only reference (PrivateAssets="all", as source generators and build tools are) makes every publish write
-    // its own deps.json, as the Runic templates' publishes do.
+    // its own deps.json, as the Runic Artifex templates' publishes do.
     mkdirSync(join(directory, "src", "Build.Tool"), { recursive: true });
     writeFileSync(join(directory, "src", "Build.Tool", "Build.Tool.csproj"), '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><PackageId>Build.Tool</PackageId></PropertyGroup></Project>');
     dotnet("pack", join("src", "Build.Tool"), "-c", "Release", "-o", "feed");
@@ -120,7 +120,7 @@ test("a RID-specific publish leaves other operating systems' platform packages o
     // As NuGet imports RunicArtifex.Platform's buildTransitive targets into a package consumer.
     writeFileSync(join(directory, "app", "Directory.Build.targets"), `<Project><Import Project="${xml(resolve("packages/dotnet/RunicArtifex.Platform/buildTransitive/RunicArtifex.Platform.targets"))}" /></Project>`);
     writeFileSync(join(directory, "app", "App.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><UseAppHost>false</UseAppHost></PropertyGroup><ItemGroup>${Object.keys(packages).map(id => `<PackageReference Include="${id}" Version="1.0.0" />`).join("")}<PackageReference Include="Build.Tool" Version="1.0.0" PrivateAssets="all" /></ItemGroup></Project>`);
-    // Each provider is called only from a method of its own that runs on its operating system, as Runic does.
+    // Each provider is called only from a method of its own that runs on its operating system, as Runic Artifex does.
     const probe = { windows: "OperatingSystem.IsWindows()", macos: "OperatingSystem.IsMacOS()", linux: "OperatingSystem.IsLinux()" };
     const ids = Object.keys(packages).filter(id => packages[id] !== "any");
     writeFileSync(join(directory, "app", "Program.cs"), `using System.Runtime.CompilerServices;

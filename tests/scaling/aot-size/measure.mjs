@@ -28,7 +28,7 @@ const gatedRid = "linux-x64";
 const ridIndex = process.argv.indexOf("--rid");
 const rid = ridIndex >= 0 ? process.argv[ridIndex + 1] : gatedRid;
 
-// Runic's publish feature switches (#1456): every trimmed or NativeAOT publish of a RunicArtifex.Desktop application turns them
+// Runic Artifex's publish feature switches (#1456): every trimmed or NativeAOT publish of a RunicArtifex.Desktop application turns them
 // off, in Release (RaxDevelopmentOnlyViews=auto). ILC must receive each as a --feature: line of its response file.
 export const publishFeatureSwitches = [
   "RunicArtifex.Application.Views.Blobs=false",
@@ -49,7 +49,7 @@ export const fixtures = {
   "views-translations": { directory: "TranslationsFixture", assembly: "AotSizeTranslations" },
 };
 
-// The Runic --feature: lines of an ILC response file.
+// The Runic Artifex --feature: lines of an ILC response file.
 export const raxFeatures = rsp => rsp.split(/\r?\n/).filter(line => line.startsWith("--feature:RunicArtifex.")).map(line => line.slice("--feature:".length));
 
 // What a fixture's publish lacks: its features in the ILC response file, its generated Bridges, and for #1457 the
@@ -78,7 +78,7 @@ const viewModel = /\bAotSize\.Models\.Vm\d+(?!\w)/;
 const viewModelBridge = /\bGenerated\.Bridges\.Vm\d+Bridge(?!\w)/;
 const generatedGeneric = /RunicArtifex\.Application\.Views\.Generated\.[\w.+]*<[^\t]*\bAotSize\.Models\.Vm\d+(?!\w)/;
 
-// Runic's async state machines (#1460): the compiler-generated state machine types (`<Method>d__N`) of a Runic assembly
+// Runic Artifex's async state machines (#1460): the compiler-generated state machine types (`<Method>d__N`) of a Runic Artifex assembly
 // that an async method builder or state machine box is instantiated over. With runtime async, which the packages'
 // net11.0 build uses, async methods have none; async iterators and `async void` methods keep theirs.
 const stateMachineType = />d__\d+(?:<.*>)?$/;
@@ -117,10 +117,10 @@ export function measurement(executableBytes, records) {
   return result;
 }
 
-// Framework assemblies that a Runic application must not contain on linux-x64 (D072.2): the HTTP client and TLS chain
+// Framework assemblies that a Runic Artifex application must not contain on linux-x64 (D072.2): the HTTP client and TLS chain
 // that HttpListener and HttpClient brought in. Their budgets have limit 0 and name the regression at once.
 export const frameworkSentinels = ["System.Net.Http", "System.Net.Security"];
-// The Runic assemblies of the CS-WebUI fixture with a budget of their own, so that a regression names its package.
+// The Runic Artifex assemblies of the CS-WebUI fixture with a budget of their own, so that a regression names its package.
 export const raxAssemblies = ["RunicArtifex.Application.Views", "RunicArtifex.Navigation", "RunicArtifex.Application.Views.CsWebUi", "RunicArtifex.Assets"];
 
 const owned = assembly => build => build.assemblyBytes[assembly] ?? 0;
@@ -138,7 +138,7 @@ export const metrics = {
   ...Object.fromEntries(raxAssemblies.map(assembly => [`aot/assembly/${assembly}`, { fixture: "views", value: owned(assembly) }])),
   "aot/desktop/executable-bytes": { fixture: "desktop", value: build => build.executableBytes },
   "aot/desktop-net11/executable-bytes": { fixture: "desktop-net11", value: build => build.executableBytes },
-  // Runic's async state machines in a net11.0 application, whose net11.0 package assets are compiled with runtime async
+  // Runic Artifex's async state machines in a net11.0 application, whose net11.0 package assets are compiled with runtime async
   // (#1460): only the async iterators' remain.
   "aot/desktop-net11/rax-async-state-machines": { fixture: "desktop-net11", value: build => build.raxAsyncStateMachines },
   ...Object.fromEntries(frameworkSentinels.map(assembly => [`aot/desktop/framework/${assembly}`, { fixture: "desktop", value: owned(assembly) }])),

@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using RunicArtifex.Desktop;
 
-// What the native menu bars show (rax-host/1 menus/1), read from the toolkit itself rather than Runic's model: on
+// What the native menu bars show (rax-host/1 menus/1), read from the toolkit itself rather than Runic Artifex's model: on
 // GTK 3 and GTK 4 the menu bar widget at the top of the window, on macOS NSApp.mainMenu, which the key window decides.
 // Each read runs on the window's native thread.
 internal static partial class NativeMenus

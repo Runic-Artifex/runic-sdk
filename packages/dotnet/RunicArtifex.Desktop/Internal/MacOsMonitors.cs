@@ -81,7 +81,7 @@ internal sealed partial class MacOsWkWebViewHost
         return screens;
     }
 
-    // The height of the primary screen (screens[0], origin 0,0), which turns AppKit's upward y into Runic's downward y;
+    // The height of the primary screen (screens[0], origin 0,0), which turns AppKit's upward y into Runic Artifex's downward y;
     // 0 without screens, as headless, which keeps the flip its own inverse. Main thread only.
     private static double PrimaryScreenHeight()
     {

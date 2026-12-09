@@ -1,12 +1,12 @@
 # Multi-window project
 
-Several Windows on one project, with ReactiveUI ViewModels on Runic Desktop. A command opens another Window, a
+Several Windows on one project, with ReactiveUI ViewModels on Runic Artifex Desktop. A command opens another Window, a
 document opens in a Window of its own or brings the open one to the front, a window-modal "choose account" dialog
 returns the account chosen, a rename in one Window shows in every
 Window, and the app's theme setting is saved in a settings file, switches every
 Window between light and dark at once, and can follow the desktop's color scheme.
 The application is translated into English, German and Arabic with one
-[Runic Translations](https://github.com/Runic-Artifex/translations)
+[Runic Artifex Translations](https://github.com/Runic-Artifex/translations)
 catalog for the page and C#: the status line, the title's validation message,
 the page's own labels and the native menu bar follow one application-wide
 language, and Arabic lays the page out right to left.
@@ -60,7 +60,7 @@ dotnet run --project examples/multi-window/Tests -c Release
 node examples/multi-window/browser-smoke.mjs                            # after a Release build
 ```
 
-The example builds the Runic packages from source; replace its
+The example builds the Runic Artifex packages from source; replace its
 `ProjectReference` and `Import` lines with `RunicArtifex.Application.Views.Desktop` and
 `RunicArtifex.Application.Views.ReactiveUI` package references to copy it out, and run
 `dotnet tool restore` once instead of its `RestoreTranslationsTool` target. A

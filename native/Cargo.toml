@@ -1,4 +1,4 @@
-# The native Desktop server: the HTTP and WebSocket engine that RunicArtifex.Desktop.NativeServer loads to serve Runic Desktop
+# The native Desktop server: the HTTP and WebSocket engine that RunicArtifex.Desktop.NativeServer loads to serve Runic Artifex Desktop
 # surfaces. See packages/dotnet/RunicArtifex.Desktop.NativeServer/README.md and eng/native/README.md.
 [workspace]
 resolver = "3"

@@ -7,7 +7,7 @@ using TUnit.Core;
 using static RunicArtifex.Platform.MacOS.MacDesktopNative;
 
 // The open-documents and get-URL Apple events, dispatched through NSAppleEventManager's handler table on the main
-// thread while the Desktop event loop runs (Program.cs runs the category inside it), where Runic Desktop's application
+// thread while the Desktop event loop runs (Program.cs runs the category inside it), where Runic Artifex Desktop's application
 // delegate owns the handlers. CI runs it on the macOS runner under JIT and NativeAOT. A launch through LaunchServices
 // with a registered bundle is the CI bundle script's job (RunBundleProbe).
 [System.Runtime.Versioning.SupportedOSPlatform("macos")]
@@ -98,7 +98,7 @@ internal sealed partial class MacOpenEventsNativeTests
             finally { File.Delete(file); }
         }
 
-        // Without open requests Runic Desktop's delegate keeps the events; open requests created later, on another
+        // Without open requests Desktop's delegate keeps the events; open requests created later, on another
         // thread, receive them in order.
         await MacOsMainQueue.InvokeAsync(() =>
         {
@@ -119,7 +119,7 @@ internal sealed partial class MacOpenEventsNativeTests
 
     // The process launched by LaunchServices from the bundle the CI script builds around the NativeAOT test executable:
     // it prints the first request's items beside the bundle and exits. It creates its open requests on the thread pool
-    // after the application finished launching, so the launch's own event arrives only because Runic Desktop's
+    // after the application finished launching, so the launch's own event arrives only because Desktop's
     // application delegate kept it.
     internal static int RunBundleProbe(string bundle)
     {

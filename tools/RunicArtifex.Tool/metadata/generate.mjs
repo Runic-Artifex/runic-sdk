@@ -17,7 +17,7 @@ const { $comment, schemaVersion, ...support } = readSupport(root);
 // The installed CLI needs an offline snapshot, not repository import provenance.
 // Schema 2 adds `support` from eng/support.json. `train` names the release train's other repositories (D060): their
 // version in this train (Directory.Packages.props) and their packages, by the train gate's package id patterns
-// (eng/train/nuget.mjs) and npm names. `packages` lists rax-sdk's own packages exactly. Together they define which
+// (eng/train/nuget.mjs) and npm names. `packages` lists sdk's own packages exactly. Together they define which
 // packages `dotnet rax doctor`'s compatibility-set check covers; it ignores every other package (#1087).
 const versions = trainVersions(readFileSync(resolve(root, "Directory.Packages.props"), "utf8"));
 const metadata = {

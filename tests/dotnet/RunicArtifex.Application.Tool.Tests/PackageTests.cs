@@ -774,7 +774,7 @@ internal sealed partial class ToolTests
             (new PackageOptions(PackageTarget.MacOS), "win"),
             (new PackageOptions(PackageTarget.Windows) { Runtimes = ["linux-x64"] }, "win"),
             (new PackageOptions(PackageTarget.Windows) { Runtimes = ["win-x64", "win-arm64"] }, "win"),
-            // Intel Macs are not a Runic target: no osx-x64 bundle, and no universal one (0.11 made it with lipo).
+            // Intel Macs are not a Runic Artifex target: no osx-x64 bundle, and no universal one (0.11 made it with lipo).
             (new PackageOptions(PackageTarget.MacOS) { Runtimes = PackageOptions.ParseRuntimes("osx-arm64,osx-x64") }, "osx"),
             (new PackageOptions(PackageTarget.MacOS) { Runtimes = ["osx-x64"] }, "osx"),
             (new PackageOptions(PackageTarget.MacOS), "osx"),

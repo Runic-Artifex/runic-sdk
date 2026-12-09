@@ -1,4 +1,4 @@
-// Runs Runic Desktop's WebKitGTK keyboard script in Chromium: its sequential focus
+// Runs Runic Artifex Desktop's WebKitGTK keyboard script in Chromium: its sequential focus
 // order must match Chromium's own Tab order, the wrap must respect focus traps and
 // controls that cannot take focus, and only trusted events may wrap or zoom.
 // Needs PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH (the dev shell and CI's install-browser

@@ -99,7 +99,7 @@ static async Task ProbeFactoryFailureAsync()
     }
 }
 
-// AddRaxPlatformServices registers every service Runic Desktop's does, so a ViewModel resolves on both hosts.
+// AddRaxPlatformServices registers every service Runic Artifex Desktop's does, so a ViewModel resolves on both hosts.
 // Without a native owner the window services report OwnerUnavailable; without a provider the application services
 // report ProviderNotConfigured, and a provider the application registers first is kept.
 static async Task ProbePlatformServicesAsync()
@@ -440,7 +440,7 @@ static async Task ProbeMissingBridgeAsync()
 // CS-WebUI cannot keep a browser window open when the user closes it: a Window with GuardClose opens unguarded and
 // logs WindowCloseGuardUnavailable once. RequestCloseAsync, the application asking, is still guarded.
 // Also: a WebUI library that the application selects, here the bundled one, is logged once as event 2101, because
-// Runic cannot check its version (SEC-23).
+// Runic Artifex cannot check its version (SEC-23).
 static int ProbeCloseGuard()
 {
     var nativeLibrary = BundledNativeLibrary();
@@ -650,7 +650,7 @@ static async Task ProbeEmbeddedAssetsAsync()
             using var outside = await first.GetAsync("outside.txt");
             if (outside.StatusCode != System.Net.HttpStatusCode.NotFound)
                 throw new InvalidOperationException($"A path outside the source answered {(int)outside.StatusCode} instead of 404.");
-            // cs-webui#32: the 404 page and WebUI's banners take DesktopPlatformTexts.Current, as Runic Translations sets it.
+            // cs-webui#32: the 404 page and WebUI's banners take DesktopPlatformTexts.Current, as Runic Artifex Translations sets it.
             var english = await outside.Content.ReadAsStringAsync();
             RunicArtifex.Platform.DesktopPlatformTexts.Current = new RunicArtifex.Platform.DesktopPlatformTexts
             {

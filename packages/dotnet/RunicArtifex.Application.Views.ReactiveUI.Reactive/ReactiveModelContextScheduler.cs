@@ -10,7 +10,7 @@ using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
 namespace RunicArtifex.Application.Views.ReactiveUI.Reactive;
 
 /// <summary>
-/// Provides System.Reactive schedulers bound to Runic model contexts, as a service: <see cref="ReactiveServiceCollectionExtensions.AddRaxReactiveModelContext"/>
+/// Provides System.Reactive schedulers bound to Runic Artifex model contexts, as a service: <see cref="ReactiveServiceCollectionExtensions.AddRaxReactiveModelContext"/>
 /// registers it. Code without a container calls <see cref="ReactiveSchedulers.For(IRaxModelContext)"/>.
 /// </summary>
 public interface IReactiveSchedulerProvider
@@ -34,7 +34,7 @@ public static class ReactiveSchedulers
     private static readonly ConditionalWeakTable<IRaxModelContext, RaxModelContextScheduler> Schedulers = new();
     private static readonly ConditionalWeakTable<object, ViewModelScheduler> ViewModelBound = new();
     private static readonly Lock InstallGate = new();
-    // Whether an install was requested, whether Runic's scheduler was installed or given to ReactiveUI's builder,
+    // Whether an install was requested, whether Runic Artifex's scheduler was installed or given to ReactiveUI's builder,
     // and the scheduler it created last.
     private static bool _requested;
     private static bool _installed;
@@ -109,7 +109,7 @@ public static class ReactiveSchedulers
     /// the call stack, and once for work that no ViewModel on the stack scheduled.
     /// </para>
     /// <para>
-    /// When a window opens, Runic Desktop, CS-WebUI and <c>RaxWindowTestHost.Create</c> pass the application's
+    /// When a window opens, Runic Artifex Desktop, CS-WebUI and <c>RaxWindowTestHost.Create</c> pass the application's
     /// <see cref="ILoggerFactory"/> to the installed scheduler, as a call with <paramref name="loggerFactory"/> does.
     /// When another scheduler is in effect then, they log event 1090 (<c>ReactiveSchedulerKept</c>) or 1091
     /// (<c>ReactiveSchedulerReplaced</c>) naming it, unless it is a UI dispatcher's scheduler.
@@ -164,9 +164,9 @@ public static class ReactiveSchedulers
         }
     }
 
-    // Runic Desktop, CS-WebUI and the test host call this before a window resolves its ViewModel. The installed
+    // Desktop, CS-WebUI and the test host call this before a window resolves its ViewModel. The installed
     // scheduler logs event 1043 through the application's logger factory from then on; a scheduler that is not
-    // Runic's is reported as kept (1090) or replaced (1091).
+    // Runic Artifex's is reported as kept (1090) or replaced (1091).
     internal static void OnWindowOpening(ILoggerFactory? loggerFactory)
     {
         bool replaced;
@@ -212,7 +212,7 @@ public sealed class ReactiveSchedulerProvider : IReactiveSchedulerProvider
     public IScheduler For(IRaxModelContext context) => ReactiveSchedulers.For(context);
 }
 
-// ReactiveUI's main-thread scheduler in a Runic app. Each call resolves its target: the shared scheduler of
+// ReactiveUI's main-thread scheduler in a Runic Artifex app. Each call resolves its target: the shared scheduler of
 // the model context whose turn is running or whose turn started the calling flow and is still open (ModelTurnFlow),
 // or the scheduler this one replaced.
 internal sealed class ModelContextMainThreadScheduler(IScheduler fallback) : IScheduler

@@ -1,4 +1,4 @@
-// Runic Inspect: the development client's select mode. Alt+Shift+X (or `toggle()`) turns it on; hovering outlines an
+// Runic Artifex Inspect: the development client's select mode. Alt+Shift+X (or `toggle()`) turns it on; hovering outlines an
 // element, and clicking it shows an overview of how it is connected: its framework component, the ViewModel members
 // it binds with their values and C# members, the commands it calls with their C# handlers, its recent Bridge calls,
 // and the texts its ViewModel sent, each location with an "open in editor" link. While it is on, the page's own
@@ -14,7 +14,7 @@
 // `dotnet rax dev`; else to `/__rax/sources`, `/__rax/handlers`, `/__rax-translations/message` and
 // `/__rax/open` relative to the page.
 //
-// Text from generated `m.*()` calls carries Runic Translations' invisible message markers while select mode is on: turning
+// Text from generated `m.*()` calls carries Runic Artifex Translations' invisible message markers while select mode is on: turning
 // it on calls `markers.set(true)` on the Translations text-change channel (`Symbol.for("rax.translations.text")`,
 // vite-plugin-rax-translations 0.12 under `vite dev`), which renders the page again with a marker in front of every
 // message's text; turning it off renders the plain text again. The overview decodes the markers of the selected
@@ -54,7 +54,7 @@ export interface RaxInspectApi {
   readonly active: boolean;
   /**
    * Turns select mode on or off (the opposite of now without an argument); returns whether it is on. While it is on, the
-   * text of generated `m.*()` calls carries Runic Translations' message markers, so `describe` can name the messages.
+   * text of generated `m.*()` calls carries Translations' message markers, so `describe` can name the messages.
    */
   toggle(on?: boolean): boolean;
   /** The overview of an element, as JSON-safe data. */
@@ -127,7 +127,7 @@ interface TranslatedText {
   };
 }
 
-/** The `markers` member of the Runic Translations text-change channel (its ESM guide, "Message markers"). */
+/** The `markers` member of the Translations text-change channel (its ESM guide, "Message markers"). */
 interface TranslationMarkers {
   readonly enabled: boolean;
   set(on: boolean): number;
@@ -181,7 +181,7 @@ function shortFile(file: string, root: string | undefined): string {
   return parts.length > 3 ? `…/${parts.slice(-3).join("/")}` : file;
 }
 
-/** Installs Runic Inspect on the page; returns a function that removes it (for HMR). */
+/** Installs Inspect on the page; returns a function that removes it (for HMR). */
 export function installInspect(options: InspectOptions = {}): () => void {
   const host = globalThis as unknown as Record<symbol, unknown> & { event?: Event; ng?: AngularDebug };
   if (typeof document === "undefined" || typeof Element === "undefined") return () => {};

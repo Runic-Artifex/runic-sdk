@@ -1,6 +1,6 @@
 # First Window
 
-The smallest Runic application: one .NET ViewModel, one Window, and a plain
+The smallest Runic Artifex application: one .NET ViewModel, one Window, and a plain
 TypeScript page that shows and changes the ViewModel's state.
 
 | File | What it does |
@@ -22,12 +22,12 @@ opens the Window with `index.html`, the default `RaxWindowOptions.StartPage`.
 installed browser in app mode (Chrome, Edge or another Chromium-based browser
 works best), then the default browser, then the platform WebView. The
 [host selection guide](https://docs.runic-artifex.eu/guides/desktop/host-selection/) describes
-the Runic Desktop host for applications that need native windows.
+the Runic Artifex Desktop host for applications that need native windows.
 
 `Frontend/index.html` loads `webui.js`, which CS-WebUI serves, and
 `rax-views.js`, the Views client that `RunicArtifex.Application.Views.CsWebUi`
 copies into `www/`. The page names no host:
-[First Window on Runic Desktop](../first-window-desktop/README.md) serves the
+[First Window on Desktop](../first-window-desktop/README.md) serves the
 same page with that host's client. Its `<meta>` Content-Security-Policy allows
 only same-origin scripts and no `'unsafe-eval'`: the Bridge's calls and state
 need neither.
@@ -50,7 +50,7 @@ runs it from a .NET browser test.
 
 ## Copy it into your own project
 
-Inside this repository the project builds the Runic packages from source with
+Inside this repository the project builds the Runic Artifex packages from source with
 `ProjectReference` and explicit `Import` lines. To use it elsewhere, copy the
 folder, then replace the `Import` and `ProjectReference` lines in
 `FirstWindow.csproj` with package references:
@@ -83,7 +83,7 @@ prefer the [project templates](https://docs.runic-artifex.eu/getting-started/).
 ## Checks
 
 The SDK's CI runs these checks. The browser check covers the first snapshot, a
-command, a property write, and a reload. The package check packs the Runic
+command, a property write, and a reload. The package check packs the Runic Artifex
 packages, restores a copy of this example outside the repository, and runs the
 same browser journey. CS-WebUI Window lifetime probes live in
 [`tests/fixtures/application/cswebui-window-probes`](../../tests/fixtures/application/cswebui-window-probes/Program.cs).

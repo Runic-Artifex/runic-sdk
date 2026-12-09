@@ -6,8 +6,8 @@ using RunicArtifex.Translations;
 namespace RunicArtifex.Application.Views.Translations;
 
 /// <summary>
-/// Runic's own text from the <c>rax-views</c> catalog (English and German): validation messages of the built-in
-/// DataAnnotations attributes, and the <see cref="DesktopPlatformTexts"/> that Runic shows in native UI. The page's field
+/// Runic Artifex's own text from the <c>rax-views</c> catalog (English and German): validation messages of the built-in
+/// DataAnnotations attributes, and the <see cref="DesktopPlatformTexts"/> that Runic Artifex shows in native UI. The page's field
 /// errors come from the same catalog in the <c>@runic-artifex/views-translations</c> npm package.
 /// </summary>
 /// <remarks>
@@ -148,8 +148,8 @@ public static class RaxViewsTranslations
     }
 
     /// <summary>
-    /// The titles of Runic Desktop's standard macOS menus in the context's current locale, with <c>{0}</c> for the
-    /// application's name, which Runic inserts. Map them to <c>DesktopStandardMenuTitles</c>, whose members have the same
+    /// The titles of Runic Artifex Desktop's standard macOS menus in the context's current locale, with <c>{0}</c> for the
+    /// application's name, which Runic Artifex inserts. Map them to <c>DesktopStandardMenuTitles</c>, whose members have the same
     /// names, and pass them to <c>DesktopHost.SetStandardMenuTitles</c> (the README shows how).
     /// </summary>
     /// <remarks>

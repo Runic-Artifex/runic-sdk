@@ -1,6 +1,6 @@
-// Runic Inspect's data: the overview of an element assembled from learned bindings, View states, the development
+// Runic Artifex Inspect's data: the overview of an element assembled from learned bindings, View states, the development
 // source map and the element's framework component; the framework lookups on stand-in nodes; stack and source map
-// decoding; and a build that is the same with and without Runic Inspect.
+// decoding; and a build that is the same with and without Inspect.
 import assert from "node:assert/strict";
 import { mkdtemp, readdir, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -148,7 +148,7 @@ test("notes say what the overview cannot tell", () => {
   assert.match(learned.notes[0], /does not serve the Bridge source map/u);
 });
 
-// Runic Translations' message markers (its ESM guide, "Message markers"): U+2063, the ID in U+2061/U+2062 bits, U+2064.
+// Runic Artifex Translations' message markers (its ESM guide, "Message markers"): U+2063, the ID in U+2061/U+2062 bits, U+2064.
 const marker = id => `\u2063${id.toString(2).replaceAll("0", "\u2061").replaceAll("1", "\u2062")}\u2064`;
 
 test("message markers: stripped from the text, grouped by message, with sources from the Translations message API", () => {

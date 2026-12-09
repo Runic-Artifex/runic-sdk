@@ -17,7 +17,7 @@ bun add @runic-artifex/svelte@preview @runic-artifex/views@preview
 ```
 
 Previews are published under the `preview` dist-tag. Install the versions that
-match your Runic SDK packages. Svelte 5.57.1 or a later 5.x release is supported,
+match your Runic Artifex SDK packages. Svelte 5.57.1 or a later 5.x release is supported,
 the same floor as SvelteKit 3 and `@runic-artifex/sveltekit`.
 
 ```svelte
@@ -513,12 +513,12 @@ server render does not observe, and destroying the owner unsubscribes. An invali
 
 ## `useMenuBar(options?)`
 
-Follows the declared menu bar of a Runic Desktop window that leaves it to the
+Follows the declared menu bar of a Runic Artifex Desktop window that leaves it to the
 page (`DesktopMenuBarPresentation.Page`) while its owner lives. It wraps
 `createMenuBarController` from `@runic-artifex/views` (see
 [In-page menu bar](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#in-page-menu-bar)) and returns `{ state, invoke, handleKeyDown }`, where `state` is a
 reactive `MenuBarState` property. The bar is rendered by the menubar component
-of the application's own UI library. Runic ships no menubar component.
+of the application's own UI library. Runic Artifex ships no menubar component.
 
 ```svelte
 <script lang="ts">
@@ -636,7 +636,7 @@ const status = useText(() => view.state?.status);
 Follows the page's appearance while its owner lives, as the reactive property
 `current`: the colour scheme, contrast and reduced motion of the page's engine,
 combined with the desktop's text scale, accent colour, forced-colours palette,
-contrast and motion that a Runic host pushes ([Appearance](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#appearance)).
+contrast and motion that a Runic Artifex host pushes ([Appearance](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#appearance)).
 Every member is `null` under server rendering, so a SvelteKit page renders the
 same on the server and in the browser until the browser's first effect.
 

@@ -62,11 +62,11 @@
 <!--#if (desktopHost) -->
     <PackageReference Include="RunicArtifex.Application.Views.Desktop" Version="__RAX_NUGET_VERSION__" />
 <!--#if (nativeServer) -->
-    <!-- The server Runic Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
+    <!-- The server Runic Artifex Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
          replaces it for an application that uses ASP.NET Core itself. -->
     <PackageReference Include="RunicArtifex.Desktop.NativeServer" Version="__RAX_NUGET_VERSION__" />
 <!--#else -->
-    <!-- The server Runic Desktop serves the page from: ASP.NET Core Kestrel. -->
+    <!-- The server Desktop serves the page from: ASP.NET Core Kestrel. -->
     <PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="__RAX_NUGET_VERSION__" />
 <!--#endif -->
 <!--#if (gtk4) -->
@@ -86,7 +86,7 @@
   </ItemGroup>
 <!--#endif -->
 <!--#if (withTranslations) -->
-  <!-- Runic Translations: one catalog, Frontend/translations/rax.json, for the page and C#. The build generates AppText
+  <!-- Runic Artifex Translations: one catalog, Frontend/translations/rax.json, for the page and C#. The build generates AppText
        (the messages, the References factories for ViewModels and AppTextCatalog.Registration) and checks every
        translation. https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md -->
   <ItemGroup>

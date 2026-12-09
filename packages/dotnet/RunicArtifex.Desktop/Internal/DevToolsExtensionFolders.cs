@@ -1,7 +1,7 @@
 namespace RunicArtifex.Desktop.Internal;
 
 // The unpacked browser extensions that a WebView2 window loads in Development (DesktopHostOptions.DevToolsExtensions,
-// sdk#1043): DevTools extensions such as React DevTools, Vue DevTools or Runic's own panel. Outside Development there are
+// sdk#1043): DevTools extensions such as React DevTools, Vue DevTools or Runic Artifex's own panel. Outside Development there are
 // none, so a production window never enables extensions in its WebView2 environment.
 internal static class DevToolsExtensionFolders
 {
@@ -47,7 +47,7 @@ internal static class DevToolsExtensionFolders
     }
 }
 
-// The DevTools extensions Runic installed into a WebView2 user data folder, by extension id and folder, kept in the
+// The DevTools extensions Runic Artifex installed into a WebView2 user data folder, by extension id and folder, kept in the
 // folder itself (D067.6): in Development the host removes those whose folder is no longer listed, and never touches an
 // extension it did not install.
 internal static class DevToolsExtensionRecord

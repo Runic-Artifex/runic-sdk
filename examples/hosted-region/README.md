@@ -3,7 +3,7 @@
 An installer shows a separate check tool as one step of its wizard, in its own
 window ([region mode](../../docs/hosted-regions.md)). The installer's header,
 step indicator and footer stay; the check tool's page fills the content area
-between them. The check tool is a Runic Desktop application of its own, with its
+between them. The check tool is a Runic Artifex Desktop application of its own, with its
 own process and ViewModel, and it also runs on its own. Hosted applications and
 regions are experimental, and so is a region's appearance override: both
 projects suppress [`RAXDESK103`](../../docs/experimental.md#RAXDESK103).
@@ -92,7 +92,7 @@ dotnet run --project examples/hosted-region/Check -c Release
   changes with each run, and a CSP host source cannot name an IPv6 address; a
   policy without a `frame-src` that admits it (or a `default-src` that does)
   blocks the frame, and the region stays `loading`. The check's own page sends
-  no `frame-ancestors`: Runic sends the frame's, which names only the
+  no `frame-ancestors`: Runic Artifex sends the frame's, which names only the
   installer's page. A guest page whose policy says `frame-ancestors 'none'`
   blocks its own region.
 
@@ -118,7 +118,7 @@ the hosted regions guide.
   the next page shows it from its first render.
 - **The check's page** reads the design as its appearance, which the store
   reports over the engine's media queries, and maps it onto its root with three
-  lines, once at the start and on each change (`onAppearance`). Runic sets
+  lines, once at the start and on each change (`onAppearance`). Runic Artifex sets
   nothing on the guest's root. Its CSS styles `[data-contrast="more"]`, since
   `prefers-contrast` cannot be set on a frame from outside, and its
   `color-scheme` follows the design.
@@ -155,7 +155,7 @@ dotnet run --project examples/hosted-region/Installer -c Release -- --elevated
   such as `Program Files`. The installer names the check by a fully qualified
   path; this example's path is its build output, which only suits trying it.
 - On Linux the pair is root (`sudo`). On macOS an elevated check refuses
-  regions, since Runic cannot check which process connects to it there: the
+  regions, since Runic Artifex cannot check which process connects to it there: the
   region stays `detached` (event 2026, `refused`), and the step's fallback
   content says why.
 
@@ -184,6 +184,6 @@ hand with NVDA and Narrator on Windows and VoiceOver on macOS: Tab from Back
 into the check's table and button, and out to Next, and listen that the frame is
 announced by the check's title.
 
-The example builds the Runic packages from source. To copy it, replace the
+The example builds the Runic Artifex packages from source. To copy it, replace the
 `ProjectReference` and `Import` lines with package references, as
 [First Window](../first-window/README.md#copy-it-into-your-own-project) shows.

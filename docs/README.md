@@ -1,14 +1,14 @@
 # Documentation ownership
 
-The shared Runic documentation portal and portal guides now live in
-[rax-site/docs](https://github.com/Runic-Artifex/site/tree/main/docs),
+The shared Runic Artifex documentation portal and portal guides now live in
+[site/docs](https://github.com/Runic-Artifex/site/tree/main/docs),
 published at [docs.runic-artifex.eu](https://docs.runic-artifex.eu/).
 
 Develop and update the portal in that repository. SDK package READMEs and
 specifications remain in this repository; the portal imports a small pinned
-template snapshot rather than building from SDK source. Runic Translations
+template snapshot rather than building from SDK source. Runic Artifex Translations
 maintains its canonical consumer guides in
-[rax-translations-sdk](https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations).
+[its repository](https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations).
 
 Historical SDK tags retain their original documentation and URLs. Existing
 public portal routes and canonical apex schema URLs remain unchanged.
@@ -26,7 +26,7 @@ notes and troubleshooting for both.
 
 The [debugging guide](debugging.md) debugs an application end to end under
 `dotnet rax dev`: the IDE's .NET debugger, the browser's developer tools of
-each engine, the Runic dock, Runic Inspect, traces and the Bridge analyzers.
+each engine, the Runic dock, Runic Artifex Inspect, traces and the Bridge analyzers.
 
 The [tracing guide](tracing.md) shows the C# handler timing in the browser's
 Performance panel under `dotnet rax dev`, and one trace from a click in the
@@ -36,7 +36,7 @@ The [side panel guide](side-panel.md) opens a second page beside a window's
 page, growing the window instead of covering the page, with the fallback where
 the window cannot grow and each platform's limits.
 
-The [security guide](security.md) is for authors of Runic applications: what Runic
+The [security guide](security.md) is for authors of Runic Artifex applications: what Runic Artifex
 protects by default, which options relax it, and what an application checks itself.
 
 The [spell checking guide](spelling.md) shows when the webview's spell checker is
@@ -58,12 +58,12 @@ the SDK packages and tools read, with links to where each is described.
 
 The [environment variables reference](environment.md) lists the `RAX_*`
 variables that the SDK packages and tools read or set: which ones are settings,
-which are handshakes between Runic processes, and which take effect only during
+which are handshakes between Runic Artifex processes, and which take effect only during
 development.
 
 The [configuration guide](configuration.md) shows how an application configures
 itself with Generic Host and `Microsoft.Extensions.Configuration`, ships
-`appsettings.json`, and stores per-user settings; Runic has no configuration API
+`appsettings.json`, and stores per-user settings; Runic Artifex has no configuration API
 of its own.
 
 The [migration guide](migration-1.0.md) takes an application from 0.9, or from

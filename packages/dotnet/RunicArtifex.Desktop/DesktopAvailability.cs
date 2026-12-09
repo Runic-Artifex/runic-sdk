@@ -196,7 +196,7 @@ public sealed record DesktopAvailabilityResult(
     /// The entry of <see cref="BrowserKind.Embedded"/> or a concrete browser. For <see cref="BrowserKind.Any"/>, the first
     /// available installed browser; for <see cref="BrowserKind.ChromiumBased"/>, the first available Chromium-based one.
     /// When there is none, an unavailable entry for <paramref name="browser"/>: <c>browser-unsupported</c> for Safari and
-    /// Opera, which Runic Desktop does not launch, otherwise <c>presentation-unavailable</c>. Never <see langword="null"/>.
+    /// Opera, which Runic Artifex Desktop does not launch, otherwise <c>presentation-unavailable</c>. Never <see langword="null"/>.
     /// </returns>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="browser"/> is not a defined value.</exception>
     public DesktopPresentationAvailability GetPresentation(BrowserKind browser)

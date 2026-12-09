@@ -8,22 +8,22 @@ adapter you choose.
 
 ## RunicArtifex.Assets or the Views `www/` folder
 
-Runic has two ways to ship a frontend, and they do not share settings:
+Runic Artifex has two ways to ship a frontend, and they do not share settings:
 
 - **RunicArtifex.Application.Views** applications build `RaxApplicationFrontendDirectory`
   and copy its `dist/` as loose files to `www/` next to the executable; the
-  Views host serves that folder. This is the default for Runic Views apps, and
+  Views host serves that folder. This is the default for Runic Artifex Views apps, and
   `dotnet rax dev` works with it. Without a Vite or Angular development
-  server, `dev` has the Runic Desktop host serve `dist/` itself through
+  server, `dev` has the Runic Artifex Desktop host serve `dist/` itself through
   `DevelopmentDirectoryAssetSource`, before `www/`, and reload its windows when
   `dist/` changes.
 - **RunicArtifex.Assets** packs `RaxAssetsDist` into one validated archive and embeds
-  it in the assembly. Use it for ASP.NET Core and for Runic Desktop applications
+  it in the assembly. Use it for ASP.NET Core and for Desktop applications
   without Views, or wherever a single-file or NativeAOT deployment must carry
   its frontend inside the executable. `RunicArtifex.Assets.AspNetCore` and
   `RunicArtifex.Assets.Desktop` serve it.
 
-A Views application on Runic Desktop embeds its frontend with one build
+A Views application on Desktop embeds its frontend with one build
 property, `<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>`:
 the Views build composes what it would copy to `www/`, including the host's
 `rax-views.js`, packs it as `RaxAssetsDist`, and the host serves the archive
@@ -157,7 +157,7 @@ var assets = new EmbeddedAssetSource(
 
 Use `DevelopmentDirectoryAssetSource` for a development inner loop on Linux,
 Windows or macOS. `dotnet rax dev` uses it when no Vite or Angular
-development server runs: the Runic Desktop window serves the frontend output
+development server runs: the Desktop window serves the frontend output
 directory and reloads when it changes
 ([RunicArtifex.Tool](https://github.com/Runic-Artifex/sdk/blob/main/tools/RunicArtifex.Tool/README.md)).
 The source refreshes local files and marks them `no-store`. No path component
@@ -233,7 +233,7 @@ host policy rather than archive content, because the archive cannot know an
 application's script or connect origins. Set it with
 `AssetRoutingOptions.ContentSecurityPolicy`, which the ASP.NET Core and Desktop
 adapters send with HTML assets, or with `DesktopSurfaceOptions.ContentSecurityPolicy`
-for a whole Runic Desktop surface. ASP.NET Core delivery supports RFC conditional requests and
+for a whole Desktop surface. ASP.NET Core delivery supports RFC conditional requests and
 single byte ranges directly from this metadata. `AssetArchive.Read` and `ReadAsync` validate declared content and can
 be bounded with `AssetArchiveReadOptions` when input is not trusted; `ReadEmbedded` applies the same limits to the
 manifest and the ZIP directory and leaves the digests to the build (see above).
@@ -263,7 +263,7 @@ choose a host adapter for that responsibility.
 
 ## Documentation and support
 
-- [Runic Assets documentation](https://docs.runic-artifex.eu/products/runic-assets)
+- [Runic Artifex Assets documentation](https://docs.runic-artifex.eu/products/runic-assets)
 - [Vite archive consumer example](https://github.com/Runic-Artifex/sdk/tree/main/tests/fixtures/assets/RunicArtifex.Assets.PackageConsumer)
 - [Issues and support](https://github.com/Runic-Artifex/sdk/issues)
 - [MIT License](https://github.com/Runic-Artifex/sdk/blob/main/LICENSE)

@@ -1,6 +1,6 @@
 # RunicArtifex.Desktop
 
-`RunicArtifex.Desktop` is the managed .NET implementation of the Runic Desktop
+`RunicArtifex.Desktop` is the managed .NET implementation of the Runic Artifex Desktop
 presentation contract. Its public API models listener ownership with
 `DesktopHost`, isolated content and transport namespaces with `DesktopSurface`,
 and optional browser or embedded-WebView presentations with `DesktopWindow`.
@@ -48,29 +48,29 @@ Windows with a close drain stay open while their work drains first, for up to
 [closing after the work has drained](#closing-after-the-work-has-drained).
 
 On macOS, `DesktopEventLoop.Run` (both overloads) creates the shared
-`NSApplication` and sets Runic's application delegate before the application's
+`NSApplication` and sets Runic Artifex's application delegate before the application's
 code runs. The process main thread then runs AppKit's own loop (`[NSApp run]`),
 which sends `finishLaunching` once, and sleeps while nothing happens. The
-application's code runs on the thread pool. Runic's main-thread work (window
+application's code runs on the thread pool. Runic Artifex's main-thread work (window
 calls, `DesktopWindow.InvokeNativeAsync`, monitors, menus and the
 `RunicArtifex.Platform.MacOS` services) goes through the main dispatch queue, which
 AppKit runs in every run loop mode, also while a menu is open, a window is
 resized live or a modal panel runs. When the application's work completes,
-Runic stops the loop and `Run` returns. Runic's delegate receives the
+Runic Artifex stops the loop and `Run` returns. Runic Artifex's delegate receives the
 open-documents and get-URL Apple events and universal links from the start and
 keeps them until the application creates its open requests
-(`MacOSPlatformProvider.CreateOpenRequests`), which it may do at any time. Runic
+(`MacOSPlatformProvider.CreateOpenRequests`), which it may do at any time. Runic Artifex
 owns the application delegate: an application that sets `NSApp.delegate`
 itself replaces it and loses these events, quitting, reopening and the Dock
 menu. Pass an object of your own as `DesktopHostOptions.MacOS.ForwardingApplicationDelegate`
-instead: Runic's delegate forwards every message it does not handle to it.
+instead: Runic Artifex's delegate forwards every message it does not handle to it.
 
 ### Quitting, reopening and the Dock menu on macOS
 
 Every quit on macOS takes one path, also with no window open: Quit in the
 application menu (Command and Q) or another sender of `terminate:`
 (`DesktopQuitSource.Menu`), Quit in the Dock or a script's quit Apple event
-(`Dock`), and logging out, restarting or shutting down (`System`). Runic asks
+(`Dock`), and logging out, restarting or shutting down (`System`). Runic Artifex asks
 `DesktopHostOptions.ConfirmQuitAsync` first, then each window's close guard
 (`ConfirmCloseAsync`) in turn; a window whose guard agrees closes. When all
 agree, `host.ShutdownRequested` is cancelled and the remaining windows close
@@ -131,7 +131,7 @@ macOS conventions on top:
 | `MacOSDesktopOptions.OpenRecentMenu` | Adds Open Recent at the top of the standard File menu | Ignored |
 
 The recent documents are also `IDesktopRecentDocuments` of RunicArtifex.Platform,
-which reports each outcome as a `PlatformResult`; Runic Windows get it from
+which reports each outcome as a `PlatformResult`; Runic Artifex Windows get it from
 `AddRaxPlatformServices` (`DesktopPlatformServices.CreateRecentDocuments`),
 so a ViewModel can note the document it opened. The host's two methods ignore
 a failure on Windows and Linux.
@@ -160,7 +160,7 @@ return DesktopEventLoop.Run(options, async host =>
 The window's title stays the page's `document.title`; set it to the document's
 name. `SetDocumentEditedAsync` only marks the window: the close guard
 (`ConfirmCloseAsync`) and `ConfirmQuitAsync` still decide about unsaved changes.
-Runic builds Open Recent itself with public AppKit API: each time it opens, it
+Runic Artifex builds Open Recent itself with public AppKit API: each time it opens, it
 lists the recent documents, most recent first, with their display names and
 file icons (and the folder's name when two have the same name), then Clear
 Menu, which is disabled while the list is empty. Choosing a document delivers
@@ -168,12 +168,12 @@ its path as an open request of RunicArtifex.Platform.MacOS, kept until the open
 requests are created, so the application handles it as a document opened in
 the Finder or chosen in the Dock's recent documents. Open Recent and its Clear
 Menu item take their titles from `DesktopStandardMenuTitles.OpenRecent` and
-`ClearMenu`, and Runic adds it to the main menu that it completes, not to a main
+`ClearMenu`, and Runic Artifex adds it to the main menu that it completes, not to a main
 menu of the application's own. The recent documents are the system's list,
 which the user's System Settings limit.
 
 In the App Sandbox the system does not grant access to a document chosen in
-Runic's Open Recent: a sandboxed application keeps its own recent documents as
+Runic Artifex's Open Recent: a sandboxed application keeps its own recent documents as
 A1 bookmarks and reopens them itself. Store `CreateBookmarkAsync`'s bytes with
 the document's `LocalPath` after open and Save As, and note that path with
 `AddRecentDocumentAsync` for the menu and the Dock, while the lease is open
@@ -196,7 +196,7 @@ opens.Opened += async (_, request) =>
 
 Set the represented file from the open lease's `LocalPath` too. The calls run
 on the main thread, which `DesktopEventLoop.Run` serves. A custom window host or
-an installed browser has no window of Runic's to mark, so the window calls do
+an installed browser has no window of Runic Artifex's to mark, so the window calls do
 nothing there.
 
 ### Native work without a window on macOS
@@ -214,7 +214,7 @@ DesktopEventLoop.Run(async () =>
 });
 ```
 
-The work runs through the main dispatch queue, in order with Runic's own
+The work runs through the main dispatch queue, in order with Runic Artifex's own
 main-thread work, also while a menu is open, a window is resized live or a modal
 panel runs; on the main thread it runs at once. From another thread it needs a
 running `DesktopEventLoop.Run` (either overload, with or without a window):
@@ -359,7 +359,7 @@ as unavailable.
 | Code | Severity | Reported when |
 | --- | --- | --- |
 | `linux-embedded-backend-not-selected`, `gtk4-provider-missing`, `gtk4-runtime-missing`, `webkitgtk6-runtime-missing`, `webkitgtk-runtime-missing`, `webview2-runtime-missing`, `browser-not-found`, … | Error | The presentation or a native prerequisite is unavailable (`DesktopPlatform.GetAvailability(options)` lists them). |
-| `browser-unsupported` | Error | `Browser` is Safari or Opera. These values are detection-only: Runic Desktop neither discovers nor launches them. |
+| `browser-unsupported` | Error | `Browser` is Safari or Opera. These values are detection-only: Desktop neither discovers nor launches them. |
 | `window-option-invalid` | Error | An option has an undefined value, a size that is not a positive number of pixels, or `Fallbacks` repeats a presentation. |
 | `close-confirmation-unavailable` | Error or Warning | `ConfirmCloseAsync` is set for an explicitly selected browser (Error; opening throws a `DesktopException` with this code), or a browser fallback (`EmbeddedThenBrowser`, `Fallbacks`) opens without close confirmation (Warning). |
 | `window-option-unsupported` | Error, Warning or Information | The window host rejects an option (Error, such as GTK4 placement), the presentation ignores it (Warning, such as `Frameless` in a browser), or only a declared fallback ignores it (Information). |
@@ -406,7 +406,7 @@ GTK4 also requires the main-thread entry point in
 `Gtk4WebKit6` and `Gtk4WindowHostFactory`. Follow that provider's complete
 startup example before introducing a top-level `await`.
 
-Runic Windows and Views pass the same `DesktopHostOptions` to `RaxDesktopHost.Run`
+Runic Artifex Windows and Views pass the same `DesktopHostOptions` to `RaxDesktopHost.Run`
 from `RunicArtifex.Application.Views.Desktop`, which starts the host.
 No Linux toolkit is selected by default. Browser-only applications need no GTK
 selection. `DesktopPlatform.GetAvailability().LinuxBackends` inspects both library sets
@@ -457,16 +457,16 @@ browser can take up to about 16 seconds more (close, kill, output and profile cl
 so with the defaults a window that never connects fails after at most about 46 seconds
 instead of 15. A page that was requested, a browser that exited and embedded WebViews
 are not relaunched.
-A browser can restart itself at launch: the process Runic started exits and a new copy
+A browser can restart itself at launch: the process Runic Artifex started exits and a new copy
 opens the window. Edge does this when its environment carries a Windows compatibility
 layer (`__COMPAT_LAYER`, which Explorer sets for some starts) and to drop elevation. On
-Windows, Runic removes `__COMPAT_LAYER` from the browser's environment (not from the
+Windows, Runic Artifex removes `__COMPAT_LAYER` from the browser's environment (not from the
 application's) and passes Edge `--edge-skip-compat-layer-relaunch`, also beside the
 application's own `BrowserArguments`. When the started process still exits before the
 page's first request, the window keeps waiting for the copy until `ConnectionTimeout`;
 the launch code stays single-use and is withdrawn at the deadline. A copy that never
 connects fails with `presentation-browser-handed-off`, which, like a connection timeout,
-opens no fallback. Runic does not own the copy's process: `ProcessId` is 0, and the
+opens no fallback. Runic Artifex does not own the copy's process: `ProcessId` is 0, and the
 window counts as closed once its page has been disconnected for 5 seconds, not when a
 process exits. Closing such a window from the application ends its page's connection
 but cannot close the browser's window.
@@ -532,7 +532,7 @@ await window.ShowAsync();             // back
 
 `DesktopWindowOptions.CloseDrainAsync` keeps a window open and visible after its
 close was approved until the application's work has ended, then closes it
-without asking again. Runic Windows set it from `RaxWindowOptions.CloseDrain`
+without asking again. Runic Artifex Windows set it from `RaxWindowOptions.CloseDrain`
 (`RaxDesktopHostOptions.CloseDrain` for every Window); a window the application
 opens itself, such as one with `DesktopPlatformServices.AttachWindowServices`,
 sets it directly:
@@ -561,7 +561,7 @@ var window = await surface.OpenWindowAsync(new DesktopWindowOptions
   throws (event 3022, `WindowCloseDrainFailed`). Its token is cancelled by a
   forced close (`CloseAsync`, disposal), the shutdown's limit and the host's
   disposal; the window then closes even if the callback has not returned.
-  Cancellation ends the visible phase only: Runic cancels none of the
+  Cancellation ends the visible phase only: Runic Artifex cancels none of the
   application's work.
 - **Every built-in host.** WebView2, WKWebView, WebKitGTK with GTK 3 and
   `RunicArtifex.Desktop.Gtk4` refuse the native close through their close confirmation
@@ -709,16 +709,16 @@ and GTK 4), so they follow the desktop again, also when the user changes it
 later. A GTK theme without a dark variant keeps its own colors in the window's
 frame, though the page still follows. A custom window host switches by
 implementing `IDesktopColorSchemeWindowHost`, and reports
-`PerWindowColorScheme` when the scheme is the window's alone; Runic treats the
+`PerWindowColorScheme` when the scheme is the window's alone; Runic Artifex treats the
 windows of a configured `ProfilePath` as sharing it.
 
-Runic Windows reach the same switch host-neutrally through
+Runic Artifex Windows reach the same switch host-neutrally through
 `IRaxWindowPresentation.SetColorSchemeAsync` (RunicArtifex.Application.Views).
 
 ### Contrast, forced colors and reduced motion
 
 Unlike the color scheme, a window's contrast and motion are the desktop's:
-Runic sets none of them, and each web view reads the desktop's settings
+Runic Artifex sets none of them, and each web view reads the desktop's settings
 itself. A page reads them with CSS media queries (`prefers-contrast`,
 `forced-colors`, `prefers-reduced-motion`). In .NET, `IDesktopSettings`
 reports the same preferences as `DesktopAppearance.Contrast`, `SystemColors`
@@ -739,7 +739,7 @@ from the desktop's change notifications alone, with the contrast theme's palette
 the macOS smoke that `IDesktopSettings` agrees with NSWorkspace, with "Increase
 contrast" off and on.
 
-A Runic Views page also gets the desktop's values from the host
+A Runic Artifex Views page also gets the desktop's values from the host
 (`appearance/1`, see the
 [Views README](../RunicArtifex.Application.Views/README.md#appearance)): the text
 scale, the accent colour and the forced-colours palette, which no engine
@@ -792,7 +792,7 @@ owner open, and a window-modal one that agrees closes before the owner is asked.
 `CloseAsync`, `DisposeAsync` and the close of an owner without a confirmation
 close the owned windows without asking. `DesktopWindowOwner.FromNativeHandle(handle)`
 takes a window of another framework, such as WPF
-(`WpfPlatformServices.ForDesktopWindowOwner`), whose life Runic does not follow.
+(`WpfPlatformServices.ForDesktopWindowOwner`), whose life Runic Artifex does not follow.
 
 An installed browser ignores `Owner`, and `DesktopHost.Validate` reports
 `window-option-unsupported`. An owner that is not an open embedded window when
@@ -832,7 +832,7 @@ The page script that finds the regions and asks for the move is
 `installCustomWindowDrag`); [`WebUiWindow.cs`](WebUiWindow.cs) turns it on for an
 embedded frameless window (`GetBootstrapScript`), and
 [`Internal/WebUiSession.cs`](Internal/WebUiSession.cs) passes the request to the
-host (`BeginEmbeddedWindowMoveAsync`). The rules for a host other than Runic
+host (`BeginEmbeddedWindowMoveAsync`). The rules for a host other than Runic Artifex
 Desktop are in [Desktop page services](../../../specs/desktop/page-services.md#window-drag-regions).
 
 ## Title bar and drag regions on macOS
@@ -872,7 +872,7 @@ region need `no-drag` to keep their clicks. A double click in a drag region
 zooms or minimizes as System Settings › Desktop & Dock › "Double-click a
 window's title bar to" says, and the first click into an inactive window drags
 it, as a title bar does. The hit test runs in the application's process when the
-mouse button goes down: a script Runic adds to the page reports the regions
+mouse button goes down: a script Runic Artifex adds to the page reports the regions
 whenever the layout changes, without a Bridge call. WebKit drops `app-region`
 declarations when it parses CSS, so the script reads them from the source of
 `<style>` elements, style attributes and `<link rel="stylesheet">` sheets of the
@@ -962,7 +962,7 @@ browser or a custom window host.
 
 The menu bar has a standard command for it (since 0.23):
 `DesktopMenuItem.OpenDevToolsCommandId` (`rax.devtools.open`), the one id
-with the reserved `rax.` prefix that a menu bar item may name. Runic runs it
+with the reserved `rax.` prefix that a menu bar item may name. Runic Artifex runs it
 for the key window before the window's and the application's command targets,
 which never see it, and the item is enabled only in Development, in a window
 whose developer tools are on, on WebView2 and WebKitGTK. It is disabled on
@@ -1000,7 +1000,7 @@ Only in Development does the WebView2 environment enable extensions; outside it
 the list is ignored and the environment keeps them off. Extensions belong to the
 WebView2 profile: a window installs them before its first page loads, once per
 profile and process, and every window of the profile then runs them. WebView2
-keeps an installed extension until its files change; in Development Runic
+keeps an installed extension until its files change; in Development Runic Artifex
 removes the ones it installed whose folders are no longer listed, recorded in
 `RunicArtifex.DevToolsExtensions.json` in the user data folder, and never another
 extension. A folder it rejects is
@@ -1021,13 +1021,13 @@ no other user listens there. A taken one becomes a free port, with a warning
 (event 3043); one that cannot be confirmed is not reported (event 3042).
 Outside Development, with `DevTools = false` in the window's `WebContent`
 policy, or when the window's `BrowserArguments` name `--remote-debugging-port`
-themselves, Runic adds no port. The Development port goes beside Runic's Chromium
+themselves, Runic Artifex adds no port. The Development port goes beside Runic Artifex's Chromium
 defaults, which other custom arguments replace. See the
 [debugging guide](../../../docs/debugging.md#cs-webui-pages-in-a-javascript-debugger).
 
 ### Printing
 
-Runic has no printing API: the page prints itself with `window.print()`, and an
+Runic Artifex has no printing API: the page prints itself with `window.print()`, and an
 `@media print` stylesheet chooses what goes on paper. WebView2, also in WPF's
 `RaxViewHost`, shows its print preview, WebKitGTK the GTK print dialog, and an
 installed browser or a CS-WebUI window the browser's. WKWebView leaves
@@ -1105,7 +1105,7 @@ placement never fails the open: a size of zero or less keeps `Width` and
 A window closed full-screen opens full-screen again: `Placement.FullScreen` is
 set while it is full-screen, and the window opens with the saved bounds, fitted
 as above, then enters full screen on that monitor and leaves it to those bounds.
-A placement saved by Runic 0.10 has no such value and opens as before. A `Kiosk`
+A placement saved by Runic Artifex 0.10 has no such value and opens as before. A `Kiosk`
 window opens full-screen anyway and does not record it. Windows without
 `DesktopWindowCapabilities.FullScreen` ignore it, and `Validate` reports it for
 an installed browser.
@@ -1123,8 +1123,8 @@ screen is the one with the menu bar; its work area starts below the menu bar, so
 `MoveAsync(workArea.X, workArea.Y)` puts the title bar right below it.
 `ResizeAsync` keeps the window's top-left corner in place there too.
 
-Before Runic 0.12 macOS used AppKit's coordinates instead: the frame's
-bottom-left corner, measured up from the bottom of the primary screen. Runic
+Before Runic Artifex 0.12 macOS used AppKit's coordinates instead: the frame's
+bottom-left corner, measured up from the bottom of the primary screen. Runic Artifex
 0.12 converts placements saved that way once: `DesktopWindowPlacement.Origin` is
 `DesktopCoordinateOrigin.TopLeft` in every placement a built-in host reports,
 and a placement without it (`null`, as saved by 0.11) or with `BottomLeft` opens
@@ -1379,7 +1379,7 @@ panel from a ViewModel.
 
 ## Menu bar and keyboard shortcuts
 
-On macOS Runic Desktop gives the application the menus Cocoa applications are
+On macOS Desktop gives the application the menus Cocoa applications are
 expected to have: the application menu (About, Hide, Quit), File with Close
 (⌘W, which asks the window's close guard), Edit (Undo, Redo, Cut, Copy, Paste,
 Select All), View with the page zoom items, and Window (Minimize, Zoom, Bring
@@ -1413,7 +1413,7 @@ var options = new DesktopHostOptions { MenuBar = MenuBar(text) };
 manager.LocaleChanged += (_, _) => host.SetMenuBar(MenuBar(text, wordWrap));
 ```
 
-`text` and `manager` are the application's Runic Translations catalog and
+`text` and `manager` are the application's Runic Artifex Translations catalog and
 manager (`AppText`, `ITranslationManager`). `DesktopHost.SetMenuBar` replaces
 the application's menus at run time, so the bar follows a language change
 without a restart. The standard macOS menus take their titles from
@@ -1445,9 +1445,9 @@ therefore follow the front window without `SetMenuBar`. Items with the same `Rad
 one menu are radio items, of which one is checked (`DesktopHost.Validate`
 reports `menu-radio-checked` for more); macOS shows them with the check mark.
 `AccessKey` is a letter or digit that Windows and Linux underline and open with
-Alt; Runic places the marker, so titles stay literal text. A target that throws
+Alt; Runic Artifex places the marker, so titles stay literal text. A target that throws
 is logged as event 3014, `MenuCommandFailed`, and the item counts as not
-runnable. Runic Windows bind these to ViewModel commands; see
+runnable. Runic Artifex Windows bind these to ViewModel commands; see
 [Menu bar commands](../RunicArtifex.Application.Views/README.md#menu-bar-commands).
 
 `DesktopShortcut` writes shortcuts once for every platform: `Primary` is ⌘ on
@@ -1490,8 +1490,8 @@ as KDE Plasma's; `false` keeps it in the window.
 `IsEnabled`, the window's target, then the application's, each asked
 `CanExecute` before `Execute`, on the window's UI thread where it has one. It
 returns `false` when nothing ran, and works for installed browsers too, so an
-application without Runic Windows can render `DesktopHost.MenuBar` in its page,
-follow `DesktopHost.MenuBarChanged`, and run the chosen items. Runic Windows
+application without Runic Artifex Windows can render `DesktopHost.MenuBar` in its page,
+follow `DesktopHost.MenuBarChanged`, and run the chosen items. Runic Artifex Windows
 (`RunicArtifex.Application.Views.Desktop`) do this for their pages: the page renders the
 bar with `createMenuBarController` from `@runic-artifex/views` and its own
 menubar component, and may take over the shortcut matching with
@@ -1523,7 +1523,7 @@ avoid it. Windows and Linux bars have no standard Edit, View or Window menus and
 no translated standard titles: the application declares the menus it wants, and
 its own Ctrl+Z, Ctrl+C or Alt+F4 items stay the focused control's and the
 window's. A window host shows the bar by implementing `IDesktopMenuWindowHost`:
-Runic Desktop calls `SetMenuBarAsync` after the window opens and after every
+Desktop calls `SetMenuBarAsync` after the window opens and after every
 `SetMenuBar`, passes `DesktopWindowHostOptions.MenuBarPresentation`, and sets
 `MenuCommands` to the command path above. A failed `SetMenuBarAsync` is
 reported as the window's `menu-bar-failed` diagnostic (event 3010).
@@ -1562,7 +1562,7 @@ registers its X11 window with `com.canonical.AppMenu.Registrar` and sets the
 properties on it. On Wayland it gives the menu's bus name and path to the
 compositor through KDE's `org_kde_kwin_appmenu` protocol on the window's
 surface, again when GTK 3 creates a new surface for a window shown again; GTK
-has no API for this, so Runic binds the protocol on GDK's Wayland connection
+has no API for this, so Runic Artifex binds the protocol on GDK's Wayland connection
 itself. The global menu shows the same menus in the same order, with
 access keys, shortcut text, check and radio marks, and items that follow
 `CanExecute` whenever a menu opens; choosing an item runs it through the
@@ -1629,13 +1629,13 @@ An embedded window whose `Capabilities` include `DesktopWindowCapabilities.FileD
 raises `DesktopWindow.FilesDropped` once for each drop of files onto it, on the
 thread pool and in drop order, with the absolute local paths in
 `DesktopFileDropEventArgs.Paths`. A handler that throws is logged as event 3012,
-`FileDropHandlerFailed`. Runic Windows receive drops through
+`FileDropHandlerFailed`. Runic Artifex Windows receive drops through
 `IRaxFileDropTarget` on their root ViewModel (see
 [Receiving dropped files](../RunicArtifex.Application.Views/README.md#receiving-dropped-files)).
 
 The paths always come from the native side, never from the page. The page
 still receives its own `dragenter`, `dragover` and `drop` events to highlight a
-drop target, and dropping a file never navigates the window to it: Runic's own
+drop target, and dropping a file never navigates the window to it: Runic Artifex's own
 script accepts every file drag at the window, before the page's handlers run.
 `DesktopFileDropEventArgs.Target` is the `data-rax-drop-target` attribute of
 the nearest element under the drop that has one. The page reports it, so treat
@@ -1652,10 +1652,10 @@ share one queue, in drop order.
 default), `Move` or `Link`, as the drag source, the user's modifier keys and the
 page agreed. A page marks where a drop copies, moves, links or is refused with
 `data-rax-drop-effect="copy|move|link|none"` on an element or an ancestor:
-Runic's capture-phase listener sets that `dropEffect` during a file drag, so the
+Runic Artifex's capture-phase listener sets that `dropEffect` during a file drag, so the
 cursor shows it, and `none` refuses the drop there without navigating. Unmarked
 pages keep the drag source's own effects, and the page's handlers, which run
-after Runic's, may still change `dropEffect`. On WebView2 the page reports the
+after Runic Artifex's, may still change `dropEffect`. On WebView2 the page reports the
 effect with its drop, so it is as untrusted as `Target`; macOS and GTK 3 report
 the operation WebKit negotiated with the drag source. GTK 4 sees only the actions
 the source offers: when it offers several, the page's reported effect picks one of
@@ -1663,7 +1663,7 @@ them, and `Copy` is the fallback.
 
 Files that have no local path, such as a macOS Mail attachment or a Photos
 picture (file promises), arrive in `DesktopFileDropEventArgs.PromisedFiles` as
-`IReadFileLease`s: Runic receives each into a private staging directory, and
+`IReadFileLease`s: Runic Artifex receives each into a private staging directory, and
 reading it once or disposing it deletes the copy. `Paths` may then be empty.
 Dispose every lease when done; the Views binding disposes the ones a handler did
 not open. Dragged text and links stay with the page, which reads them from its
@@ -1673,7 +1673,7 @@ Drops into a frame of the presented origin are delivered like drops onto the
 top-level document, with the label and effect from inside the frame; a frame of
 another origin never delivers a drop, and a drop there navigates nothing. The
 one exception is the frame of an attached hosted region (`region/1` of the
-[Runic host protocol](../../../specs/desktop/host-protocol.md#features-in-a-region)):
+[Runic Artifex host protocol](../../../specs/desktop/host-protocol.md#features-in-a-region)):
 a drop there goes to the guest whose page the frame shows, as `files-dropped`
 under the host's policy, and never to the host's page or the window's
 `FileDropped`. WebView2, WKWebView and the built-in GTK 3 window route it; a window
@@ -1689,7 +1689,7 @@ such a frame, as from any other frame of another origin.
 | WPF child web View | As WebView2 | As WebView2 | No | As WebView2 | Windows CI builds; drop delivery shares the WebView2 code |
 | Installed browser, CS-WebUI | None: the page only has HTML5 `File` objects without paths | | | | |
 
-On WebView2 the page's script runs in the same world as Runic's, so the actual
+On WebView2 the page's script runs in the same world as Runic Artifex's, so the actual
 guarantee is that page code can only hand over `File` objects the user gave it,
 by dropping or choosing them; it cannot name a path. On WebKit the label is
 attached only to a drop the native window reported. In a Flatpak sandbox GTK
@@ -1734,7 +1734,7 @@ ViewModels use `IWindowPlatformServices.StartDragAsync`, which reports
 
 | Presentation | Drag source | Verified |
 | --- | --- | --- |
-| Windows WebView2 | OLE `SHDoDragDrop` on the window thread with the shell's data object (the shell ID list) plus `CF_HDROP`, `CF_UNICODETEXT`, `UniformResourceLocatorW` and `Preferred DropEffect`; the browser process gives up its mouse capture to the drag loop, and Runic's drop source reads Escape itself because the keyboard focus stays in the web view | CI: `SendInput` press, page `dragstart`, drop on a window (files and text) and Escape, JIT and NativeAOT; win-arm64 does not run the OLE drag loop (I-077) |
+| Windows WebView2 | OLE `SHDoDragDrop` on the window thread with the shell's data object (the shell ID list) plus `CF_HDROP`, `CF_UNICODETEXT`, `UniformResourceLocatorW` and `Preferred DropEffect`; the browser process gives up its mouse capture to the drag loop, and Runic Artifex's drop source reads Escape itself because the keyboard focus stays in the web view | CI: `SendInput` press, page `dragstart`, drop on a window (files and text) and Escape, JIT and NativeAOT; win-arm64 does not run the OLE drag loop (I-077) |
 | WPF child web View (`WpfPlatformServices.ForWindow`) | As WebView2, on the window's dispatcher | CI: a drag from the child web view onto a WPF window |
 | macOS WKWebView | `beginDraggingSessionWithItems:event:source:` with `public.file-url`, `public.utf8-plain-text` and `public.url` items | CI: the dragging source callbacks; the OS drag loop is a manual check |
 | Linux GTK 3 | `gtk_drag_begin_with_coordinates` on the web view with the last primary button press as the trigger event; GTK's URI targets (`text/uri-list`, and the FileTransfer portal's targets, which GTK 3.24.37 and later serialize itself, so a Flatpak application drags files out to the host) and text targets (`UTF8_STRING`, `text/plain;charset=utf-8`); the effect from `drag-end`, `None` after `drag-failed` | CI: XTEST press, page `dragstart`, drop on a GTK window and Escape under Xvfb; Wayland and Flatpak are manual checks |
@@ -1742,7 +1742,7 @@ ViewModels use `IWindowPlatformServices.StartDragAsync`, which reports
 
 ## Calls, connection events and ordering
 
-A page calls .NET through Runic Windows and Views (`RunicArtifex.Application.Views.Desktop`),
+A page calls .NET through Runic Artifex Windows and Views (`RunicArtifex.Application.Views.Desktop`),
 whose Bridge runs over the surface's internal capability transport. Each browser
 connection admits one call or event at a time, but an asynchronous handler holds
 that turn only until it first awaits an incomplete task, so a long command or
@@ -1850,7 +1850,7 @@ process, such as `Invoke`, `SetFocus`, `RangeValue.SetValue` or
 window. Windows deactivates and reactivates the application's window, the
 focus is briefly on that window, and NVDA says the page again ("Runic
 accessibility fixture document", "main landmark") and can miss the value or
-selection change that the action made. Runic's window does not cause this, and
+selection change that the action made. Runic Artifex's window does not cause this, and
 keyboard input does not do it.
 
 On Linux, the embedded window is WebKitGTK, and a screen reader such as Orca
@@ -1870,7 +1870,7 @@ such limit.
 or `ol` without list markers as a panel, a plain group, as Safari does. Only its items
 remain list items, so Orca's list navigation (L) reports "No more lists" and
 does not count the items. Tailwind's base styles remove the markers from every
-list, so a Tailwind page loses all its lists on Runic Desktop. Chromium keeps
+list, so a Tailwind page loses all its lists on Desktop. Chromium keeps
 them. Give each such list an explicit `role="list"`:
 
 ```html
@@ -1887,7 +1887,7 @@ changes nothing in Chromium. The `rax-app` templates render no lists.
 **The page is not announced when the window opens.** Orca announces only the
 window title, here the page's `<title>`, and "frame". On CS-WebUI it also says
 that the page finished loading, counts its landmarks and headings, and starts
-reading. On Runic Desktop the user reaches the content with Orca's browse-mode
+reading. On Desktop the user reaches the content with Orca's browse-mode
 keys, such as H for the next heading. Give the page a `<title>` that names it,
 a `main` landmark and headings.
 
@@ -1897,7 +1897,7 @@ description changes. Orca therefore says nothing
 for `aria-live` (polite or assertive, with or without `aria-atomic`),
 `role="status"`, `role="alert"`, a separate announcer element, or a changed
 `aria-label` or `aria-description`. Chromium announces all of them, so a page
-that relies on them works on CS-WebUI and WebView2 but is silent on Runic
+that relies on them works on CS-WebUI and WebView2 but is silent on Runic Artifex
 Desktop on Linux. Announce it from the backend instead (see below), or report
 it through an element whose native semantics Orca follows. A value that the
 user changes, such as a count, is a spin button: Orca reads its new value while
@@ -1952,7 +1952,7 @@ fallback, reports no `Announcements` and `AnnounceAsync` throws
 `window-capability-unavailable`; keep a live region in the page for it. On
 WebView2 and WKWebView a live region of the page's own reaches the screen reader too,
 so send each message one way, or it is spoken twice. A custom `IDesktopWindowHost` that reports
-`Announcements` implements `AnnounceAsync`. Runic Windows announce with
+`Announcements` implements `AnnounceAsync`. Runic Artifex Windows announce with
 `DesktopPlatformServices.AnnounceAsync(window, message)` or, from a ViewModel,
 `IWindowPlatformServices.AnnounceAsync(message)`
 ([RunicArtifex.Application.Views.Desktop](../RunicArtifex.Application.Views.Desktop/README.md)).
@@ -1990,8 +1990,8 @@ fragile. A crashed web process is reported and the page reloaded; see
 
 ## Right-to-left languages
 
-Runic Desktop sets neither `lang` nor `dir` on the page; the page sets both for
-its language, for example with Runic Translations' `localeDirection`. Its
+Desktop sets neither `lang` nor `dir` on the page; the page sets both for
+its language, for example with Translations' `localeDirection`. Its
 `navigator.language` is the process locale with WebKitGTK (`C` under the C
 locale), the Windows display language with WebView2 and the user's preferred
 languages with WKWebView. GTK 4 mirrors its header bar for a process locale
@@ -2042,13 +2042,13 @@ await window.SetLayoutDirectionAsync(culture.TextInfo.IsRightToLeft
     ? DesktopLayoutDirection.RightToLeft : DesktopLayoutDirection.LeftToRight);
 ```
 
-Runic Views windows (RunicArtifex.Application.Views.Desktop) do this from the window's
+Views windows (RunicArtifex.Application.Views.Desktop) do this from the window's
 locale.
 
 The pages a window serves itself, such as Resource Not Available for a missing
 file and the Access Denied pages of browser windows, take their text from
-`DesktopPlatformTexts.Current` ([Runic's own text](../RunicArtifex.Platform/README.md#runics-own-text))
-and, in a Runic Views window, `lang` and `dir` from the window locale.
+`DesktopPlatformTexts.Current` ([Runic Artifex's own text](../RunicArtifex.Platform/README.md#runic-artifexs-own-text))
+and, in a Views window, `lang` and `dir` from the window locale.
 
 `Validate` reports each option a presentation ignores. The
 [right-to-left guide](https://docs.runic-artifex.eu/guides/desktop/right-to-left/)
@@ -2059,7 +2059,7 @@ lists every native piece per platform.
 Every embedded window checks spelling in the fields the HTML `spellcheck`
 attribute selects: text areas, text inputs and `contenteditable` elements,
 unless they or an ancestor have `spellcheck="false"`. WebView2 and WKWebView do
-so on their own; on Linux, Runic turns WebKitGTK's checker on, which checks
+so on their own; on Linux, Runic Artifex turns WebKitGTK's checker on, which checks
 nothing until an application does
 ([#662](https://github.com/Runic-Artifex/sdk/issues/662)). The languages
 are the application's, because the checkers of WebKitGTK and macOS belong to the
@@ -2129,7 +2129,7 @@ WebKitGTK renders the page in a separate web process. When it crashes or
 exceeds its memory limit, an embedded window on GTK 3 or GTK 4 reloads its page
 and reports `web-process-terminated` to `DesktopHostOptions.DiagnosticSink` and
 the logger (event 3010, `EmbeddedWindowDiagnostic`), as a warning. The page
-connects again as after a reload by the user, so a Runic View shows its current
+connects again as after a reload by the user, so a Runic Artifex View shows its current
 state again; what only the page held, such as text being typed, is lost. A page
 that crashes it again after three reloads within a minute is not reloaded
 again: the diagnostic is then an error, and the window stays blank until it is
@@ -2141,7 +2141,7 @@ with `coredumpctl`. A custom `IDesktopWindowHost` reports such events through
 ## Keyboard and zoom in embedded windows
 
 Embedded windows on Linux and macOS behave like a browser window for zoom, and on
-Linux also for focus. Runic Desktop checks this on the GTK 3 host and the GTK 4
+Linux also for focus. Desktop checks this on the GTK 3 host and the GTK 4
 provider with real key presses on X11 and Wayland, and on macOS with keyboard
 events posted to the AppKit event queue. On Windows the engine's own behaviour
 applies, and macOS focus is WebKit's own; neither was checked on those systems.
@@ -2149,7 +2149,7 @@ macOS uses Command where Linux and Windows use Ctrl, as browsers do:
 
 | | WebKitGTK (GTK 3 and GTK 4), checked | WebView2 (Windows), expected | WKWebView (macOS) |
 | --- | --- | --- | --- |
-| Tab after the last control | Focuses the first control | Focuses the first control: Runic Desktop leaves WebView2's focus handling at its default | Expected: focuses the first control, as WebKit focuses the page from its start |
+| Tab after the last control | Focuses the first control | Focuses the first control: Desktop leaves WebView2's focus handling at its default | Expected: focuses the first control, as WebKit focuses the page from its start |
 | Shift+Tab before the first control | Focuses the last control | Focuses the last control | Expected: focuses the last control |
 | Ctrl and + or =, Ctrl and − (Command on macOS) | Zoom in or out in steps from 30 % to 300 % | WebView2's browser zoom, left enabled | Checked: zoom in or out in the same steps, from the View menu |
 | Ctrl and 0 (Command on macOS) | Resets the zoom to 100 % | WebView2's browser zoom | Checked: resets the zoom and a pinch magnification |
@@ -2157,7 +2157,7 @@ macOS uses Command where Linux and Windows use Ctrl, as browsers do:
 
 WebKitGTK cannot move focus from the end of a page to its start by itself: it gives
 focus to the GTK window, which has nothing else to focus, and the page is left with no
-focused element. Screen readers then say nothing. Runic Desktop keeps focus in the
+focused element. Screen readers then say nothing. Desktop keeps focus in the
 view and focuses the first control after Tab (or the last after Shift+Tab), as a
 browser would:
 
@@ -2174,7 +2174,7 @@ browser would:
   leaves the page with no focused element once, as before, and the next Tab starts
   at the first control again. A frame's controls are also never the target of a wrap.
 - The page sees its window lose and regain focus (`blur` and `focus` on `window`)
-  each time focus wraps: WebKit clears the focus before Runic Desktop can move it.
+  each time focus wraps: WebKit clears the focus before Desktop can move it.
 
 On Linux the zoom steps are 30, 50, 67, 80, 90, 100, 110, 120, 133, 150, 170, 200,
 240 and 300 %. Keyboard layouts on which the 0 key types another character without
@@ -2222,7 +2222,7 @@ completes AppKit's empty default menu instead of adding a second one:
 - Window: Minimize (Command and M), Zoom and Bring All to Front.
 
 The titles are English unless `DesktopHostOptions.StandardMenuTitles` supplies
-them. Take them from the application's own translations, such as its Runic
+them. Take them from the application's own translations, such as its Runic Artifex
 Translations catalog, for the user's language when the host starts, or from the
 optional [RunicArtifex.Application.Views.Translations](../RunicArtifex.Application.Views.Translations/README.md#standard-macos-menus)
 package, which has them in English and German.
@@ -2254,15 +2254,15 @@ host.SetMenuBar(BuildMenus(text));
 
 Menus keep being found by their identifiers and actions, not their titles, so a
 declared File menu still takes the place of the standard one, and a later
-`SetStandardMenuTitles` retitles the menus Runic added. An application's own
-main menu keeps its titles; only the zoom items Runic adds to it change. CI checks Command and A, C and V between two text
+`SetStandardMenuTitles` retitles the menus Runic Artifex added. An application's own
+main menu keeps its titles; only the zoom items Runic Artifex adds to it change. CI checks Command and A, C and V between two text
 fields, and Command and Q through a close guard, on the macOS runner. On macOS, Tab reaches
 buttons and links only with Keyboard Navigation turned on in the system settings,
 as in Safari.
 
 ## Custom window hosts
 
-A window host puts a surface's page into a native window. Runic Desktop brings
+A window host puts a surface's page into a native window. Desktop brings
 its own for WebView2, WKWebView and WebKitGTK 4.1. `RunicArtifex.Desktop.Gtk4`
 (`Gtk4WindowHostFactory`, selected by `WithGtk4()`) and the WPF control
 `RaxWebView` (`CreateWindowHostFactory()`, in
@@ -2271,7 +2271,7 @@ theirs through the same public interface, which you can implement too: set
 `DesktopHostOptions.WindowHostFactory` to your `IDesktopWindowHostFactory`. The
 host then opens every `BrowserKind.Embedded` window through it. The managed
 server, the transport, the session credentials, the capabilities and the window
-lifecycle stay with Runic Desktop; the host owns only the native window and its
+lifecycle stay with Desktop; the host owns only the native window and its
 WebView. The interface is stable since 0.10.0 (it was the experimental
 `RAXDESK100` family before).
 
@@ -2288,18 +2288,18 @@ remediations of your own. `Create()` returns a new, closed host for each window
 that opens.
 
 **Hosted application windows.** A window of a hosted application (the experimental
-[Runic host protocol](../../../specs/desktop/host-protocol.md), `RAXDESK103`) opens with
+[Runic Artifex host protocol](../../../specs/desktop/host-protocol.md), `RAXDESK103`) opens with
 `DesktopWindowHostOptions.EphemeralDataStore`, a key: the window's cookies, storage and caches must stay in memory,
-shared only by windows of the same key. Runic Desktop gives such a window only to a host that implements
+shared only by windows of the same key. Desktop gives such a window only to a host that implements
 `IDesktopEphemeralDataStoreWindowHost`, as `RunicArtifex.Desktop.Gtk4` does with an ephemeral `WebKitNetworkSession`; on any
 other the window does not open (`hosted-data-store-unavailable`).
 
-**Threading.** Runic Desktop calls a host's members from any thread, often the
+**Threading.** Desktop calls a host's members from any thread, often the
 thread pool. Marshal native work to the thread that owns the window, as the GTK 4
 host does through its GTK main-loop dispatcher and `RaxWebView` through the WPF
 `Dispatcher`, and run it inline when the caller is already on that thread. The
 events `Closed`, `StateChanged` and `FilesDropped` may be raised on the owning
-thread; Runic Desktop raises `DesktopWindow`'s own events on the thread pool. A toolkit that
+thread; Desktop raises `DesktopWindow`'s own events on the thread pool. A toolkit that
 must own the process main thread implements `IDesktopEventLoopWindowHostFactory`:
 `DesktopEventLoop.Run` calls `PrepareEventLoop()` on the main thread and, when it
 reports nothing, `RunEventLoop(application)`, which runs the application while the
@@ -2307,7 +2307,7 @@ toolkit's loop runs and returns its exit code. When `PrepareEventLoop()` reports
 reasons, such as a missing display, the plain loop runs instead and the factory
 reports `IsSupported` as `false` from then on. The GTK 4 factory works this way.
 A host that implements `IDesktopNativeDispatchWindowHost` lets
-`DesktopWindow.InvokeNativeAsync` and the Runic platform services (file
+`DesktopWindow.InvokeNativeAsync` and the Runic Artifex platform services (file
 dialogs, clipboard) run on its window's thread: a cancelled token only withdraws
 work that has not started.
 
@@ -2320,7 +2320,7 @@ user or `CloseAsync` closed it; `IsOpen` is `false` from then on, and
 without asking `DesktopWindowHostOptions.CloseRequested`. A host whose
 `SupportsCloseConfirmation` is `true` calls `CloseRequested`, when it is set,
 instead of closing on a user close request. After `Closed`, or after a failed
-open, Runic Desktop disposes the host once; `DisposeAsync` closes a window that
+open, Desktop disposes the host once; `DisposeAsync` closes a window that
 is still open and releases every native resource. Report the handle kind of
 `NativeHandle`, such as an `HWND` or a `GtkWindow*`, in your own documentation,
 or zero when the window is not top-level: `RaxWebView` is a child of a WPF
@@ -2347,13 +2347,13 @@ handle others and new-window requests as
 describes, cancel downloads unless `AllowDownloads` is set, and enable the
 developer tools only when `DevTools` is `true`.
 
-**Capabilities and optional interfaces.** Runic Desktop calls a window operation
+**Capabilities and optional interfaces.** Desktop calls a window operation
 (`FocusAsync`, `MinimizeAsync`, `ToggleMaximizedAsync`, `ResizeAsync`,
 `MoveAsync`, `AnnounceAsync`) only when the open window's `Capabilities` include
 its flag, and otherwise fails it with `window-capability-unavailable`. Report
 only the flags you implement, and return a task faulted with
 `NotSupportedException` from the others, as `RaxWebView` does for the window
-operations WPF owns. Never throw synchronously from `BeginMoveAsync`: Runic
+operations WPF owns. Never throw synchronously from `BeginMoveAsync`: Runic Artifex
 Desktop ignores its faulted task, but an exception ends the session's receive loop.
 The optional interfaces each add one feature:
 
@@ -2422,7 +2422,7 @@ former IDs are retired, so remove their suppressions: the [side panel](#side-pan
 window hosts) graduated in 0.10.0, and `RAXDESK101` (the low-level presentation transport) was split in 0.10.0:
 `ExecuteJavaScriptAsync`, `ConnectionCount` and `SubscribeConnectionEvents`, with
 `DesktopConnectionEvent` and `DesktopConnectionEventKind`, are stable, and the
-rest is internal to Runic Desktop and Runic Windows and Views. See
+rest is internal to Desktop and Runic Artifex Windows and Views. See
 [Experimental APIs](https://github.com/Runic-Artifex/sdk/blob/main/docs/experimental.md#retired).
 
 ## Security notes
@@ -2529,7 +2529,7 @@ rest is internal to Runic Desktop and Runic Windows and Views. See
     `DesktopClientAdmission.Multiple` any client that knows the surface address
     can connect.
   - A process running as the same user can read the application's memory, and
-    with it the credential, in either presentation. Runic does not protect
+    with it the credential, in either presentation. Runic Artifex does not protect
     against it.
 
   See the [security guide](https://github.com/Runic-Artifex/sdk/blob/main/docs/security.md)

@@ -1,12 +1,12 @@
-# Runic Desktop server corpus
+# Runic Artifex Desktop server corpus
 
-Portable vectors for the **server** of a Runic Desktop host: the part between the loopback socket and the host's
+Portable vectors for the **server** of a Desktop host: the part between the loopback socket and the host's
 request handler. It covers HTTP/1.1 framing, the `Host` check, the default headers, file bodies with byte ranges,
 WebSocket framing and the close handshake. The host decides everything else: what a path serves, the bootstrap
 scripts, origin and credential admission, and the Views protocol ([presentation host](../presentation-host.md)). The
 corpus fixes those decisions with a small [test application](#test-application), so a vector checks only the server.
 
-The rules below are normative for every server a Runic host uses: runic-artifex-server
+The rules below are normative for every server a Runic Artifex host uses: runic-artifex-server
 ([`native/runic-artifex-server`](../../../native/runic-artifex-server), the Rust crate `rax_server` of D080.7), the planned C++ server
 on cpp-httplib (R7 C1) and later ones. They came from runic-artifex-server's own tests and the R4e research, which drove
 runic-artifex-server and a cpp-httplib server with the same client (R4e F4, open question 4; R7 T2-23).
@@ -25,11 +25,11 @@ The directory also holds the conformance driver's [`cases.json`](cases.json) and
 
 Every case has a `level`, the level of the rule it checks, and a `rule`, the anchor of that rule below.
 
-- **`must`**: an RFC MUST, or a Runic requirement. An implementation that fails such a case records `known-failure`
+- **`must`**: an RFC MUST, or a Runic Artifex requirement. An implementation that fails such a case records `known-failure`
   with an issue; it cannot record a `deviation`.
-- **`should`**: an RFC SHOULD. The case states what Runic servers do. An implementation may record a `deviation` with a
+- **`should`**: an RFC SHOULD. The case states what Runic Artifex servers do. An implementation may record a `deviation` with a
   row in [Recorded differences](#recorded-differences) that says why.
-- **`may`**: the RFC allows several answers. The case states the one Runic servers give, so that every Runic host
+- **`may`**: the RFC allows several answers. The case states the one Runic Artifex servers give, so that every Runic Artifex host
   behaves the same. Another answer is a `deviation` with a row below.
 
 Where a rule has a MUST part and a SHOULD part, they are separate cases: for example, a server MUST end a connection
@@ -50,19 +50,19 @@ Sources: RFC 9110 (HTTP semantics), RFC 9112 (HTTP/1.1), RFC 6455 (WebSocket), a
 | <a id="host-check"></a>`host-check` | MUST | A loopback listener answers a request (an upgrade too) whose `Host` is not `localhost` or a loopback address at the bound port with **421**, before the host sees it. A `Host` without a port, or an HTTP/1.0 request without `Host`, is refused the same way. | [presentation host](../presentation-host.md#security-policy); RFC 9110 §15.5.20 (421) | `host.rs:8-46`, `server.rs:693-697` |
 | <a id="host-missing"></a>`host-missing` | MUST | An HTTP/1.1 request without `Host` gets **400**, before the host sees it. | RFC 9112 §3.2 | `server.rs:689-692` |
 | <a id="host-two-lines"></a>`host-two-lines` | MUST | A request with more than one `Host` field line gets **400**, before the Host check. | RFC 9112 §3.2; [presentation host](../presentation-host.md#security-policy) | `server.rs:686-688` |
-| <a id="server-errors"></a>`server-errors` | SHOULD | The server's own responses (400, 421, 503) have no body, `Content-Length: 0`, no `Content-Type`, `Cache-Control: no-store` and the default headers. | Runic | `server.rs:662-669` |
+| <a id="server-errors"></a>`server-errors` | SHOULD | The server's own responses (400, 421, 503) have no body, `Content-Length: 0`, no `Content-Type`, `Cache-Control: no-store` and the default headers. | Runic Artifex | `server.rs:662-669` |
 | <a id="default-headers"></a>`default-headers` | MUST | Every response the server writes gets `X-Content-Type-Options: nosniff`, and `X-Frame-Options: SAMEORIGIN` unless the host set `X-Frame-Options` itself or a `Content-Security-Policy` that names `frame-ancestors` (any case), which then decides alone. | [presentation host](../presentation-host.md#security-policy); CSP 3 §6.4.2 | `server.rs:639-660` |
-| <a id="host-headers"></a>`host-headers` | MUST | The host's headers are sent as given, repeated fields such as two `Set-Cookie` included. | Runic | `server.rs:731-747` |
+| <a id="host-headers"></a>`host-headers` | MUST | The host's headers are sent as given, repeated fields such as two `Set-Cookie` included. | Runic Artifex | `server.rs:731-747` |
 | <a id="content-types"></a>`content-types` | MUST | The server never adds a `Content-Type` the host did not set, and a 204 has no `Content-Length`. | RFC 9110 §8.3, §8.6 | `server.rs:734-739` |
 | <a id="bodies"></a>`bodies` | MUST | An in-memory body is sent with its `Content-Length`; a streamed body's chunks arrive in order (chunked on HTTP/1.1); a `HEAD` response has the `GET` headers and no content. | RFC 9110 §8.6, §9.3.2; RFC 9112 §6, §7.1 | `server.rs:731-775` |
-| <a id="request-head"></a>`request-head` | MUST | The host receives the method as sent, whatever it is, and the target as sent, still percent-encoded (`%2e%2e` and `%2F` included). Path resolution is the host's ([presentation host](../presentation-host.md#security-policy)). | Runic | `server.rs:713-724` |
+| <a id="request-head"></a>`request-head` | MUST | The host receives the method as sent, whatever it is, and the target as sent, still percent-encoded (`%2e%2e` and `%2F` included). Path resolution is the host's ([presentation host](../presentation-host.md#security-policy)). | Runic Artifex | `server.rs:713-724` |
 | <a id="persistence"></a>`persistence` | MUST | HTTP/1.1 connections persist; pipelined requests are answered in order; `Connection: close`, and HTTP/1.0 without keep-alive, close the connection after the response. | RFC 9112 §9.3, §9.3.2, §9.6 | hyper |
 | <a id="request-bodies"></a>`request-bodies` | MUST | A request body framed by `Content-Length` or by the chunked coding (with chunk extensions) reaches the host whole. | RFC 9112 §6.3, §7.1 | `server.rs:414-438` |
 | <a id="framing-errors"></a>`framing-errors` | MUST (request line: SHOULD) | Conflicting `Content-Length` values, or white space between a field name and its colon, get **400** (or the connection ends) before the host; a request with both `Content-Length` and `Transfer-Encoding` closes the connection after the response; an invalid request line gets 400. | RFC 9112 §3, §5.1, §6.3 | hyper |
-| <a id="limits"></a>`limits` | MUST | Header and request limits fail closed: a 1 MiB header line gets a 4xx, or the connection ends, before the host. The numbers are the server's ([presentation host](../presentation-host.md#security-policy)). | Runic | hyper's defaults |
-| <a id="lifecycle"></a>`lifecycle` | MUST | A requester that leaves before the answer is reported to the host; stopping the server ends a waiting request with 503 or by ending its connection. | Runic | `server.rs:614-637`, `server.rs:540-565` |
-| <a id="listener"></a>`listener` | MUST | An IPv6 loopback listener serves on `[::1]` and admits `[::1]:port`. | Runic | `server.rs:348-355` |
-| <a id="admission"></a>`admission` | MUST, SHOULD | With peer admission, a refused peer's request never reaches the host (MUST), and the server closes the connection before reading it, so the peer gets no response (SHOULD). | Runic (C ABI 5 `on_admit`) | `server.rs:229-303` |
+| <a id="limits"></a>`limits` | MUST | Header and request limits fail closed: a 1 MiB header line gets a 4xx, or the connection ends, before the host. The numbers are the server's ([presentation host](../presentation-host.md#security-policy)). | Runic Artifex | hyper's defaults |
+| <a id="lifecycle"></a>`lifecycle` | MUST | A requester that leaves before the answer is reported to the host; stopping the server ends a waiting request with 503 or by ending its connection. | Runic Artifex | `server.rs:614-637`, `server.rs:540-565` |
+| <a id="listener"></a>`listener` | MUST | An IPv6 loopback listener serves on `[::1]` and admits `[::1]:port`. | Runic Artifex | `server.rs:348-355` |
+| <a id="admission"></a>`admission` | MUST, SHOULD | With peer admission, a refused peer's request never reaches the host (MUST), and the server closes the connection before reading it, so the peer gets no response (SHOULD). | Runic Artifex (C ABI 5 `on_admit`) | `server.rs:229-303` |
 
 ### File bodies and byte ranges
 
@@ -70,7 +70,7 @@ The test application's `/file` is the 10 bytes `0123456789`.
 
 | Rule | Level | Requirement | Source | runic-artifex-server |
 | --- | --- | --- | --- | --- |
-| <a id="file-bodies"></a>`file-bodies` | MUST | A file body is sent whole with its `Content-Length` and the host's `Content-Type`; `HEAD` sends the headers only; a missing file gets 404 with no body and no `Content-Type`. | RFC 9110 §9.3.2; Runic | `files.rs:25-77` |
+| <a id="file-bodies"></a>`file-bodies` | MUST | A file body is sent whole with its `Content-Length` and the host's `Content-Type`; `HEAD` sends the headers only; a missing file gets 404 with no body and no `Content-Type`. | RFC 9110 §9.3.2; Runic Artifex | `files.rs:25-77` |
 | <a id="accept-ranges"></a>`accept-ranges` | MAY | A file body sent with 200 carries `Accept-Ranges: bytes`. | RFC 9110 §14.3 | `files.rs:43-45` |
 | <a id="ranges"></a>`ranges` | MUST | One satisfiable byte range of a `GET` (`a-b`, `a-`, `-n`, an end past the file) gets **206** with `Content-Range: bytes a-b/length` and those bytes. | RFC 9110 §14.1.2, §14.4, §15.3.7 | `files.rs:106-151` |
 | <a id="ranges-unsatisfiable"></a>`ranges-unsatisfiable` | SHOULD | A range that starts at or past the end, or `-0`, gets **416** with `Content-Range: bytes */length`, no body and no `Content-Type`. | RFC 9110 §14.4, §15.5.17 | `files.rs:55-58`, `files.rs:69-77` |
@@ -89,15 +89,15 @@ The test application's `/file` is the 10 bytes `0123456789`.
 | <a id="ws-ping"></a>`ws-ping` | MUST | A ping is answered with a pong with the same payload; an unsolicited pong is ignored. A server MAY answer only the latest of several unanswered pings. | RFC 6455 §5.5.2, §5.5.3 | `websocket.rs:850-855` |
 | <a id="ws-lenient-lengths"></a>`ws-lenient-lengths` | MAY | A client frame whose length is not in its shortest form is accepted. | RFC 6455 §5.2 (binds the sender) | `websocket.rs:671-706` |
 | <a id="ws-server-frames"></a>`ws-server-frames` | MUST | The server's frames are unmasked, have no reserved bits and the shortest length; control frames are final and at most 125 bytes; text is UTF-8. The driver checks this on every frame of every case. A server MAY fragment its messages. | RFC 6455 §5.1, §5.2, §5.4, §5.5 | `websocket.rs:454-470` |
-| <a id="ws-limit"></a>`ws-limit` | MUST | A message up to the configured limit is delivered; a message over it, whether one frame, a declared length or fragments together, is never delivered and ends the connection, without reading a declared payload over the limit. | Runic ([presentation host](../presentation-host.md#security-policy): limits fail closed) | `websocket.rs:702-705`, `websocket.rs:786-789`; `max_message_bytes`, default 64 MiB (`server.rs:117`) |
+| <a id="ws-limit"></a>`ws-limit` | MUST | A message up to the configured limit is delivered; a message over it, whether one frame, a declared length or fragments together, is never delivered and ends the connection, without reading a declared payload over the limit. | Runic Artifex ([presentation host](../presentation-host.md#security-policy): limits fail closed) | `websocket.rs:702-705`, `websocket.rs:786-789`; `max_message_bytes`, default 64 MiB (`server.rs:117`) |
 | <a id="ws-fail"></a>`ws-fail` | MUST | A connection that breaks the protocol (unmasked frame, reserved bits, reserved opcode, fragmented or long control frame, continuation without a message, a message inside another, a 64-bit length with its top bit set) or the limit ends: nothing more is delivered, the host learns that it closed, and the server writes at most a close frame before it ends the connection. A frame cut short by the peer's end ends the connection with no close code. | RFC 6455 §5.1, §5.2, §5.4, §5.5, §7.1.7 | `websocket.rs:671-706`, `websocket.rs:878-888` |
 | <a id="ws-fail-close-code"></a>`ws-fail-close-code` | SHOULD | Before it ends such a connection, the server sends a close frame with 1002 (protocol error), 1009 (message too big) or 1007 (text not UTF-8). | RFC 6455 §7.1.7, §7.4.1 | `websocket.rs:878-888` |
 | <a id="ws-utf8"></a>`ws-utf8` | MUST | A text message that is not UTF-8, also across fragments, fails the connection. | RFC 6455 §8.1 | `websocket.rs:864-873` |
 | <a id="ws-close"></a>`ws-close` | MUST (data after close: SHOULD) | The peer's close is answered with a close frame, and the connection then ends. Data after the peer's close is not delivered. | RFC 6455 §5.5.1, §1.4 | `websocket.rs:831-849` |
-| <a id="ws-close-report"></a>`ws-close-report` | MUST | The host learns the peer's close code and reason; a close without a code is reported as 1005. Codes 1000–1003, 1007–1014 and 3000–4999 are accepted. | RFC 6455 §7.1.5, §7.4.1, §7.4.2; Runic (C ABI 5 `on_closed`) | `websocket.rs:729-731`, `websocket.rs:831-848` |
+| <a id="ws-close-report"></a>`ws-close-report` | MUST | The host learns the peer's close code and reason; a close without a code is reported as 1005. Codes 1000–1003, 1007–1014 and 3000–4999 are accepted. | RFC 6455 §7.1.5, §7.4.1, §7.4.2; Runic Artifex (C ABI 5 `on_closed`) | `websocket.rs:729-731`, `websocket.rs:831-848` |
 | <a id="ws-close-answer"></a>`ws-close-answer` | MAY | The answer to the peer's close has code 1000 and no reason, whatever the peer sent, as the .NET host does. | RFC 6455 §5.5.1 ("typically echoes") | `websocket.rs:847` |
 | <a id="ws-close-tcp"></a>`ws-close-tcp` | SHOULD | After the closing handshake the server ends the TCP connection first, without waiting for the client to. | RFC 6455 §7.1.1 | `websocket.rs:592-626` |
-| <a id="ws-host-close"></a>`ws-host-close` | MUST | The host's close is written after the messages it sent before it, with its code and reason; the peer's answer is reported to the host. | Runic | `websocket.rs:244-302` |
+| <a id="ws-host-close"></a>`ws-host-close` | MUST | The host's close is written after the messages it sent before it, with its code and reason; the peer's answer is reported to the host. | Runic Artifex | `websocket.rs:244-302` |
 | <a id="ws-close-invalid"></a>`ws-close-invalid` | SHOULD | A close frame with a code outside the accepted ranges (such as 999, 1005 or 2000), or a one-byte payload, gets a close with 1002; a reason that is not UTF-8 gets 1007. | RFC 6455 §5.5.1, §7.4, §8.1 | `websocket.rs:831-845` |
 
 Not normative, so not in the corpus: the default headers on a 101 (runic-artifex-server adds them, cpp-httplib cannot); pings
@@ -106,7 +106,7 @@ the server waits for the peer's close answer (runic-artifex-server: 5 s, `websoc
 
 ### Questions for the maintainer
 
-1. **The answer to the peer's close** (`ws-close-answer`): MAY, with 1000 as Runic's answer. RFC 6455 says only that an
+1. **The answer to the peer's close** (`ws-close-answer`): MAY, with 1000 as Runic Artifex's answer. RFC 6455 says only that an
    endpoint "typically echoes" the code. *Recommendation:* keep MAY; cpp-httplib's echo (R4e §1.2) becomes a
    `deviation` row of the C++ server rather than a failure.
 2. **Reporting the peer's close code to the host** (`ws-close-report`): MUST, because C ABI 5 reports it. cpp-httplib
@@ -116,7 +116,7 @@ the server waits for the peer's close answer (runic-artifex-server: 5 s, `websoc
    ending the connection (`ws-fail`) as the MUST. *Recommendation:* keep this split, so cpp-httplib passes every MUST
    case today and its missing close frames are `deviation` rows until S1.
 4. **Malformed `Range`** (`ranges-invalid`): MAY, pinned to 200. cpp-httplib answers 416 before routing.
-   *Recommendation:* pin 200, so a Runic host answers one way, and let the C++ server record a `deviation`.
+   *Recommendation:* pin 200, so a Runic Artifex host answers one way, and let the C++ server record a `deviation`.
 5. **An invalid `Host` value**, such as `localhost:+8080`: RFC 9112 §3.2 asks for 400; runic-artifex-server answers 421 and
    the corpus has no case. *Recommendation:* answer 400 for a value that does not parse as `uri-host [":" port]` and
    421 for a well-formed foreign one, then add the cases. This needs the exact grammar decided first.

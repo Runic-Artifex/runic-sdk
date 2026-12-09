@@ -9,7 +9,7 @@
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>RunicArtifex.Application.Views.Desktop</PackageId>
-    <Description>Runic Window and View host adapter for Runic Desktop.</Description>
+    <Description>Runic Artifex Window and View host adapter for Runic Artifex Desktop.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The experimental rax-host/1 API links its RAXDESK103 entry at the release tag. -->
     <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>

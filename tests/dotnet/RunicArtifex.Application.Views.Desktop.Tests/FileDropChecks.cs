@@ -5,7 +5,7 @@ using RunicArtifex.Application.Views;
 using RunicArtifex.Desktop;
 using TUnit.Core;
 
-// W315-006: files dropped onto a Runic Desktop window reach the Window's root ViewModel when it implements
+// W315-006: files dropped onto a Runic Artifex Desktop window reach the Window's root ViewModel when it implements
 // IRaxFileDropTarget, one drop after another with their native paths; a failing drop is logged. A drop onto the side
 // panel (#1189) joins the same queue, marked InSidePanel.
 internal sealed class FileDropChecks

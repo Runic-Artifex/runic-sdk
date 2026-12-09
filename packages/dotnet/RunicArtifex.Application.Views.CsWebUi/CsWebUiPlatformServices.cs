@@ -7,19 +7,19 @@ using RunicArtifex.Platform.Runtime;
 
 namespace RunicArtifex.Application.Views.CsWebUi;
 
-/// <summary>Reaches the CS-WebUI window of a Runic Window opened by <see cref="RaxCsWebUiHost"/>.</summary>
+/// <summary>Reaches the CS-WebUI window of a Runic Artifex Window opened by <see cref="RaxCsWebUiHost"/>.</summary>
 public static class CsWebUiPlatformServices
 {
-    /// <summary>Gets the CS-WebUI window that presents a Runic Window, without naming its ViewModel type.</summary>
+    /// <summary>Gets the CS-WebUI window that presents a Runic Artifex Window, without naming its ViewModel type.</summary>
     /// <param name="window">The Window, on any host. It must have opened; it may have closed since.</param>
     /// <returns>
     /// The <see cref="CsWebUiBridgeWindow{TViewModel}.Window"/> of <see cref="IRaxWindow.Host"/>, or
-    /// <see langword="null"/> for a Window on another host, such as Runic Desktop.
+    /// <see langword="null"/> for a Window on another host, such as Runic Artifex Desktop.
     /// </returns>
     /// <remarks>
-    /// The counterpart of <c>DesktopPlatformServices.GetDesktopWindow</c> on Runic Desktop, for code that holds an
+    /// The counterpart of <c>DesktopPlatformServices.GetDesktopWindow</c> on Desktop, for code that holds an
     /// <see cref="IRaxWindow"/>, such as a navigation service, and needs WebUI's own window API. The window
-    /// belongs to the host: do not close or dispose it; close the Runic Window instead.
+    /// belongs to the host: do not close or dispose it; close the Runic Artifex Window instead.
     /// </remarks>
     /// <exception cref="InvalidOperationException">The Window has not opened.</exception>
     public static WebUiWindow? GetWebUiWindow(IRaxWindow window)
@@ -33,7 +33,7 @@ public static class CsWebUiPlatformServices
 public static class CsWebUiPlatformServiceCollectionExtensions
 {
     /// <summary>
-    /// Registers every Runic platform service that Runic Desktop's <c>AddRaxPlatformServices</c> registers:
+    /// Registers every Runic Artifex platform service that Desktop's <c>AddRaxPlatformServices</c> registers:
     /// <see cref="IWindowPlatformServices"/>, <see cref="IFileDialogs"/>, <see cref="ITextClipboard"/>, <see cref="IDesktopClipboard"/>,
     /// <see cref="IDesktopFileLauncher"/> and <see cref="IDesktopMessageBoxes"/> per window scope, and one
     /// <see cref="IApplicationPlatformServices"/>, <see cref="IDesktopSettings"/>,
@@ -46,7 +46,7 @@ public static class CsWebUiPlatformServiceCollectionExtensions
     /// </summary>
     /// <remarks>
     /// ViewModels written against these services resolve and run on CS-WebUI and check the result or the capability
-    /// snapshot; on Runic Desktop, whose <c>AddRaxPlatformServices</c> registers the same services, the same
+    /// snapshot; on Desktop, whose <c>AddRaxPlatformServices</c> registers the same services, the same
     /// ViewModels get native dialogs, the clipboard, the desktop's appearance preferences, notifications, the status
     /// icon, global shortcuts, login startup, inhibition, secret storage, the trash, file transfers, the application database and thumbnails. The application services need no window, so a CS-WebUI
     /// application can use them by registering one from a platform provider, such as
@@ -99,7 +99,7 @@ public static class CsWebUiPlatformServiceCollectionExtensions
     /// <remarks>
     /// <para>
     /// CS-WebUI windows have no native owner, so the dialogs open on their own, in front of the application, as
-    /// Runic Desktop's do for a window without native dispatch. A request with <see cref="OwnerPolicy.RequireOwner"/>,
+    /// Desktop's do for a window without native dispatch. A request with <see cref="OwnerPolicy.RequireOwner"/>,
     /// the default of the options, still reports <see cref="PlatformUnavailableReason.OwnerUnavailable"/>: ask for
     /// <c>new OpenDirectoryOptions(OwnerPolicy.PreferOwner)</c> where a dialog of its own is acceptable. The capability
     /// snapshot reports <see cref="PlatformCapabilityIds.DialogsUnowned"/> and the file capabilities available, and

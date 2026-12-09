@@ -1,4 +1,4 @@
-// Verifies the language-neutral Runic Desktop contract in specs/desktop: schema identity, the
+// Verifies the language-neutral Runic Artifex Desktop contract in specs/desktop: schema identity, the
 // closed scenario, vector and parity sets, Markdown links, and that every conformance scenario is
 // self-contained (it creates every resource it uses before using it). `bun run verify:contract`.
 import { existsSync, readdirSync, readFileSync } from "node:fs";

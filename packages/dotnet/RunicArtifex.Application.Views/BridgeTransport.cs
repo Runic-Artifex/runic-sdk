@@ -15,7 +15,7 @@ namespace RunicArtifex.Application.Views;
 /// the window queues each connection's targeted pushes, and the host script drains them with <c>receive</c> requests.
 /// </para>
 /// <para>
-/// The replies and pushes of one connection must arrive in the order the window sent them. Runic Desktop, WPF
+/// The replies and pushes of one connection must arrive in the order the window sent them. Runic Artifex Desktop, WPF
 /// (<c>DesktopBridgeTransport</c>), CS-WebUI (<c>CreateBridgeSession</c>) and the in-memory transport of
 /// <c>RunicArtifex.Application.Testing</c> implement this interface.
 /// </para>
@@ -125,12 +125,12 @@ public sealed class BridgeRequest
     /// <summary>The trusted identity of the connection that carried the request.</summary>
     public string ConnectionKey { get; }
 
-    // Which page of the window the connection is, as its transport authenticated it: Runic Desktop's side panel slot
+    // Which page of the window the connection is, as its transport authenticated it: Desktop's side panel slot
     // (sdk#864) admits the panel's page with a credential of its own. Every request of a connection carries the same kind;
     // the window takes it from the first.
     internal RaxConnectionKind ConnectionKind { get; init; }
 }
 
-// A transport that never reports two connections with one key while it serves a dispatcher, such as Runic Desktop's, whose
+// A transport that never reports two connections with one key while it serves a dispatcher, such as Desktop's, whose
 // key is a per-window counter. Its dispatcher uses the keys as they are and does not count their uses.
 internal interface IBridgeUniqueConnectionKeys;

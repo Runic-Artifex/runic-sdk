@@ -28,7 +28,7 @@
     <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop/RunicArtifex.Desktop.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <!-- The menu entry rules the Runic Desktop menu bar checks too (RunicArtifex.Desktop.Tests). -->
+    <!-- The menu entry rules the Runic Artifex Desktop menu bar checks too (RunicArtifex.Desktop.Tests). -->
     <None Include="../../../specs/desktop/fixtures/menu-entries.json" Link="fixtures/menu-entries.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>

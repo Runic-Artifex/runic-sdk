@@ -6,7 +6,7 @@ namespace RunicArtifex.Desktop.Tests;
 // sdk#864, P3: the AppKit side of the macOS side panel (MacOsSidePanelLayout), from the plans of SidePanelPlanner.
 public sealed class MacOsSidePanelLayoutTests
 {
-    // A 860 × 640 pt frame whose top-left corner is at 500, 200 in Runic's coordinates on a 1080 pt high primary screen:
+    // A 860 × 640 pt frame whose top-left corner is at 500, 200 in Runic Artifex's coordinates on a 1080 pt high primary screen:
     // AppKit's bottom edge is 1080 - (200 + 640) = 240.
     private static readonly DesktopWindowBounds Bounds = new() { X = 500, Y = 200, Width = 860, Height = 640, Scale = 1 };
     private static readonly (double X, double Y, double Width, double Height) Frame = (500, 240, 860, 640);

@@ -1,12 +1,12 @@
 # RunicArtifex.Application.Views.Wpf
 
-Optional WPF child presentation for a Runic web View.
+Optional WPF child presentation for a Runic Artifex web View.
 Targets .NET 10 and Windows. The containing WPF application owns its dispatcher,
 shell, navigation engine, ViewModels and services. Toolkit, ReactiveUI, or plain
 observable models can use the same presentation adapter. The API is stable since
 0.9.0; its former experimental ID `RAXWPF001` is retired, so remove
 its suppressions. `RaxWebView.CreateWindowHostFactory()`, for the lower-level
-API, is a Runic Desktop
+API, is a Runic Artifex Desktop
 [custom window host](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#custom-window-hosts),
 stable since 0.10.0; remove suppressions of its former ID `RAXDESK100`.
 The XAML namespace is `https://runic-artifex.eu/xaml/views`, with the prefix `rv`.
@@ -72,7 +72,7 @@ derive from it only to style it.
 
 `ContentRoot` (default `www`) is the built frontend's directory relative to the
 application's base directory, and `StartPage` the page to open in it (default
-`index.html`), as `RaxWindowOptions.StartPage` is for a Runic Window. With
+`index.html`), as `RaxWindowOptions.StartPage` is for a Runic Artifex Window. With
 `RaxApplicationFrontendDelivery=Embedded`, a host without `ContentRoot`
 serves the frontend the build embedded in the application instead. Set `SurfaceOptions` for anything else. `ModelContext` defaults
 to the `IRaxModelContext` registered in `Services`; pass the navigator's
@@ -163,7 +163,7 @@ You then also serialize swaps, cancel an open on unload and fall back yourself.
 
 Register generated Bridges using `AddRaxViews()` from the application's
 generated composition. A logical `RaxView<TModel>` is sufficient; no additional
-Runic Window or navigation engine is required. The frontend uses the existing
+Runic Artifex Window or navigation engine is required. The frontend uses the existing
 Desktop Views client and generated `connect...()` function.
 
 Referencing this package turns Bridge generation on, as the other host adapters
@@ -190,7 +190,7 @@ until one of the two compositions is renamed. See the
 diagnostics.
 
 The adapter uses DesktopHost's existing asset server, authenticated surface,
-WebSocket transport and Views session. Its `HwndHost` reuses Runic Desktop's
+WebSocket transport and Views session. Its `HwndHost` reuses Desktop's
 native WebView2 controller and native loader, including origin-bound document
 start credentials, permission policy and the web content policy: external links
 open in the default browser, downloads are refused and developer tools are
@@ -243,9 +243,9 @@ Linux can compile the Windows target and run the linked portable session checks.
 
 ## Platform services for a WPF window
 
-A ViewModel shared with Runic Desktop takes `IWindowPlatformServices` (or its
+A ViewModel shared with Desktop takes `IWindowPlatformServices` (or its
 `FileDialogs`, `Clipboard` and `FileLauncher`), which `AddRaxPlatformServices()`
-binds to each Runic window. In WPF, create them for the window that owns the
+binds to each Runic Artifex window. In WPF, create them for the window that owns the
 dialogs:
 
 ```csharp
@@ -264,7 +264,7 @@ they acquired, and report `OwnerClosed`; they need no disposal. Each call
 creates services with their own lifetime.
 
 `AnnounceAsync(message, priority)` raises a UI Automation notification from the
-window's automation peer, as Runic Desktop's WebView2 window does, which
+window's automation peer, as Desktop's WebView2 window does, which
 Narrator and NVDA speak: `Polite` messages are queued and `Assertive` ones
 replace those not yet spoken. While the page of a `RaxWebView` in the window
 (a `RaxViewHost`'s, for example) has the keyboard focus, the page's Bridge
@@ -280,7 +280,7 @@ page's own reaches the screen reader too.
 
 `Clipboard` is also an `IDesktopClipboard`, with HTML, RTF, PNG images and files,
 and `SetBadgeAsync` and `SetProgressAsync` show a badge and progress on the
-window's taskbar button, as for a Runic Desktop window. The services hook the
+window's taskbar button, as for a Desktop window. The services hook the
 window's `HwndSource` for Explorer's `TaskbarButtonCreated`, so the badge and
 progress return after Explorer restarts.
 
@@ -294,7 +294,7 @@ and radio items with the check mark, disabled entries and menus grayed. Without
 times the page zoom. The snapshot reports `platform.contextMenu` available and
 no `platform.menuBar`: the WPF window owns its chrome, so a menu bar is the
 application's own WPF `Menu`. A ViewModel in a `RaxViewHost` gets the same
-menus at its control through its Runic window's services: the hosted Desktop
+menus at its control through its Runic Artifex window's services: the hosted Desktop
 window reports `DesktopWindowCapabilities.ContextMenu` and the placement `None`.
 
 ## Bring the window forward for a second launch
@@ -311,16 +311,16 @@ var result = await WpfPlatformServices.PresentAsync(mainWindow);
 It shows a hidden window, or one not shown yet, with `Window.Show()` and
 restores a minimized one to its previous size, then asks Windows to put it in
 the foreground on the window's dispatcher, as
-`DesktopPlatformServices.PresentAsync` does for Runic Desktop windows. Windows lets the
+`DesktopPlatformServices.PresentAsync` does for Desktop windows. Windows lets the
 running instance take the foreground because the forwarding launch allows it
 (`AllowSetForegroundWindow`); otherwise the taskbar button flashes and the
 result is `Failed` with `PermissionDenied`. A closed window, or one whose
 dispatcher shut down, reports `OwnerClosed`. `Window.Activate()` alone neither
 restores the window nor reports a refusal.
 
-## A Runic Desktop window over a WPF window
+## A Runic Artifex Desktop window over a WPF window
 
-A Runic Desktop window that a WPF application opens on its `DesktopHost` can
+A Desktop window that a WPF application opens on its `DesktopHost` can
 belong to a WPF window, and block it as `ShowDialog` does (since 0.16):
 
 ```csharp
@@ -335,17 +335,17 @@ await dialog.WaitForCloseAsync();
 `ForDesktopWindowOwner` is called on the window's UI thread and creates the
 window's handle if it has none yet. The Desktop window stays above the WPF
 window, and with `DesktopWindowModality.Window` the WPF window is disabled until
-the Desktop window closed. Runic does not follow the WPF window's life: close
+the Desktop window closed. Runic Artifex does not follow the WPF window's life: close
 the Desktop window before its owner. The other way round, a WPF dialog belongs
-to a Runic Desktop window with
+to a Desktop window with
 `new WindowInteropHelper(dialog).Owner = desktopWindow.NativeHandle` before
 `dialog.ShowDialog()`.
 
 ## The window's presentation for its ViewModels
 
 `WpfPlatformServices.ForWindowPresentation(window, loggerFactory)` gives the
-ViewModels a WPF window shows the same `IRaxWindowPresentation` a Runic
-Window's ViewModel takes on Runic Desktop. It belongs to one window, and a
+ViewModels a WPF window shows the same `IRaxWindowPresentation` a Runic Artifex
+Window's ViewModel takes on Desktop. It belongs to one window, and a
 second call with the window returns the same one. Call it on the UI thread and
 hand it to that window's ViewModels:
 

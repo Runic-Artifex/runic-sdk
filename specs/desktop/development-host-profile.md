@@ -6,7 +6,7 @@ then needs nothing host-specific to run it. The "in .NET" notes say where `Runic
 `RunicArtifex.Desktop` read each name; they are not normative.
 
 **Names.** 0.25 renames every `RUNIC_*` name to `RAX_*` (D079.25). The table gives both. A host for 0.24 reads the <!-- rax-rename: keep -->
-`RUNIC_*` name; a host for 0.25 or later reads only the `RAX_*` name. Names that are not Runic's, such as `WEBKIT_INSPECTOR_SERVER`, <!-- rax-rename: keep -->
+`RUNIC_*` name; a host for 0.25 or later reads only the `RAX_*` name. Names that are not Runic Artifex's, such as `WEBKIT_INSPECTOR_SERVER`, <!-- rax-rename: keep -->
 keep their spelling.
 
 ## The Development environment
@@ -170,4 +170,4 @@ These belong to the development tool and the development server; a host has noth
   `RAX_APPLICATION_DEV_SOURCE_MAP` (0.25: `RAX_APPLICATION_DEV_PROJECT`, `RAX_APPLICATION_DEV_SOURCE_MAP`) are for the
   development server too.
 
-The list of every Runic variable, with who sets and reads it, is [docs/environment.md](../../docs/environment.md).
+The list of every Runic Artifex variable, with who sets and reads it, is [docs/environment.md](../../docs/environment.md).

@@ -15,7 +15,7 @@ namespace RunicArtifex.Application.Views.ReactiveUI.Reactive;
 namespace RunicArtifex.Application.Views.ReactiveUI;
 #endif
 
-/// <summary>Registers ReactiveUI scheduling for a scoped Runic model graph.</summary>
+/// <summary>Registers ReactiveUI scheduling for a scoped Runic Artifex model graph.</summary>
 public static class ReactiveServiceCollectionExtensions
 {
     /// <summary>
@@ -36,7 +36,7 @@ public static class ReactiveServiceCollectionExtensions
     /// presented. Dispose the service scope asynchronously to drain its owned context.
     /// An application that builds ReactiveUI with <c>RxAppBuilder</c> also calls
     /// <see cref="ReactiveUIBuilderExtensions.WithRaxModelContext"/> there, so its <c>BuildApp()</c> keeps the
-    /// scheduler. When a Runic Desktop, CS-WebUI or test-host window opens, the installed scheduler logs through the
+    /// scheduler. When a Runic Artifex Desktop, CS-WebUI or test-host window opens, the installed scheduler logs through the
     /// application's <see cref="Microsoft.Extensions.Logging.ILoggerFactory"/>, and a scheduler that was kept or that
     /// replaced it is logged as Views event 1090 or 1091.
     /// </remarks>

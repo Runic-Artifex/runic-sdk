@@ -3,7 +3,7 @@
 // application's Translations runtime. The producer pushes the window's locale; the page sets its Translations locale to
 // it and resolves every reference again, without a call per string.
 //
-// The state belongs to one Runic instance (the page's, outside `RaxInstance.run`) and is shared by every copy of this
+// The state belongs to one Runic Artifex instance (the page's, outside `RaxInstance.run`) and is shared by every copy of this
 // package on the page, like the connection state.
 import { isFieldError, type FieldError, type FieldErrorArguments } from "./field-error.js";
 import { englishRaxText, type RaxTextKey } from "./rax-text.js";
@@ -14,7 +14,7 @@ import type { TextReference } from "./wire.js";
 export type { TextReference } from "./wire.js";
 
 /**
- * The application's Translations runtime, as `configureTranslatedText` takes it. With the generated ESM of Runic
+ * The application's Translations runtime, as `configureTranslatedText` takes it. With the generated ESM of Runic Artifex
  * Translations:
  *
  * ```ts
@@ -33,7 +33,7 @@ export type { TextReference } from "./wire.js";
  *
  * A template that calls `m.*()` renders again on a language switch when the locale resolver reads the framework's
  * reactive text locale (`useTextLocale` in React, Vue and Svelte, `textLocaleSignal` in Angular). With library catalogs
- * on the page, `configureSharedLocaleResolver` (Runic Translations 0.9) sets the locale of every catalog, and the
+ * on the page, `configureSharedLocaleResolver` (Runic Artifex Translations 0.9) sets the locale of every catalog, and the
  * transport's `createReferenceResolver` resolves references of each catalog:
  *
  * ```ts
@@ -89,7 +89,7 @@ interface TranslatedTextChannel {
   // The locales each field error's throwing hook has been reported for; replaced with each configured hook.
   fieldErrorFailures?: WeakMap<object, Set<string | undefined>> | undefined;
   raxText?: RaxText | undefined;
-  // The key and locale pairs the throwing Runic text hook has been reported for; replaced with each configured hook.
+  // The key and locale pairs the throwing Runic Artifex text hook has been reported for; replaced with each configured hook.
   raxTextFailures?: Set<string> | undefined;
   readonly listeners: Set<() => void>;
   readonly localeListeners: Set<(locale: string | null) => void>;
@@ -103,7 +103,7 @@ function channel(slots: Slots = currentSlots()): TranslatedTextChannel {
   return (slots[channelKey] ??= { windowLocale: null, listeners: new Set(), localeListeners: new Set(), version: 0 }) as TranslatedTextChannel;
 }
 
-// The text-change channel of Runic Translations (0.12.0, `docs/guides/translations/esm.md`, "Text changes during
+// The text-change channel of Translations (0.12.0, `docs/guides/translations/esm.md`, "Text changes during
 // development"): under `vite dev` the plugin swaps an edited message's text into the loaded catalog, increments
 // `revision` and calls `listeners`. Whoever comes first creates it, the plugin's development client or a listener that
 // subscribes before any message module loads; code that finds it keeps it and adds only missing members. Only the
@@ -133,7 +133,7 @@ function translationsTextChannel(): TranslationsTextChannel | undefined {
 }
 
 /**
- * The revision of the Runic Translations text channel, which changes with each message the Translations Vite
+ * The revision of the Translations text channel, which changes with each message the Translations Vite
  * plugin updates in place during development, for framework bindings whose text locale snapshot must change then
  * (`useTextLocale`). 0 without the channel, and always in the production build, which has none.
  */
@@ -223,7 +223,7 @@ function localeParents(locale: string): string[] {
 }
 
 // The script a tag's text is written in: its explicit script subtag, else the likely script of its language and region
-// (CLDR likelySubtags, as Runic Translations 0.9 uses for the formatting locale), else none. Two tags of a language
+// (CLDR likelySubtags, as Translations 0.9 uses for the formatting locale), else none. Two tags of a language
 // without an entry have the same implied script only when neither names a script.
 function impliedScript(subtags: readonly string[]): string | undefined {
   const language = subtags[0]!.toLowerCase();
@@ -301,8 +301,8 @@ export function textLocale(): string | undefined {
 /**
  * The application's text for a field error, as `configureFieldErrorText` takes it: the text to show for `error` in
  * `locale` (the locale references are shown in, {@link textLocale}), or `undefined` to show its English `message`.
- * Runic's parsers give an `invalid-text` error a `reason` and `arguments`; the other kinds carry the producer's
- * message. With the generated ESM of Runic Translations and messages named after the reasons:
+ * Runic Artifex's parsers give an `invalid-text` error a `reason` and `arguments`; the other kinds carry the producer's
+ * message. With the generated ESM of Translations and messages named after the reasons:
  *
  * ```ts
  * configureFieldErrorText((error, locale) => {
@@ -336,8 +336,8 @@ export function configureFieldErrorText(text: FieldErrorText): () => void {
 }
 
 /**
- * The application's text for Runic's own page text, as `configureRaxText` takes it: the text of `key` in `locale`
- * (the locale references are shown in, {@link textLocale}), or `undefined` for Runic's English text. The keys are the
+ * The application's text for Runic Artifex's own page text, as `configureRaxText` takes it: the text of `key` in `locale`
+ * (the locale references are shown in, {@link textLocale}), or `undefined` for Runic Artifex's English text. The keys are the
  * messages of the `rax-views` catalog, which `configureRaxViewsText()` of `@runic-artifex/views-translations`
  * installs in English and German. With messages of the application's own catalog:
  *
@@ -352,7 +352,7 @@ export function configureFieldErrorText(text: FieldErrorText): () => void {
 export type RaxText = (key: RaxTextKey, locale: string | undefined) => string | undefined;
 
 /**
- * Sets the text of Runic's own page text (`RaxTextKey`): the sentences `describeBridgeError` writes and the key names
+ * Sets the text of Runic Artifex's own page text (`RaxTextKey`): the sentences `describeBridgeError` writes and the key names
  * `formatShortcut` writes, in the window's language. Returns a function that removes it. A later call replaces an
  * earlier one. Per instance, like `configureTranslatedText`. A hook that throws is reported once per key and locale,
  * and the English text is shown.
@@ -372,7 +372,7 @@ export function configureRaxText(text: RaxText): () => void {
 }
 
 /**
- * Runic's text for `key` in {@link textLocale}: the text `configureRaxText` gives it, or Runic's English text. The
+ * Runic Artifex's text for `key` in {@link textLocale}: the text `configureRaxText` gives it, or Runic Artifex's English text. The
  * framework helpers that subscribe to text (`useText`, `subscribeText`) render it again after a language switch.
  */
 export function raxText(key: RaxTextKey): string {

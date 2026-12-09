@@ -15,7 +15,7 @@ public static partial class WpfPlatformServices
     /// <summary>
     /// Gets the <see cref="IRaxWindowPresentation"/> of a WPF window, for the ViewModels it shows: they bring it to
     /// the front, minimize, hide or show it, make it full-screen, switch it between light and dark, and read whether it
-    /// is active, minimized and visible, as on Runic Desktop.
+    /// is active, minimized and visible, as on Runic Artifex Desktop.
     /// </summary>
     /// <param name="window">The window, on its own thread.</param>
     /// <param name="loggerFactory">

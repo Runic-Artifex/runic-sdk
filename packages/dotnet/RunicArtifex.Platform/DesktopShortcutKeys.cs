@@ -4,7 +4,7 @@ using System.Text;
 namespace RunicArtifex.Platform;
 
 // A DesktopShortcut's key and modifiers in each native form, and the shortcuts each platform keeps for itself. One
-// source for the menus of Runic Desktop and the global shortcuts of the platform providers: RunicArtifex.Desktop uses this copy
+// source for the menus of Runic Artifex Desktop and the global shortcuts of the platform providers: RunicArtifex.Desktop uses this copy
 // through InternalsVisibleTo, and RunicArtifex.Platform.Runtime and RunicArtifex.Desktop.Gtk4 compile the file too, as they do
 // DesktopMenuRules and the menu planner. Self-contained for that reason: it uses only DesktopShortcut's public members.
 internal static class DesktopShortcutKeys
@@ -18,7 +18,7 @@ internal static class DesktopShortcutKeys
     // Carbon modifier masks (Events.h) for RegisterEventHotKey.
     internal const uint CarbonCommand = 0x0100, CarbonShift = 0x0200, CarbonOption = 0x0800, CarbonControl = 0x1000;
 
-    // The key equivalents of the standard menus Runic Desktop provides on macOS, with their items.
+    // The key equivalents of the standard menus Desktop provides on macOS, with their items.
     internal static readonly (DesktopShortcut Shortcut, string Item)[] ReservedMacOS =
     [
         (new("Z"), "Edit ▸ Undo"),

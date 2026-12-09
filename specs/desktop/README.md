@@ -1,14 +1,14 @@
-# Runic Desktop presentation contract
+# Runic Artifex Desktop presentation contract
 
 Contract identity: `rax.desktop.presentation/1`
 
-This directory is the language-neutral authority for Runic Desktop observable
+This directory is the language-neutral authority for Desktop observable
 behavior. It defines the presentation-host concepts that every implementation
 maps into its own language and runtime idioms. Public .NET types, Effect types,
 ASP.NET Core, browser APIs, and the WebUI compatibility packet are mappings or
 profiles; none of them defines the product contract.
 
-The contract is the authority for current Runic Desktop behavior. Retained
+The contract is the authority for current Desktop behavior. Retained
 compatibility behavior is classified against this contract as retained,
 intentionally divergent, or not applicable.
 
@@ -17,7 +17,7 @@ intentionally divergent, or not applicable.
 - [Presentation host](presentation-host.md) defines vocabulary, ownership,
   lifecycle, transport, streaming, security, and error semantics.
 - [Ownership map](ownership.md) assigns every cross-product capability to one
-  Runic product.
+  Runic Artifex product.
 - [Language mappings](language-mappings.md) maps the semantics to .NET and
   TypeScript+Effect without making either API normative.
 - [Conformance requirements](milestones.md) states the implementation and
@@ -38,14 +38,14 @@ intentionally divergent, or not applicable.
   display and key-event matching that `DesktopShortcut` and the page's
   `matchesShortcut` both check.
 - [Menu entry cases](fixtures/menu-entries.json) are the title and command id
-  rules that the Runic Desktop menu bar and status icon menus both check.
+  rules that the Desktop menu bar and status icon menus both check.
 - [In-page menu bar routes](menu-bar-page.md) are the reserved Bridge routes a
   page uses to render the menu bar and run its items, with the shared
   [state cases](fixtures/menu-bar-page.json).
 - The [server corpus](server/README.md) states what the HTTP and WebSocket
   server under a host must, should and may do, with vectors the
   conformance driver runs against runic-artifex-server (`bun run conformance rax-server`).
-- The [Runic host protocol](host-protocol.md) (`rax-host/1`, experimental) is
+- The [Runic Artifex host protocol](host-protocol.md) (`rax-host/1`, experimental) is
   how a host application shows a guest application's windows, with its own
   [conformance scenarios](host-conformance/README.md). It versions
   independently of this contract.
@@ -72,4 +72,4 @@ new contract version and explicit migration guidance.
 
 Wire profiles version independently. In particular,
 `webui-compat/52f9e75` describes retained WebUI framing; it does not define the
-Runic Desktop product contract.
+Desktop product contract.

@@ -1,11 +1,11 @@
-# System.Reactive ReactiveUI integration for Runic Views
+# System.Reactive ReactiveUI integration for Runic Artifex Views
 
-`RunicArtifex.Application.Views.ReactiveUI.Reactive` is the optional Runic adapter for
+`RunicArtifex.Application.Views.ReactiveUI.Reactive` is the optional Runic Artifex adapter for
 ReactiveUI 28's System.Reactive-compatible distribution. It provides the same
-Runic View and Window mount lifecycle, typed view location and routing
+Runic Artifex View and Window mount lifecycle, typed view location and routing
 projection as `RunicArtifex.Application.Views.ReactiveUI` (Views derive from
 `ReactiveRaxView<T>`; Windows from `RaxWindow<T>`, since
-`ReactiveRaxWindow<T>` was removed in 0.7.0-preview.7), while using types from
+`ReactiveRunicWindow<T>` was removed in 0.7.0-preview.7), while using types from <!-- rax-rename: keep -->
 `ReactiveUI.Reactive`, `ReactiveUI.Binding.Reactive`, `System.Reactive.Unit`,
 and `System.Reactive.Concurrency.IScheduler`.
 
@@ -18,11 +18,11 @@ System.Reactive's scheduler and unit types:
 ```
 
 Use the default `ReactiveUI` and `RunicArtifex.Application.Views.ReactiveUI` pair for the
-Primitives flavor. Do not reference both Runic adapters in one application.
+Primitives flavor. Do not reference both Runic Artifex adapters in one application.
 The System.Reactive distribution has distinct ReactiveUI namespaces and type
 identities, so ViewModels and generated clients must be built for the selected
 pair. The package includes a build-time guard for a direct reference to both
-Runic adapters.
+Runic Artifex adapters.
 
 `AddRaxReactiveModelContext()`, `ReactiveSchedulers` and
 `IReactiveSchedulerProvider` are in this package's

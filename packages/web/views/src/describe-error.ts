@@ -42,11 +42,11 @@ function message(error: Error): string | undefined {
 
 /**
  * One sentence that tells a user what went wrong, for a status line or an alert, instead of `String(error)`
- * ("BridgeError: …"), in the window's language when the page has Runic's text (`configureRaxText`, which
+ * ("BridgeError: …"), in the window's language when the page has Runic Artifex's text (`configureRaxText`, which
  * `configureRaxViewsText()` of `@runic-artifex/views-translations` sets). Accepts anything a binding reports as
  * `error`:
  *
- * - a {@link BridgeError}: Runic's sentence for its reason, such as `capacity` or `invalid-input`, or else for its kind
+ * - a {@link BridgeError}: Runic Artifex's sentence for its reason, such as `capacity` or `invalid-input`, or else for its kind
  *   (`disconnected`, `released`, `failed`, …). Its `message` is the producer's diagnostic text, such as
  *   `Count has an invalid value.`, and is not shown.
  * - a `FieldError` (a checked write's receipt, or text that does not parse): the application's text for it

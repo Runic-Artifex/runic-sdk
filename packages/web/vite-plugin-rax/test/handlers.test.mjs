@@ -1,5 +1,5 @@
-// Runic Inspect before the first click (#976): the per-file analysis of event handlers for React, Vue, Svelte and
-// Angular (direct client calls, Runic's helpers, local declarations, other files), matching an element's probes to
+// Runic Artifex Inspect before the first click (#976): the per-file analysis of event handlers for React, Vue, Svelte and
+// Angular (direct client calls, Runic Artifex's helpers, local declarations, other files), matching an element's probes to
 // the analyzed bindings, the overview's source commands, `/__rax/handlers` under `rax()` and under
 // `raxDevSessionProxy()` (the Angular CLI), and served and built modules that are the same without the analysis.
 import assert from "node:assert/strict";

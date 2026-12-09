@@ -7,7 +7,7 @@ namespace RunicArtifex.Desktop;
 /// <see cref="DesktopWindow.MoveAsync"/> and <see cref="DesktopWindow.ResizeAsync"/> take on the platform that saved
 /// them (see <see cref="DesktopWindowState"/>), so a placement belongs to one machine and one operating system: restoring
 /// it elsewhere still opens a visible window, but not necessarily at the same place or size. It is a plain record that
-/// <c>System.Text.Json</c> serializes as is. <see cref="Origin"/> tells a placement saved on macOS by Runic 0.11 or
+/// <c>System.Text.Json</c> serializes as is. <see cref="Origin"/> tells a placement saved on macOS by Runic Artifex 0.11 or
 /// earlier, whose position was measured from the bottom of the screen, from a current one.
 /// </remarks>
 public sealed record DesktopWindowPlacement
@@ -39,11 +39,11 @@ public sealed record DesktopWindowPlacement
 
     /// <summary>
     /// Gets where <see cref="X"/> and <see cref="Y"/> are measured from, or <see langword="null"/> for a placement saved
-    /// before Runic 0.12.
+    /// before Runic Artifex 0.12.
     /// </summary>
     /// <remarks>
     /// The built-in window hosts report <see cref="DesktopCoordinateOrigin.TopLeft"/>. Only macOS reads it: there a
-    /// placement with <see langword="null"/> or <see cref="DesktopCoordinateOrigin.BottomLeft"/> is one that Runic 0.11
+    /// placement with <see langword="null"/> or <see cref="DesktopCoordinateOrigin.BottomLeft"/> is one that Runic Artifex 0.11
     /// or earlier saved in AppKit's screen coordinates, the bottom-left corner of the frame measured up from the bottom
     /// of the primary screen. The window opens at the same place on the screen, and the placement it then reports is
     /// measured from the top-left, so the conversion happens once. Windows and Linux always measured from the top-left
@@ -58,13 +58,13 @@ public enum DesktopCoordinateOrigin
 {
     /// <summary>
     /// The top-left corner of the window's frame, measured right and down from the top-left corner of the primary
-    /// monitor, as every platform reports positions since Runic 0.12.
+    /// monitor, as every platform reports positions since Runic Artifex 0.12.
     /// </summary>
     TopLeft,
 
     /// <summary>
     /// The bottom-left corner of the window's frame, measured right and up from the bottom-left corner of the primary
-    /// screen: AppKit's screen coordinates, which macOS placements used before Runic 0.12.
+    /// screen: AppKit's screen coordinates, which macOS placements used before Runic Artifex 0.12.
     /// </summary>
     BottomLeft,
 }
@@ -85,14 +85,14 @@ public enum DesktopCoordinateOrigin
 /// Points: <see cref="X"/> and <see cref="Y"/> are the top-left corner of the frame, title bar included, measured right
 /// and down from the top-left corner of the primary screen (the one with the menu bar), so a screen above or left of it
 /// has negative coordinates; <see cref="Width"/> and <see cref="Height"/> are the content size, without the title bar.
-/// Runic 0.11 and earlier used AppKit's bottom-left origin; see <see cref="DesktopWindowPlacement.Origin"/>.</description></item>
+/// Runic Artifex 0.11 and earlier used AppKit's bottom-left origin; see <see cref="DesktopWindowPlacement.Origin"/>.</description></item>
 /// <item><term>Linux, GTK 3</term><description>
 /// Logical pixels: <see cref="X"/> and <see cref="Y"/> are the top-left corner of the frame as the window manager
 /// reports it; <see cref="Width"/> and <see cref="Height"/> are the content size, without decorations. On Wayland the
 /// position is <see langword="null"/>: Wayland reports none.</description></item>
 /// <item><term>Linux, GTK 4</term><description>
 /// <see cref="Width"/> and <see cref="Height"/> are the content size in logical pixels. On X11 <see cref="X"/> and
-/// <see cref="Y"/> are the top-left corner of the visible frame in logical pixels, which Runic reads through Xlib; on
+/// <see cref="Y"/> are the top-left corner of the visible frame in logical pixels, which Runic Artifex reads through Xlib; on
 /// Wayland the position is <see langword="null"/>: GTK 4 has no position API there.</description></item>
 /// </list>
 /// <para>

@@ -81,7 +81,7 @@ internal sealed class WindowsMessageBoxes(INativeWindowOwner owner, WindowsCommo
             config.cbSize = (uint)sizeof(TASKDIALOGCONFIG);
             config.hwndParent = (HWND)ownerWindow;
             config.dwFlags = TASKDIALOG_FLAGS.TDF_POSITION_RELATIVE_TO_WINDOW;
-            // A window that Runic Desktop opened right-to-left (WS_EX_LAYOUTRTL) gets a mirrored dialog.
+            // A window that Runic Artifex Desktop opened right-to-left (WS_EX_LAYOUTRTL) gets a mirrored dialog.
             if ((PInvoke.GetWindowLong(root, WINDOW_LONG_PTR_INDEX.GWL_EXSTYLE) & (int)WINDOW_EX_STYLE.WS_EX_LAYOUTRTL) != 0)
                 config.dwFlags |= TASKDIALOG_FLAGS.TDF_RTL_LAYOUT;
             config.pszWindowTitle = Text(messageBox.Title ?? WindowTitle(root), strings);
@@ -201,7 +201,7 @@ internal sealed class WindowsMessageBoxes(INativeWindowOwner owner, WindowsCommo
     }
 }
 
-// Common Controls version 6, which alone has TaskDialogIndirect. Runic's hosts declare no Common Controls dependency in
+// Common Controls version 6, which alone has TaskDialogIndirect. Runic Artifex's hosts declare no Common Controls dependency in
 // their manifests, so the provider activates a context that does around each dialog: the manifest resource that
 // shell32.dll embeds for its own dialogs (ID 124), else the shell's manifest file in the Windows directory.
 [SupportedOSPlatform("windows8.0")]

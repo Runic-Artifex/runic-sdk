@@ -351,7 +351,7 @@ public sealed class RaxWritePrivilegedActionDeclarations : Task
     (osx-*) or Linux (linux-*) copies only that operating system's RunicArtifex.Platform providers: RunicArtifex.Platform.Windows on
     Windows, RunicArtifex.Platform.MacOS on macOS, and RunicArtifex.Platform.Linux, .Linux.Portal, .Linux.DBus, .Linux.Gtk4 and
     .Linux.Polkit on Linux, with the Linux-only libraries they and RunicArtifex.Desktop.Gtk4 bring (Tmds.DBus.Protocol and the
-    GirCore GTK 4 bindings). The publish's deps.json leaves them out too. Runic selects a provider with
+    GirCore GTK 4 bindings). The publish's deps.json leaves them out too. Runic Artifex selects a provider with
     OperatingSystem.IsWindows() and the like, and calls another operating system's provider only from methods that run
     on it, so the missing assemblies are never loaded.
 
@@ -392,7 +392,7 @@ public sealed class RaxWritePrivilegedActionDeclarations : Task
   </Target>
 
   <!-- The same selection for project references (sdk#1151), which the one above does not see: an application built
-       inside the rax-sdk repository reaches the RunicArtifex.Platform providers through ProjectReference items, whose files
+       inside the sdk repository reaches the RunicArtifex.Platform providers through ProjectReference items, whose files
        (the assembly, its PDB and XML doc) are ReferenceCopyLocalPaths items. They are matched by assembly name, the
        providers' package IDs. The build output keeps them; only the publish leaves them out, below.
        ResolveAssemblyReferences runs after ResolvePackageAssets, so the selection above has run. -->

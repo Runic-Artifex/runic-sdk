@@ -139,7 +139,7 @@ internal sealed class WindowStateChecks
         if (!condition) throw new InvalidOperationException(message);
     }
 
-    // Opens Windows without a native window, as CS-WebUI does for Runic Desktop's platform services.
+    // Opens Windows without a native window, as CS-WebUI does for Runic Artifex Desktop's platform services.
     private sealed class ForeignHost(IServiceProvider services) : IRaxWindowHost
     {
         public IServiceProvider Services { get; } = services;

@@ -6,7 +6,7 @@ import {
   onWindowLocale, resolveText, subscribeText, textLocale, textVersion, windowLocale, type FieldError, type RaxInstance,
   type TextReference,
 } from "@runic-artifex/views";
-// `translationsTextRevision`: the revision of the Runic Translations text-change channel, which the Translations Vite
+// `translationsTextRevision`: the revision of the Runic Artifex Translations text-change channel, which the Translations Vite
 // plugin increments during development when it updates an edited message in place; always 0 in the production build of
 // views, which has no channel.
 import { translationsTextRevision } from "@runic-artifex/views/bindings";
@@ -68,7 +68,7 @@ export function injectWindowLocale({ injector: provided }: InjectTextOptions = {
 }
 
 /**
- * The locale that text is shown in, as `textLocaleSignal` returns it for the Runic instance of the injection context
+ * The locale that text is shown in, as `textLocaleSignal` returns it for the Runic Artifex instance of the injection context
  * (or of `injector`): the same one signal per instance. Use it in components and services, like the other `inject*`
  * functions; use `textLocaleSignal` where there is no injection context, such as the page's locale resolver in `main.ts`.
  *
@@ -86,9 +86,9 @@ const textLocales = new WeakMap<RaxInstance, Signal<string | undefined>>();
 
 /**
  * The locale that text is shown in (`textLocale`: the instance's Translations locale, which follows the window's
- * locale), as a signal. It is one signal per Runic instance and needs no injection context, so the page's locale
+ * locale), as a signal. It is one signal per Runic Artifex instance and needs no injection context, so the page's locale
  * resolver can read it: a template that calls `m.*()` reads the signal through the resolver and renders again on a
- * language switch. During development it also notifies, with the same locale, when the Runic Translations Vite plugin
+ * language switch. During development it also notifies, with the same locale, when the Translations Vite plugin
  * (0.12.0 or later) updates an edited message in place, so OnPush templates show the new text. `undefined` while the
  * instance has no Translations runtime and the application sets no window locale. The instance is `instance`, else
  * that of the injection context, else the page instance.

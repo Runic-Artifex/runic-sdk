@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace RunicArtifex.Application.Tool;
 
-/// <summary>The Runic Views host a project references.</summary>
+/// <summary>The Runic Artifex Views host a project references.</summary>
 internal enum RaxViewsHost
 {
     Unknown,
@@ -39,7 +39,7 @@ internal sealed record DoctorProjectConfiguration(
     private readonly IReadOnlyList<RaxViewsHost>? _hosts;
 
     /// <summary>
-    /// Every Views host adapter the project references, in the order CS-WebUI, Runic Desktop, WPF. Doctor checks each
+    /// Every Views host adapter the project references, in the order CS-WebUI, Runic Artifex Desktop, WPF. Doctor checks each
     /// one. Defaults to <see cref="Host"/> alone.
     /// </summary>
     internal IReadOnlyList<RaxViewsHost> Hosts
