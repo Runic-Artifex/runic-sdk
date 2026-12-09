@@ -296,7 +296,7 @@ public sealed class InteractionProtocolTests
             var hello = new JsonObject
             {
                 ["kind"] = "hello",
-                ["protocol"] = 4,
+                ["protocol"] = 5,
                 ["session"] = $"s-{connection}",
                 ["client"] = new JsonObject { ["name"] = "t", ["version"] = "1" },
             };

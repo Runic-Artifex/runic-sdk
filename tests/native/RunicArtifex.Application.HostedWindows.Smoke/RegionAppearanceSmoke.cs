@@ -298,7 +298,7 @@ internal static class RegionAppearanceSmoke
           if (!reply.ok) throw new Error(`${message.kind}: ${JSON.stringify(reply)}`);
           return reply;
         };
-        const hello = features => request({ kind: "hello", protocol: 4, client: { name: "rax-region-appearance-smoke", version: "1.0.0" }, features });
+        const hello = features => request({ kind: "hello", protocol: 5, client: { name: "rax-region-appearance-smoke", version: "1.0.0" }, features });
         const whenConnected = start => {
           let started = false;
           const once = connected => { if (connected && !started) { started = true; start().catch(error => console.error("Runic smoke", error)); } };

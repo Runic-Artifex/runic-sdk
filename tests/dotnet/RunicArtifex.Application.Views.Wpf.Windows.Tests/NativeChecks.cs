@@ -963,7 +963,7 @@ internal sealed partial class NativeChecks
                             input: `${state.value}:${state.text}:${evaluation}:${document.title}` }).catch(() => {});
                         });
                         webui.connected
-                          .then(() => request({ kind: 'hello', protocol: 4, session: 'csp', client: { name: 'csp', version: '0' } }))
+                          .then(() => request({ kind: 'hello', protocol: 5, session: 'csp', client: { name: 'csp', version: '0' } }))
                           .then(() => request({ kind: 'open', route: 'csp', presentation: 'csp' }))
                           .then(() => request({ kind: 'command', route: 'csp', member: 'publish' }))
                           .catch(() => {});

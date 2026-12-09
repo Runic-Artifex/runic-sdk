@@ -457,7 +457,7 @@ public sealed class ViewRequestRoutingTests
             Request(new JsonObject
             {
                 ["kind"] = "hello",
-                ["protocol"] = 4,
+                ["protocol"] = 5,
                 ["session"] = $"s-{connection}",
                 ["client"] = new JsonObject { ["name"] = "t", ["version"] = "1" },
                 ["features"] = features ? new JsonArray("view-requests/1") : new JsonArray(),
