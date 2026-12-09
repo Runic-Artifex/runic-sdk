@@ -126,7 +126,7 @@ test("a RID-specific publish leaves other operating systems' platform packages o
     writeFileSync(join(directory, "app", "Program.cs"), `using System.Runtime.CompilerServices;
 Console.WriteLine(Declarations.All);
 // As the GTK 4 template's Program.cs calls DesktopHostOptions.WithGtk4 on every operating system.
-Console.WriteLine(global::Rax_Desktop_Gtk4.Name);
+Console.WriteLine(global::RunicArtifex_Desktop_Gtk4.Name);
 ${ids.map(id => `if (${probe[packages[id]]}) Console.WriteLine(Probes.${type(id)}());`).join("\n")}
 // As the generated PrivilegedActions class: static fields of every provider's types, initialized on first use.
 static class Declarations
@@ -218,7 +218,7 @@ test("a RID-specific publish leaves other operating systems' platform projects o
     const ids = Object.keys(projects).filter(id => projects[id] !== "any");
     writeFileSync(join(directory, "app", "Program.cs"), `using System.Runtime.CompilerServices;
 Console.WriteLine(Shared_Library.Name);
-Console.WriteLine(Rax_Desktop_Gtk4.Name);
+Console.WriteLine(RunicArtifex_Desktop_Gtk4.Name);
 ${ids.map(id => `if (${probe[projects[id]]}) Console.WriteLine(Probes.${type(id)}());`).join("\n")}
 static class Probes
 {
