@@ -149,7 +149,7 @@ sealed class DesktopWireClient : IDisposable
         }
     }
 
-    // Sends one Views protocol 4 request on the __raxViews capability, as rax-desktop-views.js does.
+    // Sends one Views protocol 5 request on the __raxViews capability, as rax-desktop-views.js does.
     public Task<string> RequestAsync(string request, CancellationToken cancellationToken) =>
         CallAsync("__raxViews", cancellationToken, request);
 
@@ -158,7 +158,7 @@ sealed class DesktopWireClient : IDisposable
     {
         var featureList = features.Length == 0 ? "" : $",\"features\":[{string.Join(",", features.Select(static feature => $"\"{feature}\""))}]";
         var reply = await RequestAsync(
-            $"{{\"kind\":\"hello\",\"protocol\":4,\"session\":\"{Guid.NewGuid()}\",\"client\":{{\"name\":\"desktop-wire-client\",\"version\":\"0\"}}{featureList}}}",
+            $"{{\"kind\":\"hello\",\"protocol\":5,\"session\":\"{Guid.NewGuid()}\",\"client\":{{\"name\":\"desktop-wire-client\",\"version\":\"0\"}}{featureList}}}",
             cancellationToken);
         if (!reply.StartsWith("{\"ok\":true", StringComparison.Ordinal))
             throw new InvalidOperationException($"The hello was answered {reply}.");

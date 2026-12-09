@@ -29,7 +29,7 @@ public sealed record RaxBridgeMessage(string Json, string? ConnectionKey)
 /// </summary>
 /// <remarks>
 /// <para>
-/// <see cref="Request"/> and <see cref="RequestAsync"/> send one Views protocol 4 request as JSON on a connection and
+/// <see cref="Request"/> and <see cref="RequestAsync"/> send one Views protocol 5 request as JSON on a connection and
 /// return the reply. A connection opens with its first request and stays open until <see cref="CloseConnection"/>;
 /// like a page, it sends <c>hello</c> first. <see cref="Messages"/> lists the pushes the window sent, broadcasts and
 /// pushes to one connection alike, in order.
@@ -316,7 +316,7 @@ public sealed class InMemoryBridgeTransport : IBridgeConnectionTransport, IDispo
             {
                 writer.WriteStartObject();
                 writer.WriteString("kind", "hello");
-                writer.WriteNumber("protocol", 4);
+                writer.WriteNumber("protocol", global::RunicArtifex.Application.Views.Generated.BridgeProtocol.Version);
                 writer.WriteString("session", $"{connectionKey}-session{session}");
                 writer.WriteStartObject("client");
                 writer.WriteString("name", "RunicArtifex.Application.Testing");

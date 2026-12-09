@@ -473,7 +473,7 @@ internal sealed partial class DomainFailureTests
     }
 
     // The fixtures predate protocol 4: a status there carries the operation's contract and request id, which a
-    // protocol-4 status leaves to the message around it, and no revision.
+    // protocol-5 status leaves to the message around it, and no revision.
     private static JsonObject Protocol3Status(JsonObject status, string requestId)
     {
         status.Remove("revision");
@@ -494,7 +494,7 @@ internal sealed partial class DomainFailureTests
     private static BridgeOperationRequest Request(string requestId) =>
         BridgeOperationRequest.Create("Tests.Editor:fixture:editor", "Save", requestId, "digest");
 
-    // The status object of protocol 4, as a status reply or operation push writes it.
+    // The status object of protocol 5, as a status reply or operation push writes it.
     private static JsonNode TerminalJson(BridgeOperationStatus status) =>
         JsonNode.Parse(BridgeMessages.Write(writer => BridgeOperationRouter.WriteStatus(writer, status)))!;
 

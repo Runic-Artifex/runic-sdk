@@ -578,7 +578,7 @@ The same Window and `async host => ...` body run on CS-WebUI with
 - `DesktopBridgeTransport` connects a `DesktopSurface` to a
   `WindowContentSession` directly, for applications that compose a surface
   themselves. It is an `IBridgeConnectionTransport`: `Serve` delivers the
-  Views protocol 4 requests that the page sends on the one capability
+  Views protocol 5 requests that the page sends on the one capability
   `__raxViews`, `BroadcastAsync` pushes to every page of the surface and
   `SendAsync` to one connection, both as raw data to `__raxViewsPush`. A
   connection is one authenticated WebSocket; its Desktop connection id is

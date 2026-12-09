@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "state-changes.two-sets-of-one-field-recover.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "state-changes",
   "roles": ["client"],
   "description": "A frame with two set changes of one field breaks the ordering rules: the client keeps its state and recovers.",
@@ -21,7 +21,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -31,7 +31,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
       },

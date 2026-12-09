@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "handshake.client-refuses-another-protocol.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "handshake",
   "roles": ["client"],
   "description": "A producer that answers with another protocol is refused: the open rejects with failed, one protocol diagnostic is reported, and no open is sent.",
@@ -18,7 +18,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string"},"version":{"$any":"string"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -28,9 +28,9 @@
     {
       "receive": {
         "ok": false,
-        "protocol": 5,
+        "protocol": 6,
         "implementation": {"name":"conformance-producer","version":"5.0.0"},
-        "error": {"kind":"failed","reason":"protocol-mismatch","message":"This producer implements protocol 5."}
+        "error": {"kind":"failed","reason":"protocol-mismatch","message":"This producer implements protocol 6."}
       },
       "replyTo": "hello-c1"
     },

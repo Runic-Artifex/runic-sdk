@@ -2,7 +2,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Testing.Tests.Conformance;
 
-// The producer scenarios of the Views protocol 4 conformance corpus (specs/application/conformance/scenarios), one
+// The producer scenarios of the Views protocol 5 conformance corpus (specs/application/conformance/scenarios), one
 // case per scenario whose roles include producer, run against ConformanceViews.Producer.
 public sealed class ProducerScenarioTests
 {

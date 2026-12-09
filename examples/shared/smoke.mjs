@@ -363,7 +363,7 @@ function droppedQuery(requested, opened) {
 }
 
 /**
- * Views protocol 4 probes that a smoke runs in a page beside the page's own runtime
+ * Views protocol 5 probes that a smoke runs in a page beside the page's own runtime
  * (specs/application/README.md, "Host bridge" and "Shared globals"). `request` sends one request on the page's
  * `__raxBridge` connection and resolves with the parsed reply. The page's runtime sends the connection's
  * `hello`, so probe only after a View rendered; until then a request answers `no-hello`.

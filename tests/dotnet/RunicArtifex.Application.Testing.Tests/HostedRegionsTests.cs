@@ -11,7 +11,7 @@ namespace RunicArtifex.Application.Testing.Tests;
 // bookkeeping of the regions its pages declare (BridgeHostedRegions).
 public sealed class HostedRegionsTests
 {
-    private const string Hello = """{"kind":"hello","protocol":4,"session":"SESSION","client":{"name":"test-client","version":"1.0.0"},"features":["hosted-regions/1"]}""";
+    private const string Hello = """{"kind":"hello","protocol":5,"session":"SESSION","client":{"name":"test-client","version":"1.0.0"},"features":["hosted-regions/1"]}""";
     private const string State = """{"kind":"hosted-region-state","name":"check","width":800,"height":520.5,"scale":1.5,"x":0,"y":-96,"visible":true,"focused":true,"focusSource":"tab"}""";
 
     [Test]

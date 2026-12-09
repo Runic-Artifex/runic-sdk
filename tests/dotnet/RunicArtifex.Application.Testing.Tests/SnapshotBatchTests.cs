@@ -30,7 +30,7 @@ internal sealed class SnapshotBatchTests
 
         await counter.SettleAsync(1);
         Require(counter.Count == 1, "One hundred changes should capture exactly one snapshot.");
-        // Protocol 4 counts revisions per publication unit, not per notification: the batch is one frame.
+        // Protocol 5 counts revisions per publication unit, not per notification: the batch is one frame.
         var frames = Frames(transport, "bulk");
         Require(frames.Count == 1 && frames[0].BaseRevision == revision && frames[0].Revision > revision && frames[0].Value == 100,
             $"The batch was not one frame with its final value: {string.Join(", ", frames)}.");

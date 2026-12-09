@@ -1,5 +1,5 @@
 // Runs the operations and interactions of generated clients against the real generated bridges of
-// GeneratedClientHarness.cs over Views protocol 4: typed operation results, Toolkit operation inputs, declared operation
+// GeneratedClientHarness.cs over Views protocol 5: typed operation results, Toolkit operation inputs, declared operation
 // failures, and an interaction answered by a handler passed to connect.
 import { runToolkitGeneratedOperations } from "./ToolkitGeneratedClientHarness.ts";
 import { runFailureGeneratedOperations } from "./FailureGeneratedClientHarness.ts";

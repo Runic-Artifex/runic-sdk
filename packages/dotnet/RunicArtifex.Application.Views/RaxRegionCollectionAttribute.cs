@@ -2,7 +2,7 @@ namespace RunicArtifex.Application.Views;
 
 /// <summary>
 /// Presents a get-only <see cref="RunicArtifex.Navigation.NavigationSelection"/> property as a region collection
-/// (Views protocol 4, feature <c>region-collections/1</c>): every region of the selection, in order, with a stable key
+/// (Views protocol 5, feature <c>region-collections/1</c>): every region of the selection, in order, with a stable key
 /// and its current content, and the selected index. The web view selects and closes regions by key; regions are added
 /// by the ViewModel, with <see cref="RunicArtifex.Navigation.NavigationSelection.Add"/>.
 /// </summary>

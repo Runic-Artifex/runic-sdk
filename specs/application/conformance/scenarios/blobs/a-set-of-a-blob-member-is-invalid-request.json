@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "blobs.a-set-of-a-blob-member-is-invalid-request.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "blobs",
   "roles": ["producer"],
   "requires": ["blobs/1"],
@@ -18,8 +18,8 @@
   "arrange": {"model":{}},
   "steps": [
     {"connect":"c1"},
-    {"send":{"kind":"hello","protocol":4,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["blobs/1"]}},"id":"hello-c1"},
-    {"receive":{"ok":true,"protocol":4,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["blobs/1"]},"blobs":{"upload":{"$any":"string","default":"http://conformance.test/_rax/upload"},"token":{"$any":"string","default":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"maximumBytes":268435456}},"replyTo":"hello-c1"},
+    {"send":{"kind":"hello","protocol":5,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["blobs/1"]}},"id":"hello-c1"},
+    {"receive":{"ok":true,"protocol":5,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["blobs/1"]},"blobs":{"upload":{"$any":"string","default":"http://conformance.test/_rax/upload"},"token":{"$any":"string","default":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"maximumBytes":268435456}},"replyTo":"hello-c1"},
     {"send":{"kind":"open","route":"files","presentation":{"$id":"presentation"}},"id":"open-files"},
     {"receive":{"ok":true,"revision":0,"state":{"avatar":null,"lastUpload":null,"attachments":[]},"presentation":"ok"},"replyTo":"open-files"},
     {"send":{"kind":"set","route":"files","member":"avatar","edit":1,"value":{"url":"http://conformance.test/_rax/blobs/x","type":"text/plain","size":1,"name":"a.txt"}},"id":"set-avatar"},

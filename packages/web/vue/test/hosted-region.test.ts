@@ -35,7 +35,7 @@ const requests: Record<string, unknown>[] = [];
     const message = JSON.parse(text) as Record<string, unknown>;
     requests.push(message);
     return message["kind"] === "hello"
-      ? JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test-producer", version: "1.0.0" }, features: ["hosted-regions/1", "hosted-region-loading/1"] })
+      ? JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test-producer", version: "1.0.0" }, features: ["hosted-regions/1", "hosted-region-loading/1"] })
       : '{"ok":true}';
   },
   onMessage(listener: (message: string) => void) { listeners.add(listener); return () => listeners.delete(listener); },

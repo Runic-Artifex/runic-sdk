@@ -271,7 +271,7 @@ internal sealed class LeaveGuardRoutingTests
             writer.WriteString("route", route);
             writer.WriteString("presentation", presentation);
             writer.WriteString("requestId", request.GetProperty("requestId").GetString());
-            writer.WriteNumber("ownerEpoch", request.GetProperty("ownerEpoch").GetInt64());
+            writer.WriteNumber("ownerSequence", request.GetProperty("ownerSequence").GetInt64());
             writer.WriteString("name", name);
             writer.WriteString("contract", contract);
             writer.WriteString("outcome", "answered");

@@ -30,7 +30,7 @@ export const ROOT = resolve(import.meta.dir, "../..");
 
 // The corpus modules: one per corpus format the driver runs. A corpus's directory holds its cases.json and status/.
 export const corpora: Record<string, CorpusModule> = {
-  "views/4": {
+  "views/5": {
     root: "specs/application/conformance",
     load: loadViewsCorpus,
     run: (adapter, c, { supports, roles, timing }) => (c.kind === "vector" ? runVector(adapter, c.body, roles, c.roles, supports) : runScenario(adapter, c.body, supports, timing, roles)),

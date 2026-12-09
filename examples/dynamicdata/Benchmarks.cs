@@ -125,7 +125,7 @@ internal static class Benchmarks
             if (!_greeted)
             {
                 _greeted = true;
-                await SendAsync("{\"kind\":\"hello\",\"protocol\":4,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}}");
+                await SendAsync("{\"kind\":\"hello\",\"protocol\":5,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}}");
             }
             return await SendAsync(json);
         }

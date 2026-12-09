@@ -180,7 +180,7 @@ internal static class ViewLifetimeCheck
             throw new InvalidOperationException($"{typeof(TView).Name}: expected {expected} active views, got {actual}.");
     }
 
-    // The window's transport, without a page: the check sends Views protocol 4 requests on one connection, as a page
+    // The window's transport, without a page: the check sends Views protocol 5 requests on one connection, as a page
     // does, and remembers every route it reached.
     private sealed class ProbeTransport : IBridgeTransport, IDisposable
     {
@@ -214,7 +214,7 @@ internal static class ViewLifetimeCheck
             if (!_greeted)
             {
                 _greeted = true;
-                _ = Send("{\"kind\":\"hello\",\"protocol\":4,\"session\":\"view-lifetime\",\"client\":{\"name\":\"view-lifetime\",\"version\":\"1.0.0\"}}");
+                _ = Send("{\"kind\":\"hello\",\"protocol\":5,\"session\":\"view-lifetime\",\"client\":{\"name\":\"view-lifetime\",\"version\":\"1.0.0\"}}");
             }
             using (var request = System.Text.Json.JsonDocument.Parse(json))
                 if (request.RootElement.TryGetProperty("route", out var route)) _routes.Add(route.GetString()!);

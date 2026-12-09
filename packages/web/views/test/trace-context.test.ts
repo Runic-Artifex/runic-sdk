@@ -46,7 +46,7 @@ function installBridge(features: readonly string[], handler?: { name: string; du
       requests.push(message);
       const kind = message["kind"];
       const timed = message["timing"] === true && handler !== undefined ? { handler } : {};
-      if (kind === "hello") return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features });
+      if (kind === "hello") return JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features });
       if (kind === "open") return JSON.stringify({ ok: true, presentation: "ok", revision: 1, state: { title: "a" } });
       if (kind === "can") return JSON.stringify({ ok: true, value: true, ...timed });
       return JSON.stringify({ ok: true, revision: 1, ...timed });

@@ -73,7 +73,7 @@ internal sealed class WireKeyTests
         Require(unresolved.ErrorReason == "unresolved-key", $"An unresolved asynchronous key was not rejected: {unresolved}");
         Require(await host.Root.CanExecuteAsync(vm => vm.ArchiveCommand, "\"3\"") && !await host.Root.CanExecuteAsync(vm => vm.ArchiveCommand, "\"77\""),
             "can… of an asynchronous resolver did not follow the resolution.");
-        // Protocol 4: the synchronous can request waits for an asynchronous resolver (it no longer refuses it); a resolver
+        // Protocol 5: the synchronous can request waits for an asynchronous resolver (it no longer refuses it); a resolver
         // that waits on the fake clock needs CanExecuteAsync.
         Require(host.Root.CanExecute(vm => vm.ArchiveCommand, "\"3\"") && !host.Root.CanExecute(vm => vm.ArchiveCommand, "\"77\""),
             "The synchronous can… of an asynchronous resolver did not follow the resolution.");

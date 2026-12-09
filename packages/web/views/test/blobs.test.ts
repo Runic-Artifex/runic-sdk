@@ -69,7 +69,7 @@ test("without a host upload, upload POSTs the file with the connection's token a
     request: async text => {
       const message = JSON.parse(text) as { kind: string };
       if (message.kind !== "hello") return JSON.stringify({ ok: true, revision: 0 });
-      return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test-host", version: "1" }, features: ["blobs/1"],
+      return JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test-host", version: "1" }, features: ["blobs/1"],
         blobs: { upload: "http://127.0.0.1:9/_rax/upload", token: "connection-token", maximumBytes: 1000 } });
     },
     onMessage: () => () => {},

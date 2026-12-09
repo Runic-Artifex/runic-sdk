@@ -44,7 +44,7 @@ public sealed class AotProofViewModel : ReactiveObject
 
 public sealed partial class AotProofWindow : RaxWindow<AotProofViewModel>;
 
-// The window's transport without a page: the proof sends Views protocol 4 requests to the window's request handler
+// The window's transport without a page: the proof sends Views protocol 5 requests to the window's request handler
 // on one connection, as a page does.
 internal sealed class AotTransport : IBridgeTransport
 {

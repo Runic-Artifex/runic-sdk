@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "edits.overlay-with-a-later-frame-first.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "edits",
   "roles": ["producer","client"],
   "description": "The frame of a later edit can arrive before the reply to an earlier one (Reply order). The client keeps showing the latest edit value, here before the setter trims it, until the route reaches that edit's own reply revision; the reply to the earlier edit resolves its call without ending the overlay.",
@@ -24,7 +24,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -34,7 +34,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
       },

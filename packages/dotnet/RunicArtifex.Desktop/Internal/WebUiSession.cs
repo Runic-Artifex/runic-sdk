@@ -288,7 +288,7 @@ internal sealed class WebUiSession : IAsyncDisposable
     public Task RunJavaScriptAsync(string script, CancellationToken cancellationToken)
         => SendTextCommandAsync(0, WebUiProtocol.JavaScriptQuick, script, cancellationToken);
 
-    // A Views message (Views protocol 4) to WebUiBridge's reserved raw-data function: the message's UTF-8 JSON, which
+    // A Views message (Views protocol 5) to WebUiBridge's reserved raw-data function: the message's UTF-8 JSON, which
     // has no raw NUL. The page's bridge hands its text to the Views listeners (rax-desktop-views.js), without
     // evaluating script. The packet is built before this returns. False when the session is not authenticated.
     public Task<bool> PushViewsMessageAsync(ReadOnlySpan<byte> message, CancellationToken cancellationToken)

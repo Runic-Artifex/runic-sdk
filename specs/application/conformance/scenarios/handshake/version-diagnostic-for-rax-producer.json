@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "handshake.version-diagnostic-for-rax-producer.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "handshake",
   "roles": ["client"],
   "description": "A RunicArtifex.Application.Views producer of another version is reported once with the version diagnostic, and the client keeps working.",
@@ -20,7 +20,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string"},"version":{"$any":"string"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -28,7 +28,7 @@
       "id": "hello-c1"
     },
     {
-      "receive": {"ok":true,"protocol":4,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.0.0-conformance"}},
+      "receive": {"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.0.0-conformance"}},
       "replyTo": "hello-c1"
     },
     {"call":{"id":"open-notes","op":"open","route":"notes"}},

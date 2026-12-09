@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "interactions.confirm-answered.v2",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "interactions",
   "roles": ["producer","client"],
   "description": "A command asks the presentation's confirm handler; the answer is accepted once and a repeat of it is already-completed. The reply to the answer, a request admitted after the command, is not ordered with the frame or the command's reply (reply order).",
@@ -18,7 +18,7 @@
     "confirm-clear": {"kind":"call"},
     "command-request": {"kind":"request"},
     "interactionRequest": {"kind":"provided"},
-    "ownerEpoch": {"kind":"provided"},
+    "ownerSequence": {"kind":"provided"},
     "answer": {"kind":"request"},
     "repeat": {"kind":"request"}
   },
@@ -28,7 +28,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -38,7 +38,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
       },
@@ -104,7 +104,7 @@
         "route": "notes",
         "presentation": {"$id":"presentation"},
         "requestId": {"$id":"interactionRequest"},
-        "ownerEpoch": {"$id":"ownerEpoch"},
+        "ownerSequence": {"$id":"ownerSequence"},
         "name": "confirm",
         "contract": {"$id":"confirmContract"},
         "expiresAt": {"$any":"string","default":"2026-10-28T12:02:00Z"},
@@ -117,7 +117,7 @@
         "route": "notes",
         "presentation": {"$id":"presentation"},
         "requestId": {"$id":"interactionRequest"},
-        "ownerEpoch": {"$id":"ownerEpoch"},
+        "ownerSequence": {"$id":"ownerSequence"},
         "name": "confirm",
         "contract": {"$id":"confirmContract"},
         "outcome": "answered",
@@ -150,7 +150,7 @@
         "route": "notes",
         "presentation": {"$id":"presentation"},
         "requestId": {"$id":"interactionRequest"},
-        "ownerEpoch": {"$id":"ownerEpoch"},
+        "ownerSequence": {"$id":"ownerSequence"},
         "name": "confirm",
         "contract": {"$id":"confirmContract"},
         "outcome": "answered",

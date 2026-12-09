@@ -46,7 +46,7 @@ public sealed class ReleasedViewReplyTests
         using (var fixture = new Fixture())
         {
             var reply = Read(fixture.Transport.Set(fixture.Route, "value", "-1", connectionKey: Fixture.Connection, clientKey: Fixture.Client));
-            // Protocol 4: a rejected reply carries no revision, so it has no released flag in its place either.
+            // Protocol 5: a rejected reply carries no revision, so it has no released flag in its place either.
             Require(!reply.Ok && reply.ErrorKind == "rejected" && reply.Reason == "invalid-input" && !reply.HasRevision,
                 $"A rejected call on a released page replied {reply.Json}.");
         }
@@ -69,7 +69,7 @@ public sealed class ReleasedViewReplyTests
         var reply = Read(fixture.Transport.Write(fixture.Route, "count", "leave", expectedVersion: 0, expectedValueJson: "0", valueJson: "3",
             connectionKey: Fixture.Connection));
         Require(fixture.Page.Ran && fixture.Page.Count == 3, "The checked write did not run.");
-        // Protocol 4: a write that ran and succeeded stays ok, as every call released by itself does.
+        // Protocol 5: a write that ran and succeeded stays ok, as every call released by itself does.
         Require(reply.Ok && reply.ErrorKind is null && !reply.HasRevision && reply.Released
             && !reply.Json.Contains("\"receipt\"", StringComparison.Ordinal),
             $"A checked write that released its own page replied {reply.Json}.");
@@ -83,7 +83,7 @@ public sealed class ReleasedViewReplyTests
         fixture.Page.LeaveOnSnapshot = true;
         var reply = Read(fixture.Transport.Snapshot(fixture.Route, Fixture.Connection));
         Require(fixture.Page.Ran, "The snapshot writer did not release the page.");
-        // Protocol 4: replies name no protocol; the hello does.
+        // Protocol 5: replies name no protocol; the hello does.
         Require(!reply.Ok && reply.ErrorKind == "released" && !reply.HasState && !reply.HasRevision && !reply.Released,
             $"A snapshot read of a released page replied {reply.Json}.");
     }

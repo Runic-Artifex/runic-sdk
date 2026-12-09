@@ -155,7 +155,7 @@ public sealed class ViewRequestRoutingTests
         Require(window.Rejection(RequestWindow.RegisterJson("p-1", 0, ["focus"]), "connection-1") == "invalid-request",
             "Generation 0 was accepted.");
         var hello = JsonNode.Parse(window.Transport.Request(
-            """{"kind":"hello","protocol":4,"session":"s-features","client":{"name":"t","version":"1"},"features":["view-requests/1"]}""",
+            """{"kind":"hello","protocol":5,"session":"s-features","client":{"name":"t","version":"1"},"features":["view-requests/1"]}""",
             "connection-features", "client-features"))!;
         Require(hello["features"]!.AsArray().Any(feature => feature!.GetValue<string>() == "view-requests/1"),
             "The producer does not list view-requests/1.");
@@ -560,7 +560,7 @@ public sealed class ViewRequestRoutingTests
                 ["route"] = push["route"]!.GetValue<string>(),
                 ["presentation"] = push["presentation"]!.GetValue<string>(),
                 ["requestId"] = push["requestId"]!.GetValue<string>(),
-                ["ownerEpoch"] = push["ownerEpoch"]!.GetValue<long>(),
+                ["ownerSequence"] = push["ownerSequence"]!.GetValue<long>(),
                 ["name"] = push["name"]!.GetValue<string>(),
                 ["contract"] = push["contract"]!.GetValue<string>(),
                 ["outcome"] = "answered",

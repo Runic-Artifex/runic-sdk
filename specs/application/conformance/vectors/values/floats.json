@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "values.floats",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "values",
   "description": "float64 and float32.",
   "cases": [

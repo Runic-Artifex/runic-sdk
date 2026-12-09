@@ -60,7 +60,7 @@ class ClientRun {
     const ids: Record<string, Id> = scenario.ids ?? {};
     // A provided id that the driver, as the producer, writes before the client sent it: the corpus gives it no value,
     // so the driver writes one of its own (PROTOCOL.md, "Client scenarios").
-    this.messages = new Messages(ids, async (name) => (ids[name]?.kind === "wire" ? ids[name]!.value : /epoch/i.test(name) ? 1 : `provided:${name}`), true);
+    this.messages = new Messages(ids, async (name) => (ids[name]?.kind === "wire" ? ids[name]!.value : name === "ownerSequence" ? 1 : `provided:${name}`), true);
   }
 
   async step(step: any) {

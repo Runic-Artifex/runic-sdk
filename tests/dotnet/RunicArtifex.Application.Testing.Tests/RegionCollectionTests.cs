@@ -110,14 +110,14 @@ internal sealed class RegionCollectionTests
         await using var window = await DocumentsWindow.CreateAsync();
         var transport = window.Host.Transport;
         var hello = await transport.RequestAsync(
-            """{"kind":"hello","protocol":4,"session":"plain","client":{"name":"test","version":"1"}}""", "plain");
+            """{"kind":"hello","protocol":5,"session":"plain","client":{"name":"test","version":"1"}}""", "plain");
         Require(hello.Contains("\"region-collections/1\"", StringComparison.Ordinal), $"The hello reply does not list the feature: {hello}");
         var reply = await transport.RequestAsync(
             """{"kind":"region","route":"navDocuments","member":"documents","action":"select","key":"1"}""", "plain");
         Require(reply.Contains("invalid-request", StringComparison.Ordinal), $"A region request without the feature gave {reply}.");
 
         await transport.RequestAsync(
-            """{"kind":"hello","protocol":4,"session":"featured","client":{"name":"test","version":"1"},"features":["region-collections/1"]}""", "featured");
+            """{"kind":"hello","protocol":5,"session":"featured","client":{"name":"test","version":"1"},"features":["region-collections/1"]}""", "featured");
         var badAction = await transport.RequestAsync(
             """{"kind":"region","route":"navDocuments","member":"documents","action":"open","key":"1"}""", "featured");
         var badMember = await transport.RequestAsync(
@@ -312,7 +312,7 @@ internal sealed class RegionCollectionTests
     private static async Task<string> RawRegionAsync(InMemoryBridgeTransport transport, string connection, string action, string key)
     {
         await transport.RequestAsync(
-            $$"""{"kind":"hello","protocol":4,"session":"{{connection}}","client":{"name":"test","version":"1"},"features":["region-collections/1"]}""", connection);
+            $$"""{"kind":"hello","protocol":5,"session":"{{connection}}","client":{"name":"test","version":"1"},"features":["region-collections/1"]}""", connection);
         return await transport.RequestAsync(
             $$"""{"kind":"region","route":"navDocuments","member":"documents","action":"{{action}}","key":"{{key}}"}""", connection);
     }

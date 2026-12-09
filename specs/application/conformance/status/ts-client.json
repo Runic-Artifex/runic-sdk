@@ -1,6 +1,6 @@
 {
   "format": "rax.conformance-status/1",
-  "corpus": {"id":"views/4"},
+  "corpus": {"id":"views/5"},
   "implementation": {"id":"ts-client","roles":["client"],"maturity":"stable"},
   "cases": {
     "canonical.jcs-testdata.arrays": {"status":"excluded","reason":"role:producer (the client does not canonicalize)"},

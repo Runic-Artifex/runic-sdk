@@ -7,7 +7,7 @@ namespace RunicArtifex.Application.Testing.Tests;
 // Runs the shared collection delta fixtures through RaxStateTracker: it must reach
 // the fixture state from the producer's frames, reject a frame after a lost one, and
 // reject frames the generated client rejects. The fixtures (specs/application/fixtures/collection-deltas) are
-// protocol 3; their frames are translated to the protocol-4 pushes state, frame and failure. The producer side of
+// protocol 3; their frames are translated to the protocol-5 pushes state, frame and failure. The producer side of
 // the same cases is in the conformance corpus (specs/application/conformance/scenarios/state-changes).
 internal sealed class TrackerConformanceTests
 {
@@ -95,7 +95,7 @@ internal sealed class TrackerConformanceTests
     private static void Push(RaxWindowTestHost<CollectionDeltaViewModel> host, JsonObject push) =>
         host.Transport.BroadcastAsync(System.Text.Encoding.UTF8.GetBytes(push.ToJsonString())).AsTask().GetAwaiter().GetResult();
 
-    // A protocol-3 fixture frame as the protocol-4 push: a delta is a frame, a failure notice a failure, and anything
+    // A protocol-3 fixture frame as the protocol-5 push: a delta is a frame, a failure notice a failure, and anything
     // else a full state.
     private static JsonObject Translate(JsonObject frame)
     {

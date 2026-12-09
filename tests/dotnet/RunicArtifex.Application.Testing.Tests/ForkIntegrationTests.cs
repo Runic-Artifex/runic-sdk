@@ -12,7 +12,7 @@ namespace RunicArtifex.Application.Testing.Tests;
 // DynamicData and ReactiveUI.Validation integration of the producer (PLAN-0.14 V1).
 internal sealed class ForkIntegrationTests
 {
-    // Protocol 4: a ViewModel with validation publishes its keyed collection and append-only text as frames, and each
+    // Protocol 5: a ViewModel with validation publishes its keyed collection and append-only text as frames, and each
     // frame carries the validation the change causes. Applying every frame gives the snapshot.
     [Test]
     public async Task ValidationAndCollectionChangesShareOneFrameAsync()

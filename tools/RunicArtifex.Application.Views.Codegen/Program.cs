@@ -1350,7 +1350,7 @@ static bool EmitView(ViewPlan view, string csharpPath)
     foreach (var (property, key) in incrementalCollections)
     {
         using var developmentOnly = table.DevelopmentOnly(DevelopmentOnly(property));
-        // Protocol 4: a frame is one publication unit with the collection's indexed changes and every member that
+        // Protocol 5: a frame is one publication unit with the collection's indexed changes and every member that
         // changed with them, validation included, so a ViewModel with validation publishes frames too.
         var id = propertyIds[property];
         var itemType = BridgeTypeGraph.CSharpType(valueProperties[property].Root.Element!.NonNullableType);

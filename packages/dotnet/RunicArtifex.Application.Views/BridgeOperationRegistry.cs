@@ -352,7 +352,7 @@ internal sealed class BridgeOperationRegistry : IDisposable
         entry.Stream?.Complete();
         result.OperationStream?.Complete();
 
-        // The revision of the route's first state that includes the operation's effects (protocol 4, "Status"): the
+        // The revision of the route's first state that includes the operation's effects (protocol 5, "Status"): the
         // route reads it in a turn after the work ended. Without one (the route was released), the terminal status
         // keeps the last revision the route had.
         long? revision = null;

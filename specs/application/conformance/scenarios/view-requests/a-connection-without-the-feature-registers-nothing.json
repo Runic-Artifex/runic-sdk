@@ -3,7 +3,7 @@
   "id": "view-requests.a-connection-without-the-feature-registers-nothing.v1",
   "contract": {
     "id": "rax.views",
-    "version": 4
+    "version": 5
   },
   "set": "view-requests",
   "roles": [
@@ -49,7 +49,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {
           "$id": "session"
         },
@@ -75,7 +75,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {
           "name": {
             "$any": "string",

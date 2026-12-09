@@ -1,25 +1,25 @@
 {
   "format": "rax.views.vector/1",
   "id": "messages.requests",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "messages",
   "description": "Requests as a producer reads them. Only the envelope is checked: routes and members are checked by the scenarios.",
   "roles": ["producer"],
-  "hello": {"kind":"hello","protocol":4,"session":"s-vector","client":{"name":"conformance-client","version":"1.0.0"},"features":["text-splice/1","presentation-epoch/1","presented/1","view-requests/1","region-collections/1","client-errors/1","navigation-path/1"]},
+  "hello": {"kind":"hello","protocol":5,"session":"s-vector","client":{"name":"conformance-client","version":"1.0.0"},"features":["text-splice/1","presentation-epoch/1","presented/1","view-requests/1","region-collections/1","client-errors/1","navigation-path/1"]},
   "cases": [
     {
       "id": "messages.requests.hello",
       "operation": "read-request",
       "input": {
         "encoding": "json",
-        "value": {"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"}}
+        "value": {"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"}}
       },
       "expect": {"result":"valid"}
     },
     {
       "id": "messages.requests.hello-without-session",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"client":{"name":"test-client","version":"1.0.0"}}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"client":{"name":"test-client","version":"1.0.0"}}},
       "expect": {"result":"invalid","error":{"kind":"rejected","reason":"invalid-request"}}
     },
     {
@@ -28,7 +28,7 @@
       "operation": "read-request",
       "input": {
         "encoding": "json",
-        "value": {"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"future":true}
+        "value": {"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"future":true}
       },
       "expect": {"result":"valid"}
     },
@@ -39,7 +39,7 @@
         "encoding": "json",
         "value": {
           "kind": "hello",
-          "protocol": 4,
+          "protocol": 5,
           "session": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
           "client": {"name":"test-client","version":"1.0.0"}
         }
@@ -298,7 +298,7 @@
           "route": "notes",
           "presentation": "p-1",
           "requestId": "r-1",
-          "ownerEpoch": 1,
+          "ownerSequence": 1,
           "name": "confirm",
           "contract": "c-1",
           "outcome": "answered",
@@ -317,7 +317,7 @@
           "route": "notes",
           "presentation": "p-1",
           "requestId": "r-1",
-          "ownerEpoch": 1,
+          "ownerSequence": 1,
           "name": "confirm",
           "contract": "c-1",
           "outcome": "answered"
@@ -335,7 +335,7 @@
           "route": "notes",
           "presentation": "p-1",
           "requestId": "r-1",
-          "ownerEpoch": 1,
+          "ownerSequence": 1,
           "name": "confirm",
           "contract": "c-1",
           "outcome": "cancelled"
@@ -353,7 +353,7 @@
           "route": "notes",
           "presentation": "p-1",
           "requestId": "r-1",
-          "ownerEpoch": 1,
+          "ownerSequence": 1,
           "name": "confirm",
           "contract": "c-1",
           "outcome": "ignored"
@@ -371,54 +371,54 @@
       "id": "messages.requests.hello-with-client-languages",
       "description": "client-languages/1: the page's languages; strings that are not language tags are ignored.",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de-CH","de","x_y","en"]}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de-CH","de","x_y","en"]}},
       "expect": {"result":"valid"}
     },
     {
       "id": "messages.requests.hello-with-client-languages-longer-than-64",
       "description": "client-languages/1: a string longer than 64 characters is not a language tag and is ignored, not rejected.",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de","abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de","abbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]}},
       "expect": {"result":"valid"}
     },
     {
       "id": "messages.requests.hello-with-client-languages-differing-in-case",
       "description": "client-languages/1: tags that differ only in case are one language, kept once in BCP 47 case; the hello is valid.",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de-CH","DE-ch","de-ch"]}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de-CH","DE-ch","de-ch"]}},
       "expect": {"result":"valid"}
     },
     {
       "id": "messages.requests.hello-with-client-languages-not-an-array",
       "description": "client-languages/1: languages that are not an array of strings are invalid.",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de",1]}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["client-languages/1"],"languages":["de",1]}},
       "expect": {"result":"invalid","error":{"kind":"rejected","reason":"invalid-request"}}
     },
     {
       "id": "messages.requests.hello-with-languages-without-the-feature",
       "description": "Without client-languages/1, languages is an unknown member and is ignored.",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"languages":7}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"languages":7}},
       "expect": {"result":"valid"}
     },
     {
       "id": "messages.requests.hello-with-features",
       "description": "Features the producer does not implement are ignored.",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["text-splice/1","unknown-feature/2"]}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":["text-splice/1","unknown-feature/2"]}},
       "expect": {"result":"valid"}
     },
     {
       "id": "messages.requests.hello-with-features-that-are-not-an-array",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":"text-splice/1"}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":"text-splice/1"}},
       "expect": {"result":"invalid","error":{"kind":"rejected","reason":"invalid-request"}}
     },
     {
       "id": "messages.requests.hello-with-a-feature-that-is-not-a-string",
       "operation": "read-request",
-      "input": {"encoding":"json","value":{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":[1]}},
+      "input": {"encoding":"json","value":{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"},"features":[1]}},
       "expect": {"result":"invalid","error":{"kind":"rejected","reason":"invalid-request"}}
     },
     {

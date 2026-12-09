@@ -548,7 +548,7 @@ A cross-origin navigation and a form submission stay cancelled.
 
 `CreateBridgeSession()` returns the window's `IBridgeTransport`, with the same
 signature as before. It binds one native function, `__raxViews`, which the
-script calls with each Views protocol 4 request; routes and members travel
+script calls with each Views protocol 5 request; routes and members travel
 inside the request, so Views that come and go add no bindings. CS-WebUI cannot
 remove a binding before its window closes, so the binding stays while the
 window's request handler changes, and a request while none is served gets the

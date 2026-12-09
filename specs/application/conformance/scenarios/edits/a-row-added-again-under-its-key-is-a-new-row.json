@@ -3,7 +3,7 @@
   "id": "edits.a-row-added-again-under-its-key-is-a-new-row.v1",
   "contract": {
     "id": "rax.views",
-    "version": 4
+    "version": 5
   },
   "set": "edits",
   "roles": [
@@ -74,7 +74,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {
           "$id": "session"
         },
@@ -101,7 +101,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {
           "name": {
             "$any": "string",

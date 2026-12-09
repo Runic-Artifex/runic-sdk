@@ -225,7 +225,7 @@ class InteractionRuntime implements InteractionSession {
     try {
       const reply = await this.scope.request({
         kind: "interaction-reply", route: request.route, presentation: request.presentation, requestId: request.requestId,
-        ownerEpoch: request.ownerEpoch, name: request.name, contract: request.contract, outcome,
+        ownerSequence: request.ownerSequence, name: request.name, contract: request.contract, outcome,
         ...(outcome === "answered" ? { output } : {}),
       });
       if (reply.ok && reply["result"] === "invalid-output")

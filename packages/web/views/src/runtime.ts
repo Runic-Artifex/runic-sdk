@@ -103,7 +103,7 @@ export type InvalidPushHandler = (reading: Extract<PushReading, { result: "inval
 // Field names and method shapes are a contract between copies of this package on one page: keep them stable.
 export interface SharedRuntime {
   /** The protocol this runtime speaks; a runtime of another protocol at the shared key is replaced. */
-  readonly protocol: 4;
+  readonly protocol: 5;
   readonly bridge: RaxBridgeClient;
   /**
    * The slots of the instance the runtime belongs to (`globalThis` for the page instance). A runtime of an earlier
@@ -345,7 +345,7 @@ function createRuntime(slots: Slots, bridge: RaxBridgeClient): SharedRuntime {
   }
 
   const runtime: SharedRuntime = {
-    protocol: 4,
+    protocol: 5,
     bridge,
     slots,
     get connected() { return connected; },

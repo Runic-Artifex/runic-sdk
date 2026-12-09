@@ -39,7 +39,7 @@ internal sealed class BlobChecks
         (await page.GetAsync(surface.Url, cancellation)).EnsureSuccessStatusCode();
         using var wire = await DesktopWireClient.ConnectAsync(surface, cancellation, cookies);
         using var hello = JsonDocument.Parse(await wire.RequestAsync(
-            """{"kind":"hello","protocol":4,"session":"s-blobs","client":{"name":"desktop-wire-client","version":"0"},"features":["blobs/1"]}""",
+            """{"kind":"hello","protocol":5,"session":"s-blobs","client":{"name":"desktop-wire-client","version":"0"},"features":["blobs/1"]}""",
             cancellation));
         var grant = hello.RootElement.GetProperty("blobs");
         var uploadUrl = grant.GetProperty("upload").GetString()!;
@@ -140,7 +140,7 @@ internal sealed class BlobChecks
         (await page.GetAsync(surface.Url, cancellation)).EnsureSuccessStatusCode();
         using var wire = await DesktopWireClient.ConnectAsync(surface, cancellation, cookies);
         using var hello = JsonDocument.Parse(await wire.RequestAsync(
-            """{"kind":"hello","protocol":4,"session":"s-refused","client":{"name":"desktop-wire-client","version":"0"},"features":["blobs/1"]}""",
+            """{"kind":"hello","protocol":5,"session":"s-refused","client":{"name":"desktop-wire-client","version":"0"},"features":["blobs/1"]}""",
             cancellation));
         var grant = hello.RootElement.GetProperty("blobs");
         var upload = new Uri(grant.GetProperty("upload").GetString()!);

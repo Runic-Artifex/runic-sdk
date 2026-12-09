@@ -75,7 +75,7 @@ internal sealed class SidePanelConnectionChecks
     }
 
     private static string Hello(params string[] features) =>
-        $$"""{"kind":"hello","protocol":4,"session":"{{Guid.NewGuid():N}}","client":{"name":"side-panel-check","version":"0"},"features":[{{string.Join(",", features.Select(static feature => $"\"{feature}\""))}}]}""";
+        $$"""{"kind":"hello","protocol":5,"session":"{{Guid.NewGuid():N}}","client":{"name":"side-panel-check","version":"0"},"features":[{{string.Join(",", features.Select(static feature => $"\"{feature}\""))}}]}""";
 
     private static HashSet<string> Features(string hello)
     {

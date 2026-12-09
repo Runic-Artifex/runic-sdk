@@ -55,7 +55,7 @@ test("the mock bridge keeps the language tags as a producer does: BCP 47 case, e
   const bridge = createMockBridge();
   installMockBridge(bridge);
   const reply = JSON.parse(await bridge.request(JSON.stringify({
-    kind: "hello", protocol: 4, session: "s-1", client: { name: "test", version: "1.0.0" },
+    kind: "hello", protocol: 5, session: "s-1", client: { name: "test", version: "1.0.0" },
     features: ["client-languages/1"], languages: ["DE-ch", "de-CH", "zh-hant-tw", "ES-419", "a" + "b".repeat(64), "en-US-U-CA-Buddhist"],
   }))) as { ok: boolean };
   assert.equal(reply.ok, true);

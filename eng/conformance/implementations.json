@@ -1,7 +1,7 @@
 {
   "implementations": {
     "dotnet-views": {
-      "corpus": "views/4",
+      "corpus": "views/5",
       "roles": ["producer"],
       "build": ["dotnet", "build", "${ROOT}/tests/dotnet/RunicArtifex.Application.Views.Conformance/RunicArtifex.Application.Views.Conformance.csproj", "-c", "${CONFIGURATION}", "-nologo", "-v", "q", "-clp:ErrorsOnly"],
       "command": ["dotnet", "run", "--no-build", "--project", "${ROOT}/tests/dotnet/RunicArtifex.Application.Views.Conformance/RunicArtifex.Application.Views.Conformance.csproj", "-c", "${CONFIGURATION}"],
@@ -40,7 +40,7 @@
       "status": "status/rax-server.json"
     },
     "ts-client": {
-      "corpus": "views/4",
+      "corpus": "views/5",
       "roles": ["client"],
       "build": ["bun", "run", "--cwd", "${ROOT}/packages/web/views", "--bun", "build"],
       "command": ["bun", "${ROOT}/packages/web/views/test/conformance-adapter.ts"],

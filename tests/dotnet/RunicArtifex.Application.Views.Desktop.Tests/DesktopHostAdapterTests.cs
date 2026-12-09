@@ -48,7 +48,7 @@ internal sealed class DesktopBridgeTransportTests
         var model = new OrderedCollectionModel();
         using var bridge = new OrderedCollectionBridge(transport, model);
         // A connection completed its hello and read the route's state, as a page does before it receives frames.
-        await RequestAsync(transport, "{\"kind\":\"hello\",\"protocol\":4,\"session\":\"s-1\",\"client\":{\"name\":\"tests\",\"version\":\"0\"}}");
+        await RequestAsync(transport, "{\"kind\":\"hello\",\"protocol\":5,\"session\":\"s-1\",\"client\":{\"name\":\"tests\",\"version\":\"0\"}}");
         await RequestAsync(transport, "{\"kind\":\"snapshot\",\"route\":\"ordered\"}");
         try
         {
@@ -97,7 +97,7 @@ internal sealed class DesktopBridgeTransportTests
         return text;
     }
 
-    // Views protocol 4: a broadcast is sent as it is, in call order, without coalescing; the transport awaits each send.
+    // Views protocol 5: a broadcast is sent as it is, in call order, without coalescing; the transport awaits each send.
     [Test, NotInParallel(Order = 2)]
     public async Task BroadcastSendsEveryMessageInOrder()
     {
@@ -196,7 +196,7 @@ internal sealed class DesktopBridgeTransportTests
         window.Attach(new SlowBridge(calls, model, content));
         Require(transport.IsServing, "The window session serves no Desktop requests.");
 
-        _ = await calls.RequestAsync("{\"kind\":\"hello\",\"protocol\":4,\"session\":\"s-1\",\"client\":{\"name\":\"tests\",\"version\":\"0\"}}");
+        _ = await calls.RequestAsync("{\"kind\":\"hello\",\"protocol\":5,\"session\":\"s-1\",\"client\":{\"name\":\"tests\",\"version\":\"0\"}}");
         var call = calls.RequestAsync("{\"kind\":\"command\",\"route\":\"slow\",\"member\":\"save\"}").AsTask();
         Require(await model.Started.Task.WaitScaledAsync(TimeSpan.FromSeconds(5)), "The awaited command did not start.");
         var result = await window.CloseAsync(TimeSpan.Zero);

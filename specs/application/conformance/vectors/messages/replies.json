@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "messages.replies",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "messages",
   "description": "Replies as a client reads them, given the kind of the request they answer. invalid means the call rejects with failed (an invalid response).",
   "roles": ["client"],
@@ -12,7 +12,7 @@
       "request": "hello",
       "input": {
         "encoding": "json",
-        "value": {"ok":true,"protocol":4,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.13.0"}}
+        "value": {"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.13.0"}}
       },
       "expect": {"result":"valid"}
     },
@@ -20,7 +20,7 @@
       "id": "messages.replies.hello-without-implementation",
       "operation": "read-reply",
       "request": "hello",
-      "input": {"encoding":"json","value":{"ok":true,"protocol":4}},
+      "input": {"encoding":"json","value":{"ok":true,"protocol":5}},
       "expect": {"result":"invalid"}
     },
     {
@@ -32,7 +32,7 @@
         "encoding": "json",
         "value": {
           "ok": false,
-          "protocol": 5,
+          "protocol": 6,
           "implementation": {"name":"x","version":"1"},
           "error": {"kind":"failed","reason":"protocol-mismatch","message":"…"}
         }
@@ -174,7 +174,7 @@
               "route": "notes",
               "presentation": "p-1",
               "requestId": "r-1",
-              "ownerEpoch": 1,
+              "ownerSequence": 1,
               "name": "confirm",
               "contract": "c-1",
               "expiresAt": "2026-10-28T12:02:00Z",
@@ -189,7 +189,7 @@
       "id": "messages.replies.hello-with-features",
       "operation": "read-reply",
       "request": "hello",
-      "input": {"encoding":"json","value":{"ok":true,"protocol":4,"implementation":{"name":"conformance-producer","version":"1.0.0"},"features":["text-splice/1"]}},
+      "input": {"encoding":"json","value":{"ok":true,"protocol":5,"implementation":{"name":"conformance-producer","version":"1.0.0"},"features":["text-splice/1"]}},
       "expect": {"result":"valid"}
     },
     {
@@ -197,21 +197,21 @@
       "description": "A Runic producer names its release.",
       "operation": "read-reply",
       "request": "hello",
-      "input": {"encoding":"json","value":{"ok":true,"protocol":4,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.25.0"},"release":"0.25.0"}},
+      "input": {"encoding":"json","value":{"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.25.0"},"release":"0.25.0"}},
       "expect": {"result":"valid"}
     },
     {
       "id": "messages.replies.hello-with-a-release-that-is-not-a-string",
       "operation": "read-reply",
       "request": "hello",
-      "input": {"encoding":"json","value":{"ok":true,"protocol":4,"implementation":{"name":"conformance-producer","version":"1.0.0"},"release":25}},
+      "input": {"encoding":"json","value":{"ok":true,"protocol":5,"implementation":{"name":"conformance-producer","version":"1.0.0"},"release":25}},
       "expect": {"result":"invalid"}
     },
     {
       "id": "messages.replies.hello-with-features-that-are-not-an-array",
       "operation": "read-reply",
       "request": "hello",
-      "input": {"encoding":"json","value":{"ok":true,"protocol":4,"implementation":{"name":"conformance-producer","version":"1.0.0"},"features":"text-splice/1"}},
+      "input": {"encoding":"json","value":{"ok":true,"protocol":5,"implementation":{"name":"conformance-producer","version":"1.0.0"},"features":"text-splice/1"}},
       "expect": {"result":"invalid"}
     },
     {

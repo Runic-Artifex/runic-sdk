@@ -83,7 +83,7 @@ internal sealed class ReactiveNavigationTests
                     route = view.Route,
                     presentation = mount,
                     requestId = root.GetProperty("requestId").GetString(),
-                    ownerEpoch = root.GetProperty("ownerEpoch").GetInt64(),
+                    ownerSequence = root.GetProperty("ownerSequence").GetInt64(),
                     name = "confirmDiscard",
                     contract = Contract(),
                     outcome = "answered",

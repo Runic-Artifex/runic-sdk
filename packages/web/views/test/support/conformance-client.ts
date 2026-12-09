@@ -1,4 +1,4 @@
-// The client side of the Views protocol 4 conformance corpus (specs/application/conformance/README.md): the test Views
+// The client side of the Views protocol 5 conformance corpus (specs/application/conformance/README.md): the test Views
 // as a generated client declares them, the scripted host bridge the client talks to, and the virtual clock. Shared by
 // the in-repository client runner (client-conformance.test.ts) and the driver's adapter (conformance-adapter.ts).
 import { defineCollection, defineCollections, defineInteractions, defineQueryCollection, defineRequests, defineText, decodeQueryCollectionState, regionCollection } from "../../dist/generated.js";

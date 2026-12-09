@@ -7,7 +7,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Testing.Tests.Conformance;
 
-// The read-request message vectors of the Views protocol 4 conformance corpus
+// The read-request message vectors of the Views protocol 5 conformance corpus
 // (specs/application/conformance/vectors/messages, README "Messages"): the dispatcher's envelope checks. Each case runs
 // in a fresh window, after the file's hello unless the case is a hello itself. A valid request is not rejected for its
 // envelope; a route nothing serves answers released, which is fine here because scenarios check routes and members.

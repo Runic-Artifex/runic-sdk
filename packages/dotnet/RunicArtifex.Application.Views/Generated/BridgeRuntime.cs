@@ -378,7 +378,7 @@ public static class BridgeProtocol
     /// channel with <c>hello</c>, frames with member <c>set</c> changes, replies by revision and edit numbers
     /// (<c>specs/application/README.md</c>).
     /// </remarks>
-    public const int Version = 4;
+    public const int Version = 5;
 
     // The RunicArtifex.Application.Views package version, reported as "version" beside "protocol" so the browser runtime can
     // report an @runic-artifex/views package of another release (D02). Build metadata (+commit) is dropped.
@@ -476,7 +476,7 @@ internal interface IBridgeRegionSlots
 
 /// <summary>Base class of generated bridges that expose one ViewModel over an <see cref="IBridgeTransport"/>.</summary>
 /// <remarks>
-/// A Bridge serves its route of the Views protocol 4 (specs/application/README.md): the requests in
+/// A Bridge serves its route of the Views protocol 5 (specs/application/README.md): the requests in
 /// BridgeRuntime.Requests.cs, the publication of its state in BridgeRuntime.Publication.cs, and the operation and
 /// interaction requests in BridgeRuntime.Operations.cs.
 /// </remarks>

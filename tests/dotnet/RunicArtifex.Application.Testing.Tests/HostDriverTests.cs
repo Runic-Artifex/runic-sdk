@@ -96,7 +96,7 @@ internal sealed class HostDriverTests
         (await host.Root.ExecuteAsync(vm => vm.IncrementCommand)).ThrowIfFailed();
         Require(model.Count == 1, "The typed command did not run.");
         var publication = await host.Root.NextPublicationAsync();
-        // Protocol 4: a change after the first state is a frame with the changed members.
+        // Protocol 5: a change after the first state is a frame with the changed members.
         Require(publication.Kind == RaxPublicationKind.Frame && publication.Route == "root"
             && publication.Sets.Any(set => set.Field == "count" && set.Value.GetInt32() == 1), $"Unexpected root frame {publication}.");
         try

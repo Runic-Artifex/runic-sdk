@@ -180,7 +180,7 @@ test("connecting a View publishes the connection on the shared channel", async (
   page[key] = { listeners: new Set([state => seen.push(state)]) };
   const fake = hostBridge(true);
   const replies: Record<string, object> = {
-    hello: { ok: true, protocol: 4, implementation: { name: "Tests.Host", version: "1.0.0" } },
+    hello: { ok: true, protocol: 5, implementation: { name: "Tests.Host", version: "1.0.0" } },
     open: { ok: true, revision: 1, state: {}, presentation: "ok" },
     close: { ok: true, presentation: "ok" },
   };

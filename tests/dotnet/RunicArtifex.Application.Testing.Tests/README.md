@@ -39,7 +39,7 @@ an event, reported the change; `BackstopReadReportsChangesWithoutEvents` and
 this suite. `GeneratedClientHarness` type-checks the generated clients, then runs
 `GeneratedClientHarness.ts` (state, setters, checked writes, commands) and
 `GeneratedOperationClientHarness.ts` (operations, interactions) live: `GeneratedClientLiveHost` serves the requests
-of its generated clients from real windows of this process over Views protocol 4
+of its generated clients from real windows of this process over Views protocol 5
 (the script's standard input and output, `GeneratedLiveBridge.ts`), so the
 generated decoders read what .NET writes and the encoders write what .NET
 accepts. The reconnect and mock harnesses, and the interaction harness of

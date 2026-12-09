@@ -32,7 +32,7 @@ function installBridge() {
       const reply = (value: object) => Promise.resolve(JSON.stringify(value));
       switch (message["kind"]) {
         case "hello": {
-          const answer = JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features });
+          const answer = JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features });
           if (++hellos === 1) return Promise.resolve(answer);
           return new Promise(resolve => { held.push(() => resolve(answer)); });
         }

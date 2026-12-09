@@ -125,7 +125,7 @@ internal sealed class ViewRequestCodegenTests
                 writer.WriteString("route", route);
                 writer.WriteString("presentation", presentation);
                 writer.WriteString("requestId", root.GetProperty("requestId").GetString());
-                writer.WriteNumber("ownerEpoch", root.GetProperty("ownerEpoch").GetInt64());
+                writer.WriteNumber("ownerSequence", root.GetProperty("ownerSequence").GetInt64());
                 writer.WriteString("name", "confirmDiscard");
                 writer.WriteString("contract", contract);
                 writer.WriteString("outcome", "answered");

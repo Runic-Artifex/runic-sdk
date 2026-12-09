@@ -3,7 +3,7 @@ using RunicArtifex.Application.Views;
 
 namespace RunicArtifex.Application.Testing.Tests;
 
-// A custom transport of the delivery tests (Views protocol 4). It keeps the window's request handler, so a test sends
+// A custom transport of the delivery tests (Views protocol 5). It keeps the window's request handler, so a test sends
 // requests through it as a page would, each connection after its hello, and hands each broadcast push to
 // OnBroadcastAsync, which a test overrides to take pushes slowly, fail or record them.
 internal abstract class PushTestTransport : IBridgeTransport, IDisposable

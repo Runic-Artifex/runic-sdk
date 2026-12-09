@@ -109,7 +109,7 @@ internal sealed class HostedRegionHostTests
         using var transport = new InMemoryBridgeTransport();
         using var session = new WindowContentSession(transport, new WindowContentSessionOptions());
         var regions = BridgeDispatcher.For(transport).HostedRegions;
-        var hello = transport.Request("""{"kind":"hello","protocol":4,"session":"s1","client":{"name":"test-client","version":"1.0.0"},"features":["hosted-regions/1"]}""", "c1");
+        var hello = transport.Request("""{"kind":"hello","protocol":5,"session":"s1","client":{"name":"test-client","version":"1.0.0"},"features":["hosted-regions/1"]}""", "c1");
         Check(hello.StartsWith("""{"ok":true""", StringComparison.Ordinal), $"The hello was answered {hello}.");
         Check(transport.Request("""{"kind":"hosted-region-declare","name":"check"}""", "c1") == """{"ok":true}""", "The declaration failed.");
 

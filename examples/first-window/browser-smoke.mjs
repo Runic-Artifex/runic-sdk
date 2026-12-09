@@ -43,7 +43,7 @@ try {
     globalThis.policyViolations = [];
     document.addEventListener("securitypolicyviolation", event =>
       globalThis.policyViolations.push(\`\${event.effectiveDirective} \${event.blockedURI}\`));
-    // Views protocol 4: the counter's states and frames reach every message listener of the host bridge.
+    // Views protocol 5: the counter's states and frames reach every message listener of the host bridge.
     globalThis.statePushes = 0;
     window.__raxBridge.onMessage(message => {
       const push = JSON.parse(message);

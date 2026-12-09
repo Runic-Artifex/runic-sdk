@@ -51,7 +51,7 @@ function installBridge(features: readonly string[] = allFeatures) {
       sent.push(message);
       const reply = (value: object) => Promise.resolve(JSON.stringify(value));
       switch (message["kind"]) {
-        case "hello": return reply({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features });
+        case "hello": return reply({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features });
         case "open": return reply({ ok: true, presentation: "ok", revision, state: { title: "start" } });
         case "close": return reply({ ok: true, presentation: "ok" });
         case "view-requests": return reply({ ok: true, registration: state.registration });

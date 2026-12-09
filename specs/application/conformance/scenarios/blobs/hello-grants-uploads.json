@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "blobs.hello-grants-uploads.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "blobs",
   "roles": ["producer"],
   "description": "A hello that lists blobs/1 is answered with the connection's upload grant: the URL the page uploads files to, the connection's token and the window's upload limit. A connection that does not list the feature gets no grant.",
@@ -18,11 +18,11 @@
   "arrange": {"model":{}},
   "steps": [
     {"connect":"c1"},
-    {"send":{"kind":"hello","protocol":4,"session":{"$id":"session-1"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":["blobs/1"]},"id":"hello-c1","connection":"c1"},
+    {"send":{"kind":"hello","protocol":5,"session":{"$id":"session-1"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":["blobs/1"]},"id":"hello-c1","connection":"c1"},
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["blobs/1"]},
         "blobs": {
@@ -35,11 +35,11 @@
       "connection": "c1"
     },
     {"connect":"c2"},
-    {"send":{"kind":"hello","protocol":4,"session":{"$id":"session-2"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}}},"id":"hello-c2","connection":"c2"},
+    {"send":{"kind":"hello","protocol":5,"session":{"$id":"session-2"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}}},"id":"hello-c2","connection":"c2"},
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["blobs/1"]}
       },

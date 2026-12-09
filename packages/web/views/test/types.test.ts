@@ -63,7 +63,7 @@ test("mock failures carry a reason and typed mocks a key resolver", async () => 
   void [failure, wrong, definition];
 });
 
-// Views protocol 4 (P6): the shapes generated clients and mocks are written against.
+// Views protocol 5 (P6): the shapes generated clients and mocks are written against.
 test("generated clients connect with member decoders and structured calls", async () => {
   type Generated = typeof import("../dist/generated.js");
   type State = { readonly title: string; readonly canSave: boolean };

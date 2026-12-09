@@ -86,7 +86,7 @@ internal sealed class SnapshotDeliveryTests
     }
 
     // I-018: a transport receives exactly the bytes of the pushes that were queued, in order. (Protocol 3 also had
-    // string transports, whose frames had to match; protocol 4 has only UTF-8 broadcasts.)
+    // string transports, whose frames had to match; protocol 5 has only UTF-8 broadcasts.)
     [Test]
     public async Task TransportsReceiveTheBytesOfThePushesAsync()
     {

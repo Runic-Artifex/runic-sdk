@@ -1,7 +1,7 @@
-# Views protocol 4 conformance corpus
+# Views protocol 5 conformance corpus
 
-Portable vectors and scenarios for the [Runic Application Views protocol](../README.md), version 4: contract id
-`rax.views`, version 4. They are normative. An implementation in any language checks itself with two small
+Portable vectors and scenarios for the [Runic Application Views protocol](../README.md), version 5: contract id
+`rax.views`, version 5. They are normative. An implementation in any language checks itself with two small
 runners, one for vectors and one for scenarios, and reports, for each vector case and scenario id, its own
 implementation identity and one outcome: pass, fail, unsupported (an optional capability it does not have) or excluded
 (a role it does not implement).
@@ -265,7 +265,7 @@ This table is the closed list of requirement names, of two kinds:
 - **Runner capabilities**, `held-delivery` and `virtual-clock`, describe the test seam, not the protocol. An adapter
   reports them as its `capabilities`.
 - **Features** are [feature names](../README.md#features). An implementation has the features it lists in its own
-  handshake ([the runners](#views-protocol-4-conformance-corpus)). A scenario requires every feature whose behaviour
+  handshake ([the runners](#views-protocol-5-conformance-corpus)). A scenario requires every feature whose behaviour
   it checks, also one whose members are part of a state value on every connection, such as `validation-pending/1`.
 
 | Requirement | Meaning |
@@ -357,7 +357,7 @@ them:
 | `confirmContract` | string | The contract of the `notes` View's `confirm` interaction ([interactions](../README.md#interactions)). |
 | `focusContract`, `revealContract`, `toastContract` | string | The contracts of the `notes` View's view requests `focus`, `reveal` and `toast` ([view requests](../README.md#view-requests)). |
 | `interactionRequest` | string | The `requestId` of an interaction request the producer sends. |
-| `ownerEpoch` | number | The `ownerEpoch` the producer assigns to an interaction request ([interactions](../README.md#interactions)): a count of the presentation's interaction pushes, not the presentation epoch. |
+| `ownerSequence` | number | The `ownerSequence` the producer assigns to an interaction request ([interactions](../README.md#interactions)): a count of the presentation's interaction pushes, not the presentation epoch. |
 | `flushId` | string | The `id` of a `flush` push ([field flush](../README.md#field-flush)). |
 
 A producer derives the contract ids from the fingerprint of the `notes` View, or of the `retention` View for `contract`

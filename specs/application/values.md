@@ -1,4 +1,4 @@
-# Views protocol 4: values and the canonical form
+# Views protocol 5: values and the canonical form
 
 This document belongs to the [Runic Application Views protocol](README.md), version 4. It defines how values are
 written in messages (the wire value types) and the canonical form used to compare JSON values. The cases are in

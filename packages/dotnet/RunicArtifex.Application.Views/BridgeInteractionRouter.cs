@@ -311,7 +311,7 @@ public sealed class RaxInteractionOutputException : InvalidOperationException
 
 /// <summary>
 /// Window-owned request/reply broker for typed interaction adapters. A presentation that a page opened over Views
-/// protocol 4 registers its handlers with <c>open</c> or <c>interactions</c>, receives <c>interaction</c> and
+/// protocol 5 registers its handlers with <c>open</c> or <c>interactions</c>, receives <c>interaction</c> and
 /// <c>interaction-cancelled</c> pushes on its connection, and answers with <c>interaction-reply</c>. With
 /// <c>view-requests/1</c> it also registers view request handlers with <c>view-requests</c> and receives
 /// <c>view-request</c> pushes, which it does not answer.
@@ -673,7 +673,7 @@ public sealed class BridgeInteractionRouter : IDisposable
     internal string RegisterOpenHandlers(string route, string presentationId, BridgeConnection connection, JsonElement handlers) =>
         Register(route, presentationId, connection, generation: 0, handlers);
 
-    // interactions and interaction-reply (protocol 4) of a route of this window. Returns the reply.
+    // interactions and interaction-reply (protocol 5) of a route of this window. Returns the reply.
     internal ReadOnlyMemory<byte> Handle(BridgeRouteRequest request)
     {
         var root = request.Root;
@@ -706,10 +706,10 @@ public sealed class BridgeInteractionRouter : IDisposable
         }
         if (request.Kind != "interaction-reply")
             throw new ArgumentException($"'{request.Kind}' is not an interaction request.", nameof(request));
-        BridgeRequestEnvelope.TryReadInteger(root.GetProperty("ownerEpoch"), out var ownerEpoch);
+        BridgeRequestEnvelope.TryReadInteger(root.GetProperty("ownerSequence"), out var ownerSequence);
         var outcome = root.GetProperty("outcome").GetString()!;
         var reply = new InteractionReply(outcome, root.GetProperty("requestId").GetString()!, request.Route, presentationId,
-            ownerEpoch, root.GetProperty("name").GetString()!, root.GetProperty("contract").GetString()!,
+            ownerSequence, root.GetProperty("name").GetString()!, root.GetProperty("contract").GetString()!,
             outcome == "answered" ? root.GetProperty("output").Clone() : null);
         string result;
         try
@@ -732,7 +732,7 @@ public sealed class BridgeInteractionRouter : IDisposable
         });
     }
 
-    // A protocol-4 registration (specs/application/README.md, "Interactions"): ignored when the presentation is not
+    // A protocol-5 registration (specs/application/README.md, "Interactions"): ignored when the presentation is not
     // open on this connection; unsupported when a handler names an interaction or contract the route does not have;
     // stale for a lower generation, or the same generation with other handlers; otherwise the handlers replace the
     // registration.
@@ -854,7 +854,7 @@ public sealed class BridgeInteractionRouter : IDisposable
 
     private void TryDeliverNext(Presentation presentation) => PushPending(presentation);
 
-    // Pushes the presentation's requests to its connection, each with its owner epoch. The gate is held.
+    // Pushes the presentation's requests to its connection, each with its owner sequence. The gate is held.
     private void PushPending(Presentation presentation)
     {
         while (presentation.Pending.TryDequeue(out var requestId))
@@ -865,7 +865,7 @@ public sealed class BridgeInteractionRouter : IDisposable
                 CancelRequest(requestId, new RaxInteractionCancelledException("The browser handler was removed."));
                 continue;
             }
-            request.OwnerEpoch = ++presentation.Generation;
+            request.OwnerSequence = ++presentation.Generation;
             // A request without a deadline names none to a page that uses open-ended-interactions/1. Another page needs
             // an instant (specs/application/README.md, "Interactions"): the latest a finite timeout can reach, 24 hours
             // from now. A page of @runic-artifex/views before 0.23 ends the request after ten minutes regardless.
@@ -885,7 +885,7 @@ public sealed class BridgeInteractionRouter : IDisposable
     // Only a request the page received needs its cancellation. The gate is held.
     private void NotifyCancelled(PendingRequest request, string reason)
     {
-        if (request.OwnerEpoch > 0 && _presentations.TryGetValue(request.PresentationKey, out var presentation))
+        if (request.OwnerSequence > 0 && _presentations.TryGetValue(request.PresentationKey, out var presentation))
             Push(presentation, EncodeCancelledPush(request, reason));
     }
 
@@ -948,7 +948,7 @@ public sealed class BridgeInteractionRouter : IDisposable
     }
 
     private static InteractionReply CancelledReply(PendingRequest request) => new("cancelled", request.RequestId,
-        request.Key.Route, request.PresentationId, request.OwnerEpoch, request.Key.Name, request.Key.Contract, null);
+        request.Key.Route, request.PresentationId, request.OwnerSequence, request.Key.Name, request.Key.Contract, null);
 
     private static void ValidateDefinition<TInput, TOutput>(string route, string name, string contract,
         Func<TInput, string> encodeInput, Func<JsonElement, TOutput> decodeOutput)
@@ -968,7 +968,7 @@ public sealed class BridgeInteractionRouter : IDisposable
         using var _ = JsonDocument.Parse(json);
     }
 
-    // {"kind":"interaction", route, presentation, requestId, ownerEpoch, name, contract, expiresAt?, input}: expiresAt is
+    // {"kind":"interaction", route, presentation, requestId, ownerSequence, name, contract, expiresAt?, input}: expiresAt is
     // absent only for a request without a deadline on a connection that uses open-ended-interactions/1.
     private static byte[] EncodeInteractionPush(PendingRequest request, DateTimeOffset? expiresAt) => BridgeMessages.Write(writer =>
     {
@@ -977,7 +977,7 @@ public sealed class BridgeInteractionRouter : IDisposable
         writer.WriteString("route", request.Key.Route);
         writer.WriteString("presentation", request.PresentationId);
         writer.WriteString("requestId", request.RequestId);
-        writer.WriteNumber("ownerEpoch", request.OwnerEpoch);
+        writer.WriteNumber("ownerSequence", request.OwnerSequence);
         writer.WriteString("name", request.Key.Name);
         writer.WriteString("contract", request.Key.Contract);
         if (expiresAt is { } deadline) writer.WriteString("expiresAt", OffsetDateTime(deadline));
@@ -1001,7 +1001,7 @@ public sealed class BridgeInteractionRouter : IDisposable
         writer.WriteEndObject();
     });
 
-    // {"kind":"interaction-cancelled", route, presentation, requestId, ownerEpoch, message}
+    // {"kind":"interaction-cancelled", route, presentation, requestId, ownerSequence, message}
     private static byte[] EncodeCancelledPush(PendingRequest request, string message) => BridgeMessages.Write(writer =>
     {
         writer.WriteStartObject();
@@ -1009,7 +1009,7 @@ public sealed class BridgeInteractionRouter : IDisposable
         writer.WriteString("route", request.Key.Route);
         writer.WriteString("presentation", request.PresentationId);
         writer.WriteString("requestId", request.RequestId);
-        writer.WriteNumber("ownerEpoch", request.OwnerEpoch);
+        writer.WriteNumber("ownerSequence", request.OwnerSequence);
         writer.WriteString("message", message);
         writer.WriteEndObject();
     });
@@ -1095,7 +1095,7 @@ public sealed class BridgeInteractionRouter : IDisposable
         public long? RegisteredGeneration { get; set; }
         public string? ClientKey { get; } = clientKey;
         public string? ConnectionKey { get; } = connectionKey;
-        // The owner epoch of the presentation's last pushed request.
+        // The owner sequence of the presentation's last pushed request.
         public long Generation { get; set; }
         public HashSet<DefinitionKey> Capabilities { get; } = [];
         public Queue<string> Pending { get; } = [];
@@ -1111,13 +1111,13 @@ public sealed class BridgeInteractionRouter : IDisposable
     {
         private readonly TaskCompletionSource<object?> _completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
         private readonly Func<JsonElement, object?> _decodeOutput;
-        public PendingRequest(string requestId, DefinitionKey key, string presentationId, string presentationKey, string? connectionKey, string? clientKey, long ownerEpoch, string inputJson, Func<JsonElement, object?> decodeOutput, TimeSpan timeout, DateTimeOffset? expiresAt)
-        { RequestId = requestId; Key = key; PresentationId = presentationId; PresentationKey = presentationKey; ConnectionKey = connectionKey; ClientKey = clientKey; OwnerEpoch = ownerEpoch; InputJson = inputJson; Timeout = timeout; ExpiresAt = expiresAt; _decodeOutput = decodeOutput; }
+        public PendingRequest(string requestId, DefinitionKey key, string presentationId, string presentationKey, string? connectionKey, string? clientKey, long ownerSequence, string inputJson, Func<JsonElement, object?> decodeOutput, TimeSpan timeout, DateTimeOffset? expiresAt)
+        { RequestId = requestId; Key = key; PresentationId = presentationId; PresentationKey = presentationKey; ConnectionKey = connectionKey; ClientKey = clientKey; OwnerSequence = ownerSequence; InputJson = inputJson; Timeout = timeout; ExpiresAt = expiresAt; _decodeOutput = decodeOutput; }
         public string PresentationKey { get; }
         public object? Decode(JsonElement value) => _decodeOutput(value);
-        public string RequestId { get; } public DefinitionKey Key { get; } public string PresentationId { get; } public string? ConnectionKey { get; } public string? ClientKey { get; } public long OwnerEpoch { get; set; } public string InputJson { get; } public TimeSpan Timeout { get; } public DateTimeOffset? ExpiresAt { get; } public CancellationLease? Cancellation { get; set; }
+        public string RequestId { get; } public DefinitionKey Key { get; } public string PresentationId { get; } public string? ConnectionKey { get; } public string? ClientKey { get; } public long OwnerSequence { get; set; } public string InputJson { get; } public TimeSpan Timeout { get; } public DateTimeOffset? ExpiresAt { get; } public CancellationLease? Cancellation { get; set; }
         public Task<T> AsTask<T>() => _completion.Task.ContinueWith(task => (T)task.GetAwaiter().GetResult()!, CancellationToken.None, TaskContinuationOptions.ExecuteSynchronously, TaskScheduler.Default);
-        public void CompleteOutput(object? value) => _completion.TrySetResult(value); public void CompleteException(Exception error) => _completion.TrySetException(error); public bool Matches(InteractionReply reply, string? connectionKey, string? clientKey) => reply.RequestId == RequestId && reply.Route == Key.Route && reply.PresentationId == PresentationId && reply.OwnerEpoch == OwnerEpoch && reply.Name == Key.Name && reply.Contract == Key.Contract && string.Equals(ConnectionKey,connectionKey,StringComparison.Ordinal) && string.Equals(ClientKey,clientKey,StringComparison.Ordinal); public void Dispose() => Cancellation?.Dispose();
+        public void CompleteOutput(object? value) => _completion.TrySetResult(value); public void CompleteException(Exception error) => _completion.TrySetException(error); public bool Matches(InteractionReply reply, string? connectionKey, string? clientKey) => reply.RequestId == RequestId && reply.Route == Key.Route && reply.PresentationId == PresentationId && reply.OwnerSequence == OwnerSequence && reply.Name == Key.Name && reply.Contract == Key.Contract && string.Equals(ConnectionKey,connectionKey,StringComparison.Ordinal) && string.Equals(ClientKey,clientKey,StringComparison.Ordinal); public void Dispose() => Cancellation?.Dispose();
     }
     private sealed class CancellationLease(CancellationTokenRegistration registration, CancellationTokenSource linked,
         CancellationTokenSource? timeout) : IDisposable
@@ -1132,13 +1132,13 @@ public sealed class BridgeInteractionRouter : IDisposable
             Interlocked.Exchange(ref _timeout, null)?.Dispose();
         }
     }
-    private sealed class Receipt(string requestId, string route, string presentationId, long ownerEpoch,
+    private sealed class Receipt(string requestId, string route, string presentationId, long ownerSequence,
         string name, string contract, string? connectionKey, string? clientKey, string replySignature)
     {
         public string RequestId { get; } = requestId;
         public string Route { get; } = route;
         public string PresentationId { get; } = presentationId;
-        public long OwnerEpoch { get; } = ownerEpoch;
+        public long OwnerSequence { get; } = ownerSequence;
         public string Name { get; } = name;
         public string Contract { get; } = contract;
         public string? ConnectionKey { get; } = connectionKey;
@@ -1146,12 +1146,12 @@ public sealed class BridgeInteractionRouter : IDisposable
         public string ReplySignature { get; } = replySignature;
 
         public Receipt(PendingRequest request, InteractionReply reply) : this(request.RequestId, request.Key.Route,
-            request.PresentationId, request.OwnerEpoch, request.Key.Name, request.Key.Contract,
+            request.PresentationId, request.OwnerSequence, request.Key.Name, request.Key.Contract,
             request.ConnectionKey, request.ClientKey, Signature(reply)) { }
 
         public bool Matches(InteractionReply reply, string? connectionKey, string? clientKey) =>
             reply.RequestId == RequestId && reply.Route == Route && reply.PresentationId == PresentationId
-            && reply.OwnerEpoch == OwnerEpoch && reply.Name == Name && reply.Contract == Contract
+            && reply.OwnerSequence == OwnerSequence && reply.Name == Name && reply.Contract == Contract
             && ReplySignature == Signature(reply)
             && string.Equals(ConnectionKey, connectionKey, StringComparison.Ordinal)
             && string.Equals(ClientKey, clientKey, StringComparison.Ordinal);
@@ -1165,7 +1165,7 @@ public sealed class BridgeInteractionRouter : IDisposable
         public string Name { get; } = name;
         public string Contract { get; } = contract;
     }
-    private sealed record InteractionReply(string Kind, string RequestId, string Route, string PresentationId, long OwnerEpoch, string Name, string Contract, JsonElement? Output)
+    private sealed record InteractionReply(string Kind, string RequestId, string Route, string PresentationId, long OwnerSequence, string Name, string Contract, JsonElement? Output)
     {
         public string OutputSignature { get; init; } = "";
     }

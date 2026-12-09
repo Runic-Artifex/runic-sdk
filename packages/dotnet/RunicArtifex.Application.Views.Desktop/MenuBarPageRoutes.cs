@@ -11,7 +11,7 @@ namespace RunicArtifex.Application.Views.Menus;
 
 // B10 in-page menu bar (D036.8, D036.10, D036.14): the reserved route through which a page renders the host's menu bar
 // with its own components (@runic-artifex/views createMenuBarController). The wire is menu bar page protocol 2 in
-// specs/desktop/menu-bar-page.md, on the Views protocol 4 channel. One source for both hosts:
+// specs/desktop/menu-bar-page.md, on the Views protocol 5 channel. One source for both hosts:
 // RunicArtifex.Application.Views.CsWebUi compiles this file, with MenuCommandBinding.cs and the planner, through its own
 // IMenuBarSource and IMenuBarPageWindow; it references neither RunicArtifex.Desktop nor Views.Desktop.
 // - Requests to the reserved route rax.menu-bar, or rax.menu-bar during the rename window (specs/application,

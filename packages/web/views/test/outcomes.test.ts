@@ -279,7 +279,7 @@ test("an unknown or undeclared error kind is a failed BridgeError", async () => 
 test("a hello reply of another protocol version fails the connect with one protocol diagnostic", async () => {
   const mismatch = (route: string, host: RegExp) => (error: unknown) => error instanceof BridgeError && error.kind === "failed"
     && error.route === route && error.reason === "protocol-mismatch" && host.test(error.message)
-    && /this client implements protocol 4/.test(error.message)
+    && /this client implements protocol 5/.test(error.message)
     && /RunicArtifex\.Application\.Views and @runic-artifex\/views of one release/.test(error.message);
   const { diagnostics, stop } = captureDiagnostics();
   try {
@@ -293,7 +293,7 @@ test("a hello reply of another protocol version fails the connect with one proto
     await assert.rejects(connect("other"), mismatch("other", /uses Views protocol 3/));
     // One cause in the console: no generic `failed` and no `version` diagnostic beside it.
     assert.deepEqual(diagnostics.map(diagnostic => [diagnostic.kind, diagnostic.code]), [["error", "protocol"]]);
-    assert.match(diagnostics[0]!.message, /uses Views protocol 3, but this client implements protocol 4/);
+    assert.match(diagnostics[0]!.message, /uses Views protocol 3, but this client implements protocol 5/);
     // The first open went out with the hello (README "Handshake"); nothing is sent after the refusal.
     assert.equal(bridge.calls.filter(call => call.kind === "open").length, 1);
 
@@ -331,7 +331,7 @@ test("a host bridge without request is refused as protocol 3 with one protocol d
   const { diagnostics, stop } = captureDiagnostics();
   try {
     const refused = (error: unknown) => error instanceof BridgeError && error.kind === "failed" && error.reason === "protocol-mismatch"
-      && /implements Views protocol 3 or earlier/.test(error.message) && /this client implements protocol 4/.test(error.message);
+      && /implements Views protocol 3 or earlier/.test(error.message) && /this client implements protocol 5/.test(error.message);
     await assert.rejects(connect(), refused);
     await assert.rejects(connect("other"), refused);
     assert.deepEqual(diagnostics.map(diagnostic => [diagnostic.kind, diagnostic.code]), [["error", "protocol"]]);
@@ -351,8 +351,8 @@ test("a reopen after a reconnect fails when the host now speaks another protocol
   try {
     // A dev host rebuilt against packages of another release.
     bridge.intercept(call => call.kind === "hello"
-      ? { ok: false, protocol: 5, implementation: { name: "RunicArtifex.Application.Views", version: "9.0.0" },
-        error: { kind: "failed", reason: "protocol-mismatch", message: "The producer implements protocol 5." } } : undefined);
+      ? { ok: false, protocol: 6, implementation: { name: "RunicArtifex.Application.Views", version: "9.0.0" },
+        error: { kind: "failed", reason: "protocol-mismatch", message: "The producer implements protocol 6." } } : undefined);
     bridge.view("editor", { state: { title: "stale" } });
     bridge.disconnect();
     bridge.reconnect();
@@ -577,8 +577,8 @@ test("the mock Bridge answers declared failures for commands, operations and str
   assert.deepEqual(saved, { ok: false, revision: editor.revision,
     error: { kind: "domain-failed", message: "Save failed.", failure: { $case: "titleRequired" } } });
   // The mock names itself and this release in every hello reply, as a producer does.
-  const hello = JSON.parse(await bridge.request(JSON.stringify({ kind: "hello", protocol: 4, session: "s", client: { name: "c", version: "1" } }))) as Record<string, unknown>;
-  assert.equal(hello["protocol"], 4);
+  const hello = JSON.parse(await bridge.request(JSON.stringify({ kind: "hello", protocol: 5, session: "s", client: { name: "c", version: "1" } }))) as Record<string, unknown>;
+  assert.equal(hello["protocol"], 5);
   assert.deepEqual(hello["implementation"], { name: "@runic-artifex/views/mock", version: viewsVersion });
   assert.deepEqual(await client.commandOutcome("save", decodeFailure), bridgeFailure({ $case: "titleRequired" }));
 
@@ -651,7 +651,7 @@ test("a typed mock encodes declared failures", async () => {
 
 // specs/application/fixtures/domain-failures: the wire .NET writes and the outcome a declared client reports. The
 // fixtures predate protocol 4: a command reply's `"state": {}` stands for the state after the call, which a
-// protocol-4 reply names by `revision`, and a terminal status gets the revision of the route.
+// protocol-5 reply names by `revision`, and a terminal status gets the revision of the route.
 interface Fixture {
   readonly scenario: string;
   readonly wire: Record<string, unknown>;

@@ -22,7 +22,7 @@ globalThis.__raxBridge = {
     const message = JSON.parse(text);
     const reply = value => Promise.resolve(JSON.stringify(value));
     switch (message.kind) {
-      case "hello": return reply({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features: [] });
+      case "hello": return reply({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features: [] });
       case "open": return reply({ ok: true, presentation: "ok", revision: 7, state: { title: "Draft", count: 3, tags: ["a", "b"], owner: { name: "Ada" } } });
       default: return reply({ ok: true });
     }

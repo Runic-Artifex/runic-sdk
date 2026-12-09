@@ -40,7 +40,7 @@ internal sealed class MenuBarPageIdentityChecks
         // Two browsers show the window; each page handles the request and the question.
         foreach (var (connection, client, presentation) in new[] { ("connection-a", "client-a", "page-a"), ("connection-b", "client-b", "page-b") })
         {
-            Send(transport, $$"""{"kind":"hello","protocol":4,"session":"s-{{connection}}","client":{"name":"t","version":"1"},"features":["view-requests/1"]}""", connection, client);
+            Send(transport, $$"""{"kind":"hello","protocol":5,"session":"s-{{connection}}","client":{"name":"t","version":"1"},"features":["view-requests/1"]}""", connection, client);
             var opened = Send(transport, $$"""{"kind":"open","route":"{{Route}}","presentation":"{{presentation}}","handlers":[{"name":"confirm","contract":"{{ConfirmContract}}"}]}""", connection, client);
             Require(opened["registration"]?.GetValue<string>() == "ok", $"The page did not open: {opened}");
             var registered = Send(transport, $$"""{"kind":"view-requests","route":"{{Route}}","presentation":"{{presentation}}","generation":1,"requests":[{"name":"focus","contract":"{{FocusContract}}"}]}""", connection, client);
@@ -64,7 +64,7 @@ internal sealed class MenuBarPageIdentityChecks
         Send(transport, JsonSerializer.Serialize(new Dictionary<string, object>
         {
             ["kind"] = "interaction-reply", ["route"] = Route, ["presentation"] = "page-b",
-            ["requestId"] = question.Json["requestId"]!.GetValue<string>(), ["ownerEpoch"] = question.Json["ownerEpoch"]!.GetValue<long>(),
+            ["requestId"] = question.Json["requestId"]!.GetValue<string>(), ["ownerSequence"] = question.Json["ownerSequence"]!.GetValue<long>(),
             ["name"] = "confirm", ["contract"] = ConfirmContract, ["outcome"] = "answered", ["output"] = true,
         }), "connection-b", "client-b");
         Require(await model.Answered.Task.WaitScaledAsync(TimeSpan.FromSeconds(5)), "Page b's answer did not reach the ViewModel.");
@@ -96,7 +96,7 @@ internal sealed class MenuBarPageIdentityChecks
         routes.Attach(new WebUiMenuBarPageWindow(bar, commands), commands);
         foreach (var (connection, client, presentation) in new[] { ("connection-a", "client-a", "page-a"), ("connection-b", "client-b", "page-b") })
         {
-            Send(transport, $$$"""{"kind":"hello","protocol":4,"session":"s-{{{connection}}}","client":{"name":"t","version":"1"}}""", connection, client);
+            Send(transport, $$$"""{"kind":"hello","protocol":5,"session":"s-{{{connection}}}","client":{"name":"t","version":"1"}}""", connection, client);
             var opened = Send(transport, $$"""{"kind":"open","route":"{{Route}}","presentation":"{{presentation}}","handlers":[{"name":"confirm","contract":"{{ConfirmContract}}"}]}""", connection, client);
             Require(opened["registration"]?.GetValue<string>() == "ok", $"The page did not open: {opened}");
         }
@@ -114,7 +114,7 @@ internal sealed class MenuBarPageIdentityChecks
         Send(transport, JsonSerializer.Serialize(new Dictionary<string, object>
         {
             ["kind"] = "interaction-reply", ["route"] = Route, ["presentation"] = "page-b",
-            ["requestId"] = question.Json["requestId"]!.GetValue<string>(), ["ownerEpoch"] = question.Json["ownerEpoch"]!.GetValue<long>(),
+            ["requestId"] = question.Json["requestId"]!.GetValue<string>(), ["ownerSequence"] = question.Json["ownerSequence"]!.GetValue<long>(),
             ["name"] = "confirm", ["contract"] = ConfirmContract, ["outcome"] = "answered", ["output"] = true,
         }), "connection-b", "client-b");
         Require(await model.LaterAnswered.Task.WaitScaledAsync(TimeSpan.FromSeconds(5)), "Page b's answer did not reach the command.");
@@ -137,7 +137,7 @@ internal sealed class MenuBarPageIdentityChecks
         var bar = new WebUiMenuBar([new DesktopMenu("File", [new DesktopMenuItem("Ask", "file.ask")])]);
         using var commands = await WebUiMenuCommands.BindAsync(bar, session.ModelContext, model.GetMenuCommand, NullLogger.Instance, window: session);
 
-        Send(transport, """{"kind":"hello","protocol":4,"session":"s-a","client":{"name":"t","version":"1"}}""", "connection-a", "client-a");
+        Send(transport, """{"kind":"hello","protocol":5,"session":"s-a","client":{"name":"t","version":"1"}}""", "connection-a", "client-a");
         var opened = Send(transport, $$"""{"kind":"open","route":"{{Route}}","presentation":"page-a","handlers":[{"name":"confirm","contract":"{{ConfirmContract}}"}]}""",
             "connection-a", "client-a");
         Require(opened["registration"]?.GetValue<string>() == "ok", $"The page did not open: {opened}");
@@ -151,7 +151,7 @@ internal sealed class MenuBarPageIdentityChecks
         Send(transport, JsonSerializer.Serialize(new Dictionary<string, object>
         {
             ["kind"] = "interaction-reply", ["route"] = Route, ["presentation"] = "page-a",
-            ["requestId"] = question.Json["requestId"]!.GetValue<string>(), ["ownerEpoch"] = question.Json["ownerEpoch"]!.GetValue<long>(),
+            ["requestId"] = question.Json["requestId"]!.GetValue<string>(), ["ownerSequence"] = question.Json["ownerSequence"]!.GetValue<long>(),
             ["name"] = "confirm", ["contract"] = ConfirmContract, ["outcome"] = "answered", ["output"] = true,
         }), "connection-a", "client-a");
         Require(await model.AskedAfterAwait.Task.WaitScaledAsync(TimeSpan.FromSeconds(5)), "The page's answer did not reach the command.");

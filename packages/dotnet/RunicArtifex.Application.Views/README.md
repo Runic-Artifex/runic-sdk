@@ -5173,7 +5173,7 @@ uses all of it.
 
 ### Back and the URL
 
-With Views protocol 4's `navigation-path/1` (since 0.16), a page goes back in
+With Views protocol 5's `navigation-path/1` (since 0.16), a page goes back in
 its window as a Back button does, and can keep its URL in step with the
 window's navigation, on Runic Desktop and CS-WebUI alike.
 
@@ -5443,7 +5443,7 @@ connection and 30 per window a minute, so a page that reloads or reconnects
 gets no fresh budget, and logs event 1151 `PageErrorsSuppressed` or 1152
 `WindowPageErrorsSuppressed` once when it starts counting.
 
-Reporting is a Views protocol 4 feature, `client-errors/1`
+Reporting is a Views protocol 5 feature, `client-errors/1`
 ([page errors](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/README.md#page-errors)):
 a page and host of 0.16 or later use it, and with an earlier host the page
 drops its reports. The returned function removes the reporter. Errors still

@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "canonical.strings",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "canonical",
   "description": "String escaping (RFC 8785 section 3.2.2.2) and the I-JSON rules for strings.",
   "roles": ["producer"],

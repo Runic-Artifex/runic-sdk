@@ -1,6 +1,6 @@
 # Runic Application Views protocol
 
-This is the Runic Application Views protocol, version 4, between a **producer** (the backend that owns a window's
+This is the Runic Application Views protocol, version 5, between a **producer** (the backend that owns a window's
 Views and their state) and a **client** (the page runtime that shows them). It is a message protocol: the client
 sends requests and receives one reply per request, and the producer pushes messages to the client.
 
@@ -89,8 +89,8 @@ interface RaxBridgeClient {
   [revision rule](#state-and-revisions) makes the order irrelevant.
 - A reply that is not a JSON object of the profile, including an empty string, is an invalid response: the client
   rejects the call with `failed`.
-- A protocol-4 host script also keeps a `call(name)` member for pages of protocol 3. It answers a name that ends in
-  `Snapshot` with `{"ok":true,"state":{"revision":0},"error":null,"protocol":4}` and every other name with
+- A protocol-5 host script also keeps a `call(name)` member for pages of protocol 3. It answers a name that ends in
+  `Snapshot` with `{"ok":true,"state":{"revision":0},"error":null,"protocol":5}` and every other name with
   `{"ok":false,"state":null,"error":{"kind":"released","message":"This View was released."}}`, so a cached protocol-3
   page reports its protocol diagnostic. The first `call` of a page SHOULD also write one warning to the page console
   that names the call and points to `request`, since code written for protocol 3 otherwise sees only released Views.
@@ -189,13 +189,13 @@ can share one document.
 The first request on each connection is `hello`:
 
 ```json
-{"kind":"hello","protocol":4,"session":"6f1c2a9e-0d4b-4c51-9a83-5d2f7e1b0c44","client":{"name":"@runic-artifex/views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
-{"ok":true,"protocol":4,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
+{"kind":"hello","protocol":5,"session":"6f1c2a9e-0d4b-4c51-9a83-5d2f7e1b0c44","client":{"name":"@runic-artifex/views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
+{"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
 ```
 
 | Member | Contract |
 | --- | --- |
-| `protocol` | The protocol version the sender implements: `4`. |
+| `protocol` | The protocol version the sender implements: `5`. |
 | `session` | An identifier the client chooses for this connection. A client MUST send a new session for each connection. |
 | `client`, `implementation` | `{name, version}`: the name of the client or producer implementation (1 to 128 characters) and its version (1 to 64 characters, SemVer without build metadata recommended). They are informational. |
 | `release` | Optional, in a reply: the Runic release the producer belongs to, the version of the release train whose packages it ships with, such as `0.24.0` (1 to 64 characters, SemVer without build metadata). A Runic producer in any language sends it; another producer omits it. Since 0.24. |
@@ -205,8 +205,8 @@ The first request on each connection is `hello`:
 Producer rules:
 
 - Every reply to a `hello`, successful or not, carries the producer's `protocol` and `implementation`.
-- A `hello` whose `protocol` is not 4 is answered
-  `{"ok":false,"protocol":4,"implementation":{…},"error":{"kind":"failed","reason":"protocol-mismatch","message":"…"}}`.
+- A `hello` whose `protocol` is not 5 is answered
+  `{"ok":false,"protocol":5,"implementation":{…},"error":{"kind":"failed","reason":"protocol-mismatch","message":"…"}}`.
   The producer logs this once per connection, naming both versions.
 - A `hello` without a valid `protocol`, `session` or `client`, or whose `features` is present but not an array of at
   most 64 strings of at most 64 characters each, is `rejected` with `invalid-request`. So is a second `hello` on a
@@ -1882,9 +1882,9 @@ confirmation.
 | Message | Members |
 | --- | --- |
 | request `interactions` | `route`, `presentation`, `generation`, `handlers: [{name, contract}]` |
-| push `interaction` | `route`, `presentation`, `requestId`, `ownerEpoch`, `name`, `contract`, `expiresAt` (absent for no deadline with `open-ended-interactions/1`), `input` |
-| push `interaction-cancelled` | `route`, `presentation`, `requestId`, `ownerEpoch`, `message` |
-| request `interaction-reply` | `route`, `presentation`, `requestId`, `ownerEpoch`, `name`, `contract`, `outcome`, `output?` |
+| push `interaction` | `route`, `presentation`, `requestId`, `ownerSequence`, `name`, `contract`, `expiresAt` (absent for no deadline with `open-ended-interactions/1`), `input` |
+| push `interaction-cancelled` | `route`, `presentation`, `requestId`, `ownerSequence`, `message` |
+| request `interaction-reply` | `route`, `presentation`, `requestId`, `ownerSequence`, `name`, `contract`, `outcome`, `output?` |
 
 - **Registration.** `handlers` lists the interactions the presentation answers. `contract` is the string the generated
   contract defines for the interaction's input and output. The reply is `{ok:true, registration}`:
@@ -1899,11 +1899,11 @@ confirmation.
   A request not pushed yet whose handler the presentation no longer registers ends as cancelled.
 - **Requests.** The producer pushes `interaction` to the presentation's connection. `expiresAt` is an
   `offset-date-time` after which the request times out ([interaction deadlines](#interaction-deadlines)), and
-  `ownerEpoch` a number the producer assigns that the reply repeats. Despite its name, it is a counter, not an epoch:
-  it marks no period of the presentation's life, and it is not the presentation epoch of `presentation-epoch/1`,
-  with or without the feature. The .NET producer counts the `interaction` pushes of each presentation it opened and
+  `ownerSequence` a number the producer assigns that the reply repeats. It is a counter (protocol 4 named it
+  `ownerEpoch`): it marks no period of the presentation's life, and it is not the presentation epoch of
+  `presentation-epoch/1`, with or without the feature. The .NET producer counts the `interaction` pushes of each presentation it opened and
   gives each push the next count, 1, 2, 3 and so on; a page treats it as an opaque number to repeat, and a reply whose
-  `ownerEpoch` differs from its request's is `stale`. `input` is encoded as the interaction's input type.
+  `ownerSequence` differs from its request's is `stale`. `input` is encoded as the interaction's input type.
 - **Cancellation.** When a request that the producer pushed ends before the page answered while its presentation is
   still open, the producer pushes `interaction-cancelled` with a human-readable `message`: when it times out, when its
   scope ends (its command ends or is cancelled, also by an operation's `cancel` or the window's close:
@@ -1918,7 +1918,7 @@ confirmation.
   `already-completed`. A reply on a route the producer does not serve is `released`, as every request on such a route
   is. A request that ends because its presentation closed fails the interaction as cancelled; one that times out
   fails it with a timeout.
-- **Identity.** A reply matches its request when `requestId`, `route`, `presentation`, `ownerEpoch`, `name` and
+- **Identity.** A reply matches its request when `requestId`, `route`, `presentation`, `ownerSequence`, `name` and
   `contract` are the request's and it comes from the request's connection, the one its presentation is open on. The
   connection is part of the identity: a reply from another connection of the window, also one of the same client, is
   `stale` and settles nothing, and a repeat of an accepted reply is `already-completed` only on that connection too
@@ -2226,7 +2226,7 @@ Requests:
 | `cancel` | `route`, `member`, `operation`, `contract` | `cancellation` |
 | `stream` | `route`, `member`, `operation`, `contract`, `cursor` | `page` |
 | `interactions` | `route`, `presentation`, `generation`, `handlers` | `registration` |
-| `interaction-reply` | `route`, `presentation`, `requestId`, `ownerEpoch`, `name`, `contract`, `outcome`, `output?` | `result` |
+| `interaction-reply` | `route`, `presentation`, `requestId`, `ownerSequence`, `name`, `contract`, `outcome`, `output?` | `result` |
 | `view-requests` (`view-requests/1`) | `route`, `presentation`, `generation`, `requests` | `registration` |
 | `presented` (`presented/1`) | `route`, `revision` | none |
 | `query-rows` (`query-collections/1`) | `route`, `member`, `start`, `count` | `version`, `total`, `start`, `keys`, `rows` |
@@ -2254,8 +2254,8 @@ Pushes:
 | `frame` | `route`, `baseRevision`, `revision`, `changes` | every connection |
 | `failure` | `route`, `revision`, `error` | every connection |
 | `operation` | `route`, `member`, `operation`, `contract`, `status` | each watching connection |
-| `interaction` | `route`, `presentation`, `requestId`, `ownerEpoch`, `name`, `contract`, `expiresAt` (absent for no deadline with `open-ended-interactions/1`), `input` | the presentation's connection |
-| `interaction-cancelled` | `route`, `presentation`, `requestId`, `ownerEpoch`, `message` | the presentation's connection |
+| `interaction` | `route`, `presentation`, `requestId`, `ownerSequence`, `name`, `contract`, `expiresAt` (absent for no deadline with `open-ended-interactions/1`), `input` | the presentation's connection |
+| `interaction-cancelled` | `route`, `presentation`, `requestId`, `ownerSequence`, `message` | the presentation's connection |
 | `view-request` (`view-requests/1`) | `route`, `presentation`, `revision`, `name`, `contract`, `input` | the connection of each selected presentation |
 | `present` (`presented/1`) | `route`, `revision` | while a wait is pending, each connection that uses `presented/1` and has an open presentation of the route |
 | `closing` (`presented/1`) | none | each connection that uses `presented/1` |
@@ -2380,3 +2380,4 @@ sides must implement are [features](#features), listed in `hello`.
 | 2 | 0.9 | The `domain-failed` error and operation status kind. |
 | 3 | 0.10 | A released View answers `released` instead of `disconnected`; the reply error `reason`; a strict version check ([protocol 3](https://github.com/Runic-Artifex/runic-sdk/blob/v0.12.1/specs/application/README.md)). |
 | 4 | 0.13 | One message channel with `hello`; `set` changes in frames; replies by revision; edit numbers; `open`/`close`; operation `watch` and `progress`; RFC 8785 canonical form; value types named by value; ISO 8601 durations; a language-neutral specification and conformance corpus. 0.14 added, without a version change, `hello` `features` with the first feature `text-splice/1`, and requests held behind the `hello`. 0.15 added, without a version change, the features `presentation-epoch/1` and `presented/1`, and 0.16 the features `view-requests/1`, `region-collections/1`, `query-collections/1`, `validation-pending/1` and `translation-text/1`, and the value type `text-reference`, and 0.17 the features `appearance/1` and `client-languages/1`, and 0.18 the feature `hosted-regions/1`, and 0.19 the `appearance` push's `override` member and the `colorScheme` member of `hosted-region-content` and `hosted-region-update`, and 0.20 the features `trace-context/1` and `handler-timing/1`, and 0.23 the feature `open-ended-interactions/1`, and 0.24 the feature `view-contract/1` and the `hello` reply's `release` member. |
+| 5 | 0.25 | The Runic Artifex rename (D079.27): the producer's name is `RunicArtifex.Application.Views`, host-service routes start with `rax.`, the page's host bridge is `__raxBridge`, and uploads go to `/_rax/upload` with `X-Rax-Upload-*` headers; through 1.0.x a client and a producer accept both spellings of the names in the [rename window](#rename-window). The interaction member `ownerEpoch` is `ownerSequence`, which names what it is. Nothing else changes. |

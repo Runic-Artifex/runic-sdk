@@ -1,4 +1,4 @@
-// Checks the mock producer against Views protocol 4 (specs/application/README.md), driving it as a client does:
+// Checks the mock producer against Views protocol 5 (specs/application/README.md), driving it as a client does:
 // requests through `bridge.request` and pushes through `bridge.onMessage`. Every reply and push must be a valid
 // message for the client, replies follow the frames they include, edits and checked writes follow the producer
 // rules, and values compare canonically (RFC 8785).
@@ -68,7 +68,7 @@ class RawClient {
   }
 
   hello(session = `session-${++sessions}`): Promise<Reply> {
-    return this.send({ kind: "hello", protocol: 4, session, client });
+    return this.send({ kind: "hello", protocol: 5, session, client });
   }
 
   frames(route: string): Extract<Push, { kind: "frame" }>[] {
@@ -125,7 +125,7 @@ test("hello: a request before hello is no-hello, and the connection gets no push
   assert.equal(raw.pushes.length, 0);
   const hello = await raw.hello();
   assert.equal(hello.ok, true);
-  assert.equal(hello["protocol"], 4);
+  assert.equal(hello["protocol"], 5);
   assert.equal(typeof (hello["implementation"] as { name: unknown }).name, "string");
   view.update({ title: "c" });
   assert.equal(raw.pushes.length, 1);
@@ -137,15 +137,15 @@ test("hello: another protocol is refused, and every hello reply carries the prod
   const mismatch = await raw.send({ kind: "hello", protocol: 3, session: "s-1", client });
   assert.equal(mismatch.ok, false);
   assert.deepEqual(errorOf(mismatch), { kind: "failed", reason: "protocol-mismatch" });
-  assert.equal(mismatch["protocol"], 4);
+  assert.equal(mismatch["protocol"], 5);
   assert.ok(mismatch["implementation"]);
   // A refused hello does not complete the handshake.
   assert.equal((await raw.hello("s-2")).ok, true);
   const second = await raw.hello("s-3");
   assert.deepEqual(errorOf(second), { kind: "rejected", reason: "invalid-request" });
-  assert.equal(second["protocol"], 4);
+  assert.equal(second["protocol"], 5);
   assert.ok(second["implementation"]);
-  const missing = await raw.send({ kind: "hello", protocol: 4, client });
+  const missing = await raw.send({ kind: "hello", protocol: 5, client });
   assert.deepEqual(errorOf(missing), { kind: "rejected", reason: "invalid-request" });
   raw.done();
 });
@@ -153,7 +153,7 @@ test("hello: another protocol is refused, and every hello reply carries the prod
 test("hello without a valid client is rejected with invalid-request", async () => {
   const { raw } = await connected();
   for (const invalid of [undefined, "conformance", { name: "", version: "1.0.0" }, { name: "conformance" }]) {
-    const reply = await raw.send({ kind: "hello", protocol: 4, session: `s-${String(sessions++)}`, ...(invalid === undefined ? {} : { client: invalid }) });
+    const reply = await raw.send({ kind: "hello", protocol: 5, session: `s-${String(sessions++)}`, ...(invalid === undefined ? {} : { client: invalid }) });
     assert.deepEqual(errorOf(reply), { kind: "rejected", reason: "invalid-request" }, JSON.stringify(invalid));
   }
   raw.done();
@@ -163,11 +163,11 @@ test("hello: the session of a closed connection is released, and a new session w
   const { bridge, raw } = await connected();
   assert.equal((await raw.hello("closed")).ok, true);
   bridge.disconnect();
-  await assert.rejects(raw.send({ kind: "hello", protocol: 4, session: "x", client }), /disconnected/);
+  await assert.rejects(raw.send({ kind: "hello", protocol: 5, session: "x", client }), /disconnected/);
   bridge.reconnect();
-  const reply = await raw.send({ kind: "hello", protocol: 4, session: "closed", client });
+  const reply = await raw.send({ kind: "hello", protocol: 5, session: "closed", client });
   assert.deepEqual(errorOf(reply), { kind: "released", reason: undefined });
-  assert.equal(reply["protocol"], 4);
+  assert.equal(reply["protocol"], 5);
   // The new connection still needs a hello.
   assert.deepEqual(errorOf(await raw.send({ kind: "snapshot", route: "notes" })), { kind: "rejected", reason: "no-hello" });
   assert.equal((await raw.hello("open")).ok, true);
@@ -431,7 +431,7 @@ test("checked writes compare the expected value canonically and retries by reque
 test("checked writes of a text member carry a splice of the field's value at expectedVersion (text-splice/1)", async () => {
   const long = "Splices keep the text a page already has and send only what changed in it, here and now.";
   const { raw } = await connected({}, mock => mock.view("doc", { state: { body: long, count: 0 }, checkedFields: ["body", "count"], texts: ["body"] }));
-  await raw.send({ kind: "hello", protocol: 4, session: `session-${++sessions}`, client, features: ["text-splice/1"] });
+  await raw.send({ kind: "hello", protocol: 5, session: `session-${++sessions}`, client, features: ["text-splice/1"] });
   await raw.send({ kind: "open", route: "doc", presentation: "p-1" });
   const write = (requestId: string, members: Record<string, unknown>) => raw.send({ kind: "write", route: "doc", member: "body", requestId, ...members });
   // A splice that does not fit the field's value writes and retains nothing.
@@ -496,12 +496,12 @@ const features = ["text-splice/1", "presentation-epoch/1", "presented/1", "view-
 const producerFeatures = [...features.filter(feature => feature !== "navigation-path/1"), "validation-pending/1", "field-flush/1", "field-paths/1", "translation-text/1", "navigation-path/1", "appearance/1", "client-languages/1", "open-ended-interactions/1"];
 // The raw client sends no session with its requests, so it lists every feature but request-session/1.
 const helloWith = (raw: RawClient, list: readonly string[] = features.filter(feature => feature !== "request-session/1")) =>
-  raw.send({ kind: "hello", protocol: 4, session: `session-${++sessions}`, client, features: list });
+  raw.send({ kind: "hello", protocol: 5, session: `session-${++sessions}`, client, features: list });
 
 test("request-session/1: a request that names another session or none does not act for the connection", async () => {
   const { bridge, raw } = await connected();
   bridge.view("notes", { state: { title: "a" } });
-  const hello = await raw.send({ kind: "hello", protocol: 4, session: "s-page", client, features: ["request-session/1"] });
+  const hello = await raw.send({ kind: "hello", protocol: 5, session: "s-page", client, features: ["request-session/1"] });
   assert.ok((hello["features"] as string[]).includes("request-session/1"));
   assert.deepEqual(errorOf(await raw.send({ kind: "snapshot", route: "notes" })), { kind: "rejected", reason: "no-hello" });
   assert.deepEqual(errorOf(await raw.send({ kind: "receive", session: "s-other" })), { kind: "rejected", reason: "no-hello" });
@@ -796,12 +796,12 @@ test("region-collections/1: a close of a region whose close is pending joins it,
 test("client-languages/1: the mock keeps the hello's language tags in order, each once, and refuses languages that are not an array", async () => {
   // A refused hello does not complete the handshake, so one connection tries both.
   const { bridge, raw } = await connected();
-  const refused = await raw.send({ kind: "hello", protocol: 4, session: "s-1", client, features: ["client-languages/1"], languages: "de" });
+  const refused = await raw.send({ kind: "hello", protocol: 5, session: "s-1", client, features: ["client-languages/1"], languages: "de" });
   assert.deepEqual(errorOf(refused), { kind: "rejected", reason: "invalid-request" });
-  const tooMany = await raw.send({ kind: "hello", protocol: 4, session: "s-2", client, features: ["client-languages/1"],
+  const tooMany = await raw.send({ kind: "hello", protocol: 5, session: "s-2", client, features: ["client-languages/1"],
     languages: Array.from({ length: 17 }, (_, index) => `l${index}`) });
   assert.deepEqual(errorOf(tooMany), { kind: "rejected", reason: "invalid-request" });
-  const reply = await raw.send({ kind: "hello", protocol: 4, session: "s-3", client, features: ["client-languages/1"],
+  const reply = await raw.send({ kind: "hello", protocol: 5, session: "s-3", client, features: ["client-languages/1"],
     languages: ["de-CH", "de", "DE", "de_CH", "en"] });
   assert.equal(reply.ok, true);
   assert.ok((reply["features"] as string[]).includes("client-languages/1"));
@@ -809,7 +809,7 @@ test("client-languages/1: the mock keeps the hello's language tags in order, eac
   raw.done();
   // Without the feature the member is ignored.
   const other = await connected();
-  assert.equal((await other.raw.send({ kind: "hello", protocol: 4, session: "s-4", client, languages: 7 })).ok, true);
+  assert.equal((await other.raw.send({ kind: "hello", protocol: 5, session: "s-4", client, languages: 7 })).ok, true);
   assert.deepEqual(other.bridge.clientLanguages, []);
   other.raw.done();
 });

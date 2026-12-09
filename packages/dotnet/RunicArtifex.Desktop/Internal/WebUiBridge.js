@@ -244,7 +244,7 @@
     }
   }
 
-  // A Views message (Views protocol 4) is one UTF-8 JSON object, which has no raw NUL. Its text goes to the
+  // A Views message (Views protocol 5) is one UTF-8 JSON object, which has no raw NUL. Its text goes to the
   // listeners that rax-desktop-views.js registers on __raxDesktopViews, in the order the messages arrived.
   // Parsing nothing and evaluating no script lets a Content-Security-Policy without 'unsafe-eval' receive it.
   function dispatchViewsMessage(data) {

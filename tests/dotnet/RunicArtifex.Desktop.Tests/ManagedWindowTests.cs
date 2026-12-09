@@ -136,7 +136,7 @@ public sealed class ManagedWindowTests
         }
     }
 
-    // Views protocol 4 (P3): the calls of one connection are admitted in the order they arrived. Each call used to
+    // Views protocol 5 (P3): the calls of one connection are admitted in the order they arrived. Each call used to
     // yield to the thread pool before it took the admission gate, so two calls sent back to back could be admitted in
     // either order: two keystrokes could reach .NET as "12" and then "1".
     [Test]

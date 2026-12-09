@@ -25,7 +25,7 @@ public static class RaxViewsTelemetry
 
     /// <summary>
     /// The category of the errors that pages report with <c>installErrorReporting()</c> of <c>@runic-artifex/views</c>
-    /// (Views protocol 4 feature <c>client-errors/1</c>): event 1150 <c>PageError</c>, 1151 <c>PageErrorsSuppressed</c> and
+    /// (Views protocol 5 feature <c>client-errors/1</c>): event 1150 <c>PageError</c>, 1151 <c>PageErrorsSuppressed</c> and
     /// 1152 <c>WindowPageErrorsSuppressed</c>.
     /// </summary>
     /// <remarks>
@@ -371,7 +371,7 @@ internal static partial class ViewsLog
         Message = "The navigation entry that started Bridge operation {Member} on route {Route} retired; its retirement policy is {Policy}.")]
     internal static partial void OperationRetired(ILogger logger, string member, RaxOperationRetirement policy, string route);
 
-    // Views protocol 4 dispatcher (BridgeDispatcher): logged once per connection.
+    // Views protocol 5 dispatcher (BridgeDispatcher): logged once per connection.
     [LoggerMessage(EventId = 1018, EventName = "BridgeProtocolMismatch", Level = LogLevel.Warning,
         Message = "A page on connection {Connection} implements Views protocol {ClientProtocol}, and this host implements protocol {HostProtocol}; the page was refused. Use the Runic packages of one release and rebuild the frontend.")]
     internal static partial void ProtocolMismatch(ILogger logger, long clientProtocol, int hostProtocol, string connection);

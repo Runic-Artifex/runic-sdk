@@ -385,7 +385,7 @@ internal sealed class CodegenShapeTests
             "A C# type named like a TypeScript reserved word was not renamed.");
     }
 
-    // The generated client reads a real NamingViewModel state over Views protocol 4.
+    // The generated client reads a real NamingViewModel state over Views protocol 5.
     [Test]
     public async Task GeneratedClientReadsSpecialWireNamesAsync()
     {

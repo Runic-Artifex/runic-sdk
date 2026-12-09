@@ -57,7 +57,7 @@ internal sealed class BridgeOperationRouter : IDisposable
             ? null : Handle(request);
     }
 
-    // The registry's status of a protocol-4 operation for a member.
+    // The registry's status of a protocol-5 operation for a member.
     internal BridgeOperationStatus Lookup(BridgeOperationIdentity identity, string member) =>
         _operations.Lookup(identity.RegistryKey, member);
 
@@ -65,7 +65,7 @@ internal sealed class BridgeOperationRouter : IDisposable
     internal void SetAdmissionRevision(BridgeOperationIdentity identity, long revision) =>
         _operations.SetAdmissionRevision(identity.RegistryKey, revision);
 
-    // status, watch, unwatch, cancel and stream (protocol 4) of an operation member the route has; the route checked
+    // status, watch, unwatch, cancel and stream (protocol 5) of an operation member the route has; the route checked
     // the member. Returns the reply.
     internal ReadOnlyMemory<byte> Handle(BridgeRouteRequest request)
     {
@@ -183,7 +183,7 @@ internal sealed class BridgeOperationRouter : IDisposable
         _ => throw new ArgumentOutOfRangeException(nameof(kind)),
     };
 
-    // {"ok":true, revision, admission, reason?, status?}: the reply of a protocol-4 start that the window answered.
+    // {"ok":true, revision, admission, reason?, status?}: the reply of a protocol-5 start that the window answered.
     // status is the operation's current status for accepted and duplicate; reason names a rejection.
     // Without a revision, the start released its own route (released: true).
     internal static byte[] EncodeStart(BridgeOperationAdmissionReply admission, BridgeOperationStatus? status, long? revision) =>
@@ -273,7 +273,7 @@ internal sealed class BridgeOperationRouter : IDisposable
             writer.WriteEndObject();
         });
 
-    // A protocol-4 status object (specs/application/README.md, "Status").
+    // A protocol-5 status object (specs/application/README.md, "Status").
     internal static void WriteStatus(Utf8JsonWriter writer, BridgeOperationStatus status)
     {
         writer.WriteStartObject();
@@ -359,7 +359,7 @@ internal readonly record struct BridgeOperationIdentity(string Contract, string 
         ? $"{Contract.Length}:{Contract}{RequestId.Length}:{RequestId}"
         : $"{Contract.Length}:{Contract}{RequestId.Length}:{RequestId}{Route.Length}:{Route}";
 
-    // A protocol-4 identity, from a request whose envelope was checked.
+    // A protocol-5 identity, from a request whose envelope was checked.
     internal static BridgeOperationIdentity Create(string contract, string route, string operation) =>
         Create(contract, operation) with { Route = route };
 
@@ -442,6 +442,6 @@ internal sealed record BridgeOperationAdmissionReply(
     string? Reason,
     BridgeOperationStatus? Terminal)
 {
-    // The command member of a protocol-4 start.
+    // The command member of a protocol-5 start.
     public string? Member { get; init; }
 }

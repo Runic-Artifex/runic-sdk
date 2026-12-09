@@ -1,4 +1,4 @@
-// Runs generated clients against the real generated bridges of GeneratedClientHarness.cs over Views protocol 4: the
+// Runs generated clients against the real generated bridges of GeneratedClientHarness.cs over Views protocol 5: the
 // generated decoders must read what .NET writes, and the generated encoders must write what .NET accepts.
 import { BridgeError } from "@runic-artifex/views";
 import { runToolkitGeneratedClient } from "./ToolkitGeneratedClientHarness.ts";

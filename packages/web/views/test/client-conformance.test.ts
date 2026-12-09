@@ -1,4 +1,4 @@
-// The client runner of the Views protocol 4 conformance corpus (specs/application/conformance/README.md): every
+// The client runner of the Views protocol 5 conformance corpus (specs/application/conformance/README.md): every
 // scenario whose roles include `client`, against a scripted host bridge, and the client's message vectors.
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -50,9 +50,9 @@ class Ids {
     const id = this.scenario.ids[name]!;
     if (id.kind === "wire") return id.value!;
     // A producer's value that this runner, playing the producer, writes first, such as an interaction's request id.
-    // The corpus gives such ids no value or type; an epoch is a number, anything else a string.
+    // The corpus gives such ids no value or type; an ownerSequence is a number (README, "Provided ids"), anything else a string.
     if (id.kind === "provided") {
-      const value = /epoch/i.test(name) ? 1 : `provided:${name}`;
+      const value = name === "ownerSequence" ? 1 : `provided:${name}`;
       this.bound.set(name, value);
       return value;
     }

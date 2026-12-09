@@ -7,11 +7,11 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Testing.Tests;
 
-// Views protocol 4, P3: the window's request dispatcher (specs/application/README.md, "Handshake", "Errors",
+// Views protocol 5, P3: the window's request dispatcher (specs/application/README.md, "Handshake", "Errors",
 // "receive" and "Transport"), through the in-memory transport and a transport without targeted pushes.
 public sealed class BridgeDispatcherTests
 {
-    private const string Hello = """{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"test-client","version":"1.0.0"}}""";
+    private const string Hello = """{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"test-client","version":"1.0.0"}}""";
 
     [Test]
     public void HelloNamesTheProtocolAndTheImplementation()
@@ -75,7 +75,7 @@ public sealed class BridgeDispatcherTests
 
         var refused = window.Transport.RequestAsync("""{"kind":"snapshot","route":"notes"}""").AsTask();
         await Task.Delay(20);
-        RequireError(window.Transport.Request("""{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"c","version":"5"}}"""), "failed", "protocol-mismatch");
+        RequireError(window.Transport.Request("""{"kind":"hello","protocol":6,"session":"s-1","client":{"name":"c","version":"5"}}"""), "failed", "protocol-mismatch");
         RequireError(await refused.WaitScaledAsync(TimeSpan.FromSeconds(5)), "rejected", "no-hello");
 
         var closed = window.Transport.RequestAsync("""{"kind":"snapshot","route":"notes"}""", "c2").AsTask();
@@ -111,7 +111,7 @@ public sealed class BridgeDispatcherTests
     {
         var log = new LogCapture();
         using var window = new Window(log: log);
-        var refused = window.Transport.Request("""{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"c","version":"5.0.0"}}""");
+        var refused = window.Transport.Request("""{"kind":"hello","protocol":6,"session":"s-1","client":{"name":"c","version":"5.0.0"}}""");
         var reply = RequireError(refused, "failed", "protocol-mismatch");
         Require(reply.GetProperty("protocol").GetInt32() == 4 && reply.GetProperty("implementation").ValueKind == JsonValueKind.Object,
             $"The refusal does not name the producer: {refused}");
@@ -130,11 +130,11 @@ public sealed class BridgeDispatcherTests
         foreach (var hello in new[]
         {
             """{"kind":"hello","session":"s-1","client":{"name":"c","version":"1"}}""",
-            """{"kind":"hello","protocol":4,"client":{"name":"c","version":"1"}}""",
-            """{"kind":"hello","protocol":4,"session":"","client":{"name":"c","version":"1"}}""",
-            """{"kind":"hello","protocol":4,"session":"s 1","client":{"name":"c","version":"1"}}""",
-            """{"kind":"hello","protocol":4,"session":"s-1"}""",
-            """{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"c","version":""}}""",
+            """{"kind":"hello","protocol":5,"client":{"name":"c","version":"1"}}""",
+            """{"kind":"hello","protocol":5,"session":"","client":{"name":"c","version":"1"}}""",
+            """{"kind":"hello","protocol":5,"session":"s 1","client":{"name":"c","version":"1"}}""",
+            """{"kind":"hello","protocol":5,"session":"s-1"}""",
+            """{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"c","version":""}}""",
         })
         {
             var reply = RequireError(window.Transport.Request(hello), "rejected", "invalid-request");

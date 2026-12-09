@@ -58,7 +58,7 @@ internal sealed class Program
         var url = view.Surface.Url;
         Check(ReferenceEquals(view.ViewModel, model), "The host substituted a model.");
         Check(ReferenceEquals(RaxModelContextRegistry.Shared.GetRequired(model), context), "The session changed the model context.");
-        _ = await calls.RequestAsync("{\"kind\":\"hello\",\"protocol\":4,\"session\":\"s-1\",\"client\":{\"name\":\"tests\",\"version\":\"0\"}}");
+        _ = await calls.RequestAsync("{\"kind\":\"hello\",\"protocol\":5,\"session\":\"s-1\",\"client\":{\"name\":\"tests\",\"version\":\"0\"}}");
         var save = calls.RequestAsync("{\"kind\":\"command\",\"route\":\"editor\",\"member\":\"save\"}").AsTask();
         await model.Started.Task.WaitScaledAsync(TimeSpan.FromSeconds(5));
         var result = await view.CloseAsync(TimeSpan.Zero);

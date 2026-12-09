@@ -3,7 +3,7 @@ using System.Text.Json;
 
 namespace RunicArtifex.Application.Views;
 
-// Writers of the Views protocol 4 envelope messages that the dispatcher and route handlers share: failure replies,
+// Writers of the Views protocol 5 envelope messages that the dispatcher and route handlers share: failure replies,
 // the hello reply and the receive reply. Each returns the message as UTF-8 that the caller owns.
 internal static class BridgeMessages
 {

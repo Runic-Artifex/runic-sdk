@@ -39,7 +39,7 @@ import { createConnection } from "node:net";
 
 const receipt = (results) => ({
   format: names.receipt,
-  corpus: { id: "views/4", root: "." },
+  corpus: { id: "views/5", root: "." },
   implementation: { id: "demo" },
   adapter: { protocol: names.adapterProtocol, command: [] },
   run: { started: "", durationMs: 0 },
@@ -47,7 +47,7 @@ const receipt = (results) => ({
 });
 const status = (cases, maturity = "stable") => ({
   format: names.status,
-  corpus: { id: "views/4" },
+  corpus: { id: "views/5" },
   implementation: { id: "demo", roles: ["producer"], maturity },
   cases,
 });
@@ -104,9 +104,9 @@ test("the lint enforces the status rules of R7 T1-13", () => {
 });
 
 test("a corpus-level unsupported status has one reason and no cases, and expects every case unsupported or excluded (D089.13)", () => {
-  const unsupported = { ...status({}, "development"), corpus: { id: "views/4", unsupported: "no rax-host/1" } };
+  const unsupported = { ...status({}, "development"), corpus: { id: "views/5", unsupported: "no rax-host/1" } };
   assert.deepEqual(lintStatus(unsupported), []);
-  assert.match(lintStatus({ ...unsupported, corpus: { id: "views/4", unsupported: " " } }).join(), /one reason/);
+  assert.match(lintStatus({ ...unsupported, corpus: { id: "views/5", unsupported: " " } }).join(), /one reason/);
   assert.match(lintStatus({ ...unsupported, cases: { a: { status: "pass" } } }).join(), /lists no cases/);
   assert.deepEqual(kinds(compare(receipt({ a: "unsupported", b: "excluded", c: "pass", d: "fail" }), unsupported, ["a", "b", "c", "d"])), ["fixed c", "mismatch d"]);
   // --write-status keeps it while nothing runs, and lists the cases once something does.
@@ -342,9 +342,9 @@ test("the Views corpus loads with unique ids, and its case list is stable", () =
   assert.equal(byId.get("messages.requests.hello").body.hello.kind, "hello");
   assert.deepEqual(cases.find((c) => c.set === "values.integers").roles, ["producer", "client"]);
   assert.deepEqual(cases.find((c) => c.set === "messages.pushes").roles, ["client"]);
-  const text = formatCases(names.cases, "views/4", cases);
-  assert.equal(text, formatCases(names.cases, "views/4", loadViewsCorpus(corpus)));
-  assert.equal(coreFormatCases(names.cases, "views/4", cases), text, "the core writes the Views case list unchanged");
+  const text = formatCases(names.cases, "views/5", cases);
+  assert.equal(text, formatCases(names.cases, "views/5", loadViewsCorpus(corpus)));
+  assert.equal(coreFormatCases(names.cases, "views/5", cases), text, "the core writes the Views case list unchanged");
   assert.equal(JSON.parse(text).cases.length, cases.length);
 });
 

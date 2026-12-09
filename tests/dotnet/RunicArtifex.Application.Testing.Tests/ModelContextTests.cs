@@ -347,7 +347,7 @@ public sealed class ModelContextTests
             route = request.GetProperty("route").GetString(),
             presentation = request.GetProperty("presentation").GetString(),
             requestId = request.GetProperty("requestId").GetString(),
-            ownerEpoch = request.GetProperty("ownerEpoch").GetInt64(),
+            ownerSequence = request.GetProperty("ownerSequence").GetInt64(),
             name = request.GetProperty("name").GetString(),
             contract = request.GetProperty("contract").GetString(),
             outcome = "answered",

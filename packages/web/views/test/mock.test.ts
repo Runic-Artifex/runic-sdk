@@ -457,7 +457,7 @@ test("manual scheduling delivers each queued frame in order when the test flushe
   notes.update({ title: "c" });
   assert.deepEqual(seen, ["a:0"]);
   await bridge.flush();
-  // Protocol 4 has no full-state coalescing: each frame continues the previous one.
+  // Protocol 5 has no full-state coalescing: each frame continues the previous one.
   assert.deepEqual(seen, ["a:0", "a:1", "b:1", "c:1"]);
   assert.deepEqual(client.snapshot.rows, [{ id: 1, label: "one" }]);
   assert.equal(bridge.calls.filter(call => call.kind === "snapshot").length, 0);
