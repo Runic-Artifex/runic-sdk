@@ -963,7 +963,7 @@ public sealed class DesktopApiTests
         Assert.False(WebUiWindow.OffersCredential([], expected));
         Assert.False(WebUiWindow.OffersCredential(["rax-desktop.0123456789abcde"], expected));
         Assert.False(WebUiWindow.OffersCredential([expected + "0"], expected));
-        Assert.False(WebUiWindow.OffersCredential(["RUNIC-DESKTOP.0123456789ABCDEF"], expected));
+        Assert.False(WebUiWindow.OffersCredential(["RAX-DESKTOP.0123456789ABCDEF"], expected));
     }
 
     [Test]

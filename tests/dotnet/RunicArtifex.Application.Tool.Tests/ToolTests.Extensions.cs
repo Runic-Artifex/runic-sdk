@@ -89,7 +89,7 @@ internal sealed partial class ToolTests
         Equal(npm, found!.Executable);
 
         // .NET 10's root dotnet-tools.json counts as a manifest too; the entry may name the package in any case.
-        workspace.Write("dotnet-tools.json", TranslationsManifest.Replace("RunicArtifex.Translations.Tool", "Dotnet-Runic-Translations", StringComparison.Ordinal));
+        workspace.Write("dotnet-tools.json", TranslationsManifest.Replace("RunicArtifex.Translations.Tool", "runicartifex.TRANSLATIONS.Tool", StringComparison.Ordinal));
         found = ToolExtensions.Resolve(translations, nested, ExtensionEnv(path: path, dotnetHost: "/usr/bin/dotnet"));
         Equal<ExtensionRoute?>(ExtensionRoute.Manifest, found?.Route);
         Equal("/usr/bin/dotnet", found!.Executable);

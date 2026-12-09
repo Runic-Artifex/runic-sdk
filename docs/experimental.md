@@ -13,7 +13,7 @@ after 1.0. The side
 panel (`RAXDESK104`) and the close drain (`RAXDESK105`) graduated in 0.22.0
 ([graduated and retired IDs](#retired)).
 
-An ID is `RUNIC`, the package family's prefix and a three-digit number. A prefix
+An ID is `RAX`, the package family's prefix and a three-digit number. A prefix
 that names no other diagnostics numbers its experimental families from `001`,
 such as `RAXASSETS001`. A prefix that already names compiler or build
 diagnostics numbers them from `100`, so the two never share a number: the D-Bus
