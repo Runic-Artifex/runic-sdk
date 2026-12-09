@@ -5173,7 +5173,7 @@ uses all of it.
 
 ### Back and the URL
 
-With Views protocol 5's `navigation-path/1` (since 0.16), a page goes back in
+With the Views feature `navigation-path/1` (since 0.16), a page goes back in
 its window as a Back button does, and can keep its URL in step with the
 window's navigation, on Runic Desktop and CS-WebUI alike.
 
