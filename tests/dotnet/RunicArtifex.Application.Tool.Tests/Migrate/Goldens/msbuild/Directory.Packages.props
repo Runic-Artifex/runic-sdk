@@ -10,6 +10,7 @@
     <PackageVersion Include="RunicArtifex.Translations" Version="0.17.0" />
     <PackageVersion Include="RunicArtifex.CommandLine" Version="0.16.0" />
     <PackageVersion Include="RunicArtifex.Spelling" Version="0.25.1" />
+    <PackageVersion Include="RunicArtifex.Platform" Version="[0.25.0, )" />
     <PackageVersion Include="Acme.Runic.Helpers" Version="2.0.0" />
   </ItemGroup>
 </Project>

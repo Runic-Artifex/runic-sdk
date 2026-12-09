@@ -10,4 +10,5 @@ const bridge = (window as unknown as { __runicBridge?: unknown }).__runicBridge;
 const headers = { "X-Runic-Upload-Token": "token", "X-Acme-Runic": "kept" };
 const runic = "a local name the plugin does not own";
 const serveOnly = process.env.RUNIC_APPLICATION_SERVE_ONLY;
-export { instance, other, bridge, headers, runic, serveOnly, m, manifest };
+const isRunicType = /Runic(Window|View)/.test("RunicWindow");
+export { isRunicType, instance, other, bridge, headers, runic, serveOnly, m, manifest };

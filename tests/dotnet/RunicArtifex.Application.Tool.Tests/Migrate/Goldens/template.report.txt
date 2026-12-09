@@ -123,7 +123,7 @@ Next, by hand:
   - Run rax migrate --include-scripts to rewrite the scripts and launch settings it reported, or change them by hand.
   - Run dotnet tool restore: the tool manifest now lists RunicArtifex.Tool (dotnet rax).
   - Run dotnet restore --force-evaluate, which writes the NuGet lock files again for the new package IDs, then build and test.
-  - Run your package manager's install (npm install, pnpm install or bun install) in each frontend, which updates its lock file to the new npm names and versions.
+  - Run your package manager's install (npm install, pnpm install or bun install, not npm ci or a frozen lockfile) in each frontend whose package.json changed: its lock file (package-lock.json, pnpm-lock.yaml, bun.lock) still names the former npm packages and versions.
   - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
   - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
   - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.

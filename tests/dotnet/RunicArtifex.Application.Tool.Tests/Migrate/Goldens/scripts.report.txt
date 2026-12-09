@@ -1,14 +1,14 @@
 rax migrate: <project>
 Nothing to do: no file uses a name the rename changed.
-Reported but not changed (27):
+Reported but not changed (38):
   a script or launch setting: run rax migrate --include-scripts to rewrite it:
     .env:1: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
     .env:2: RUNIC_LOCALE -> RAX_LOCALE
     .vscode/launch.json:3: runic -> rax
     .vscode/tasks.json:5: runic -> rax
     .vscode/tasks.json:6: dotnet runic -> dotnet rax
-    Makefile:2: dotnet runic -> dotnet rax
     Makefile:2: RUNIC_LOCALE -> RAX_LOCALE
+    Makefile:2: dotnet runic -> dotnet rax
     Properties/launchSettings.json:7: RUNIC_WEBUI_REMOTE_DEBUGGING_PORT -> RAX_WEBUI_REMOTE_DEBUGGING_PORT
     azure-pipelines.yml:2: dotnet runic -> dotnet rax
     azure-pipelines.yml:4: RUNIC_COMMANDLINE_OUTPUT -> RAX_COMMANDLINE_OUTPUT
@@ -19,14 +19,25 @@ Reported but not changed (27):
     build.ps1:3: dotnet-runic-translations -> RunicArtifex.Translations.Tool
     build.sh:4: dotnet runic -> dotnet rax
     build.sh:5: dotnet-runic -> rax
-    build.sh:7: runic.json -> rax.json
     build.sh:7: runic-translations -> rax-translations
+    build.sh:7: runic.json -> rax.json
     build.sh:8: Runic.Create -> RunicArtifex.Create
     build.sh:9: Runic.Application.Templates -> RunicArtifex.Application.Templates
     build.sh:10: runic-app -> rax-app
     build.sh:11: runic-view -> rax-view
     build.sh:12: RunicApplicationFrontendBuildEnabled -> RaxApplicationFrontendBuildEnabled
     build.sh:13: runic -> rax
+    ci.sh:6: dotnet-runic -> rax
+    ci.sh:9: runic.desktop.nativeserver.static -> runicartifex.desktop.nativeserver.static
+    ci.sh:10: runic.application.views -> runicartifex.application.views
+    ci.sh:10: runic.translations.build -> runicartifex.translations.build
+    ci.sh:11: Runic.Create -> RunicArtifex.Create
+    ci.sh:11: Runic.Create 0.24.0 -> RunicArtifex.Create 0.25.0
+    ci.sh:12: Runic.Application.Templates -> RunicArtifex.Application.Templates
+    ci.sh:12: Runic.Application.Templates 0.24.0 -> RunicArtifex.Application.Templates 0.25.0
+    ci.sh:13: Runic.Desktop -> RunicArtifex.Desktop
+    ci.sh:13: Runic.Desktop 0.24.0 -> RunicArtifex.Desktop 0.25.0
+    ci.sh:14: dotnet-runic-translations -> RunicArtifex.Translations.Tool
   removed in 0.25 (D085.5): nothing reads it any more; delete it:
     .env:3: RUNIC_APPLICATION_VITE_ENTRY
   an environment variable with the old prefix that the rename's map does not list:

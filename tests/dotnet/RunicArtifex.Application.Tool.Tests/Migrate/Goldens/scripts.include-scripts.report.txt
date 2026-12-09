@@ -1,5 +1,5 @@
 rax migrate: <project>
-Rewrote 9 files:
+Rewrote 10 files:
   .env (2 changes)
     1: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
     2: RUNIC_LOCALE -> RAX_LOCALE
@@ -37,11 +37,40 @@ Rewrote 9 files:
     11: runic-view -> rax-view
     12: RunicApplicationFrontendBuildEnabled -> RaxApplicationFrontendBuildEnabled
     13: runic -> rax
-Reported but not changed (2):
+  ci.sh (21 changes)
+    5: dotnet-runic -> RunicArtifex.Tool
+    5: RunicArtifex.Tool 0.24.0 -> RunicArtifex.Tool 0.25.0
+    6: dotnet-runic -> rax
+    7: dotnet-runic -> rax
+    8: dotnet-runic -> runicartifex.tool
+    8: runicartifex.tool/0.24.0 -> runicartifex.tool/0.25.0
+    9: runic.desktop.nativeserver.static -> runicartifex.desktop.nativeserver.static
+    9: runicartifex.desktop.nativeserver.static.${RID}/0.24.0 -> runicartifex.desktop.nativeserver.static.${RID}/0.25.0
+    10: runic.application.views -> runicartifex.application.views
+    10: runic.translations.build -> runicartifex.translations.build
+    10: runicartifex.application.views/0.24.0 -> runicartifex.application.views/0.25.0
+    10: runicartifex.translations.build/0.16.0 -> runicartifex.translations.build/0.17.0
+    11: Runic.Create -> RunicArtifex.Create
+    11: RunicArtifex.Create 0.24.0 -> RunicArtifex.Create 0.25.0
+    12: Runic.Application.Templates -> RunicArtifex.Application.Templates
+    12: RunicArtifex.Application.Templates 0.24.0 -> RunicArtifex.Application.Templates 0.25.0
+    13: Runic.Desktop -> RunicArtifex.Desktop
+    13: RunicArtifex.Desktop 0.24.0 -> RunicArtifex.Desktop 0.25.0
+    14: dotnet-runic-translations -> RunicArtifex.Translations.Tool
+    14: RunicArtifex.Translations.Tool 0.7.0 -> RunicArtifex.Translations.Tool 0.17.0
+    15: dotnet-runic -> RunicArtifex.Tool
+Reported but not changed (6):
   removed in 0.25 (D085.5): nothing reads it any more; delete it:
     .env:3: RUNIC_APPLICATION_VITE_ENTRY
   an environment variable with the old prefix that the rename's map does not list:
     .env:4: RUNIC_ACME_SETTING
+  the former tool's name, which was its package, assembly and command at once: rax as a command, RunicArtifex.Tool as a package ID:
+    ci.sh:17: dotnet-runic -> rax or RunicArtifex.Tool
+  the old prefix in upper case, which the rename's map has only for RUNIC_ variables and diagnostic IDs: rename it by hand if it is a Runic Artifex name:
+    ci.sh:19: RUNIC.DESKTOP
+    ci.sh:19: RUNIC-DESKTOP
+  a name with the old prefix split in a pattern or an expression, which migrate cannot rename by its parts: rename it by hand:
+    ci.sh:20: Runic
 Next, by hand:
   - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
   - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.

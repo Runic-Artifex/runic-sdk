@@ -44,7 +44,10 @@ internal sealed partial class MigrationRules
     internal const string FormerMSBuildReason = "a build name an earlier release renamed or removed; the build reports its replacement (RAXBRIDGE017)";
     internal const string PatternReason = "a pattern for the old package IDs: use RunicArtifex.* by hand";
     internal const string UnknownMarkupReason = "a markup or function name in the old namespace that the rename's map does not list";
-    internal const string VersionPropertyReason = "the version comes from an MSBuild property: set it to the version given";
+    internal const string VersionPropertyReason = "a version that migrate does not rewrite (an MSBuild property or a range): set it to this release's version, which exists only under the new ID";
+    internal const string ToolNameReason = "the former tool's name, which was its package, assembly and command at once: rax as a command, RunicArtifex.Tool as a package ID";
+    internal const string UpperCaseReason = "the old prefix in upper case, which the rename's map has only for RUNIC_ variables and diagnostic IDs: rename it by hand if it is a Runic Artifex name";
+    internal const string SplitNameReason = "a name with the old prefix split in a pattern or an expression, which migrate cannot rename by its parts: rename it by hand";
     internal const string NixReason = "a Nix file: the flake's attributes and options moved to runic-artifex-* (D079.32); rename them by hand";
     internal const string ProjectFileReason = "a runic.json that is not a Runic Translations project file: not renamed"; // rax-rename: keep
 
@@ -53,6 +56,10 @@ internal sealed partial class MigrationRules
     private readonly Regex pathProperty;
     private readonly Func<string, string?> nugetVersion;
     private readonly Func<string, string?> npmVersion;
+    private readonly Regex lowerPackage;
+    private readonly Dictionary<string, string> lowerPackages = new(StringComparer.Ordinal);
+    private readonly Regex toolFolder;
+    private readonly Dictionary<string, string> toolFolders = new(StringComparer.Ordinal);
 
     internal MigrationRules(MigrationMap map, Func<string, string?> nugetVersion, Func<string, string?> npmVersion)
     {
@@ -64,6 +71,23 @@ internal sealed partial class MigrationRules
         family = new Regex(@"(?<![A-Za-z0-9_.@$-])" + Regex.Escape(MigrationMap.FormerDottedRoot)
             + @"((?:" + families + @")(?![A-Za-z0-9_])(?:\.[A-Za-z_][A-Za-z0-9_-]*)*)", RegexOptions.CultureInvariant);
         pathProperty = new Regex(@"(?<![A-Za-z0-9_])PkgRunic_(?=(?:" + families + @")(?![A-Za-z0-9]))", // rax-rename: keep
+            RegexOptions.CultureInvariant);
+        // Lower-cased package IDs and the dotted prefixes of the IDs (for a folder named by part of an ID and a variable).
+        foreach ((string old, string renamed) in map.Packages)
+        {
+            string lower = old.ToLowerInvariant(), target = renamed.ToLowerInvariant();
+            if (!old.StartsWith(MigrationMap.FormerDottedRoot, StringComparison.Ordinal))
+            {
+                toolFolders[lower] = target;
+                continue;
+            }
+            lowerPackages[lower] = target;
+            for (int dot = lower.LastIndexOf('.'); dot > MigrationMap.FormerDottedRoot.Length; dot = lower.LastIndexOf('.', dot - 1))
+                lowerPackages.TryAdd(lower[..dot], target[..(dot + target.Length - lower.Length)]);
+        }
+        string ids = string.Join("|", lowerPackages.Keys.OrderByDescending(id => id.Length).Select(Regex.Escape));
+        lowerPackage = new Regex(@"(?<=[/\\""'`=)\s]|^)(?:" + ids + @")(?=[/\\""'`\s]|$|\.(?:\$|\*|\{))", RegexOptions.CultureInvariant | RegexOptions.Multiline);
+        toolFolder = new Regex(@"(?<=[/\\])(?:" + string.Join("|", toolFolders.Keys.OrderByDescending(id => id.Length).Select(Regex.Escape)) + @")(?=[/\\])",
             RegexOptions.CultureInvariant);
     }
 
@@ -201,9 +225,11 @@ internal sealed partial class MigrationRules
         file.Replace(PackageAttribute(), match => map.Packages.TryGetValue(match.Value, out string? renamed) ? renamed : null, "package");
         file.Replace(Identifier(), map.MSBuildNames, "msbuild");
         file.Replace(DiagnosticToken(), map.Diagnostics, "diagnostic");
+        LowerPackageIds(file);
         Paths(file);
         PackageVersions(file);
         bool[] comments = SourceSpans.CommentsAndStrings(file.Text, xml: true);
+        ReportResidue(file, comments);
         foreach (Match match in Identifier().Matches(file.Text))
         {
             if (comments[match.Index]) continue;
@@ -222,6 +248,7 @@ internal sealed partial class MigrationRules
         bool[] spans = SourceSpans.CommentsAndStrings(file.Text, xml: xaml);
         ReportEnvironment(file, CodeEnvironmentReason, spans);
         ReportUnknown(file, spans);
+        ReportResidue(file, SourceSpans.CommentsAndStrings(file.Text, xml: xaml, strings: false));
     }
 
     private void PackageJson(FileRewrite file, bool includeScripts)
@@ -251,6 +278,7 @@ internal sealed partial class MigrationRules
         bool[] spans = SourceSpans.CommentsAndStrings(file.Text);
         ReportEnvironment(file, CodeEnvironmentReason, spans);
         ReportUnknown(file, spans);
+        ReportResidue(file, SourceSpans.CommentsAndStrings(file.Text, strings: false));
     }
 
     /// <summary>What a page's markup and code share: element tags, exported names, header names and paths.</summary>
@@ -280,6 +308,9 @@ internal sealed partial class MigrationRules
             if (!import.Groups["from"].Value.StartsWith(MigrationMap.NpmScope, StringComparison.Ordinal)) continue;
             if (Regex.IsMatch(import.Groups["names"].Value, @"(?<![\w$])" + former + @"(?![\w$])(?!\s+as\b)")) imported = true;
         }
+        // The export's name in the braces, also when the import names it differently ({ runic as plugin }).
+        file.Replace(new Regex(@"(?<=\bimport\s+(?:type\s+)?\{[^}]*?)(?<![\w$])" + former + @"(?![\w$])(?=[^}]*\}\s*from\s*[""']"
+            + Regex.Escape(MigrationMap.NpmScope) + ")"), _ => MigrationMap.CoreCommand, "script-name");
         if (!imported) return;
         bool[] spans = SourceSpans.CommentsAndStrings(file.Text);
         // Not a property (x.runic) or an object key ({ runic: … }), which only share the word.
@@ -290,12 +321,21 @@ internal sealed partial class MigrationRules
 
     private void Script(FileRewrite file, int start = 0, int end = -1)
     {
-        string coreCommand = map.FormerCoreCommand;
+        // dotnet-runic was the package, the assembly and the command before the rename (D079.7, D079.20): each use takes
+        // its own successor, and a use whose meaning is unclear is reported (ReportResidue).
+        string core = Regex.Escape(map.FormerCoreCommand);
         file.Replace(DotnetRun(), _ => "dotnet " + MigrationMap.CoreCommand, "tool", start, end);
-        file.Replace(new Regex(@"(?<=\bdotnet tool run )" + Regex.Escape(coreCommand) + @"(?![\w-])"), _ => MigrationMap.CoreCommand, "tool", start, end);
-        file.Replace(new Regex(@"(?<=\bdotnet )" + Regex.Escape(coreCommand) + @"(?![\w-])"), _ => MigrationMap.CoreCommand, "tool", start, end);
+        // The command: run by dotnet, or a tool path's shim (tools/dotnet-runic, ~/.dotnet/tools/dotnet-runic).
+        file.Replace(new Regex(@"(?<=\bdotnet tool run )" + core + @"(?![\w.-])"), _ => MigrationMap.CoreCommand, "tool", start, end);
+        file.Replace(new Regex(@"(?<=\bdotnet )" + core + @"(?![\w.-])"), _ => MigrationMap.CoreCommand, "tool", start, end);
+        file.Replace(new Regex(@"(?<=[/\\])" + core + @"(?![\w./\\-])"), _ => MigrationMap.CoreCommand, "tool", start, end);
+        // The package: a NuGet package folder (lower case, runicartifex.*), and a package ID on a dotnet tool, dnx or
+        // dotnet add package command line. The assembly: dotnet-runic.dll.
+        LowerPackageIds(file, start, end);
+        file.Replace(new Regex(@"(?<=(?:\bdotnet tool (?:install|update|uninstall|list|search|exec|restore)\b|\bdnx\b|\bdotnet add\b[^\n]*\bpackage\b)[^\n]*?)(?<![\w.-])"
+            + core + @"(?![\w.-])"), _ => MigrationMap.CoreTool, "tool", start, end);
+        file.Replace(new Regex(@"(?<![\w.-])" + core + @"(?=\.dll\b)"), _ => MigrationMap.CoreTool, "tool", start, end);
         file.Replace(new Regex(@"(?<![\w.-])" + Regex.Escape(map.FormerTranslationsTool) + @"(?![\w-])"), _ => MigrationMap.TranslationsTool, "tool", start, end);
-        file.Replace(new Regex(@"(?<![\w.-])" + Regex.Escape(map.FormerCoreTool) + @"(?![\w-])"), _ => MigrationMap.CoreTool, "tool", start, end);
         file.Replace(new Regex(@"(?<![A-Za-z0-9.@/-])" + Regex.Escape(map.FormerTranslationsCommand) + @"(?![A-Za-z0-9-])"),
             _ => MigrationMap.TranslationsCommand, "tool", start, end);
         file.Replace(KebabToken(), map.Templates, "template", start, end);
@@ -307,6 +347,20 @@ internal sealed partial class MigrationRules
         file.Replace(DiagnosticToken(), map.Diagnostics, "diagnostic", start, end);
         file.Replace(MigrationMap.EnvironmentToken(), map.Environment, "environment", start, end);
         Paths(file, start, end);
+        // A version before the rename exists only under the old ID: an ID moves with this release's version (ID@1.2.3,
+        // a template's ID::1.2.3, ID --version 1.2.3).
+        var edits = new List<(int, int, string, string, string)>();
+        foreach (Match match in VersionPin().Matches(file.Text))
+        {
+            if (match.Index < start || (end >= 0 && match.Index >= end)) continue;
+            string id = match.Groups["id"].Value;
+            string renamed = id.StartsWith(MigrationMap.FormerDottedRoot, StringComparison.Ordinal)
+                ? MigrationMap.DottedRoot + id[MigrationMap.FormerDottedRoot.Length..] : id;
+            Group version = match.Groups["version"];
+            if (MigrationEngine.NuGetVersion(renamed) is not { } target || Semver.Compare(version.Value, target) >= 0) continue;
+            edits.Add((version.Index, version.Length, target, id + " " + version.Value, renamed + " " + target));
+        }
+        file.Edit(edits, "version");
         string text = file.Text;
         foreach (Match match in MigrationMap.EnvironmentToken().Matches(text))
         {
@@ -314,6 +368,43 @@ internal sealed partial class MigrationRules
             file.Report(match.Index, match.Value, null,
                 map.RemovedEnvironment.Contains(match.Value) ? RemovedEnvironmentReason : UnknownEnvironmentReason);
         }
+        if (file.ReportOnly is null) ReportResidue(file, new bool[file.Text.Length + 1], start, end);
+    }
+
+    /// <summary>
+    /// Lower-cased package IDs, as NuGet names its package folders (.nuget/packages/runic.desktop/0.24.0,
+    /// $(NuGetPackageRoot)runic.desktop.gtk4/): runicartifex.*, not the rax.* of a lower-case protocol name; also a
+    /// folder named by part of an ID and a variable (runic.desktop.nativeserver.static.${rid}).
+    /// </summary>
+    private void LowerPackageIds(FileRewrite file, int start = 0, int end = -1)
+    {
+        file.Replace(lowerPackage, match => lowerPackages.TryGetValue(match.Value, out string? renamed) ? renamed : null, "package", start, end);
+        file.Replace(toolFolder, match => toolFolders.TryGetValue(match.Value, out string? renamed) ? renamed : null, "package", start, end);
+        // The version folder after it (runicartifex.tool/0.24.0/): the old versions exist only under the old IDs.
+        var edits = new List<(int, int, string, string, string)>();
+        foreach (Match match in FolderVersion().Matches(file.Text))
+        {
+            if (match.Index < start || (end >= 0 && match.Index >= end)) continue;
+            Group version = match.Groups["version"];
+            string folder = match.Groups["folder"].Value;
+            if (LowerVersion(folder) is not { } target || !Semver.IsPlain(version.Value) || Semver.Compare(version.Value, target) >= 0) continue;
+            edits.Add((version.Index, version.Length, target, folder + "/" + version.Value, folder + "/" + target));
+        }
+        file.Edit(edits, "version");
+    }
+
+    /// <summary>This release's version of a package by its lower-cased ID, or of the packages a lower-cased prefix names.</summary>
+    private static string? LowerVersion(string folder)
+    {
+        string prefix = folder.Split(['$', '*', '{'])[0].TrimEnd('.');
+        if (prefix.Length == folder.Length && MigrationEngine.NuGetVersion(prefix) is { } exact) return exact;
+        CompatibilitySetAuthority set = CompatibilitySetAuthority.Current;
+        string[] versions = [.. set.NuGetPackages.Keys
+            .Concat(set.Train.SelectMany(repository => repository.NuGetPatterns.Select(pattern => pattern.TrimEnd('*', '.'))))
+            .Where(id => id.Equals(prefix, StringComparison.OrdinalIgnoreCase) || id.StartsWith(prefix + ".", StringComparison.OrdinalIgnoreCase)
+                || prefix.StartsWith(id + ".", StringComparison.OrdinalIgnoreCase))
+            .Select(id => MigrationEngine.NuGetVersion(id)).OfType<string>().Distinct(StringComparer.Ordinal)];
+        return versions.Length == 1 ? versions[0] : null;
     }
 
     // ---- the name classes
@@ -382,8 +473,16 @@ internal sealed partial class MigrationRules
                 file.Report(match.Index + value.Index, package + " " + value.Value, package + " " + target, VersionPropertyReason);
                 continue;
             }
-            if (!Semver.IsPlain(value.Value) || Semver.Compare(value.Value, target) >= 0) continue;
-            edits.Add((match.Index + value.Index, value.Length, target, package + " " + value.Value, package + " " + target));
+            // An exact pin ([0.24.0], as PackageDownload takes it) or a minimum ([0.24.0, )) keeps its brackets.
+            Match pinned = BracketedVersion().Match(value.Value);
+            Group current = pinned.Success ? pinned.Groups["version"] : value;
+            if (!Semver.IsPlain(current.Value) || Semver.Compare(current.Value, target) >= 0)
+            {
+                if (!Semver.IsPlain(current.Value)) file.Report(match.Index + value.Index, package + " " + value.Value, package + " " + target, VersionPropertyReason);
+                continue;
+            }
+            int at = match.Index + value.Index + (pinned.Success ? current.Index : 0);
+            edits.Add((at, current.Length, target, package + " " + value.Value, package + " " + value.Value.Replace(current.Value, target, StringComparison.Ordinal)));
         }
         file.Edit(edits, "version");
     }
@@ -424,6 +523,31 @@ internal sealed partial class MigrationRules
         {
             if (spans[Math.Min(match.Index, spans.Length - 1)]) continue;
             file.Report(match.Index, match.Value, null, UnknownNameReason);
+        }
+    }
+
+    /// <summary>
+    /// What the rename's own rules left for a reason of their own: the former tool's name where it may be the command or
+    /// the package, the old prefix in upper case, and names split in a pattern (Runic(Window|View)). Outside comments.
+    /// </summary>
+    private void ReportResidue(FileRewrite file, bool[] comments, int start = 0, int end = -1)
+    {
+        bool Inside(Match match) => match.Index >= start && (end < 0 || match.Index < end) && !comments[Math.Min(match.Index, comments.Length - 1)];
+        foreach (Match match in new Regex(@"(?<![\w-])" + Regex.Escape(map.FormerCoreCommand) + @"(?![\w-])").Matches(file.Text))
+        {
+            if (Inside(match)) file.Report(match.Index, match.Value, MigrationMap.CoreCommand + " or " + MigrationMap.CoreTool, ToolNameReason);
+        }
+        foreach (Match match in new Regex(@"(?<![\w-])" + Regex.Escape(map.FormerTranslationsTool) + @"(?![\w-])").Matches(file.Text))
+        {
+            if (Inside(match)) file.Report(match.Index, match.Value, MigrationMap.TranslationsTool, ToolNameReason);
+        }
+        foreach (Match match in UpperCaseWord().Matches(file.Text))
+        {
+            if (Inside(match) && !map.Diagnostics.ContainsKey(match.Value)) file.Report(match.Index, match.Value, null, UpperCaseReason);
+        }
+        foreach (Match match in SplitWord().Matches(file.Text))
+        {
+            if (Inside(match)) file.Report(match.Index, match.Value, null, SplitNameReason);
         }
     }
 
@@ -530,6 +654,21 @@ internal sealed partial class MigrationRules
 
     [GeneratedRegex(@"(?<=<(?:PackageReference|PackageVersion|GlobalPackageReference|PackageDownload)\b[^>]*\b(?:Include|Update)\s*=\s*"")[^"";$]+(?="")")]
     private static partial Regex PackageAttribute();
+
+    [GeneratedRegex(@"(?<![A-Za-z0-9_.-])(?<folder>runicartifex\.[a-z0-9._-]*(?:\$\{?\w+\}?|\$\(\w+\))?)[/\\](?<version>\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?=[/\\""'`\s]|$)", RegexOptions.Multiline)]
+    private static partial Regex FolderVersion();
+
+    [GeneratedRegex(@"^\[(?<version>[^,\]\s]+)(?:\]|,\s*\))$")]
+    private static partial Regex BracketedVersion();
+
+    [GeneratedRegex(@"(?<![\w.-])(?<id>(?:RunicArtifex|Runic)\.[A-Z][A-Za-z0-9.-]*?)(?:@|::|[ \t]+(?:--version|-v)[ \t]+|[ \t]+--version=)(?<version>\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?![\w.-])")] // rax-rename: keep
+    private static partial Regex VersionPin();
+
+    [GeneratedRegex(@"(?<![A-Za-z0-9_$])RUNIC(?!_)(?:[.-][A-Za-z0-9]|[A-Z0-9])[A-Za-z0-9.-]*")] // rax-rename: keep
+    private static partial Regex UpperCaseWord();
+
+    [GeneratedRegex(@"(?<![A-Za-z0-9_$.])(?:I?Runic|runic)(?=[(\[|\\?])")] // rax-rename: keep
+    private static partial Regex SplitWord();
 
     [GeneratedRegex(@"\b(?:Include|Update)\s*=\s*""(?<value>[^""]*)""")]
     private static partial Regex IncludeAttribute();

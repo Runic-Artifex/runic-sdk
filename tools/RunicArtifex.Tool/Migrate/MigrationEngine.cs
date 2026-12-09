@@ -222,7 +222,7 @@ internal static class MigrationEngine
         if (kinds.Contains(MigrationFileKind.MSBuild) || kinds.Contains(MigrationFileKind.PackagesLock))
             steps.Add("Run dotnet restore --force-evaluate, which writes the NuGet lock files again for the new package IDs, then build and test.");
         if (kinds.Contains(MigrationFileKind.PackageJson))
-            steps.Add("Run your package manager's install (npm install, pnpm install or bun install) in each frontend, which updates its lock file to the new npm names and versions.");
+            steps.Add("Run your package manager's install (npm install, pnpm install or bun install, not npm ci or a frozen lockfile) in each frontend whose package.json changed: its lock file (package-lock.json, pnpm-lock.yaml, bun.lock) still names the former npm packages and versions.");
         if (nothing) return steps;
         string templates = map.Packages.FirstOrDefault(pair => pair.Value == MigrationMap.DottedRoot + "Application.Templates").Key ?? "";
         steps.Add($"Replace the project templates: dotnet new uninstall {templates}, then dotnet new install {MigrationMap.DottedRoot}Application.Templates (short names rax-app and rax-view).");

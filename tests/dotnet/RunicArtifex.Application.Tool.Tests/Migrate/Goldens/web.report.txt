@@ -1,5 +1,5 @@
 rax migrate: <project>
-Rewrote 8 files:
+Rewrote 9 files:
   Frontend/package.json (10 changes)
     12: @runic-artifex/views 0.24.0 -> @runic-artifex/views 0.25.0
     13: @runic-artifex/react 0.24.0 -> @runic-artifex/react 0.25.0
@@ -44,6 +44,11 @@ Rewrote 8 files:
     10: X-Runic-Upload-Token -> X-Rax-Upload-Token
   Frontend/tsconfig.json (1 change)
     3: .runic -> .rax
+  Frontend/vite.alias.config.ts (4 changes)
+    2: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
+    2: RunicViteOptions -> RaxViteOptions
+    2: runic -> rax
+    4: RunicViteOptions -> RaxViteOptions
   Frontend/vite.config.ts (10 changes)
     2: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
     2: runic -> rax
@@ -55,15 +60,19 @@ Rewrote 8 files:
     7: .runic -> .rax
     7: runic.json -> rax.json
     7: runic -> rax
-Reported but not changed (3):
+Reported but not changed (5):
   a script or launch setting: run rax migrate --include-scripts to rewrite it:
     Frontend/package.json:8: dotnet runic -> dotnet rax
     Frontend/package.json:9: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
   an environment variable in code: rename it by hand where it is a Runic Artifex variable:
     Frontend/src/main.ts:12: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
+  a name with the old prefix that the rename's map does not list: rename it by hand if it is a Runic Artifex name:
+    Frontend/src/main.ts:13: isRunicType
+  a name with the old prefix split in a pattern or an expression, which migrate cannot rename by its parts: rename it by hand:
+    Frontend/src/main.ts:13: Runic
 Next, by hand:
   - Run rax migrate --include-scripts to rewrite the scripts and launch settings it reported, or change them by hand.
-  - Run your package manager's install (npm install, pnpm install or bun install) in each frontend, which updates its lock file to the new npm names and versions.
+  - Run your package manager's install (npm install, pnpm install or bun install, not npm ci or a frozen lockfile) in each frontend whose package.json changed: its lock file (package-lock.json, pnpm-lock.yaml, bun.lock) still names the former npm packages and versions.
   - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
   - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
   - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.

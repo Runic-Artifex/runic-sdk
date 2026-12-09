@@ -16,7 +16,10 @@ RunicArtifex.Desktop.DesktopHostOptions qualified = new();
 var locale = System.Environment.GetEnvironmentVariable("RUNIC_LOCALE");
 var helper = new RunicHelper();
 var log = "RunicArtifex.Desktop";
-System.Console.WriteLine($"{options} {window} {qualified} {locale} {helper} {log}");
+var running = System.Diagnostics.Process.GetProcessesByName("dotnet-runic");
+var pattern = new System.Text.RegularExpressions.Regex("Runic(Window|View)");
+const string Banner = "RUNIC.DESKTOP"; // a user constant in upper case
+System.Console.WriteLine($"{options} {window} {qualified} {locale} {helper} {log} {running} {pattern} {Banner}");
 #pragma warning restore RAXBRIDGE017
 
 namespace Runic.MyCompany.Tools

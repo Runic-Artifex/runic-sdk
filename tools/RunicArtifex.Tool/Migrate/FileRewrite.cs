@@ -157,7 +157,7 @@ internal sealed class FileRewrite
 /// </summary>
 internal static class SourceSpans
 {
-    internal static bool[] CommentsAndStrings(string text, bool xml = false)
+    internal static bool[] CommentsAndStrings(string text, bool xml = false, bool strings = true)
     {
         var inside = new bool[text.Length];
         if (xml)
@@ -196,6 +196,11 @@ internal static class SourceSpans
                     stop++;
                 }
                 stop = Math.Min(stop + 1, text.Length);
+                if (!strings)
+                {
+                    index = stop;
+                    continue;
+                }
             }
             else
             {
