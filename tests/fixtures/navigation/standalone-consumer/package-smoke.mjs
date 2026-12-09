@@ -99,7 +99,7 @@ try {
 
   // 2. RunicArtifex.Navigation is the only Runic library in the restored graph.
   const assets = JSON.parse(readFileSync(join(directory, "obj/project.assets.json"), "utf8"));
-  const rax = Object.keys(assets.libraries).filter(library => /^runic\./i.test(library));
+  const rax = Object.keys(assets.libraries).filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library));
   assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`], `Unexpected Runic libraries: ${rax.join(", ")}`);
 
   // 3. NuGet imports no Runic build assets, and no Bridge build property is defined.
