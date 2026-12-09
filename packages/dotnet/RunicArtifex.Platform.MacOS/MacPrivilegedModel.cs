@@ -222,7 +222,7 @@ internal static class MacAuthorizationRule
     internal const long TimeoutSeconds = 30;
 
     internal static string Comment(string actionId) =>
-        $"Runic privileged action {actionId}: an administrator authorizes each run; the credential is not shared.";
+        $"Runic Artifex privileged action {actionId}: an administrator authorizes each run; the credential is not shared.";
 
     /// <summary>The rule's keys and values: strings, booleans and integers.</summary>
     internal static ImmutableArray<KeyValuePair<string, object>> Definition(string actionId) =>

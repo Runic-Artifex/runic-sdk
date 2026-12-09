@@ -372,7 +372,7 @@ internal sealed class HostProcessController : IAsyncDisposable
         {
             variables[key] = value;
         }
-        // Windows: the Runic DevTools extension joins the folders the developer listed (-e or dev's own environment), in
+        // Windows: the Runic Artifex DevTools extension joins the folders the developer listed (-e or dev's own environment), in
         // Development only; the host loads none outside Development either.
         if (devToolsExtension is not null &&
             DevToolsExtension.AppendTo(devToolsExtension, name => Lookup(variables, name, readEnvironment)) is { } extensions)

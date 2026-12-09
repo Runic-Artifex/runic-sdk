@@ -105,7 +105,7 @@ internal sealed class WebUiContent
         }
 
         var source = await _streamFactory(cancellationToken).ConfigureAwait(false)
-            ?? throw new InvalidOperationException("The Runic Desktop stream factory returned null.");
+            ?? throw new InvalidOperationException("The Runic Artifex Desktop stream factory returned null.");
         await using (source.ConfigureAwait(false))
         {
             await source.CopyToAsync(destination, cancellationToken).ConfigureAwait(false);

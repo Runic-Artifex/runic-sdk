@@ -182,7 +182,7 @@ public sealed class RaxTestFileDialogs : IFileDialogs
     /// <param name="code">The failure it reports.</param>
     public void EnqueueFailed(PlatformFailureCode code)
     {
-        if (code == PlatformFailureCode.Unknown) throw new ArgumentOutOfRangeException(nameof(code), "Runic never reports Unknown.");
+        if (code == PlatformFailureCode.Unknown) throw new ArgumentOutOfRangeException(nameof(code), "Runic Artifex never reports Unknown.");
         Enqueue(new Response.Failed(code));
     }
 

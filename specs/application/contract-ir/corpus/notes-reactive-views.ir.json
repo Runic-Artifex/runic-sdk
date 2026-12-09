@@ -612,7 +612,7 @@
           "RunicArtifex"
         ]
       },
-      "doc": "A summary of a `NavigationResult` without its .NET content and exception, so a ViewModel can return it to a Runic View, for example as the output of a back command.",
+      "doc": "A summary of a `NavigationResult` without its .NET content and exception, so a ViewModel can return it to a Runic Artifex View, for example as the output of a back command.",
       "members": [
         {
           "wire": "kind",

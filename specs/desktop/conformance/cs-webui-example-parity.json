@@ -9,19 +9,19 @@
       "id": "cs-webui.basic-sample",
       "disposition": "desktop-sample",
       "target": "../../../tests/fixtures/desktop/samples/RunicArtifex.Desktop.Sample/Program.cs",
-      "rationale": "The Desktop sample owns the minimal managed window, local content, connection events, managed-to-JavaScript script and lifecycle path; calls from JavaScript to .NET belong to Runic Windows and Views."
+      "rationale": "The Desktop sample owns the minimal managed window, local content, connection events, managed-to-JavaScript script and lifecycle path; calls from JavaScript to .NET belong to Runic Artifex Windows and Views."
     },
     {
       "id": "cs-webui.high-level-sample",
       "disposition": "suite-level-replacement",
       "target": "../milestones.md",
-      "rationale": "Application composition, frontend assets, capabilities, and product UI are demonstrated by generated Runic Application templates and the Translations Editor."
+      "rationale": "Application composition, frontend assets, capabilities, and product UI are demonstrated by generated Runic Artifex Application templates and the Translations Editor."
     },
     {
       "id": "cs-webui.native-aot-smoke",
       "disposition": "automated-behavioral-equivalent",
       "target": "../../../eng/verify-packages.mjs",
-      "rationale": "The exact-package consumer publishes and runs Runic Desktop with trimming and NativeAOT enabled."
+      "rationale": "The exact-package consumer publishes and runs Runic Artifex Desktop with trimming and NativeAOT enabled."
     },
     {
       "id": "webui.minimal",
@@ -33,7 +33,7 @@
       "id": "webui.call-native-from-javascript",
       "disposition": "automated-behavioral-equivalent",
       "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/BrowserBridgeTests.cs",
-      "rationale": "A real Chromium bridge invokes typed managed capabilities and validates their results; applications reach them through the Bridge of Runic Windows and Views."
+      "rationale": "A real Chromium bridge invokes typed managed capabilities and validates their results; applications reach them through the Bridge of Runic Artifex Windows and Views."
     },
     {
       "id": "webui.call-javascript-from-native",
@@ -87,7 +87,7 @@
       "id": "webui.react",
       "disposition": "suite-level-replacement",
       "target": "../milestones.md",
-      "rationale": "The lock-backed generated React application is owned by Runic Application and Runic Vite rather than a Desktop-specific demo."
+      "rationale": "The lock-backed generated React application is owned by Runic Artifex Application and Runic Artifex Vite rather than a Desktop-specific demo."
     },
     {
       "id": "webui.stress-test",
@@ -99,7 +99,7 @@
       "id": "webui.text-editor",
       "disposition": "suite-level-replacement",
       "target": "../milestones.md",
-      "rationale": "Runic Translations Editor is the maintained production editor experience and exercises the supported Desktop topology."
+      "rationale": "Runic Artifex Translations Editor is the maintained production editor experience and exercises the supported Desktop topology."
     },
     {
       "id": "webui.web-app-multi-client",
@@ -111,7 +111,7 @@
       "id": "webui.starter-kit",
       "disposition": "suite-level-replacement",
       "target": "../milestones.md",
-      "rationale": "Generated Runic Application templates own the supported starter experience, frontend toolchain, diagnostics, and packaging path."
+      "rationale": "Generated Runic Artifex Application templates own the supported starter experience, frontend toolchain, diagnostics, and packaging path."
     }
   ]
 }

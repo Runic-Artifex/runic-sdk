@@ -1,4 +1,4 @@
-# Runic's own user-visible text (RunicArtifex.Application.Views.Translations, @runic-artifex/views-translations).
+# Runic Artifex's own user-visible text (RunicArtifex.Application.Views.Translations, @runic-artifex/views-translations).
 # Keys and inputs are API: an application overrides single messages by key ("overrides" in its rax.json), so a
 # message whose meaning changes gets a new key, and removed keys are listed in the release notes.
 
@@ -97,7 +97,7 @@ field {
   no_text_form = This field has no text form.
 }
 
-# DesktopPlatformTexts: text Runic shows in native UI where the platform has none of its own.
+# DesktopPlatformTexts: text Runic Artifex shows in native UI where the platform has none of its own.
 platform {
   # Titles of Linux file dialogs without a title of their own.
   open_file_title = Open file
@@ -110,9 +110,9 @@ platform {
   untitled_file_name = Untitled
   # The title of the macOS panel that chooses the application to open a file with.
   choose_application_title = Choose an application
-  # The label of the keyring Runic creates on Linux when the user has none; the keyring manager shows it.
+  # The label of the keyring Runic Artifex creates on Linux when the user has none; the keyring manager shows it.
   secret_collection_label = Default keyring
-  # Modifier key names in shortcut labels Runic writes itself (the Windows menu bar, the in-page menu bar).
+  # Modifier key names in shortcut labels Runic Artifex writes itself (the Windows menu bar, the in-page menu bar).
   control_key = Ctrl
   shift_key = Shift
   alt_key = Alt
@@ -134,7 +134,7 @@ platform {
   websocket_unsupported = WebSocket is not supported by your web browser
 }
 
-# DesktopStandardMenuTitles: the standard macOS menus Runic adds.
+# DesktopStandardMenuTitles: the standard macOS menus Runic Artifex adds.
 # @param $app - The application's name.
 menu {
   about = About {$app}
@@ -166,8 +166,8 @@ menu {
 # describeBridgeError (@runic-artifex/views): the sentence a page shows in a status line or an alert when a call to the
 # application fails. A Bridge error's own message is diagnostic text and is never shown.
 bridge {
-  # Kind unavailable: the page runs outside a Runic window, such as from a plain Vite server.
-  unavailable = This page is not running in a Runic host, so it cannot reach the application.
+  # Kind unavailable: the page runs outside a Runic Artifex window, such as from a plain Vite server.
+  unavailable = This page is not running in a Runic Artifex host, so it cannot reach the application.
   # Kind timeout: the host did not connect in time.
   timeout = The application did not answer in time.
   # Kind disconnected: the connection to .NET dropped; the page reconnects by itself.
@@ -188,8 +188,8 @@ bridge {
   invalid_input = The input is not valid.
   # Reason unresolved-key: the object a command names, such as a row, is gone.
   item_not_found = The item no longer exists.
-  # Reason protocol-mismatch: the page and the application come from different Runic releases.
-  protocol_mismatch = This page and the application use different Runic versions. Rebuild the frontend.
+  # Reason protocol-mismatch: the page and the application come from different Runic Artifex releases.
+  protocol_mismatch = This page and the application use different Runic Artifex versions. Rebuild the frontend.
   # Reason state-withheld: the call ran, but its result cannot be shown; do not run it again blindly.
   state_withheld = The change was made, but the page cannot show it yet.
   # An operation whose outcome the page could not observe.

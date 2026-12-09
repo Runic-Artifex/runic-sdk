@@ -374,10 +374,10 @@ internal static class DoctorChecks
     {
         if (!project.IsViewsWindowProject)
         {
-            checks.Add(Fail("views-window", "The project does not opt into Runic Views Window.", "Set RaxApplicationFrontendWindowProject=true and reference RunicArtifex.Application.Views.CsWebUi or RunicArtifex.Application.Views.Desktop."));
+            checks.Add(Fail("views-window", "The project does not opt into Runic Artifex Views Window.", "Set RaxApplicationFrontendWindowProject=true and reference RunicArtifex.Application.Views.CsWebUi or RunicArtifex.Application.Views.Desktop."));
             return;
         }
-        checks.Add(Pass("views-window", "The project uses the Runic Views Window model."));
+        checks.Add(Pass("views-window", "The project uses the Runic Artifex Views Window model."));
     }
 
     /// <summary>
@@ -393,9 +393,9 @@ internal static class DoctorChecks
         if (hosts.Count == 0)
         {
             checks.Add(project.ReferencesHostAdapter
-                ? Warn(id, "A Runic Views host is referenced indirectly (_RaxApplicationHostAdapter is true), so doctor cannot tell which host's requirements to check.",
+                ? Warn(id, "A Runic Artifex Views host is referenced indirectly (_RaxApplicationHostAdapter is true), so doctor cannot tell which host's requirements to check.",
                     $"Reference the host package ({references}) directly in the application project so doctor checks it.")
-                : Warn(id, "The project references no Runic Views host, so doctor checked no host's requirements.",
+                : Warn(id, "The project references no Runic Artifex Views host, so doctor checked no host's requirements.",
                     $"Reference {references}."));
             return;
         }
@@ -410,7 +410,7 @@ internal static class DoctorChecks
             }
             return $"{name}, checked by {ids}";
         }));
-        string summary = $"Found {hosts.Count} Runic Views host{(hosts.Count == 1 ? string.Empty : "s")}: {found}.";
+        string summary = $"Found {hosts.Count} Runic Artifex Views host{(hosts.Count == 1 ? string.Empty : "s")}: {found}.";
         if (target is not null && hosts.Count > 1) summary += $" The target checks follow {DescribeHost(project, project.Host, runtime, target)}.";
         checks.Add(uncovered.Count == 0
             ? Pass(id, summary)
@@ -423,9 +423,9 @@ internal static class DoctorChecks
         host switch
         {
             RaxViewsHost.CsWebUi => "CS-WebUI",
-            RaxViewsHost.Desktop when project.UsesGtk4 => "Runic Desktop with the GTK 4 profile",
-            RaxViewsHost.Desktop when (target?.Family ?? runtime.Platform.Os) == "linux" => "Runic Desktop with GTK 3 and WebKitGTK 4.1",
-            RaxViewsHost.Desktop => "Runic Desktop",
+            RaxViewsHost.Desktop when project.UsesGtk4 => "Runic Artifex Desktop with the GTK 4 profile",
+            RaxViewsHost.Desktop when (target?.Family ?? runtime.Platform.Os) == "linux" => "Runic Artifex Desktop with GTK 3 and WebKitGTK 4.1",
+            RaxViewsHost.Desktop => "Runic Artifex Desktop",
             RaxViewsHost.Wpf => "WPF",
             _ => "an unknown host",
         };
@@ -500,22 +500,22 @@ internal static class DoctorChecks
                     if (!await runtime.IsNativeLibraryAvailableAsync(library, cancellationToken).ConfigureAwait(false)) missing.Add(library);
                 }
                 checks.Add(missing.Count == 0
-                    ? Pass(id, "Runic Desktop's embedded window has GTK 3 and WebKitGTK 4.1 on this machine.")
-                    : Warn(id, $"Runic Desktop's embedded window needs GTK 3 and WebKitGTK 4.1, and this machine is missing {string.Join(" and ", missing)}. {fallback}",
+                    ? Pass(id, "Runic Artifex Desktop's embedded window has GTK 3 and WebKitGTK 4.1 on this machine.")
+                    : Warn(id, $"Runic Artifex Desktop's embedded window needs GTK 3 and WebKitGTK 4.1, and this machine is missing {string.Join(" and ", missing)}. {fallback}",
                         $"Install GTK 3 and WebKitGTK 4.1 (for example {Gtk3NativeLibraries.ExamplePackages}) in the native loader search path, " +
                         $"or reference {DoctorProjectConfiguration.DesktopGtk4Package} for the GTK 4 profile."));
                 return;
             case "win":
                 checks.Add(runtime.GetWebView2RuntimeVersion() is { } version
-                    ? Pass(id, $"Runic Desktop's embedded window has WebView2 Runtime {version} on this machine.")
-                    : Warn(id, $"Runic Desktop's embedded window needs the Microsoft Edge WebView2 Runtime, which this machine lacks. {fallback}",
+                    ? Pass(id, $"Runic Artifex Desktop's embedded window has WebView2 Runtime {version} on this machine.")
+                    : Warn(id, $"Runic Artifex Desktop's embedded window needs the Microsoft Edge WebView2 Runtime, which this machine lacks. {fallback}",
                         "Install the evergreen WebView2 Runtime (Windows 11 includes it)."));
                 return;
             case "osx":
-                checks.Add(Pass(id, "Runic Desktop's embedded window uses WKWebView, which macOS includes."));
+                checks.Add(Pass(id, "Runic Artifex Desktop's embedded window uses WKWebView, which macOS includes."));
                 return;
             default:
-                checks.Add(Warn(id, $"Runic Desktop has no embedded window on a {runtime.Platform.Os} machine.",
+                checks.Add(Warn(id, $"Runic Artifex Desktop has no embedded window on a {runtime.Platform.Os} machine.",
                     "Run the application on Windows, Linux or macOS, or provide an IDesktopWindowHostFactory."));
                 return;
         }
@@ -651,7 +651,7 @@ internal static class DoctorChecks
         {
             // A freshly generated project has not been restored yet. That is
             // expected: dotnet rax dev and dotnet build restore it.
-            checks.Add(Warn("compatibility-set", "The project has not been restored yet, so Runic package versions were not checked.",
+            checks.Add(Warn("compatibility-set", "The project has not been restored yet, so Runic Artifex package versions were not checked.",
                 "Run 'dotnet rax dev' or 'dotnet restore', then rerun doctor to check package versions."));
             return;
         }
@@ -688,7 +688,7 @@ internal static class DoctorChecks
                     if (!IsOnTrainLine(version, repository.Version)) drift.Add(DescribeDrift(identity, version, repository));
                 }
             }
-            if (!hasViewsHost) mismatches.Add("a Runic Views host package (RunicArtifex.Application.Views.CsWebUi or RunicArtifex.Application.Views.Desktop) is missing");
+            if (!hasViewsHost) mismatches.Add("a Runic Artifex Views host package (RunicArtifex.Application.Views.CsWebUi or RunicArtifex.Application.Views.Desktop) is missing");
         }
         catch (JsonException error)
         {
@@ -738,8 +738,8 @@ internal static class DoctorChecks
             return;
         }
         checks.Add(selected > 0
-            ? Pass("compatibility-set", $"{selected} Runic package(s) match {Authority.Id} ({Authority.ReleaseTrainVersion}).")
-            : Warn("compatibility-set", $"No Runic package was selected by {Authority.Id}.", "Restore the generated Views Window project."));
+            ? Pass("compatibility-set", $"{selected} Runic Artifex package(s) match {Authority.Id} ({Authority.ReleaseTrainVersion}).")
+            : Warn("compatibility-set", $"No Runic Artifex package was selected by {Authority.Id}.", "Restore the generated Views Window project."));
     }
 
     private static bool IsNewerLine(string actual, string train) =>
@@ -1018,7 +1018,7 @@ internal static class DoctorChecks
         {
             if (!project.Hosts.Contains(RaxViewsHost.CsWebUi)) return;
             checks.Add(Pass(id, "CS-WebUI windows have no native owner: AddRaxPlatformServices() registers file dialogs, " +
-                "the clipboard and file launching that report OwnerUnavailable. Native services need the Runic Desktop host."));
+                "the clipboard and file launching that report OwnerUnavailable. Native services need the Runic Artifex Desktop host."));
             return;
         }
         switch (runtime.Platform.Os)
@@ -1122,7 +1122,7 @@ internal static class DoctorChecks
         if (project.Hosts.Count != 0 && !project.Hosts.Contains(RaxViewsHost.CsWebUi))
         {
             checks.Add(Pass("browser", project.Hosts.Contains(RaxViewsHost.Desktop)
-                ? "Not required: Runic Desktop renders the app in its own native window."
+                ? "Not required: Runic Artifex Desktop renders the app in its own native window."
                 : "Not required: the WPF host renders the app in its own WebView2 control."));
             return;
         }
@@ -1252,7 +1252,7 @@ internal static class DoctorChecks
         foreach (LaunchProfile profile in both)
         {
             problems.Add($"{DevLaunch.BothArgumentsMessage(project, profile)} With profile '{profile.Name}' in {configuration}: " +
-                $"dotnet run passes {project}; dotnet rax dev, Visual Studio and Runic DevKit pass {project} {profile.CommandLineArgs.Trim()}.");
+                $"dotnet run passes {project}; dotnet rax dev, Visual Studio and Runic Artifex DevKit pass {project} {profile.CommandLineArgs.Trim()}.");
         }
         if (rax.Length != 0) problems.Add($"The rax object of {LaunchSettings.RelativePath} is wrong: {string.Join("; ", rax)}.");
         if (problems.Count != 0)

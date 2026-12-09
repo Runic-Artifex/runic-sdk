@@ -100,7 +100,7 @@ internal sealed partial class RecentDocuments : IDesktopRecentDocuments, IDeskto
             {
                 try { result.TrySetResult(request()); }
                 catch (Exception error) { result.TrySetException(error); }
-            }) { IsBackground = true, Name = "Runic recent documents" };
+            }) { IsBackground = true, Name = "Runic Artifex recent documents" };
             thread.SetApartmentState(ApartmentState.STA);
             thread.Start();
             return result.Task;

@@ -171,7 +171,7 @@ internal sealed class NativeExchange : PresentationExchange, IDisposable, IThrea
             }
             if (exception is not (OperationCanceledException or IOException or WebSocketException))
             {
-                System.Diagnostics.Debug.WriteLine($"Runic Desktop native server: request {Id} failed: {exception}");
+                System.Diagnostics.Debug.WriteLine($"Runic Artifex Desktop native server: request {Id} failed: {exception}");
             }
         }
         finally

@@ -188,11 +188,11 @@ Since 0.22, for CS-WebUI (see [Debug a CS-WebUI page's JavaScript](#debug-a-cs-w
 | --- | --- |
 | `--debug-endpoint` | Opens the DevTools Protocol endpoint of the Window's Chrome or Edge on a free loopback port, lists it in `debugEndpoints` and names it in `[dev] Debugging:`. Off by default, for an IDE to pass when it starts `dev`. `--no-debug-endpoint` wins. |
 
-Since 0.21, on Windows (see [The Runic DevTools extension](#the-runic-devtools-extension)):
+Since 0.21, on Windows (see [The Runic Artifex DevTools extension](#the-runic-artifex-devtools-extension)):
 
 | Option | Effect |
 | --- | --- |
-| `--no-devtools-extension` | Does not add the Runic DevTools extension to the Window's `RAX_DESKTOP_DEVTOOLS_EXTENSIONS`, so its WebView2 does not load it. |
+| `--no-devtools-extension` | Does not add the Runic Artifex DevTools extension to the Window's `RAX_DESKTOP_DEVTOOLS_EXTENSIONS`, so its WebView2 does not load it. |
 
 `dev` passes these variables to the Window process:
 
@@ -204,7 +204,7 @@ Since 0.21, on Windows (see [The Runic DevTools extension](#the-runic-devtools-e
 | `RAX_APPLICATION_DEVELOPMENT_ASSETS` | Without a development server, the absolute frontend output directory; cleared while one runs. An internal contract with the Desktop host, which reads it only in a `Development` environment. |
 | `RAX_APPLICATION_VITE_*`, `RAX_APPLICATION_FRONTEND_*`, `RAX_APPLICATION_DEV_PROJECT` | The development server's address, entry and compiler integration while one runs; cleared otherwise. Internal. |
 | `RAX_APPLICATION_SERVE_ONLY` | `1` with `--browser`, over a value from `-e` or the environment; otherwise as you set it. |
-| `RAX_DESKTOP_DEVTOOLS_EXTENSIONS` | On Windows, in a `Development` environment, with a development server and without `--browser` or `--no-devtools-extension`: your value from `-e` or the environment, with the [Runic DevTools extension](#the-runic-devtools-extension)'s folder appended after a `;` unless it is listed already. Otherwise as you set it. |
+| `RAX_DESKTOP_DEVTOOLS_EXTENSIONS` | On Windows, in a `Development` environment, with a development server and without `--browser` or `--no-devtools-extension`: your value from `-e` or the environment, with the [Runic Artifex DevTools extension](#the-runic-artifex-devtools-extension)'s folder appended after a `;` unless it is listed already. Otherwise as you set it. |
 
 `doctor` checks the Views Window opt-in, the .NET SDK, the declared JavaScript
 runtime and package manager, the matching lock file, the configured
@@ -386,7 +386,7 @@ The payload type is `rax.application.tool.doctor/1`:
   "required": ["project", "host", "target", "healthy", "summary", "checks"],
   "properties": {
     "project": { "type": "string", "description": "Absolute path of the inspected project file." },
-    "host": { "enum": ["cswebui", "desktop", "wpf", "unknown"], "description": "The primary Runic Views host, which the --runtime checks follow: cswebui, then desktop, then wpf. wpf was added in 0.7.0-preview.9 for a project whose only host is WPF." },
+    "host": { "enum": ["cswebui", "desktop", "wpf", "unknown"], "description": "The primary Runic Artifex Views host, which the --runtime checks follow: cswebui, then desktop, then wpf. wpf was added in 0.7.0-preview.9 for a project whose only host is WPF." },
     "target": { "type": ["string", "null"], "description": "The --runtime runtime identifier; null without --runtime." },
     "healthy": { "type": "boolean", "description": "False when any check has status fail." },
     "summary": {
@@ -1272,15 +1272,15 @@ On a shared machine, use `--no-debug-endpoint`. See
 [CS-WebUI pages in a JavaScript debugger](https://github.com/Runic-Artifex/sdk/blob/main/docs/debugging.md#cs-webui-pages-in-a-javascript-debugger)
 and the [security guide](https://github.com/Runic-Artifex/sdk/blob/main/docs/security.md#development-server).
 
-## The Runic DevTools extension
+## The Runic Artifex DevTools extension
 
 Since 0.21 the tool ships an unpacked Chrome DevTools extension (Manifest V3) in
 its `devtools-extension` folder, beside its assembly:
 `tools/net10.0/any/devtools-extension` in the package, so
 `~/.nuget/packages/runicartifex.tool/<version>/tools/net10.0/any/devtools-extension`
-for a local tool. It adds a **Runic** panel (the page's Views with their state
+for a local tool. It adds a **Runic Artifex** panel (the page's Views with their state
 and C# ViewModels, and the recent Bridge calls with timing, outcome and C#
-handler) and a **Runic** pane in the Elements panel (the selected element's
+handler) and a **Runic Artifex** pane in the Elements panel (the selected element's
 bindings and commands, as Runic Artifex Inspect shows them). It reads Inspect's
 development API on the page (`snapshot()` and `describe($0)` on
 `globalThis[Symbol.for("rax.vite.inspect")]`), so it works on pages that
@@ -1302,7 +1302,7 @@ Chrome 137. There is no Chrome Web Store listing.
   WebView2: in `Development` it appends the folder to the Window's
   `RAX_DESKTOP_DEVTOOLS_EXTENSIONS`, after the folders you set there, once,
   and prints `[dev] DevTools extension: the Window's WebView2 loads it …`. Open
-  the Window's DevTools and choose the **Runic** panel.
+  the Window's DevTools and choose the **Runic Artifex** panel.
   `--no-devtools-extension` leaves it out. With `--no-window`, the session
   file's `window.environment` has the variable for the IDE's launch. Outside
   `Development` `dev` sets nothing and the host loads no extensions.
@@ -1315,7 +1315,7 @@ Chrome 137. There is no Chrome Web Store listing.
   Testing as `runtimeExecutable`, add
   `"runtimeArgs": ["--load-extension=<folder>"]` with the printed folder, and
   update it after a tool update.
-[The Runic DevTools extension](https://github.com/Runic-Artifex/sdk/blob/main/docs/debugging.md#the-rax-devtools-extension)
+[The Runic Artifex DevTools extension](https://github.com/Runic-Artifex/sdk/blob/main/docs/debugging.md#the-runic-artifex-devtools-extension)
 in the debugging guide has the steps and what each pane shows.
 
 ## IDE contract
@@ -1332,7 +1332,7 @@ contract: they keep their form within `rax.application.tool.dev-session/1`.
 | `[dev] Window exited: process <pid>` | When that process exits, for example before `dotnet watch` restarts it. A debugger attached to it has ended. |
 | `[dev] Evaluating` (line prefix) | Once, when `dev` starts evaluating the project, before it builds or starts anything: `[dev] Evaluating Views Window project...`, and `[dev] Evaluating Views Window project completed in <time>.` when that is done. Since 0.21 in the contract. |
 | `[vite] [rax] Frontend errors cleared` | Since 0.23, after a frontend module that did not compile (a `RAXVITE008` line, below) compiles again: the frontend errors printed since the last such line no longer apply. Printed by the Runic Artifex Vite plugin, so only for a Vite frontend. |
-| `[dev] Reloading` (line prefix) | Each time `dev` itself restarts the Window process, for example after a frontend compiler change that hot reload cannot apply: `[dev] Reloading the Runic Views Window application.`, after the old process stopped and before the new one starts. `Window started` and `Ready` follow. Since 0.21 in the contract. |
+| `[dev] Reloading` (line prefix) | Each time `dev` itself restarts the Window process, for example after a frontend compiler change that hot reload cannot apply: `[dev] Reloading the Runic Artifex Views Window application.`, after the old process stopped and before the new one starts. `Window started` and `Ready` follow. Since 0.21 in the contract. |
 
 **Stopping `dev`.** Stop `dev` as a terminal does, with Ctrl+C or SIGINT/SIGTERM.
 `dev` then stops the frontend and the Window, marks the session file
@@ -1545,8 +1545,8 @@ same project write the same file; the later one wins. `--dry-run` writes none.
     "starts": 1,                    // how many Window processes have started in this session
     "environment": {                // what a Window that the IDE starts needs, as dev would set it
       "DOTNET_ENVIRONMENT": "Development"
-      // and RAX_APPLICATION_DEVELOPMENT_ASSETS without a development server, for Runic Desktop; on Windows since 0.21,
-      // RAX_DESKTOP_DEVTOOLS_EXTENSIONS with the Runic DevTools extension unless --no-devtools-extension; since 0.22,
+      // and RAX_APPLICATION_DEVELOPMENT_ASSETS without a development server, for Runic Artifex Desktop; on Windows since 0.21,
+      // RAX_DESKTOP_DEVTOOLS_EXTENSIONS with the Runic Artifex DevTools extension unless --no-devtools-extension; since 0.22,
       // for CS-WebUI with --no-window, RAX_WEBUI_REMOTE_DEBUGGING_PORT="9225" unless --no-debug-endpoint
     }
   },
@@ -1581,7 +1581,7 @@ same project write the same file; the later one wins. `--dry-run` writes none.
     // in debugEndpoints, and prints a [dev] Debugging: hint. Since 0.22, a --no-window CS-WebUI port that something
     // else holds: "reason": "port-taken", or on Linux "foreign-listener" for another user's listener.
   ],
-  // The unpacked Runic DevTools extension beside this tool, for Load unpacked or a browser's --load-extension;
+  // The unpacked Runic Artifex DevTools extension beside this tool, for Load unpacked or a browser's --load-extension;
   // null when the tool has none. Since 0.21.
   "devtoolsExtension": "/home/me/.nuget/packages/runicartifex.tool/0.25.0/tools/net10.0/any/devtools-extension",
   "devtoolsExtensionId": "cddbfcinbkaindmfgcfdgapddkjeadgh", // its fixed id, null without the extension; since 0.21
@@ -2180,7 +2180,7 @@ Flathub sources that cannot be generated (`RAXPKG1007`) exits 1.
 
 ## Migrate a project to the Runic Artifex names
 
-0.25 renames every Runic package, namespace, build property, diagnostic ID and
+0.25 renames every package, namespace, build property, diagnostic ID and
 tool command (D079): `Runic.*` packages and namespaces become `RunicArtifex.*`, <!-- rax-rename: keep -->
 the tool `dotnet-runic` becomes `RunicArtifex.Tool` with the command `rax`, <!-- rax-rename: keep -->
 `RUNIC_*` variables become `RAX_*`, and `runic.json` and `.rmf2` catalogs become <!-- rax-rename: keep -->
@@ -2205,9 +2205,9 @@ names the map lists:
 | --- | --- |
 | `*.csproj`, `*.props`, `*.targets`, `Directory.Packages.props` | Package IDs and versions in `PackageReference`, `PackageVersion`, `GlobalPackageReference` and `PackageDownload` (to this release's versions: `0.25.0`, Command Line `0.16.0`, Translations `0.17.0`); `Using` items; public build properties, items and targets, also in `BeforeTargets`, `AfterTargets` and `DependsOnTargets`; diagnostic IDs in `NoWarn` and `WarningsAsErrors`; `$(PkgRunic_…)` path properties; paths of Translations files | <!-- rax-rename: keep -->
 | `.config/dotnet-tools.json`, `dotnet-tools.json` | `dotnet-runic` becomes `RunicArtifex.Tool` (`rax`) and `dotnet-runic-translations` `RunicArtifex.Translations.Tool` (`rax-translations`), at this release's versions; a former entry beside its successor is removed, since two tools that claim one command run the first one silently | <!-- rax-rename: keep -->
-| `*.cs`, `*.razor`, `*.cshtml`, `*.xaml`, `*.axaml` | `using`, `global::` and qualified names of the Runic namespaces, `clr-namespace:` and `using:` mappings, public types and members (`RunicWindow` → `RaxWindow`, `AddRunicViews()` → `AddRaxViews()`), attributes, and diagnostic IDs in `#pragma warning` and `SuppressMessage` | <!-- rax-rename: keep -->
+| `*.cs`, `*.razor`, `*.cshtml`, `*.xaml`, `*.axaml` | `using`, `global::` and qualified names of the former namespaces, `clr-namespace:` and `using:` mappings, public types and members (`RunicWindow` → `RaxWindow`, `AddRunicViews()` → `AddRaxViews()`), attributes, and diagnostic IDs in `#pragma warning` and `SuppressMessage` | <!-- rax-rename: keep -->
 | `.editorconfig`, `*.globalconfig` | `dotnet_diagnostic.<ID>.severity` |
-| `appsettings*.json`, `serilog*.json` | Logging categories of the Runic namespaces |
+| `appsettings*.json`, `serilog*.json` | Logging categories of the former namespaces |
 | Translations: `runic.json`, `*.rmf2`, `.runic-translations/` | The project file and catalogs are renamed (`rax.json`, `*.ramf2`, with `git mv`), the folder too; the markup and function names of the `runic:` namespace become `rax:`, library catalog IDs and packages in `overrides` follow, and the editor's review states take the new format name. Message text is never changed | <!-- rax-rename: keep -->
 | `.runic/`, `.runic-*` folders and `.gitignore` | Renamed when tracked, or when generated and ignored, and their `.gitignore` entries with them | <!-- rax-rename: keep -->
 | `package.json`, `vite.config.*`, `*.ts`, `*.tsx`, `*.js`, `*.svelte`, `*.vue`, `*.html`, `tsconfig.json` | `@runic-artifex/vite-plugin-runic` becomes `@runic-artifex/vite-plugin-rax` (and the Translations plugin likewise), the `@runic-artifex/*` versions this release's; the exported names (`runic()` → `rax()`, `runicTranslations()` → `raxTranslations()`, `createRunicInstance` → `createRaxInstance`), `virtual:runic-translations` modules, the generated clients' paths (`./generated/runic-clients.js`), element tags such as `runic-view-outlet`, the hosted region's events, the hosts' URLs (`/_runic/`, `/_runic_frame/`, also in C#) and `X-Runic-*` headers | <!-- rax-rename: keep -->
@@ -2220,7 +2220,7 @@ tool IDs, template short names, `RUNIC_*` variables and build properties in them
 environment variable names in code; `NuGet.config` source mappings, Dependabot and
 Renovate groups and Nix flakes of the old IDs; a variable removed in 0.25; and
 any other name that starts with the old prefix, which may be your own. A type of
-your own that merely starts with `Runic`, or a namespace outside the Runic
+your own that merely starts with `Runic`, or a namespace outside the former
 packages' (`Runic.MyCompany`), is never renamed. Documentation, comments' prose and
 binary files are not touched.
 
@@ -2242,7 +2242,7 @@ cache keys. Exit codes: 0 when everything was rewritten, 2 when something is
 only reported, 1 when it refused to run.
 
 `--json` (the same as `--format json`) writes the report as the payload
-`rax.application.tool.migrate/1`, which Runic DevKit reads to offer the
+`rax.application.tool.migrate/1`, which Runic Artifex DevKit reads to offer the
 migration (it runs `migrate --dry-run --json` first):
 
 ```json

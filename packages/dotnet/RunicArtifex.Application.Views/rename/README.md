@@ -50,7 +50,7 @@ The input, version 1:
   "version": 1,
   "family": {
     "token": "RaxSdk",                 // prefix of the private items and the guard targets (RaxSdkReportRenamedNames)
-    "buildName": "Runic",                // "The Runic build property X is renamed to Y."
+    "buildName": "Runic Artifex",        // "The Runic Artifex build property X is renamed to Y."
     "helpLinkBase": "$(_RaxDiagnosticsHelpLinkBase)",
     "diagnostics": { "packages": "RAXBRIDGE085", "msbuild": "RAXBRIDGE017", "environment": "RAXBRIDGE086" },
     "skipCondition": "…",                // optional: more conditions under which the guards stay quiet

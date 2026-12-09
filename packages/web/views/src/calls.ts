@@ -7,7 +7,7 @@ import type { Slots } from "./scope.js";
 // (the Vite development client) adds a listener and sets `requested`; every copy then reports each call a generated
 // client makes, with a client-local id, its timing, its outcome and the reply's revision, and runs it in a V8 async
 // stack task, so a reply leads back to the call. The reader draws the calls, such as the Vite development client's
-// "Runic" track in Chromium's Performance panel, so production bundles carry no drawing code. Without a reader, a call
+// "Runic Artifex" track in Chromium's Performance panel, so production bundles carry no drawing code. Without a reader, a call
 // costs one property read and nothing is kept or tagged. Only the development build (the `development` export
 // condition, scripts/build.mjs) reports calls: the production build does not contain this module.
 const callsKey = Symbol.for("rax.views.calls");
@@ -166,7 +166,7 @@ export function beginCall(slots: Slots, kind: BridgeCallKind, request: string, r
   let task: ConsoleTask | undefined;
   try {
     task = channel.devtools === false ? undefined
-      : (console as { createTask?: (name: string) => ConsoleTask }).createTask?.(`Runic ${kind} ${model}.${member}`);
+      : (console as { createTask?: (name: string) => ConsoleTask }).createTask?.(`Runic Artifex ${kind} ${model}.${member}`);
   } catch { /* Not V8. */ }
   return { channel, identity, task };
 }
@@ -209,7 +209,7 @@ export function noteCancelled(call: BridgeCall | undefined, reason: string): voi
 
 /**
  * @internal Runs a call's body in its async stack task: with V8's async stack tagging, a breakpoint in what runs after
- * the reply (a state subscriber, the caller's continuation) shows a `Runic {kind} {model}.{member}` segment that leads
+ * the reply (a state subscriber, the caller's continuation) shows a `Runic Artifex {kind} {model}.{member}` segment that leads
  * to the code that made the call, even when the reply arrived on a transport callback.
  */
 export function withinCall<T>(call: BridgeCall | undefined, run: () => T): T {

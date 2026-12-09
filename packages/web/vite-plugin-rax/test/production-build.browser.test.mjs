@@ -138,7 +138,7 @@ test("vite dev resolves the development build for the page and the React binding
     for (const feature of ["trace-context/1", "handler-timing/1"]) assert.ok(page.hello.includes(feature), feature);
     assert.deepEqual(page.commands, [["kind", "member", "route", "session", "timing", "trace"]]);
     // React's development build tags its own tasks.
-    assert.deepEqual(page.tasks.filter(name => name.startsWith("Runic ")), ["Runic command CounterViewModel.increment"]);
+    assert.deepEqual(page.tasks.filter(name => name.startsWith("Runic Artifex ")), ["Runic Artifex command CounterViewModel.increment"]);
     assert.equal(page.textChannel, true, "configureTranslatedText follows the Translations text channel");
     assert.ok(page.views.length > 0, "no module of views was loaded");
     assert.deepEqual(page.views.filter(name => !name.includes("/views/dist/development/")), [], "one build of views");

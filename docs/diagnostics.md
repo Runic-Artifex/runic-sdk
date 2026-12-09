@@ -56,7 +56,7 @@ and severities are open.
 | [`RAXBRIDGE002`](#raxbridge002) | Error | Generator | A CommunityToolkit `ObservableValidator` ViewModel in a Native AOT publish |
 | [`RAXBRIDGE003`](#raxbridge003) | Error | Generator; the analyzer while you type | A value type that is not a supported bridge value |
 | [`RAXBRIDGE004`](#raxbridge004) | Error | Generator; the analyzer while you type | Two generated names collide, or a command's client member is reserved in TypeScript |
-| [`RAXBRIDGE005`](#raxbridge005) | Error | Generator | An assembly, a Runic View or a bridged member's type could not be loaded |
+| [`RAXBRIDGE005`](#raxbridge005) | Error | Generator | An assembly, a Runic Artifex View or a bridged member's type could not be loaded |
 | [`RAXBRIDGE006`](#raxbridge006) | Error | Generator; the analyzer while you type | No Window or View class, or an invalid class or View contract |
 | [`RAXBRIDGE007`](#raxbridge007) | Error | Generator; the analyzer while you type | A ViewModel class has an unsupported shape |
 | [`RAXBRIDGE008`](#raxbridge008) | Error | Generator; the analyzer while you type | A state property, ViewModel content member or append-only text has an unsupported shape |
@@ -74,9 +74,9 @@ and severities are open.
 | [`RAXBRIDGE020`](#raxbridge020) | Warning | Generator | Types were skipped because an assembly they need could not be loaded |
 | [`RAXBRIDGE021`](#raxbridge021) | Error | Build targets | The external `node_modules` could not be linked |
 | [`RAXBRIDGE022`](#raxbridge022) | Error | Build targets | `NoBuild=true` finds no generated Bridge code to reuse |
-| [`RAXBRIDGE023`](#raxbridge023) | Error | Build targets | The application references Runic ReactiveUI adapters of both ReactiveUI flavors |
+| [`RAXBRIDGE023`](#raxbridge023) | Error | Build targets | The application references Runic Artifex ReactiveUI adapters of both ReactiveUI flavors |
 | [`RAXBRIDGE024`](#raxbridge024) | Error | Generator, or the build targets when the generator fails without reporting an error | An internal generator error |
-| [`RAXBRIDGE025`](#raxbridge025) | Error | Generator; the analyzer while you type | A ReactiveUI command or interaction without the Runic ReactiveUI adapter of its flavor |
+| [`RAXBRIDGE025`](#raxbridge025) | Error | Generator; the analyzer while you type | A ReactiveUI command or interaction without the Runic Artifex ReactiveUI adapter of its flavor |
 | [`RAXBRIDGE026`](#raxbridge026) | Error | Build targets | The frontend, or its JavaScript workspace, declares dependencies but has no lock file for the default install |
 | [`RAXBRIDGE027`](#raxbridge027) | Error | Generator; the analyzer while you type | A `[RaxCommandKey]` declaration is misplaced, or its resolver is missing or has an unsupported shape |
 | [`RAXBRIDGE028`](#raxbridge028) | Warning | The analyzer, while you type and in the build; the generator without it | A `[RaxOperationRetirement]` declaration reaches no operation |
@@ -88,8 +88,8 @@ and severities are open.
 | [`RAXBRIDGE034`](#raxbridge034) | Warning | The analyzer, while you type and in the build; the generator without it | A `[RaxPresentationScoped]` declaration reaches no Bridge command |
 | [`RAXBRIDGE035`](#raxbridge035) | Error | Generator; the analyzer while you type | A `ViewRequest` or `ViewQuestion` member is not a get-only property |
 | [`RAXBRIDGE036`](#raxbridge036) | Error | Generator | A ViewModel does not publish a member of a `[RaxSharedClient]` interface alike, or the interface cannot have a shared client |
-| [`RAXBRIDGE037`](#raxbridge037) | Error | Build targets | The build has no Runic Translations ESM for the page, or its directory holds other files |
-| [`RAXBRIDGE038`](#raxbridge038) | Error | Runtime | Generated Bridges were built against another Runic release than the running runtime |
+| [`RAXBRIDGE037`](#raxbridge037) | Error | Build targets | The build has no Runic Artifex Translations ESM for the page, or its directory holds other files |
+| [`RAXBRIDGE038`](#raxbridge038) | Error | Runtime | Generated Bridges were built against another Runic Artifex release than the running runtime |
 | [`RAXBRIDGE039`](#raxbridge039) | Warning | The analyzer, while you type and in the build; the generator without it | A `[RaxOperationClose]` declaration reaches no operation |
 | [`RAXBRIDGE050`](#raxbridge050) | Error | Generator; the analyzer while you type | A `[RaxRowEditor]` method matches no single keyed collection or has an unsupported signature |
 | [`RAXBRIDGE051`](#raxbridge051) | Error | Generator; the analyzer while you type | A keyed collection has more than one `[RaxRowEditor]` method |
@@ -124,7 +124,7 @@ and severities are open.
 | [`RAXBRIDGE094`](#raxbridge094) | Error | Build targets | A prebuilt frontend was built from other Views than the build's |
 | [`RAXBRIDGE095`](#raxbridge095) | Error | Build targets | A prebuilt frontend was built for another host |
 | [`RAXBRIDGE096`](#raxbridge096) | Warning | Build targets | An optimized build takes a development build of a prebuilt frontend |
-| [`RAXBRIDGE097`](#raxbridge097) | Error | Build targets | `dotnet tool restore` failed for the Runic Translations tool |
+| [`RAXBRIDGE097`](#raxbridge097) | Error | Build targets | `dotnet tool restore` failed for the Runic Artifex Translations tool |
 
 ### Errors and warnings while you type
 
@@ -2849,7 +2849,7 @@ panel; it is not the browser's developer tools, which F12 or Inspect opens.)
 
 **Fix:** install `@vitejs/devtools` and add `DevTools()` to the plugins, as the
 `rax-app` template's Vite starters do, or leave `devtools` at its default,
-`"auto"`, which shows the dock's Runic panel only when `DevTools()` is
+`"auto"`, which shows the dock's Runic Artifex panel only when `DevTools()` is
 registered.
 
 ### RAXVITE008

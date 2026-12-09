@@ -83,7 +83,7 @@ public sealed partial class BridgeShapeAnalyzer
                     foreach (var candidate in missing)
                     {
                         if (!found.TryGetValue(candidate, out var messages)) found.Add(candidate, messages = []);
-                        messages.Add($"{model.MetadataName}.{property.Name}: {BridgeSymbols.MetadataName(candidate)} is assignable to {ReflectionName(slotType)} but has no Runic View"
+                        messages.Add($"{model.MetadataName}.{property.Name}: {BridgeSymbols.MetadataName(candidate)} is assignable to {ReflectionName(slotType)} but has no Runic Artifex View"
                             + (contract is null ? "" : $" with contract '{contract}'")
                             + $", so {slot} throws NotSupportedException at runtime. Add"
                             + $" 'public sealed partial class {PublicName(candidate)}View : RaxView<{candidate.MetadataName}>;'"
@@ -190,7 +190,7 @@ public sealed partial class BridgeShapeAnalyzer
         if (views.Take(index).Any(earlier => TryContract(earlier, out var other) && string.Equals(other, contract, StringComparison.OrdinalIgnoreCase)))
         {
             Report(context, BridgeRules.View, view,
-                $"{FullName(view)}: {FullName(model)} already has a Runic View with contract '{contract ?? "default"}'.");
+                $"{FullName(view)}: {FullName(model)} already has a Runic Artifex View with contract '{contract ?? "default"}'.");
             return;
         }
         if (NameCollisions(application).Any()) return;
@@ -315,7 +315,7 @@ public sealed partial class BridgeShapeAnalyzer
                 if (adapter == BridgeSymbols.ReactiveFlavor.None && BridgeSymbols.IsReactiveCommand(command.Type)
                     && command.Name.EndsWith("Command", StringComparison.Ordinal))
                     Report(context, BridgeRules.ReactiveUiAdapter, command,
-                        $"{Name}.{command.Name} is a ReactiveUI command, but the project references no Runic ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI, or RunicArtifex.Application.Views.ReactiveUI.Reactive for ReactiveUI's System.Reactive flavor.");
+                        $"{Name}.{command.Name} is a ReactiveUI command, but the project references no Runic Artifex ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI, or RunicArtifex.Application.Views.ReactiveUI.Reactive for ReactiveUI's System.Reactive flavor.");
             foreach (var property in declared)
             {
                 if (symbols.IsCommand(property.Type) || !BridgeSymbols.IsReactiveInteraction(property.Type)) continue;
@@ -323,7 +323,7 @@ public sealed partial class BridgeShapeAnalyzer
                     ? BridgeSymbols.ReactiveFlavor.SystemReactive : BridgeSymbols.ReactiveFlavor.Primitives;
                 if (adapter == BridgeSymbols.ReactiveFlavor.None)
                     Report(context, BridgeRules.ReactiveUiAdapter, property,
-                        $"{Name}.{property.Name} is a ReactiveUI interaction, but the project references no Runic ReactiveUI adapter, whose helpers the generated Bridge calls. Reference {AdapterFor(flavor)}.");
+                        $"{Name}.{property.Name} is a ReactiveUI interaction, but the project references no Runic Artifex ReactiveUI adapter, whose helpers the generated Bridge calls. Reference {AdapterFor(flavor)}.");
                 else if (flavor != adapter)
                     Report(context, BridgeRules.ReactiveUiAdapter, property,
                         $"{Name}.{property.Name} is a {FlavorName(flavor)} ReactiveUI interaction, but the project references {AdapterFor(adapter)}, which uses {FlavorName(adapter)}. Use one ReactiveUI flavor: reference {AdapterFor(flavor)} instead, or declare the interaction with the {FlavorName(adapter)} ReactiveUI.Binding interface.");

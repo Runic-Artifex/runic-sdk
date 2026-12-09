@@ -21,7 +21,7 @@ public sealed class CounterPolicy : IRaxHostedWindowPolicy
     public ValueTask<RaxHostedServiceDecision> ServiceAsync(RaxHostedServiceRequest request, CancellationToken cancellationToken) =>
         ValueTask.FromResult(request.IsAllowedByDefault && (request.Kind != RaxHostedServiceKind.Launch || MayOpen(request.Uri))
             ? RaxHostedServiceDecision.Allow()
-            : RaxHostedServiceDecision.Refuse("The shell opens only the Runic documentation."));
+            : RaxHostedServiceDecision.Refuse("The shell opens only the Runic Artifex documentation."));
 
     public static string Mark(string guest, string? title) => string.IsNullOrEmpty(title) ? guest : $"{guest}: {title}";
 

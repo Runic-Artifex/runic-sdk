@@ -16,7 +16,7 @@ namespace RunicArtifex.Assets.Packer;
 // tools/RunicArtifex.Tool compiles this file with RAX_ASSETS_PACK_SUBCOMMAND, so both have the same arguments,
 // defaults, exit codes, RAXAS1xxx codes and rax.assets.pack-result/1 payload.
 #if RAX_ASSETS_PACK_SUBCOMMAND
-[CommandGroup("assets", Description = "Work with Runic Assets archives.")]
+[CommandGroup("assets", Description = "Work with Runic Artifex Assets archives.")]
 #endif
 internal static class AssetPackCommand
 {
@@ -39,7 +39,7 @@ internal static class AssetPackCommand
     private const string EntryPointDetail = "entryPoint";
     private const string ReasonDetail = "reason";
 
-    [Command(CommandPath, Description = "Package a directory as a Runic asset archive.")]
+    [Command(CommandPath, Description = "Package a directory as a Runic Artifex asset archive.")]
 #if !RAX_ASSETS_PACK_SUBCOMMAND
     [DefaultCommand]
 #endif
@@ -214,7 +214,7 @@ internal static class AssetPackCommand
         ICommandConsole console = presentation.Context.Console;
         if (outcome.Succeeded && outcome.Value is { } result)
         {
-            string text = $"Packed a canonical Runic Assets archive into {result.ArchiveLength} bytes.{Environment.NewLine}";
+            string text = $"Packed a canonical Runic Artifex Assets archive into {result.ArchiveLength} bytes.{Environment.NewLine}";
             if (result.DefaultExclusions != 0)
             {
                 text += $"Left out {result.DefaultExclusions} .git and .env* {(result.DefaultExclusions == 1 ? "entry" : "entries")}; " +

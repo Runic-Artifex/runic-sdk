@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { chromium, type Browser, type Page } from "playwright-core";
 
 // The development Bridge-call channel in Chromium, of the development build: while a reader listens, a click's command is reported, and a
-// breakpoint in the state subscriber the reply notifies has a "Runic command …" segment that leads to the click
+// breakpoint in the state subscriber the reply notifies has a "Runic Artifex command …" segment that leads to the click
 // (console.createTask). Without a reader there is neither. Drawing the Performance track is the reader's
 // (vite-plugin-rax's test/calls.browser.test.mjs): views makes no Performance entries. The Bridge answers over a
 // MessageChannel, as a host transport does. The production build reports nothing, also while a reader listens.
@@ -104,7 +104,7 @@ test("Chromium: with a reader, a click's command is reported and the reply's sub
       const recorded = await state(tab);
       assert.deepEqual(recorded.seen, [1]);
       assert.deepEqual(recorded.calls.map(call => [call.phase, call.outcome]), [["start", undefined], ["end", "ok"]]);
-      assert.deepEqual(recorded.tasks, ["Runic command CounterViewModel.increment"]);
+      assert.deepEqual(recorded.tasks, ["Runic Artifex command CounterViewModel.increment"]);
       assert.deepEqual(recorded.measures, []);
 
       // Paused in the subscriber that the reply notifies, the async stack leads through the call's task to the click.
@@ -119,7 +119,7 @@ test("Chromium: with a reader, a click's command is reported and the reply's sub
       const chain: { description?: string; functions: string[] }[] = [];
       for (let stack = (await paused).asyncStackTrace; stack !== undefined; stack = stack.parent)
         chain.push({ ...(stack.description === undefined ? {} : { description: stack.description }), functions: stack.callFrames.map(frame => frame.functionName) });
-      const task = chain.find(segment => segment.description === "Runic command CounterViewModel.increment");
+      const task = chain.find(segment => segment.description === "Runic Artifex command CounterViewModel.increment");
       assert.ok(task, `no Runic task in ${JSON.stringify(chain)}`);
       assert.ok(task.functions.includes("onIncrementClick"), `the task does not lead to the click: ${JSON.stringify(chain)}`);
       // The task segment follows the call's own await chain directly.

@@ -34,7 +34,7 @@ public sealed class WorkspaceWindowTests : IAsyncDisposable
         var translations = _services.GetRequiredService<TranslationContext>();
 
         await Assert.That(_window.Content.Locale).IsEqualTo("en");
-        await Assert.That(translations.Resolve(greeting).Text).IsEqualTo("Your first Runic View is ready.");
+        await Assert.That(translations.Resolve(greeting).Text).IsEqualTo("Your first Runic Artifex View is ready.");
     }
 
     [Test]
@@ -46,7 +46,7 @@ public sealed class WorkspaceWindowTests : IAsyncDisposable
 
         await Assert.That(_window.Content.Locale).IsEqualTo("de");
         await Assert.That(_services.GetRequiredService<TranslationContext>().Resolve(greeting).Text)
-            .IsEqualTo("Deine erste Runic View ist bereit.");
+            .IsEqualTo("Deine erste Runic Artifex View ist bereit.");
     }
 
     [Test]
@@ -69,7 +69,7 @@ public sealed class WorkspaceWindowTests : IAsyncDisposable
     {
         var welcome = _window.Root.View<WelcomeViewModel>(vm => vm.Main).Snapshot();
 
-        await Assert.That(welcome.Read(vm => vm.Greeting)).IsEqualTo("Your first Runic View is ready.");
+        await Assert.That(welcome.Read(vm => vm.Greeting)).IsEqualTo("Your first Runic Artifex View is ready.");
     }
 #endif
 

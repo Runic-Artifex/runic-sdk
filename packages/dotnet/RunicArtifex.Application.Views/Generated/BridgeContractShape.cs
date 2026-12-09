@@ -221,7 +221,7 @@ public static class BridgeContractShape
             parts.Add($"custom:{path}:codec:{TypeName(custom.CodecType)}:ts:{shape?.TypeScriptType ?? "missing"}:decoder:{shape?.DecoderExpression ?? "missing"}:encoder:{shape?.EncoderExpression ?? "missing"}");
             return;
         }
-        // translation-text/1: a Runic text reference, or RunicArtifex.Translations.TranslationReference by name.
+        // translation-text/1: a Runic Artifex text reference, or RunicArtifex.Translations.TranslationReference by name.
         if (type == typeof(RaxTextReference) || type.FullName == "RunicArtifex.Translations.TranslationReference"
             && type.Assembly.GetName().Name == "RunicArtifex.Translations")
         {

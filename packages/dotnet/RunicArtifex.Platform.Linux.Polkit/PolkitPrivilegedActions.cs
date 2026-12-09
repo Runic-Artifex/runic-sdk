@@ -222,7 +222,7 @@ internal sealed class PolkitActionRunner : IDesktopPrivilegedActions
             })
             {
                 IsBackground = true,
-                Name = "Runic pkexec",
+                Name = "Runic Artifex pkexec",
             };
             thread.Start();
             return started.Task;

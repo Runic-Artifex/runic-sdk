@@ -22,7 +22,7 @@ internal static class DesktopWindowOptionValidation
     internal static DesktopDiagnostic BrowserUnsupported(BrowserKind browser) => new(
         DesktopErrorCategory.Unavailable,
         BrowserUnsupportedCode,
-        $"Runic Desktop cannot launch {browser} as a presentation.",
+        $"Runic Artifex Desktop cannot launch {browser} as a presentation.",
         Retryable: false,
         Remediation: "Select BrowserKind.Embedded, Any, ChromiumBased, or a Chromium-based browser or Firefox.")
     {

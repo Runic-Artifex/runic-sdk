@@ -153,7 +153,7 @@ internal sealed class WindowsStatusIcon : IDesktopStatusIcon
         internal Task<bool> Start()
         {
             var ready = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-            new Thread(() => Run(ready)) { IsBackground = true, Name = "Runic status icon" }.Start();
+            new Thread(() => Run(ready)) { IsBackground = true, Name = "Runic Artifex status icon" }.Start();
             return ready.Task;
         }
 
@@ -165,7 +165,7 @@ internal sealed class WindowsStatusIcon : IDesktopStatusIcon
                 var instance = PInvoke.GetModuleHandle((PCWSTR)null);
                 RegisterClass(instance);
                 fixed (char* className = ClassName)
-                fixed (char* title = "Runic status icon")
+                fixed (char* title = "Runic Artifex status icon")
                     window = PInvoke.CreateWindowEx(WINDOW_EX_STYLE.WS_EX_TOOLWINDOW, className, title, WINDOW_STYLE.WS_POPUP,
                         0, 0, 0, 0, default, default, (HINSTANCE)instance.Value, null);
                 if (window == default) return;

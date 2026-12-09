@@ -217,7 +217,7 @@ public sealed class RaxWritePolkitPolicy : Task
     </ItemGroup>
     <Error Condition="'$(RunicPolkitPolicy)' != ''" ContinueOnError="ErrorAndContinue"
            Code="RAXPA108" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxpa108"
-           Text="The Runic build property RunicPolkitPolicy is renamed to RaxPolkitPolicyCopyEnabled. Rename it in $(MSBuildProjectFile), its imports or the command line." />
+           Text="The Runic Artifex build property RunicPolkitPolicy is renamed to RaxPolkitPolicyCopyEnabled. Rename it in $(MSBuildProjectFile), its imports or the command line." />
     <Error Condition="'%(_RaxPolkitRenamedMetadata.OldName)' != ''" ContinueOnError="ErrorAndContinue"
            Code="RAXPA108" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxpa108"
            Text="The RaxPrivilegedAction metadata %(_RaxPolkitRenamedMetadata.OldName) on '%(_RaxPolkitRenamedMetadata.Identity)' is renamed to %(_RaxPolkitRenamedMetadata.NewName). Rename it in $(MSBuildProjectFile) or its imports." />

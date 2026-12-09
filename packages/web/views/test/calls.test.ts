@@ -141,7 +141,7 @@ test("each call kind is reported once, with its id, timing, outcome and the repl
     // Each call has one async stack task, named after the C# view model; views makes no Performance entries.
     assert.deepEqual(spy.measures, []);
     assert.equal(spy.tasks.length, finished.length);
-    assert.deepEqual(spy.tasks.slice(0, 2), ["Runic command NotesViewModel.save", "Runic set NotesViewModel.title"]);
+    assert.deepEqual(spy.tasks.slice(0, 2), ["Runic Artifex command NotesViewModel.save", "Runic Artifex set NotesViewModel.title"]);
     // The continuation that delivers the call's state runs in its task.
     assert.deepEqual(spy.runs, spy.tasks);
     client.dispose();

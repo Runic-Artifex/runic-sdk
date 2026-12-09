@@ -354,7 +354,7 @@ test("--translations scaffolds a translated application for every frontend", () 
         assert.match(translated["WorkspaceServices.cs"], /StartLanguageAsync/);
         assert.match(translated["Program.cs"], /RAX_LOCALE/);
         assert.doesNotMatch(plain["Program.cs"] + plain["WorkspaceServices.cs"], /RAX_LOCALE|Translation/);
-        assert.match(translated["Translated.Tests/WorkspaceWindowTests.cs"], /Deine erste Runic View ist bereit\./);
+        assert.match(translated["Translated.Tests/WorkspaceWindowTests.cs"], /Deine erste Runic Artifex View ist bereit\./);
         // The tool manifest stays JSON and gains the Translations tool.
         const tools = JSON.parse(translated[".config/dotnet-tools.json"]).tools;
         assert.deepEqual(Object.keys(tools), ["RunicArtifex.Tool", "RunicArtifex.Translations.Tool"]);
@@ -736,7 +736,7 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
         assert.doesNotMatch(line, ends, `${label}: ${line}`);
     }
     assert.match("[dev] Window exited: process 4242", new RegExp(task["rax: dev"].problemMatcher.background.beginsPattern));
-    assert.match("[dev] Reloading the Runic Views Window application.", new RegExp(task["rax: dev"].problemMatcher.background.beginsPattern));
+    assert.match("[dev] Reloading the Runic Artifex Views Window application.", new RegExp(task["rax: dev"].problemMatcher.background.beginsPattern));
     // --browser: after a restart the task is ready again once the new Window serves (dev's Ready follows its first page).
     assert.match("[dev] Window exited: process 4242", new RegExp(task["rax: dev --browser"].problemMatcher.background.beginsPattern));
     assert.doesNotMatch("[dev] Browser: Window serves at http://k3v9q2m8x4c7w1z5r6t0y2b8n4.localhost:9224/?code=Zm9v", new RegExp(task["rax: dev --browser"].problemMatcher.background.endsPattern));

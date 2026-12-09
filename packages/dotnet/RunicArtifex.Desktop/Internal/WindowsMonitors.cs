@@ -228,7 +228,7 @@ internal sealed partial class WindowsMonitors : DesktopMonitorSource
             if (s_watchThread is null)
             {
                 var started = ready = new ManualResetEventSlim();
-                s_watchThread = new Thread(() => RunWatch(started)) { IsBackground = true, Name = "Runic Desktop monitors" };
+                s_watchThread = new Thread(() => RunWatch(started)) { IsBackground = true, Name = "Runic Artifex Desktop monitors" };
                 s_watchThread.Start();
             }
         }
@@ -309,7 +309,7 @@ internal sealed partial class WindowsMonitors : DesktopMonitorSource
             if (s_watchers.Count > 0)
             {
                 var again = new ManualResetEventSlim();
-                s_watchThread = new Thread(() => RunWatch(again)) { IsBackground = true, Name = "Runic Desktop monitors" };
+                s_watchThread = new Thread(() => RunWatch(again)) { IsBackground = true, Name = "Runic Artifex Desktop monitors" };
                 s_watchThread.Start();
             }
         }

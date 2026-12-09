@@ -19,7 +19,7 @@ client of `@runic-artifex/vite-plugin-rax` asks for every call, so nothing is to
 1. Open the browser's developer tools on the Window (F12, or Inspect from the page's context menu) and the
    **Performance** panel. Enable **Show custom tracks** in the capture settings.
 2. Record, click in the page, and stop.
-3. The **Runic** track group has a **Bridge calls** track, with one entry per call and its route, request id, outcome
+3. The **Runic Artifex** track group has a **Bridge calls** track, with one entry per call and its route, request id, outcome
    and C# handler, and a **C# handlers** track below it with the handler itself, such as `EditorViewModel.Save`.
 
 The handler's duration is measured in .NET. The page places it between sending the request and receiving its reply,

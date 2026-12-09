@@ -40,7 +40,7 @@ if (hosted)
     }
     catch (RaxHostedApplicationException error)
     {
-        Console.Error.WriteLine($"The widget runs hosted only when a Runic application starts it ({error.Code}): {error.Message}");
+        Console.Error.WriteLine($"The widget runs hosted only when a Runic Artifex application starts it ({error.Code}): {error.Message}");
         return 1;
     }
 }

@@ -50,7 +50,7 @@ function listeners(slots: Slots): Set<BridgeDiagnosticListener> {
 /**
  * Observes Views runtime failures of the current instance (the page's, outside `RaxInstance.run`): failed routes
  * (with their .NET detail in development), a missing or unconnected Bridge, operation timeouts and errors the runtime
- * caught from listeners. The Vite plugin forwards the page's to the Runic DevTools dock. Returns a function that stops
+ * caught from listeners. The Vite plugin forwards the page's to the Runic Artifex DevTools dock. Returns a function that stops
  * observing.
  */
 export function onBridgeDiagnostic(listener: BridgeDiagnosticListener): () => void {

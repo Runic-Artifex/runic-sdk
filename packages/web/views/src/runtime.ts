@@ -332,8 +332,8 @@ function createRuntime(slots: Slots, bridge: RaxBridgeClient): SharedRuntime {
         const producer = `${implementation.name} ${implementation.version}`;
         emitBridgeDiagnostic(slots, {
           kind: "error", code: "version",
-          message: (release !== undefined ? `The producer ${producer} belongs to Runic release ${release}` : `The producer is ${producer}`) +
-            `, but this page uses @runic-artifex/views ${viewsVersion}. Use the producer and the npm packages of one Runic release.`,
+          message: (release !== undefined ? `The producer ${producer} belongs to Runic Artifex release ${release}` : `The producer is ${producer}`) +
+            `, but this page uses @runic-artifex/views ${viewsVersion}. Use the producer and the npm packages of one Runic Artifex release.`,
         });
       }
     })();

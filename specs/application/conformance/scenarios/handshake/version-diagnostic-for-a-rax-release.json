@@ -4,7 +4,7 @@
   "contract": {"id":"rax.views","version":5},
   "set": "handshake",
   "roles": ["client"],
-  "description": "A producer that names a Runic release other than the client's in its hello reply is reported once with the version diagnostic, whatever its implementation name, and the client keeps working.",
+  "description": "A producer that names a Runic Artifex release other than the client's in its hello reply is reported once with the version diagnostic, whatever its implementation name, and the client keeps working.",
   "view": "notes",
   "ids": {
     "c1": {"kind":"connection"},

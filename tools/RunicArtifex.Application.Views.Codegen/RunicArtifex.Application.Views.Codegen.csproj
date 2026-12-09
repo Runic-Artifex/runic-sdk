@@ -48,7 +48,7 @@
     <Exec Command="bun build &quot;$(MSBuildThisFileDirectory)../../packages/web/views/src/codegen/index.ts&quot; --target=node --format=esm --outfile &quot;$(_RaxViewsEmitterBundle)&quot;"
           StandardOutputImportance="low" CustomErrorRegularExpression="^error:" />
     <Error Condition="!Exists('$(_RaxViewsEmitterBundle)')"
-           Text="Bun did not bundle the Views TypeScript emitter into $(_RaxViewsEmitterBundle). Building the Runic SDK from source needs Bun (see CONTRIBUTING.md)." />
+           Text="Bun did not bundle the Views TypeScript emitter into $(_RaxViewsEmitterBundle). Building the Runic Artifex SDK from source needs Bun (see CONTRIBUTING.md)." />
   </Target>
   <Import Project="../../eng/build/application.targets" />
 </Project>

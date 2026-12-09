@@ -19,7 +19,7 @@ export default defineConfig(({ command }) => ({
     // confirm that the development server on its port is the one it started. html: false, because SvelteKit renders
     // the page itself and warns about a transformIndexHtml hook.
     rax({ html: false }),
-    // The Vite DevTools dock while Vite serves: the Runic panel shows each Bridge call with its C# handler and
+    // The Vite DevTools dock while Vite serves: the Runic Artifex panel shows each Bridge call with its C# handler and
     // opens it in your editor. vite build leaves it out. To turn the dock off, delete this line.
     DevTools(),
   ],

@@ -138,7 +138,7 @@ public sealed class BrowserHandOffTests
         Assert.Equal(DesktopErrorCategory.TimedOut, exception.Category);
         var inner = Assert.IsType<BrowserHandOffTimeoutException>(exception.InnerException);
         Assert.Contains(
-            "The browser handed off to another process and no window connected within 10 seconds: no request reached the server; the browser process Runic started exited with code 0 before its first request",
+            "The browser handed off to another process and no window connected within 10 seconds: no request reached the server; the browser process Runic Artifex started exited with code 0 before its first request",
             inner.Message);
         Assert.DoesNotContain("closed before bridge authentication", inner.Message);
         Assert.Contains(fixture.Diagnostics, static diagnostic => diagnostic.Code == "presentation-browser-handed-off");

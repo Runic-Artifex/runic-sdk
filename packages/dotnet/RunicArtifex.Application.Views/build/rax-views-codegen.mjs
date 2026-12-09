@@ -88,7 +88,7 @@ function resolveEmitter(options) {
         const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
         const entry = codegenEntry(manifest);
         if (!entry)
-          throw new Failure(EMITTER, `the frontend's @runic-artifex/views ${manifest.version ?? ""} (${dirname(manifestPath)}) has no TypeScript emitter (@runic-artifex/views/codegen), which Runic 0.24 and later generate the clients with. Update the frontend's @runic-artifex/views to the version of RunicArtifex.Application.Views.`);
+          throw new Failure(EMITTER, `the frontend's @runic-artifex/views ${manifest.version ?? ""} (${dirname(manifestPath)}) has no TypeScript emitter (@runic-artifex/views/codegen), which Runic Artifex 0.24 and later generate the clients with. Update the frontend's @runic-artifex/views to the version of RunicArtifex.Application.Views.`);
         return { path: join(dirname(manifestPath), entry), from: `the frontend's @runic-artifex/views ${manifest.version ?? ""}`.trimEnd() };
       }
       if (dirname(directory) === directory) break;
@@ -250,7 +250,7 @@ export async function run(argv, out = console.log, err = console.error) {
     ir = JSON.parse(readFileSync(irPath, "utf8"));
     const emitter = resolveEmitter(options);
     const module = await loadEmitter(emitter);
-    out(`Runic Views: generating the TypeScript clients in ${outputDirectory} with ${emitter.from} (${emitter.path}).`);
+    out(`Runic Artifex Views: generating the TypeScript clients in ${outputDirectory} with ${emitter.from} (${emitter.path}).`);
 
     const namedTypes = join(outputDirectory, NAMED_TYPES);
     if (existsSync(namedTypes) && !isGenerated(namedTypes))

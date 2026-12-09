@@ -42,7 +42,7 @@ internal sealed partial class WindowsSettingsChanges : IDisposable
     {
         var changes = new WindowsSettingsChanges(changed, failed);
         var ready = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        new Thread(() => changes.Run(ready)) { IsBackground = true, Name = "Runic settings changes" }.Start();
+        new Thread(() => changes.Run(ready)) { IsBackground = true, Name = "Runic Artifex settings changes" }.Start();
         if (ready.Task.Wait(TimeSpan.FromSeconds(5)) && ready.Task.Result) return changes;
         changes.Dispose();
         return null;

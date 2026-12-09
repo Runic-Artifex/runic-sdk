@@ -85,7 +85,7 @@ internal sealed partial class DevSession
         Path = System.IO.Path.Combine(configuration.SessionDirectory, FileName);
     }
 
-    /// <summary>The Runic DevTools extension's unpacked directory beside the tool, or null without one.</summary>
+    /// <summary>The Runic Artifex DevTools extension's unpacked directory beside the tool, or null without one.</summary>
     internal string? DevToolsExtension { get; }
 
     /// <summary>The absolute path of the session file.</summary>
@@ -658,7 +658,7 @@ internal sealed partial class DevSession
                 json.WriteEndObject();
             }
             json.WriteEndArray();
-            // The unpacked Runic DevTools extension that ships with this tool, for a browser's --load-extension or a
+            // The unpacked Runic Artifex DevTools extension that ships with this tool, for a browser's --load-extension or a
             // WebView2 Window's extension loading; null when the tool has none.
             WriteStringOrNull(json, "devtoolsExtension", DevToolsExtension);
             WriteStringOrNull(json, "devtoolsExtensionId", DevToolsExtension is null ? null : Tool.DevToolsExtension.Id);
@@ -724,7 +724,7 @@ internal sealed partial class DevSession
     /// The variables a Window that the IDE starts needs for this session, as dev would set them: a Development
     /// environment, without a development server the frontend output directory that Runic Artifex Desktop serves live, and on
     /// Linux the WebKit inspector address that dev's CDP adapter attaches to (<see cref="DevOptions.DebugEnvironment"/>), and on
-    /// Windows the Runic DevTools extension for WebView2 (<see cref="DevOptions.WindowDevToolsExtension"/>).
+    /// Windows the Runic Artifex DevTools extension for WebView2 (<see cref="DevOptions.WindowDevToolsExtension"/>).
     /// </summary>
     internal static IReadOnlyList<KeyValuePair<string, string>> WindowEnvironment(DevProjectConfiguration configuration, DevOptions options)
     {

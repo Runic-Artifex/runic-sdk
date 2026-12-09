@@ -194,7 +194,7 @@
     },
     {
       "id": "messages.replies.hello-with-release",
-      "description": "A Runic producer names its release.",
+      "description": "A Runic Artifex producer names its release.",
       "operation": "read-reply",
       "request": "hello",
       "input": {"encoding":"json","value":{"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.25.0"},"release":"0.25.0"}},

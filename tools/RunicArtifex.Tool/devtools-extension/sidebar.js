@@ -1,4 +1,4 @@
-// The "Runic" pane of the Elements panel: what Runic Artifex Inspect's `describe($0)` says about the selected element (its
+// The "Runic Artifex" pane of the Elements panel: what Runic Artifex Inspect's `describe($0)` says about the selected element (its
 // component, the ViewModel members it binds, the commands it calls with their C# handlers, its recent calls and texts).
 import { createEvaluator, devtoolsEvaluate } from "./page.js";
 import { describeSections, statusMessage } from "./model.js";

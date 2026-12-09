@@ -26,7 +26,7 @@ notes and troubleshooting for both.
 
 The [debugging guide](debugging.md) debugs an application end to end under
 `dotnet rax dev`: the IDE's .NET debugger, the browser's developer tools of
-each engine, the Runic dock, Runic Artifex Inspect, traces and the Bridge analyzers.
+each engine, the Runic Artifex dock, Runic Artifex Inspect, traces and the Bridge analyzers.
 
 The [tracing guide](tracing.md) shows the C# handler timing in the browser's
 Performance panel under `dotnet rax dev`, and one trace from a click in the

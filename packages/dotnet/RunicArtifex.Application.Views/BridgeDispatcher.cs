@@ -989,7 +989,7 @@ internal sealed partial class BridgeDispatcher : IBridgeRequestHandler
             }
             return BridgeMessages.Failure("failed", "protocol-mismatch",
                 $"This .NET host implements Views protocol {ProtocolVersion}, and the page's client implements protocol {protocol}. " +
-                "Use the Runic packages of one release: update every Runic NuGet and npm package together, rebuild so the generated clients are regenerated, and reload the page.",
+                "Use the Runic Artifex packages of one release: update every Runic Artifex NuGet and npm package together, rebuild so the generated clients are regenerated, and reload the page.",
                 hello: true);
         }
         if (!root.TryGetProperty("session", out var sessionElement) || sessionElement.ValueKind != JsonValueKind.String

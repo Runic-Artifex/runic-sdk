@@ -28,7 +28,7 @@ pkgs.writeShellApplication {
     exec dotnet dnx --yes "RunicArtifex.Create@${version}" -- "$@"
   '';
   meta = {
-    description = "Create a Runic application with RunicArtifex.Create ${version}";
+    description = "Create a Runic Artifex application with RunicArtifex.Create ${version}";
     mainProgram = "rax-create";
     platforms = lib.platforms.linux;
   };

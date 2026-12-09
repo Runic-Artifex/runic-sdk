@@ -883,7 +883,7 @@ public sealed class DesktopSurface : IAsyncDisposable, Internal.IWindowCloseDrai
                 ConnectionTimeoutMessage,
                 Retryable: true,
                 correlationId,
-                "Check that the page loads its Runic client script, or increase DesktopHostOptions.ConnectionTimeout."));
+                "Check that the page loads its Runic Artifex client script, or increase DesktopHostOptions.ConnectionTimeout."));
             throw new DesktopException(
                 DesktopErrorCategory.TimedOut,
                 ConnectionTimeoutCode,

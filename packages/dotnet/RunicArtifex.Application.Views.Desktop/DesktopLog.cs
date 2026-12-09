@@ -136,7 +136,7 @@ internal static partial class DesktopLog
     internal static partial void HostedRegionRetryRefused(ILogger logger, string region);
 
     [LoggerMessage(EventId = 2029, EventName = "DesktopHostedPeerRefused", Level = LogLevel.Warning,
-        Message = "The elevated hosted application refused a connection from {Peer}: the process at that end does not run elevated, or Runic cannot show that it does (elevated-peer-refused).")]
+        Message = "The elevated hosted application refused a connection from {Peer}: the process at that end does not run elevated, or Runic Artifex cannot show that it does (elevated-peer-refused).")]
     internal static partial void HostedPeerRefused(ILogger logger, string peer);
 
     [LoggerMessage(EventId = 2023, EventName = "DesktopHostedLocaleFailed", Level = LogLevel.Warning,

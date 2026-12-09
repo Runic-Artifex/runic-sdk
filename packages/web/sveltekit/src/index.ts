@@ -58,7 +58,7 @@ export function raxAdapter(options: RaxSvelteKitAdapterOptions = {}): Adapter {
     async adapt(builder) {
       if (desktop && mode === "spa" && builder.config.router.type !== "hash") {
         throw new Error(
-          "The Runic SvelteKit SPA adapter requires router.type to be 'hash' so its output remains relocatable under a Desktop surface namespace.",
+          "The Runic Artifex SvelteKit SPA adapter requires router.type to be 'hash' so its output remains relocatable under a Desktop surface namespace.",
         );
       }
       await delegate.adapt(builder);
@@ -89,7 +89,7 @@ async function makeDesktopEntrypointRelocatable(
   const html = await readFile(file, "utf8");
   if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*rax-desktop\.js["'][^>]*>/i.test(html)) {
     throw new Error(
-      "The Runic SvelteKit Desktop adapter owns bootstrap insertion; remove the manual rax-desktop.js script.",
+      "The Runic Artifex SvelteKit Desktop adapter owns bootstrap insertion; remove the manual rax-desktop.js script.",
     );
   }
   const normalizedEntrypoint = entrypoint.replaceAll("\\", "/");
@@ -103,7 +103,7 @@ async function makeDesktopEntrypointRelocatable(
   }
   const openingHead = /<head(?:\s[^>]*)?>/i.exec(relocatable);
   if (openingHead?.index === undefined) {
-    throw new Error("The Runic SvelteKit Desktop entrypoint must contain a head element.");
+    throw new Error("The Runic Artifex SvelteKit Desktop entrypoint must contain a head element.");
   }
   const insertion = openingHead.index + openingHead[0].length;
   relocatable = `${relocatable.slice(0, insertion)}\n<script src="${bootstrapPath}"></script>${relocatable.slice(insertion)}`;
@@ -120,10 +120,10 @@ function selectPrerenderedEntrypoint(
 ): string {
   if (requested !== undefined) {
     if (!isOutputRelative(requested)) {
-      throw new Error("The Runic SvelteKit adapter entrypoint must be an output-relative HTML file.");
+      throw new Error("The Runic Artifex SvelteKit adapter entrypoint must be an output-relative HTML file.");
     }
     if (!pages.some((page) => page.file === requested)) {
-      throw new Error(`The Runic SvelteKit adapter entrypoint \"${requested}\" is not a prerendered page.`);
+      throw new Error(`The Runic Artifex SvelteKit adapter entrypoint \"${requested}\" is not a prerendered page.`);
     }
     return requested;
   }
@@ -131,23 +131,23 @@ function selectPrerenderedEntrypoint(
   if (root !== undefined) return root.file;
   if (pages.length === 1) return pages[0]!.file;
   throw new Error(
-    "The Runic SvelteKit adapter needs an explicit entrypoint for a prerendered app without exactly one page or '/'.",
+    "The Runic Artifex SvelteKit adapter needs an explicit entrypoint for a prerendered app without exactly one page or '/'.",
   );
 }
 
 async function assertOutputFile(out: string, entrypoint: string): Promise<void> {
   if (!isOutputRelative(entrypoint)) {
-    throw new Error("The Runic SvelteKit adapter entrypoint must be an output-relative HTML file.");
+    throw new Error("The Runic Artifex SvelteKit adapter entrypoint must be an output-relative HTML file.");
   }
   const output = resolve(out);
   const file = resolve(output, entrypoint);
   if (relative(output, file).startsWith(`..${sep}`) || relative(output, file) === "..") {
-    throw new Error("The Runic SvelteKit adapter entrypoint escapes the output directory.");
+    throw new Error("The Runic Artifex SvelteKit adapter entrypoint escapes the output directory.");
   }
   try {
     await access(file);
   } catch {
-    throw new Error(`The Runic SvelteKit adapter entrypoint \"${entrypoint}\" was not emitted to \"${out}\".`);
+    throw new Error(`The Runic Artifex SvelteKit adapter entrypoint \"${entrypoint}\" was not emitted to \"${out}\".`);
   }
 }
 

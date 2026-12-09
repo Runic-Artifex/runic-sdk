@@ -46,7 +46,7 @@ public static class BridgeGeneratedCode
 
     /// <summary>
     /// Returns a <see cref="RaxBridgeContractException"/> for <paramref name="error"/> when a generated Bridge factory
-    /// failed because its Bridge was generated against another Runic release, otherwise <see langword="null"/>.
+    /// failed because its Bridge was generated against another Runic Artifex release, otherwise <see langword="null"/>.
     /// </summary>
     /// <param name="error">The exception the factory threw.</param>
     /// <param name="factory">The generated Bridge factory, which names the assembly to rebuild.</param>

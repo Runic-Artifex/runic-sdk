@@ -27,7 +27,7 @@ const maximumMapBytes = 16 * 1024 * 1024;
 const maximumOpenRequestBytes = 4096;
 /** Why `/__rax/open` refuses a client of another machine. */
 export const openLoopbackOnly = "Opening in the editor works only from a page on the development machine (localhost): " +
-  "/__rax/open launches the editor there. rax({ allow }) and RAX_DEV_ALLOW admit other machines to Runic Inspect's data, not to this action.";
+  "/__rax/open launches the editor there. rax({ allow }) and RAX_DEV_ALLOW admit other machines to Runic Artifex Inspect's data, not to this action.";
 /** Why `/__rax/open` refuses a loopback client that another user of this machine runs (local-user.ts). */
 export const openOtherUser = "Opening in the editor works only for the user who runs the development server: " +
   "this request came from a program of another account on this machine.";

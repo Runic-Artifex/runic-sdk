@@ -83,8 +83,8 @@ async function check(url, project, record) {
     await page.getByRole("heading", { name: "Counter View" }).waitFor({ timeout });
     await page.getByRole("button", { name: "Increment", exact: true }).click({ timeout });
 
-    // The dock registered: its Runic button, which opens the Runic panel.
-    const rax = page.locator('button[aria-label="Runic"]');
+    // The dock registered: its Runic Artifex button, which opens the Runic Artifex panel.
+    const rax = page.locator('button[aria-label="Runic Artifex"]');
     await rax.waitFor({ state: "attached", timeout });
     await rax.dispatchEvent("click");
     const row = page.getByText(/^command CounterViewModel\.increment → Increment\(\) [\d.]+ ms$/);

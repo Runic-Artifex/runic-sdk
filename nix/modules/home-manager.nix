@@ -38,7 +38,7 @@ in
       ]
     );
     default = { };
-    description = "Runic applications to install for this user.";
+    description = "Runic Artifex applications to install for this user.";
   };
 
   config = lib.mkIf (enabled != { }) {

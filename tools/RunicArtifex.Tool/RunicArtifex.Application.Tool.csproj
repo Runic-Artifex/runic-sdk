@@ -24,7 +24,7 @@
 
   <ItemGroup>
     <None Update="README.md" Pack="true" PackagePath="\" />
-    <!-- The unpacked Runic DevTools extension (DevToolsExtension.cs): beside the tool's assembly, so its path is stable.
+    <!-- The unpacked Runic Artifex DevTools extension (DevToolsExtension.cs): beside the tool's assembly, so its path is stable.
          Its manifest is stamped with the package version (RaxStampDevToolsExtensionManifest). -->
     <None Update="devtools-extension/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <None Remove="devtools-extension/manifest.json" />

@@ -477,7 +477,7 @@ internal sealed class MacDaemonSession(MacPrivilegedDaemonServer server, nint pe
         })
         {
             IsBackground = true,
-            Name = "Runic privileged run",
+            Name = "Runic Artifex privileged run",
         };
         thread.Start();
     }

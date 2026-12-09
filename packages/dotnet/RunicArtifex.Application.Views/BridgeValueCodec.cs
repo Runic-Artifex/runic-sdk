@@ -30,7 +30,7 @@ public sealed class RaxAliasAttribute(string name) : Attribute
     /// <summary>The stable wire name.</summary>
     public string Name { get; } = !string.IsNullOrWhiteSpace(name)
         ? name
-        : throw new ArgumentException("A Runic wire alias is required.", nameof(name));
+        : throw new ArgumentException("A Runic Artifex wire alias is required.", nameof(name));
 }
 
 /// <summary>Declares the complete derived-type set allowed at a polymorphic bridge boundary.</summary>
@@ -40,7 +40,7 @@ public sealed class RaxUnionAttribute(params Type[] cases) : Attribute
     /// <summary>The concrete case types.</summary>
     public Type[] Cases { get; } = cases is { Length: > 0 } && cases.All(type => type is not null)
         ? [.. cases]
-        : throw new ArgumentException("A Runic union needs at least one concrete case.", nameof(cases));
+        : throw new ArgumentException("A Runic Artifex union needs at least one concrete case.", nameof(cases));
 }
 
 /// <summary>Sets the stable discriminator used for one case of a Runic Artifex union.</summary>
@@ -50,7 +50,7 @@ public sealed class RaxUnionCaseAttribute(string name) : Attribute
     /// <summary>The stable wire name.</summary>
     public string Name { get; } = !string.IsNullOrWhiteSpace(name)
         ? name
-        : throw new ArgumentException("A Runic union case name is required.", nameof(name));
+        : throw new ArgumentException("A Runic Artifex union case name is required.", nameof(name));
 }
 
 /// <summary>Associates a contract type or member with an explicit AOT-safe bridge codec.</summary>

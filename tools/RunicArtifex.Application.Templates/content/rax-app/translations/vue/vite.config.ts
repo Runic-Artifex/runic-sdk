@@ -12,7 +12,7 @@ export default defineConfig({
   plugins: [
     vue(),
     rax(),
-    // The Vite DevTools dock while Vite serves: the Runic panel shows each Bridge call with its C# handler and
+    // The Vite DevTools dock while Vite serves: the Runic Artifex panel shows each Bridge call with its C# handler and
     // opens it in your editor. vite build leaves it out. To turn the dock off, delete this line.
     DevTools(),
     // Compiles the catalog, translations/rax.json, with the RunicArtifex.Translations.Tool tool of the project's

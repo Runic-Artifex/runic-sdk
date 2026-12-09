@@ -353,7 +353,7 @@ internal static class RaxPng
                     interlace = png[body + 12];
                     if (width == 0 || height == 0) throw new InvalidDataException("The PNG has no pixels.");
                     if (width > MaximumSize || height > MaximumSize)
-                        throw new InvalidDataException("The PNG is " + width + " x " + height + " px; the largest icon Runic reads is " + MaximumSize + " px.");
+                        throw new InvalidDataException("The PNG is " + width + " x " + height + " px; the largest icon Runic Artifex reads is " + MaximumSize + " px.");
                     if (!ValidDepth(color, depth)) throw new InvalidDataException("The PNG has colour type " + color + " with bit depth " + depth + ", which PNG does not define.");
                     if (png[body + 10] != 0 || png[body + 11] != 0 || interlace > 1)
                         throw new InvalidDataException("The PNG uses an unknown compression, filter or interlace method.");

@@ -1,15 +1,15 @@
 {
-  "$comment": "Source of truth for Runic Views Window host support per runtime identifier. tools/RunicArtifex.Tool/metadata/generate.mjs embeds it in the CLI compatibility set and renders the README support table; eng/support.test.mjs keeps ci-verified entries in line with the Native job in .github/workflows/ci.yml. RIDs that are not listed are unsupported.",
+  "$comment": "Source of truth for Runic Artifex Views Window host support per runtime identifier. tools/RunicArtifex.Tool/metadata/generate.mjs embeds it in the CLI compatibility set and renders the README support table; eng/support.test.mjs keeps ci-verified entries in line with the Native job in .github/workflows/ci.yml. RIDs that are not listed are unsupported.",
   "schemaVersion": 1,
   "statuses": {
-    "ci-verified": "Runic CI builds and runs the host's native window layer on this RID for changes that affect it.",
-    "packaged-unverified": "The packages ship native assets for it, but Runic CI does not run it. Test the published application on a real target machine.",
-    "unsupported": "Runic does not support the host on this RID: it ships no native assets for it, or the platform is not a Runic target."
+    "ci-verified": "Runic Artifex CI builds and runs the host's native window layer on this RID for changes that affect it.",
+    "packaged-unverified": "The packages ship native assets for it, but Runic Artifex CI does not run it. Test the published application on a real target machine.",
+    "unsupported": "Runic Artifex does not support the host on this RID: it ships no native assets for it, or the platform is not a Runic Artifex target."
   },
   "hosts": [
     {
       "id": "desktop",
-      "name": "Runic Desktop",
+      "name": "Runic Artifex Desktop",
       "package": "RunicArtifex.Application.Views.Desktop",
       "targets": [
         { "rid": "linux-x64", "status": "ci-verified", "reason": "Covered by the Native / linux-x64 CI job." },
@@ -19,7 +19,7 @@
         { "rid": "linux-musl-x64", "status": "ci-verified", "reason": "Covered by the Native / linux-musl-x64 CI job, in Alpine 3.22 with its GTK 3 and WebKitGTK 4.1.", "limitations": "`RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0." },
         { "rid": "linux-musl-arm64", "status": "ci-verified", "reason": "Covered by the Native / linux-musl-arm64 CI job, in Alpine 3.22 with its GTK 3 and WebKitGTK 4.1.", "limitations": "`RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0." },
         { "rid": "win-arm64", "status": "ci-verified", "reason": "Covered by the Native / win-arm64 CI job.", "limitations": "Drag-and-drop with WebView2 ([#391](https://github.com/Runic-Artifex/sdk/issues/391)) and the side panel's frame capture and Tab between its views are not CI-verified: the hosted Arm runner delivers no input to WebView2 and captures no frames. Everything else runs in CI. Accepted for 1.0." },
-        { "rid": "osx-x64", "status": "unsupported", "reason": "Intel Macs are not a Runic target; Runic supports macOS on Apple silicon only.", "remediation": "Publish for osx-arm64." }
+        { "rid": "osx-x64", "status": "unsupported", "reason": "Intel Macs are not a Runic Artifex target; Runic Artifex supports macOS on Apple silicon only.", "remediation": "Publish for osx-arm64." }
       ]
     },
     {
@@ -31,10 +31,10 @@
         { "rid": "win-x64", "status": "ci-verified", "reason": "Covered by the Native / win-x64 CI job." },
         { "rid": "osx-arm64", "status": "ci-verified", "reason": "Covered by the Native / osx-arm64 CI job." },
         { "rid": "linux-arm64", "status": "ci-verified", "reason": "Covered by the Native / linux-arm64 CI job." },
-        { "rid": "linux-musl-x64", "status": "unsupported", "reason": "CS-WebUI ships no native library for linux-musl-x64; its Linux library needs glibc 2.34 or newer.", "remediation": "Publish for a glibc distribution (linux-x64 or linux-arm64), or use the Runic Desktop host." },
-        { "rid": "linux-musl-arm64", "status": "unsupported", "reason": "CS-WebUI ships no native library for linux-musl-arm64; its Linux library needs glibc 2.34 or newer.", "remediation": "Publish for a glibc distribution (linux-x64 or linux-arm64), or use the Runic Desktop host." },
-        { "rid": "win-arm64", "status": "unsupported", "reason": "CS-WebUI ships no native library for win-arm64.", "remediation": "Publish for win-x64, which runs under emulation on Windows on Arm, or use the Runic Desktop host." },
-        { "rid": "osx-x64", "status": "unsupported", "reason": "Intel Macs are not a Runic target; Runic supports macOS on Apple silicon only, although CsWebUi.Native ships an osx-x64 library.", "remediation": "Publish for osx-arm64." }
+        { "rid": "linux-musl-x64", "status": "unsupported", "reason": "CS-WebUI ships no native library for linux-musl-x64; its Linux library needs glibc 2.34 or newer.", "remediation": "Publish for a glibc distribution (linux-x64 or linux-arm64), or use the Runic Artifex Desktop host." },
+        { "rid": "linux-musl-arm64", "status": "unsupported", "reason": "CS-WebUI ships no native library for linux-musl-arm64; its Linux library needs glibc 2.34 or newer.", "remediation": "Publish for a glibc distribution (linux-x64 or linux-arm64), or use the Runic Artifex Desktop host." },
+        { "rid": "win-arm64", "status": "unsupported", "reason": "CS-WebUI ships no native library for win-arm64.", "remediation": "Publish for win-x64, which runs under emulation on Windows on Arm, or use the Runic Artifex Desktop host." },
+        { "rid": "osx-x64", "status": "unsupported", "reason": "Intel Macs are not a Runic Artifex target; Runic Artifex supports macOS on Apple silicon only, although CsWebUi.Native ships an osx-x64 library.", "remediation": "Publish for osx-arm64." }
       ]
     }
   ],
@@ -44,7 +44,7 @@
     { "id": "macos-desktop", "os": "osx", "hosts": ["desktop"], "component": "macOS", "minimum": "15", "note": "The documented minimum stays macOS 15, the oldest macOS in the .NET 10 supported-OS policy; CI tests only the latest macOS on Apple silicon. WKWebView is part of macOS." },
     { "id": "macos-cswebui", "os": "osx", "hosts": ["cswebui"], "component": "macOS", "minimum": "15", "note": "The bundled native library loads on macOS 15 (cs-webui package smoke on macos-15)." },
     { "id": "glibc", "os": "linux", "hosts": ["cswebui"], "component": "glibc", "minimum": "2.34", "note": "The CsWebUi.Native Linux library; musl distributions are unsupported." },
-    { "id": "gtk3", "os": "linux", "hosts": ["desktop", "cswebui"], "component": "GTK 3 and WebKitGTK 4.1", "minimum": null, "note": "Runic Desktop's default Linux host, and CS-WebUI's fallback when no Chromium-family browser is installed." },
+    { "id": "gtk3", "os": "linux", "hosts": ["desktop", "cswebui"], "component": "GTK 3 and WebKitGTK 4.1", "minimum": null, "note": "Runic Artifex Desktop's default Linux host, and CS-WebUI's fallback when no Chromium-family browser is installed." },
     { "id": "alpine", "os": "linux", "hosts": ["desktop"], "component": "Alpine Linux (musl), an Alpine release that .NET 10 supports", "minimum": null, "note": "For the linux-musl RIDs, with Alpine's gtk+3.0 and webkit2gtk-4.1 packages. CI runs Alpine 3.22 with WebKit's sandbox enabled; RunicArtifex.Desktop.Gtk4 is not CI-verified on musl." },
     { "id": "gtk4", "os": "linux", "hosts": ["desktop"], "component": "GTK", "minimum": "4.12", "note": "With RunicArtifex.Desktop.Gtk4." },
     { "id": "webkitgtk6", "os": "linux", "hosts": ["desktop"], "component": "WebKitGTK", "minimum": "6.0", "note": "With RunicArtifex.Desktop.Gtk4." }

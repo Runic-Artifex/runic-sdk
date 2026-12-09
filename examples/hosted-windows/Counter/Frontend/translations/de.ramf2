@@ -5,7 +5,7 @@ page {
   count = Stand
   increment = Erhöhen
   reset = Zurücksetzen…
-  documentation = Runic-Dokumentation
+  documentation = Runic-Artifex-Dokumentation
 }
 
 menu {
@@ -13,7 +13,7 @@ menu {
   increment = Erhöhen
   reset = Zurücksetzen…
   help = Hilfe
-  documentation = Runic-Dokumentation
+  documentation = Runic-Artifex-Dokumentation
 }
 
 reset {

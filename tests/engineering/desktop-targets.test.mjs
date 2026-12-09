@@ -203,7 +203,7 @@ function validateServer(name, properties, servers) {
 test("an executable without a server package fails with RAXDESK004", () => {
   const result = validateServer("no-server", "<OutputType>Exe</OutputType>", []);
   assert.notEqual(result.status, 0, result.stdout);
-  assert.match(result.stdout, /error RAXDESK004: Runic Desktop has no presentation server since 0\.15\./);
+  assert.match(result.stdout, /error RAXDESK004: Runic Artifex Desktop has no presentation server since 0\.15\./);
   for (const [name, properties] of [["library", "<OutputType>Library</OutputType>"],
     ["test", "<OutputType>Exe</OutputType><IsTestProject>true</IsTestProject>"],
     ["opted-out", "<OutputType>Exe</OutputType><RaxDesktopServer>None</RaxDesktopServer>"]]) {

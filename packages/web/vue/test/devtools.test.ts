@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-// Vue DevTools (#1041): the development build (dist/development/) adds a "Runic Views" custom inspector and a
-// "Runic Bridge calls" timeline layer, fed by the development channels of @runic-artifex/views, when Vue DevTools is on
+// Vue DevTools (#1041): the development build (dist/development/) adds a "Runic Artifex Views" custom inspector and a
+// "Runic Artifex Bridge calls" timeline layer, fed by the development channels of @runic-artifex/views, when Vue DevTools is on
 // the page. The production build (dist/) has none of it.
 import { afterEach, describe, expect, test } from "vitest";
 import { createApp, defineComponent, h, nextTick } from "vue";
@@ -90,9 +90,9 @@ describe("Vue DevTools", () => {
     devtools.attachDevtools(app, fake.load as never);
     await until(() => fake.descriptors.length > 0);
     expect(fake.descriptors).toHaveLength(1);
-    expect(fake.descriptors[0]).toMatchObject({ id: "dev.runic-artifex.views", label: "Runic Views", app });
-    expect(fake.recorded.inspectors).toEqual([expect.objectContaining({ id: "rax-views", label: "Runic Views" })]);
-    expect(fake.recorded.layers).toEqual([expect.objectContaining({ id: "rax-bridge-calls", label: "Runic Bridge calls" })]);
+    expect(fake.descriptors[0]).toMatchObject({ id: "dev.runic-artifex.views", label: "Runic Artifex Views", app });
+    expect(fake.recorded.inspectors).toEqual([expect.objectContaining({ id: "rax-views", label: "Runic Artifex Views" })]);
+    expect(fake.recorded.layers).toEqual([expect.objectContaining({ id: "rax-bridge-calls", label: "Runic Artifex Bridge calls" })]);
 
     const { connect } = await notes();
     const client = await connect();

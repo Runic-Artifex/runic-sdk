@@ -27,7 +27,7 @@ test("isBridgeError tells Bridge errors and narrows them by kind", () => {
 test("describeBridgeError gives Runic's sentence for a Bridge error, and the application's text for a field error", () => {
   assert.equal(describeBridgeError(undefined), "");
   assert.equal(describeBridgeError(null), "");
-  assert.match(describeBridgeError(new BridgeError("unavailable", "No __raxBridge.")), /not running in a Runic host/);
+  assert.match(describeBridgeError(new BridgeError("unavailable", "No __raxBridge.")), /not running in a Runic Artifex host/);
   assert.match(describeBridgeError(new BridgeError("timeout", "Timed out after 5000 ms.")), /did not answer in time/);
   assert.match(describeBridgeError(new BridgeError("disconnected", "The Bridge is disconnected.")), /connection to the application was lost/);
   assert.match(describeBridgeError(new BridgeError("released", "This View was released.")), /closed or replaced/);
@@ -42,7 +42,7 @@ test("describeBridgeError gives Runic's sentence for a Bridge error, and the app
   assert.equal(describeBridgeError(new BridgeError("rejected", "Not a request.", { reason: "invalid-request" })), "The application rejected the request.");
   assert.equal(describeBridgeError(new BridgeError("rejected", "x", { reason: "a-future-reason" })), "The application rejected the request.");
   assert.equal(describeBridgeError(new BridgeError("rejected", "x", { reason: "toString" })), "The application rejected the request.");
-  assert.match(describeBridgeError(new BridgeError("failed", "x", { reason: "protocol-mismatch" })), /different Runic versions/);
+  assert.match(describeBridgeError(new BridgeError("failed", "x", { reason: "protocol-mismatch" })), /different Runic Artifex versions/);
   assert.match(describeBridgeError(new BridgeError("failed", "Saved.", { reason: "state-withheld" })), /cannot show it yet/);
   assert.equal(describeBridgeError(new BridgeError("failed", "Save failed.", { detail: { message: "at C:\\secret" } })), "The request failed.");
   // A kind of another copy of the package that this one does not know.

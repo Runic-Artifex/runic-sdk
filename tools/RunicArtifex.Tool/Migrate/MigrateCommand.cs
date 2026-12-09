@@ -24,7 +24,7 @@ internal static partial class Program
         [Option("--dry-run", Description = "Print what would change, file by file and line by line, and the files it would move or delete, without writing anything.")] bool dryRun,
         [Option("--force", Description = "Run in a Git work tree with uncommitted changes, or in a folder outside Git, where the changes cannot be reviewed or undone with Git.")] bool force,
         [Option("--include-scripts", Description = "Also rewrite scripts, CI workflows, launch settings, .env files and package.json scripts, which are otherwise only reported.")] bool includeScripts,
-        [Option(MigrateJsonOptionName, Description = "Write the report as JSON, the same as --format json, which wins when both are given (Runic DevKit runs migrate --dry-run --json).")] bool json,
+        [Option(MigrateJsonOptionName, Description = "Write the report as JSON, the same as --format json, which wins when both are given (Runic Artifex DevKit runs migrate --dry-run --json).")] bool json,
         CancellationToken cancellationToken,
         [Option("--directory", "-d", ValueName = "DIR", Description = "The project's root folder. Defaults to the current directory.")] string directory = "") =>
         ExecuteAsync<MigrateCommandResult>(context, stream: false, async output =>

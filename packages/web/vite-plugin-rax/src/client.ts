@@ -1,6 +1,6 @@
 // The development client. It forwards the diagnostics and connection state of `@runic-artifex/views` to the
 // development server, which keeps them on its timeline, reports each View's state and superseded command replies to
-// the state inspector, sends each settled Bridge call to the dock's call timeline and draws it on a "Runic" track of
+// the state inspector, sends each settled Bridge call to the dock's call timeline and draws it on a "Runic Artifex" track of
 // the browser's Performance panel, sends the spans of Bridge calls for the server's OTLP export when it has one, warns
 // about script that overwrites a focused text field with an older value (`stale-input`), adds Runic Artifex Inspect
 // (Alt+Shift+X, inspect.ts), and loads the Vite DevTools dock where the document does not (`loadDock`). It has no
@@ -301,7 +301,7 @@ function connectViewsInspector(): void {
 // set `requested` and listens (specs/application, "Shared globals"), and then runs each call in a V8 async stack task,
 // so a breakpoint after a reply shows the click that made the call. This client sends each settled call to the
 // development server for the dock's call timeline (calls.ts), and draws it as an entry of the "Bridge calls" track in
-// the "Runic" track group of Chromium's Performance panel (`performance.measure` with `detail.devtools`); other engines
+// the "Runic Artifex" track group of Chromium's Performance panel (`performance.measure` with `detail.devtools`); other engines
 // keep a plain measure or skip it. A .NET host in Development names each call's C# handler and its duration
 // (handler-timing/1), which goes on the "C# handlers" track and in the dock's row. When the server exports traces
 // (`trace` in the client options), the client also gives each call a W3C trace context, which its request carries to
@@ -309,7 +309,7 @@ function connectViewsInspector(): void {
 const viewsCallsKey = Symbol.for("rax.views.calls");
 const callsListenerKey = "rax:calls-listener";
 const callsTraceKey = "rax:calls-trace";
-const raxTrackGroup = "Runic";
+const raxTrackGroup = "Runic Artifex";
 const bridgeCallsTrack = "Bridge calls";
 // .NET's own handler timing goes below the calls: an end event with `handler: { name, start, end }` (in
 // `performance.now()` milliseconds) becomes an entry of this track.

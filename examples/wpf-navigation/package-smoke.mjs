@@ -89,7 +89,7 @@ ${Object.entries(versions).map(([id, v]) => `    <PackageVersion Include="${id}"
     const rax = Object.keys(assets.libraries)
       .filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library) && assets.libraries[library].type === "package").sort();
     assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`, `RunicArtifex.Navigation.Wpf/${version}`].sort(),
-      `${project} restored unexpected Runic packages: ${rax.join(", ")}`);
+      `${project} restored unexpected Runic Artifex packages: ${rax.join(", ")}`);
   }
 
   run(["build", "--no-restore", tests, "-c", "Release", ...properties]);

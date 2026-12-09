@@ -260,7 +260,7 @@ public sealed class RaxWriteMacPrivilegedDaemon : Task
   <Target Name="_RaxMacReportRenamedNames" BeforeTargets="PrepareForBuild;RaxValidatePrivilegedActions"
           Condition="'$(DesignTimeBuild)' != 'true' and '$(RunicMacLaunchDaemonPlist)' != ''">
     <Error ContinueOnError="ErrorAndContinue" Code="RAXPA108" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxpa108"
-           Text="The Runic build property RunicMacLaunchDaemonPlist is renamed to RaxMacLaunchDaemonPlistCopyEnabled. Rename it in $(MSBuildProjectFile), its imports or the command line." />
+           Text="The Runic Artifex build property RunicMacLaunchDaemonPlist is renamed to RaxMacLaunchDaemonPlistCopyEnabled. Rename it in $(MSBuildProjectFile), its imports or the command line." />
   </Target>
 
   <Target Name="RaxGenerateMacPrivilegedDaemon"
@@ -611,7 +611,7 @@ public sealed class RaxWriteMacDevelopmentBundle : Task
     </RaxWriteApplicationIcon>
     <Warning Code="RAXICON001" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxicon001"
              Condition="'$(_RaxMacDevelopmentIconProblem)' == 'unreadable'"
-             Text="The application icon $(_RaxMacDevelopmentIconSource) is not a PNG that Runic can read: $(_RaxMacDevelopmentIconDetail) The development bundle has no icon. Save it as a PNG again, or set RaxPackageIcon to another file." />
+             Text="The application icon $(_RaxMacDevelopmentIconSource) is not a PNG that Runic Artifex can read: $(_RaxMacDevelopmentIconDetail) The development bundle has no icon. Save it as a PNG again, or set RaxPackageIcon to another file." />
     <Warning Code="RAXICON002" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxicon002"
              Condition="'$(_RaxMacDevelopmentIconProblem)' == 'not-square'"
              Text="The application icon $(_RaxMacDevelopmentIconSource) is $(_RaxMacDevelopmentIconDetail); it must be square. The development bundle has no icon." />
@@ -630,7 +630,7 @@ public sealed class RaxWriteMacDevelopmentBundle : Task
       <_RaxMacDevelopmentBundleIcon Condition="'$(_RaxMacDevelopmentIconSource)' != '' and Exists('$(_RaxMacDevelopmentIcns)')">$(_RaxMacDevelopmentIcns)</_RaxMacDevelopmentBundleIcon>
     </PropertyGroup>
     <Message Importance="high" Condition="!Exists('$(TargetDir)$(_RaxMacDevelopmentExecutable)')"
-             Text="Runic: $(TargetDir)$(_RaxMacDevelopmentExecutable) does not exist, so the application runs without its development bundle. Build it first." />
+             Text="Runic Artifex: $(TargetDir)$(_RaxMacDevelopmentExecutable) does not exist, so the application runs without its development bundle. Build it first." />
     <RaxWriteMacDevelopmentBundle Condition="Exists('$(TargetDir)$(_RaxMacDevelopmentExecutable)')"
                                     OutputDirectory="$(TargetDir)"
                                     Bundle="$(_RaxMacDevelopmentBundle)"
@@ -654,7 +654,7 @@ public sealed class RaxWriteMacDevelopmentBundle : Task
       <Output TaskParameter="ExitCode" PropertyName="_RaxMacDevelopmentBundleSigned" />
     </Exec>
     <Message Importance="high" Condition="'$(_RaxMacDevelopmentBundleChanged)' == 'true' and '$(_RaxMacDevelopmentBundleSigned)' != '0'"
-             Text="Runic: codesign could not sign the development bundle $(_RaxMacDevelopmentBundle) (exit code $(_RaxMacDevelopmentBundleSigned)); login startup reports its signature invalid." />
+             Text="Runic Artifex: codesign could not sign the development bundle $(_RaxMacDevelopmentBundle) (exit code $(_RaxMacDevelopmentBundleSigned)); login startup reports its signature invalid." />
     <PropertyGroup Condition="Exists('$(TargetDir)$(_RaxMacDevelopmentExecutable)')">
       <RunCommand>$(_RaxMacDevelopmentBundle)/Contents/MacOS/$(_RaxMacDevelopmentExecutable)</RunCommand>
     </PropertyGroup>

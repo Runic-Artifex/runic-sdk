@@ -1,4 +1,4 @@
-"""The file types and URL schemes of a Runic application, as `dotnet rax package` installs them on Linux.
+"""The file types and URL schemes of a Runic Artifex application, as `dotnet rax package` installs them on Linux.
 
 usage: desktop-integration.py <properties.json> <project file> <prefix>
 

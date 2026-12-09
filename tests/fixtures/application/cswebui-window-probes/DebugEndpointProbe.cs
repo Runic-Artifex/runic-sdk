@@ -115,7 +115,7 @@ internal static class DebugEndpointProbe
                         throw new InvalidOperationException($"The second window's page is not on {url} ({pages} page).");
                     await Task.Delay(100);
                 }
-                if (output.Count("RAX_APPLICATION_DEBUG_ENDPOINT=") != 1 || errors.ToString().Contains("warning: Runic:", StringComparison.Ordinal))
+                if (output.Count("RAX_APPLICATION_DEBUG_ENDPOINT=") != 1 || errors.ToString().Contains("warning: Runic Artifex:", StringComparison.Ordinal))
                     throw new InvalidOperationException($"The second window reported an endpoint or a warning of its own. Output:\n{output}\nErrors:\n{errors}");
                 await second.DisposeAsync();
                 await window.DisposeAsync();

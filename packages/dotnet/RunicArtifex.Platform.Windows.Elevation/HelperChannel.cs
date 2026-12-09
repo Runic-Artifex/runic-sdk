@@ -50,7 +50,7 @@ internal sealed class HelperChannel(Stream pipe) : IDisposable
         })
         {
             IsBackground = true,
-            Name = "Runic elevation cancellation",
+            Name = "Runic Artifex elevation cancellation",
         };
         thread.Start();
     }

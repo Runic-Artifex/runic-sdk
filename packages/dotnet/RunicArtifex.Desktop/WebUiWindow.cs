@@ -594,7 +594,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
                 $"The browser's DevTools Protocol endpoint on 127.0.0.1:{port} is not reported: {reason}. Do not attach a debugger to that port.");
         }
         WebUiRemoteDebugging.WriteWarning(
-            $"warning: Runic: the browser's DevTools Protocol endpoint on 127.0.0.1:{port} is not reported: {reason}. Do not attach a debugger to that port.");
+            $"warning: Runic Artifex: the browser's DevTools Protocol endpoint on 127.0.0.1:{port} is not reported: {reason}. Do not attach a debugger to that port.");
     }
 
     private void ReportDebuggingPortTaken(int port)
@@ -609,7 +609,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
                 $"Port {port} for the browser's DevTools Protocol endpoint is taken on 127.0.0.1 or [::1]; the browser uses a free port instead.");
         }
         WebUiRemoteDebugging.WriteWarning(
-            $"warning: Runic: port {port} for the browser's DevTools Protocol endpoint is taken on 127.0.0.1 or [::1]; the browser uses a free port instead, which the RAX_APPLICATION_DEBUG_ENDPOINT line names. Do not attach a debugger to port {port}.");
+            $"warning: Runic Artifex: port {port} for the browser's DevTools Protocol endpoint is taken on 127.0.0.1 or [::1]; the browser uses a free port instead, which the RAX_APPLICATION_DEBUG_ENDPOINT line names. Do not attach a debugger to port {port}.");
     }
 
     private enum RelaunchOutcome
@@ -942,7 +942,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
     {
         if (!TrySetRootFolder(path))
         {
-            throw new DirectoryNotFoundException($"The Runic Desktop root folder does not exist: {path}");
+            throw new DirectoryNotFoundException($"The Runic Artifex Desktop root folder does not exist: {path}");
         }
     }
 
@@ -2824,7 +2824,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
         }
         else
         {
-            Debug.WriteLine($"Runic: stopping the browser's processes failed with {errorType}: {message}");
+            Debug.WriteLine($"Runic Artifex: stopping the browser's processes failed with {errorType}: {message}");
         }
     }
 
@@ -3205,7 +3205,7 @@ internal sealed class WebUiWindow : IDisposable, IAsyncDisposable
             // The process Runic Artifex started exited before any request (TryAcceptHandOff); a browser that failed to start
             // looks the same, so the exit code is reported.
             subject = "The browser handed off to another process and no window connected";
-            process = $"; the browser process Runic started exited{DescribeExitCode(browserProcess!)} before its first request, as a browser that restarts itself does";
+            process = $"; the browser process Runic Artifex started exited{DescribeExitCode(browserProcess!)} before its first request, as a browser that restarts itself does";
         }
         else if (browserProcess is not null)
         {

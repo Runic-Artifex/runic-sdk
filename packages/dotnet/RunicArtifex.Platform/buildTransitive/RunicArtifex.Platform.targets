@@ -513,7 +513,7 @@ public sealed class RaxWritePrivilegedActionDeclarations : Task
     </RaxWriteApplicationIcon>
     <Warning Code="RAXICON001" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxicon001"
              Condition="'$(_RaxApplicationIconProblem)' == 'unreadable'"
-             Text="The application icon $(_RaxApplicationIconSource) is not a PNG that Runic can read: $(_RaxApplicationIconDetail) The build uses no generated icon. Save it as a PNG again, or set RaxPackageIcon to another file." />
+             Text="The application icon $(_RaxApplicationIconSource) is not a PNG that Runic Artifex can read: $(_RaxApplicationIconDetail) The build uses no generated icon. Save it as a PNG again, or set RaxPackageIcon to another file." />
     <Warning Code="RAXICON002" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxicon002"
              Condition="'$(_RaxApplicationIconProblem)' == 'not-square'"
              Text="The application icon $(_RaxApplicationIconSource) is $(_RaxApplicationIconDetail); it must be square. The build uses no generated icon." />

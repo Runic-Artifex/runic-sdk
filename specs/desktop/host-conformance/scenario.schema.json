@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.github.io/schemas/rax.host.scenario-1.json",
-  "title": "Runic host protocol conformance scenario",
+  "title": "Runic Artifex host protocol conformance scenario",
   "type": "object",
   "required": [
     "format",

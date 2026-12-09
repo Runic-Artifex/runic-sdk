@@ -344,13 +344,13 @@ test("registers the official Vite DevTools dock, shared state, and command", asy
     commands: { register: (command) => commands.push(command) },
   });
   assert.equal(docks[0].id, "rax:overview");
-  assert.equal(docks[0].title, "Runic");
+  assert.equal(docks[0].title, "Runic Artifex");
   assert.equal(docks[0].type, "json-render");
   assert.equal(docks[0].view, view);
   assert.equal(commands[0].id, "rax:copy-diagnostic-state");
   // The open buttons' action (sources.test.mjs checks what it opens).
   assert.deepEqual(actions.map((action) => [action.name, action.type]), [["rax:open-in-editor", "action"]]);
-  assert.equal(specs[0].elements.heading.props.text, "Runic");
+  assert.equal(specs[0].elements.heading.props.text, "Runic Artifex");
   assert.equal(specs[0].elements.calls.props.title, "Bridge calls");
   assert.deepEqual(specs[0].elements.calls.children, ["calls-none"]);
   assert.equal(specs.length, 1);

@@ -49,7 +49,7 @@ internal static class BridgeRules
     internal static readonly DiagnosticDescriptor Failure = Rule("RAXBRIDGE012",
         "A [RaxFailure] declaration is misplaced, repeated or names an unsupported type");
     internal static readonly DiagnosticDescriptor ReactiveUiAdapter = Rule("RAXBRIDGE025",
-        "A ReactiveUI command or interaction without the Runic ReactiveUI adapter of its flavor");
+        "A ReactiveUI command or interaction without the Runic Artifex ReactiveUI adapter of its flavor");
     internal static readonly DiagnosticDescriptor CommandKey = Rule("RAXBRIDGE027",
         "A [RaxCommandKey] declaration is misplaced, or its resolver is missing or has an unsupported shape");
     internal static readonly DiagnosticDescriptor ViewMember = Rule("RAXBRIDGE035",

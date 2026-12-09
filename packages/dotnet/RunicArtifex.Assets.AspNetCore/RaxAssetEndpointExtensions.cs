@@ -56,7 +56,7 @@ public static class RaxAssetEndpointExtensions
 
                     await WriteAssetCoreAsync(context, source, descriptor, routing?.ContentSecurityPolicy).ConfigureAwait(false);
                 })
-            .WithDisplayName("Runic assets " + pattern.RawText)
+            .WithDisplayName("Runic Artifex assets " + pattern.RawText)
             // After application endpoints (order 0 and conventional routes), before MapFallback (int.MaxValue).
             .WithOrder(int.MaxValue - 1);
     }

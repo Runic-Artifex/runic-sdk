@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 namespace RunicArtifex.Desktop.Internal;
 
 // sdk#864, P2: the side panel on WebView2 (side-panel/DESIGN.md §1.2, Option A). A second WebView2 controller from the
-// page controller's environment, in a Runic-owned child window docked on one edge of the client area. The window's
+// page controller's environment, in a child window of Runic Artifex docked on one edge of the client area. The window's
 // client area is laid out from its size and the panel's state (LayoutViews, from WM_SIZE): the page's controller keeps
 // its width and screen position, and the panel's container fills the strip. Opening, closing, moving and resizing the
 // panel are one SetWindowPos each (SidePanelPlanner), inside which WM_SIZE lays the views out; WM_NCCALCSIZE keeps the

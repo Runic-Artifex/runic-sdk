@@ -234,7 +234,7 @@ internal static class MigrationEngine
         steps.Add($"Replace the project templates: dotnet new uninstall {templates}, then dotnet new install {MigrationMap.DottedRoot}Application.Templates (short names rax-app and rax-view).");
         steps.Add($"Replace a global install of the tool: dotnet tool uninstall --global {map.FormerCoreTool}, then dotnet tool install --global {MigrationMap.CoreTool}.");
         steps.Add("Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once."); // rax-rename: keep
-        steps.Add("Runic DevKit: update it, and rename editor settings that its release notes list as moved.");
+        steps.Add("Runic Artifex DevKit: update it, and rename editor settings that its release notes list as moved.");
         steps.Add("Documentation and the prose of comments are not rewritten: rename the old product, package and command names in them by hand.");
         return steps;
     }

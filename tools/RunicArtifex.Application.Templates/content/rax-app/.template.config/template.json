@@ -3,7 +3,7 @@
   "author": "Runic Artifex",
   "classifications": [
     "Desktop",
-    "Runic Views",
+    "Runic Artifex Views",
     "React",
     "Vue",
     "Svelte",
@@ -11,7 +11,7 @@
     "Angular"
   ],
   "identity": "RunicArtifex.Application.Templates.App",
-  "name": "Runic application",
+  "name": "Runic Artifex application",
   "description": "A desktop application in a native window, with C# ViewModels and a React, Vue, Svelte, SvelteKit, or Angular frontend.",
   "shortName": "rax-app",
   "sourceName": "RaxWindowApp",
@@ -346,7 +346,7 @@
         { "choice": "react", "displayName": "React", "description": "React 19 with Vite" },
         { "choice": "vue", "displayName": "Vue", "description": "Vue 3 with Vite" },
         { "choice": "svelte", "displayName": "Svelte", "description": "Svelte 5 with Vite" },
-        { "choice": "sveltekit", "displayName": "SvelteKit", "description": "SvelteKit 3 with Vite, prerendered by the Runic SvelteKit adapter" },
+        { "choice": "sveltekit", "displayName": "SvelteKit", "description": "SvelteKit 3 with Vite, prerendered by the Runic Artifex SvelteKit adapter" },
         { "choice": "angular", "displayName": "Angular", "description": "Angular 22, built with the Angular CLI or with Vite (--angular-build)" }
       ]
     },
@@ -358,7 +358,7 @@
       "description": "What builds, serves and tests an Angular frontend. The other frontends build with Vite.",
       "choices": [
         { "choice": "cli", "displayName": "Angular CLI", "description": "The Angular CLI: ng build, ng serve and ng test" },
-        { "choice": "vite", "displayName": "Vite", "description": "Vite with the Analog Angular plugin and the Runic Vite plugins: the Translations development loop, the Vite DevTools dock and the component build target" }
+        { "choice": "vite", "displayName": "Vite", "description": "Vite with the Analog Angular plugin and the Runic Artifex Vite plugins: the Translations development loop, the Vite DevTools dock and the component build target" }
       ]
     },
     "angularVite": {
@@ -389,7 +389,7 @@
       "displayName": "Window host",
       "description": "How the application presents its Window.",
       "choices": [
-        { "choice": "desktop", "displayName": "Runic Desktop", "description": "Opens a native window with the embedded WebView, native file dialogs and the clipboard" },
+        { "choice": "desktop", "displayName": "Runic Artifex Desktop", "description": "Opens a native window with the embedded WebView, native file dialogs and the clipboard" },
         { "choice": "cswebui", "displayName": "CS-WebUI", "description": "Opens a browser window (an installed browser in app mode, then the platform WebView); best effort, without native dialogs or clipboard" }
       ]
     },
@@ -398,7 +398,7 @@
       "datatype": "choice",
       "defaultValue": "3",
       "displayName": "Linux GTK version",
-      "description": "The GTK version Runic Desktop uses on Linux. Windows and macOS, and the CS-WebUI host, are the same with either.",
+      "description": "The GTK version Runic Artifex Desktop uses on Linux. Windows and macOS, and the CS-WebUI host, are the same with either.",
       "choices": [
         { "choice": "3", "displayName": "GTK 3", "description": "GTK 3 and WebKitGTK 4.1" },
         { "choice": "4", "displayName": "GTK 4", "description": "GTK 4, WebKitGTK 6 and portal pickers" }
@@ -409,7 +409,7 @@
       "datatype": "choice",
       "defaultValue": "native",
       "displayName": "Desktop server",
-      "description": "The server Runic Desktop serves the page from. The CS-WebUI host has its own.",
+      "description": "The server Runic Artifex Desktop serves the page from. The CS-WebUI host has its own.",
       "choices": [
         { "choice": "native", "displayName": "Native", "description": "RunicArtifex.Desktop.NativeServer (Rust): no ASP.NET Core in the application, smaller and faster to start" },
         { "choice": "kestrel", "displayName": "Kestrel", "description": "RunicArtifex.Desktop.Kestrel: ASP.NET Core Kestrel, for an application that uses ASP.NET Core itself" }
@@ -431,7 +431,7 @@
       "type": "generated",
       "generator": "switch",
       "replaces": "__RAX_HOST__",
-      "description": "The host name that the Runic SDK's Nix functions take: desktop, desktop-gtk4 or cswebui.",
+      "description": "The host name that the Runic Artifex SDK's Nix functions take: desktop, desktop-gtk4 or cswebui.",
       "parameters": {
         "evaluator": "C++",
         "datatype": "string",
@@ -531,7 +531,7 @@
       "datatype": "bool",
       "defaultValue": "false",
       "displayName": "Translations",
-      "description": "Translates the application with Runic Translations 0.9: one catalog in English and German for the page and C#, a language switch, the application's language for every window, RAX_LOCALE for test runs, and a test of the translated text. Not with --library yet."
+      "description": "Translates the application with Runic Artifex Translations 0.9: one catalog in English and German for the page and C#, a language switch, the application's language for every window, RAX_LOCALE for test runs, and a test of the translated text. Not with --library yet."
     },
     "withTranslations": {
       "type": "computed",
@@ -548,7 +548,7 @@
       "datatype": "bool",
       "defaultValue": "false",
       "displayName": "Nix flake",
-      "description": "Adds a Nix flake that builds the application in the Nix sandbox with the Runic SDK's buildRunicArtifexApplication, from packages.lock.json and the frontend's lock file. Not with --library yet."
+      "description": "Adds a Nix flake that builds the application in the Nix sandbox with the Runic Artifex SDK's buildRunicArtifexApplication, from packages.lock.json and the frontend's lock file. Not with --library yet."
     },
     "withNix": {
       "type": "computed",
@@ -628,7 +628,7 @@
       "generator": "constant",
       "parameters": { "value": "__RAX_NUGET_VERSION_DEFAULT__" },
       "replaces": "__RAX_NUGET_VERSION__",
-      "description": "Version of the Runic NuGet packages and the RunicArtifex.Tool tool, stamped when the template is packed."
+      "description": "Version of the Runic Artifex NuGet packages and the RunicArtifex.Tool tool, stamped when the template is packed."
     },
     "raxCsWebUiVersion": {
       "type": "generated",
@@ -642,7 +642,7 @@
       "generator": "constant",
       "parameters": { "value": "__RAX_NPM_VERSION_DEFAULT__" },
       "replaces": "__RAX_NPM_VERSION__",
-      "description": "Version of the Runic npm packages, stamped when the template is packed."
+      "description": "Version of the Runic Artifex npm packages, stamped when the template is packed."
     },
     "packageManagerDeclaration": {
       "type": "generated",

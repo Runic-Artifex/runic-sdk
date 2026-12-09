@@ -42,7 +42,7 @@ internal sealed class CreateTests
         Equal("reactiveui,toolkit", string.Join(',', model.Options[6].Choices.Select(choice => choice.Value)));
         Equal("Angular CLI", model.Options[1].Find("cli")!.DisplayName);
         Equal("Vite", model.Options[1].Find("vite")!.DisplayName);
-        Equal("Runic Desktop", model.Options[3].Find("desktop")!.DisplayName);
+        Equal("Runic Artifex Desktop", model.Options[3].Find("desktop")!.DisplayName);
         True(model.Options[3].Find("desktop")!.Description.StartsWith("Opens a native window", StringComparison.Ordinal), "Runic Desktop says it opens a native window");
         True(model.Options[3].Find("cswebui")!.Description.StartsWith("Opens a browser window", StringComparison.Ordinal), "CS-WebUI says it opens a browser window");
         Equal("GTK 4", model.Options[4].Find("4")!.DisplayName);
@@ -363,7 +363,7 @@ internal sealed class CreateTests
 
         (exitCode, string help, _) = Run("--help");
         Equal("0", exitCode.ToString(System.Globalization.CultureInfo.InvariantCulture));
-        True(help.Contains("Create a Runic application.", StringComparison.Ordinal), help);
+        True(help.Contains("Create a Runic Artifex application.", StringComparison.Ordinal), help);
         True(help.Contains("--frontend", StringComparison.Ordinal), help);
     }
 
@@ -440,7 +440,7 @@ internal sealed class CreateTests
         True(exitCode == 0, console.Error.ToString());
         True(console.Answers.Count == 0, "Every question was asked.");
         string error = console.Error.ToString();
-        True(error.Contains("Create a Runic application", StringComparison.Ordinal), error);
+        True(error.Contains("Create a Runic Artifex application", StringComparison.Ordinal), error);
         True(error.Contains("Frontend", StringComparison.Ordinal) && error.Contains("Test project", StringComparison.Ordinal), error);
         string output = console.Output.ToString();
         True(output.Contains("dotnet new rax-app --name MyApp --frontend vue", StringComparison.Ordinal), output);

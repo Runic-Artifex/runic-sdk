@@ -141,6 +141,6 @@ test("the README marks the CI-verified pairs with limits", () => {
   const markdown = renderSupportMarkdown(support);
   assert.match(markdown, /\| `win-arm64` \| CI-verified, with limits \| Unsupported \|/);
   assert.match(markdown, /\| `linux-x64` \| CI-verified \| CI-verified \|/);
-  assert.match(markdown, /- Runic Desktop, `win-arm64`: Drag-and-drop with WebView2/);
-  assert.match(markdown, /- Runic Desktop, `linux-musl-x64`: `RunicArtifex.Desktop.Gtk4`/);
+  assert.match(markdown, /- Runic Artifex Desktop, `win-arm64`: Drag-and-drop with WebView2/);
+  assert.match(markdown, /- Runic Artifex Desktop, `linux-musl-x64`: `RunicArtifex.Desktop.Gtk4`/);
 });

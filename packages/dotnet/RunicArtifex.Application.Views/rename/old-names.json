@@ -3,7 +3,7 @@
   "decision": "D079.11: build errors for old package IDs in the graph and for renamed MSBuild names and environment variables, through 1.0.x, removed in 2.0",
   "family": {
     "token": "RaxSdk",
-    "buildName": "Runic",
+    "buildName": "Runic Artifex",
     "helpLinkBase": "$(_RaxDiagnosticsHelpLinkBase)",
     "diagnostics": {
       "packages": "RAXBRIDGE085",

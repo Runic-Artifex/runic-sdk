@@ -103,7 +103,7 @@ export const traceAllowList = [
     fragment: 'TraceError($"CS-WebUI could not show {window} ({code}): {error.Message}")' },
   // An application-selected WebUI library (SEC-23), without an ILoggerFactory in the Window's scope.
   { file: 'packages/dotnet/RunicArtifex.Application.Views.CsWebUi/CsWebUiLog.cs',
-    fragment: 'TraceWarning($"CS-WebUI loads the WebUI library {path}, whose version Runic cannot check' },
+    fragment: 'TraceWarning($"CS-WebUI loads the WebUI library {path}, whose version Runic Artifex cannot check' },
   // The public DesktopBridgeTransport(surface) constructor takes no logger; Runic Artifex's hosts pass one.
   { file: 'packages/dotnet/RunicArtifex.Application.Views.Desktop/DesktopBridgeTransport.cs',
     fragment: 'TraceError($"Views push delivery failed: {error}")' },

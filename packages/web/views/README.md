@@ -1784,10 +1784,10 @@ reader of the development **Bridge-call channel**; the development client of
   which the development tools build on.
 - **Async stacks** (V8: Chrome, Edge, WebView2): each call runs in a `console.createTask` task, so a breakpoint in what
   runs after the reply, such as a state subscriber or the code after `await editor.save()`, shows a
-  `Runic command EditorViewModel.save` segment in the call stack that leads to the click handler that made the call,
+  `Runic Artifex command EditorViewModel.save` segment in the call stack that leads to the click handler that made the call,
   even though the reply arrived on a transport callback.
 - **Performance panel** (Chromium engines): the Vite development client draws each settled call on a **Bridge calls**
-  track in a **Runic** track group of a Performance recording (turn on "Show custom tracks" in the recording
+  track in a **Runic Artifex** track group of a Performance recording (turn on "Show custom tracks" in the recording
   settings). An entry is named `<C# view model>.<member> #<id>`, such as `EditorViewModel.save #3`, spans the call
   until the client's state includes its effects, has the panel's `primary` colour when it succeeded, `error` when it
   failed and `tertiary` when nothing ran for it (`cancelled`), and lists the request kind, route, View contract, id,
@@ -1845,7 +1845,7 @@ channel.listeners.add((event: BridgeCallEvent) => {
   if (event.phase !== "end") return;
   performance.measure(`${event.member} #${event.id}`, {
     start: event.start, end: event.end,
-    detail: { devtools: { dataType: "track-entry", track: "Bridge calls", trackGroup: "Runic" } },
+    detail: { devtools: { dataType: "track-entry", track: "Bridge calls", trackGroup: "Runic Artifex" } },
   });
 });
 channel.requested = true;

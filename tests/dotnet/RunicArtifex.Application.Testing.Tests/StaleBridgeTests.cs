@@ -68,9 +68,9 @@ internal sealed class StaleBridgeTests
             Require(error is not null, $"A 0.18 Bridge did not report RaxBridgeContractException but {thrown}.");
             Require(error!.AssemblyName == StaleLibrary, $"The error names {error.AssemblyName}, not {StaleLibrary}.");
             Require(error.Message.StartsWith(
-                    $"RAXBRIDGE038: the generated Runic Bridge for Stale.StaleViewModel in {StaleLibrary} was built against another Runic release",
+                    $"RAXBRIDGE038: the generated Runic Artifex Bridge for Stale.StaleViewModel in {StaleLibrary} was built against another Runic Artifex release",
                     StringComparison.Ordinal)
-                && error.Message.Contains($"Rebuild this library against Runic {RaxBridgeContractException.RuntimeVersion}.", StringComparison.Ordinal)
+                && error.Message.Contains($"Rebuild this library against Runic Artifex {RaxBridgeContractException.RuntimeVersion}.", StringComparison.Ordinal)
                 && error.Message.EndsWith("/docs/diagnostics.md#raxbridge038", StringComparison.Ordinal),
                 $"The message is not the rebuild error:\n{error.Message}");
             Require(error.InnerException is TypeLoadException load && load.TypeName.Contains("ViewModelBridge`1", StringComparison.Ordinal),

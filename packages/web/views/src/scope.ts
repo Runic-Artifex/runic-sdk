@@ -200,6 +200,6 @@ export function currentInstance(): RaxInstance {
 /** @internal The slots of an instance, also one another copy of this package created. */
 export function slotsOf(instance: RaxInstance): Slots {
   const slots = (instance as unknown as Record<symbol, Slots | undefined>)?.[slotsKey];
-  if (slots === undefined) throw new TypeError("Not a Runic instance: create one with createRaxInstance().");
+  if (slots === undefined) throw new TypeError("Not a Runic Artifex instance: create one with createRaxInstance().");
   return slots;
 }
