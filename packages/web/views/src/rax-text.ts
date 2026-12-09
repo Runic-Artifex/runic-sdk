@@ -6,7 +6,7 @@
 /** Runic Artifex's English text of each {@link RaxTextKey}, the text shown without `configureRaxText`. */
 const english = {
   // describeBridgeError: a BridgeError by kind.
-  "bridge.unavailable": "This page is not running in a Runic host, so it cannot reach the application.",
+  "bridge.unavailable": "This page is not running in a Runic Artifex host, so it cannot reach the application.",
   "bridge.timeout": "The application did not answer in time.",
   "bridge.disconnected": "The connection to the application was lost. It is restored automatically.",
   "bridge.released": "This view was closed or replaced.",
@@ -18,7 +18,7 @@ const english = {
   "bridge.busy": "The application is busy. Try again in a moment.",
   "bridge.invalid_input": "The input is not valid.",
   "bridge.item_not_found": "The item no longer exists.",
-  "bridge.protocol_mismatch": "This page and the application use different Runic versions. Rebuild the frontend.",
+  "bridge.protocol_mismatch": "This page and the application use different Runic Artifex versions. Rebuild the frontend.",
   "bridge.state_withheld": "The change was made, but the page cannot show it yet.",
   "bridge.outcome_unknown": "It is not known whether the operation finished. Check its result before you try again.",
   "bridge.value_not_saved": "The value was not saved.",

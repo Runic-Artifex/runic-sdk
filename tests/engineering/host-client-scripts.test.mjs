@@ -234,7 +234,7 @@ test("rax-desktop-views.js logs a failing listener and goes on", () => {
   context.__raxBridge.onConnectionChange(connected => states.push(connected));
   views.transition(false);
   expect(states).toEqual([true, false]);
-  expect(errors).toEqual(["Runic connection listener failed", "Runic connection listener failed"]);
+  expect(errors).toEqual(["Runic Artifex connection listener failed", "Runic Artifex connection listener failed"]);
 });
 
 // ---------------------------------------------------------------------------
@@ -445,7 +445,7 @@ test("rax-cswebui.js delivers raw pushes to every message listener", () => {
 
   expect(first).toEqual([message]);
   expect(second).toEqual([message, '{"kind":"failure","route":"counter","revision":3,"error":{}}']);
-  expect(errors).toEqual(["Runic message listener failed", "Runic message listener failed"]);
+  expect(errors).toEqual(["Runic Artifex message listener failed", "Runic Artifex message listener failed"]);
   expect({}.polluted).toBeUndefined();
   expect(typeof context.__raxContinueNavigation).toBe("function");
 });
@@ -890,7 +890,7 @@ test("rax-cswebui.js gives the application's callback each event even when a lis
   context.__raxBridge.onConnectionChange(connected => { if (connected) throw new Error("listener"); });
   webui.connect();
   expect(application).toEqual([0]);
-  expect(errors).toEqual(["Runic connection listener failed"]);
+  expect(errors).toEqual(["Runic Artifex connection listener failed"]);
 });
 
 test("rax-cswebui.js rejects calls in flight when WebUI reports the close", async () => {

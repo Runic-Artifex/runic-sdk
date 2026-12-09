@@ -47,7 +47,7 @@ const unavailableReported = Symbol.for("rax.views.unavailableReported");
 
 // The message of an `unavailable` BridgeError, with the usual remediation.
 const missingBridgeMessage =
-  "No Runic Bridge is installed: window.__raxBridge is undefined. Open this page through its .NET host " +
+  "No Runic Artifex Bridge is installed: window.__raxBridge is undefined. Open this page through its .NET host " +
   "(`dotnet rax dev` or the running application) instead of a plain Vite server, or install a mock with " +
   "installMockBridge() from @runic-artifex/views/mock before the first connect call.";
 
@@ -68,13 +68,13 @@ export async function waitForBridgeIn(slots: Slots, options: WaitForBridgeOption
   if (!Number.isFinite(timeout) || timeout < 0) throw new RangeError("The Bridge timeout must be a non-negative number of milliseconds.");
   const { signal } = options;
   throwIfAborted(signal);
-  if (isDisposedSlots(slots)) throw new BridgeError("unavailable", "This Runic instance was disposed.");
+  if (isDisposedSlots(slots)) throw new BridgeError("unavailable", "This Runic Artifex instance was disposed.");
   const deadline = Date.now() + timeout;
   while (!bridgeOf(slots)?.isConnected()) {
     if (Date.now() >= deadline) {
       const error = bridgeOf(slots) === undefined
         ? new BridgeError("unavailable", missingBridgeMessage)
-        : new BridgeError("timeout", `The Runic Bridge is installed but did not connect to .NET within ${timeout} ms. ` +
+        : new BridgeError("timeout", `The Runic Artifex Bridge is installed but did not connect to .NET within ${timeout} ms. ` +
           "Check that the .NET host is running and that its output shows no startup error.");
       // Every connect call fails the same way on a page without a Bridge;
       // DevTools gets the missing Bridge once per page.
@@ -85,7 +85,7 @@ export async function waitForBridgeIn(slots: Slots, options: WaitForBridgeOption
     const wait = nextCheck(bridgeOf(slots));
     try { await abortable(wait.promise, signal); }
     finally { wait.cancel(); }
-    if (isDisposedSlots(slots)) throw new BridgeError("unavailable", "This Runic instance was disposed.");
+    if (isDisposedSlots(slots)) throw new BridgeError("unavailable", "This Runic Artifex instance was disposed.");
   }
   const bridge = bridgeOf(slots)!;
   assertMessageBridge(slots, bridge);

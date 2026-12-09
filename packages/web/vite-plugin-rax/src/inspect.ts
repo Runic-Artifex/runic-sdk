@@ -30,7 +30,7 @@
 //
 // `globalThis[Symbol.for("rax.vite.inspect")]` is the API for agents and tests: `describe(element)` returns the
 // overview as JSON-safe data, and `snapshot()` the page's Views and recent Bridge calls (inspect-snapshot.ts), which the
-// Runic DevTools extension (tools/RunicArtifex.Tool/devtools-extension) reads with `inspectedWindow.eval`. Everything here
+// Runic Artifex DevTools extension (tools/RunicArtifex.Tool/devtools-extension) reads with `inspectedWindow.eval`. Everything here
 // is part of the development client, which a build replaces with an empty module; it uses only the DOM, so every engine
 // under `dotnet rax dev` runs it.
 
@@ -65,7 +65,7 @@ export interface RaxInspectApi {
   open(location: RaxInspectLocation): Promise<boolean>;
   /**
    * The page's Views with their states and C# ViewModels, and its recent Bridge calls with their timing and C# handlers,
-   * as JSON-safe data. The Runic DevTools extension's panel reads it.
+   * as JSON-safe data. The Runic Artifex DevTools extension's panel reads it.
    */
   snapshot(): Promise<RaxInspectSnapshot>;
 }
@@ -512,11 +512,11 @@ export function installInspect(options: InspectOptions = {}): () => void {
     const box = make("box");
     const tip = make("tip");
     const bar = make("bar");
-    bar.textContent = "Runic Inspect: click an element · Esc or Alt+Shift+X to exit";
+    bar.textContent = "Runic Artifex Inspect: click an element · Esc or Alt+Shift+X to exit";
     const card = make("card", "section");
     // Only select mode shows the glass, which takes the page's pointer events, and the bar.
     glass.hidden = bar.hidden = card.hidden = true;
-    card.setAttribute("aria-label", "Runic Inspect");
+    card.setAttribute("aria-label", "Runic Artifex Inspect");
     const overview = document.createElement("div");
     overview.className = "overview";
     const editor = createMessageEditor({

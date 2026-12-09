@@ -246,7 +246,7 @@ const reopenDelay = 250;
 
 /**
  * view-contract/1, in the development build: the failure for an `open` reply whose Bridge contract is not the page's,
- * reported once, with the View and both fingerprints, as a `contract` diagnostic, which also reaches the Runic DevTools
+ * reported once, with the View and both fingerprints, as a `contract` diagnostic, which also reaches the Runic Artifex DevTools
  * dock. Only development code calls it, so the production build drops it.
  */
 function contractMismatch(slots: Slots, route: string, contract: string, bridgeContract: string): BridgeError {
@@ -1060,7 +1060,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
       // waits for the new hello instead of reading the empty set of a connection that is still greeting.
       await runtime.whenGreeted?.();
       if (runtime.features?.has(regionCollectionsFeature) !== true)
-        throw new BridgeError("failed", "The .NET host does not implement region-collections/1. Use the Runic packages of one release.", { route });
+        throw new BridgeError("failed", "The .NET host does not implement region-collections/1. Use the Runic Artifex packages of one release.", { route });
       await ready();
       const reply = await request({ kind: "region", route, member, action, key }, call);
       if (!reply.ok) return failure(reply, action === "select" ? "The region could not be selected." : "The region could not be closed.", call);
@@ -1082,7 +1082,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
     write: <T>(member: string, write: BridgeFieldWriteRequest, decode: (value: unknown) => T) => { const call = begin("write", "write", member);
       return observed(slots, route, async (): Promise<FieldWriteReceipt<T>> => {
       if (write.path !== undefined && runtime.features?.has(fieldPathsFeature) !== true)
-        throw new BridgeError("failed", `The .NET host does not accept writes below ${member} (field-paths/1); use the Runic packages of one release.`, { route });
+        throw new BridgeError("failed", `The .NET host does not accept writes below ${member} (field-paths/1); use the Runic Artifex packages of one release.`, { route });
       const identity = { kind: "write", route, member, ...write.path === undefined ? {} : { path: write.path },
         requestId: write.requestId, expectedVersion: write.expectedVersion } as const;
       const full = { ...identity, expectedValue: write.expectedValue, value: write.value };
@@ -1143,7 +1143,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
       const supported = () => {
         const features = runtime.features;
         if (features !== undefined && features.size > 0 && !features.has(queryCollectionsFeature))
-          throw new BridgeError("failed", `The .NET host does not implement ${queryCollectionsFeature}; use the Runic packages of one release.`, { route });
+          throw new BridgeError("failed", `The .NET host does not implement ${queryCollectionsFeature}; use the Runic Artifex packages of one release.`, { route });
       };
       const collection = definition.create({
         route, member,

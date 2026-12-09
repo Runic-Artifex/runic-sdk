@@ -309,7 +309,7 @@ export function createMenuBarController(options: MenuBarControllerOptions = {}):
           if (watched.error?.reason === "invalid-request")
             stop("failed", new BridgeError("failed", "The host rejected the menu bar request.", { route: menuBarRoute }));
           else stop("unavailable", unavailable(watched.error?.kind === "released" && runtime.connected
-            ? "This host serves no in-page menu bar, or the window of this menu bar was released: it needs Runic Desktop with RunicArtifex.Application.Views.Desktop 0.13 or later."
+            ? "This host serves no in-page menu bar, or the window of this menu bar was released: it needs Runic Artifex Desktop with RunicArtifex.Application.Views.Desktop 0.13 or later."
             : "The menu bar is not available."));
           return;
         }

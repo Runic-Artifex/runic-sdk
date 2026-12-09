@@ -32,7 +32,7 @@
   const legacyCall = name => {
     if (!legacyCallReported) {
       legacyCallReported = true;
-      console.warn(`Runic: this page called __raxBridge.call(${JSON.stringify(String(name))}), the Views protocol 3 API. ` +
+      console.warn(`Runic Artifex: this page called __raxBridge.call(${JSON.stringify(String(name))}), the Views protocol 3 API. ` +
         "This host speaks Views protocol 5 and answers call() only with a released View, so nothing reaches .NET. " +
         "Rebuild the frontend with the matching @runic-artifex/views and reload; code that calls the host bridge itself " +
         "sends protocol 5 messages with __raxBridge.request(message).");
@@ -71,7 +71,7 @@
   globalThis.__raxBridge = {
     isConnected: connected,
     request: message => {
-      if (!globalThis.webui) return Promise.reject(new Error("Runic Desktop is unavailable."));
+      if (!globalThis.webui) return Promise.reject(new Error("Runic Artifex Desktop is unavailable."));
       globalThis.webui.allowNavigation?.(true);
       const hello = helloSession(message);
       if (hello !== undefined) session = hello;
@@ -91,7 +91,7 @@
       const report = now => {
         if (!active || now === reported) return;
         reported = now;
-        try { listener(now); } catch (error) { console.error("Runic connection listener failed", error); }
+        try { listener(now); } catch (error) { console.error("Runic Artifex connection listener failed", error); }
       };
       report(connected());
       const stop = views()?.onConnectionChange(report);

@@ -251,7 +251,7 @@
     if (viewsMessageListeners.size === 0) return;
     const message = decoder.decode(data);
     for (const listener of [...viewsMessageListeners]) {
-      try { listener(message); } catch (error) { console.error("Runic Views message listener failed", error); }
+      try { listener(message); } catch (error) { console.error("Runic Artifex Views message listener failed", error); }
     }
   }
 
@@ -262,7 +262,7 @@
     if (connected === viewsConnected) return;
     viewsConnected = connected;
     for (const listener of [...viewsConnectionListeners]) {
-      try { listener(connected); } catch (error) { console.error("Runic connection listener failed", error); }
+      try { listener(connected); } catch (error) { console.error("Runic Artifex connection listener failed", error); }
     }
   }
 

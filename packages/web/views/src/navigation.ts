@@ -34,7 +34,7 @@ async function greetedRuntime(slots: Slots, signal?: AbortSignal): Promise<Share
   const runtime = sharedRuntimeFor(slots, await waitForBridgeIn(slots, signal ? { signal } : {}));
   await runtime.whenGreeted?.();
   if (runtime.features?.has(navigationPathFeature) !== true)
-    throw new BridgeError("failed", "The .NET host does not implement navigation-path/1. Use the Runic packages of one release.");
+    throw new BridgeError("failed", "The .NET host does not implement navigation-path/1. Use the Runic Artifex packages of one release.");
   return runtime;
 }
 

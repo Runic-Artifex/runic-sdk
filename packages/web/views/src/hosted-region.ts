@@ -724,10 +724,10 @@ function createElementClass(): CustomElementConstructor {
         if (typeof tag !== "string" || customElements.get(tag) === undefined)
           throw new TypeError("The guest's module defines no component: it exports no tag of a defined element.");
         element = document.createElement(tag);
-        if (typeof element.connect !== "function") throw new TypeError(`<${tag}> is not a Runic component.`);
+        if (typeof element.connect !== "function") throw new TypeError(`<${tag}> is not a Runic Artifex component.`);
       } catch (error) {
         if (load !== this.#componentLoad) return;
-        console.error(`Runic: the hosted region "${this.regionName}" could not load its guest's component from ${module}. ` +
+        console.error(`Runic Artifex: the hosted region "${this.regionName}" could not load its guest's component from ${module}. ` +
           "Check that the page's Content-Security-Policy allows the guest's origin in script-src and connect-src.", error);
         this.#setState("unsupported");
         return;

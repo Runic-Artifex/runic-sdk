@@ -1,4 +1,4 @@
-// The Runic DevTools extension's view models: what the panel and the Elements sidebar show, derived from Runic Artifex
+// The Runic Artifex DevTools extension's view models: what the panel and the Elements sidebar show, derived from Runic Artifex
 // Inspect's `snapshot()` and `describe(element)` (vite-plugin-rax's inspect-snapshot.ts and inspect-data.ts). Plain
 // data and strings, no DOM, so they are testable on their own; render.js draws them with text nodes only.
 
@@ -39,7 +39,7 @@ export function shortType(value) {
 export function statusMessage(status) {
   switch (status) {
     case "missing":
-      return "No Runic development client on this page. Runic Inspect is part of vite-plugin-rax's development client: run the page under `vite dev` or `dotnet rax dev` (a production build has none), and keep rax({ inspect }) on.";
+      return "No Runic Artifex development client on this page. Runic Artifex Inspect is part of vite-plugin-rax's development client: run the page under `vite dev` or `dotnet rax dev` (a production build has none), and keep rax({ inspect }) on.";
     case "unsupported":
       return "This page's vite-plugin-rax is older than the extension: update it to 0.21 or later for the panel's data.";
     default:

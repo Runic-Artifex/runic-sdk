@@ -39,7 +39,7 @@ test("Bun renders the official dock and streams live diagnostics to Chromium", {
     const errors = [];
     page.on("pageerror", error => errors.push(String(error)));
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}`);
-    await page.locator('button[aria-label="Runic"]').waitFor({ state: "attached", timeout: scaled(10_000) });
+    await page.locator('button[aria-label="Runic Artifex"]').waitFor({ state: "attached", timeout: scaled(10_000) });
     // The dock's own loader loaded it; the development client, which loads it for a document of another origin, did not.
     assert.equal(await page.locator('script[src$="/__devtools/embedded.js"]').count(), 1);
     context.docks.activate("rax:overview");
@@ -106,7 +106,7 @@ test("with html: false the development client loads the dock", {
     const errors = [];
     page.on("pageerror", error => errors.push(String(error)));
     await page.goto(`http://127.0.0.1:${server.httpServer.address().port}`);
-    await page.locator('button[aria-label="Runic"]').waitFor({ state: "attached", timeout: scaled(10_000) });
+    await page.locator('button[aria-label="Runic Artifex"]').waitFor({ state: "attached", timeout: scaled(10_000) });
     assert.equal(await page.locator('script[src$="/__devtools/embedded.js"]').count(), 1);
     assert.deepEqual(errors, []);
   } finally {

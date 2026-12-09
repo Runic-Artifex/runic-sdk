@@ -92,7 +92,7 @@ function bundleDefault(): Slots {
   }
   if (mounted.size > 1 && !ambiguityReported) {
     ambiguityReported = true;
-    console.error("A Runic component is mounted more than once on this page, so code outside a binding's provider and " +
+    console.error("A Runic Artifex component is mounted more than once on this page, so code outside a binding's provider and " +
       "outside instance.run has no instance: it is unavailable. Call it inside instance.run or under the provider.");
   }
   return detached ??= detachedSlots();
