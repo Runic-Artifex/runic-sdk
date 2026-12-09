@@ -297,7 +297,7 @@ internal sealed class ConnectionsTests
 
     private static string Hello(string session) => JsonSerializer.Serialize(new
     {
-        kind = "hello", protocol = 4, session, client = new { name = "t", version = "1" },
+        kind = "hello", protocol = 5, session, client = new { name = "t", version = "1" },
     });
 
     private static async Task Turn<T>(RaxWindowTestHost<T> host) where T : class =>

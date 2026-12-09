@@ -47,7 +47,7 @@ public sealed class ConformanceContractTests
             var page = new Page(transport, transport.Connect("c1"));
             var hello = await page.RequestAsync(new JsonObject
             {
-                ["kind"] = "hello", ["protocol"] = 4, ["session"] = "s-1",
+                ["kind"] = "hello", ["protocol"] = 5, ["session"] = "s-1",
                 ["client"] = new JsonObject { ["name"] = "conformance-contract", ["version"] = "1.0.0" },
                 ["features"] = new JsonArray([.. Features.Select(feature => (JsonNode)feature)]),
             });

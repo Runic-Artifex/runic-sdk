@@ -176,7 +176,7 @@ internal sealed class ConnectionKeyReuseTests
         Require(!alice.IsOpen && window.Open() is { } bob && bob.Session == "s-bob", "A valid hello of another session did not replace it.");
     }
 
-    private static JsonObject Hello(string session, JsonObject? client = null, int protocol = 4, JsonNode? features = null) => new()
+    private static JsonObject Hello(string session, JsonObject? client = null, int protocol = 5, JsonNode? features = null) => new()
     {
         ["kind"] = "hello", ["protocol"] = protocol, ["session"] = session,
         ["client"] = client ?? new JsonObject { ["name"] = "t", ["version"] = "1" },
@@ -251,7 +251,7 @@ internal sealed class ConnectionKeyReuseTests
         {
             var reply = await RequestAsync(new JsonObject
             {
-                ["kind"] = "hello", ["protocol"] = 4, ["session"] = session,
+                ["kind"] = "hello", ["protocol"] = 5, ["session"] = session,
                 ["client"] = new JsonObject { ["name"] = "t", ["version"] = "1" },
                 ["features"] = new JsonArray("request-session/1"),
             }, transportKey);

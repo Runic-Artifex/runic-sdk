@@ -116,7 +116,7 @@ public sealed class BridgeDispatcherTests
         Require(reply.GetProperty("protocol").GetInt32() == 5 && reply.GetProperty("implementation").ValueKind == JsonValueKind.Object,
             $"The refusal does not name the producer: {refused}");
         var message = reply.GetProperty("error").GetProperty("message").GetString()!;
-        Require(message.Contains('4') && message.Contains('5'), $"The message does not name both versions: {message}");
+        Require(message.Contains('5') && message.Contains('6'), $"The message does not name both versions: {message}");
         // A refused hello of another shape still names the mismatch rather than the shape.
         RequireError(window.Transport.Request("""{"kind":"hello","protocol":3}"""), "failed", "protocol-mismatch");
         RequireError(window.Transport.Request("""{"kind":"receive"}"""), "rejected", "no-hello");

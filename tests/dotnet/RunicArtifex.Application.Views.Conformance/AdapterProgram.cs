@@ -109,7 +109,7 @@ internal static class AdapterProgram
         BridgeDispatcher.For(transport).HandlerTiming = true;
         var hello = new JsonObject
         {
-            ["kind"] = "hello", ["protocol"] = 4, ["session"] = "s-describe",
+            ["kind"] = "hello", ["protocol"] = 5, ["session"] = "s-describe",
             ["client"] = new JsonObject { ["name"] = "rax-conformance", ["version"] = "0.0.0" },
             ["features"] = new JsonArray([.. Features.Select(feature => (JsonNode)feature)]),
         };

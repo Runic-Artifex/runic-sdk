@@ -13,8 +13,8 @@ namespace RunicArtifex.Application.Testing.Tests;
 public sealed class WireProtocolFixtureTests
 {
     [Test]
-    public void TheProducerSpeaksProtocolFour() =>
-        Require(BridgeProtocol.Version == 4, $"BridgeProtocol.Version is {BridgeProtocol.Version}.");
+    public void TheProducerSpeaksProtocolFive() =>
+        Require(BridgeProtocol.Version == 5, $"BridgeProtocol.Version is {BridgeProtocol.Version}.");
 
     [Test]
     [Arguments("30", "unavailable", "Add is unavailable.")]

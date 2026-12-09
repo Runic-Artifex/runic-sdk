@@ -289,7 +289,7 @@ public sealed class OperationProtocolTests
             Require(JsonNode.Parse(Transport.Request(new JsonObject
             {
                 ["kind"] = "hello",
-                ["protocol"] = 4,
+                ["protocol"] = 5,
                 ["session"] = $"s-{connection}",
                 ["client"] = new JsonObject { ["name"] = "t", ["version"] = "1" },
             }.ToJsonString(), connection, client))!["ok"]!.GetValue<bool>(), "The hello failed.");
