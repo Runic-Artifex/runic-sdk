@@ -94,7 +94,7 @@ test('a step whose log names no test takes its first meaningful ##[error] line, 
   assert.equal(firstError('  33 |   throw new Error(`${command} exited`);\nerror: bash exited with 1\n##[error]'), 'error: bash exited with 1');
   assert.equal(firstError('##[error]Process completed with exit code 2.'), 'Process completed with exit code 2.');
   // The template lane's lock failure (sdk#1128's train): the build error, not verify-templates.mjs's "bash exited with 1".
-  assert.equal(firstError(read('log-133503092706.txt')).slice(0, 62), 'error RAXBRIDGE016: The frontend install \'pnpm install --fro');
+  assert.equal(firstError(read('log-133503092706.txt')).slice(0, 60), 'error RAXBRIDGE016: The frontend install \'pnpm install --fro');
 });
 
 // Failure texts from rax-sdk ci.yml job logs of 2026-10-22 to 2026-11-18 (M2's 31 days), trimmed.
@@ -110,7 +110,7 @@ test('a step error is the cause the log printed, not an echo, a wrapper or a fol
     '  Generating native code',
     "ILC : error IL2037: RunicArtifex.Desktop.Internal.PresentationServers.CreateKestrel(Action`1<IServiceCollection>): No members were resolved for 'NonPublicConstructors' on type 'RunicArtifex.Desktop.Kestrel.KestrelPresentationServerFactory'. [C:\\a\\rax-sdk\\RunicArtifex.Platform.Runtime.Tests.csproj]",
     'C:\\a\\rax-sdk\\.cache\\nuget\\microsoft.dotnet.ilcompiler\\10.0.14\\build\\Microsoft.NETCore.Native.targets(330,5): error MSB3077: The command "ilc" exited with return value 0, but errors were detected during execution.',
-    '##[error]Process completed with exit code 1.'].join('\n')))).slice(0, 51), 'error IL2037: RunicArtifex.Desktop.Internal.PresentationSe');
+    '##[error]Process completed with exit code 1.'].join('\n')))).slice(0, 58), 'error IL2037: RunicArtifex.Desktop.Internal.PresentationSe');
   // A NuGet error keeps its code: NU1403 is a content hash, not a network failure.
   assert.equal(normalizeError(firstError(at(['/home/runner/work/sdk/tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj : error NU1403: Package content hash validation failed for RunicArtifex.CommandLine.0.12.0. The package is different than the last restore.',
     '    1 Error(s)', '##[error]Process completed with exit code 1.'].join('\n')))).slice(0, 60), 'error NU1403: Package content hash validation failed for Run');
@@ -203,7 +203,7 @@ test('the report groups recorded failures by signature across runs, jobs and leg
     [['push', 1, false], ['pull_request', 1, true]]);
   // The template jobs' logs name no test: each step is an entry with its error, one run each.
   const react = entry(result, 'step: Verify generated react template applications');
-  assert.deepEqual([react.test, react.error.slice(0, 42), react.runs, react.jobs.length], [false, 'error RAXBRIDGE016: The frontend install', 1, 2]);
+  assert.deepEqual([react.test, react.error.slice(0, 40), react.runs, react.jobs.length], [false, 'error RAXBRIDGE016: The frontend install', 1, 2]);
   // The first queue entry failed in the VoiceOver flake while #1093 was still open: re-queue. The second failed in a test
   // that no issue names and that failed for no other pull request: it may be the change.
   assert.deepEqual(result.queue.map(entry => [entry.run, entry.verdict]), [[43909958494, 're-queue'], [43878333721, 'investigate']]);
