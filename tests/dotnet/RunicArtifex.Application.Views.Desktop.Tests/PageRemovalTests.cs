@@ -104,7 +104,7 @@ internal sealed class PageRemovalTests
             var early = await browser.RequestAsync("{\"kind\":\"snapshot\",\"route\":\"guardedShell\"}", cancellation);
             Require(Reason(early) == "no-hello", $"A request before the hello was answered {early}.");
             var hello = JsonElement.Parse(await browser.RequestAsync(Hello, cancellation));
-            Require(hello.GetProperty("ok").GetBoolean() && hello.GetProperty("protocol").GetInt32() == 4
+            Require(hello.GetProperty("ok").GetBoolean() && hello.GetProperty("protocol").GetInt32() == 5
                 && hello.GetProperty("implementation").GetProperty("name").GetString() == "RunicArtifex.Application.Views",
                 $"The hello was answered {hello}.");
             var released = await browser.RequestAsync("{\"kind\":\"snapshot\",\"route\":\"content0123456789abcdef0123456789abcdef\"}", cancellation);

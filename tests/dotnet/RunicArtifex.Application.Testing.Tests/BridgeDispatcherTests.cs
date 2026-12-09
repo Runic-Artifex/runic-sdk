@@ -18,7 +18,7 @@ public sealed class BridgeDispatcherTests
     {
         using var window = new Window();
         var reply = Parse(window.Transport.Request(Hello));
-        Require(reply.GetProperty("ok").GetBoolean() && reply.GetProperty("protocol").GetInt32() == 4,
+        Require(reply.GetProperty("ok").GetBoolean() && reply.GetProperty("protocol").GetInt32() == 5,
             $"The hello was answered {reply}.");
         var implementation = reply.GetProperty("implementation");
         Require(implementation.GetProperty("name").GetString() == "RunicArtifex.Application.Views"
@@ -113,7 +113,7 @@ public sealed class BridgeDispatcherTests
         using var window = new Window(log: log);
         var refused = window.Transport.Request("""{"kind":"hello","protocol":6,"session":"s-1","client":{"name":"c","version":"5.0.0"}}""");
         var reply = RequireError(refused, "failed", "protocol-mismatch");
-        Require(reply.GetProperty("protocol").GetInt32() == 4 && reply.GetProperty("implementation").ValueKind == JsonValueKind.Object,
+        Require(reply.GetProperty("protocol").GetInt32() == 5 && reply.GetProperty("implementation").ValueKind == JsonValueKind.Object,
             $"The refusal does not name the producer: {refused}");
         var message = reply.GetProperty("error").GetProperty("message").GetString()!;
         Require(message.Contains('4') && message.Contains('5'), $"The message does not name both versions: {message}");
@@ -138,7 +138,7 @@ public sealed class BridgeDispatcherTests
         })
         {
             var reply = RequireError(window.Transport.Request(hello), "rejected", "invalid-request");
-            Require(reply.GetProperty("protocol").GetInt32() == 4, $"{hello}: the reply does not carry the producer's identity.");
+            Require(reply.GetProperty("protocol").GetInt32() == 5, $"{hello}: the reply does not carry the producer's identity.");
         }
         Require(Parse(window.Transport.Request(Hello)).GetProperty("ok").GetBoolean(), "A valid hello failed.");
         RequireError(window.Transport.Request(Hello.Replace("s-1", "s-2", StringComparison.Ordinal)), "rejected", "invalid-request");
