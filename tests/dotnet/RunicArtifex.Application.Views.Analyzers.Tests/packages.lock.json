@@ -169,32 +169,32 @@
           "System.Composition.Runtime": "10.0.1"
         }
       },
-      "runic.application.views": {
+      "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "Runic.Navigation": "[0.25.0, )",
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       },
-      "runic.application.views.analyzers": {
+      "runicartifex.application.views.analyzers": {
         "type": "Project"
       },
-      "runic.application.views.analyzers.codefixes": {
+      "runicartifex.application.views.analyzers.codefixes": {
         "type": "Project",
         "dependencies": {
-          "Runic.Application.Views.Analyzers": "[0.25.0, )"
+          "RunicArtifex.Application.Views.Analyzers": "[0.25.0, )"
         }
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )"
         }
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
       "Microsoft.CodeAnalysis.CSharp": {

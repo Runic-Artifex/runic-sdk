@@ -49,23 +49,23 @@
           "Splat.Core": "22.1.1"
         }
       },
-      "runic.application.views": {
+      "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "Runic.Navigation": "[0.25.0, )",
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )"
         }
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {

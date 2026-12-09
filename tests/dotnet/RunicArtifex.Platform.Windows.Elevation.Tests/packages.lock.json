@@ -78,19 +78,19 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.runtime": {
+      "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       },
-      "runic.platform.windows.elevation": {
+      "runicartifex.platform.windows.elevation": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
         }
       }
     }

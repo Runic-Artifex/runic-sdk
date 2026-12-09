@@ -93,19 +93,19 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )"
         }
       },
-      "runic.navigation.wpf": {
+      "runicartifex.navigation.wpf": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "Runic.Navigation": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {

@@ -79,29 +79,29 @@
           "Splat.Core": "22.1.1"
         }
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )"
         }
       },
-      "runic.navigation.reactiveui": {
+      "runicartifex.navigation.reactiveui": {
         "type": "Project",
         "dependencies": {
           "ReactiveUI": "[28.1.0, 29.0.0)",
           "ReactiveUI.Binding": "[12.2.0, 13.0.0)",
           "ReactiveUI.Disposables": "[10.4.1, 11.0.0)",
           "ReactiveUI.Primitives": "[10.4.1, 11.0.0)",
-          "Runic.Navigation": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )"
         }
       },
-      "runic.navigation.wpf": {
+      "runicartifex.navigation.wpf": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "Runic.Navigation": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {

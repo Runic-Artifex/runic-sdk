@@ -169,16 +169,16 @@
           "System.Composition.Runtime": "10.0.1"
         }
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.analyzers": {
+      "runicartifex.platform.analyzers": {
         "type": "Project"
       },
-      "runic.platform.analyzers.codefixes": {
+      "runicartifex.platform.analyzers.codefixes": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform.Analyzers": "[0.25.0, )"
+          "RunicArtifex.Platform.Analyzers": "[0.25.0, )"
         }
       },
       "Microsoft.CodeAnalysis.CSharp": {

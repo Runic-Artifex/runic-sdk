@@ -14,21 +14,21 @@
         "resolved": "10.0.15",
         "contentHash": "u0WnRcZgBZYHlVFpbe/3Adpmb9rmNJ8/fmEwqc/xjB7fFppq+gfaLJd3Sdaw+J02zV0eP/T9dneQ3Dv5jWw6bw=="
       },
-      "runic.desktop": {
+      "runicartifex.desktop": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Web.WebView2": "[1.0.4370.26, )",
-          "Runic.Platform": "[0.25.0, )",
-          "Runic.Platform.Linux.DBus": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )"
         }
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.linux.dbus": {
+      "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
@@ -58,21 +58,21 @@
         "resolved": "11.0.0",
         "contentHash": "gK2aq4XvChj5kvozpPHrkfKkr7zc5Z4xoTrJb4GPZzDEPMlCk0TX632bwY3LsWcX2UVcVRQBBGzsBGC2lq6YhA=="
       },
-      "runic.desktop": {
+      "runicartifex.desktop": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Web.WebView2": "[1.0.4370.26, )",
-          "Runic.Platform": "[0.25.0, )",
-          "Runic.Platform.Linux.DBus": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )"
         }
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.linux.dbus": {
+      "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
