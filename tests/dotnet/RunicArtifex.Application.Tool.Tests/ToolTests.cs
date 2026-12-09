@@ -1038,7 +1038,7 @@ internal sealed partial class ToolTests
         DoctorCheck sdk = Inspect(new() { ["RunicArtifex.Application.Views.Translations"] = "0.1.0", ["RunicArtifex.DynamicData"] = "10.0.0" });
         Equal(DoctorStatus.Failure, sdk.Status);
         Contains(sdk.Message, "RunicArtifex.Application.Views.Translations 0.1.0 (expected");
-        DoesNotContain(sdk.Message, "RunicArtifex");
+        DoesNotContain(sdk.Message, "RunicArtifex.DynamicData");
 
         // Command Line and Translations of another line, or a prerelease of the train's version, only warn.
         DoctorCheck drift = Inspect(
