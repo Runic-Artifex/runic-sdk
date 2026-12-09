@@ -321,7 +321,7 @@ async function tools(context) {
       context.fail('S5', 'manifest', `The template's tool manifest pins ${tool} ${manifest.tools?.[tool]?.version ?? '(none)'}; this train's is ${expected} (R5)`);
   const restored = context.run('S5', 'dotnet', ['tool', 'restore'], { cwd: output });
   if (restored.code !== 0) { context.fail('S5', 'restore', `dotnet tool restore failed: ${errorLines(restored.output)[0] ?? restored.log}`); return; }
-  for (const [command, expected] of [['RunicArtifex.Tool', sdk], ['rax-translations', translations]]) {
+  for (const [command, expected] of [['rax', sdk], ['rax-translations', translations]]) {
     const result = context.run('S5', 'dotnet', ['tool', 'run', command, '--version'], { cwd: output });
     if (result.code !== 0 || !result.output.split(/\s+/).includes(expected))
       context.fail('S5', 'run', `dotnet tool run ${command} --version: exit code ${result.code}, '${result.output.trim().split('\n')[0]}'; expected ${expected}`);
@@ -329,7 +329,7 @@ async function tools(context) {
   // doctor checks the restored Runic package set (compatibility-set); what the runner lacks, such as WebKitGTK for
   // desktop-runtime, is the machine's business, not the train's.
   if (!dotnet(context, 'S5', 'restore', ['restore'], { cwd: output })) return;
-  const doctor = context.run('S5', 'dotnet', ['tool', 'run', 'RunicArtifex.Tool', 'doctor'], { cwd: output });
+  const doctor = context.run('S5', 'dotnet', ['tool', 'run', 'rax', 'doctor'], { cwd: output });
   const failed = [...doctor.output.matchAll(/^FAIL ([\w-]+): (.*)$/gm)];
   for (const [, check, message] of failed)
     if (machineChecks.has(check)) context.note('S5', `doctor ${check} (this machine, not the train): ${message}`);

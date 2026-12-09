@@ -40,7 +40,7 @@ for (const flavor of flavors) {
   // 1. Layout, and a dependency list without any RunicArtifex.Application.Views package.
   verifyPackageLayout(nupkg, flavor.id, version);
   const dependencies = nupkgDependencies(nupkg);
-  assert.ok(!dependencies.some(id => /^rax\.application/i.test(id)), `${flavor.id} depends on ${dependencies.join(", ")}`);
+  assert.ok(!dependencies.some(id => /^runicartifex\.application/i.test(id)), `${flavor.id} depends on ${dependencies.join(", ")}`);
 
   const directory = mkdtempSync(join(tmpdir(), "rax-navigation-reactiveui-"));
   const properties = [`-p:RaxPackageVersion=${version}`, `-p:RaxNavigationFlavor=${flavor.property}`];

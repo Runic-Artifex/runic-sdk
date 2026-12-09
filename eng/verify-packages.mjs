@@ -867,7 +867,7 @@ export async function verifyToolAndTemplatePackages(directory, nuget, env) {
   const toolPath = join(directory, "tools");
   const config = join(directory, "NuGet.config");
   for (const [id, command] of [
-    ["RunicArtifex.Tool", "RunicArtifex.Tool"],
+    ["RunicArtifex.Tool", "rax"],
     ["RunicArtifex.Create", "rax-create"],
   ]) {
     run(

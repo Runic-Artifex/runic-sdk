@@ -21,7 +21,7 @@ try {
   writeFileSync(join(directory, 'Program.cs'), 'System.Console.WriteLine(typeof(RunicArtifex.Assets.AssetManifest).FullName);');
   run('dotnet', ['run', '--project', 'Smoke.csproj', '-c', 'Release']);
   run('dotnet', ['tool', 'install', 'RunicArtifex.Tool', '--version', VERSION, '--tool-path', join(directory, 'tools'), '--configfile', join(directory, 'NuGet.Config')]);
-  run(join(directory, 'tools', process.platform === 'win32' ? 'RunicArtifex.Tool.exe' : 'RunicArtifex.Tool'), ['--help']);
+  run(join(directory, 'tools', process.platform === 'win32' ? 'rax.exe' : 'rax'), ['--help']);
   writeFileSync(join(directory, 'package.json'), JSON.stringify({name: 'rax-public-smoke', private: true, type: 'module'}));
   run(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['install', '--save-exact', '--no-audit', '--no-fund',
     '--registry=https://registry.npmjs.org', '--@runic-artifex:registry=https://registry.npmjs.org',

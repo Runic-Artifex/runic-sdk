@@ -7,7 +7,7 @@
   "commandIds": {
     "valid": ["file.save", "a", "A-Z_0.9", "app.rax.settings", "rax", "raxx.save", { "repeat": "x", "count": 64 }],
     "invalid": ["", " ", "file:open", "file save", "file/save", "über", "file.save\u0000", { "repeat": "x", "count": 65 }],
-    "reserved": ["rax.edit.copy", "rax.", "RunicArtifex.App.Quit", "RUNIC.x"]
+    "reserved": ["rax.edit.copy", "rax.", "Rax.App.Quit", "RAX.x"]
   },
   "commandParameters": {
     "valid": ["", "row-7", "C:\\Users\\Ann\\notes.txt", "{\"zoom\":1.5}", "保存", { "repeat": "p", "count": 1024 }],
