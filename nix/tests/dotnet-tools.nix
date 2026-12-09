@@ -13,7 +13,7 @@
 let
   inherit (pkgs) lib;
   fixture = ../../tests/fixtures/nix/dotnet-tools;
-  hashes.dotnet-rax-translations = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
+  hashes."RunicArtifex.Translations.Tool" = "sha256-3hnqyktFvimKZrZBa8tFQaAg1Mn/rIVCmyiYCkqivLs=";
   application =
     args:
     runic-artifex.buildRunicArtifexApplication pkgs (
@@ -27,7 +27,7 @@ let
         host = null;
         executables = [ "App" ];
         postBuild = ''
-          grep -qx 'rax-translations 0.2' App/bin/Release/net10.0/linux-x64/tool-version.txt
+          grep -qx 'rax-translations 0.17.0' App/bin/Release/net10.0/linux-x64/tool-version.txt
         '';
       }
       // args
