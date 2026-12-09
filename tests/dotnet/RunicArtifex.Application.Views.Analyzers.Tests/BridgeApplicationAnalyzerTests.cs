@@ -184,8 +184,8 @@ public sealed class BridgeApplicationAnalyzerTests
             public sealed partial class OtherPageView : RaxView<PageViewModel>;
             """));
         Require(diagnostics.Select(Message).Order(StringComparer.Ordinal).SequenceEqual([
-                "App.OtherPageView: App.PageViewModel already has a Runic View with contract 'default'.",
-                "App.SmallPageView: App.PageViewModel already has a Runic View with contract 'compact'.",
+                "App.OtherPageView: App.PageViewModel already has a Runic Artifex View with contract 'default'.",
+                "App.SmallPageView: App.PageViewModel already has a Runic Artifex View with contract 'compact'.",
             ]) && diagnostics.All(diagnostic => diagnostic.Id == "RAXBRIDGE006"),
             Describe(diagnostics));
     }
