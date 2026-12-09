@@ -146,8 +146,8 @@ VSCodium, Cursor and other editors that use Open VSX install `runic-devkit.vsix`
 [editors releases](https://github.com/Runic-Artifex/editors/releases) instead
 (`code --install-extension runic-devkit.vsix`, or the editor's own command); it is not on Open VSX.
 
-It replaces the Runic Artifex MF2 Translations extension and the extension of the 0.20 and 0.21 VSIX files, whose ID was
-`runic-artifex.rax`; uninstall those first (`code --uninstall-extension runic-artifex.rax`).
+It replaces the Runic MF2 Translations extension and the extension of the 0.20 and 0.21 VSIX files, whose ID was
+`runic-artifex.runic`; uninstall those first (`code --uninstall-extension runic-artifex.runic`).
 
 ### The IDE contract
 

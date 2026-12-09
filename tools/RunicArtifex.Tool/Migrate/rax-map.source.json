@@ -1,6 +1,6 @@
 {
   "$comment": "rax migrate's embedded map (Migrate/rax-map.json) is the rename plan's mapping/rax-map.json, which the rename PRs applied (D079.10, PLAN §4.1). MigrateTests checks the embedded copy against this digest, and against the plan's map when RAX_MIGRATE_MAP_SOURCE names it. Copy the map again and update this file when the plan's map changes.",
   "source": "local-planning design/w319-1.0-scope/rename-0.25/mapping/rax-map.json",
-  "commit": "8802a167d0abb252f6bc9a8950e7647029c9f1cb",
-  "sha256": "8cbc45d60787ae10364e3e4b75dd368d07039202b9a415e88924492598a4a4f2"
+  "commit": "fb6bd795a4f33366ebf03b985ac23ae9432b0d7c",
+  "sha256": "db838f9aca387d762d6017d8e4e1c24685178b81e1654b66bc545cc6ee43eb23"
 }

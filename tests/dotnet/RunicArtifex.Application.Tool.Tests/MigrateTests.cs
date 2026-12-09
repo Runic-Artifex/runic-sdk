@@ -255,8 +255,8 @@ internal sealed class MigrateTests
 
     /// <summary>
     /// Every public name of the packages that the rename changed is one migrate rewrites: the PublicAPI files' names
-    /// with the new prefix, mapped back to their old spelling by the map. The map's inventory files names with the old
-    /// prefix inside them (AddRunicViews) as internal, which <see cref="MigrationMap.CSharpNames"/> makes up for.
+    /// with the new prefix, mapped back to their old spelling by the map. <see cref="MigrationMap.CSharpNames"/> reads
+    /// only the map's public-api kind, so this also checks that the map files them so.
     /// </summary>
     [Test, DisplayName("migrate rewrites every public C# name of the packages that the rename changed")]
     public void CoversThePackagesPublicNames()

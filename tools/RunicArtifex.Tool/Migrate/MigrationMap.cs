@@ -204,14 +204,13 @@ internal sealed partial class MigrationMap
             .Distinct(StringComparer.Ordinal)
             .OrderBy(family => family, StringComparer.Ordinal)];
 
-        // Public C# names: the map's public-api kind, and the names with the old prefix inside them (AddRunicViews,
-        // ReactiveRunicView), which the map's inventory files as internal because it reads public names from PublicAPI
-        // files by their first word only, and which include the generated AddRunicViews. Whole words, so a user's own
-        // type that merely contains the old prefix is untouched unless it has exactly such a name. An attribute is also
-        // written without its suffix.
+        // Public C# names: the map's public-api kind, which covers the PublicAPI files' names, also those with the old
+        // prefix inside them (ReactiveRunicView), and the members the Views codegen emits (AddRunicViews, AddRunicBridges).
+        // Whole words, so a user's own type that merely contains the old prefix is untouched unless it has exactly such a
+        // name. An attribute is also written without its suffix.
         var csharp = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (Entry entry in names.Where(entry => entry.Category == "identifier" && Identifier().IsMatch(entry.Old)
-            && (entry.Kind == "public-api" || (entry.Rule == "pascal-inner" && entry.Kind != "private"))))
+            && entry.Kind == "public-api"))
         {
             csharp[entry.Old] = entry.New;
         }

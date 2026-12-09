@@ -5,7 +5,7 @@
   "cs-webui": "080f84016",
   "runic-cli-sdk": "2835d80fe",
   "runic-translations-sdk": "29a3164d4",
-  "runic-sdk": "b9934ec07",
+  "runic-sdk": "cdab5a5d9",
   "runic-editors": "1a58c2072",
   "runic-site": "8e03aeb4f",
   "runic-brand": "45b4fcfed"
@@ -17,7 +17,12 @@
   "^docs/migration-1\\.0\\.md$",
   "^\\.git/",
   "^tests/fixtures/translations/generated-\\d+\\.\\d+\\.\\d+/",
-  "^specs/translations/corpus/xliff-v3/files/(?:export-0\\.16|profile-v2)\\.de\\.xliff$"
+  "^specs/translations/corpus/xliff-v3/files/(?:export-0\\.16|profile-v2)\\.de\\.xliff$",
+  "(^|/)rax-map\\.(?:json|csv)$|(^|/)[Mm]igrate/|(^|/)MigrateTests\\.cs$|(^|/)migrate-rehearsal\\.mjs$",
+  "^(?:static|docs/public)/brand/|^(?:src|docs/src)/lib/brand/marks\\.json$",
+  "(^|/)eng/release/nuget-policy\\.json$",
+  "^tests/fixtures/desktop/evidence/.*\\.json$",
+  "^eng/ci/fixtures/flakes/"
  ],
  "keepContent": [
   {
@@ -27,16 +32,18 @@
    "reason": "lock files are regenerated after the scripted commit (dotnet restore --force-evaluate, bun install, the Nix deps update); P12/D093 found NuGet lock files left at their projects' old paths (H7), which the workspace ownership check and RestoreLockedMode then miss"
   },
   {
+   "path": "^docs/public/schemas/translations/",
+   "repos": [
+    "runic-site"
+   ],
+   "decision": "F19",
+   "reason": "copies of Translations' published schemas, pinned by digest (F19); the site's regeneration replaces them"
+  },
+  {
    "path": "(^|/)[^/]+\\.RenamedNames\\.targets$",
    "repos": null,
    "decision": "D079.11",
    "reason": "the old-name guards' targets are generated from old-names.json (old-names.mjs) and regenerated after the scripted commit; their old names are the point, and a later apply would otherwise rename the lower-case old package IDs and old MSBuild names they list (R2 lesson 2). old-names.json itself stays renamed: its family block (token, diagnostics, outputs) and the successors of the 0.24 entries must follow the rename, and keep-guard-old keeps its old names"
-  },
-  {
-   "path": "(^|/)rax-map\\.(?:json|csv)$|(^|/)[Mm]igrate/(?:[Ff]ixtures|[Gg]oldens?)/",
-   "repos": null,
-   "decision": "PLAN \u00a74.1, \u00a74.4",
-   "reason": "migrate's own old-name inputs (R3 release prep): the embedded map (tools/<core tool>/Migrate/rax-map.json, PLAN \u00a74.1) and the fixture projects and goldens its tests migrate (PLAN \u00a74.4) name the old spellings on purpose; renamed, migrate would look for new names in old projects and its fixtures would test nothing. R4 adds them under these paths"
   },
   {
    "path": "^eng/conformance/core/",
@@ -1368,7 +1375,7 @@
   {
    "id": "keep-pinned-nuget",
    "category": "history",
-   "pattern": "https?://(?:www\\.)?nuget\\.org/packages/Runic\\.[\\w.]+/\\d[\\w.+-]*",
+   "pattern": "https?://(?:www\\.)?nuget\\.org/packages/(?:Runic\\.[\\w.]+|dotnet-runic(?:-translations)?)/\\d[\\w.+-]*",
    "replacement": null,
    "keep": true
   },
@@ -1463,50 +1470,60 @@
    "decision": "R2 lesson 3: declared by runic-sdk's reusable workflow (on.workflow_call.secrets), which the callers use at a pinned commit; renamed in the declaring repository's scripted commit, and in a caller only together with its pin"
   },
   {
+   "id": "keep-former-vector",
+   "category": "D090.1",
+   "pattern": "\\\"id\\\": \\\"messages\\.requests\\.renamed-reserved-route\\\",(?:(?!\\\"id\\\":)[\\s\\S])*?\\\"route\\\":\\\"[a-z]+\\.menu-bar\\\"",
+   "replacement": null,
+   "keep": true,
+   "paths": false,
+   "files": "^specs/application/conformance/vectors/messages/requests\\.json$",
+   "decision": "the former reserved route's message vector keeps its former name (R4 d085c37a1)"
+  },
+  {
    "id": "dir-runic-artifex",
    "category": "D079.26",
-   "pattern": "(?<![A-Za-z0-9])\\.runic-artifex(?![A-Za-z0-9.-])",
+   "pattern": "(?<![A-Za-z0-9])\\.runic-artifex(?![A-Za-z0-9.\\\\-])",
    "replacement": ".rax"
   },
   {
    "id": "repo-runic-translations-sdk",
    "category": "D079.31",
-   "pattern": "(?<=/)runic-translations-sdk(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-translations-sdk(?=#\\d)|(?<=[\\\"'`])runic-translations-sdk(?=[\\\"'`/])|(?<=repositories: )runic-translations-sdk\\b|(?<![A-Za-z0-9-])runic-translations-sdk(?=-wt-)",
+   "pattern": "(?<=/)runic-translations-sdk(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-translations-sdk(?=#\\d)|(?<=[\\\"'`])runic-translations-sdk(?=[\\\"'`/])|(?<=repositories: )runic-translations-sdk\\b|(?<=\\})runic-translations-sdk(?=[/\\\"'`])|(?<![A-Za-z0-9-])runic-translations-sdk(?=-wt-)",
    "replacement": "translations",
    "decision": "repository renamed before the scripted commit (plan \u00a76)"
   },
   {
    "id": "repo-runic-cli-sdk",
    "category": "D079.31",
-   "pattern": "(?<=/)runic-cli-sdk(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-cli-sdk(?=#\\d)|(?<=[\\\"'`])runic-cli-sdk(?=[\\\"'`/])|(?<=repositories: )runic-cli-sdk\\b|(?<![A-Za-z0-9-])runic-cli-sdk(?=-wt-)",
+   "pattern": "(?<=/)runic-cli-sdk(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-cli-sdk(?=#\\d)|(?<=[\\\"'`])runic-cli-sdk(?=[\\\"'`/])|(?<=repositories: )runic-cli-sdk\\b|(?<=\\})runic-cli-sdk(?=[/\\\"'`])|(?<![A-Za-z0-9-])runic-cli-sdk(?=-wt-)",
    "replacement": "command-line",
    "decision": "repository renamed before the scripted commit (plan \u00a76)"
   },
   {
    "id": "repo-runic-sdk",
    "category": "D079.31",
-   "pattern": "(?<=/)runic-sdk(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-sdk(?=#\\d)|(?<=[\\\"'`])runic-sdk(?=[\\\"'`/])|(?<=repositories: )runic-sdk\\b|(?<![A-Za-z0-9-])runic-sdk(?=-wt-)",
+   "pattern": "(?<=/)runic-sdk(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-sdk(?=#\\d)|(?<=[\\\"'`])runic-sdk(?=[\\\"'`/])|(?<=repositories: )runic-sdk\\b|(?<=\\})runic-sdk(?=[/\\\"'`])|(?<![A-Za-z0-9-])runic-sdk(?=-wt-)",
    "replacement": "sdk",
    "decision": "repository renamed before the scripted commit (plan \u00a76)"
   },
   {
    "id": "repo-runic-editors",
    "category": "D079.31",
-   "pattern": "(?<=/)runic-editors(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-editors(?=#\\d)|(?<=[\\\"'`])runic-editors(?=[\\\"'`/])|(?<=repositories: )runic-editors\\b|(?<![A-Za-z0-9-])runic-editors(?=-wt-)",
+   "pattern": "(?<=/)runic-editors(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-editors(?=#\\d)|(?<=[\\\"'`])runic-editors(?=[\\\"'`/])|(?<=repositories: )runic-editors\\b|(?<=\\})runic-editors(?=[/\\\"'`])|(?<![A-Za-z0-9-])runic-editors(?=-wt-)",
    "replacement": "editors",
    "decision": "repository renamed before the scripted commit (plan \u00a76)"
   },
   {
    "id": "repo-runic-site",
    "category": "D079.31",
-   "pattern": "(?<=/)runic-site(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-site(?=#\\d)|(?<=[\\\"'`])runic-site(?=[\\\"'`/])|(?<=repositories: )runic-site\\b|(?<![A-Za-z0-9-])runic-site(?=-wt-)",
+   "pattern": "(?<=/)runic-site(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-site(?=#\\d)|(?<=[\\\"'`])runic-site(?=[\\\"'`/])|(?<=repositories: )runic-site\\b|(?<=\\})runic-site(?=[/\\\"'`])|(?<![A-Za-z0-9-])runic-site(?=-wt-)",
    "replacement": "site",
    "decision": "repository renamed before the scripted commit (plan \u00a76)"
   },
   {
    "id": "repo-runic-brand",
    "category": "D079.31",
-   "pattern": "(?<=/)runic-brand(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-brand(?=#\\d)|(?<=[\\\"'`])runic-brand(?=[\\\"'`/])|(?<=repositories: )runic-brand\\b|(?<![A-Za-z0-9-])runic-brand(?=-wt-)",
+   "pattern": "(?<=/)runic-brand(?![A-Za-z0-9-])|(?<![A-Za-z0-9-])runic-brand(?=#\\d)|(?<=[\\\"'`])runic-brand(?=[\\\"'`/])|(?<=repositories: )runic-brand\\b|(?<=\\})runic-brand(?=[/\\\"'`])|(?<![A-Za-z0-9-])runic-brand(?=-wt-)",
    "replacement": "brand",
    "decision": "repository renamed before the scripted commit (plan \u00a76)"
   },
@@ -1527,13 +1544,81 @@
    "decision": "store IDs runic-artifex.runic-devkit(-vs) stay"
   },
   {
+   "id": "keep-former-store-ids",
+   "category": "D079.35",
+   "pattern": "(?<=runic-artifex\\.)runic(?:-translations)?(?![\\w-])|\\bRunic\\.Artifex\\.Translations\\.Rmf2\\b|(?<![\\w.-])runic(?:-translations(?:-visualstudio)?)?\\.vsix\\b",
+   "replacement": null,
+   "keep": true,
+   "decision": "R5 (editors G1): former extension identities and VSIX files stay as published"
+  },
+  {
+   "id": "keep-former-command-ids",
+   "category": "D079.35",
+   "pattern": "\\brunicTranslations\\.(?=[a-z*<])",
+   "replacement": null,
+   "keep": true,
+   "repos": [
+    "runic-editors"
+   ],
+   "decision": "R5 (editors G1): DevKit's former command and setting IDs"
+  },
+  {
+   "id": "keep-former-devkit-grammar",
+   "category": "D101.2",
+   "pattern": "\\\"ramf2\\\",\\s*\\\"rmf2\\\"",
+   "replacement": null,
+   "keep": true,
+   "paths": false,
+   "repos": [
+    "runic-editors"
+   ],
+   "files": "^vscode/syntaxes/ramf2\\.tmLanguage\\.json$",
+   "decision": "the grammar's former file type beside the current one (D101.3: one ramf2 language for both extensions)"
+  },
+  {
+   "id": "keep-former-devkit-manifest",
+   "category": "D101.2",
+   "pattern": "\\\"(?:workspaceContains:)?\\*\\*/rax\\.json\\\",\\s*\\\"(?:workspaceContains:)?\\*\\*/runic\\.json\\\"|\\\"\\.ramf2\\\",\\s*\\\"\\.rmf2\\\"|\\\"onDebugResolve:rax\\\",(?:\\s*\\\"(?:(?!runic)[^\\\"\\n])*\\\",)*?\\s*\\\"onDebugResolve:runic\\\"|(?<=\\\"onCommand:)runic\\.[A-Za-z][\\w.]*(?=\\\")|(?<=\\},)\\s*\\{\\s*\\\"type\\\": \\\"runic\\\"(?=,)|\\\"name\\\": \\\"rax-dev-none\\\",[^{}]*\\},\\s*\\{\\s*\\\"name\\\": \\\"runic-dev\\\",[^{}]*\\},\\s*\\{\\s*\\\"name\\\": \\\"runic-dev-none\\\"|\\\"name\\\": \\\"runic-dev[\\w-]*\\\",\\s*\\\"label\\\": \\\"[^\\\"\\n]*\\(DevKit 0\\.24's name\\)\\\"|\\\"runic\\.[\\w.]+\\\": \\{[^{}]*?\\\"markdownDeprecationMessage\\\": \\\"Use `#rax\\.",
+   "replacement": null,
+   "keep": true,
+   "paths": false,
+   "repos": [
+    "runic-editors"
+   ],
+   "files": "^vscode/package\\.json$",
+   "decision": "D101.2 (E2): DevKit 0.25's former activation events, types, matchers, patterns and settings (aliases through 1.0.x) and G6's former project file and extension"
+  },
+  {
    "id": "keep-site-product-slug",
    "category": "D079.17",
-   "pattern": "(?<=products/)runic-[a-z][a-z-]*",
+   "pattern": "(?:(?<=products/)|(?<=products\\\\/))runic-[a-z][a-z-]*",
    "replacement": null,
    "keep": true,
    "mechanical": true,
    "decision": "site URL slugs move in W1 with redirects, by hand"
+  },
+  {
+   "id": "keep-site-product-route",
+   "category": "D079.17",
+   "pattern": "^runic-[a-z][a-z-]*$",
+   "replacement": null,
+   "keep": true,
+   "content": false,
+   "files": "(^|/)routes/products/runic-[a-z][a-z-]*/",
+   "decision": "the legacy product routes keep their folders (W1)"
+  },
+  {
+   "id": "keep-site-history",
+   "category": "D079.17",
+   "pattern": "\\bRunic\\.DynamicData(?:\\.Reactive)?\\b|(?<=`)runic-server(?=`\\s+crate\\s+at\\s+the\\s+`v\\d)",
+   "replacement": null,
+   "keep": true,
+   "paths": false,
+   "repos": [
+    "runic-site"
+   ],
+   "files": "^docs/guides/",
+   "decision": "R5 (site gap 8): former names the guides cite as history"
   },
   {
    "id": "tool-command-core",
@@ -1546,10 +1631,29 @@
   {
    "id": "tool-manifest-core",
    "category": "D079.20",
-   "pattern": "(\\\"commands\\\"\\s*:\\s*\\[\\s*\\\")dotnet-runic(\\\")",
+   "pattern": "((?:\\\\?\\\"commands\\\\?\\\"|(?<![\\w\\\"'])commands)\\s*[:=]\\s*(?:\\[|@\\()\\s*\\\\?[\\\"'])dotnet-runic(\\\\?[\\\"'])",
    "replacement": "\\1rax\\2",
    "paths": false,
-   "owner": "runic-sdk"
+   "owner": "runic-sdk",
+   "decision": "R4 lesson 1: also a JavaScript object (`commands: [\"dotnet-runic\"]`) and escaped JSON"
+  },
+  {
+   "id": "tool-executable-name",
+   "category": "D079.20",
+   "pattern": "((?:Executable|Command)Name\\s*[=:]\\s*\\\\?[\\\"'])dotnet-runic(\\\\?[\\\"'])",
+   "replacement": "\\1rax\\2",
+   "paths": false,
+   "owner": "runic-sdk",
+   "decision": "R4 lesson 1: CompletionExecutableName = \"dotnet-runic\" registered completions for a command nobody types after the rename"
+  },
+  {
+   "id": "tool-shim-core",
+   "category": "D079.20",
+   "pattern": "(?:(?<=\\.dotnet/tools)|(?<=\\.dotnet\\\\tools)|(?<=\\.dotnet\\\\\\\\tools)|(?<=_directory)|(?<=\\$tools)|(?<=\\$\\{tools\\})|(?<=<tool[ -]path>)|(?<=dotnet-runic))(/|\\\\{1,2})dotnet-runic(?=(?:\\.exe)?(?:[\\\"'`\\s)\\]]|$))",
+   "replacement": "\\1rax",
+   "paths": false,
+   "owner": "runic-sdk",
+   "decision": "R4 lesson 1: the shim a global or --tool-path install writes is the command (Test-Templates.sh's \"$tool_directory/dotnet-runic\" dev, DevKit's ~/.dotnet/tools/dotnet-runic)"
   },
   {
    "id": "tool-run-core",
@@ -1568,10 +1672,81 @@
    "owner": "runic-sdk"
   },
   {
+   "id": "tool-command-message",
+   "category": "D079.20",
+   "pattern": "((?:the|Befehl) \\\\?\\\")dotnet-runic(?=\\\\?\\\" (?:command|verf))",
+   "replacement": "\\1rax",
+   "paths": false,
+   "owner": "runic-sdk",
+   "decision": "R4 lesson 1: the dotnet CLI's 'to make the \"<command>\" command available' (en, de)"
+  },
+  {
+   "id": "tool-folder-translations",
+   "category": "D079.7",
+   "pattern": "(?<!\\.org/packages/)(?:(?<=packages/)|(?<=packages\\\\)|(?<=packages\\\\\\\\)|(?<=flatcontainer/)|(?<=/nuget/))dotnet-runic-translations(?=(?:/|\\\\{1,2})(?:\\d|<|\\$|\\{|\\*))|(?<=Cache/1/)dotnet-runic-translations(?![\\w.-])",
+   "replacement": "runicartifex.translations.tool",
+   "paths": false,
+   "owner": "runic-translations-sdk",
+   "decision": "R4 lesson 1: NuGet folders are lower-cased IDs"
+  },
+  {
+   "id": "tool-folder-core",
+   "category": "D079.7",
+   "pattern": "(?<!\\.org/packages/)(?:(?<=packages/)|(?<=packages\\\\)|(?<=packages\\\\\\\\)|(?<=flatcontainer/)|(?<=/nuget/))dotnet-runic(?=(?:/|\\\\{1,2})(?:\\d|<|\\$|\\{|\\*))|(?<=Cache/1/)dotnet-runic(?![\\w.-])",
+   "replacement": "runicartifex.tool",
+   "paths": false,
+   "owner": "runic-sdk",
+   "decision": "R4 lesson 1: NuGet folders are lower-cased IDs"
+  },
+  {
+   "id": "tool-id-nix-translations",
+   "category": "D079.7",
+   "pattern": "(?<=\\.)dotnet-runic-translations(?=\\s*=)|(?<![\\w.\\\"-])dotnet-runic-translations(?=\\s*=\\s*\\\")",
+   "replacement": "\"RunicArtifex.Translations.Tool\"",
+   "files": "\\.nix$|\\.md$",
+   "paths": false,
+   "owner": "runic-translations-sdk"
+  },
+  {
+   "id": "tool-id-nix-core",
+   "category": "D079.7",
+   "pattern": "(?<=\\.)dotnet-runic(?=\\s*=)|(?<![\\w.\\\"-])dotnet-runic(?=\\s*=\\s*\\\")",
+   "replacement": "\"RunicArtifex.Tool\"",
+   "files": "\\.nix$|\\.md$",
+   "paths": false,
+   "owner": "runic-sdk"
+  },
+  {
+   "id": "tool-id-case-translations",
+   "category": "D079.7",
+   "pattern": "(?<![\\w.-])(?!dotnet-runic-translations)(?i:dotnet-runic-translations)(?![\\w-])",
+   "replacement": "runicartifex.TRANSLATIONS.Tool",
+   "paths": false,
+   "owner": "runic-translations-sdk",
+   "decision": "R4 lesson 2: case variants"
+  },
+  {
+   "id": "tool-id-case-core",
+   "category": "D079.7",
+   "pattern": "(?<![\\w.-])(?!dotnet-runic(?![\\w-]))(?i:dotnet-runic)(?![\\w-])",
+   "replacement": "runicartifex.TOOL",
+   "paths": false,
+   "owner": "runic-sdk",
+   "decision": "R4 lesson 2: case variants"
+  },
+  {
    "id": "tool-id-translations",
    "category": "D079.7",
    "pattern": "(?<![\\w.-])dotnet-runic-translations(?![\\w-])",
    "replacement": "RunicArtifex.Translations.Tool",
+   "owner": "runic-translations-sdk"
+  },
+  {
+   "id": "tool-id-translations-dotted",
+   "category": "D079.7",
+   "pattern": "(?<=\\.)dotnet-runic-translations(?![\\w-])",
+   "replacement": "RunicArtifex.Translations.Tool",
+   "paths": false,
    "owner": "runic-translations-sdk"
   },
   {
@@ -2233,6 +2408,16 @@
    "replacement": "\\1RAX_"
   },
   {
+   "id": "upper-word",
+   "category": "D079.20/27",
+   "pattern": "(?<![A-Za-z0-9])(_*)RUNIC(?=[.\\-/*\\[\\\\]| [A-Z]{2,}\\b)",
+   "replacement": "\\1RAX",
+   "notRepos": [
+    "runic-brand"
+   ],
+   "decision": "R4 lesson 2: upper-case variants of runic./runic-/_runic and upper-case words"
+  },
+  {
    "id": "ramf2-upper",
    "category": "D079.29",
    "pattern": "RMF2",
@@ -2265,6 +2450,14 @@
    "category": "D079.27",
    "pattern": "(?<=virtual:)runic(?![A-Za-z0-9])",
    "replacement": "rax"
+  },
+  {
+   "id": "debug-activation",
+   "category": "D079.27",
+   "pattern": "(?:(?<=onDebugResolve:)|(?<=onDebugDynamicConfigurations:))runic(?![\\w-])",
+   "replacement": "rax",
+   "paths": false,
+   "decision": "R5 (editors G2): debugger activation events follow the debug type"
   },
   {
    "id": "underscore-word",
@@ -2321,11 +2514,38 @@
    "replacement": "RunicArtifex"
   },
   {
+   "id": "split-dotted-array",
+   "category": "D079.3",
+   "pattern": "(\\\"(?:Translations|Application|CommandLine|Navigation|Platform|Spelling|Desktop|Assets|Create)\\\"\\s*,\\s*\\\")Runic(\\\")|(\\\")Runic(\\\"\\s*,\\s*\\\"(?:Translations|Application|CommandLine|Navigation|Platform|Spelling|Desktop|Assets|Create)\\\")",
+   "replacement": "\\1\\3RunicArtifex\\2\\4",
+   "paths": false,
+   "decision": "R4 lesson 3: a dotted name split across array elements, next to a family segment"
+  },
+  {
    "id": "nuget-path-property",
    "category": "D079.3",
    "pattern": "\\bPkgRunic_(?=[A-Z])",
    "replacement": "PkgRunicArtifex_",
    "owner": "family"
+  },
+  {
+   "id": "regex-group-pascal",
+   "category": "D079.22/23",
+   "pattern": "(?<![A-Za-z0-9])(_*)(I?)Runic(?=\\((?:\\?:)?[A-Z][A-Za-z0-9]*(?:\\|[A-Z][A-Za-z0-9]*)*\\))",
+   "replacement": "\\1\\2Rax",
+   "paths": false,
+   "decision": "R4 lesson 3: a name split in a regular expression's group"
+  },
+  {
+   "id": "regex-group-camel",
+   "category": "D079.27",
+   "pattern": "(?<![A-Za-z0-9])runic(?=\\((?:\\?:)?[A-Z][A-Za-z0-9]*(?:\\|[A-Z][A-Za-z0-9]*)*\\))",
+   "replacement": "rax",
+   "paths": false,
+   "notRepos": [
+    "runic-brand"
+   ],
+   "decision": "R5 (editors G3): a lower-camel name split in a regular expression's group"
   },
   {
    "id": "pascal",
@@ -2411,10 +2631,21 @@
   {
    "id": "lower-package-id",
    "category": "D079.3",
-   "pattern": "(?<=[\\\"'`/])runic\\.(?=(?:desktop\\.nativeserver\\.static\\.linux\\-musl\\-arm64|desktop\\.nativeserver\\.static\\.linux\\-musl\\-x64|desktop\\.nativeserver\\.static\\.linux\\-arm64|application\\.views\\.reactiveui\\.reactive|desktop\\.nativeserver\\.static\\.linux\\-x64|desktop\\.nativeserver\\.static\\.osx\\-arm64|desktop\\.nativeserver\\.static\\.win\\-arm64|desktop\\.nativeserver\\.static\\.win\\-x64|application\\.reactiveui\\.reactive|platform\\.administration\\.windows|application\\.views\\.translations|navigation\\.reactiveui\\.reactive|application\\.views\\.reactiveui|platform\\.windows\\.elevation|application\\.views\\.cswebui|application\\.views\\.desktop|translations\\.commandline|application\\.reactiveui|translations\\.templates|application\\.templates|application\\.views\\.wpf|commandline\\.processes|navigation\\.reactiveui|platform\\.linux\\.polkit|platform\\.linux\\.portal|desktop\\.nativeserver|translations\\.hosting|translations\\.tooling|application\\.cswebui|application\\.desktop|application\\.testing|commandline\\.spectre|commandline\\.testing|platform\\.linux\\.dbus|platform\\.linux\\.gtk4|translations\\.build|application\\.views|assets\\.aspnetcore|platform\\.runtime|platform\\.windows|translations\\.wpf|application\\.wpf|desktop\\.kestrel|assets\\.desktop|navigation\\.wpf|platform\\.linux|platform\\.macos|desktop\\.gtk4|translations|application|commandline|navigation|platform|spelling|desktop|assets|create)(?=[\\\"'`]|/(?![0-9]+(?:[^0-9.]|$))))",
+   "pattern": "(?<=[\\\"'`/])runic\\.(?=(?:desktop\\.nativeserver\\.static\\.linux\\-musl\\-arm64|desktop\\.nativeserver\\.static\\.linux\\-musl\\-x64|desktop\\.nativeserver\\.static\\.linux\\-arm64|application\\.views\\.reactiveui\\.reactive|desktop\\.nativeserver\\.static\\.linux\\-x64|desktop\\.nativeserver\\.static\\.osx\\-arm64|desktop\\.nativeserver\\.static\\.win\\-arm64|desktop\\.nativeserver\\.static\\.win\\-x64|application\\.reactiveui\\.reactive|platform\\.administration\\.windows|application\\.views\\.translations|navigation\\.reactiveui\\.reactive|application\\.views\\.reactiveui|platform\\.windows\\.elevation|application\\.views\\.cswebui|application\\.views\\.desktop|translations\\.commandline|application\\.reactiveui|translations\\.templates|application\\.templates|application\\.views\\.wpf|commandline\\.processes|navigation\\.reactiveui|platform\\.linux\\.polkit|platform\\.linux\\.portal|desktop\\.nativeserver|translations\\.hosting|translations\\.tooling|application\\.cswebui|application\\.desktop|application\\.testing|commandline\\.spectre|commandline\\.testing|platform\\.linux\\.dbus|platform\\.linux\\.gtk4|translations\\.build|application\\.views|assets\\.aspnetcore|platform\\.runtime|platform\\.windows|translations\\.wpf|application\\.wpf|desktop\\.kestrel|assets\\.desktop|navigation\\.wpf|platform\\.linux|platform\\.macos|desktop\\.gtk4|translations|application|commandline|navigation|platform|spelling|desktop|assets|create)(?:(?=[\\\"'`]|/(?![0-9]+(?:[^0-9.]|$))|\\*)|(?:\\.[a-z0-9]+)*\\.(?:\\$\\{rid\\}|\\{rid\\}|<rid>|\\$rid\\b|\\$\\(RuntimeIdentifier\\)|(?:linux-musl|linux|win|osx)-(?:x64|arm64|x86)\\b)))",
    "replacement": "runicartifex.",
    "owner": "family",
-   "decision": "F34 class: lower-cased package IDs (NuGet cache folders, flat-container keys)"
+   "decision": "F34 class: lower-cased package IDs (NuGet cache folders, flat-container keys); R4 lesson 4: with a RID suffix or a folder glob"
+  },
+  {
+   "id": "dotted-lower-regex-prefix",
+   "category": "D079.3",
+   "pattern": "(?<![A-Za-z0-9_$\\\\-])runic(?=\\\\{1,2}\\.(?![A-Za-z]))",
+   "replacement": "runicartifex",
+   "notRepos": [
+    "runic-brand"
+   ],
+   "paths": false,
+   "decision": "R4 lesson 7: a regex over lower-cased package IDs or paths needs runicartifex\\."
   },
   {
    "id": "dotted-lower",
@@ -2543,7 +2774,7 @@
   {
    "id": "segment",
    "category": "D079.26",
-   "pattern": "(?<=[/\\\\])runic(?![A-Za-z0-9_.-])|(?<=\\\")runic(?=\\\\?\\\")|(?<=')runic(?=')",
+   "pattern": "(?<=[/\\\\])runic(?![A-Za-z0-9_.-])|(?<=\\\")runic(?=\\\\?\\\")|(?<=')runic(?=\\\\?')",
    "replacement": "rax",
    "notRepos": [
     "runic-brand"
@@ -2595,7 +2826,7 @@
    "new": "rax-sdk",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 511,
+   "count": 471,
    "mechanical": true
   },
   {
@@ -2685,7 +2916,7 @@
    "new": "rax-bridge",
    "kind": "",
    "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 101,
+   "count": 100,
    "mechanical": true
   },
   {
@@ -2785,7 +3016,7 @@
    "new": "rax-cli-sdk",
    "kind": "",
    "repos": "runic-cli-sdk,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 39,
+   "count": 38,
    "mechanical": true
   },
   {
@@ -3001,26 +3232,6 @@
   {
    "category": "kebab",
    "rule": "kebab",
-   "old": "runic-application",
-   "new": "rax-application",
-   "kind": "",
-   "repos": "runic-site",
-   "count": 14,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-formats-48.2.json",
-   "new": "rax-formats-48.2.json",
-   "kind": "",
-   "repos": "runic-site,runic-translations-sdk",
-   "count": 14,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
    "old": "runic-subset-48.2.json",
    "new": "rax-subset-48.2.json",
    "kind": "",
@@ -3051,6 +3262,16 @@
   {
    "category": "kebab",
    "rule": "kebab",
+   "old": "runic-formats-48.2.json",
+   "new": "rax-formats-48.2.json",
+   "kind": "",
+   "repos": "runic-translations-sdk",
+   "count": 13,
+   "mechanical": true
+  },
+  {
+   "category": "kebab",
+   "rule": "kebab",
    "old": "data-runic-drop-effect",
    "new": "data-rax-drop-effect",
    "kind": "",
@@ -3061,20 +3282,20 @@
   {
    "category": "kebab",
    "rule": "kebab",
-   "old": "runic-bridge-sources",
-   "new": "rax-bridge-sources",
+   "old": "runic-application",
+   "new": "rax-application",
    "kind": "",
-   "repos": "runic-editors,runic-sdk,runic-site",
+   "repos": "runic-site",
    "count": 12,
    "mechanical": true
   },
   {
    "category": "kebab",
    "rule": "kebab",
-   "old": "runic-dotnet",
-   "new": "rax-dotnet",
+   "old": "runic-bridge-sources",
+   "new": "rax-bridge-sources",
    "kind": "",
-   "repos": "runic-sdk",
+   "repos": "runic-editors,runic-sdk,runic-site",
    "count": 12,
    "mechanical": true
   },
@@ -3383,16 +3604,6 @@
    "rule": "kebab",
    "old": "runic-uploads",
    "new": "rax-uploads",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 7,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-views-templates.0LNCHA7BCr",
-   "new": "rax-views-templates.0LNCHA7BCr",
    "kind": "",
    "repos": "runic-sdk",
    "count": 7,
@@ -3881,6 +4092,16 @@
   {
    "category": "kebab",
    "rule": "kebab",
+   "old": "runic-dotnet",
+   "new": "rax-dotnet",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 4,
+   "mechanical": true
+  },
+  {
+   "category": "kebab",
+   "rule": "kebab",
    "old": "runic-inspect-from-another-machine",
    "new": "rax-inspect-from-another-machine",
    "kind": "",
@@ -3973,26 +4194,6 @@
    "rule": "kebab",
    "old": "runic-usability",
    "new": "rax-usability",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-views-templates.BmJ8aSte2A",
-   "new": "rax-views-templates.BmJ8aSte2A",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-views-templates.JiqGMuuoLu",
-   "new": "rax-views-templates.JiqGMuuoLu",
    "kind": "",
    "repos": "runic-sdk",
    "count": 4,
@@ -4113,6 +4314,16 @@
    "rule": "kebab",
    "old": "runic-apps",
    "new": "rax-apps",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 3,
+   "mechanical": true
+  },
+  {
+   "category": "kebab",
+   "rule": "kebab",
+   "old": "runic-autostart",
+   "new": "rax-autostart",
    "kind": "",
    "repos": "runic-sdk",
    "count": 3,
@@ -4711,16 +4922,6 @@
   {
    "category": "kebab",
    "rule": "kebab",
-   "old": "runic-autostart",
-   "new": "rax-autostart",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
    "old": "runic-blank",
    "new": "rax-blank",
    "kind": "",
@@ -5065,26 +5266,6 @@
    "new": "rax-input-path",
    "kind": "",
    "repos": "runic-site",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-inspect-browser",
-   "new": "rax-inspect-browser",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-inspect-browser-5jnA3t",
-   "new": "rax-inspect-browser-5jnA3t",
-   "kind": "",
-   "repos": "runic-sdk",
    "count": 2,
    "mechanical": true
   },
@@ -5521,16 +5702,6 @@
   {
    "category": "kebab",
    "rule": "kebab",
-   "old": "runic-version",
-   "new": "rax-version",
-   "kind": "",
-   "repos": "runic-editors,runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
    "old": "runic-view.log",
    "new": "rax-view.log",
    "kind": "",
@@ -5605,16 +5776,6 @@
    "new": "rax-vscode-$",
    "kind": "",
    "repos": "runic-editors",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-watch-qrahxpc3.oke",
-   "new": "rax-watch-qrahxpc3.oke",
-   "kind": "",
-   "repos": "runic-sdk",
    "count": 2,
    "mechanical": true
   },
@@ -8341,6 +8502,26 @@
   {
    "category": "kebab",
    "rule": "kebab",
+   "old": "runic-inspect-browser",
+   "new": "rax-inspect-browser",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "kebab",
+   "rule": "kebab",
+   "old": "runic-inspect-browser-5jnA3t",
+   "new": "rax-inspect-browser-5jnA3t",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "kebab",
+   "rule": "kebab",
    "old": "runic-inspect-build",
    "new": "rax-inspect-build",
    "kind": "",
@@ -9861,16 +10042,6 @@
   {
    "category": "kebab",
    "rule": "kebab",
-   "old": "runic-test-password-0123456789abcdef0123456789abcdef0123456789ab",
-   "new": "rax-test-password-0123456789abcdef0123456789abcdef0123456789ab",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
    "old": "runic-test-platform",
    "new": "rax-test-platform",
    "kind": "",
@@ -10125,6 +10296,16 @@
    "new": "rax-verify",
    "kind": "",
    "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "kebab",
+   "rule": "kebab",
+   "old": "runic-version",
+   "new": "rax-version",
+   "kind": "",
+   "repos": "runic-editors",
    "count": 1,
    "mechanical": true
   },
@@ -10761,26 +10942,6 @@
   {
    "category": "kebab",
    "rule": "kebab",
-   "old": "runic-watch-o25s4z",
-   "new": "rax-watch-o25s4z",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
-   "old": "runic-watch-z0yspt",
-   "new": "rax-watch-z0yspt",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "kebab",
-   "rule": "kebab",
    "old": "runic-web",
    "new": "rax-web",
    "kind": "",
@@ -11015,7 +11176,7 @@
    "new": "sdk",
    "kind": "",
    "repos": "cs-webui,runic-brand,runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 937,
+   "count": 798,
    "mechanical": true
   },
   {
@@ -11075,7 +11236,7 @@
    "new": "rax.commandline",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 193,
+   "count": 188,
    "mechanical": true
   },
   {
@@ -11111,16 +11272,6 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.translations.interchange-review",
-   "new": "rax.translations.interchange-review",
-   "kind": "",
-   "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 40,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
    "old": "runic.translations.text",
    "new": "rax.translations.text",
    "kind": "",
@@ -11151,6 +11302,16 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
+   "old": "runic.translations.interchange-review",
+   "new": "rax.translations.interchange-review",
+   "kind": "",
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 36,
+   "mechanical": true
+  },
+  {
+   "category": "lower-dotted",
+   "rule": "dotted-lower",
    "old": "runic.preview",
    "new": "rax.preview",
    "kind": "",
@@ -11171,21 +11332,21 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.translations.tool",
-   "new": "rax.translations.tool",
+   "old": "runic.vite.inspect",
+   "new": "rax.vite.inspect",
    "kind": "",
-   "repos": "runic-site,runic-translations-sdk",
+   "repos": "runic-sdk,runic-site",
    "count": 32,
    "mechanical": true
   },
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.vite.inspect",
-   "new": "rax.vite.inspect",
+   "old": "runic.translations.tool",
+   "new": "rax.translations.tool",
    "kind": "",
-   "repos": "runic-sdk,runic-site",
-   "count": 32,
+   "repos": "runic-translations-sdk",
+   "count": 31,
    "mechanical": true
   },
   {
@@ -11201,21 +11362,21 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.desktop.presentation",
-   "new": "rax.desktop.presentation",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 27,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
    "old": "runic.text",
    "new": "rax.text",
    "kind": "",
    "repos": "runic-cli-sdk",
    "count": 26,
+   "mechanical": true
+  },
+  {
+   "category": "lower-dotted",
+   "rule": "dotted-lower",
+   "old": "runic.desktop.presentation",
+   "new": "rax.desktop.presentation",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 25,
    "mechanical": true
   },
   {
@@ -11331,16 +11492,6 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.translations.status",
-   "new": "rax.translations.status",
-   "kind": "",
-   "repos": "runic-editors,runic-site,runic-translations-sdk",
-   "count": 18,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
    "old": "runic.views.inspector",
    "new": "rax.views.inspector",
    "kind": "",
@@ -11371,6 +11522,16 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
+   "old": "runic.translations.status",
+   "new": "rax.translations.status",
+   "kind": "",
+   "repos": "runic-editors,runic-translations-sdk",
+   "count": 17,
+   "mechanical": true
+  },
+  {
+   "category": "lower-dotted",
+   "rule": "dotted-lower",
    "old": "runic.desktop.conformance-scenario",
    "new": "rax.desktop.conformance-scenario",
    "kind": "",
@@ -11391,16 +11552,6 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.translations.editor-state",
-   "new": "rax.translations.editor-state",
-   "kind": "",
-   "repos": "runic-site,runic-translations-sdk",
-   "count": 15,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
    "old": "runic.translations.locale",
    "new": "rax.translations.locale",
    "kind": "",
@@ -11411,11 +11562,11 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.translations.review-sources",
-   "new": "rax.translations.review-sources",
+   "old": "runic.translations.editor-state",
+   "new": "rax.translations.editor-state",
    "kind": "",
-   "repos": "runic-site,runic-translations-sdk",
-   "count": 15,
+   "repos": "runic-translations-sdk",
+   "count": 14,
    "mechanical": true
   },
   {
@@ -11435,6 +11586,16 @@
    "new": "rax.size",
    "kind": "",
    "repos": "runic-sdk",
+   "count": 13,
+   "mechanical": true
+  },
+  {
+   "category": "lower-dotted",
+   "rule": "dotted-lower",
+   "old": "runic.translations.review-sources",
+   "new": "rax.translations.review-sources",
+   "kind": "",
+   "repos": "runic-translations-sdk",
    "count": 13,
    "mechanical": true
   },
@@ -11551,16 +11712,6 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.translations.support",
-   "new": "rax.translations.support",
-   "kind": "",
-   "repos": "runic-site,runic-translations-sdk",
-   "count": 10,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
    "old": "runic.views.diagnostics",
    "new": "rax.views.diagnostics",
    "kind": "",
@@ -11615,6 +11766,16 @@
    "new": "rax.create",
    "kind": "",
    "repos": "runic-sdk,runic-site",
+   "count": 9,
+   "mechanical": true
+  },
+  {
+   "category": "lower-dotted",
+   "rule": "dotted-lower",
+   "old": "runic.translations.support",
+   "new": "rax.translations.support",
+   "kind": "",
+   "repos": "runic-translations-sdk",
    "count": 9,
    "mechanical": true
   },
@@ -11851,16 +12012,6 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.translations",
-   "new": "rax.translations",
-   "kind": "",
-   "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 6,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
    "old": "runic.views.describe",
    "new": "rax.views.describe",
    "kind": "",
@@ -11951,6 +12102,16 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
+   "old": "runic.translations",
+   "new": "rax.translations",
+   "kind": "",
+   "repos": "runic-editors,runic-site,runic-translations-sdk",
+   "count": 5,
+   "mechanical": true
+  },
+  {
+   "category": "lower-dotted",
+   "rule": "dotted-lower",
    "old": "runic.translations.preview",
    "new": "rax.translations.preview",
    "kind": "",
@@ -11995,16 +12156,6 @@
    "new": "rax.vite.staleInputWarning",
    "kind": "",
    "repos": "runic-sdk",
-   "count": 5,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
-   "old": "runic.vsix",
-   "new": "rax.vsix",
-   "kind": "",
-   "repos": "runic-editors,runic-site",
    "count": 5,
    "mechanical": true
   },
@@ -12581,16 +12732,6 @@
   {
    "category": "lower-dotted",
    "rule": "dotted-lower",
-   "old": "runic.desktop.linux-native-quality",
-   "new": "rax.desktop.linux-native-quality",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
    "old": "runic.devSession.focus",
    "new": "rax.devSession.focus",
    "kind": "",
@@ -13045,26 +13186,6 @@
    "new": "rax.dependencies",
    "kind": "",
    "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
-   "old": "runic.desktop.linux-native-quality-repeat",
-   "new": "rax.desktop.linux-native-quality-repeat",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "lower-dotted",
-   "rule": "dotted-lower",
-   "old": "runic.desktop.nativeserver.static.$",
-   "new": "rax.desktop.nativeserver.static.$",
-   "kind": "",
-   "repos": "runic-sdk",
    "count": 1,
    "mechanical": true
   },
@@ -13705,7 +13826,7 @@
    "new": "RAX_DEV_ALLOW",
    "kind": "env",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 73,
+   "count": 65,
    "mechanical": true
   },
   {
@@ -13731,16 +13852,6 @@
   {
    "category": "environment",
    "rule": "env",
-   "old": "RUNIC_TEST_TIMEOUT_SCALE",
-   "new": "RAX_TEST_TIMEOUT_SCALE",
-   "kind": "env",
-   "repos": "runic-sdk",
-   "count": 56,
-   "mechanical": true
-  },
-  {
-   "category": "environment",
-   "rule": "env",
    "old": "RUNIC_LOCALE",
    "new": "RAX_LOCALE",
    "kind": "env",
@@ -13756,6 +13867,16 @@
    "kind": "env",
    "repos": "runic-sdk",
    "count": 50,
+   "mechanical": true
+  },
+  {
+   "category": "environment",
+   "rule": "env",
+   "old": "RUNIC_TEST_TIMEOUT_SCALE",
+   "new": "RAX_TEST_TIMEOUT_SCALE",
+   "kind": "env",
+   "repos": "runic-sdk",
+   "count": 48,
    "mechanical": true
   },
   {
@@ -15255,16 +15376,6 @@
    "new": "$env:RAX_SIGNING_PASSWORD",
    "kind": "env",
    "repos": "runic-sdk,runic-site",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "environment",
-   "rule": "env",
-   "old": "RUNIC_APPLICATION_DEVELOPMENT_DOCUMENT",
-   "new": "RAX_APPLICATION_DEVELOPMENT_DOCUMENT",
-   "kind": "env",
-   "repos": "runic-sdk",
    "count": 2,
    "mechanical": true
   },
@@ -17094,8 +17205,8 @@
    "old": "rmf2-execution-v2",
    "new": "ramf2-execution-v2",
    "kind": "",
-   "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 4833,
+   "repos": "runic-editors,runic-sdk,runic-translations-sdk",
+   "count": 4830,
    "mechanical": true
   },
   {
@@ -17155,7 +17266,7 @@
    "new": "ramf2",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 543,
+   "count": 542,
    "mechanical": true
   },
   {
@@ -17314,18 +17425,8 @@
    "old": "rmf2-execution-v2.md",
    "new": "ramf2-execution-v2.md",
    "kind": "",
-   "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 31,
-   "mechanical": true
-  },
-  {
-   "category": "format",
-   "rule": "ramf2-lower",
-   "old": "rmf2RuntimeAbiVersion",
-   "new": "ramf2RuntimeAbiVersion",
-   "kind": "",
-   "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 31,
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 30,
    "mechanical": true
   },
   {
@@ -17336,6 +17437,16 @@
    "kind": "",
    "repos": "runic-translations-sdk",
    "count": 30,
+   "mechanical": true
+  },
+  {
+   "category": "format",
+   "rule": "ramf2-lower",
+   "old": "rmf2RuntimeAbiVersion",
+   "new": "ramf2RuntimeAbiVersion",
+   "kind": "",
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 29,
    "mechanical": true
   },
   {
@@ -18485,7 +18596,7 @@
    "new": "RunicArtifex.Desktop",
    "kind": "dotted-prefix",
    "repos": "runic-brand,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 738,
+   "count": 724,
    "mechanical": true
   },
   {
@@ -18505,7 +18616,7 @@
    "new": "RunicArtifex.Application.Testing.Tests",
    "kind": "dotted-prefix",
    "repos": "runic-sdk,runic-site",
-   "count": 645,
+   "count": 629,
    "mechanical": true
   },
   {
@@ -18525,7 +18636,7 @@
    "new": "RunicArtifex.Translations",
    "kind": "dotted-prefix",
    "repos": "runic-brand,runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 595,
+   "count": 593,
    "mechanical": true
   },
   {
@@ -18701,11 +18812,11 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Desktop.Tests",
-   "new": "RunicArtifex.Desktop.Tests",
+   "old": "Runic.Platform.Linux.Portal",
+   "new": "RunicArtifex.Platform.Linux.Portal",
    "kind": "dotted-prefix",
-   "repos": "runic-sdk,runic-site",
-   "count": 141,
+   "repos": "runic-brand,runic-sdk,runic-site,runic-translations-sdk",
+   "count": 142,
    "mechanical": true
   },
   {
@@ -18721,11 +18832,11 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Platform.Linux.Portal",
-   "new": "RunicArtifex.Platform.Linux.Portal",
+   "old": "Runic.Desktop.Tests",
+   "new": "RunicArtifex.Desktop.Tests",
    "kind": "dotted-prefix",
-   "repos": "runic-brand,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 140,
+   "repos": "runic-sdk,runic-site",
+   "count": 138,
    "mechanical": true
   },
   {
@@ -18746,16 +18857,6 @@
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 132,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.WebViewSmoke",
-   "new": "RunicArtifex.Desktop.WebViewSmoke",
-   "kind": "dotted-prefix",
-   "repos": "runic-editors,runic-sdk,runic-site",
-   "count": 130,
    "mechanical": true
   },
   {
@@ -18816,6 +18917,16 @@
    "kind": "dotted-prefix",
    "repos": "runic-brand,runic-sdk,runic-site,runic-translations-sdk",
    "count": 113,
+   "mechanical": true
+  },
+  {
+   "category": "dotted-name",
+   "rule": "dotted",
+   "old": "Runic.Desktop.WebViewSmoke",
+   "new": "RunicArtifex.Desktop.WebViewSmoke",
+   "kind": "dotted-prefix",
+   "repos": "runic-editors,runic-sdk,runic-site",
+   "count": 111,
    "mechanical": true
   },
   {
@@ -19231,16 +19342,6 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Desktop.WebViewSmoke.dll",
-   "new": "RunicArtifex.Desktop.WebViewSmoke.dll",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 48,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Platform.Administration.Windows",
    "new": "RunicArtifex.Platform.Administration.Windows",
    "kind": "dotted-prefix",
@@ -19341,16 +19442,6 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Platform.DesktopColorScheme",
-   "new": "RunicArtifex.Platform.DesktopColorScheme",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 44,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Platform.Linux.DBus.DBusObjectPath",
    "new": "RunicArtifex.Platform.Linux.DBus.DBusObjectPath",
    "kind": "dotted-prefix",
@@ -19381,6 +19472,16 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
+   "old": "Runic.Platform.DesktopColorScheme",
+   "new": "RunicArtifex.Platform.DesktopColorScheme",
+   "kind": "dotted-prefix",
+   "repos": "runic-sdk",
+   "count": 43,
+   "mechanical": true
+  },
+  {
+   "category": "dotted-name",
+   "rule": "dotted",
    "old": "Runic.Translations.Runtime.Tests",
    "new": "RunicArtifex.Translations.Runtime.Tests",
    "kind": "dotted-prefix",
@@ -19403,6 +19504,16 @@
    "rule": "dotted",
    "old": "Runic.Application.Views.Generated.BridgeDataSubscriptionMember",
    "new": "RunicArtifex.Application.Views.Generated.BridgeDataSubscriptionMember",
+   "kind": "dotted-prefix",
+   "repos": "runic-sdk",
+   "count": 42,
+   "mechanical": true
+  },
+  {
+   "category": "dotted-name",
+   "rule": "dotted",
+   "old": "Runic.Desktop.WebViewSmoke.dll",
+   "new": "RunicArtifex.Desktop.WebViewSmoke.dll",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 42,
@@ -27401,16 +27512,6 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Desktop.DesktopEventLoop",
-   "new": "RunicArtifex.Desktop.DesktopEventLoop",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 7,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Desktop.DesktopMenuBarPlacement",
    "new": "RunicArtifex.Desktop.DesktopMenuBarPlacement",
    "kind": "dotted-prefix",
@@ -28263,16 +28364,6 @@
    "rule": "dotted",
    "old": "Runic.Desktop.AccessibilityProbe.exe",
    "new": "RunicArtifex.Desktop.AccessibilityProbe.exe",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 6,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.DesktopEventLoop.Run",
-   "new": "RunicArtifex.Desktop.DesktopEventLoop.Run",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 6,
@@ -30461,16 +30552,6 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Application.Testing.Tests.PathWatcherTests.DirectoryReplacedWithoutAReadIsWatchedAgain",
-   "new": "RunicArtifex.Application.Testing.Tests.PathWatcherTests.DirectoryReplacedWithoutAReadIsWatchedAgain",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Application.Testing.Tests.ReactiveNavEditorViewModel",
    "new": "RunicArtifex.Application.Testing.Tests.ReactiveNavEditorViewModel",
    "kind": "dotted-prefix",
@@ -32311,16 +32392,6 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Application.Testing.Tests.PathWatcherTests.Require",
-   "new": "RunicArtifex.Application.Testing.Tests.PathWatcherTests.Require",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 3,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Application.Testing.Tests.SharedResultElement",
    "new": "RunicArtifex.Application.Testing.Tests.SharedResultElement",
    "kind": "dotted-prefix",
@@ -33463,16 +33534,6 @@
    "rule": "dotted",
    "old": "Runic.Desktop.PackageConsumer$",
    "new": "RunicArtifex.Desktop.PackageConsumer$",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 3,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests.dll",
-   "new": "RunicArtifex.Desktop.Tests.dll",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 3,
@@ -35681,16 +35742,6 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Application.Testing.Tests-windows-net10.0-report.html",
-   "new": "RunicArtifex.Application.Testing.Tests-windows-net10.0-report.html",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Application.Testing.Tests.Conformance.DetailViewModel",
    "new": "RunicArtifex.Application.Testing.Tests.Conformance.DetailViewModel",
    "kind": "dotted-prefix",
@@ -35761,28 +35812,8 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Application.Testing.Tests.PathWatcherTests.EventAsync",
-   "new": "RunicArtifex.Application.Testing.Tests.PathWatcherTests.EventAsync",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Application.Testing.Tests.csproj",
    "new": "RunicArtifex.Application.Testing.Tests.csproj",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Application.Testing.Tests.dll",
-   "new": "RunicArtifex.Application.Testing.Tests.dll",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 2,
@@ -39461,8 +39492,8 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Desktop.DesktopEventLoop.RunCore",
-   "new": "RunicArtifex.Desktop.DesktopEventLoop.RunCore",
+   "old": "Runic.Desktop.DesktopEventLoop.Run",
+   "new": "RunicArtifex.Desktop.DesktopEventLoop.Run",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 2,
@@ -40123,26 +40154,6 @@
    "rule": "dotted",
    "old": "Runic.Desktop.Sample.csproj",
    "new": "RunicArtifex.Desktop.Sample.csproj",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests-windows-net10.0-report.html",
-   "new": "RunicArtifex.Desktop.Tests-windows-net10.0-report.html",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests.WindowsWebView2InteropTests.1.1.GeneratedOptionsExposeAreBrowserExtensionsEnabled",
-   "new": "RunicArtifex.Desktop.Tests.WindowsWebView2InteropTests.1.1.GeneratedOptionsExposeAreBrowserExtensionsEnabled",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 2,
@@ -55073,6 +55084,16 @@
    "rule": "dotted",
    "old": "Runic.Application.Testing.Tests.NavShellViewModel.Bridge.g.cs",
    "new": "RunicArtifex.Application.Testing.Tests.NavShellViewModel.Bridge.g.cs",
+   "kind": "dotted-prefix",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "dotted-name",
+   "rule": "dotted",
+   "old": "Runic.Application.Testing.Tests.PathWatcherTests.Require",
+   "new": "RunicArtifex.Application.Testing.Tests.PathWatcherTests.Require",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
    "count": 1,
@@ -82881,6 +82902,16 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
+   "old": "Runic.Desktop.DesktopEventLoop",
+   "new": "RunicArtifex.Desktop.DesktopEventLoop",
+   "kind": "dotted-prefix",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "dotted-name",
+   "rule": "dotted",
    "old": "Runic.Desktop.DesktopException.Category.get",
    "new": "RunicArtifex.Desktop.DesktopException.Category.get",
    "kind": "dotted-prefix",
@@ -90861,66 +90892,6 @@
   {
    "category": "dotted-name",
    "rule": "dotted",
-   "old": "Runic.Desktop.Tests.WindowsWebView2InteropTests.1.1.BrowserExtensionCompletionReportsFailuresAndAMissingExtension.1.1.0",
-   "new": "RunicArtifex.Desktop.Tests.WindowsWebView2InteropTests.1.1.BrowserExtensionCompletionReportsFailuresAndAMissingExtension.1.1.0",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests.WindowsWebView2InteropTests.1.1.CompletionOwnsExactlyOneReferenceToTheBorrowedNativeResult.1.1.0",
-   "new": "RunicArtifex.Desktop.Tests.WindowsWebView2InteropTests.1.1.CompletionOwnsExactlyOneReferenceToTheBorrowedNativeResult.1.1.0",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests.WindowsWebView2InteropTests.1.1.DevToolsInterfacesMatchThePinnedMicrosoftSdkHeader.1.1.0",
-   "new": "RunicArtifex.Desktop.Tests.WindowsWebView2InteropTests.1.1.DevToolsInterfacesMatchThePinnedMicrosoftSdkHeader.1.1.0",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests.WindowsWebView2InteropTests.1.1.StartupProgressInterfacesMatchThePinnedMicrosoftSdkHeader.1.1.0",
-   "new": "RunicArtifex.Desktop.Tests.WindowsWebView2InteropTests.1.1.StartupProgressInterfacesMatchThePinnedMicrosoftSdkHeader.1.1.0",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests.WindowsWebView2InteropTests.1.1.TitleBarFollowsTheAppModeAndContrastSettingChanges.1.1.0",
-   "new": "RunicArtifex.Desktop.Tests.WindowsWebView2InteropTests.1.1.TitleBarFollowsTheAppModeAndContrastSettingChanges.1.1.0",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.Desktop.Tests.WindowsWebView2InteropTests.1.1.TitleBarFollowsTheSystemsAppMode",
-   "new": "RunicArtifex.Desktop.Tests.WindowsWebView2InteropTests.1.1.TitleBarFollowsTheSystemsAppMode",
-   "kind": "dotted-prefix",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
    "old": "Runic.Desktop.UIA.$",
    "new": "RunicArtifex.Desktop.UIA.$",
    "kind": "dotted-prefix",
@@ -90965,26 +90936,6 @@
    "new": "RunicArtifex.Desktop.xml",
    "kind": "dotted-prefix",
    "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.DynamicData",
-   "new": "RunicArtifex.DynamicData",
-   "kind": "dotted-prefix",
-   "repos": "runic-site",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "dotted",
-   "old": "Runic.DynamicData.Reactive",
-   "new": "RunicArtifex.DynamicData.Reactive",
-   "kind": "dotted-prefix",
-   "repos": "runic-site",
    "count": 1,
    "mechanical": true
   },
@@ -138637,7 +138588,7 @@
    "new": "RaxAssetsDist",
    "kind": "msbuild-public",
    "repos": "runic-sdk,runic-site",
-   "count": 65,
+   "count": 64,
    "mechanical": true,
    "msbuild": "property",
    "releasedIn": "runic-sdk v0.24.0"
@@ -138973,22 +138924,10 @@
    "new": "RaxApplicationFrontendInstallEnabled",
    "kind": "msbuild-public",
    "repos": "runic-sdk,runic-translations-sdk",
-   "count": 48,
+   "count": 47,
    "mechanical": true,
    "msbuild": "property",
    "releasedIn": "runic-sdk v0.24.0"
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
-   "old": "RunicTranslationsPackCatalog",
-   "new": "RaxTranslationsPackCatalog",
-   "kind": "msbuild-public",
-   "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 48,
-   "mechanical": true,
-   "msbuild": "property",
-   "releasedIn": "runic-translations-sdk v0.16.0"
   },
   {
    "category": "identifier",
@@ -139009,6 +138948,18 @@
    "new": "RaxTranslationsEmitEsm",
    "kind": "msbuild-public",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
+   "count": 47,
+   "mechanical": true,
+   "msbuild": "property",
+   "releasedIn": "runic-translations-sdk v0.16.0"
+  },
+  {
+   "category": "identifier",
+   "rule": "pascal",
+   "old": "RunicTranslationsPackCatalog",
+   "new": "RaxTranslationsPackCatalog",
+   "kind": "msbuild-public",
+   "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
    "count": 47,
    "mechanical": true,
    "msbuild": "property",
@@ -139275,16 +139226,6 @@
   {
    "category": "identifier",
    "rule": "pascal",
-   "old": "RunicPathWatcher",
-   "new": "RaxPathWatcher",
-   "kind": "public-api",
-   "repos": "runic-sdk,runic-site",
-   "count": 38,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
    "old": "RunicUnion",
    "new": "RaxUnion",
    "kind": "internal",
@@ -139379,8 +139320,8 @@
   {
    "category": "identifier",
    "rule": "pascal",
-   "old": "RunicPathWatchTester",
-   "new": "RaxPathWatchTester",
+   "old": "RunicPathWatcher",
+   "new": "RaxPathWatcher",
    "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 36,
@@ -139455,6 +139396,16 @@
    "rule": "pascal",
    "old": "RunicGuestStartInfo",
    "new": "RaxGuestStartInfo",
+   "kind": "public-api",
+   "repos": "runic-sdk,runic-site",
+   "count": 34,
+   "mechanical": true
+  },
+  {
+   "category": "identifier",
+   "rule": "pascal",
+   "old": "RunicPathWatchTester",
+   "new": "RaxPathWatchTester",
    "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 34,
@@ -142561,16 +142512,6 @@
   {
    "category": "identifier",
    "rule": "pascal",
-   "old": "RunicBridge",
-   "new": "RaxBridge",
-   "kind": "internal",
-   "repos": "runic-sdk",
-   "count": 13,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
    "old": "RunicBridgeCodecs.String.Write",
    "new": "RaxBridgeCodecs.String.Write",
    "kind": "internal",
@@ -142790,6 +142731,16 @@
    "old": "RunicApplicationLocaleChangedEventArgs",
    "new": "RaxApplicationLocaleChangedEventArgs",
    "kind": "public-api",
+   "repos": "runic-sdk",
+   "count": 12,
+   "mechanical": true
+  },
+  {
+   "category": "identifier",
+   "rule": "pascal",
+   "old": "RunicBridge",
+   "new": "RaxBridge",
+   "kind": "internal",
    "repos": "runic-sdk",
    "count": 12,
    "mechanical": true
@@ -151335,16 +151286,6 @@
   {
    "category": "identifier",
    "rule": "pascal",
-   "old": "RunicReactiveSchedulerProvider",
-   "new": "RaxReactiveSchedulerProvider",
-   "kind": "internal",
-   "repos": "runic-sdk,runic-site",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
    "old": "RunicRegionSlot",
    "new": "RaxRegionSlot",
    "kind": "public-api",
@@ -153961,6 +153902,16 @@
    "new": "RaxQueryCollectionView",
    "kind": "public-api",
    "repos": "runic-sdk",
+   "count": 3,
+   "mechanical": true
+  },
+  {
+   "category": "identifier",
+   "rule": "pascal",
+   "old": "RunicReactiveSchedulerProvider",
+   "new": "RaxReactiveSchedulerProvider",
+   "kind": "internal",
+   "repos": "runic-site",
    "count": 3,
    "mechanical": true
   },
@@ -160383,16 +160334,6 @@
   {
    "category": "identifier",
    "rule": "pascal",
-   "old": "IRunicReactiveSchedulerProvider",
-   "new": "IRaxReactiveSchedulerProvider",
-   "kind": "internal",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
    "old": "IRunicSidePanel.SetWidthAsync",
    "new": "IRaxSidePanel.SetWidthAsync",
    "kind": "internal",
@@ -160743,28 +160684,8 @@
   {
    "category": "identifier",
    "rule": "pascal",
-   "old": "RunicApplicationFrontendCompiler",
-   "new": "RaxApplicationFrontendCompiler",
-   "kind": "internal",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
    "old": "RunicApplicationFrontendInstallMode.Trim",
    "new": "RaxApplicationFrontendInstallMode.Trim",
-   "kind": "internal",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
-   "old": "RunicApplicationFrontendPackageDirectory",
-   "new": "RaxApplicationFrontendPackageDirectory",
    "kind": "internal",
    "repos": "runic-sdk",
    "count": 1,
@@ -160785,16 +160706,6 @@
    "rule": "pascal",
    "old": "RunicApplicationFrontendPrebuiltCheck.Trim",
    "new": "RaxApplicationFrontendPrebuiltCheck.Trim",
-   "kind": "internal",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
-   "old": "RunicApplicationFrontendViteDevServerEnabled",
-   "new": "RaxApplicationFrontendViteDevServerEnabled",
    "kind": "internal",
    "repos": "runic-sdk",
    "count": 1,
@@ -160941,16 +160852,6 @@
    "mechanical": true,
    "msbuild": "target",
    "releasedIn": "runic-sdk v0.24.0"
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
-   "old": "RunicAssetsFrontendDirectory",
-   "new": "RaxAssetsFrontendDirectory",
-   "kind": "internal",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
   },
   {
    "category": "identifier",
@@ -163197,26 +163098,6 @@
    "new": "RaxRAMF2",
    "kind": "internal",
    "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
-   "old": "RunicReactiveExceptions",
-   "new": "RaxReactiveExceptions",
-   "kind": "internal",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier",
-   "rule": "pascal",
-   "old": "RunicReactiveUIBuilderExtensions",
-   "new": "RaxReactiveUIBuilderExtensions",
-   "kind": "internal",
-   "repos": "runic-sdk",
    "count": 1,
    "mechanical": true
   },
@@ -167237,7 +167118,7 @@
    "new": "rax-translations",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 648,
+   "count": 641,
    "mechanical": true
   },
   {
@@ -167247,7 +167128,7 @@
    "new": "vite-plugin-rax-translations",
    "kind": "",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 136,
+   "count": 130,
    "mechanical": true
   },
   {
@@ -167267,17 +167148,7 @@
    "new": "rax-translations-sdk",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 50,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "translations-command",
-   "old": "runic-translations-serve",
-   "new": "rax-translations-serve",
-   "kind": "",
-   "repos": "runic-site,runic-translations-sdk",
-   "count": 16,
+   "count": 48,
    "mechanical": true
   },
   {
@@ -167288,6 +167159,16 @@
    "kind": "",
    "repos": "runic-translations-sdk",
    "count": 15,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "translations-command",
+   "old": "runic-translations-serve",
+   "new": "rax-translations-serve",
+   "kind": "",
+   "repos": "runic-translations-sdk",
+   "count": 14,
    "mechanical": true
   },
   {
@@ -167328,16 +167209,6 @@
    "kind": "",
    "repos": "runic-translations-sdk",
    "count": 11,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "translations-command",
-   "old": "runic-artifex.runic-translations",
-   "new": "runic-artifex.rax-translations",
-   "kind": "",
-   "repos": "runic-editors,runic-site",
-   "count": 8,
    "mechanical": true
   },
   {
@@ -167443,30 +167314,10 @@
   {
    "category": "other",
    "rule": "translations-command",
-   "old": "hashes.dotnet-runic-translations",
-   "new": "hashes.dotnet-rax-translations",
-   "kind": "",
-   "repos": "runic-sdk,runic-site",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "translations-command",
    "old": "runic-translations-editor-0.1.0-win-x64.zip",
    "new": "rax-translations-editor-0.1.0-win-x64.zip",
    "kind": "",
    "repos": "runic-translations-sdk",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "translations-command",
-   "old": "runic-translations-visualstudio.vsix",
-   "new": "rax-translations-visualstudio.vsix",
-   "kind": "",
-   "repos": "runic-editors",
    "count": 4,
    "mechanical": true
   },
@@ -167647,16 +167498,6 @@
    "new": "rax-translations-wpf-test-results",
    "kind": "",
    "repos": "runic-translations-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "translations-command",
-   "old": "runic-translations.vsix",
-   "new": "rax-translations.vsix",
-   "kind": "",
-   "repos": "runic-editors",
    "count": 2,
    "mechanical": true
   },
@@ -167967,7 +167808,7 @@
    "new": "command-line",
    "kind": "",
    "repos": "runic-brand,runic-cli-sdk,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 79,
+   "count": 80,
    "mechanical": true
   },
   {
@@ -167987,7 +167828,7 @@
    "new": "translations",
    "kind": "",
    "repos": "runic-brand,runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 305,
+   "count": 307,
    "mechanical": true
   },
   {
@@ -168057,7 +167898,7 @@
    "new": "rax.json",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 1499,
+   "count": 1491,
    "mechanical": true
   },
   {
@@ -168095,7 +167936,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicPlatformServices",
    "new": "AddRaxPlatformServices",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
    "count": 180,
    "mechanical": true
@@ -168115,7 +167956,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicViews",
    "new": "AddRaxViews",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 88,
    "mechanical": true
@@ -168125,7 +167966,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicReactiveModelContext",
    "new": "AddRaxReactiveModelContext",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 63,
    "mechanical": true
@@ -168145,7 +167986,7 @@
    "rule": "pascal-inner",
    "old": "ReactiveRunicView",
    "new": "ReactiveRaxView",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
    "count": 54,
    "mechanical": true
@@ -168155,7 +167996,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicWindowService",
    "new": "AddRaxWindowService",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
    "count": 53,
    "mechanical": true
@@ -168235,7 +168076,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicWpfNavigation",
    "new": "AddRaxWpfNavigation",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 28,
    "mechanical": true
@@ -168295,7 +168136,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicNavigation",
    "new": "AddRaxNavigation",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 20,
    "mechanical": true
@@ -168325,7 +168166,7 @@
    "rule": "pascal-inner",
    "old": "WithRunicModelContext",
    "new": "WithRaxModelContext",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 17,
    "mechanical": true
@@ -168345,7 +168186,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicTranslations",
    "new": "AddRaxTranslations",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-translations-sdk",
    "count": 15,
    "mechanical": true
@@ -168385,7 +168226,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicBridges",
    "new": "AddRaxBridges",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk",
    "count": 14,
    "mechanical": true
@@ -168425,7 +168266,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicCommandLineTranslations",
    "new": "AddRaxCommandLineTranslations",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-site,runic-translations-sdk",
    "count": 11,
    "mechanical": true
@@ -168435,7 +168276,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicTestWindowPresentation",
    "new": "AddRaxTestWindowPresentation",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 11,
    "mechanical": true
@@ -168445,7 +168286,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicNavigationRoutes",
    "new": "AddRaxNavigationRoutes",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 10,
    "mechanical": true
@@ -168475,7 +168316,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicViewsTranslations",
    "new": "AddRaxViewsTranslations",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
    "count": 9,
    "mechanical": true
@@ -168485,7 +168326,7 @@
    "rule": "pascal-inner",
    "old": "ReactiveRunicViewLocator",
    "new": "ReactiveRaxViewLocator",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site,runic-translations-sdk",
    "count": 9,
    "mechanical": true
@@ -168495,7 +168336,7 @@
    "rule": "pascal-inner",
    "old": "ToRunicPlacement",
    "new": "ToRaxPlacement",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk",
    "count": 9,
    "mechanical": true
@@ -168535,7 +168376,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicServeOnlyTestPlatform",
    "new": "AddRaxServeOnlyTestPlatform",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk",
    "count": 8,
    "mechanical": true
@@ -168575,7 +168416,7 @@
    "rule": "pascal-inner",
    "old": "InitializeRunicTranslationsAsync",
    "new": "InitializeRaxTranslationsAsync",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-translations-sdk",
    "count": 7,
    "mechanical": true
@@ -168645,7 +168486,7 @@
    "rule": "pascal-inner",
    "old": "MapRunicAssetSource",
    "new": "MapRaxAssetSource",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 5,
    "mechanical": true
@@ -168695,7 +168536,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicTestPlatform",
    "new": "AddRaxTestPlatform",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk,runic-site",
    "count": 4,
    "mechanical": true
@@ -168775,7 +168616,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicDBus",
    "new": "AddRaxDBus",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk",
    "count": 3,
    "mechanical": true
@@ -168785,7 +168626,7 @@
    "rule": "pascal-inner",
    "old": "AddRunicHostedApplications",
    "new": "AddRaxHostedApplications",
-   "kind": "internal",
+   "kind": "public-api",
    "repos": "runic-sdk",
    "count": 3,
    "mechanical": true
@@ -169647,7 +169488,7 @@
    "new": "RAMF2",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 720,
+   "count": 716,
    "mechanical": true
   },
   {
@@ -169687,7 +169528,7 @@
    "new": "__rax",
    "kind": "",
    "repos": "runic-sdk,runic-site",
-   "count": 299,
+   "count": 294,
    "mechanical": true
   },
   {
@@ -169841,6 +169682,96 @@
    "mechanical": true
   },
   {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC",
+   "new": "RAX",
+   "kind": "",
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 7,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC-BATCH-RAN",
+   "new": "RAX-BATCH-RAN",
+   "kind": "",
+   "repos": "runic-cli-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC-DC1",
+   "new": "RAX-DC1",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC-APPMENU",
+   "new": "RAX-APPMENU",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC-DESKTOP.0123456789ABCDEF",
+   "new": "RAX-DESKTOP.0123456789ABCDEF",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC-TEST",
+   "new": "RAX-TEST",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC.DEVTOOLS.OPEN",
+   "new": "RAX.DEVTOOLS.OPEN",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "RUNIC.x",
+   "new": "RAX.x",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "upper-word",
+   "old": "_RUNIC",
+   "new": "_RAX",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
    "category": "lower-dotted",
    "rule": "dotted-lower-id",
    "old": "runic.translations.commandline",
@@ -169917,7 +169848,7 @@
    "new": "rax",
    "kind": "",
    "repos": "runic-cli-sdk,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 469,
+   "count": 465,
    "mechanical": true
   },
   {
@@ -176017,7 +175948,7 @@
    "new": "vite-plugin-rax",
    "kind": "",
    "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 357,
+   "count": 319,
    "mechanical": true
   },
   {
@@ -176087,7 +176018,7 @@
    "new": "RunicArtifex.Tool",
    "kind": "",
    "repos": "runic-brand,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 441,
+   "count": 417,
    "mechanical": true
   },
   {
@@ -176127,7 +176058,7 @@
    "new": "RunicArtifex.Translations.Tool",
    "kind": "",
    "repos": "runic-brand,runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 252,
+   "count": 248,
    "mechanical": true
   },
   {
@@ -176191,6 +176122,256 @@
    "mechanical": true
   },
   {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform",
+   "new": "runicartifex.platform",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 6,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.navigation",
+   "new": "runicartifex.navigation",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 5,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.application.views",
+   "new": "runicartifex.application.views",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 3,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.translations",
+   "new": "runicartifex.translations",
+   "kind": "",
+   "repos": "runic-editors,runic-sdk,runic-translations-sdk",
+   "count": 3,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.application.testing",
+   "new": "runicartifex.application.testing",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.commandline",
+   "new": "runicartifex.commandline",
+   "kind": "",
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.desktop",
+   "new": "runicartifex.desktop",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.navigation.reactiveui",
+   "new": "runicartifex.navigation.reactiveui",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.navigation.reactiveui.reactive",
+   "new": "runicartifex.navigation.reactiveui.reactive",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.application.views.cswebui",
+   "new": "runicartifex.application.views.cswebui",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.application.views.reactiveui",
+   "new": "runicartifex.application.views.reactiveui",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.application.views.reactiveui.reactive",
+   "new": "runicartifex.application.views.reactiveui.reactive",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.assets",
+   "new": "runicartifex.assets",
+   "kind": "",
+   "repos": "runic-site",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.desktop.nativeserver.static.$",
+   "new": "runicartifex.desktop.nativeserver.static.$",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform.linux",
+   "new": "runicartifex.platform.linux",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform.linux.dbus",
+   "new": "runicartifex.platform.linux.dbus",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform.linux.gtk4",
+   "new": "runicartifex.platform.linux.gtk4",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform.linux.portal",
+   "new": "runicartifex.platform.linux.portal",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform.macos",
+   "new": "runicartifex.platform.macos",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform.runtime",
+   "new": "runicartifex.platform.runtime",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.platform.windows",
+   "new": "runicartifex.platform.windows",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.translations.build",
+   "new": "runicartifex.translations.build",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.translations.commandline",
+   "new": "runicartifex.translations.commandline",
+   "kind": "",
+   "repos": "runic-translations-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.translations.hosting",
+   "new": "runicartifex.translations.hosting",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "lower-package-id",
+   "old": "runic.translations.tooling",
+   "new": "runicartifex.translations.tooling",
+   "kind": "",
+   "repos": "runic-editors",
+   "count": 1,
+   "mechanical": true
+  },
+  {
    "category": "repository",
    "rule": "repo-runic-editors",
    "old": "runic-editors",
@@ -176233,11 +176414,11 @@
   {
    "category": "other",
    "rule": "http-header",
-   "old": "X-Runic-Dev-Session",
-   "new": "X-Rax-Dev-Session",
+   "old": "X-Runic-Application",
+   "new": "X-Rax-Application",
    "kind": "",
    "repos": "runic-sdk",
-   "count": 5,
+   "count": 6,
    "mechanical": true
   },
   {
@@ -176247,17 +176428,17 @@
    "new": "X-Rax-Registered",
    "kind": "",
    "repos": "runic-sdk",
-   "count": 5,
+   "count": 6,
    "mechanical": true
   },
   {
    "category": "other",
    "rule": "http-header",
-   "old": "X-Runic-Application",
-   "new": "X-Rax-Application",
+   "old": "X-Runic-Dev-Session",
+   "new": "X-Rax-Dev-Session",
    "kind": "",
    "repos": "runic-sdk",
-   "count": 4,
+   "count": 5,
    "mechanical": true
   },
   {
@@ -176356,8 +176537,8 @@
    "old": "runic:list",
    "new": "rax:list",
    "kind": "",
-   "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 350,
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 349,
    "mechanical": true
   },
   {
@@ -176366,8 +176547,8 @@
    "old": "runic:link",
    "new": "rax:link",
    "kind": "",
-   "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 231,
+   "repos": "runic-editors,runic-sdk,runic-translations-sdk",
+   "count": 230,
    "mechanical": true
   },
   {
@@ -176406,18 +176587,8 @@
    "old": "runic:action",
    "new": "rax:action",
    "kind": "",
-   "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 111,
-   "mechanical": true
-  },
-  {
-   "category": "mf2",
-   "rule": "mf2-namespace",
-   "old": "runic:icon",
-   "new": "rax:icon",
-   "kind": "",
-   "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 89,
+   "repos": "runic-editors,runic-sdk,runic-translations-sdk",
+   "count": 110,
    "mechanical": true
   },
   {
@@ -176428,6 +176599,16 @@
    "kind": "",
    "repos": "runic-sdk,runic-translations-sdk",
    "count": 89,
+   "mechanical": true
+  },
+  {
+   "category": "mf2",
+   "rule": "mf2-namespace",
+   "old": "runic:icon",
+   "new": "rax:icon",
+   "kind": "",
+   "repos": "runic-editors,runic-sdk,runic-translations-sdk",
+   "count": 88,
    "mechanical": true
   },
   {
@@ -176456,8 +176637,8 @@
    "old": "runic:relative-time",
    "new": "rax:relative-time",
    "kind": "",
-   "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 75,
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 74,
    "mechanical": true
   },
   {
@@ -176466,8 +176647,8 @@
    "old": "runic:boolean",
    "new": "rax:boolean",
    "kind": "",
-   "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 64,
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 63,
    "mechanical": true
   },
   {
@@ -176476,8 +176657,8 @@
    "old": "runic:uuid",
    "new": "rax:uuid",
    "kind": "",
-   "repos": "runic-sdk,runic-site,runic-translations-sdk",
-   "count": 62,
+   "repos": "runic-sdk,runic-translations-sdk",
+   "count": 61,
    "mechanical": true
   },
   {
@@ -176556,8 +176737,8 @@
    "old": "runic:needs-review",
    "new": "rax:needs-review",
    "kind": "",
-   "repos": "runic-site,runic-translations-sdk",
-   "count": 17,
+   "repos": "runic-translations-sdk",
+   "count": 16,
    "mechanical": true
   },
   {
@@ -176593,18 +176774,18 @@
   {
    "category": "mf2",
    "rule": "mf2-namespace",
-   "old": "runic:state",
-   "new": "rax:state",
+   "old": "runic:span",
+   "new": "rax:span",
    "kind": "",
    "repos": "runic-sdk",
-   "count": 10,
+   "count": 9,
    "mechanical": true
   },
   {
    "category": "mf2",
    "rule": "mf2-namespace",
-   "old": "runic:span",
-   "new": "rax:span",
+   "old": "runic:state",
+   "new": "rax:state",
    "kind": "",
    "repos": "runic-sdk",
    "count": 9,
@@ -176927,7 +177108,7 @@
    "new": "raxTranslations",
    "kind": "",
    "repos": "runic-editors,runic-sdk,runic-site,runic-translations-sdk",
-   "count": 201,
+   "count": 192,
    "mechanical": true
   },
   {
@@ -177713,26 +177894,6 @@
   {
    "category": "identifier-lower",
    "rule": "camel-snake",
-   "old": "runicTranslations.serverAssembly",
-   "new": "raxTranslations.serverAssembly",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "runicTranslations.trace.server",
-   "new": "raxTranslations.trace.server",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 4,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
    "old": "runicView",
    "new": "raxView",
    "kind": "",
@@ -177917,16 +178078,6 @@
    "new": "raxTrackGroup",
    "kind": "",
    "repos": "runic-sdk",
-   "count": 3,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "runicTranslations.dotnetPath",
-   "new": "raxTranslations.dotnetPath",
-   "kind": "",
-   "repos": "runic-editors",
    "count": 3,
    "mechanical": true
   },
@@ -179123,176 +179274,6 @@
   {
    "category": "identifier-lower",
    "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.exportXliff",
-   "new": "onCommand:raxTranslations.exportXliff",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.extractGroup",
-   "new": "onCommand:raxTranslations.extractGroup",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.importCatalog",
-   "new": "onCommand:raxTranslations.importCatalog",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.importXliffDryRun",
-   "new": "onCommand:raxTranslations.importXliffDryRun",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.inlineResource",
-   "new": "onCommand:raxTranslations.inlineResource",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.overrideLibraryMessage",
-   "new": "onCommand:raxTranslations.overrideLibraryMessage",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.preview",
-   "new": "onCommand:raxTranslations.preview",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.previewLocale",
-   "new": "onCommand:raxTranslations.previewLocale",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.previewRequestedLocale",
-   "new": "onCommand:raxTranslations.previewRequestedLocale",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.previewSamples",
-   "new": "onCommand:raxTranslations.previewSamples",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.previewTimeZone",
-   "new": "onCommand:raxTranslations.previewTimeZone",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.renameInput",
-   "new": "onCommand:raxTranslations.renameInput",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.renameResource",
-   "new": "onCommand:raxTranslations.renameResource",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.renameSlot",
-   "new": "onCommand:raxTranslations.renameSlot",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.restart",
-   "new": "onCommand:raxTranslations.restart",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.showOutput",
-   "new": "onCommand:raxTranslations.showOutput",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "onCommand:runicTranslations.showStatus",
-   "new": "onCommand:raxTranslations.showStatus",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
    "old": "region.dataset.runicAnnouncer",
    "new": "region.dataset.raxAnnouncer",
    "kind": "",
@@ -179687,36 +179668,6 @@
    "new": "raxTranslations.catalog",
    "kind": "",
    "repos": "runic-translations-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "runicTranslations.preview",
-   "new": "raxTranslations.preview",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "runicTranslations.previewSamples",
-   "new": "raxTranslations.previewSamples",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "identifier-lower",
-   "rule": "camel-snake",
-   "old": "runicTranslations.x",
-   "new": "raxTranslations.x",
-   "kind": "",
-   "repos": "runic-editors",
    "count": 1,
    "mechanical": true
   },
@@ -180453,16 +180404,6 @@
   {
    "category": "other",
    "rule": "property-suffix",
-   "old": "runic-artifex.runic",
-   "new": "runic-artifex.rax",
-   "kind": "",
-   "repos": "runic-editors,runic-sdk,runic-site",
-   "count": 13,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "property-suffix",
    "old": "org.runic.tests.PackagingProbe",
    "new": "org.rax.tests.PackagingProbe",
    "kind": "",
@@ -180945,16 +180886,6 @@
    "rule": "property-suffix",
    "old": "org.runic.PortalTests",
    "new": "org.rax.PortalTests",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "property-suffix",
-   "old": "org.runic.SecretTests",
-   "new": "org.rax.SecretTests",
    "kind": "",
    "repos": "runic-sdk",
    "count": 2,
@@ -181573,6 +181504,16 @@
   {
    "category": "other",
    "rule": "property-suffix",
+   "old": "org.runic.SecretTests",
+   "new": "org.rax.SecretTests",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "property-suffix",
    "old": "org.runic.Test-App",
    "new": "org.rax.Test-App",
    "kind": "",
@@ -181972,236 +181913,6 @@
   },
   {
    "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform",
-   "new": "runicartifex.platform",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 6,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.navigation",
-   "new": "runicartifex.navigation",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 5,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.application.views",
-   "new": "runicartifex.application.views",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 3,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.application.testing",
-   "new": "runicartifex.application.testing",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.desktop",
-   "new": "runicartifex.desktop",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.navigation.reactiveui",
-   "new": "runicartifex.navigation.reactiveui",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.navigation.reactiveui.reactive",
-   "new": "runicartifex.navigation.reactiveui.reactive",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.translations",
-   "new": "runicartifex.translations",
-   "kind": "",
-   "repos": "runic-editors,runic-translations-sdk",
-   "count": 2,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.application.views.cswebui",
-   "new": "runicartifex.application.views.cswebui",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.application.views.reactiveui",
-   "new": "runicartifex.application.views.reactiveui",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.application.views.reactiveui.reactive",
-   "new": "runicartifex.application.views.reactiveui.reactive",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.assets",
-   "new": "runicartifex.assets",
-   "kind": "",
-   "repos": "runic-site",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform.linux",
-   "new": "runicartifex.platform.linux",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform.linux.dbus",
-   "new": "runicartifex.platform.linux.dbus",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform.linux.gtk4",
-   "new": "runicartifex.platform.linux.gtk4",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform.linux.portal",
-   "new": "runicartifex.platform.linux.portal",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform.macos",
-   "new": "runicartifex.platform.macos",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform.runtime",
-   "new": "runicartifex.platform.runtime",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.platform.windows",
-   "new": "runicartifex.platform.windows",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.translations.build",
-   "new": "runicartifex.translations.build",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.translations.commandline",
-   "new": "runicartifex.translations.commandline",
-   "kind": "",
-   "repos": "runic-translations-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.translations.hosting",
-   "new": "runicartifex.translations.hosting",
-   "kind": "",
-   "repos": "runic-sdk",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
-   "rule": "lower-package-id",
-   "old": "runic.translations.tooling",
-   "new": "runicartifex.translations.tooling",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
-   "mechanical": true
-  },
-  {
-   "category": "other",
    "rule": "nuget-path-property",
    "old": "PkgRunic_CommandLine",
    "new": "PkgRunicArtifex_CommandLine",
@@ -182226,8 +181937,8 @@
    "old": "runic-server",
    "new": "runic-artifex-server",
    "kind": "",
-   "repos": "runic-sdk,runic-site",
-   "count": 139,
+   "repos": "runic-sdk",
+   "count": 138,
    "mechanical": true
   },
   {
@@ -182311,6 +182022,16 @@
    "mechanical": true
   },
   {
+   "category": "tool",
+   "rule": "tool-folder-core",
+   "old": "dotnet-runic",
+   "new": "runicartifex.tool",
+   "kind": "",
+   "repos": "runic-editors,runic-sdk",
+   "count": 6,
+   "mechanical": true
+  },
+  {
    "category": "repository",
    "rule": "repo-runic-brand",
    "old": "runic-brand",
@@ -182318,6 +182039,26 @@
    "kind": "",
    "repos": "runic-brand,runic-sdk,runic-site",
    "count": 7,
+   "mechanical": true
+  },
+  {
+   "category": "tool",
+   "rule": "tool-folder-translations",
+   "old": "dotnet-runic-translations",
+   "new": "runicartifex.translations.tool",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "lower-dotted",
+   "rule": "dotted-lower-regex-prefix",
+   "old": "runic",
+   "new": "runicartifex",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 9,
    "mechanical": true
   },
   {
@@ -182458,6 +182199,36 @@
    "kind": "",
    "repos": "runic-sdk,runic-site",
    "count": 10,
+   "mechanical": true
+  },
+  {
+   "category": "tool",
+   "rule": "tool-id-nix-translations",
+   "old": "hashes.dotnet-runic-translations",
+   "new": "hashes.\"RunicArtifex.Translations.Tool\"",
+   "kind": "",
+   "repos": "runic-sdk,runic-site",
+   "count": 4,
+   "mechanical": true
+  },
+  {
+   "category": "tool",
+   "rule": "tool-id-nix-translations",
+   "old": "dotnet-runic-translations",
+   "new": "\"RunicArtifex.Translations.Tool\"",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "tool",
+   "rule": "tool-id-nix-core",
+   "old": "dotnet-runic",
+   "new": "\"RunicArtifex.Tool\"",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 1,
    "mechanical": true
   },
   {
@@ -182822,6 +182593,16 @@
   },
   {
    "category": "other",
+   "rule": "regex-group-pascal",
+   "old": "Runic",
+   "new": "Rax",
+   "kind": "",
+   "repos": "runic-sdk",
+   "count": 2,
+   "mechanical": true
+  },
+  {
+   "category": "other",
    "rule": "event-handler-runon",
    "old": "onrunicregionstatechange",
    "new": "onraxregionstatechange",
@@ -182881,23 +182662,13 @@
    "mechanical": true
   },
   {
-   "category": "dotted-name",
-   "rule": "vsix-identity",
-   "old": "Runic.Artifex.Translations.Rmf2",
-   "new": "RunicArtifex.Translations.Ramf2",
+   "category": "tool",
+   "rule": "tool-id-case-translations",
+   "old": "Dotnet-Runic-Translations",
+   "new": "runicartifex.TRANSLATIONS.Tool",
    "kind": "",
-   "repos": "runic-editors",
-   "count": 9,
-   "mechanical": true
-  },
-  {
-   "category": "dotted-name",
-   "rule": "vsix-identity",
-   "old": "u:Runic.Artifex.Translations.Rmf2",
-   "new": "u:RunicArtifex.Translations.Ramf2",
-   "kind": "",
-   "repos": "runic-editors",
-   "count": 1,
+   "repos": "runic-editors,runic-sdk",
+   "count": 2,
    "mechanical": true
   },
   {
@@ -182908,6 +182679,36 @@
    "kind": "",
    "repos": "runic-editors",
    "count": 4,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "debug-activation",
+   "old": "onDebugDynamicConfigurations:runic",
+   "new": "onDebugDynamicConfigurations:rax",
+   "kind": "",
+   "repos": "runic-editors",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "debug-activation",
+   "old": "onDebugResolve:runic",
+   "new": "onDebugResolve:rax",
+   "kind": "",
+   "repos": "runic-editors",
+   "count": 1,
+   "mechanical": true
+  },
+  {
+   "category": "other",
+   "rule": "regex-group-camel",
+   "old": "runic",
+   "new": "rax",
+   "kind": "",
+   "repos": "runic-editors",
+   "count": 3,
    "mechanical": true
   },
   {

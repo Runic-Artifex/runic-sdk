@@ -2221,7 +2221,7 @@ environment variable names in code; `NuGet.config` source mappings, Dependabot a
 Renovate groups and Nix flakes of the old IDs; a variable removed in 0.25; and
 any other name that starts with the old prefix, which may be your own. A type of
 your own that merely starts with `Runic`, or a namespace outside the former
-packages' (`Runic.MyCompany`), is never renamed. Documentation, comments' prose and
+packages' (`Runic.MyCompany`), is never renamed. Documentation, comments' prose and <!-- rax-rename: keep -->
 binary files are not touched.
 
 **Safety.** `migrate` refuses a Git work tree with uncommitted changes

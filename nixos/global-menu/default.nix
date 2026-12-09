@@ -111,7 +111,7 @@ let
     def kwin_application_menu(toolkit):
         global script_runs
         script_runs += 1
-        tag = f"RUNIC-APPMENU-{script_runs}"
+        tag = f"RAX-APPMENU-{script_runs}"
         machine.succeed(f"cat > /run/test/{tag}.js << 'EOF'\n"
                         f"const windows = workspace.windowList().filter(w => w.caption.indexOf('Runic Global Menu {toolkit}') >= 0);\n"
                         f"windows.forEach(w => {{ workspace.activeWindow = w; console.info('{tag} ' + w.hasApplicationMenu); }});\n"

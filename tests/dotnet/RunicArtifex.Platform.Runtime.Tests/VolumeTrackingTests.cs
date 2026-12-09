@@ -9,7 +9,7 @@ namespace RunicArtifex.Platform.Runtime.Tests;
 // volume's removal and the new one's addition, never a change of the old one.
 internal sealed class VolumeTrackingTests
 {
-    private static readonly DesktopVolume Image = new("disk18s1", "RUNIC APFS") { MountPaths = ["/Volumes/RUNIC APFS"], FileSystem = "apfs", DriveId = "disk18" };
+    private static readonly DesktopVolume Image = new("disk18s1", "RAX APFS") { MountPaths = ["/Volumes/RAX APFS"], FileSystem = "apfs", DriveId = "disk18" };
     private static readonly DesktopVolume Simulator = new("disk18s1", "iOS 26.4.1 Simulator") { FileSystem = "apfs", DriveId = "disk19", IsSystem = true };
 
     [Test, DisplayName("VOLUMES: an ID that passed to a volume of another identity is a removal and an addition")]
@@ -29,7 +29,7 @@ internal sealed class VolumeTrackingTests
         var unmounted = Image with { MountPaths = [], CanMount = true };
         var changes = Diff([new(Image, "7")], [new(unmounted, "7")]);
         Check(changes is [DesktopVolumeChange.Changed { Volume: var changed }] && changed == unmounted, $"Changed: {string.Join("; ", changes)}");
-        Check(Diff([new(Image, "7")], [new(Image with { MountPaths = ["/Volumes/RUNIC APFS"] }, "7")]).IsEmpty, "an equal listing reports nothing");
+        Check(Diff([new(Image, "7")], [new(Image with { MountPaths = ["/Volumes/RAX APFS"] }, "7")]).IsEmpty, "an equal listing reports nothing");
     }
 
     [Test, DisplayName("VOLUMES: without an identity on either side the ID decides, as on Windows")]

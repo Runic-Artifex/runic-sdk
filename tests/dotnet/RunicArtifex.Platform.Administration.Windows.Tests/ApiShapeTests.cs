@@ -375,7 +375,7 @@ internal sealed class ApiShapeTests
             Check(!WmiConnection.IsLocalMachine(remote), remote + " must be remote.");
         Check(WmiConnection.RemotePrincipal("rax-dc1.rax.test") == "host/rax-dc1.rax.test", "Unexpected remote principal.");
         Check(WmiConnection.RemotePrincipal("rax-dc1.rax.test.") == "host/rax-dc1.rax.test", "A trailing root dot must be dropped.");
-        Check(WmiConnection.RemotePrincipal("RUNIC-DC1") == "host/RUNIC-DC1", "A NetBIOS name must be kept.");
+        Check(WmiConnection.RemotePrincipal("RAX-DC1") == "host/RAX-DC1", "A NetBIOS name must be kept.");
         foreach (var address in new[] { "192.0.2.10", "2001:db8::1", "[2001:db8::1]" })
         {
             try { _ = WmiConnection.RemotePrincipal(address); throw new InvalidOperationException("An IP address has no Kerberos principal: " + address); }
