@@ -24,8 +24,8 @@ let
       src = fixtures + "/frontend-lock/${directory}";
       packageManager = "bun";
       hash = {
-        x86_64-linux = "sha256-hxkqA1xgueouH4HiU7e+giEBNxVB0iEekpE6cXHlLwc=";
-        aarch64-linux = "sha256-hxkqA1xgueouH4HiU7e+giEBNxVB0iEekpE6cXHlLwc=";
+        x86_64-linux = "sha256-I6IeWfrqIMi8FU/y/DvoLo5EEhiYTG1Co8drDRgLLCk=";
+        aarch64-linux = "sha256-I6IeWfrqIMi8FU/y/DvoLo5EEhiYTG1Co8drDRgLLCk=";
       };
     };
   current = bunFrontend "current";
