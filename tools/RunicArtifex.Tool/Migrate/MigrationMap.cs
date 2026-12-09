@@ -77,6 +77,13 @@ internal sealed partial class MigrationMap
     /// </summary>
     internal static readonly string[] CatalogIds = ["rax-views", "rax-command-line"];
 
+    /// <summary>
+    /// The files the Views generator writes and the hosts serve, which a page or a library package names by path
+    /// (<c>./generated/rax-clients.js</c>, a package's <c>exports</c>), by their new spelling without the extension.
+    /// </summary>
+    internal static readonly string[] GeneratedFileNames =
+        ["rax-clients", "rax-mocks", "rax-client-modules", "rax-views", "rax-desktop", "rax-cswebui", "rax-desktop-views", "rax-component-meta"];
+
     /// <summary>The template short names (D079.30), by their new spelling.</summary>
     internal static readonly string[] TemplateShortNames = ["rax-app", "rax-view"];
 
@@ -132,6 +139,9 @@ internal sealed partial class MigrationMap
 
     /// <summary>Custom element tags (<see cref="ElementTags"/>), old → new.</summary>
     internal FrozenDictionary<string, string> ElementNames { get; private init; } = null!;
+
+    /// <summary>Generated file names (<see cref="GeneratedFileNames"/>), old → new.</summary>
+    internal FrozenDictionary<string, string> GeneratedFiles { get; private init; } = null!;
 
     /// <summary>DOM events (<see cref="ElementEventNames"/>), old → new.</summary>
     internal FrozenDictionary<string, string> ElementEvents { get; private init; } = null!;
@@ -266,6 +276,7 @@ internal sealed partial class MigrationMap
             ScriptNames = ScriptExports.ToFrozenDictionary(Former, name => name, StringComparer.Ordinal),
             ElementNames = ElementTags.ToFrozenDictionary(Former, name => name, StringComparer.Ordinal),
             ElementEvents = ElementEventNames.ToFrozenDictionary(Former, name => name, StringComparer.Ordinal),
+            GeneratedFiles = GeneratedFileNames.ToFrozenDictionary(Former, name => name, StringComparer.Ordinal),
             Catalogs = CatalogIds.ToFrozenDictionary(Former, name => name, StringComparer.Ordinal),
             Templates = TemplateShortNames.ToFrozenDictionary(Former, name => name, StringComparer.Ordinal),
             VirtualModules = virtualModules,

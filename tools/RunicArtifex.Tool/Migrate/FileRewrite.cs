@@ -13,11 +13,17 @@ internal sealed class FileRewrite
     private List<int>? lineStarts;
     private string text;
 
-    internal FileRewrite(string path, string text)
+    private readonly int lineOffset;
+
+    /// <param name="path">The file's path relative to the migrated folder.</param>
+    /// <param name="text">The file's text, or a part of it.</param>
+    /// <param name="lineOffset">For a part of a file, the lines of the file before it.</param>
+    internal FileRewrite(string path, string text, int lineOffset = 0)
     {
         Path = path;
         Original = text;
         this.text = text;
+        this.lineOffset = lineOffset;
     }
 
     /// <summary>The file's path relative to the migrated folder, with forward slashes.</summary>
@@ -59,7 +65,7 @@ internal sealed class FileRewrite
             }
         }
         int found = lineStarts.BinarySearch(index);
-        return (found >= 0 ? found : ~found - 1) + 1;
+        return (found >= 0 ? found : ~found - 1) + 1 + lineOffset;
     }
 
     /// <summary>

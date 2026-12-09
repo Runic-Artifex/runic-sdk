@@ -260,10 +260,15 @@ internal sealed partial class MigrationRules
         file.Replace(CatalogValue(), map.Catalogs, "catalog");
         Paths(file);
         NpmVersions(file);
+        // The scripts block is rewritten on its own, so that a replacement in it moves nothing outside it.
         if (ScriptsBlock().Match(file.Text) is { Success: true } scripts)
         {
             Group body = scripts.Groups["body"];
-            file.ReportOnlyWhile(includeScripts ? null : ScriptReason, () => Script(file, body.Index, body.Index + body.Length));
+            var block = new FileRewrite(file.Path, body.Value, file.LineOf(body.Index) - 1) { ReportOnly = includeScripts ? null : ScriptReason };
+            Script(block);
+            file.Text = string.Concat(file.Text.AsSpan(0, body.Index), block.Text, file.Text.AsSpan(body.Index + body.Length));
+            file.Changes.AddRange(block.Changes);
+            foreach (MigrationReported item in block.Reported) file.Reported.Add(item);
         }
     }
 
@@ -416,6 +421,8 @@ internal sealed partial class MigrationRules
     private void Npm(FileRewrite file)
     {
         file.Replace(NpmToken(), map.NpmPackages, "npm");
+        // A generated file by its path (./generated/runic-clients.js, dist/generated/runic-mocks.d.ts).
+        file.Replace(GeneratedFileToken(), map.GeneratedFiles, "path");
         // A path to a package folder named after the package (file:../packages/web/vite-plugin-…).
         var local = map.NpmPackages.ToDictionary(pair => pair.Key[MigrationMap.NpmScope.Length..], pair => pair.Value[MigrationMap.NpmScope.Length..]);
         file.Replace(FolderToken(), local, "npm");
@@ -584,6 +591,9 @@ internal sealed partial class MigrationRules
 
     [GeneratedRegex(@"(?<![A-Za-z0-9_-])[a-z][a-z0-9]*(?:-[a-z0-9]+)+(?![A-Za-z0-9_-])")]
     private static partial Regex KebabToken();
+
+    [GeneratedRegex(@"(?<=[/\\""'`])[a-z][a-z0-9-]*(?=\.(?:d\.ts|[cm]?[jt]sx?|json)(?![A-Za-z0-9]))")]
+    private static partial Regex GeneratedFileToken();
 
     [GeneratedRegex(@"(?<![A-Za-z0-9_$-])(?<on>on)?(?<event>[a-z]+)(?![A-Za-z0-9_$-])")]
     private static partial Regex EventToken();

@@ -2,6 +2,10 @@
   "name": "@acme/shop",
   "private": true,
   "type": "module",
+  "exports": {
+    "./generated": { "types": "./dist/generated/rax-clients.d.ts", "default": "./dist/generated/rax-clients.js" },
+    "./generated/mocks": { "types": "./dist/generated/rax-mocks.d.ts", "default": "./dist/generated/rax-mocks.js" }
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",

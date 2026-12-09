@@ -149,7 +149,9 @@ internal static class MigrationEngine
                 reported.Add(new MigrationReported(from, 0, from, to, "not moved: the new path exists already; merge the two by hand"));
                 continue;
             }
-            bool viaGit = git is not null && tracked.Any(path => path.StartsWith(from + "/", StringComparison.Ordinal));
+            // Git lists the paths before any move; a folder inside a moved one is found by its path before the move.
+            string before = Original(from, directoryMoves);
+            bool viaGit = git is not null && tracked.Any(path => path.StartsWith(before + "/", StringComparison.Ordinal));
             moves.Add(new MigrationMove(from, to, viaGit));
         }
         foreach ((string from, string to) in fileMoves)
@@ -220,7 +222,8 @@ internal static class MigrationEngine
         if (kinds.Contains(MigrationFileKind.ToolManifest))
             steps.Add("Run dotnet tool restore: the tool manifest now lists " + MigrationMap.CoreTool + " (dotnet " + MigrationMap.CoreCommand + ").");
         if (kinds.Contains(MigrationFileKind.MSBuild) || kinds.Contains(MigrationFileKind.PackagesLock))
-            steps.Add("Run dotnet restore --force-evaluate, which writes the NuGet lock files again for the new package IDs, then build and test.");
+            steps.Add("Run dotnet restore --force-evaluate, which writes the NuGet lock files again for the new package IDs, then build and test. "
+                + "If restore reports NU1605 (a package downgrade), raise that direct reference to the version it names: this release's packages may need newer dependencies, such as Microsoft.Extensions.DependencyInjection, than your project pins.");
         if (kinds.Contains(MigrationFileKind.PackageJson))
             steps.Add("Run your package manager's install (npm install, pnpm install or bun install, not npm ci or a frozen lockfile) in each frontend whose package.json changed: its lock file (package-lock.json, pnpm-lock.yaml, bun.lock) still names the former npm packages and versions.");
         if (nothing) return steps;

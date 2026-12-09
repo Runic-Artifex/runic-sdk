@@ -1,16 +1,20 @@
 rax migrate: <project>
 Rewrote 9 files:
-  Frontend/package.json (10 changes)
-    12: @runic-artifex/views 0.24.0 -> @runic-artifex/views 0.25.0
-    13: @runic-artifex/react 0.24.0 -> @runic-artifex/react 0.25.0
-    14: @runic-artifex/views-translations 0.24.0 -> @runic-artifex/views-translations 0.25.0
-    18: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
-    18: @runic-artifex/vite-plugin-rax 0.24.0 -> @runic-artifex/vite-plugin-rax 0.25.0
-    19: @runic-artifex/vite-plugin-runic-translations -> @runic-artifex/vite-plugin-rax-translations
-    19: @runic-artifex/vite-plugin-rax-translations 0.16.0 -> @runic-artifex/vite-plugin-rax-translations 0.17.0
-    22: "runicTranslations" -> "raxTranslations"
-    22: runic-views -> rax-views
-    22: runic.json -> rax.json
+  Frontend/package.json (14 changes)
+    6: runic-clients -> rax-clients
+    6: runic-clients -> rax-clients
+    7: runic-mocks -> rax-mocks
+    7: runic-mocks -> rax-mocks
+    16: @runic-artifex/views 0.24.0 -> @runic-artifex/views 0.25.0
+    17: @runic-artifex/react 0.24.0 -> @runic-artifex/react 0.25.0
+    18: @runic-artifex/views-translations 0.24.0 -> @runic-artifex/views-translations 0.25.0
+    22: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
+    22: @runic-artifex/vite-plugin-rax 0.24.0 -> @runic-artifex/vite-plugin-rax 0.25.0
+    23: @runic-artifex/vite-plugin-runic-translations -> @runic-artifex/vite-plugin-rax-translations
+    23: @runic-artifex/vite-plugin-rax-translations 0.16.0 -> @runic-artifex/vite-plugin-rax-translations 0.17.0
+    26: "runicTranslations" -> "raxTranslations"
+    26: runic-views -> rax-views
+    26: runic.json -> rax.json
   Frontend/proxy.conf.mjs (3 changes)
     1: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
     1: runicDevSessionProxy -> raxDevSessionProxy
@@ -30,18 +34,19 @@ Rewrote 9 files:
     2: runic-hosted-region -> rax-hosted-region
     2: runic-hosted-region -> rax-hosted-region
     3: runicText -> raxText
-  Frontend/src/main.ts (11 changes)
+  Frontend/src/main.ts (12 changes)
     1: .runic -> .rax
     2: createRunicInstance -> createRaxInstance
     2: RunicInstance -> RaxInstance
     4: virtual:runic-translations -> virtual:rax-translations
     5: runic-translations -> rax-translations
-    7: RunicInstance -> RaxInstance
-    7: createRunicInstance -> createRaxInstance
+    6: runic-clients -> rax-clients
+    8: RunicInstance -> RaxInstance
     8: createRunicInstance -> createRaxInstance
-    9: __runicBridge -> __raxBridge
-    9: __runicBridge -> __raxBridge
-    10: X-Runic-Upload-Token -> X-Rax-Upload-Token
+    9: createRunicInstance -> createRaxInstance
+    10: __runicBridge -> __raxBridge
+    10: __runicBridge -> __raxBridge
+    11: X-Runic-Upload-Token -> X-Rax-Upload-Token
   Frontend/tsconfig.json (1 change)
     3: .runic -> .rax
   Frontend/vite.alias.config.ts (4 changes)
@@ -62,14 +67,14 @@ Rewrote 9 files:
     7: runic -> rax
 Reported but not changed (5):
   a script or launch setting: run rax migrate --include-scripts to rewrite it:
-    Frontend/package.json:8: dotnet runic -> dotnet rax
-    Frontend/package.json:9: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
+    Frontend/package.json:12: dotnet runic -> dotnet rax
+    Frontend/package.json:13: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
   an environment variable in code: rename it by hand where it is a Runic Artifex variable:
-    Frontend/src/main.ts:12: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
+    Frontend/src/main.ts:13: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
   a name with the old prefix that the rename's map does not list: rename it by hand if it is a Runic Artifex name:
-    Frontend/src/main.ts:13: isRunicType
+    Frontend/src/main.ts:14: isRunicType
   a name with the old prefix split in a pattern or an expression, which migrate cannot rename by its parts: rename it by hand:
-    Frontend/src/main.ts:13: Runic
+    Frontend/src/main.ts:14: Runic
 Next, by hand:
   - Run rax migrate --include-scripts to rewrite the scripts and launch settings it reported, or change them by hand.
   - Run your package manager's install (npm install, pnpm install or bun install, not npm ci or a frozen lockfile) in each frontend whose package.json changed: its lock file (package-lock.json, pnpm-lock.yaml, bun.lock) still names the former npm packages and versions.
