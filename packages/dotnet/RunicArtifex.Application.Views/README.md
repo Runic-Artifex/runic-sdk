@@ -1656,11 +1656,11 @@ in `PackageReference` and `Directory.Packages.props`; namespaces are unchanged.
 | `RunicBridgeModelAssembly` | `RaxApplicationFrontendModelAssembly` |
 | `RunicBridgeReactiveUiFlavor` | removed; the ReactiveUI flavor is inferred (see `RunicApplicationFrontendReactiveUiFlavor` below) |
 | `RunicBridgeDocumentation` | `RaxApplicationFrontendDocumentationEnabled` |
-| `RaxBridgeBootstrap` (set in the bootstrap pass) | `RaxApplicationFrontendBootstrap`; the bootstrap pass no longer sets the old name |
+| `RunicBridgeBootstrap` (set in the bootstrap pass) | `RaxApplicationFrontendBootstrap`; the bootstrap pass no longer sets the old name <!-- rax-rename: keep --> |
 | `RunicViewsWindowProject` | `RaxApplicationFrontendWindowProject` |
 | `RunicBridgeFrontendInput` items | `RaxApplicationFrontendInput` items |
-| `RunicApplicationId` (`rax-app` template, 0.8 and earlier) | `ApplicationId`, which `RunicArtifex.Platform.MacOS` and `RunicArtifex.Platform.Linux.Polkit` read too |
-| `RunicApplicationName` (`rax-app` template, 0.8 and earlier) | `ApplicationTitle` |
+| `RunicApplicationId` (`runic-app` template, 0.8 and earlier) | `ApplicationId`, which `RunicArtifex.Platform.MacOS` and `RunicArtifex.Platform.Linux.Polkit` read too <!-- rax-rename: keep --> |
+| `RunicApplicationName` (`runic-app` template, 0.8 and earlier) | `ApplicationTitle` <!-- rax-rename: keep --> |
 | `RaxViewOutlet` (`@runic-artifex/angular`) | `ViewOutlet`, as in React, Vue and Svelte; the element stays `<rax-view-outlet>` |
 
 Runic Desktop's window lifecycle is asynchronous too: see the
@@ -2898,7 +2898,7 @@ Views client, which the host package copies into `www/` under that name:
 `RunicArtifex.Application.Views.Desktop` (and so `RunicArtifex.Application.Views.Wpf`) copies
 its Desktop client, `RunicArtifex.Application.Views.CsWebUi` its CS-WebUI client.
 Since 0.23 neither is copied under a host-named file name any more
-(`rax-desktop-views.js`, `rax-cswebui.js`, deprecated in 0.22): a page that
+(`runic-desktop-views.js`, `runic-cswebui.js`, deprecated in 0.22): a page that <!-- rax-rename: keep -->
 still loads one of those gets a 404 and no Bridge, and the build reports warning
 `RAXBRIDGE019`. Load `rax-views.js` instead. Neither `index.html` nor the Vite
 configuration names a host, so the same `dist/` runs on every host, and

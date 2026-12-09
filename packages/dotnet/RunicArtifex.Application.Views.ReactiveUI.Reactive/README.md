@@ -5,7 +5,7 @@ ReactiveUI 28's System.Reactive-compatible distribution. It provides the same
 Runic View and Window mount lifecycle, typed view location and routing
 projection as `RunicArtifex.Application.Views.ReactiveUI` (Views derive from
 `ReactiveRaxView<T>`; Windows from `RaxWindow<T>`, since
-`ReactiveRaxWindow<T>` was removed in 0.7.0-preview.7), while using types from
+`ReactiveRunicWindow<T>` was removed in 0.7.0-preview.7), while using types from <!-- rax-rename: keep -->
 `ReactiveUI.Reactive`, `ReactiveUI.Binding.Reactive`, `System.Reactive.Unit`,
 and `System.Reactive.Concurrency.IScheduler`.
 

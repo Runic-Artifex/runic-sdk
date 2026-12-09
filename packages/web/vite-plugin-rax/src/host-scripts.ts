@@ -5,8 +5,8 @@
 const hostScriptNames = new Set([
   "webui.js",
   "rax-desktop.js",
-  "rax-cswebui.js",
-  "rax-desktop-views.js",
+  "runic-cswebui.js",  // rax-rename: keep (the host-named copies removed in 0.23)
+  "runic-desktop-views.js",  // rax-rename: keep
   "rax-views.js",
 ]);
 

@@ -14,7 +14,7 @@ CommunityToolkit dependency. It provides:
   so an override does not call `base` (see
   [View lifetime hooks](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#view-lifetime-hooks)). Windows derive from `RaxWindow<T>` in
   `RunicArtifex.Application.Views` with ReactiveUI ViewModels too: the
-  `ReactiveRaxWindow<T>` base was removed in 0.7.0-preview.7, so the same Window
+  `ReactiveRunicWindow<T>` base was removed in 0.7.0-preview.7, so the same Window <!-- rax-rename: keep -->
   class opens on every host with either MVVM library;
 - `ReactiveRaxViewLocator`, adapting explicit ReactiveUI view mappings and
   contracts;

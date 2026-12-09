@@ -432,13 +432,13 @@ An error from the `RunicArtifex.Application.Views` build targets. The project, o
 its imports (such as `Directory.Build.props`) or the command line sets a build
 property or item by a former name, which no longer applies:
 
-- the `RaxBridge*` and `RunicViewsWindowProject` names of 0.7.0-preview.6 and
+- the `RunicBridge*` and `RunicViewsWindowProject` names of 0.7.0-preview.6 and <!-- rax-rename: keep -->
   earlier; since 0.7.0-preview.7 every property of these targets starts with
   `RaxApplicationFrontend`. The
   [renamed-names table](../packages/dotnet/RunicArtifex.Application.Views/README.md#moved-and-renamed-since-070-preview6)
   lists every rename.
 - `RunicApplicationId` without `ApplicationId`, and `RunicApplicationName`
-  without `ApplicationTitle`, which the `rax-app` template of 0.8 and earlier
+  without `ApplicationTitle`, which the `runic-app` template of 0.8 and earlier <!-- rax-rename: keep -->
   declared. The application's identity is MSBuild's `ApplicationId` and
   `ApplicationTitle`, which the template sets since 0.9 and which
   `RunicArtifex.Platform.MacOS` and `RunicArtifex.Platform.Linux.Polkit` read.

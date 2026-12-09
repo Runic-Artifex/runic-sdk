@@ -583,7 +583,7 @@ takes the same entries separated by commas or spaces and adds to the option.
 An invalid entry stops the dev server with its name, and a non-empty list is
 logged at start. `RAX_DEV_ALLOW` is one setting for both plugins: Runic
 Translations' in-page editing API reads it too (its `inPageEditing: { allow }`
-adds to it; Translations 0.13 removed the former `RAX_TRANSLATIONS_EDIT_ALLOW`), so
+adds to it; Translations 0.13 removed the former `RUNIC_TRANSLATIONS_EDIT_ALLOW`), so <!-- rax-rename: keep -->
 the same variable lets that machine read the source map and handler analysis
 and edit translations.
 
@@ -834,7 +834,7 @@ The `rax-app` template's SvelteKit and Angular frontends are set up this way.
 
 The native host serves `webui.js` and its client script (`rax-desktop.js` or
 `rax-views.js`) from the root of the web content, outside the Vite build. The
-plugin also recognizes `rax-cswebui.js` and `rax-desktop-views.js`, the
+plugin also recognizes `runic-cswebui.js` and `runic-desktop-views.js`, the <!-- rax-rename: keep -->
 host-named copies that Runic 0.23 no longer copies to the web root; a page that
 still loads one of them gets no Bridge, so load `rax-views.js`. The plugin leaves those classic script tags
 unbundled, so `vite build` prints no "can't be bundled without

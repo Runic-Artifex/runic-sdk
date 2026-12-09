@@ -8,8 +8,8 @@ speaks it except through the host's own script. It is written down because the n
 stay alike, and because the development tooling (the Vite plugin, `rax dev --browser`) names its bootstrap route. Its
 security rules are [page services](page-services.md#on-the-surfaces-websocket); this note adds the encoding.
 
-**Routes in the 0.25 rename.** The routes below are spelled `/_rax/…`. The 0.25 rename moves them to `/_rax/…`
-(`/_rax/bridge`, `/_rax/bridge.js`), with no alias, together with the other `/_rax/` routes.
+**Routes in the 0.25 rename.** Through 0.24 the routes below were spelled `/_runic/…`. The 0.25 rename moved them to <!-- rax-rename: keep -->
+`/_rax/…` (`/_rax/bridge`, `/_rax/bridge.js`), with no alias, together with the other `/_runic/` routes. <!-- rax-rename: keep -->
 
 ## The socket
 

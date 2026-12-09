@@ -543,8 +543,8 @@ internal sealed partial class ToolTests
         True(ViteBuildInputs.ParseRaxPlugin("RAX_VITE_INPUTS={\"root\":\"/app\",\"inputs\":[],\"rax\":false}") == false, "A configuration without rax() is reported.");
         True(ViteBuildInputs.ParseRaxPlugin("RAX_VITE_INPUTS={\"root\":\"/app\",\"inputs\":[]}") is null, "An older probe says nothing.");
         Contains(ViteBuildInputs.CreateProbe(""), "plugin?.name === \"rax\"");
-        // raxDevSession() ("rax:dev-session") was removed in 0.15; a configuration that still imports it fails to load.
-        DoesNotContain(ViteBuildInputs.CreateProbe(""), "rax:dev-session");
+        // `runicDevSession()` ("runic:dev-session") was removed in 0.15; a configuration that still imports it fails to load.  // rax-rename: keep
+        DoesNotContain(ViteBuildInputs.CreateProbe(""), "runic:dev-session");  // rax-rename: keep
 
         True(ViteDevelopmentServer.ConfirmsSession(configuration with { UsesRaxVitePlugin = true }), "The resolved configuration decides.");
         False(ViteDevelopmentServer.ConfirmsSession(configuration with { UsesRaxVitePlugin = false }), "Without rax() nothing can confirm.");

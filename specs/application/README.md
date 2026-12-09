@@ -267,14 +267,14 @@ and a producer on either side of the rename agree on these names:
 
 The lease value joined the window in 0.25: a 0.24 host accepts only `"runic"`, so pages keep sending `"runic"` through 1.0.x. <!-- rax-rename: keep -->
 
-- **Sending.** An implementation sends one spelling: today's through 0.24, the renamed one from 0.25 on. An
+- **Sending.** An implementation sends one spelling: the former one through 0.24, the renamed one from 0.25 on. An
   implementation first released after the rename, such as one in another language, sends the renamed one.
 - **Receiving.** Through 1.0.x an implementation accepts both spellings and treats them as one name. A producer serves
   a reserved route under both names, with the same handler and state, and answers and pushes under the name the
   connection used: a watch of `rax.menu-bar` is pushed with `"route":"rax.menu-bar"`.
-- **Ends.** The window ends with 2.0, together with the old-name build guards of D079.11. From then on, today's
-  spellings are ordinary names: a producer named `RunicArtifex.Application.Views` is another producer, and a route that starts
-  with `rax.` is not a route.
+- **Ends.** The window ends with 2.0, together with the old-name build guards of D079.11. From then on, the former
+  spellings are ordinary names: a producer named `Runic.Application.Views` is another producer, and a route that starts <!-- rax-rename: keep -->
+  with `runic.` is not a route. <!-- rax-rename: keep -->
 - The window does not change any other rule: a client refuses a producer of another protocol version
   ([client rules](#handshake)) whatever its names. The page globals (`__raxBridge`, the
   [shared keys](#shared-globals) `rax.views.*`) are not matched between a client and a producer and are not part of

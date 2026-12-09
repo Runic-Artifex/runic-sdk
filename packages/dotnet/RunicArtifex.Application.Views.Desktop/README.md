@@ -610,7 +610,7 @@ CS-WebUI, whose package copies its own client as `rax-views.js`. A project
 that references both hosts sets `RaxApplicationHost` (`desktop` or
 `cswebui`); see
 [the host of a page](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#the-host-of-a-page).
-Since 0.23 the build no longer copies the client as `rax-desktop-views.js`
+Since 0.23 the build no longer copies the client as `runic-desktop-views.js` <!-- rax-rename: keep -->
 (deprecated in 0.22): a page that loads that name gets a 404 and no Bridge, and
 the build reports warning `RAXBRIDGE019`. `rax({ desktop: true })`
 is not needed for a Views page. The adapter uses the same host-neutral client
