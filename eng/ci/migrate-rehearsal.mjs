@@ -7,7 +7,9 @@
 //     runic-view; and a Vue, Bun and CommunityToolkit one with a library), each committed to a Git repository of its
 //     own, migrated by the packed RunicArtifex.Tool with --include-scripts, migrated again (nothing to do), then
 //     restored, built and tested against the packed candidates (artifacts/packages): NuGet from the candidate feed
-//     beside nuget.org, npm from tests/templates/template-npm-registry.mjs. The package-consumers job runs it.
+//     beside nuget.org, npm from tests/templates/template-npm-registry.mjs. The package-consumers job runs it. The
+//     template package is unlisted (R6), so it installs from its file in nuget.org's flat container, checked against
+//     nuget.org's SHA-512.
 //   bun eng/ci/migrate-rehearsal.mjs examples
 //     0.24.0's examples/ (the v0.24.0 tag), migrated by this checkout's tool, replace this checkout's examples/; then the
 //     example suites that 0.24.0's views job ran build and pass against this checkout's packages, which the examples
@@ -16,6 +18,7 @@
 // Both fail when migrate fails, exits other than 0 or 2, has something to do on its second run, or leaves a former
 // package ID in a project file.
 import { execFileSync, spawn, spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -24,6 +27,9 @@ import { root, workspace } from "../run.mjs";
 const PREVIOUS = "0.24.0";
 // The template package of the release before the rename, from nuget.org.
 const PREVIOUS_TEMPLATES = "Runic.Application.Templates"; // rax-rename: keep
+// nuget.org's flat container and SemVer 2.0.0 registration (PackageBaseAddress/3.0.0 and RegistrationsBaseUrl/3.6.0).
+const FLAT = "https://api.nuget.org/v3-flatcontainer";
+const REGISTRATION = "https://api.nuget.org/v3/registration5-gz-semver2";
 // The suites 0.24.0's views job ran ("Run the Notes, multi-window, document tabs, hosted counter and hosted check
 // example unit tests"), at their 0.24.0 paths.
 export const exampleSuites = ["examples/notes-view-first/Tests", "examples/multi-window/Tests", "examples/document-tabs/Tests",
@@ -105,6 +111,43 @@ function install(frontend, env) {
   step(`install ${frontend}`, command, args, { cwd: frontend, env });
 }
 
+// The previous release's template package, downloaded into `directory`. The rename's step R6 unlisted every version of
+// the former IDs (D079.34), and `dotnet new install <id>::<version>` finds a version through nuget.org's search, which
+// leaves unlisted versions out. The flat container still serves the file; the registration's catalog entry holds
+// nuget.org's SHA-512 of it, which the download must match.
+// It retries a dropped request, a 429 and a 5xx a few times itself: importing eng/release/registry.mjs's fetchRegistry
+// would make the release tooling an input of the views job, which runs this script's `examples` (eng/ci/plan.mjs).
+export async function previousTemplates(directory, { fetchImpl = fetch, sleep = Bun.sleep, attempts = 5 } = {}) {
+  const id = PREVIOUS_TEMPLATES.toLowerCase();
+  const read = async url => {
+    for (let attempt = 1; ; attempt++) {
+      let response;
+      try { response = await fetchImpl(url, { signal: AbortSignal.timeout(30000) }); }
+      catch (error) { if (attempt >= attempts) throw error; }
+      if (response && (response.ok || (response.status !== 429 && response.status < 500) || attempt >= attempts)) {
+        if (!response.ok) throw new Error(`GET ${url}: HTTP ${response.status}`);
+        return response;
+      }
+      await sleep(Math.min(15000, 1000 * 2 ** attempt));
+    }
+  };
+  const leaf = await (await read(`${REGISTRATION}/${id}/${PREVIOUS}.json`)).json();
+  const catalog = typeof leaf.catalogEntry === "string" ? leaf.catalogEntry : leaf.catalogEntry?.["@id"];
+  if (!catalog) throw new Error(`nuget.org's registration of ${PREVIOUS_TEMPLATES} ${PREVIOUS} names no catalog entry.`);
+  const entry = await (await read(catalog)).json();
+  if (entry.packageHashAlgorithm !== "SHA512" || !entry.packageHash)
+    throw new Error(`${catalog} has no SHA512 packageHash (packageHashAlgorithm ${entry.packageHashAlgorithm}).`);
+  const url = `${FLAT}/${id}/${PREVIOUS}/${id}.${PREVIOUS}.nupkg`;
+  const bytes = Buffer.from(await (await read(url)).arrayBuffer());
+  const hash = createHash("sha512").update(bytes).digest("base64");
+  if (hash !== entry.packageHash)
+    throw new Error(`${url} has SHA-512 ${hash}, not nuget.org's packageHash ${entry.packageHash} (${catalog}).`);
+  const file = join(directory, `${id}.${PREVIOUS}.nupkg`);
+  writeFileSync(file, bytes);
+  console.log(`\n[rehearsal] ${PREVIOUS_TEMPLATES} ${PREVIOUS}: ${url} (${bytes.length} bytes) matches nuget.org's SHA-512 ${hash}`);
+  return file;
+}
+
 async function templates(packageDirectory) {
   const version = workspace.version;
   const nuget = resolve(packageDirectory, "nuget");
@@ -137,7 +180,7 @@ async function templates(packageDirectory) {
       "--tool-path", tools, "--configfile", join(work, "NuGet.config")], { cwd: work, env });
     const rax = [join(tools, process.platform === "win32" ? "rax.exe" : "rax")];
     const hive = join(work, "hive");
-    step(`install the ${PREVIOUS} templates`, "dotnet", ["new", "install", `${PREVIOUS_TEMPLATES}::${PREVIOUS}`, "--debug:custom-hive", hive],
+    step(`install the ${PREVIOUS} templates`, "dotnet", ["new", "install", await previousTemplates(work), "--debug:custom-hive", hive],
       { cwd: work, env });
 
     const ready = join(work, "registry.url");
