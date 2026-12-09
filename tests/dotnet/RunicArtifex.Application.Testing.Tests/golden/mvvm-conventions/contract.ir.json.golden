@@ -849,7 +849,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -876,7 +876,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "A documented item.",
@@ -899,7 +899,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "How the documented item is shown.",
@@ -925,7 +925,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "This public shape is intentionally inspected by BridgeCodegen. It proves an interaction is not merely usable through the hand-authored adapter API.",
@@ -953,7 +953,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -980,7 +980,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1013,7 +1013,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
