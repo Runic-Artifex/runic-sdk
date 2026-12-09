@@ -32,7 +32,7 @@ internal static class AssetPackCommand
     internal const string SourceMapWarningCode = "RAXAS1005";
 
     // Fault messages stay free of paths and exception text, so the JSON response
-    // keeps the RAS code; RunicArtifex.CommandLine replaces a fault whose message looks
+    // keeps the RAXAS code; RunicArtifex.CommandLine replaces a fault whose message looks
     // technical. Paths and exception messages go into details, which JSON output
     // redacts individually, and the human output below puts them back.
     private const string SourceDirectoryDetail = "sourceDirectory";

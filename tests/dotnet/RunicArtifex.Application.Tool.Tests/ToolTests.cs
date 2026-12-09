@@ -2100,7 +2100,7 @@ internal sealed partial class ToolTests
     }
 
     // dotnet rax assets pack compiles the packer's command source: the same archive as the library's trusted writer,
-    // the same RAS codes and exit codes, the rax.assets.pack-result/1 payload, the default exclusions and RAXAS1005.
+    // the same RAXAS codes and exit codes, the rax.assets.pack-result/1 payload, the default exclusions and RAXAS1005.
     [Test, DisplayName("assets pack is the packer's command")]
     public async Task AssetsPackIsThePackerCommand()
     {
