@@ -64,10 +64,10 @@
          minor needs a RunicArtifex.Translations outside the stamped range, which NuGet reports (NU1608). eng/workspace.test.mjs checks that the three
          versions and .config/dotnet-tools.json agree. Tests also use RunicArtifex.Translations for TranslationReference members,
          results and validation texts. -->
-    <PackageVersion Include="RunicArtifex.Translations" Version="0.16.0" />
-    <PackageVersion Include="RunicArtifex.Translations.Hosting" Version="0.16.0" />
+    <PackageVersion Include="RunicArtifex.Translations" Version="0.17.0" />
+    <PackageVersion Include="RunicArtifex.Translations.Hosting" Version="0.17.0" />
     <!-- A development dependency: it compiles the catalog and packs its sources; packing removes it from dependencies. -->
-    <PackageVersion Include="RunicArtifex.Translations.Build" Version="0.16.0" />
+    <PackageVersion Include="RunicArtifex.Translations.Build" Version="0.17.0" />
     <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.2.0" />
     <PackageVersion Include="Splat" Version="22.1.1" />
     <!-- Used only by compiler contract tests to validate emitted instances against draft 2020-12 schemas. -->
@@ -94,8 +94,8 @@
     <PackageVersion Include="RunicArtifex.Assets.AspNetCore" Version="$(RaxSdkVersion)" />
     <PackageVersion Include="RunicArtifex.Assets.Desktop" Version="$(RaxSdkVersion)" />
     <!-- Command Line is released independently from this SDK. -->
-    <PackageVersion Include="RunicArtifex.CommandLine" Version="0.15.0" />
-    <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="0.15.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine" Version="0.16.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="0.16.0" />
     <PackageVersion Include="RunicArtifex.Desktop.Gtk4" Version="$(RaxSdkVersion)" />
     <PackageVersion Include="RunicArtifex.Platform.Linux.Gtk4" Version="$(RaxSdkVersion)" />
     <PackageVersion Include="RunicArtifex.Platform.Linux.Portal" Version="$(RaxSdkVersion)" />

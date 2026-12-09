@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@runic-artifex/vite-plugin-rax": "__RAX_NPM_VERSION__",
-    "@runic-artifex/vite-plugin-rax-translations": "0.16.0",
+    "@runic-artifex/vite-plugin-rax-translations": "0.17.0",
     "@vitejs/devtools": "0.7.6",
     "@vitejs/plugin-vue": "6.1.1",
     "happy-dom": "21.0.4",
