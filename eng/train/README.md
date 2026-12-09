@@ -121,8 +121,8 @@ releases of that train, which are not on nuget.org yet (COMPATIBILITY.md 3.4). `
 - **Locally:** `GH_TOKEN=$(gh auth token) bun eng/ci/train-feed.mjs prepare`, then
   `export RAX_TRAIN_FEED=$PWD/artifacts/train-feed/nuget` and `dotnet tool restore --add-source "$RAX_TRAIN_FEED"`
   once. Candidates enter `.cache/nuget` under their release versions; delete those folders
-  (`.cache/nuget/rax.commandline*/<version>`, `rax.translations*/<version>`, `RunicArtifex.Translations.Tool/<version>`)
-  after the publication, and the tool resolver cache entry (`~/.dotnet/toolResolverCache/1/RunicArtifex.Translations.Tool`)
+  (`.cache/nuget/runicartifex.commandline*/<version>`, `runicartifex.translations*/<version>`)
+  after the publication, and the tool resolver cache entry (`~/.dotnet/toolResolverCache/1/runicartifex.translations.tool`)
   that points at them.
 - The committed lock files name the train versions and hash the candidates (`bun run lock:nuget` with
   `RAX_TRAIN_FEED` set), so their diff shows the new graph. `nix/tests/completions.nix`' fixture

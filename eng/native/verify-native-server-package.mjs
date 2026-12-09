@@ -122,7 +122,7 @@ try {
     const native = join(directory, "aot");
     run("dotnet", ["publish", project, "-c", "Release", "-r", rid, "-p:PublishAot=true", "-o", native, ...properties], consumer, env);
     const aotAssets = JSON.parse(readFileSync(join(consumer, "obj/project.assets.json"), "utf8"));
-    assert.ok(Object.keys(aotAssets.libraries).some(name => name.toLowerCase() === `rax.desktop.nativeserver.static.${rid}/${version}`),
+    assert.ok(Object.keys(aotAssets.libraries).some(name => name.toLowerCase() === `runicartifex.desktop.nativeserver.static.${rid}/${version}`),
       `the NativeAOT restore did not bring RunicArtifex.Desktop.NativeServer.Static.${rid} (runtime.json)`);
     const aotFiles = files(native).filter(file => !/\.(pdb|dbg|dSYM)$/.test(file) && !file.includes(".dSYM"));
     assert.ok(!aotFiles.some(file => /(lib)?rax_server\.(so|dylib|dll|a|lib)$/.test(file)),
