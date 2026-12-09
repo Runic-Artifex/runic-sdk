@@ -22,12 +22,12 @@ test("every Experimental attribute sets a documentation UrlFormat", () => {
 test("docs/experimental.md has an entry for every experimental diagnostic ID, or says there is none", () => {
   // A constant counts only where an [Experimental] attribute names it; other diagnostic IDs (for example a runtime
   // error's RaxBridgeContractException.DiagnosticId) are not experimental.
-  const constants = sources.flatMap(([, text]) => [...text.matchAll(/const string (\w*Id) = "(RUNIC[A-Z]+\d{3})"/g)]
+  const constants = sources.flatMap(([, text]) => [...text.matchAll(/const string (\w*Id) = "(RAX[A-Z]+\d{3})"/g)]
     .map(([, name, id]) => ({ name, id })));
   const ids = new Set([
     ...constants.filter(({ name }) => sources.some(([, text]) => new RegExp(`Experimental\\((?:[\\w.]+\\.)?${name}\\b`).test(text)))
       .map(({ id }) => id),
-    ...sources.flatMap(([, text]) => [...text.matchAll(/Experimental\("(RUNIC[A-Z]+\d{3})"/g)].map(match => match[1])),
+    ...sources.flatMap(([, text]) => [...text.matchAll(/Experimental\("(RAX[A-Z]+\d{3})"/g)].map(match => match[1])),
   ]);
   // RAXASSETS001 graduated in 0.10.0 (D029.3); RAXDESK103 (hosted application windows) is experimental through 1.0
   // (D055.8); RAXDESK104 (the side panel) and RAXDESK105 (the close drain) graduated in 0.22.0 (D068.8). A new
