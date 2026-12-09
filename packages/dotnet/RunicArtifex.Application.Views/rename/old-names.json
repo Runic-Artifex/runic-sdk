@@ -19,24 +19,747 @@
       "packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Sdk.RenamedNames.targets"
     ]
   },
-  "packages": [],
+  "packages": [
+    {
+      "old": "Runic.Application.Testing",
+      "new": "RunicArtifex.Application.Testing"
+    },
+    {
+      "old": "Runic.Application.Views.CsWebUi",
+      "new": "RunicArtifex.Application.Views.CsWebUi"
+    },
+    {
+      "old": "Runic.Application.Views.Desktop",
+      "new": "RunicArtifex.Application.Views.Desktop"
+    },
+    {
+      "old": "Runic.Application.Views.ReactiveUI.Reactive",
+      "new": "RunicArtifex.Application.Views.ReactiveUI.Reactive"
+    },
+    {
+      "old": "Runic.Application.Views.ReactiveUI",
+      "new": "RunicArtifex.Application.Views.ReactiveUI"
+    },
+    {
+      "old": "Runic.Application.Views.Translations",
+      "new": "RunicArtifex.Application.Views.Translations"
+    },
+    {
+      "old": "Runic.Application.Views.Wpf",
+      "new": "RunicArtifex.Application.Views.Wpf"
+    },
+    {
+      "old": "Runic.Application.Views",
+      "new": "RunicArtifex.Application.Views"
+    },
+    {
+      "old": "Runic.Assets.AspNetCore",
+      "new": "RunicArtifex.Assets.AspNetCore"
+    },
+    {
+      "old": "Runic.Assets.Desktop",
+      "new": "RunicArtifex.Assets.Desktop"
+    },
+    {
+      "old": "Runic.Assets",
+      "new": "RunicArtifex.Assets"
+    },
+    {
+      "old": "Runic.Desktop.Gtk4",
+      "new": "RunicArtifex.Desktop.Gtk4"
+    },
+    {
+      "old": "Runic.Desktop.Kestrel",
+      "new": "RunicArtifex.Desktop.Kestrel"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer.Static.linux-arm64",
+      "new": "RunicArtifex.Desktop.NativeServer.Static.linux-arm64"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer.Static.linux-musl-arm64",
+      "new": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-arm64"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer.Static.linux-musl-x64",
+      "new": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-x64"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer.Static.linux-x64",
+      "new": "RunicArtifex.Desktop.NativeServer.Static.linux-x64"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer.Static.osx-arm64",
+      "new": "RunicArtifex.Desktop.NativeServer.Static.osx-arm64"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer.Static.win-arm64",
+      "new": "RunicArtifex.Desktop.NativeServer.Static.win-arm64"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer.Static.win-x64",
+      "new": "RunicArtifex.Desktop.NativeServer.Static.win-x64"
+    },
+    {
+      "old": "Runic.Desktop.NativeServer",
+      "new": "RunicArtifex.Desktop.NativeServer"
+    },
+    {
+      "old": "Runic.Desktop",
+      "new": "RunicArtifex.Desktop"
+    },
+    {
+      "old": "Runic.Navigation.ReactiveUI.Reactive",
+      "new": "RunicArtifex.Navigation.ReactiveUI.Reactive"
+    },
+    {
+      "old": "Runic.Navigation.ReactiveUI",
+      "new": "RunicArtifex.Navigation.ReactiveUI"
+    },
+    {
+      "old": "Runic.Navigation.Wpf",
+      "new": "RunicArtifex.Navigation.Wpf"
+    },
+    {
+      "old": "Runic.Navigation",
+      "new": "RunicArtifex.Navigation"
+    },
+    {
+      "old": "Runic.Platform.Administration.Windows",
+      "new": "RunicArtifex.Platform.Administration.Windows"
+    },
+    {
+      "old": "Runic.Platform.Linux.DBus",
+      "new": "RunicArtifex.Platform.Linux.DBus"
+    },
+    {
+      "old": "Runic.Platform.Linux.Gtk4",
+      "new": "RunicArtifex.Platform.Linux.Gtk4"
+    },
+    {
+      "old": "Runic.Platform.Linux.Polkit",
+      "new": "RunicArtifex.Platform.Linux.Polkit"
+    },
+    {
+      "old": "Runic.Platform.Linux.Portal",
+      "new": "RunicArtifex.Platform.Linux.Portal"
+    },
+    {
+      "old": "Runic.Platform.Linux",
+      "new": "RunicArtifex.Platform.Linux"
+    },
+    {
+      "old": "Runic.Platform.MacOS",
+      "new": "RunicArtifex.Platform.MacOS"
+    },
+    {
+      "old": "Runic.Platform.Runtime",
+      "new": "RunicArtifex.Platform.Runtime"
+    },
+    {
+      "old": "Runic.Platform.Windows.Elevation",
+      "new": "RunicArtifex.Platform.Windows.Elevation"
+    },
+    {
+      "old": "Runic.Platform.Windows",
+      "new": "RunicArtifex.Platform.Windows"
+    },
+    {
+      "old": "Runic.Platform",
+      "new": "RunicArtifex.Platform"
+    },
+    {
+      "old": "Runic.Spelling",
+      "new": "RunicArtifex.Spelling"
+    },
+    {
+      "old": "Runic.Application.Templates",
+      "new": "RunicArtifex.Application.Templates"
+    },
+    {
+      "old": "Runic.Create",
+      "new": "RunicArtifex.Create"
+    },
+    {
+      "old": "dotnet-runic",
+      "new": "RunicArtifex.Tool"
+    }
+  ],
   "msbuild": [
-    { "old": "RunicBridgeFrontendDir", "new": "RaxApplicationFrontendDirectory", "kind": "property", "note": "The Bridge build properties and RunicViewsWindowProject of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RaxApplicationFrontend." },
-    { "old": "RunicBridgeTypescriptDir", "new": "RaxApplicationFrontendGeneratedDirectory", "kind": "property" },
-    { "old": "RunicBridgeFrontendPackageManager", "new": "RaxApplicationFrontendPackageManager", "kind": "property" },
-    { "old": "RunicBridgeFrontendBuildCommand", "new": "RaxApplicationFrontendBuildCommand", "kind": "property" },
-    { "old": "RunicBridgeFrontendInstallCommand", "new": "RaxApplicationFrontendInstallCommand", "kind": "property" },
-    { "old": "RunicBridgeInstallFrontend", "new": "RaxApplicationFrontendInstallEnabled", "kind": "property" },
-    { "old": "RunicBridgeBuildFrontend", "new": "RaxApplicationFrontendBuildEnabled", "kind": "property" },
-    { "old": "RunicBridgeCopyFrontend", "new": "RaxApplicationFrontendCopyEnabled", "kind": "property" },
-    { "old": "RunicBridgeBuildEnabled", "new": "RaxApplicationFrontendGenerationEnabled", "kind": "property" },
-    { "old": "RunicBridgeCompositionType", "new": "RaxApplicationFrontendCompositionType", "kind": "property" },
-    { "old": "RunicBridgeModelAssembly", "new": "RaxApplicationFrontendModelAssembly", "kind": "property" },
-    { "old": "RunicBridgeDocumentation", "new": "RaxApplicationFrontendDocumentationEnabled", "kind": "property" },
-    { "old": "RunicViewsWindowProject", "new": "RaxApplicationFrontendWindowProject", "kind": "property" },
-    { "old": "RunicBridgeFrontendInput", "new": "RaxApplicationFrontendInput", "kind": "item" },
-    { "old": "RunicApplicationId", "new": "ApplicationId", "kind": "property", "whenNewUnset": true, "note": "The rax-app template's names of 0.8: the application's identity is MSBuild's ApplicationId and ApplicationTitle, which RunicArtifex.Platform.MacOS and RunicArtifex.Platform.Linux.Polkit read too. A project that keeps its own RunicApplicationId next to ApplicationId is left alone." },
-    { "old": "RunicApplicationName", "new": "ApplicationTitle", "kind": "property", "whenNewUnset": true }
+    {
+      "old": "RunicBridgeFrontendDir",
+      "new": "RaxApplicationFrontendDirectory",
+      "kind": "property",
+      "note": "The Bridge build properties and RunicViewsWindowProject of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RaxApplicationFrontend."
+    },
+    {
+      "old": "RunicBridgeTypescriptDir",
+      "new": "RaxApplicationFrontendGeneratedDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeFrontendPackageManager",
+      "new": "RaxApplicationFrontendPackageManager",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeFrontendBuildCommand",
+      "new": "RaxApplicationFrontendBuildCommand",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeFrontendInstallCommand",
+      "new": "RaxApplicationFrontendInstallCommand",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeInstallFrontend",
+      "new": "RaxApplicationFrontendInstallEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeBuildFrontend",
+      "new": "RaxApplicationFrontendBuildEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeCopyFrontend",
+      "new": "RaxApplicationFrontendCopyEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeBuildEnabled",
+      "new": "RaxApplicationFrontendGenerationEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeCompositionType",
+      "new": "RaxApplicationFrontendCompositionType",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeModelAssembly",
+      "new": "RaxApplicationFrontendModelAssembly",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeDocumentation",
+      "new": "RaxApplicationFrontendDocumentationEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicViewsWindowProject",
+      "new": "RaxApplicationFrontendWindowProject",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeFrontendInput",
+      "new": "RaxApplicationFrontendInput",
+      "kind": "item"
+    },
+    {
+      "old": "RunicApplicationId",
+      "new": "ApplicationId",
+      "kind": "property",
+      "whenNewUnset": true,
+      "note": "The rax-app template's names of 0.8: the application's identity is MSBuild's ApplicationId and ApplicationTitle, which RunicArtifex.Platform.MacOS and RunicArtifex.Platform.Linux.Polkit read too. A project that keeps its own RunicApplicationId next to ApplicationId is left alone."
+    },
+    {
+      "old": "RunicApplicationName",
+      "new": "ApplicationTitle",
+      "kind": "property",
+      "whenNewUnset": true
+    },
+    {
+      "old": "RunicApplicationFrontendDirectory",
+      "new": "RaxApplicationFrontendDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendBootstrap",
+      "new": "RaxApplicationFrontendBootstrap",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendBuildEnabled",
+      "new": "RaxApplicationFrontendBuildEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendPackageManager",
+      "new": "RaxApplicationFrontendPackageManager",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPrivilegedAction",
+      "new": "RaxPrivilegedAction",
+      "kind": "item"
+    },
+    {
+      "old": "RunicApplicationFrontendGenerationEnabled",
+      "new": "RaxApplicationFrontendGenerationEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDesktopServer",
+      "new": "RaxDesktopServer",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendBuildCommand",
+      "new": "RaxApplicationFrontendBuildCommand",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendClientModule",
+      "new": "RaxApplicationFrontendClientModule",
+      "kind": "item"
+    },
+    {
+      "old": "RunicApplicationFrontendWindowProject",
+      "new": "RaxApplicationFrontendWindowProject",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendCompositionType",
+      "new": "RaxApplicationFrontendCompositionType",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendDelivery",
+      "new": "RaxApplicationFrontendDelivery",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendClientLibrary",
+      "new": "RaxApplicationFrontendClientLibrary",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationHost",
+      "new": "RaxApplicationHost",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendGeneratedDirectory",
+      "new": "RaxApplicationFrontendGeneratedDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicAssetsDist",
+      "new": "RaxAssetsDist",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFileTypes",
+      "new": "RaxApplicationFileTypes",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDevelopmentOnlyViews",
+      "new": "RaxDevelopmentOnlyViews",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendPrebuiltDirectory",
+      "new": "RaxApplicationFrontendPrebuiltDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicAssetsEmbeddedArchive",
+      "new": "RaxAssetsEmbeddedArchive",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDBusMode",
+      "new": "RaxDBusMode",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendInstallEnabled",
+      "new": "RaxApplicationFrontendInstallEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationUrlSchemes",
+      "new": "RaxApplicationUrlSchemes",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPackageIcon",
+      "new": "RaxPackageIcon",
+      "kind": "property"
+    },
+    {
+      "old": "RunicWindowsElevatedHelper",
+      "new": "RaxWindowsElevatedHelper",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDesktopNativeServerLinkage",
+      "new": "RaxDesktopNativeServerLinkage",
+      "kind": "property"
+    },
+    {
+      "old": "RunicBridgeBlobs",
+      "new": "RaxBridgeBlobs",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendInput",
+      "new": "RaxApplicationFrontendInput",
+      "kind": "item"
+    },
+    {
+      "old": "RunicApplicationFrontendInstallCommand",
+      "new": "RaxApplicationFrontendInstallCommand",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendCopyEnabled",
+      "new": "RaxApplicationFrontendCopyEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPrivilegedCommand",
+      "new": "RaxPrivilegedCommand",
+      "kind": "item"
+    },
+    {
+      "old": "RunicApplicationFrontendTranslations",
+      "new": "RaxApplicationFrontendTranslations",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendWorkspaceRoot",
+      "new": "RaxApplicationFrontendWorkspaceRoot",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDBusNamespace",
+      "new": "RaxDBusNamespace",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacPrivilegedDaemonLabel",
+      "new": "RaxMacPrivilegedDaemonLabel",
+      "kind": "property"
+    },
+    {
+      "old": "RunicAssetsPackerPath",
+      "new": "RaxAssetsPackerPath",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDesktopMinimalHost",
+      "new": "RaxDesktopMinimalHost",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacBundleIdentifier",
+      "new": "RaxMacBundleIdentifier",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacSandbox",
+      "new": "RaxMacSandbox",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendBundleDirectory",
+      "new": "RaxApplicationFrontendBundleDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationPublisher",
+      "new": "RaxApplicationPublisher",
+      "kind": "property"
+    },
+    {
+      "old": "RunicAssetsDistExclude",
+      "new": "RaxAssetsDistExclude",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendCodegenRuntime",
+      "new": "RaxApplicationFrontendCodegenRuntime",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationIconGenerationEnabled",
+      "new": "RaxApplicationIconGenerationEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendModelAssembly",
+      "new": "RaxApplicationFrontendModelAssembly",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendWebRoot",
+      "new": "RaxApplicationFrontendWebRoot",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPolkitPolicyName",
+      "new": "RaxPolkitPolicyName",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationDBusActivatable",
+      "new": "RaxApplicationDBusActivatable",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendInstallMode",
+      "new": "RaxApplicationFrontendInstallMode",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDesktopRegionHost",
+      "new": "RaxDesktopRegionHost",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacApplicationCategory",
+      "new": "RaxMacApplicationCategory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendNodeModulesDirectory",
+      "new": "RaxApplicationFrontendNodeModulesDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendPrebuiltCheck",
+      "new": "RaxApplicationFrontendPrebuiltCheck",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDesktopNativeServerLibraryDirectory",
+      "new": "RaxDesktopNativeServerLibraryDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendOutputDirectory",
+      "new": "RaxApplicationFrontendOutputDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendViteRoot",
+      "new": "RaxApplicationFrontendViteRoot",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationWebLinkHosts",
+      "new": "RaxApplicationWebLinkHosts",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacCameraUsageDescription",
+      "new": "RaxMacCameraUsageDescription",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacMicrophoneUsageDescription",
+      "new": "RaxMacMicrophoneUsageDescription",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationInstallPrefix",
+      "new": "RaxApplicationInstallPrefix",
+      "kind": "property"
+    },
+    {
+      "old": "RunicAssetsDefaultExcludes",
+      "new": "RaxAssetsDefaultExcludes",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPrivilegedActionsClassName",
+      "new": "RaxPrivilegedActionsClassName",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPrivilegedActionsNamespace",
+      "new": "RaxPrivilegedActionsNamespace",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacPrivilegedDaemonProgram",
+      "new": "RaxMacPrivilegedDaemonProgram",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendDevSessionProject",
+      "new": "RaxApplicationFrontendDevSessionProject",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDBusClassName",
+      "new": "RaxDBusClassName",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacDevelopmentBundle",
+      "new": "RaxMacDevelopmentBundle",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacPrivilegedDaemon",
+      "new": "RaxMacPrivilegedDaemon",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacTeamIdentifier",
+      "new": "RaxMacTeamIdentifier",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPolkitPolicyCopyEnabled",
+      "new": "RaxPolkitPolicyCopyEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendTranslationsDirectory",
+      "new": "RaxApplicationFrontendTranslationsDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendAllowUnlockedInstall",
+      "new": "RaxApplicationFrontendAllowUnlockedInstall",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacFileTypeIdentifiers",
+      "new": "RaxMacFileTypeIdentifiers",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPackageName",
+      "new": "RaxPackageName",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPrivilegedActionsDependsOn",
+      "new": "RaxPrivilegedActionsDependsOn",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPublishAllPlatformAssemblies",
+      "new": "RaxPublishAllPlatformAssemblies",
+      "kind": "property"
+    },
+    {
+      "old": "RunicAssetsEmbeddedResourceName",
+      "new": "RaxAssetsEmbeddedResourceName",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacFileTypeHandlerRank",
+      "new": "RaxMacFileTypeHandlerRank",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacLaunchDaemonPlistCopyEnabled",
+      "new": "RaxMacLaunchDaemonPlistCopyEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacPrivilegedDevelopmentSigning",
+      "new": "RaxMacPrivilegedDevelopmentSigning",
+      "kind": "property"
+    },
+    {
+      "old": "RunicAssetsEntryPoint",
+      "new": "RaxAssetsEntryPoint",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPrivilegedActionsReservedNames",
+      "new": "RaxPrivilegedActionsReservedNames",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendBuildEnvironment",
+      "new": "RaxApplicationFrontendBuildEnvironment",
+      "kind": "item"
+    },
+    {
+      "old": "RunicApplicationFrontendViteDevServerEntry",
+      "new": "RaxApplicationFrontendViteDevServerEntry",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPackagingDirectory",
+      "new": "RaxPackagingDirectory",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendDevServerDocument",
+      "new": "RaxApplicationFrontendDevServerDocument",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendDevSessionEnabled",
+      "new": "RaxApplicationFrontendDevSessionEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendDevWatchTarget",
+      "new": "RaxApplicationFrontendDevWatchTarget",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDBusVisibility",
+      "new": "RaxDBusVisibility",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacLaunchDaemonOutputPath",
+      "new": "RaxMacLaunchDaemonOutputPath",
+      "kind": "property"
+    },
+    {
+      "old": "RunicMacPrivilegedDaemonIdentifier",
+      "new": "RaxMacPrivilegedDaemonIdentifier",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendDocumentationEnabled",
+      "new": "RaxApplicationFrontendDocumentationEnabled",
+      "kind": "property"
+    },
+    {
+      "old": "RunicPolkitPolicyOutputPath",
+      "new": "RaxPolkitPolicyOutputPath",
+      "kind": "property"
+    },
+    {
+      "old": "RunicSpellingBundledDictionaries",
+      "new": "RaxSpellingBundledDictionaries",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendDevServerKind",
+      "new": "RaxApplicationFrontendDevServerKind",
+      "kind": "property"
+    },
+    {
+      "old": "RunicApplicationFrontendViteConfiguration",
+      "new": "RaxApplicationFrontendViteConfiguration",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDesktopKestrelReferenced",
+      "new": "RaxDesktopKestrelReferenced",
+      "kind": "property"
+    },
+    {
+      "old": "RunicDesktopNativeServerReferenced",
+      "new": "RaxDesktopNativeServerReferenced",
+      "kind": "property"
+    }
   ],
   "environment": []
 }

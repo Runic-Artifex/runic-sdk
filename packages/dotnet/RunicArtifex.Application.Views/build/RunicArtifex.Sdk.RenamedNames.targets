@@ -1,62 +1,203 @@
 <Project>
-  <!-- Generated from packages/dotnet/Runic.Application.Views/rename/old-names.json
-       by packages/dotnet/Runic.Application.Views/rename/old-names.mjs: do not edit; change the input and regenerate.
+  <!-- Generated from packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json
+       by packages/dotnet/RunicArtifex.Application.Views/rename/old-names.mjs: do not edit; change the input and regenerate.
        Old-name guards (D079.11), shipped through 1.0.x and removed in 2.0:
-       RUNICBRIDGE085: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);
-       RUNICBRIDGE017: the project sets an old public MSBuild property or item;
-       RUNICBRIDGE086: an old environment variable is set.
+       RAXBRIDGE085: an old package ID is in the package graph (a PackageReference, or a package that NuGet resolved);
+       RAXBRIDGE017: the project sets an old public MSBuild property or item;
+       RAXBRIDGE086: an old environment variable is set.
        Each name is reported once. A root package imports this file once, also when two of the family's packages ship it. -->
   <PropertyGroup>
-    <_RunicSdkRenamedNamesImported>true</_RunicSdkRenamedNamesImported>
+    <_RaxSdkRenamedNamesImported>true</_RaxSdkRenamedNamesImported>
   </PropertyGroup>
-  <!-- Old package IDs: none. -->
+  <!-- Old package IDs. -->
+  <ItemGroup>
+    <_RaxSdkRenamedPackage Include="runic.application.testing" Name="Runic.Application.Testing" NewName="RunicArtifex.Application.Testing" />
+    <_RaxSdkRenamedPackage Include="runic.application.views.cswebui" Name="Runic.Application.Views.CsWebUi" NewName="RunicArtifex.Application.Views.CsWebUi" />
+    <_RaxSdkRenamedPackage Include="runic.application.views.desktop" Name="Runic.Application.Views.Desktop" NewName="RunicArtifex.Application.Views.Desktop" />
+    <_RaxSdkRenamedPackage Include="runic.application.views.reactiveui.reactive" Name="Runic.Application.Views.ReactiveUI.Reactive" NewName="RunicArtifex.Application.Views.ReactiveUI.Reactive" />
+    <_RaxSdkRenamedPackage Include="runic.application.views.reactiveui" Name="Runic.Application.Views.ReactiveUI" NewName="RunicArtifex.Application.Views.ReactiveUI" />
+    <_RaxSdkRenamedPackage Include="runic.application.views.translations" Name="Runic.Application.Views.Translations" NewName="RunicArtifex.Application.Views.Translations" />
+    <_RaxSdkRenamedPackage Include="runic.application.views.wpf" Name="Runic.Application.Views.Wpf" NewName="RunicArtifex.Application.Views.Wpf" />
+    <_RaxSdkRenamedPackage Include="runic.application.views" Name="Runic.Application.Views" NewName="RunicArtifex.Application.Views" />
+    <_RaxSdkRenamedPackage Include="runic.assets.aspnetcore" Name="Runic.Assets.AspNetCore" NewName="RunicArtifex.Assets.AspNetCore" />
+    <_RaxSdkRenamedPackage Include="runic.assets.desktop" Name="Runic.Assets.Desktop" NewName="RunicArtifex.Assets.Desktop" />
+    <_RaxSdkRenamedPackage Include="runic.assets" Name="Runic.Assets" NewName="RunicArtifex.Assets" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.gtk4" Name="Runic.Desktop.Gtk4" NewName="RunicArtifex.Desktop.Gtk4" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.kestrel" Name="Runic.Desktop.Kestrel" NewName="RunicArtifex.Desktop.Kestrel" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver.static.linux-arm64" Name="Runic.Desktop.NativeServer.Static.linux-arm64" NewName="RunicArtifex.Desktop.NativeServer.Static.linux-arm64" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver.static.linux-musl-arm64" Name="Runic.Desktop.NativeServer.Static.linux-musl-arm64" NewName="RunicArtifex.Desktop.NativeServer.Static.linux-musl-arm64" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver.static.linux-musl-x64" Name="Runic.Desktop.NativeServer.Static.linux-musl-x64" NewName="RunicArtifex.Desktop.NativeServer.Static.linux-musl-x64" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver.static.linux-x64" Name="Runic.Desktop.NativeServer.Static.linux-x64" NewName="RunicArtifex.Desktop.NativeServer.Static.linux-x64" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver.static.osx-arm64" Name="Runic.Desktop.NativeServer.Static.osx-arm64" NewName="RunicArtifex.Desktop.NativeServer.Static.osx-arm64" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver.static.win-arm64" Name="Runic.Desktop.NativeServer.Static.win-arm64" NewName="RunicArtifex.Desktop.NativeServer.Static.win-arm64" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver.static.win-x64" Name="Runic.Desktop.NativeServer.Static.win-x64" NewName="RunicArtifex.Desktop.NativeServer.Static.win-x64" />
+    <_RaxSdkRenamedPackage Include="runic.desktop.nativeserver" Name="Runic.Desktop.NativeServer" NewName="RunicArtifex.Desktop.NativeServer" />
+    <_RaxSdkRenamedPackage Include="runic.desktop" Name="Runic.Desktop" NewName="RunicArtifex.Desktop" />
+    <_RaxSdkRenamedPackage Include="runic.navigation.reactiveui.reactive" Name="Runic.Navigation.ReactiveUI.Reactive" NewName="RunicArtifex.Navigation.ReactiveUI.Reactive" />
+    <_RaxSdkRenamedPackage Include="runic.navigation.reactiveui" Name="Runic.Navigation.ReactiveUI" NewName="RunicArtifex.Navigation.ReactiveUI" />
+    <_RaxSdkRenamedPackage Include="runic.navigation.wpf" Name="Runic.Navigation.Wpf" NewName="RunicArtifex.Navigation.Wpf" />
+    <_RaxSdkRenamedPackage Include="runic.navigation" Name="Runic.Navigation" NewName="RunicArtifex.Navigation" />
+    <_RaxSdkRenamedPackage Include="runic.platform.administration.windows" Name="Runic.Platform.Administration.Windows" NewName="RunicArtifex.Platform.Administration.Windows" />
+    <_RaxSdkRenamedPackage Include="runic.platform.linux.dbus" Name="Runic.Platform.Linux.DBus" NewName="RunicArtifex.Platform.Linux.DBus" />
+    <_RaxSdkRenamedPackage Include="runic.platform.linux.gtk4" Name="Runic.Platform.Linux.Gtk4" NewName="RunicArtifex.Platform.Linux.Gtk4" />
+    <_RaxSdkRenamedPackage Include="runic.platform.linux.polkit" Name="Runic.Platform.Linux.Polkit" NewName="RunicArtifex.Platform.Linux.Polkit" />
+    <_RaxSdkRenamedPackage Include="runic.platform.linux.portal" Name="Runic.Platform.Linux.Portal" NewName="RunicArtifex.Platform.Linux.Portal" />
+    <_RaxSdkRenamedPackage Include="runic.platform.linux" Name="Runic.Platform.Linux" NewName="RunicArtifex.Platform.Linux" />
+    <_RaxSdkRenamedPackage Include="runic.platform.macos" Name="Runic.Platform.MacOS" NewName="RunicArtifex.Platform.MacOS" />
+    <_RaxSdkRenamedPackage Include="runic.platform.runtime" Name="Runic.Platform.Runtime" NewName="RunicArtifex.Platform.Runtime" />
+    <_RaxSdkRenamedPackage Include="runic.platform.windows.elevation" Name="Runic.Platform.Windows.Elevation" NewName="RunicArtifex.Platform.Windows.Elevation" />
+    <_RaxSdkRenamedPackage Include="runic.platform.windows" Name="Runic.Platform.Windows" NewName="RunicArtifex.Platform.Windows" />
+    <_RaxSdkRenamedPackage Include="runic.platform" Name="Runic.Platform" NewName="RunicArtifex.Platform" />
+    <_RaxSdkRenamedPackage Include="runic.spelling" Name="Runic.Spelling" NewName="RunicArtifex.Spelling" />
+    <_RaxSdkRenamedPackage Include="runic.application.templates" Name="Runic.Application.Templates" NewName="RunicArtifex.Application.Templates" />
+    <_RaxSdkRenamedPackage Include="runic.create" Name="Runic.Create" NewName="RunicArtifex.Create" />
+    <_RaxSdkRenamedPackage Include="dotnet-runic" Name="dotnet-runic" NewName="RunicArtifex.Tool" />
+  </ItemGroup>
   <!-- Old public MSBuild properties and items. -->
   <ItemGroup>
-    <!-- The Bridge build properties and RunicViewsWindowProject of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RunicApplicationFrontend. -->
-    <_RunicSdkRenamedName Include="RunicBridgeFrontendDir" NewName="RunicApplicationFrontendDirectory" Kind="property" Condition="'$(RunicBridgeFrontendDir)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeTypescriptDir" NewName="RunicApplicationFrontendGeneratedDirectory" Kind="property" Condition="'$(RunicBridgeTypescriptDir)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeFrontendPackageManager" NewName="RunicApplicationFrontendPackageManager" Kind="property" Condition="'$(RunicBridgeFrontendPackageManager)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeFrontendBuildCommand" NewName="RunicApplicationFrontendBuildCommand" Kind="property" Condition="'$(RunicBridgeFrontendBuildCommand)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeFrontendInstallCommand" NewName="RunicApplicationFrontendInstallCommand" Kind="property" Condition="'$(RunicBridgeFrontendInstallCommand)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeInstallFrontend" NewName="RunicApplicationFrontendInstallEnabled" Kind="property" Condition="'$(RunicBridgeInstallFrontend)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeBuildFrontend" NewName="RunicApplicationFrontendBuildEnabled" Kind="property" Condition="'$(RunicBridgeBuildFrontend)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeCopyFrontend" NewName="RunicApplicationFrontendCopyEnabled" Kind="property" Condition="'$(RunicBridgeCopyFrontend)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeBuildEnabled" NewName="RunicApplicationFrontendGenerationEnabled" Kind="property" Condition="'$(RunicBridgeBuildEnabled)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeCompositionType" NewName="RunicApplicationFrontendCompositionType" Kind="property" Condition="'$(RunicBridgeCompositionType)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeModelAssembly" NewName="RunicApplicationFrontendModelAssembly" Kind="property" Condition="'$(RunicBridgeModelAssembly)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeDocumentation" NewName="RunicApplicationFrontendDocumentationEnabled" Kind="property" Condition="'$(RunicBridgeDocumentation)' != ''" />
-    <_RunicSdkRenamedName Include="RunicViewsWindowProject" NewName="RunicApplicationFrontendWindowProject" Kind="property" Condition="'$(RunicViewsWindowProject)' != ''" />
-    <_RunicSdkRenamedName Include="RunicBridgeFrontendInput" NewName="RunicApplicationFrontendInput" Kind="item" Condition="'@(RunicBridgeFrontendInput)' != ''" />
-    <!-- The runic-app template's names of 0.8: the application's identity is MSBuild's ApplicationId and ApplicationTitle, which Runic.Platform.MacOS and Runic.Platform.Linux.Polkit read too. A project that keeps its own RunicApplicationId next to ApplicationId is left alone. -->
-    <_RunicSdkRenamedName Include="RunicApplicationId" NewName="ApplicationId" Kind="property" Condition="'$(RunicApplicationId)' != '' and '$(ApplicationId)' == ''" />
-    <_RunicSdkRenamedName Include="RunicApplicationName" NewName="ApplicationTitle" Kind="property" Condition="'$(RunicApplicationName)' != '' and '$(ApplicationTitle)' == ''" />
+    <!-- The Bridge build properties and RunicViewsWindowProject of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RaxApplicationFrontend. -->
+    <_RaxSdkRenamedName Include="RunicBridgeFrontendDir" NewName="RaxApplicationFrontendDirectory" Kind="property" Condition="'$(RunicBridgeFrontendDir)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeTypescriptDir" NewName="RaxApplicationFrontendGeneratedDirectory" Kind="property" Condition="'$(RunicBridgeTypescriptDir)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeFrontendPackageManager" NewName="RaxApplicationFrontendPackageManager" Kind="property" Condition="'$(RunicBridgeFrontendPackageManager)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeFrontendBuildCommand" NewName="RaxApplicationFrontendBuildCommand" Kind="property" Condition="'$(RunicBridgeFrontendBuildCommand)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeFrontendInstallCommand" NewName="RaxApplicationFrontendInstallCommand" Kind="property" Condition="'$(RunicBridgeFrontendInstallCommand)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeInstallFrontend" NewName="RaxApplicationFrontendInstallEnabled" Kind="property" Condition="'$(RunicBridgeInstallFrontend)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeBuildFrontend" NewName="RaxApplicationFrontendBuildEnabled" Kind="property" Condition="'$(RunicBridgeBuildFrontend)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeCopyFrontend" NewName="RaxApplicationFrontendCopyEnabled" Kind="property" Condition="'$(RunicBridgeCopyFrontend)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeBuildEnabled" NewName="RaxApplicationFrontendGenerationEnabled" Kind="property" Condition="'$(RunicBridgeBuildEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeCompositionType" NewName="RaxApplicationFrontendCompositionType" Kind="property" Condition="'$(RunicBridgeCompositionType)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeModelAssembly" NewName="RaxApplicationFrontendModelAssembly" Kind="property" Condition="'$(RunicBridgeModelAssembly)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeDocumentation" NewName="RaxApplicationFrontendDocumentationEnabled" Kind="property" Condition="'$(RunicBridgeDocumentation)' != ''" />
+    <_RaxSdkRenamedName Include="RunicViewsWindowProject" NewName="RaxApplicationFrontendWindowProject" Kind="property" Condition="'$(RunicViewsWindowProject)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeFrontendInput" NewName="RaxApplicationFrontendInput" Kind="item" Condition="'@(RunicBridgeFrontendInput)' != ''" />
+    <!-- The rax-app template's names of 0.8: the application's identity is MSBuild's ApplicationId and ApplicationTitle, which RunicArtifex.Platform.MacOS and RunicArtifex.Platform.Linux.Polkit read too. A project that keeps its own RunicApplicationId next to ApplicationId is left alone. -->
+    <_RaxSdkRenamedName Include="RunicApplicationId" NewName="ApplicationId" Kind="property" Condition="'$(RunicApplicationId)' != '' and '$(ApplicationId)' == ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationName" NewName="ApplicationTitle" Kind="property" Condition="'$(RunicApplicationName)' != '' and '$(ApplicationTitle)' == ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDirectory" NewName="RaxApplicationFrontendDirectory" Kind="property" Condition="'$(RunicApplicationFrontendDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendBootstrap" NewName="RaxApplicationFrontendBootstrap" Kind="property" Condition="'$(RunicApplicationFrontendBootstrap)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendBuildEnabled" NewName="RaxApplicationFrontendBuildEnabled" Kind="property" Condition="'$(RunicApplicationFrontendBuildEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendPackageManager" NewName="RaxApplicationFrontendPackageManager" Kind="property" Condition="'$(RunicApplicationFrontendPackageManager)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPrivilegedAction" NewName="RaxPrivilegedAction" Kind="item" Condition="'@(RunicPrivilegedAction)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendGenerationEnabled" NewName="RaxApplicationFrontendGenerationEnabled" Kind="property" Condition="'$(RunicApplicationFrontendGenerationEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDesktopServer" NewName="RaxDesktopServer" Kind="property" Condition="'$(RunicDesktopServer)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendBuildCommand" NewName="RaxApplicationFrontendBuildCommand" Kind="property" Condition="'$(RunicApplicationFrontendBuildCommand)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendClientModule" NewName="RaxApplicationFrontendClientModule" Kind="item" Condition="'@(RunicApplicationFrontendClientModule)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendWindowProject" NewName="RaxApplicationFrontendWindowProject" Kind="property" Condition="'$(RunicApplicationFrontendWindowProject)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendCompositionType" NewName="RaxApplicationFrontendCompositionType" Kind="property" Condition="'$(RunicApplicationFrontendCompositionType)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDelivery" NewName="RaxApplicationFrontendDelivery" Kind="property" Condition="'$(RunicApplicationFrontendDelivery)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendClientLibrary" NewName="RaxApplicationFrontendClientLibrary" Kind="property" Condition="'$(RunicApplicationFrontendClientLibrary)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationHost" NewName="RaxApplicationHost" Kind="property" Condition="'$(RunicApplicationHost)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendGeneratedDirectory" NewName="RaxApplicationFrontendGeneratedDirectory" Kind="property" Condition="'$(RunicApplicationFrontendGeneratedDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicAssetsDist" NewName="RaxAssetsDist" Kind="property" Condition="'$(RunicAssetsDist)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFileTypes" NewName="RaxApplicationFileTypes" Kind="property" Condition="'$(RunicApplicationFileTypes)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDevelopmentOnlyViews" NewName="RaxDevelopmentOnlyViews" Kind="property" Condition="'$(RunicDevelopmentOnlyViews)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendPrebuiltDirectory" NewName="RaxApplicationFrontendPrebuiltDirectory" Kind="property" Condition="'$(RunicApplicationFrontendPrebuiltDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicAssetsEmbeddedArchive" NewName="RaxAssetsEmbeddedArchive" Kind="property" Condition="'$(RunicAssetsEmbeddedArchive)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDBusMode" NewName="RaxDBusMode" Kind="property" Condition="'$(RunicDBusMode)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendInstallEnabled" NewName="RaxApplicationFrontendInstallEnabled" Kind="property" Condition="'$(RunicApplicationFrontendInstallEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationUrlSchemes" NewName="RaxApplicationUrlSchemes" Kind="property" Condition="'$(RunicApplicationUrlSchemes)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPackageIcon" NewName="RaxPackageIcon" Kind="property" Condition="'$(RunicPackageIcon)' != ''" />
+    <_RaxSdkRenamedName Include="RunicWindowsElevatedHelper" NewName="RaxWindowsElevatedHelper" Kind="property" Condition="'$(RunicWindowsElevatedHelper)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDesktopNativeServerLinkage" NewName="RaxDesktopNativeServerLinkage" Kind="property" Condition="'$(RunicDesktopNativeServerLinkage)' != ''" />
+    <_RaxSdkRenamedName Include="RunicBridgeBlobs" NewName="RaxBridgeBlobs" Kind="property" Condition="'$(RunicBridgeBlobs)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendInput" NewName="RaxApplicationFrontendInput" Kind="item" Condition="'@(RunicApplicationFrontendInput)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendInstallCommand" NewName="RaxApplicationFrontendInstallCommand" Kind="property" Condition="'$(RunicApplicationFrontendInstallCommand)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendCopyEnabled" NewName="RaxApplicationFrontendCopyEnabled" Kind="property" Condition="'$(RunicApplicationFrontendCopyEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPrivilegedCommand" NewName="RaxPrivilegedCommand" Kind="item" Condition="'@(RunicPrivilegedCommand)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendTranslations" NewName="RaxApplicationFrontendTranslations" Kind="property" Condition="'$(RunicApplicationFrontendTranslations)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendWorkspaceRoot" NewName="RaxApplicationFrontendWorkspaceRoot" Kind="property" Condition="'$(RunicApplicationFrontendWorkspaceRoot)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDBusNamespace" NewName="RaxDBusNamespace" Kind="property" Condition="'$(RunicDBusNamespace)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacPrivilegedDaemonLabel" NewName="RaxMacPrivilegedDaemonLabel" Kind="property" Condition="'$(RunicMacPrivilegedDaemonLabel)' != ''" />
+    <_RaxSdkRenamedName Include="RunicAssetsPackerPath" NewName="RaxAssetsPackerPath" Kind="property" Condition="'$(RunicAssetsPackerPath)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDesktopMinimalHost" NewName="RaxDesktopMinimalHost" Kind="property" Condition="'$(RunicDesktopMinimalHost)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacBundleIdentifier" NewName="RaxMacBundleIdentifier" Kind="property" Condition="'$(RunicMacBundleIdentifier)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacSandbox" NewName="RaxMacSandbox" Kind="property" Condition="'$(RunicMacSandbox)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendBundleDirectory" NewName="RaxApplicationFrontendBundleDirectory" Kind="property" Condition="'$(RunicApplicationFrontendBundleDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationPublisher" NewName="RaxApplicationPublisher" Kind="property" Condition="'$(RunicApplicationPublisher)' != ''" />
+    <_RaxSdkRenamedName Include="RunicAssetsDistExclude" NewName="RaxAssetsDistExclude" Kind="property" Condition="'$(RunicAssetsDistExclude)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendCodegenRuntime" NewName="RaxApplicationFrontendCodegenRuntime" Kind="property" Condition="'$(RunicApplicationFrontendCodegenRuntime)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationIconGenerationEnabled" NewName="RaxApplicationIconGenerationEnabled" Kind="property" Condition="'$(RunicApplicationIconGenerationEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendModelAssembly" NewName="RaxApplicationFrontendModelAssembly" Kind="property" Condition="'$(RunicApplicationFrontendModelAssembly)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendWebRoot" NewName="RaxApplicationFrontendWebRoot" Kind="property" Condition="'$(RunicApplicationFrontendWebRoot)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPolkitPolicyName" NewName="RaxPolkitPolicyName" Kind="property" Condition="'$(RunicPolkitPolicyName)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationDBusActivatable" NewName="RaxApplicationDBusActivatable" Kind="property" Condition="'$(RunicApplicationDBusActivatable)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendInstallMode" NewName="RaxApplicationFrontendInstallMode" Kind="property" Condition="'$(RunicApplicationFrontendInstallMode)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDesktopRegionHost" NewName="RaxDesktopRegionHost" Kind="property" Condition="'$(RunicDesktopRegionHost)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacApplicationCategory" NewName="RaxMacApplicationCategory" Kind="property" Condition="'$(RunicMacApplicationCategory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendNodeModulesDirectory" NewName="RaxApplicationFrontendNodeModulesDirectory" Kind="property" Condition="'$(RunicApplicationFrontendNodeModulesDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendPrebuiltCheck" NewName="RaxApplicationFrontendPrebuiltCheck" Kind="property" Condition="'$(RunicApplicationFrontendPrebuiltCheck)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDesktopNativeServerLibraryDirectory" NewName="RaxDesktopNativeServerLibraryDirectory" Kind="property" Condition="'$(RunicDesktopNativeServerLibraryDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendOutputDirectory" NewName="RaxApplicationFrontendOutputDirectory" Kind="property" Condition="'$(RunicApplicationFrontendOutputDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendViteRoot" NewName="RaxApplicationFrontendViteRoot" Kind="property" Condition="'$(RunicApplicationFrontendViteRoot)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationWebLinkHosts" NewName="RaxApplicationWebLinkHosts" Kind="property" Condition="'$(RunicApplicationWebLinkHosts)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacCameraUsageDescription" NewName="RaxMacCameraUsageDescription" Kind="property" Condition="'$(RunicMacCameraUsageDescription)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacMicrophoneUsageDescription" NewName="RaxMacMicrophoneUsageDescription" Kind="property" Condition="'$(RunicMacMicrophoneUsageDescription)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationInstallPrefix" NewName="RaxApplicationInstallPrefix" Kind="property" Condition="'$(RunicApplicationInstallPrefix)' != ''" />
+    <_RaxSdkRenamedName Include="RunicAssetsDefaultExcludes" NewName="RaxAssetsDefaultExcludes" Kind="property" Condition="'$(RunicAssetsDefaultExcludes)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPrivilegedActionsClassName" NewName="RaxPrivilegedActionsClassName" Kind="property" Condition="'$(RunicPrivilegedActionsClassName)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPrivilegedActionsNamespace" NewName="RaxPrivilegedActionsNamespace" Kind="property" Condition="'$(RunicPrivilegedActionsNamespace)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacPrivilegedDaemonProgram" NewName="RaxMacPrivilegedDaemonProgram" Kind="property" Condition="'$(RunicMacPrivilegedDaemonProgram)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDevSessionProject" NewName="RaxApplicationFrontendDevSessionProject" Kind="property" Condition="'$(RunicApplicationFrontendDevSessionProject)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDBusClassName" NewName="RaxDBusClassName" Kind="property" Condition="'$(RunicDBusClassName)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacDevelopmentBundle" NewName="RaxMacDevelopmentBundle" Kind="property" Condition="'$(RunicMacDevelopmentBundle)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacPrivilegedDaemon" NewName="RaxMacPrivilegedDaemon" Kind="property" Condition="'$(RunicMacPrivilegedDaemon)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacTeamIdentifier" NewName="RaxMacTeamIdentifier" Kind="property" Condition="'$(RunicMacTeamIdentifier)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPolkitPolicyCopyEnabled" NewName="RaxPolkitPolicyCopyEnabled" Kind="property" Condition="'$(RunicPolkitPolicyCopyEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendTranslationsDirectory" NewName="RaxApplicationFrontendTranslationsDirectory" Kind="property" Condition="'$(RunicApplicationFrontendTranslationsDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendAllowUnlockedInstall" NewName="RaxApplicationFrontendAllowUnlockedInstall" Kind="property" Condition="'$(RunicApplicationFrontendAllowUnlockedInstall)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacFileTypeIdentifiers" NewName="RaxMacFileTypeIdentifiers" Kind="property" Condition="'$(RunicMacFileTypeIdentifiers)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPackageName" NewName="RaxPackageName" Kind="property" Condition="'$(RunicPackageName)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPrivilegedActionsDependsOn" NewName="RaxPrivilegedActionsDependsOn" Kind="property" Condition="'$(RunicPrivilegedActionsDependsOn)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPublishAllPlatformAssemblies" NewName="RaxPublishAllPlatformAssemblies" Kind="property" Condition="'$(RunicPublishAllPlatformAssemblies)' != ''" />
+    <_RaxSdkRenamedName Include="RunicAssetsEmbeddedResourceName" NewName="RaxAssetsEmbeddedResourceName" Kind="property" Condition="'$(RunicAssetsEmbeddedResourceName)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacFileTypeHandlerRank" NewName="RaxMacFileTypeHandlerRank" Kind="property" Condition="'$(RunicMacFileTypeHandlerRank)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacLaunchDaemonPlistCopyEnabled" NewName="RaxMacLaunchDaemonPlistCopyEnabled" Kind="property" Condition="'$(RunicMacLaunchDaemonPlistCopyEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacPrivilegedDevelopmentSigning" NewName="RaxMacPrivilegedDevelopmentSigning" Kind="property" Condition="'$(RunicMacPrivilegedDevelopmentSigning)' != ''" />
+    <_RaxSdkRenamedName Include="RunicAssetsEntryPoint" NewName="RaxAssetsEntryPoint" Kind="property" Condition="'$(RunicAssetsEntryPoint)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPrivilegedActionsReservedNames" NewName="RaxPrivilegedActionsReservedNames" Kind="property" Condition="'$(RunicPrivilegedActionsReservedNames)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendBuildEnvironment" NewName="RaxApplicationFrontendBuildEnvironment" Kind="item" Condition="'@(RunicApplicationFrontendBuildEnvironment)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendViteDevServerEntry" NewName="RaxApplicationFrontendViteDevServerEntry" Kind="property" Condition="'$(RunicApplicationFrontendViteDevServerEntry)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPackagingDirectory" NewName="RaxPackagingDirectory" Kind="property" Condition="'$(RunicPackagingDirectory)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDevServerDocument" NewName="RaxApplicationFrontendDevServerDocument" Kind="property" Condition="'$(RunicApplicationFrontendDevServerDocument)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDevSessionEnabled" NewName="RaxApplicationFrontendDevSessionEnabled" Kind="property" Condition="'$(RunicApplicationFrontendDevSessionEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDevWatchTarget" NewName="RaxApplicationFrontendDevWatchTarget" Kind="property" Condition="'$(RunicApplicationFrontendDevWatchTarget)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDBusVisibility" NewName="RaxDBusVisibility" Kind="property" Condition="'$(RunicDBusVisibility)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacLaunchDaemonOutputPath" NewName="RaxMacLaunchDaemonOutputPath" Kind="property" Condition="'$(RunicMacLaunchDaemonOutputPath)' != ''" />
+    <_RaxSdkRenamedName Include="RunicMacPrivilegedDaemonIdentifier" NewName="RaxMacPrivilegedDaemonIdentifier" Kind="property" Condition="'$(RunicMacPrivilegedDaemonIdentifier)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDocumentationEnabled" NewName="RaxApplicationFrontendDocumentationEnabled" Kind="property" Condition="'$(RunicApplicationFrontendDocumentationEnabled)' != ''" />
+    <_RaxSdkRenamedName Include="RunicPolkitPolicyOutputPath" NewName="RaxPolkitPolicyOutputPath" Kind="property" Condition="'$(RunicPolkitPolicyOutputPath)' != ''" />
+    <_RaxSdkRenamedName Include="RunicSpellingBundledDictionaries" NewName="RaxSpellingBundledDictionaries" Kind="property" Condition="'$(RunicSpellingBundledDictionaries)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendDevServerKind" NewName="RaxApplicationFrontendDevServerKind" Kind="property" Condition="'$(RunicApplicationFrontendDevServerKind)' != ''" />
+    <_RaxSdkRenamedName Include="RunicApplicationFrontendViteConfiguration" NewName="RaxApplicationFrontendViteConfiguration" Kind="property" Condition="'$(RunicApplicationFrontendViteConfiguration)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDesktopKestrelReferenced" NewName="RaxDesktopKestrelReferenced" Kind="property" Condition="'$(RunicDesktopKestrelReferenced)' != ''" />
+    <_RaxSdkRenamedName Include="RunicDesktopNativeServerReferenced" NewName="RaxDesktopNativeServerReferenced" Kind="property" Condition="'$(RunicDesktopNativeServerReferenced)' != ''" />
   </ItemGroup>
   <!-- Old environment variables: none. -->
 
   <!-- ErrorAndContinue reports every old name, not only the first. -->
-  <Target Name="RunicSdkReportRenamedNames" BeforeTargets="PrepareForBuild"
-          Condition="('@(_RunicSdkRenamedName)' != '' or '@(_RunicSdkRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(RunicApplicationFrontendBootstrap)' != 'true' and '$(_RunicBridgeMarkupTemporary)' != 'true'">
-    <Error Code="RUNICBRIDGE017" File="$(MSBuildProjectFullPath)" HelpLink="$(_RunicDiagnosticsHelpLinkBase)runicbridge017" ContinueOnError="ErrorAndContinue"
-           Condition="'@(_RunicSdkRenamedName)' != ''"
-           Text="The Runic build %(_RunicSdkRenamedName.Kind) %(_RunicSdkRenamedName.Identity) is renamed to %(_RunicSdkRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
-    <Error Code="RUNICBRIDGE086" File="$(MSBuildProjectFullPath)" HelpLink="$(_RunicDiagnosticsHelpLinkBase)runicbridge086" ContinueOnError="ErrorAndContinue"
-           Condition="'@(_RunicSdkRenamedEnvironmentVariable)' != ''"
-           Text="The environment variable %(_RunicSdkRenamedEnvironmentVariable.Identity) is renamed to %(_RunicSdkRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RunicSdkRenamedEnvironmentVariable.NewName) instead and remove %(_RunicSdkRenamedEnvironmentVariable.Identity) from the environment." />
+  <Target Name="RaxSdkReportRenamedNames" BeforeTargets="PrepareForBuild"
+          Condition="('@(_RaxSdkRenamedName)' != '' or '@(_RaxSdkRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true'">
+    <Error Code="RAXBRIDGE017" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge017" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxSdkRenamedName)' != ''"
+           Text="The Runic build %(_RaxSdkRenamedName.Kind) %(_RaxSdkRenamedName.Identity) is renamed to %(_RaxSdkRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
+    <Error Code="RAXBRIDGE086" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge086" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxSdkRenamedEnvironmentVariable)' != ''"
+           Text="The environment variable %(_RaxSdkRenamedEnvironmentVariable.Identity) is renamed to %(_RaxSdkRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RaxSdkRenamedEnvironmentVariable.NewName) instead and remove %(_RaxSdkRenamedEnvironmentVariable.Identity) from the environment." />
   </Target>
 
   <!-- After restore, PackageDependencies lists every package of the graph, the transitive ones too. Package IDs
        compare without case. -->
-  <Target Name="RunicSdkReportRenamedPackages" AfterTargets="ResolvePackageAssets"
-          Condition="'@(_RunicSdkRenamedPackage)' != '' and '$(DesignTimeBuild)' != 'true' and '$(RunicApplicationFrontendBootstrap)' != 'true' and '$(_RunicBridgeMarkupTemporary)' != 'true'">
+  <Target Name="RaxSdkReportRenamedPackages" AfterTargets="ResolvePackageAssets"
+          Condition="'@(_RaxSdkRenamedPackage)' != '' and '$(DesignTimeBuild)' != 'true' and '$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true'">
     <PropertyGroup>
-      <_RunicSdkPackageGraph>;@(PackageReference);@(PackageDependencies);</_RunicSdkPackageGraph>
-      <_RunicSdkPackageGraph>$(_RunicSdkPackageGraph.ToLowerInvariant())</_RunicSdkPackageGraph>
+      <_RaxSdkPackageGraph>;@(PackageReference);@(PackageDependencies);</_RaxSdkPackageGraph>
+      <_RaxSdkPackageGraph>$(_RaxSdkPackageGraph.ToLowerInvariant())</_RaxSdkPackageGraph>
     </PropertyGroup>
     <ItemGroup>
-      <_RunicSdkRenamedPackageInGraph Include="@(_RunicSdkRenamedPackage)" Condition="$(_RunicSdkPackageGraph.Contains(';%(Identity);'))" />
+      <_RaxSdkRenamedPackageInGraph Include="@(_RaxSdkRenamedPackage)" Condition="$(_RaxSdkPackageGraph.Contains(';%(Identity);'))" />
     </ItemGroup>
-    <Error Code="RUNICBRIDGE085" File="$(MSBuildProjectFullPath)" HelpLink="$(_RunicDiagnosticsHelpLinkBase)runicbridge085" ContinueOnError="ErrorAndContinue"
-           Condition="'@(_RunicSdkRenamedPackageInGraph)' != ''"
-           Text="$(MSBuildProjectName) references the package %(_RunicSdkRenamedPackageInGraph.Name), directly or through another package. It is renamed to %(_RunicSdkRenamedPackageInGraph.NewName), and packages of the old and the new names do not work together. Run rax migrate (dnx RunicArtifex.Tool migrate without a tool manifest) to move the project to the new names." />
+    <Error Code="RAXBRIDGE085" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge085" ContinueOnError="ErrorAndContinue"
+           Condition="'@(_RaxSdkRenamedPackageInGraph)' != ''"
+           Text="$(MSBuildProjectName) references the package %(_RaxSdkRenamedPackageInGraph.Name), directly or through another package. It is renamed to %(_RaxSdkRenamedPackageInGraph.NewName), and packages of the old and the new names do not work together. Run rax migrate (dnx RunicArtifex.Tool migrate without a tool manifest) to move the project to the new names." />
   </Target>
 </Project>
