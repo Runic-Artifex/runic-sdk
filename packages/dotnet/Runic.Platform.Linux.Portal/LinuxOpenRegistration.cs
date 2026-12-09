@@ -9,11 +9,16 @@ namespace Runic.Platform.Linux.Portal;
 // the shared MIME-info database does not know with its extension, a definition in $XDG_DATA_HOME/mime/packages/<id>.xml.
 // update-mime-database and update-desktop-database refresh the caches when they are installed; GIO also watches the
 // directories. An entry of the same ID anywhere in XDG_DATA_DIRS, or one without the marker, belongs to the package:
-// a conflict, and nothing is written. Inside Flatpak or Snap the manifest exports the entry instead.
+// a conflict, and nothing is written. Inside Flatpak or Snap the manifest exports the entry instead. An entry or
+// definition marked with FormerMarker, which 0.24 wrote, is this provider's too (D098.1).
 internal sealed class LinuxOpenRegistration(PortalApplication application, string applicationId, DesktopApplicationsOptions? options = null,
     Func<string, IReadOnlyList<string>, bool>? runTool = null) : IDesktopOpenRegistration
 {
     internal const string Marker = "X-Runic-Registered";
+    // The marker as 0.24 wrote it, before the rename of 0.25. An entry or MIME definition that carries it is this
+    // provider's, as one with Marker is: registering replaces it with an entry marked Marker, and unregistering removes
+    // it. Only Marker is written. Recognised through 1.0.x (D098.1); the rename keeps this spelling.
+    internal const string FormerMarker = "X-Runic-Registered";  // rax-rename: keep
     private const string MimeNamespace = "http://www.freedesktop.org/standards/shared-mime-info";
     private readonly DesktopApplicationsOptions _options = options ?? DesktopApplicationsOptions.FromProcess();
 
@@ -27,7 +32,7 @@ internal sealed class LinuxOpenRegistration(PortalApplication application, strin
         if (_options.Sandboxed) return Result(new PlatformResult<bool>.Unavailable(PlatformUnavailableReason.BackendUnavailable));
         return Run(() =>
         {
-            if (DesktopKeyFile.Load(EntryPath) is not { } file || file.String(DesktopEntry.Group, Marker) != "true"
+            if (DesktopKeyFile.Load(EntryPath) is not { } file || !Marked(file)
                 || file.String(DesktopEntry.Group, "Exec") != DesktopKeyFile.Unescape(Exec(registration)) || Shadowed())
                 return new PlatformResult<bool>.Success(false);
             var listed = file.List(DesktopEntry.Group, "MimeType").ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -84,8 +89,8 @@ internal sealed class LinuxOpenRegistration(PortalApplication application, strin
         return Run(() =>
         {
             bool removed = false, mimeRemoved = false;
-            if (DesktopKeyFile.Load(EntryPath) is { } file && file.String(DesktopEntry.Group, Marker) == "true") { File.Delete(EntryPath); removed = true; }
-            if (File.Exists(MimePath) && File.ReadAllText(MimePath).Contains(Marker, StringComparison.Ordinal)) { File.Delete(MimePath); removed = mimeRemoved = true; }
+            if (DesktopKeyFile.Load(EntryPath) is { } file && Marked(file)) { File.Delete(EntryPath); removed = true; }
+            if (File.Exists(MimePath) && Marked(File.ReadAllText(MimePath))) { File.Delete(MimePath); removed = mimeRemoved = true; }
             if (removed) Refresh(mimeRemoved);
             return new PlatformResult<bool>.Success(removed);
         });
@@ -95,15 +100,22 @@ internal sealed class LinuxOpenRegistration(PortalApplication application, strin
     // marker. A MIME definition file of the same name without the marker counts too.
     private string? Conflict()
     {
-        if (File.Exists(EntryPath) && DesktopKeyFile.Load(EntryPath)?.String(DesktopEntry.Group, Marker) != "true") return EntryPath;
+        if (File.Exists(EntryPath) && !(DesktopKeyFile.Load(EntryPath) is { } entry && Marked(entry))) return EntryPath;
         foreach (string directory in _options.DataDirectories)
         {
             string path = Path.Combine(directory, "applications", applicationId + ".desktop");
             if (File.Exists(path)) return path;
         }
-        if (File.Exists(MimePath) && !File.ReadAllText(MimePath).Contains(Marker, StringComparison.Ordinal)) return MimePath;
+        if (File.Exists(MimePath) && !Marked(File.ReadAllText(MimePath))) return MimePath;
         return null;
     }
+
+    // This provider's desktop entry, or its MIME definition's text: marked with Marker or, written by 0.24, FormerMarker.
+    private static bool Marked(DesktopKeyFile entry) =>
+        entry.String(DesktopEntry.Group, Marker) == "true" || entry.String(DesktopEntry.Group, FormerMarker) == "true";
+
+    private static bool Marked(string definition) =>
+        definition.Contains(Marker, StringComparison.Ordinal) || definition.Contains(FormerMarker, StringComparison.Ordinal);
 
     private bool Shadowed() => _options.DataDirectories.Any(directory => File.Exists(Path.Combine(directory, "applications", applicationId + ".desktop")));
 

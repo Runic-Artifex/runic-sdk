@@ -11,7 +11,11 @@ internal sealed class LinuxLoginStartup(PortalApplication application, string? a
     string? address = null, string destination = "org.freedesktop.portal.Desktop") : IDesktopLoginStartup
 {
     // Marks entries this provider wrote; it never changes or removes anyone else's.
-    private const string Marker = "X-Runic-Application";
+    internal const string Marker = "X-Runic-Application";
+    // The marker as 0.24 wrote it, before the rename of 0.25. An entry that carries it is this provider's, as one with
+    // Marker is: enabling replaces it with an entry marked Marker (unless the user turned it off), and disabling removes
+    // it. Only Marker is written. Recognised through 1.0.x (D098.1); the rename keeps this spelling.
+    internal const string FormerMarker = "X-Runic-Application";  // rax-rename: keep
     private static readonly TimeSpan PortalTimeout = TimeSpan.FromMinutes(2);
     private bool Sandboxed => sandboxed ?? (File.Exists("/.flatpak-info") || Environment.GetEnvironmentVariable("SNAP") is not null);
 
@@ -118,7 +122,7 @@ internal sealed class LinuxLoginStartup(PortalApplication application, string? a
         {
             if (line.StartsWith('[')) { entry = line == "[Desktop Entry]"; continue; }
             if (!entry) continue;
-            ours |= line.StartsWith(Marker + "=", StringComparison.Ordinal);
+            ours |= line.StartsWith(Marker + "=", StringComparison.Ordinal) || line.StartsWith(FormerMarker + "=", StringComparison.Ordinal);
             hidden |= line.Equals("Hidden=true", StringComparison.Ordinal);
             disabled |= line.Equals("X-GNOME-Autostart-enabled=false", StringComparison.Ordinal);
         }
