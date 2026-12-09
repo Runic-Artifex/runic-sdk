@@ -58,7 +58,7 @@ internal sealed partial class MacOpenEventsNativeTests
                     Args(list, Sel("insertDescriptor:atIndex:"), Arg(Class("NSAppleEventDescriptor"), Sel("descriptorWithFileURL:"), Url(file)), 0);
                     DispatchToSelf(CoreEventClass, OpenDocuments, list);
                     DispatchToSelf(InternetEventClass, GetUrl, Arg(Class("NSAppleEventDescriptor"), Sel("descriptorWithString:"), String("other-scheme://ignored")));
-                    DispatchToSelf(InternetEventClass, GetUrl, Arg(Class("NSAppleEventDescriptor"), Sel("descriptorWithString:"), String("RUNIC-TEST://from-event?id=1")));
+                    DispatchToSelf(InternetEventClass, GetUrl, Arg(Class("NSAppleEventDescriptor"), Sel("descriptorWithString:"), String("RAX-TEST://from-event?id=1")));
                 });
                 var opened = new Uri(await NextAsync(requests, cancellationToken));
                 Check(opened.IsFile && opened.LocalPath == file, $"odoc opened the file: {opened}");
