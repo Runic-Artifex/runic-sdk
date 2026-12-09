@@ -118,7 +118,10 @@ internal static class PortHolder
         return $"process {process} ({command})";
     }
 
-    /// <summary>Whether a command line runs <c>dotnet rax dev</c> (the tool's assembly or apphost, then <c>dev</c>).</summary>
+    /// <summary>
+    /// Whether a command line runs <c>dotnet rax dev</c> (the tool's assembly or apphost, or the <c>rax</c> shim of a
+    /// global or tool-path install, then <c>dev</c>).
+    /// </summary>
     internal static bool IsDevCommandLine(IReadOnlyList<string> arguments)
     {
         for (int index = 0; index < arguments.Count; index++)
@@ -126,7 +129,9 @@ internal static class PortHolder
             string name = Path.GetFileName(arguments[index].Replace('\\', '/'));
             if (name.Equals("RunicArtifex.Tool", StringComparison.OrdinalIgnoreCase) ||
                 name.Equals("RunicArtifex.Tool.dll", StringComparison.OrdinalIgnoreCase) ||
-                name.Equals("RunicArtifex.Tool.exe", StringComparison.OrdinalIgnoreCase))
+                name.Equals("RunicArtifex.Tool.exe", StringComparison.OrdinalIgnoreCase) ||
+                name.Equals("rax", StringComparison.OrdinalIgnoreCase) ||
+                name.Equals("rax.exe", StringComparison.OrdinalIgnoreCase))
             {
                 return arguments.Skip(index + 1).Contains("dev", StringComparer.Ordinal);
             }
