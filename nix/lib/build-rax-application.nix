@@ -159,8 +159,8 @@ let
     )
   ) lockFiles;
   nativeServer' = if nativeServer == null then usesNativeServerPackage else nativeServer;
-  # D079.32: runicServer, 0.24's name of runicArtifexServer, for one minor with a warning. Without it, the `...` of the
-  # arguments would pass it on to buildDotnetModule, and the build would ignore it.
+  # D079.32: 0.24's name of runicArtifexServer (formerServer), for one minor with a warning. Without it, the `...` of
+  # the arguments would pass it on to buildDotnetModule, and the build would ignore it.
   formerServer = args."runicServer" or null; # rax-rename: keep
   formerServerWarning = "buildRunicArtifexApplication: runicServer is renamed to runicArtifexServer (D079.32); the former name is removed after 0.25."; # rax-rename: keep
   runicArtifexServer' =

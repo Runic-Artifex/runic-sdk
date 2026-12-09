@@ -111,7 +111,7 @@ test("the shipped guard files match old-names.json", () => {
   assert.match(tool, /<Compile Include="\.\.\/\.\.\/packages\/dotnet\/RunicArtifex\.Application\.Views\/rename\/RenamedEnvironmentVariables\.g\.cs"/);
 });
 
-// The review of 0.24's variables (D079.25, D090.1): each one 0.24's packages and tools read, renamed RUNIC_X -> RAX_X,
+// The review of 0.24's variables (D079.25, D090.1): each one 0.24's packages and tools read under the former prefix,
 // and read by 0.25 only under its new name. Not listed: RAX_DEV_STOP_ON_INPUT, which Runic DevKit 0.24 sets for every
 // dev run under its former name (a failure there would stop DevKit 0.24 with this release); RAX_LOCALE, which only the
 // template's Program.cs reads, the application's own code; RAX_BATCH_COMMAND_LINE, which the tool sets for the cmd.exe it
