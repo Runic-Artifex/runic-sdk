@@ -32,7 +32,7 @@ internal sealed class WindowsThumbnails : IDesktopThumbnails
             try { completion.TrySetResult(WindowsSupport.IsAvailable ? Extract(path, size) : throw new PlatformNotSupportedException()); }
             catch (Exception error) { completion.TrySetException(error); }
             finally { Extractions.Release(); }
-        }) { IsBackground = true, Name = "Runic thumbnail" };
+        }) { IsBackground = true, Name = "Runic Artifex thumbnail" };
         thread.SetApartmentState(ApartmentState.STA);
         try { thread.Start(); }
         catch { Extractions.Release(); throw; }

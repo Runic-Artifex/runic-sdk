@@ -5,7 +5,7 @@ using System.IO;
 namespace RunicArtifex.Application.Tool;
 
 /// <summary>
-/// The Runic DevTools extension (#1044): an unpacked Manifest V3 Chrome DevTools extension with a "Runic" panel and an
+/// The Runic Artifex DevTools extension (#1044): an unpacked Manifest V3 Chrome DevTools extension with a "Runic Artifex" panel and an
 /// Elements pane, which reads Runic Artifex Inspect's development API on pages that vite-plugin-rax's development client
 /// serves. It ships in this tool's package, next to its assembly, so its path is stable for an installed tool version.
 /// <c>dev</c> prints it and writes it to the session file (<c>devtoolsExtension</c>), where a browser launch can pass it
@@ -75,7 +75,7 @@ internal static class DevToolsExtension
 
     /// <summary>The line <c>dev</c> prints when the page has a development server that serves Inspect.</summary>
     internal static string Hint(string directory) =>
-        $"[dev] DevTools extension: {directory} (Chrome or Edge: Load unpacked; adds a Runic panel and an Elements pane)";
+        $"[dev] DevTools extension: {directory} (Chrome or Edge: Load unpacked; adds a Runic Artifex panel and an Elements pane)";
 
     /// <summary>
     /// How the Window's WebView2 gets the extension, which <c>dev</c> prints after <see cref="Hint"/> on Windows: loaded

@@ -46,8 +46,8 @@ internal static class DoctorApplication
         DoctorTargetRid? target = null)
     {
         Console.WriteLine(target is null
-            ? $"Runic Application doctor: {project.ProjectPath}"
-            : $"Runic Application doctor: {project.ProjectPath} (target {target.Value})");
+            ? $"Runic Artifex Application doctor: {project.ProjectPath}"
+            : $"Runic Artifex Application doctor: {project.ProjectPath} (target {target.Value})");
         foreach (DoctorCheck check in report.Checks)
         {
             Console.WriteLine(

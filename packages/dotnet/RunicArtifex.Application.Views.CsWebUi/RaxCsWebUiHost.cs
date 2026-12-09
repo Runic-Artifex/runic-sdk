@@ -232,7 +232,7 @@ public sealed class RaxCsWebUiHost : IRaxWindowHost
 
     private static readonly RaxWindowDiagnostic OwnerUnsupported = new(OwnerUnsupportedCode,
         "CS-WebUI cannot own windows or make one modal, so the Window opens on its own.",
-        "Remove RaxWindowOptions.Owner and Modality on CS-WebUI, or run on Runic Desktop.")
+        "Remove RaxWindowOptions.Owner and Modality on CS-WebUI, or run on Runic Artifex Desktop.")
     {
         Severity = RaxWindowDiagnosticSeverity.Warning,
         Option = "RaxWindowOptions.Owner",
@@ -610,7 +610,7 @@ public sealed class RaxCsWebUiHost : IRaxWindowHost
                     if (OperatingSystem.IsMacOS()) CsWebUiMacMainQueue.Wake();
                 }
             })
-            { IsBackground = true, Name = "Runic CS-WebUI wait" };
+            { IsBackground = true, Name = "Runic Artifex CS-WebUI wait" };
             waiter.Start();
             while (Volatile.Read(ref waited) == 0)
                 if (!ServeMainQueue()) break;

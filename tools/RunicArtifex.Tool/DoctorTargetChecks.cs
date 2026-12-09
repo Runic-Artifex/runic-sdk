@@ -93,7 +93,7 @@ internal static class DoctorTargetChecks
         }
         SupportTarget? support = FindSupport(project.Host, target.Value);
         string assumed = project.Host == RaxViewsHost.Unknown
-            ? " The project references no Runic Views host, so doctor assumed the most permissive host."
+            ? " The project references no Runic Artifex Views host, so doctor assumed the most permissive host."
             : string.Empty;
         switch (support?.Status)
         {
@@ -101,7 +101,7 @@ internal static class DoctorTargetChecks
                 checks.Add(Pass(id, $"{target.Value} is CI-verified: {Support.CiVerifiedMeaning}{assumed}"));
                 return true;
             case SupportStatus.PackagedUnverified:
-                checks.Add(Warn(id, $"{target.Value} has native support but is not verified by Runic CI. {support.Reason}{assumed}",
+                checks.Add(Warn(id, $"{target.Value} has native support but is not verified by Runic Artifex CI. {support.Reason}{assumed}",
                     "Run the published application on a real target machine before you ship it."));
                 return true;
             case SupportStatus.Unsupported:
@@ -110,7 +110,7 @@ internal static class DoctorTargetChecks
             default:
                 checks.Add(Fail(id, project.Host == RaxViewsHost.Wpf
                     ? $"The WPF host runs only on Windows, so it does not support {target.Value}."
-                    : $"Runic Views Window hosts do not support {target.Value}.", SupportedRidsRemediation(project.Host)));
+                    : $"Runic Artifex Views Window hosts do not support {target.Value}.", SupportedRidsRemediation(project.Host)));
                 return false;
         }
     }
@@ -140,8 +140,8 @@ internal static class DoctorTargetChecks
         string[] verified = [.. HostTargets(host)
             .Where(entry => entry.Status == SupportStatus.CiVerified).Select(entry => entry.Rid).Distinct()];
         return verified.Length == 0
-            ? "See the supported platforms in the Runic SDK README."
-            : $"Publish for {string.Join(", ", verified)}, which Runic CI verifies.";
+            ? "See the supported platforms in the Runic Artifex SDK README."
+            : $"Publish for {string.Join(", ", verified)}, which Runic Artifex CI verifies.";
     }
 
     private static void CheckRuntimeIdentifiers(List<DoctorCheck> checks, DoctorProjectConfiguration project, DoctorTargetRid target)
@@ -255,7 +255,7 @@ internal static class DoctorTargetChecks
         {
             case RaxViewsHost.Desktop:
             {
-                string requirement = $"Runic Desktop's embedded window on {target.Value} needs {webView}.";
+                string requirement = $"Runic Artifex Desktop's embedded window on {target.Value} needs {webView}.";
                 if (!sameOs)
                 {
                     checks.Add(Pass(id, $"{requirement} A {DescribeOs(runtime.Platform.Os)} machine cannot inspect a {DescribeOs(target.Family)} target."));
@@ -298,7 +298,7 @@ internal static class DoctorTargetChecks
                 return;
             }
             default:
-                checks.Add(Warn(id, "The project references no Runic Views host, so the target's presentation requirements are unknown.",
+                checks.Add(Warn(id, "The project references no Runic Artifex Views host, so the target's presentation requirements are unknown.",
                     $"Reference {DoctorProjectConfiguration.DesktopPackage} or {DoctorProjectConfiguration.CsWebUiPackage}."));
                 return;
         }

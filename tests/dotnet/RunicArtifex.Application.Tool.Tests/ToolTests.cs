@@ -1602,7 +1602,7 @@ internal sealed partial class ToolTests
         };
         var report = new DoctorReport(
         [
-            new DoctorCheck(DoctorStatus.Pass, "views-window", "The project uses the Runic Views Window model."),
+            new DoctorCheck(DoctorStatus.Pass, "views-window", "The project uses the Runic Artifex Views Window model."),
             new DoctorCheck(DoctorStatus.Warning, "compatibility-set", "Not restored.", "Run 'dotnet rax dev'."),
             new DoctorCheck(DoctorStatus.Failure, "lock-file", "The workspace has no 'package-lock.json'.", "Run npm and commit its lock file."),
         ]);
@@ -2277,9 +2277,9 @@ internal sealed partial class ToolTests
         DoctorReport missing = Inspect(both, new FakeDoctorRuntime(authority.Toolchain) { Executables = ["chromium"] });
         DoctorCheck hosts = Check(missing, "views-hosts");
         Equal(DoctorStatus.Pass, hosts.Status);
-        Contains(hosts.Message, "Found 2 Runic Views hosts");
+        Contains(hosts.Message, "Found 2 Runic Artifex Views hosts");
         Contains(hosts.Message, "CS-WebUI, checked by browser");
-        Contains(hosts.Message, "Runic Desktop with GTK 3 and WebKitGTK 4.1, checked by desktop-runtime and platform-services");
+        Contains(hosts.Message, "Runic Artifex Desktop with GTK 3 and WebKitGTK 4.1, checked by desktop-runtime and platform-services");
         Equal(DoctorStatus.Pass, Check(missing, "browser").Status);
         DoctorCheck desktop = Check(missing, "desktop-runtime");
         Equal(DoctorStatus.Warning, desktop.Status);
@@ -2301,7 +2301,7 @@ internal sealed partial class ToolTests
         DoctorReport gtk4 = Inspect(both with { UsesGtk4 = true, DirectReferences = ["RunicArtifex.Application.Views.Desktop", "RunicArtifex.Desktop.Gtk4"] },
             new FakeDoctorRuntime(authority.Toolchain));
         False(gtk4.Checks.Any(static check => check.Name == "desktop-runtime"), "desktop-runtime repeated the GTK 4 profile's check.");
-        Contains(Check(gtk4, "views-hosts").Message, "Runic Desktop with the GTK 4 profile, checked by gtk4-profile");
+        Contains(Check(gtk4, "views-hosts").Message, "Runic Artifex Desktop with the GTK 4 profile, checked by gtk4-profile");
         Equal(DoctorStatus.Warning, Check(gtk4, "gtk4-profile").Status);
 
         var windows = new DoctorHostPlatform("win", "x64", false, "10.0.26100");
@@ -2316,7 +2316,7 @@ internal sealed partial class ToolTests
         DoctorReport rid = InspectTarget(both, "linux-x64", new FakeDoctorRuntime(authority.Toolchain) { Executables = ["chromium"] });
         Equal(DoctorStatus.Warning, Check(rid, "desktop-runtime").Status);
         Equal(DoctorStatus.Pass, Check(rid, "views-hosts").Status);
-        Contains(Check(rid, "views-hosts").Message, "Runic Desktop with GTK 3 and WebKitGTK 4.1, checked by desktop-runtime");
+        Contains(Check(rid, "views-hosts").Message, "Runic Artifex Desktop with GTK 3 and WebKitGTK 4.1, checked by desktop-runtime");
         Contains(Check(rid, "views-hosts").Message, "CS-WebUI, checked by browser and the target checks");
         Contains(Check(rid, "views-hosts").Message, "The target checks follow CS-WebUI.");
         // From another operating system nothing checks Runic Desktop, so views-hosts warns instead of passing.
@@ -2324,7 +2324,7 @@ internal sealed partial class ToolTests
         False(remote.Checks.Any(static check => check.Name == "desktop-runtime"), "A Windows machine probed Linux libraries.");
         DoctorCheck uncovered = Check(remote, "views-hosts");
         Equal(DoctorStatus.Warning, uncovered.Status);
-        Contains(uncovered.Message, "Runic Desktop with GTK 3 and WebKitGTK 4.1, which --runtime linux-x64 cannot check from this Windows machine");
+        Contains(uncovered.Message, "Runic Artifex Desktop with GTK 3 and WebKitGTK 4.1, which --runtime linux-x64 cannot check from this Windows machine");
         Contains(uncovered.Remediation ?? string.Empty, "'dotnet rax doctor --runtime linux-x64' on a Linux machine");
         // The GTK 4 profile's libraries are probed the same way.
         DoctorReport gtk4Rid = InspectTarget(both with { UsesGtk4 = true, DirectReferences = ["RunicArtifex.Application.Views.Desktop", "RunicArtifex.Desktop.Gtk4"] },
@@ -2351,13 +2351,13 @@ internal sealed partial class ToolTests
 
         DoctorCheck none = Check(Inspect(wpf with { Hosts = [] }, new FakeDoctorRuntime(authority.Toolchain)), "views-hosts");
         Equal(DoctorStatus.Warning, none.Status);
-        Contains(none.Message, "references no Runic Views host");
+        Contains(none.Message, "references no Runic Artifex Views host");
         Contains(none.Remediation ?? string.Empty, "RunicArtifex.Application.Views.Wpf");
         // An adapter that arrives through another package or project sets _RaxApplicationHostAdapter.
         DoctorCheck indirect = Check(Inspect(wpf with { Hosts = [], ReferencesHostAdapter = true }, new FakeDoctorRuntime(authority.Toolchain)), "views-hosts");
         Equal(DoctorStatus.Warning, indirect.Status);
-        Contains(indirect.Message, "A Runic Views host is referenced indirectly");
-        DoesNotContain(indirect.Message, "references no Runic Views host");
+        Contains(indirect.Message, "A Runic Artifex Views host is referenced indirectly");
+        DoesNotContain(indirect.Message, "references no Runic Artifex Views host");
 
         // A WPF-only project's --rid checks follow WPF, which runs on Runic Desktop's Windows layer.
         DoctorProjectConfiguration primary = wpf with { Host = RaxViewsHost.Wpf };

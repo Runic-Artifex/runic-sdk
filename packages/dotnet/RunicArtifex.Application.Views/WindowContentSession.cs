@@ -1227,7 +1227,7 @@ public sealed class WindowContentSession : IDisposable
     {
         if (_modelContexts.TryGet(viewModel, out var owner) && !ReferenceEquals(owner, context))
             throw new InvalidOperationException(
-                $"{viewModel.GetType().FullName} is bound to a different Runic model context than the window that presents it. "
+                $"{viewModel.GetType().FullName} is bound to a different Runic Artifex model context than the window that presents it. "
                 + "Create the window with that ViewModel's IRaxModelContext (WindowContentSessionOptions.ModelContext, or "
                 + "resolve the ViewModel from the window's service scope), or do not bind it to another context.");
     }
@@ -1482,7 +1482,7 @@ public sealed class WindowContentSession : IDisposable
                 BridgeTelemetry.RecordFailure("mount", null, null, exception);
                 if (_session.HasLogger)
                     ViewsLog.MountFailed(_session.Logger, exception, Route, BridgeTelemetry.ErrorType(exception));
-                else Console.Error.WriteLine($"Runic View mount failed: {exception}");
+                else Console.Error.WriteLine($"Runic Artifex View mount failed: {exception}");
                 throw;
             }
         }

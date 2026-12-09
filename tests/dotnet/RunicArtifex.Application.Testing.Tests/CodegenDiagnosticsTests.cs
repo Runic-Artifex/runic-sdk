@@ -594,7 +594,7 @@ internal sealed partial class CodegenDiagnosticsTests
                 {
                     public string Caption => "hidden";
                 }
-                """, "RAXBRIDGE006", "internal sealed partial class HiddenWindow", "Fixture.HiddenWindow: a Runic Window or View must be a public").ConfigureAwait(false);
+                """, "RAXBRIDGE006", "internal sealed partial class HiddenWindow", "Fixture.HiddenWindow: a Runic Artifex Window or View must be a public").ConfigureAwait(false);
             await RejectAt("EmptyViewModel", """
                 public sealed class EmptyViewModel : FixtureModel
                 {
@@ -1126,7 +1126,7 @@ internal sealed partial class CodegenDiagnosticsTests
             var warnings = missingViewOutput.Split('\n').Where(text => text.Contains("warning RAXBRIDGE013:", StringComparison.Ordinal)).ToArray();
             Require(missingViewExit == 0 && warnings.Length == 3
                     && warnings.All(text => text.StartsWith($"{Path.Combine(missingViewDirectory, "Fixture.cs")}({orphanLine},", StringComparison.Ordinal)
-                        && text.Contains("Fixture.OrphanViewModel is assignable to IPage but has no Runic View", StringComparison.Ordinal)
+                        && text.Contains("Fixture.OrphanViewModel is assignable to IPage but has no Runic Artifex View", StringComparison.Ordinal)
                         && text.Contains("'public sealed partial class OrphanView : RaxView<OrphanViewModel>;'", StringComparison.Ordinal))
                     && warnings.Any(text => text.Contains("ShellViewModel.Main:", StringComparison.Ordinal) && text.Contains("pushing it to this navigation region throws NotSupportedException", StringComparison.Ordinal))
                     && warnings.Any(text => text.Contains("ShellViewModel.Detail:", StringComparison.Ordinal))
@@ -1190,7 +1190,7 @@ internal sealed partial class CodegenDiagnosticsTests
                 Preamble + BaseViewSource).ConfigureAwait(false);
             var baseViewWarnings = baseViewOutput.Split('\n').Where(text => text.Contains("warning RAXBRIDGE013:", StringComparison.Ordinal)).ToArray();
             Require(baseViewExit == 0 && baseViewWarnings.Length == 1
-                    && baseViewWarnings[0].Contains("LogViewModel.Pages: Fixture.StrayPageViewModel is assignable to ILogPage but has no Runic View", StringComparison.Ordinal)
+                    && baseViewWarnings[0].Contains("LogViewModel.Pages: Fixture.StrayPageViewModel is assignable to ILogPage but has no Runic Artifex View", StringComparison.Ordinal)
                     && !baseViewOutput.Contains("ControllerLogViewModel", StringComparison.Ordinal)
                     && !baseViewOutput.Contains("InstallerLogViewModel", StringComparison.Ordinal)
                     && !baseViewOutput.Contains("DetailedSummaryPageViewModel", StringComparison.Ordinal),
@@ -1235,7 +1235,7 @@ internal sealed partial class CodegenDiagnosticsTests
                 .ConfigureAwait(false);
             Require(optionalLoadExit != 0 && optionalLoadOutput.Contains("error RAXBRIDGE005:", StringComparison.Ordinal),
                 $"Optional generation hid an unloadable model assembly.\n{optionalLoadOutput}");
-            await Reject("RequiredNoViews", NoViews, "error RAXBRIDGE006:", "no Runic Window/View classes found")
+            await Reject("RequiredNoViews", NoViews, "error RAXBRIDGE006:", "no Runic Artifex Window/View classes found")
                 .ConfigureAwait(false);
             // Optional only forgives a missing Window: an invalid View still fails.
             var (optionalViewExit, invalidViewOutput, _) = await RunGeneratorAsync(generator, temporaryRoot, "OptionalInvalidView", Preamble + """

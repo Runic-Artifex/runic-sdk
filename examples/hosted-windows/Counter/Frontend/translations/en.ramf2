@@ -9,7 +9,7 @@ page {
   count = Count
   increment = Increment
   reset = Reset…
-  documentation = Runic documentation
+  documentation = Runic Artifex documentation
 }
 
 # The native menu bar, which Program.cs sets again on each language switch.
@@ -18,7 +18,7 @@ menu {
   increment = Increment
   reset = Reset…
   help = Help
-  documentation = Runic documentation
+  documentation = Runic Artifex documentation
 }
 
 # The message box that Reset… shows.

@@ -88,7 +88,7 @@ internal sealed record DevOptions(
     internal bool Browser { get; init; }
 
     /// <summary>
-    /// False with <c>--no-devtools-extension</c>: on Windows, dev does not add the Runic DevTools extension to the
+    /// False with <c>--no-devtools-extension</c>: on Windows, dev does not add the Runic Artifex DevTools extension to the
     /// Window's <c>RAX_DESKTOP_DEVTOOLS_EXTENSIONS</c> (<see cref="Tool.DevToolsExtension.ForWindow"/>).
     /// </summary>
     internal bool DevToolsExtension { get; init; } = true;

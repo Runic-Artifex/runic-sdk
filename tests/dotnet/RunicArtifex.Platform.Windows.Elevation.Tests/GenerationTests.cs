@@ -113,7 +113,7 @@ internal sealed class GenerationTests
         {
             var (exit, output) = await project.BuildAsync(target);
             var errors = output.Split('\n').Where(l => l.Contains("error ", StringComparison.Ordinal)).Select(l => l.Trim()).Distinct().ToList();
-            Check(exit != 0 && errors.Count == 1 && errors[0].StartsWith(Path.Combine(project.Directory, "fixture.proj") + " : error RAXPA108: The Runic build property RunicElevatedHelper is renamed to RaxWindowsElevatedHelper. Rename it in fixture.proj, its imports or the command line.", StringComparison.Ordinal),
+            Check(exit != 0 && errors.Count == 1 && errors[0].StartsWith(Path.Combine(project.Directory, "fixture.proj") + " : error RAXPA108: The Runic Artifex build property RunicElevatedHelper is renamed to RaxWindowsElevatedHelper. Rename it in fixture.proj, its imports or the command line.", StringComparison.Ordinal),
                 $"{target}: only RAXPA108, the helper checks do not run: {output}");
         }
         var pinned = await project.EvaluateAsync("ApplicationManifest", "IlcStandaloneGCSupport", "EventSourceSupport");

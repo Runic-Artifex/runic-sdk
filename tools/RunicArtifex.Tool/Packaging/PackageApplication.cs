@@ -140,7 +140,7 @@ internal static class PackageApplication
         if (runtimes.Count > 1)
         {
             throw new DevUsageException(PackageCodes.WrongOperatingSystem, options.Target == PackageTarget.MacOS
-                ? $"package {target} takes one runtime identifier; Runic supports macOS on Apple silicon only and makes no universal bundle. Use --runtime osx-arm64."
+                ? $"package {target} takes one runtime identifier; Runic Artifex supports macOS on Apple silicon only and makes no universal bundle. Use --runtime osx-arm64."
                 : $"package {target} takes one runtime identifier.");
         }
         string runtime = runtimes[0];

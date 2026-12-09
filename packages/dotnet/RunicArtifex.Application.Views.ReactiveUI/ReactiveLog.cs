@@ -20,7 +20,7 @@ internal static partial class ReactiveLog
     internal static partial void CommandFailed(ILogger logger, Exception? exception, string source, string errorType);
 
     [LoggerMessage(EventId = 1043, EventName = "ReactiveSchedulerOutsideModelTurn", Level = LogLevel.Warning,
-        Message = "Work was scheduled on ReactiveUI's main-thread scheduler outside a Runic model turn, from {Source}, so it runs on {Fallback}, not on a model context. Observe a background source on the context's scheduler instead, for example ObserveOn with an injected scheduler. Later occurrences from this source are not logged.")]
+        Message = "Work was scheduled on ReactiveUI's main-thread scheduler outside a Runic Artifex model turn, from {Source}, so it runs on {Fallback}, not on a model context. Observe a background source on the context's scheduler instead, for example ObserveOn with an injected scheduler. Later occurrences from this source are not logged.")]
     internal static partial void OutsideModelTurn(ILogger logger, string source, string fallback);
 
     [LoggerMessage(EventId = 1090, EventName = "ReactiveSchedulerKept", Level = LogLevel.Information,

@@ -60,7 +60,7 @@ internal sealed class NavShellBridge : global::RunicArtifex.Application.Views.Ge
                     if (vm.Main?.Current is null) { content.Clear(vm, "Main"); writer.WriteNullValue(); }
                     else if (MainSlot.Find(vm.Main?.Current!) is { } presentation)
                         RaxBridgePresentation.Write(writer, presentation.Present(content, vm, "Main", vm.Main?.Current!));
-                    else { var unregistered = vm.Main?.Current!; throw new global::System.NotSupportedException($"The navigation region NavShellViewModel.Main cannot present {unregistered.GetType().FullName}: the Bridge generator found no Runic View for it. Declare one in the project that generates this Bridge, for example 'public sealed partial class {(unregistered.GetType().Name.EndsWith("ViewModel", global::System.StringComparison.Ordinal) ? unregistered.GetType().Name[..^9] : unregistered.GetType().Name)}View : RaxView<{unregistered.GetType().Name}>;', and rebuild."); }
+                    else { var unregistered = vm.Main?.Current!; throw new global::System.NotSupportedException($"The navigation region NavShellViewModel.Main cannot present {unregistered.GetType().FullName}: the Bridge generator found no Runic Artifex View for it. Declare one in the project that generates this Bridge, for example 'public sealed partial class {(unregistered.GetType().Name.EndsWith("ViewModel", global::System.StringComparison.Ordinal) ? unregistered.GetType().Name[..^9] : unregistered.GetType().Name)}View : RaxView<{unregistered.GetType().Name}>;', and rebuild."); }
                     return;
                 }
             }

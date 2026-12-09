@@ -27,7 +27,7 @@ internal static unsafe class ComApartment
             catch (OperationCanceledException error) { completion.SetCanceled(error.CancellationToken); }
             catch (Exception error) { completion.SetException(error); }
             finally { if (initialized && OperatingSystem.IsWindowsVersionAtLeast(6, 1)) PInvoke.CoUninitialize(); }
-        }) { IsBackground = true, Name = "Runic Windows administration" };
+        }) { IsBackground = true, Name = "Runic Artifex Windows administration" };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         return completion.Task;

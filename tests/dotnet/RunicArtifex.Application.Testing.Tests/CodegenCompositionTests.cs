@@ -20,7 +20,7 @@ internal sealed partial class CodegenDiagnosticsTests
         foreach (var text in new[]
         {
             "namespace Fixture;",
-            "/// <summary>Registers this project's generated Runic Views for dependency injection.</summary>",
+            "/// <summary>Registers this project's generated Runic Artifex Views for dependency injection.</summary>",
             "[global::System.CodeDom.Compiler.GeneratedCode(\"RunicArtifex.Application.Views.Codegen\", \"",
             "[global::System.Diagnostics.CodeAnalysis.ExcludeFromCodeCoverage]",
             "public static class RaxViewsComposition",
@@ -106,8 +106,8 @@ internal sealed partial class CodegenDiagnosticsTests
             """;
         foreach (var (name, source, flavor, expected) in new[]
         {
-            ("NoAdapterCommand", ReactiveCommand, "none", "GoViewModel.GoCommand is a ReactiveUI command, but the project references no Runic ReactiveUI adapter"),
-            ("NoAdapterInteraction", ReactiveInteraction, "none", "AskViewModel.Confirm is a ReactiveUI interaction, but the project references no Runic ReactiveUI adapter"),
+            ("NoAdapterCommand", ReactiveCommand, "none", "GoViewModel.GoCommand is a ReactiveUI command, but the project references no Runic Artifex ReactiveUI adapter"),
+            ("NoAdapterInteraction", ReactiveInteraction, "none", "AskViewModel.Confirm is a ReactiveUI interaction, but the project references no Runic Artifex ReactiveUI adapter"),
             ("MixedInteraction", ReactiveInteraction, "reactive", "AskViewModel.Confirm is a ReactiveUI.Primitives ReactiveUI interaction, but the project references RunicArtifex.Application.Views.ReactiveUI.Reactive"),
         })
         {
@@ -151,8 +151,8 @@ internal sealed partial class CodegenDiagnosticsTests
             Require(error is not null, "A stale generated-code contract did not throw RaxBridgeContractException.");
             var name = assembly.GetName().Name!;
             Require(error!.AssemblyName == name
-                && error.Message.StartsWith("RAXBRIDGE038: the generated Runic Bridges in " + name + " were built against an older Runic release", StringComparison.Ordinal)
-                && error.Message.Contains($"Rebuild this library against Runic {RaxBridgeContractException.RuntimeVersion}.", StringComparison.Ordinal)
+                && error.Message.StartsWith("RAXBRIDGE038: the generated Runic Artifex Bridges in " + name + " were built against an older Runic Artifex release", StringComparison.Ordinal)
+                && error.Message.Contains($"Rebuild this library against Runic Artifex {RaxBridgeContractException.RuntimeVersion}.", StringComparison.Ordinal)
                 && error.Message.EndsWith("/docs/diagnostics.md#raxbridge038", StringComparison.Ordinal),
                 $"The stale composition's message is not the rebuild error:\n{error.Message}");
             Require(services.Count == 0, $"The stale composition registered {services.Count} services before failing.");

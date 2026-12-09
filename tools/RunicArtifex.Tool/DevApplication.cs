@@ -35,7 +35,7 @@ internal static class DevApplication
     /// The line dev prints when it restarts the Window process itself. The README's IDE contract names its prefix,
     /// <c>[dev] Reloading</c>, which the template's tasks.json waits on.
     /// </summary>
-    internal const string ReloadingLine = "[dev] Reloading the Runic Views Window application.";
+    internal const string ReloadingLine = "[dev] Reloading the Runic Artifex Views Window application.";
 
     /// <summary>
     /// A failure as one line in MSBuild's canonical form, <c>&lt;project&gt; : error RAXDEV1007: &lt;message&gt;</c>, which VS Code's
@@ -69,7 +69,7 @@ internal static class DevApplication
                 "so the address moved to a port free on both; the page opens it.";
         return $"[dev] Browser: the Window serves without a native window (--browser). Open {codeUrl} " +
             $"in Chrome or Edge, or the page obj/rax/{BrowserEntry.CodeFileName}, as your IDE's launch configuration does. " +
-            "The code admits one browser, which keeps the address after the Window restarts: a Runic Desktop page reloads " +
+            "The code admits one browser, which keeps the address after the Window restarts: a Runic Artifex Desktop page reloads " +
             "itself, a CS-WebUI page needs a reload. The pages run on Chromium, not the Window's WebView, and native window " +
             $"features such as dialogs and menus report OwnerUnavailable.{moved}";
     }
@@ -793,7 +793,7 @@ internal static class DevApplication
         $"{project} : warning {LegacyTargetsCode}: The project's RunicArtifex.Application.Views build targets are older than RunicArtifex.Tool " +
         $"{typeof(DevApplication).Assembly.GetName().Version?.ToString(3)}: they do not read RaxApplicationFrontendDevSessionProject, so dev " +
         "installs the frontend packages itself and turns the frontend build off for every project it builds, and a client " +
-        "library's compiled frontend package is not built. Update the project's Runic packages to the tool's version.";
+        "library's compiled frontend package is not built. Update the project's Runic Artifex packages to the tool's version.";
 
     /// <summary>
     /// A package.json without dependencies installs no node_modules, so there
@@ -1147,7 +1147,7 @@ internal static class DevApplication
         DevOptions options)
     {
         Console.WriteLine($"[dev] Project: {configuration.ProjectPath}");
-        Console.WriteLine("[dev] Model: Runic Views Window project");
+        Console.WriteLine("[dev] Model: Runic Artifex Views Window project");
         Console.WriteLine(
             configuration.HasDevelopmentServer
                 ? $"[dev] Frontend: {configuration.DevelopmentServerKind} dev server " +

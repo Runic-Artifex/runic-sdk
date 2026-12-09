@@ -4,7 +4,7 @@
   "contract": {"id":"rax.views","version":5},
   "set": "handshake",
   "roles": ["client"],
-  "description": "Another release: a producer under the name the rename of 0.25 gives Runic's producer, RunicArtifex.Application.Views, of another version and without release, is Runic's producer during the rename window. It is reported once with the version diagnostic, and the client keeps working.",
+  "description": "Another release: a producer under the name the rename of 0.25 gives Runic Artifex's producer, RunicArtifex.Application.Views, of another version and without release, is Runic Artifex's producer during the rename window. It is reported once with the version diagnostic, and the client keeps working.",
   "view": "notes",
   "ids": {
     "c1": {"kind":"connection"},

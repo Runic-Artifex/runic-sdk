@@ -24,7 +24,7 @@
     {
       "id": "RAXBRIDGE005",
       "severity": "error",
-      "title": "An assembly, a Runic View or a bridged member's type could not be loaded"
+      "title": "An assembly, a Runic Artifex View or a bridged member's type could not be loaded"
     },
     {
       "id": "RAXBRIDGE006",
@@ -114,7 +114,7 @@
     {
       "id": "RAXBRIDGE023",
       "severity": "error",
-      "title": "The application references Runic ReactiveUI adapters of both ReactiveUI flavors"
+      "title": "The application references Runic Artifex ReactiveUI adapters of both ReactiveUI flavors"
     },
     {
       "id": "RAXBRIDGE024",
@@ -124,7 +124,7 @@
     {
       "id": "RAXBRIDGE025",
       "severity": "error",
-      "title": "A ReactiveUI command or interaction without the Runic ReactiveUI adapter of its flavor"
+      "title": "A ReactiveUI command or interaction without the Runic Artifex ReactiveUI adapter of its flavor"
     },
     {
       "id": "RAXBRIDGE026",
@@ -184,12 +184,12 @@
     {
       "id": "RAXBRIDGE037",
       "severity": "error",
-      "title": "The build has no Runic Translations ESM for the page, or its directory holds other files"
+      "title": "The build has no Runic Artifex Translations ESM for the page, or its directory holds other files"
     },
     {
       "id": "RAXBRIDGE038",
       "severity": "error",
-      "title": "Generated Bridges were built against another Runic release than the running runtime"
+      "title": "Generated Bridges were built against another Runic Artifex release than the running runtime"
     },
     {
       "id": "RAXBRIDGE039",
@@ -364,7 +364,7 @@
     {
       "id": "RAXBRIDGE097",
       "severity": "error",
-      "title": "dotnet tool restore failed for the Runic Translations tool"
+      "title": "dotnet tool restore failed for the Runic Artifex Translations tool"
     }
   ]
 }

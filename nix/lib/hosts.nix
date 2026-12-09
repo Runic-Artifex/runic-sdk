@@ -58,4 +58,4 @@ host:
 if host == null then
   none
 else
-  hosts.${host} or (throw "Runic: host must be one of ${lib.concatStringsSep ", " (lib.attrNames hosts)}, not ${toString host}")
+  hosts.${host} or (throw "Runic Artifex: host must be one of ${lib.concatStringsSep ", " (lib.attrNames hosts)}, not ${toString host}")

@@ -61,7 +61,7 @@ internal static class PackageCommands
         CancellationToken cancellationToken,
         [Option("--project", "-p", Description = ProjectDescription)] string project = "",
         [Option("--configuration", "-c", Description = ConfigurationDescription)] string configuration = "Release",
-        [Option("--runtime", "--rid", "-r", Description = RuntimeDescription + " Runic supports osx-arm64 (Apple silicon) only.")] string runtime = "",
+        [Option("--runtime", "--rid", "-r", Description = RuntimeDescription + " Runic Artifex supports osx-arm64 (Apple silicon) only.")] string runtime = "",
         [Option("--output-directory", "-o", Description = OutputDescription)] string outputDirectory = "",
         [Option("--frontend-bundle", ValueName = "DIR", Description = FrontendBundleDescription)] string frontendBundle = "",
         [Option("--sign", ValueName = "IDENTITY", Description = "Sign with this identity from the keychain instead of ad hoc: Developer ID Application, or Apple Distribution for the Mac App Store.")] string sign = "",

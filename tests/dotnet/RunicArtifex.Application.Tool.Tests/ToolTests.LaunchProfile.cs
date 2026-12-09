@@ -95,7 +95,7 @@ internal sealed partial class ToolTests
             """);
         SequenceEqual(
             ["rax.dev must be \"no-window\" or \"off\"", "rax.page must be true or false", "rax.devArguments must be an array of strings",
-                "rax.window is not a key Runic reads"],
+                "rax.window is not a key Runic Artifex reads"],
             wrong.Profiles[0].RaxProblems.ToArray());
         Equal("\"rax\" is not an object", LaunchSettings.Parse("l.json", """{ "profiles": { "A": { "rax": [] } } }""").Profiles[0].RaxProblems.Single());
         True(LaunchSettings.Parse("l.json", "{ not json").Error is { Length: > 0 }, "Invalid JSON is an error.");
@@ -172,7 +172,7 @@ internal sealed partial class ToolTests
         SequenceEqual(["--", "/verbose", "two words", "/extra"], HostProcessController.ApplicationArguments(both).ToArray());
         string warning = warnings.Single();
         Contains(warning, $"{mock.ProjectPath} : warning RAXDEV1020: The project sets StartArguments (/mock) and launch profile 'Verbose' sets commandLineArgs (/verbose \"two words\").");
-        Contains(warning, "dotnet rax dev, Visual Studio and Runic DevKit pass both, the project's first, but dotnet run drops the profile's.");
+        Contains(warning, "dotnet rax dev, Visual Studio and Runic Artifex DevKit pass both, the project's first, but dotnet run drops the profile's.");
         Equal("[dev] Window arguments: /mock (StartArguments) /verbose \"two words\" (profile Verbose) /extra (after --)",
             DevApplication.WindowArguments(mock, both));
 
@@ -228,7 +228,7 @@ internal sealed partial class ToolTests
         DoctorCheck both = Check("/mock", MockLaunchSettings);
         Equal(DoctorStatus.Warning, both.Status);
         Contains(both.Message, "The project sets StartArguments (/mock) and launch profile 'Acme.Mock' sets commandLineArgs (/mock).");
-        Contains(both.Message, "With profile 'Verbose' in Debug: dotnet run passes /mock; dotnet rax dev, Visual Studio and Runic DevKit pass /mock /verbose \"two words\".");
+        Contains(both.Message, "With profile 'Verbose' in Debug: dotnet run passes /mock; dotnet rax dev, Visual Studio and Runic Artifex DevKit pass /mock /verbose \"two words\".");
         DoesNotContain(both.Message, "'Runic Window'");
         Contains(both.Remediation ?? string.Empty, "Arguments for Debug builds");
 

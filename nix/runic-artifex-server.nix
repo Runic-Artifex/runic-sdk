@@ -28,7 +28,7 @@ pkgs.rustPlatform.buildRustPackage {
     install -Dm644 runic-artifex-server/include/rax_server.h "$out/include/rax_server.h"
   '';
   meta = {
-    description = "Experimental native HTTP and WebSocket server for Runic Desktop surfaces";
+    description = "Experimental native HTTP and WebSocket server for Runic Artifex Desktop surfaces";
     license = lib.licenses.mit;
     platforms = lib.platforms.linux;
   };

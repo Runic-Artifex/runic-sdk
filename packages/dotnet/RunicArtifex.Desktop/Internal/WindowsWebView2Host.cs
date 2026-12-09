@@ -278,7 +278,7 @@ internal sealed partial class WindowsWebView2Host : IWebUiEmbeddedHost
         _thread = new Thread(() => Run(url))
         {
             IsBackground = true,
-            Name = "Runic Desktop WebView2",
+            Name = "Runic Artifex Desktop WebView2",
         };
         _thread.SetApartmentState(ApartmentState.STA);
         _thread.Start();

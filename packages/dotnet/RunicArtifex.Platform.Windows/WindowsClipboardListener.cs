@@ -29,7 +29,7 @@ internal sealed class WindowsClipboardListener : IAsyncDisposable
     {
         var listener = new WindowsClipboardListener(changed);
         var ready = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        new Thread(() => listener.Run(ready)) { IsBackground = true, Name = "Runic clipboard listener" }.Start();
+        new Thread(() => listener.Run(ready)) { IsBackground = true, Name = "Runic Artifex clipboard listener" }.Start();
         return await ready.Task.ConfigureAwait(false) ? listener : null;
     }
 

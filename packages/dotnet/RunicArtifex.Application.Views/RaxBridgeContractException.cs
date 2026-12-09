@@ -30,19 +30,19 @@ public sealed class RaxBridgeContractException : InvalidOperationException
     internal static RaxBridgeContractException ForContract(string assemblyName, int contractVersion)
     {
         var newer = contractVersion > BridgeGeneratedCode.ContractVersion;
-        var message = $"{DiagnosticId}: the generated Runic Bridges in {assemblyName} were built against "
-            + (newer ? "a newer" : "an older") + $" Runic release (generated-code contract {contractVersion}; "
+        var message = $"{DiagnosticId}: the generated Runic Artifex Bridges in {assemblyName} were built against "
+            + (newer ? "a newer" : "an older") + $" Runic Artifex release (generated-code contract {contractVersion}; "
             + $"RunicArtifex.Application.Views {RuntimeVersion} runs contract {BridgeGeneratedCode.ContractVersion}). "
-            + $"Rebuild this library against Runic {RuntimeVersion}"
-            + (newer ? ", or update the application's Runic packages to the release the library uses." : ".");
+            + $"Rebuild this library against Runic Artifex {RuntimeVersion}"
+            + (newer ? ", or update the application's Runic Artifex packages to the release the library uses." : ".");
         return new(WithHelpLink(message), assemblyName, null);
     }
 
     internal static RaxBridgeContractException ForStaleBridge(string assemblyName, string viewModel, Exception error)
     {
-        var message = $"{DiagnosticId}: the generated Runic Bridge for {viewModel} in {assemblyName} was built against "
-            + $"another Runic release and cannot load on RunicArtifex.Application.Views {RuntimeVersion} ({error.GetType().Name}: "
-            + $"{error.Message}). Rebuild this library against Runic {RuntimeVersion}.";
+        var message = $"{DiagnosticId}: the generated Runic Artifex Bridge for {viewModel} in {assemblyName} was built against "
+            + $"another Runic Artifex release and cannot load on RunicArtifex.Application.Views {RuntimeVersion} ({error.GetType().Name}: "
+            + $"{error.Message}). Rebuild this library against Runic Artifex {RuntimeVersion}.";
         return new(WithHelpLink(message), assemblyName, error);
     }
 

@@ -87,7 +87,7 @@ public sealed partial class BridgeShapeAnalyzer : DiagnosticAnalyzer
         if (view.IsGenericType) return;
         if (view.TypeKind != TypeKind.Class || view.DeclaredAccessibility != Accessibility.Public || view.ContainingType is not null)
         {
-            Report(context, BridgeRules.View, view, $"{FullName(view)}: a Runic Window or View must be a public, top-level concrete class.",
+            Report(context, BridgeRules.View, view, $"{FullName(view)}: a Runic Artifex Window or View must be a public, top-level concrete class.",
                 view.ContainingType is null && view.TypeKind == TypeKind.Class ? BridgeRules.FixPublic : null);
             return;
         }

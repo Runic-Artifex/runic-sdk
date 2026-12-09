@@ -428,7 +428,7 @@ internal sealed class HostedGuest : IAsyncDisposable
         DesktopLog.HostedShutdown(_logger, reason);
         _hostGone.Cancel();
         foreach (var window in _windows.Values) _ = CloseQuietlyAsync(window);
-        _desktop.RequestShutdown($"Runic host protocol: {reason}");
+        _desktop.RequestShutdown($"Runic Artifex host protocol: {reason}");
         _ = ExitIfStillRunningAsync();
     }
 

@@ -147,7 +147,7 @@ internal sealed class WindowsElevationHost : IElevationHost
         })
         {
             IsBackground = true,
-            Name = "Runic elevation prompt",
+            Name = "Runic Artifex elevation prompt",
         };
         thread.Start();
         return result.Task;

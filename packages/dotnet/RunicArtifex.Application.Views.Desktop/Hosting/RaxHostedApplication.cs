@@ -1005,7 +1005,7 @@ public sealed partial class RaxHostedApplication : IAsyncDisposable
     }
 
     private static string DefaultHostName =>
-        System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name is { Length: > 0 and <= 128 } name ? name : "Runic application";
+        System.Reflection.Assembly.GetEntryAssembly()?.GetName().Name is { Length: > 0 and <= 128 } name ? name : "Runic Artifex application";
 
     private static string DefaultHostVersion
     {

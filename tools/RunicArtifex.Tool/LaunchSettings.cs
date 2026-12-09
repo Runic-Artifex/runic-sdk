@@ -133,7 +133,7 @@ internal sealed record LaunchSettings(string Path, IReadOnlyList<LaunchProfile> 
                     problems.Add("rax.devArguments must be an array of strings");
                     break;
                 default:
-                    if (!RaxKeys.Contains(key.Name, StringComparer.Ordinal)) problems.Add($"rax.{key.Name} is not a key Runic reads");
+                    if (!RaxKeys.Contains(key.Name, StringComparer.Ordinal)) problems.Add($"rax.{key.Name} is not a key Runic Artifex reads");
                     break;
             }
         }
@@ -287,7 +287,7 @@ internal static class DevLaunch
 
     internal static string BothArgumentsMessage(string startArguments, LaunchProfile profile) =>
         $"The project sets StartArguments ({startArguments.Trim()}) and launch profile '{profile.Name}' sets commandLineArgs " +
-        $"({profile.CommandLineArgs.Trim()}). dotnet rax dev, Visual Studio and Runic DevKit pass both, the project's first, " +
+        $"({profile.CommandLineArgs.Trim()}). dotnet rax dev, Visual Studio and Runic Artifex DevKit pass both, the project's first, " +
         "but dotnet run drops the profile's. Keep each argument in one place.";
 
     internal static string BothArgumentsWarning(string project, string startArguments, LaunchProfile profile) =>

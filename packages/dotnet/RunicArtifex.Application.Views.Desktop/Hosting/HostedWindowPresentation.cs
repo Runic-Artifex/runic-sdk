@@ -14,7 +14,7 @@ internal sealed class HostedWindowPresentation : IRaxWindowPresentation
     private static readonly PlatformResult<PlatformUnit> Done = new PlatformResult<PlatformUnit>.Success(new PlatformUnit());
     private static readonly PlatformResult<PlatformUnit> Closed = new PlatformResult<PlatformUnit>.Unavailable(PlatformUnavailableReason.OwnerClosed);
     private static readonly PlatformResult<PlatformUnit> Unsupported = new PlatformResult<PlatformUnit>.Unavailable(PlatformUnavailableReason.BackendUnavailable);
-    private const string Source = "Runic host protocol";
+    private const string Source = "Runic Artifex host protocol";
 
     private readonly Func<JsonObject, CancellationToken, Task<JsonObject?>> _request;
     private readonly Action<Exception>? _onHandlerError;

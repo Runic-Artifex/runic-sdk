@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.org/schemas/rax-assets/archive-vector-1.schema.json",
-  "title": "Runic Assets archive vector set",
+  "title": "Runic Artifex Assets archive vector set",
   "description": "A file of archive vectors: archives in base64 and what a reader reports for each, in eager and lazy reading. See README.md in this directory.",
   "type": "object",
   "additionalProperties": false,

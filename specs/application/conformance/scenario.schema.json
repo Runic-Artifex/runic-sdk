@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.org/schemas/rax-views/conformance-scenario-1.schema.json",
-  "title": "Runic Application Views conformance scenario",
+  "title": "Runic Artifex Application Views conformance scenario",
   "description": "A transcript of one window: model mutations, client calls, the requests on the wire and the replies and pushes that answer them. See README.md in this directory.",
   "type": "object",
   "additionalProperties": false,

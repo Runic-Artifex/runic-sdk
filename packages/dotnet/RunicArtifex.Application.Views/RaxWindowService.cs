@@ -592,7 +592,7 @@ internal sealed class RaxWindowService(IServiceProvider services) : IRaxWindowSe
     }
 
     private IRaxWindowHost Host<TWindow>() => Volatile.Read(ref _host) ?? throw new InvalidOperationException(
-        $"No Runic host has opened a Window yet, so {typeof(TWindow).Name} cannot open. Open the first Window with " +
+        $"No Runic Artifex host has opened a Window yet, so {typeof(TWindow).Name} cannot open. Open the first Window with " +
         "host.OpenWindowAsync<TWindow>() in RaxDesktopHost.Run or RaxCsWebUiHost.Run; ViewModels and services " +
         "can then open more with IRaxWindowService.");
 

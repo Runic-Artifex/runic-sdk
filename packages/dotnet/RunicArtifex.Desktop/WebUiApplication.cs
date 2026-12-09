@@ -171,7 +171,7 @@ internal static class WebUiApplication
         var fullPath = Path.GetFullPath(path);
         if (!Directory.Exists(fullPath))
         {
-            throw new DirectoryNotFoundException($"The Runic Desktop root folder does not exist: {fullPath}");
+            throw new DirectoryNotFoundException($"The Runic Artifex Desktop root folder does not exist: {fullPath}");
         }
 
         lock (Gate)

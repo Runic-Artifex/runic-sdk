@@ -180,8 +180,8 @@ test("a test-only list reports each old name once and names the new one", () => 
   // Both copies are imported, so each name would be reported twice without the import guard.
   assert.equal(result.errors.length, 5, result.output);
   assert.deepEqual(of("RAXBRIDGE017").map(line => line.replace(/^.*?: error RAXBRIDGE017: /, "").replace(/ The old name.*$/, "")), [
-    "The Runic build property RunicExampleProperty is renamed to RaxExampleProperty.",
-    "The Runic build item RunicExampleItem is renamed to RaxExampleItem.",
+    "The Runic Artifex build property RunicExampleProperty is renamed to RaxExampleProperty.",
+    "The Runic Artifex build item RunicExampleItem is renamed to RaxExampleItem.",
   ]);
   assert.match(of("RAXBRIDGE017")[0], /rename it in App\.proj, its imports or the command line\./);
   assert.deepEqual(of("RAXBRIDGE085").map(line => line.match(/references the package (\S+), directly or through another package\. It is renamed to (\S+), and/)?.slice(1)), [

@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://runic-artifex.org/schemas/rax-views/conformance-vector-1.schema.json",
-  "title": "Runic Application Views conformance vector set",
+  "title": "Runic Artifex Application Views conformance vector set",
   "description": "A file of pure-function vectors: canonical form, wire values or message well-formedness. See README.md in this directory.",
   "type": "object",
   "additionalProperties": false,

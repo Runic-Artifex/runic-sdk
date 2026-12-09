@@ -992,7 +992,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
         catch (InvalidOperationException) { /* The owner has not opened. */ }
         var reason = window switch
         {
-            null => "the owner is not an open Runic Desktop window",
+            null => "the owner is not an open Runic Artifex Desktop window",
             { IsOpen: false } => "the owner has closed",
             _ when !window.Capabilities.HasFlag(DesktopWindowCapabilities.Ownership) =>
                 "the owner's presentation cannot own windows, such as an installed browser",
@@ -1097,7 +1097,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
             if (!ReferenceEquals(s_serveOnlyInput, input))
             {
                 s_serveOnlyInput = input;
-                new Thread(() => ReadServeOnlyInput(input)) { IsBackground = true, Name = "Runic serve-only input" }.Start();
+                new Thread(() => ReadServeOnlyInput(input)) { IsBackground = true, Name = "Runic Artifex serve-only input" }.Start();
             }
             return line.Task;
         }
@@ -1125,7 +1125,7 @@ public sealed class RaxDesktopHost : IRaxWindowHost
     {
         if (Environment.GetEnvironmentVariable(CloseAfterOpenEnvironmentVariable) != "1") return;
         Console.Error.WriteLine(
-            $"warning: {CloseAfterOpenEnvironmentVariable}=1 is set; Runic is closing the Desktop window it just opened.");
+            $"warning: {CloseAfterOpenEnvironmentVariable}=1 is set; Runic Artifex is closing the Desktop window it just opened.");
         Console.Error.Flush();
         if (loggerFactory is not null)
             DesktopLog.CloseAfterOpen(loggerFactory.CreateLogger(DesktopBridgeTransport.LogCategory), CloseAfterOpenEnvironmentVariable);

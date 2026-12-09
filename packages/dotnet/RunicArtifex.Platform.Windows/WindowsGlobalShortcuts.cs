@@ -148,7 +148,7 @@ internal sealed class WindowsGlobalShortcuts : IDesktopGlobalShortcuts, IDesktop
     {
         var ready = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         _pump ??= Task.Run(PumpAsync, CancellationToken.None);
-        new Thread(() => Run(ready)) { IsBackground = true, Name = "Runic global shortcuts" }.Start();
+        new Thread(() => Run(ready)) { IsBackground = true, Name = "Runic Artifex global shortcuts" }.Start();
         return ready.Task;
     }
 

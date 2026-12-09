@@ -13,7 +13,7 @@ internal sealed class HostInput
 
     internal HostInput(Stream input)
     {
-        new Thread(() => Read(input)) { IsBackground = true, Name = "Runic host input" }.Start();
+        new Thread(() => Read(input)) { IsBackground = true, Name = "Runic Artifex host input" }.Start();
     }
 
     // The first line without its line end, longer than the limit as an empty line, or null when input ended first.

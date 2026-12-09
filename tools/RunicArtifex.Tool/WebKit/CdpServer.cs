@@ -56,7 +56,7 @@ internal static class CdpRequestPolicy
 /// <summary>The browser-level answers that do not depend on a page.</summary>
 internal static class CdpBrowser
 {
-    internal const string Product = "WebKitGTK (Runic CDP adapter)";
+    internal const string Product = "WebKitGTK (Runic Artifex CDP adapter)";
 
     internal static JsonObject Version() => new()
     {
@@ -181,9 +181,9 @@ internal sealed class CdpServer : IAsyncDisposable
     }
 
     internal static string RefusedPeerMessage(int port, uint? owner) => owner is { } uid
-        ? $"[dev] Debugging: refused a connection to Runic's CDP adapter on 127.0.0.1:{port.ToString(CultureInfo.InvariantCulture)} " +
+        ? $"[dev] Debugging: refused a connection to Runic Artifex's CDP adapter on 127.0.0.1:{port.ToString(CultureInfo.InvariantCulture)} " +
           $"from another user (uid {uid.ToString(CultureInfo.InvariantCulture)}); it accepts only the user who runs dotnet rax dev."
-        : $"[dev] Debugging: refused a connection to Runic's CDP adapter on 127.0.0.1:{port.ToString(CultureInfo.InvariantCulture)} " +
+        : $"[dev] Debugging: refused a connection to Runic Artifex's CDP adapter on 127.0.0.1:{port.ToString(CultureInfo.InvariantCulture)} " +
           "whose user could not be determined from /proc/net/tcp; it accepts only the user who runs dotnet rax dev.";
 
     private async Task RouteAsync(HttpRequestHead request, NetworkStream stream)
@@ -191,7 +191,7 @@ internal sealed class CdpServer : IAsyncDisposable
         CdpTrace.Write("http>", $"{request.Method} {request.Path} Host={request.Header("Host")} Origin={request.Header("Origin")}");
         if (!CdpRequestPolicy.Allows(request.Header("Host"), request.Header("Origin"), _allowedOrigins))
         {
-            await WriteAsync(stream, 403, "text/plain", "Forbidden: the Runic CDP adapter accepts loopback requests without an Origin.").ConfigureAwait(false);
+            await WriteAsync(stream, 403, "text/plain", "Forbidden: the Runic Artifex CDP adapter accepts loopback requests without an Origin.").ConfigureAwait(false);
             return;
         }
         if (request.Method != "GET")

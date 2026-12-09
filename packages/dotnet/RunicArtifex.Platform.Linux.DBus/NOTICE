@@ -1,4 +1,4 @@
-RunicArtifex.Platform.Linux.DBus is the D-Bus client and service API of the Runic SDK.
+RunicArtifex.Platform.Linux.DBus is the D-Bus client and service API of the Runic Artifex SDK.
 
 Its source generator (analyzers/dotnet/cs/RunicArtifex.Platform.Linux.DBus.Generator.dll)
 adapts the input handling, diagnostics, naming and introspection XML minimization

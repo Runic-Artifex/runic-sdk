@@ -217,7 +217,7 @@ export type NavigationArrivalState = "None" | "Completed" | "Failed" | "Cancelle
 /** The values of {@link NavigationArrivalState} that .NET writes, in declaration order. */
 export const NavigationArrivalStateValues = ["None", "Completed", "Failed", "Cancelled"] as const satisfies readonly NavigationArrivalState[];
 
-/** A summary of a `NavigationResult` without its .NET content and exception, so a ViewModel can return it to a Runic View, for example as the output of a back command. */
+/** A summary of a `NavigationResult` without its .NET content and exception, so a ViewModel can return it to a Runic Artifex View, for example as the output of a back command. */
 export interface NavigationOutcome {
   /** How the request ended. */
   readonly kind: NavigationOutcomeKind;

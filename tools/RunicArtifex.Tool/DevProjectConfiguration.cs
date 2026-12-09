@@ -220,7 +220,7 @@ internal sealed record DevProjectConfiguration(
         {
             throw new DevDevelopmentException(
                 "RAXDEV1005",
-                "The selected project must opt into the Runic Views Window model with RaxApplicationFrontendWindowProject=true.");
+                "The selected project must opt into the Runic Artifex Views Window model with RaxApplicationFrontendWindowProject=true.");
         }
 
         string frontend = NormalizeOptional(Value("RaxApplicationFrontendDirectory"), evaluatedDirectory);
@@ -233,7 +233,7 @@ internal sealed record DevProjectConfiguration(
         {
             throw new DevDevelopmentException(
                 "RAXDEV1005",
-                "The Runic Views Window project must define RaxApplicationFrontendDirectory with a package.json frontend.");
+                "The Runic Artifex Views Window project must define RaxApplicationFrontendDirectory with a package.json frontend.");
         }
 
         // The frontend directory is the package directory. The Views targets define the output directory and web root

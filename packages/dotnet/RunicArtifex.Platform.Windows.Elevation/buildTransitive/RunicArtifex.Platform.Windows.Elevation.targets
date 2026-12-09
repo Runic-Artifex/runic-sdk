@@ -49,7 +49,7 @@
   <Target Name="_RaxWindowsElevationReportRenamedNames" BeforeTargets="PrepareForBuild;RaxValidatePrivilegedActions;RaxCheckElevatedHelper"
           Condition="'$(DesignTimeBuild)' != 'true' and '$(RunicElevatedHelper)' != ''">
     <Error ContinueOnError="ErrorAndContinue" Code="RAXPA108" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxpa108"
-           Text="The Runic build property RunicElevatedHelper is renamed to RaxWindowsElevatedHelper. Rename it in $(MSBuildProjectFile), its imports or the command line." />
+           Text="The Runic Artifex build property RunicElevatedHelper is renamed to RaxWindowsElevatedHelper. Rename it in $(MSBuildProjectFile), its imports or the command line." />
   </Target>
 
   <UsingTask TaskName="RaxWriteWindowsElevation" TaskFactory="RoslynCodeTaskFactory"

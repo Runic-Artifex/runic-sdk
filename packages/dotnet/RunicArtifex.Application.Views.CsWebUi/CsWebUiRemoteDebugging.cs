@@ -102,7 +102,7 @@ internal sealed class CsWebUiRemoteDebugging : IDisposable
         if (WebUiRemoteDebugging.RequestedPort(readEnvironment, devTools: null) is not int requested) return null;
         if (!chromiumBased())
         {
-            warn($"warning: Runic: {WebUiRemoteDebugging.PortVariable} asks for a DevTools Protocol endpoint, but the CS-WebUI window's browser is not Chromium-based, so it opens none.");
+            warn($"warning: Runic Artifex: {WebUiRemoteDebugging.PortVariable} asks for a DevTools Protocol endpoint, but the CS-WebUI window's browser is not Chromium-based, so it opens none.");
             return null;
         }
         lock (session.Gate)
@@ -118,7 +118,7 @@ internal sealed class CsWebUiRemoteDebugging : IDisposable
             var reservation = requested == 0 ? null : WebUiRemoteDebugging.Reserve(requested);
             if (reservation is { FellBack: true })
             {
-                warn($"warning: Runic: port {requested} for the browser's DevTools Protocol endpoint is taken on 127.0.0.1 or [::1]; the browser uses a free port instead, which the {WebUiRemoteDebugging.OpenedPrefix.TrimEnd('=')} line names. Do not attach a debugger to port {requested}.");
+                warn($"warning: Runic Artifex: port {requested} for the browser's DevTools Protocol endpoint is taken on 127.0.0.1 or [::1]; the browser uses a free port instead, which the {WebUiRemoteDebugging.OpenedPrefix.TrimEnd('=')} line names. Do not attach a debugger to port {requested}.");
                 reservation = null;
             }
             var opener = new CsWebUiRemoteDebugging(session, profile, opens: true, reservation?.Port ?? 0, requested, reservation);
@@ -213,7 +213,7 @@ internal sealed class CsWebUiRemoteDebugging : IDisposable
     {
         if (processId == 0)
         {
-            warn("warning: Runic: the CS-WebUI window's DevTools Protocol endpoint is not reported: WebUI found no browser process for the window.");
+            warn("warning: Runic Artifex: the CS-WebUI window's DevTools Protocol endpoint is not reported: WebUI found no browser process for the window.");
             return Task.CompletedTask;
         }
         var shownAfter = _shownAfter;
@@ -223,8 +223,8 @@ internal sealed class CsWebUiRemoteDebugging : IDisposable
         };
         return WebUiRemoteDebugging.ReportAsync(exited, Profile, Port, writeLine, (port, reason) =>
             warn(port == 0
-                ? $"warning: Runic: the CS-WebUI window's browser opened no DevTools Protocol endpoint: {reason}."
-                : $"warning: Runic: the CS-WebUI window's browser opened no DevTools Protocol endpoint on 127.0.0.1:{port.ToString(CultureInfo.InvariantCulture)}: {reason}. Do not attach a debugger to that port."),
+                ? $"warning: Runic Artifex: the CS-WebUI window's browser opened no DevTools Protocol endpoint: {reason}."
+                : $"warning: Runic Artifex: the CS-WebUI window's browser opened no DevTools Protocol endpoint on 127.0.0.1:{port.ToString(CultureInfo.InvariantCulture)}: {reason}. Do not attach a debugger to that port."),
             time, probes);
     }
 

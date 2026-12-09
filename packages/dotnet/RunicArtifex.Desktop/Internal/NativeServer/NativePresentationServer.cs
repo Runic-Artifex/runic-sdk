@@ -169,7 +169,7 @@ internal sealed class NativePresentationServer(Action<IServiceCollection>? confi
         }
         catch (Exception exception)
         {
-            Debug.WriteLine($"Runic Desktop native server: a request could not be queued: {exception}");
+            Debug.WriteLine($"Runic Artifex Desktop native server: a request could not be queued: {exception}");
         }
     }
 
@@ -186,7 +186,7 @@ internal sealed class NativePresentationServer(Action<IServiceCollection>? confi
         }
         catch (Exception exception)
         {
-            Debug.WriteLine($"Runic Desktop native server: a peer check failed: {exception}");
+            Debug.WriteLine($"Runic Artifex Desktop native server: a peer check failed: {exception}");
             return 0;
         }
     }
@@ -206,7 +206,7 @@ internal sealed class NativePresentationServer(Action<IServiceCollection>? confi
         }
         catch (Exception exception)
         {
-            Debug.WriteLine($"Runic Desktop native server: an abort could not be reported: {exception}");
+            Debug.WriteLine($"Runic Artifex Desktop native server: an abort could not be reported: {exception}");
         }
     }
 
@@ -228,7 +228,7 @@ internal sealed class NativePresentationServer(Action<IServiceCollection>? confi
         }
         catch (Exception exception)
         {
-            Debug.WriteLine($"Runic Desktop native server: a message could not be delivered: {exception}");
+            Debug.WriteLine($"Runic Artifex Desktop native server: a message could not be delivered: {exception}");
         }
     }
 
@@ -245,7 +245,7 @@ internal sealed class NativePresentationServer(Action<IServiceCollection>? confi
         }
         catch (Exception exception)
         {
-            Debug.WriteLine($"Runic Desktop native server: a closed connection could not be reported: {exception}");
+            Debug.WriteLine($"Runic Artifex Desktop native server: a closed connection could not be reported: {exception}");
         }
     }
 
@@ -273,7 +273,7 @@ internal sealed class NativePresentationServer(Action<IServiceCollection>? confi
         }
         catch (Exception exception)
         {
-            Debug.WriteLine($"Runic Desktop native server: a write completion could not be reported: {exception}");
+            Debug.WriteLine($"Runic Artifex Desktop native server: a write completion could not be reported: {exception}");
         }
     }
 
@@ -291,7 +291,7 @@ internal sealed class NativePresentationServer(Action<IServiceCollection>? confi
         }
         catch (Exception exception)
         {
-            Debug.WriteLine($"Runic Desktop native server: a body read could not be reported: {exception}");
+            Debug.WriteLine($"Runic Artifex Desktop native server: a body read could not be reported: {exception}");
         }
     }
 

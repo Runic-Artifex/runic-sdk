@@ -18,7 +18,7 @@ internal static class AssetVerifyCommand
 
     private const string ReasonDetail = "reason";
 
-    [Command(CommandPath, Description = "Check that an archive is a valid Runic Assets archive whose assets match their digests.")]
+    [Command(CommandPath, Description = "Check that an archive is a valid Runic Artifex Assets archive whose assets match their digests.")]
     [CommandResult("rax.assets.verify-result/1", typeof(VerifierJsonContext))]
     internal static async Task<CommandOutcome<VerifierResult>> VerifyAsync(
         CommandExecutionContext context,
@@ -39,7 +39,7 @@ internal static class AssetVerifyCommand
         }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or InvalidDataException or ArgumentException)
         {
-            return Failure(CommandExitCategory.CommandFailure, "RAXAS1007", "The archive is not a valid Runic Assets archive.", exception.Message);
+            return Failure(CommandExitCategory.CommandFailure, "RAXAS1007", "The archive is not a valid Runic Artifex Assets archive.", exception.Message);
         }
     }
 

@@ -34,7 +34,7 @@ internal static class HostedServiceRequests
 
     // A successful reply whose value is not what the request asked for: the host broke the protocol.
     internal static PlatformResult<T> Invalid<T>() =>
-        new PlatformResult<T>.Failed(PlatformFailureCode.InvalidData, new PlatformDiagnostic("Runic host protocol", 0, "The host's reply is not valid."));
+        new PlatformResult<T>.Failed(PlatformFailureCode.InvalidData, new PlatformDiagnostic("Runic Artifex host protocol", 0, "The host's reply is not valid."));
 }
 
 // The clipboard of a hosted Window: the host's clipboard, through its window. The host's policy decides each read and

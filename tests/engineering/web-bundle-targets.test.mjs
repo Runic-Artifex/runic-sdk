@@ -258,7 +258,7 @@ test("a prebuilt build takes each project's page from its entry and installs, bu
   // MSBuild's Exec runs its commands with sh.
   for (const tool of ["dotnet", "sh"]) symlinkSync(spawnSync("sh", ["-c", `command -v ${tool}`], { encoding: "utf8" }).stdout.trim(), join(bin, tool));
   let result = msbuild(app, { targets: "RaxViewsGenerateClients", env: { PATH: bin }, properties: ["RaxApplicationFrontendInstallMode=Never"] });
-  assert.match(result.output, /error RAXBRIDGE084: .* declares Runic Views, whose TypeScript clients .* but neither node nor bun is on PATH/);
+  assert.match(result.output, /error RAXBRIDGE084: .* declares Runic Artifex Views, whose TypeScript clients .* but neither node nor bun is on PATH/);
   result = prebuilt(app, bundle, { targets: "RaxViewsGenerateClients;RaxViewsCheckPrebuiltFrontend", env: { PATH: bin } });
   assert.equal(result.status, 0, result.output);
   assert.doesNotMatch(result.output, /RAXBRIDGE084/);
@@ -312,7 +312,7 @@ test("RAXBRIDGE093 and RAXBRIDGE092: an unusable prebuilt directory, and a build
 
   const other = project(solution, "Other.App");
   result = prebuilt(other, bundle);
-  assert.match(result.output, /error RAXBRIDGE093: The web bundle in .* has no entry for Other\.App, which declares Runic Views; it has Acme\.App, Acme\.Model\./);
+  assert.match(result.output, /error RAXBRIDGE093: The web bundle in .* has no entry for Other\.App, which declares Runic Artifex Views; it has Acme\.App, Acme\.Model\./);
 
   result = prebuilt(app, bundle, { properties: ["RaxApplicationFrontendPrebuiltCheck=sometimes"] });
   assert.match(result.output, /error RAXBRIDGE093: RaxApplicationFrontendPrebuiltCheck is 'sometimes', which is not error or warning\./);

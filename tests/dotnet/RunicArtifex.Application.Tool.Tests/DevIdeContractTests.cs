@@ -129,7 +129,7 @@ internal sealed partial class ToolTests
         int exitCode = await RunicArtifex.Application.Tool.Program.RunAsync(["dev", "--project", project], console);
         Equal(RunicArtifex.Application.Tool.Program.DevelopmentFailure, exitCode);
         Contains(console.Error + console.Output,
-            $"{Path.GetFullPath(project)} : error RAXDEV1005: The selected project must opt into the Runic Views Window model");
+            $"{Path.GetFullPath(project)} : error RAXDEV1005: The selected project must opt into the Runic Artifex Views Window model");
     }
 
     [Test, DisplayName("the Window program comes from RunCommand, or the assembly under the dotnet host")]
