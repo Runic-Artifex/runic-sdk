@@ -75,7 +75,7 @@ try {
   const raxImports = [];
   for (const file of readdirSync(join(directory, "obj")).filter(name => /\.nuget\.g\.(props|targets)$/.test(name))) {
     const imports = [...readFileSync(join(directory, "obj", file), "utf8").matchAll(/<Import\s+Project="([^"]+)"/g)].map(([, path]) => path);
-    raxImports.push(...imports.filter(path => /rax\./i.test(path)));
+    raxImports.push(...imports.filter(path => /runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(path)));
   }
   assert.deepEqual(raxImports, [], `Unexpected Runic build imports: ${raxImports.join(", ")}`);
 

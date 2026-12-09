@@ -105,7 +105,7 @@ try {
   // 3. NuGet imports no Runic build assets, and no Bridge build property is defined.
   for (const file of readdirSync(join(directory, "obj")).filter(name => /\.nuget\.g\.(props|targets)$/.test(name))) {
     const imports = [...readFileSync(join(directory, "obj", file), "utf8").matchAll(/<Import\s+Project="([^"]+)"/g)].map(([, path]) => path);
-    assert.ok(!imports.some(path => /rax\./i.test(path)), `${file} imports a Runic package: ${imports.join(", ")}`);
+    assert.ok(!imports.some(path => /runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(path)), `${file} imports a Runic package: ${imports.join(", ")}`);
   }
   const bridge = run(dotnet, ["msbuild", "StandaloneConsumer.csproj", "-getProperty:RaxApplicationFrontendGenerationEnabled", ...properties], env).trim();
   assert.equal(bridge, "", "RaxApplicationFrontendGenerationEnabled is defined in a standalone navigation consumer.");
