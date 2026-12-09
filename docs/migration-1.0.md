@@ -1814,7 +1814,8 @@ published. The GitHub repositories moved too: `Runic-Artifex/runic-sdk` is `Runi
 ### Move a project with `rax migrate`
 
 `migrate`, a command of the core tool, makes the rename in a project. The tool's README describes every file kind it
-rewrites, its options and its report, in the section "Migrate a project to the Runic Artifex names". The steps:
+rewrites, its options and its report, in
+[Migrate a project to the Runic Artifex names](../tools/RunicArtifex.Tool/README.md#migrate-a-project-to-the-runic-artifex-names). The steps:
 
 1. Commit your work first. `migrate` refuses a Git working tree with uncommitted changes, and a folder outside Git,
    unless you pass `--force` (`RAXTOOL1015`, `RAXTOOL1016`); `--dry-run` refuses them too, so use `--force --dry-run`
