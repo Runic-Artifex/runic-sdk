@@ -253,7 +253,7 @@ describe("useView options", () => {
 
   test("the root entry keeps every earlier export and adds useBridgeConnection and useMenuBar (0.11), useField, FieldError and useViewState (0.14), upload (0.16), useTextLocale, syncDocumentLocale and useAppearance (0.17), RaxInstanceProvider, useRaxInstance, createRaxInstance and pageInstance (0.18), fieldDefinition and fieldMembers (0.24)", () => {
     expect(Object.keys(root_).sort()).toEqual([
-      "FieldError", "RegionOutlets", "RaxInstanceProvider", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
+      "FieldError", "RaxInstanceProvider", "RegionOutlets", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
       "configureTranslatedText", "createRaxInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
       "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "regionEntries", "resolveText", "retrySuspenseView",
       "selectedRegion", "syncDocumentLocale", "textDirection", "upload", "useAppearance", "useBridgeConnection",

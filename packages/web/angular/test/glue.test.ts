@@ -641,7 +641,7 @@ describe("injectBridgeConnection", () => {
   test("requires an injection context or an injector, and is a root export (0.11)", () => {
     expect(() => injectBridgeConnection()).toThrow();
     expect(Object.keys(root).sort()).toEqual([
-      "FieldError", "RAX_INSTANCE", "RegionOutlets", "RaxTextPipe", "RaxViewOutlet", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
+      "FieldError", "RAX_INSTANCE", "RaxTextPipe", "RaxViewOutlet", "RegionOutlets", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
       "configureTranslatedText", "createRaxInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "injectAppearance", "injectBridgeConnection", "injectCollectionViewport", "injectCommand", "injectCommands", "injectField", "injectForm", "injectInteraction",
       "injectLatestOperation", "injectMenuBar", "injectOperation", "injectQueryCollection", "injectRaxInstance", "injectText",
       "injectTextField", "injectTextLocale", "injectView", "injectViewResource", "injectWindowLocale", "installBackNavigation",

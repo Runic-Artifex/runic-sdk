@@ -645,8 +645,8 @@ describe("useBridgeConnection", () => {
     expect(Object.keys(root).sort()).toEqual([
       "FieldError", "RegionOutlets", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText", "configureTranslatedText",
       "createRaxInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
-      "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "provideRaxInstance", "regionEntries",
-      "resolveText", "raxInstanceKey", "selectedRegion", "syncDocumentLocale", "textDirection",
+      "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "provideRaxInstance", "raxInstanceKey",
+      "regionEntries", "resolveText", "selectedRegion", "syncDocumentLocale", "textDirection",
       "upload", "useAppearance", "useBridgeConnection", "useCollectionViewport", "useCommand", "useCommands", "useField", "useForm", "useInteraction", "useLatestOperation",
       "useMenuBar", "useOperation", "useQueryCollection", "useRaxInstance", "useSuspenseView", "useText", "useTextField",
       "useTextLocale", "useView", "useWindowLocale", "windowLocale",
