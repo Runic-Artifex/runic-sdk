@@ -164,7 +164,9 @@ export function category(path, assembly, native = false) {
   if (name === assembly || name === `${assembly}.exe`) return "apphost";
   if (name === `${assembly}.dll`) return "app";
   if (native || /^runtimes\//.test(path)) return "native";
-  if (/^(Runic|RaxToolkit)\./.test(name)) return "rax";
+  // The SDK's own assemblies (RunicArtifex.*), not the forks published under the same prefix, which count as third-party
+  // as before the rename.
+  if (/^RunicArtifex\.(?!DynamicData|ReactiveUI\.Validation)/.test(name)) return "rax";
   if (/^(Microsoft|System)\./.test(name)) return "ms-extensions";
   if (/\.dll$/i.test(name)) return "third-party";
   return "other";
