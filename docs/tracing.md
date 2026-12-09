@@ -93,7 +93,7 @@ dotnet rax dev
 ```
 
 - The application exports its spans as service `Notes`.
-- The Vite development server sees `OTEL_EXPORTER_OTLP_ENDPOINT` and prints `[runic] Exporting the page's Bridge call
+- The Vite development server sees `OTEL_EXPORTER_OTLP_ENDPOINT` and prints `[rax] Exporting the page's Bridge call
   spans to http://localhost:4318/v1/traces as Notes-page`. Its development client gives each Bridge call a W3C trace
   context, which the call's request carries to .NET, and the server sends each call's span as service `Notes-page`.
   The page itself posts nothing cross-origin and loads no OpenTelemetry code.
@@ -107,7 +107,7 @@ C# handler as `rax.bridge.*` attributes.
 
 ### Options
 
-`runic({ otlp })` in `vite.config.ts` overrides the variables:
+`rax({ otlp })` in `vite.config.ts` overrides the variables:
 
 | Value | Effect |
 | --- | --- |
@@ -143,4 +143,4 @@ The export needs the development client (`devtools` not `false`). The Angular CL
 - **The .NET span is in a trace of its own.** The page that made the call loaded before the export started (reload
   it), or the call went through a host that does not implement `trace-context/1` (a 0.19 or earlier `RunicArtifex.Application.Views`).
 - **No `C# handlers` track.** The application does not run in Development (`DOTNET_ENVIRONMENT`), or the page is not
-  served by a development server with `runic()`.
+  served by a development server with `rax()`.

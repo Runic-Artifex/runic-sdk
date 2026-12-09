@@ -78,7 +78,7 @@ IR's uppercase form.
 
 A reader MUST reject a manifest whose `format` it does not know and SHOULD ignore members it does not know. A member
 that an existing reader would misread, or a new required member, is a new format version, `rax.web-bundle/2`; optional
-members are added in a new revision of the schema. The format and file names carry no `runic` name, so a producer in
+members are added in a new revision of the schema. The format and file names name no .NET package or tool, so a producer in
 another language, such as a `rax build` of a Rust or C++ application, writes and reads the same bundle.
 
 ## Using a bundle

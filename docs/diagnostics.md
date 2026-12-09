@@ -1633,7 +1633,7 @@ answers a path that is not below its `root` with its `index.html` fallback, so
 below Vite's root, and `RaxApplicationFrontendViteRoot` when the Vite
 configuration sets `root`; `dotnet rax doctor` then checks the same path.
 
-With `runic()` from `@runic-artifex/vite-plugin-rax` in the Vite
+With `rax()` from `@runic-artifex/vite-plugin-rax` in the Vite
 configuration, or for Angular with the plugin in `package.json`,
 the server is ready only when `/__rax/state` confirms the session that `dev`
 started it with (since 0.11). A message that names the session confirmation
@@ -2803,7 +2803,7 @@ not compile. Numbers below `007` are not assigned. See the
 
 ### RAXVITE007
 
-`runic({ devtools: true })` is served without the Vite DevTools dock: the
+`rax({ devtools: true })` is served without the Vite DevTools dock: the
 plugins array has no `DevTools()` from `@vitejs/devtools`. (The Vite DevTools
 dock is the bar that Vite adds to the page while it serves it, with a Runic
 panel; it is not the browser's developer tools, which F12 or Inspect opens.)
@@ -2822,7 +2822,7 @@ file, an import that does not resolve, or another Vite plugin's error. Since
 module's absolute path and the 1-based position, and the name of the Vite plugin
 that failed at the start of the message, so that IDE error lists show it next to
 the build's errors (see [IDE contract](../tools/RunicArtifex.Tool/README.md#ide-contract)).
-`[runic] Frontend errors cleared` follows once the modules compile again. The
+`[rax] Frontend errors cleared` follows once the modules compile again. The
 plugin prints nothing when Vite serves without `dotnet rax dev`. There is no
 type check: a type error that Vite still compiles is not reported.
 

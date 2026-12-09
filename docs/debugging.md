@@ -342,7 +342,7 @@ release build's page that way, run it with `DOTNET_ENVIRONMENT=Development`.
 ## The development server's source maps
 
 Breakpoints in `Frontend/src` bind through the source maps that the frontend's development server sends with each
-module. Since 0.22, `runic()` (`@runic-artifex/vite-plugin-rax`) makes their `sources` absolute file paths, such as
+module. Since 0.22, `rax()` (`@runic-artifex/vite-plugin-rax`) makes their `sources` absolute file paths, such as
 `/home/me/App/Frontend/src/App.tsx` or `C:/Users/me/App/Frontend/src/App.tsx`, where Vite 8 writes paths relative to
 each module. A JavaScript debugger then finds your files without a web root. Visual Studio's needs that: it attaches
 to the page over the DevTools Protocol with no web root, and with relative paths breakpoints in `.tsx`, `.vue` and
@@ -352,7 +352,7 @@ developer tools of Chrome, Edge and WebView2, and Runic Inspect read the absolut
 Only `vite dev` changes: `vite build` and `vite preview` keep Vite's relative paths, so no path of the build machine
 reaches a published map. A page that a machine other than yours loads from the development server sees your
 project's directory in the maps, as it already does in Vite's `/@fs/` addresses. The Angular CLI's development server
-(`--frontend angular` without `--angular-build vite`) writes maps of its own, which `runic()` does not reach; use a
+(`--frontend angular` without `--angular-build vite`) writes maps of its own, which `rax()` does not reach; use a
 debugger configuration with a web root there, or the Vite build of the Angular frontend.
 
 ## The page in Chrome (`dotnet rax dev --browser`)
@@ -607,7 +607,7 @@ handler analysis, and open requests over HTTP.
 serves to the page, or the `.ramf2`/`.mf2` source that Runic Translations names for a message. Nothing else, unlike
 Vite's `/__open-in-editor`.
 
-**From another machine.** Runic Inspect's data is loopback-only by default. `runic({ allow })` or `RAX_DEV_ALLOW`
+**From another machine.** Runic Inspect's data is loopback-only by default. `rax({ allow })` or `RAX_DEV_ALLOW`
 (addresses, CIDR networks such as a Tailscale network, host names) lets other machines read the source map and
 handler analysis and edit translations. Opening in the editor always stays loopback-only, because it launches the
 editor on the development machine: such a page shows locations without links.
@@ -615,7 +615,7 @@ editor on the development machine: such a page shows locations without links.
 See [Runic Inspect](../packages/web/vite-plugin-rax/README.md#runic-inspect),
 [Edit a translation on the page](../packages/web/vite-plugin-rax/README.md#edit-a-translation-on-the-page), and
 [Runic Inspect from another machine](../packages/web/vite-plugin-rax/README.md#runic-inspect-from-another-machine).
-`runic({ inspect: false })` turns it off.
+`rax({ inspect: false })` turns it off.
 
 ## React DevTools and Vue DevTools
 
@@ -728,7 +728,7 @@ The path names the tool's version, so update it after a tool update.
 **What it reads.** The extension has no permissions besides DevTools. It reads the page through
 `chrome.devtools.inspectedWindow.eval` of Runic Inspect's API (`snapshot()` and `describe($0)` on
 `globalThis[Symbol.for("rax.vite.inspect")]`), so it shows data only where Runic Inspect runs: pages under
-`vite dev` or `dotnet rax dev` with vite-plugin-rax 0.21 or later, and `runic({ inspect })` not `false`. On a
+`vite dev` or `dotnet rax dev` with vite-plugin-rax 0.21 or later, and `rax({ inspect })` not `false`. On a
 production build its panes say so. It sends nothing anywhere; "open in editor" goes to the development server, with
 Runic Inspect's rules.
 
@@ -813,7 +813,7 @@ None of this ships:
 - **The dock asks for a code.** Enter the one-time code that Vite DevTools printed in the `dotnet rax dev` output.
 - **No dock.** The Vite configuration does not register `DevTools()`, or the frontend runs on the Angular CLI.
 - **No C# handler in the dock, or Runic Inspect shows no C# location.** The project has not been built since the
-  ViewModel changed, the build has no portable PDB, or `runic({ sourceMap: false })` is set. The overview's notes say
+  ViewModel changed, the build has no portable PDB, or `rax({ sourceMap: false })` is set. The overview's notes say
   which. Locations without links mean the page was opened from another machine.
 - **A command shows only after its first click.** The handler calls the client in another file (a store, a service,
   a custom hook); the overview names the import.

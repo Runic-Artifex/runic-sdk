@@ -15,7 +15,7 @@ an application whose environment is `Development` (`DOTNET_ENVIRONMENT` or
 
 | Variable | Read by | Purpose | Development |
 | --- | --- | --- | --- |
-| `RAX_DEV_ALLOW` | `@runic-artifex/vite-plugin-rax`; Runic Translations' Vite plugin | Addresses, CIDR networks or host names, separated by commas or spaces, that may use Runic Inspect's data and the in-page translation editor from another machine. Adds to `runic({ allow })`. See [vite-plugin-rax](../packages/web/vite-plugin-rax/README.md). | Yes |
+| `RAX_DEV_ALLOW` | `@runic-artifex/vite-plugin-rax`; Runic Translations' Vite plugin | Addresses, CIDR networks or host names, separated by commas or spaces, that may use Runic Inspect's data and the in-page translation editor from another machine. Adds to `rax({ allow })`. See [vite-plugin-rax](../packages/web/vite-plugin-rax/README.md). | Yes |
 | `RAX_DEV_CDP_TRACE` | `dotnet rax dev` (Linux) | A file to write the traffic of the JavaScript debugger adapter to, for reporting a debugger that does not work with it. The file holds the page's data. JSON strings over 4096 characters, such as script sources, keep their first 200 characters. | Yes |
 | `RAX_DEV_CDP_TRACE_SOURCES` | `dotnet rax dev` (Linux) | `1` keeps script sources and inline source maps whole in `RAX_DEV_CDP_TRACE`'s file. On a page with thousands of modules that writes hundreds of megabytes in minutes. | Yes |
 | `RAX_TRANSLATIONS_TOOL` | `dotnet rax translations`, `dotnet rax support` | The path of a `rax-translations` program, such as a local build, that `dotnet rax` runs for `dotnet rax translations …` before it looks in the tool manifest, `node_modules/.bin` and `PATH`. A wrong path fails with `RAXTOOL1014`. See [Tool extensions](../tools/RunicArtifex.Tool/README.md#tool-extensions). | No |
@@ -46,7 +46,7 @@ replace the `RAX_APPLICATION_VITE_*`, `RAX_APPLICATION_FRONTEND_*`,
 
 | Variable | Set by | Read by | Purpose | Development |
 | --- | --- | --- | --- | --- |
-| `RAX_APPLICATION_DEV_SESSION` | `dotnet rax dev` | vite-plugin-rax (`runic()`, `raxDevSessionProxy()`) | A random value per development server start, which the server returns from `/__rax/state` so `dev` knows the server on the port is its own. | Yes |
+| `RAX_APPLICATION_DEV_SESSION` | `dotnet rax dev` | vite-plugin-rax (`rax()`, `raxDevSessionProxy()`) | A random value per development server start, which the server returns from `/__rax/state` so `dev` knows the server on the port is its own. | Yes |
 | `RAX_APPLICATION_DEV_PROJECT` | `dotnet rax dev` | vite-plugin-rax | The project file; the plugin looks for the Bridge generator's source map below it when `RAX_APPLICATION_DEV_SOURCE_MAP` names none. | Yes |
 | `RAX_APPLICATION_DEV_SOURCE_MAP` | `dotnet rax dev` | vite-plugin-rax | The Bridge generator's development source map that `/__rax/sources` serves. | Yes |
 | `RAX_APPLICATION_DEVELOPMENT_ASSETS` | `dotnet rax dev` | RunicArtifex.Application.Views.Desktop | The frontend's build directory, which a Window in the `Development` environment serves live and reloads from. A trimmed or NativeAOT publish has no live directory: it turns the `RunicArtifex.Application.Views.Desktop.DevelopmentAssets` feature switch off. | Yes |
