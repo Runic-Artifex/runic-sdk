@@ -811,9 +811,9 @@ internal sealed partial class CdpPageSession
 
     // ----- events -----
 
-    internal const string ReplayStart = "Runic.replayStart";
-    internal const string Cleared = "Runic.cleared";
-    internal const string ReplayEnd = "Runic.replayEnd";
+    internal const string ReplayStart = "Rax.replayStart";
+    internal const string Cleared = "Rax.cleared";
+    internal const string ReplayEnd = "Rax.replayEnd";
     internal const string BeforeScriptWithSourceMap = "beforeScriptWithSourceMapExecution";
     internal const string InstrumentationBreakpointPrefix = "instrumentation:";
     // Every URL: WebKit matches URL breakpoints against a script's sourceURL, or its URL.
