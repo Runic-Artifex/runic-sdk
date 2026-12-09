@@ -10,7 +10,7 @@ namespace RunicArtifex.Application.Testing.Tests;
 /// The generator runs on Microsoft.NETCore.App only, while the application
 /// assembly may need other shared frameworks: Microsoft.WindowsDesktop.App in a
 /// single-project WPF application (#269) and Microsoft.AspNetCore.App, which
-/// every Runic Desktop application references through RunicArtifex.Desktop (#270).
+/// every Runic Artifex Desktop application references through RunicArtifex.Desktop (#270).
 /// WPF is simulated with stand-in PresentationFramework, PresentationCore and
 /// System.Xaml assemblies that the fixture compiles against but the generator
 /// cannot find, as on a build without the Windows Desktop framework.

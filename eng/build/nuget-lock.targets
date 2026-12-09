@@ -8,7 +8,7 @@
        builds with -p:RaxDesktopServer=Native, whose executables leave out
        their RunicArtifex.Desktop.Kestrel reference.
        CI (CI=true) restores in locked mode.
-       The train feed (eng/ci/train-feed.mjs, RAX_TRAIN_FEED) holds the Runic Command Line and Runic Translations
+       The train feed (eng/ci/train-feed.mjs, RAX_TRAIN_FEED) holds the Runic Artifex Command Line and Runic Artifex Translations
        releases of this train before they are on nuget.org. A candidate built from another commit than the published
        one is not the package nuget.org will serve, and a later candidate of one version differs again, so a lock
        file cannot pin them (NU1403); the signature nuget.org adds is outside the lock hash. Those restores

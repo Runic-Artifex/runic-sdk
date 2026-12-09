@@ -1,4 +1,4 @@
-// The guest role of the Runic host protocol corpus (specs/desktop/host-conformance/README.md): the driver plays the host.
+// The guest role of the Runic Artifex host protocol corpus (specs/desktop/host-conformance/README.md): the driver plays the host.
 // It writes the offer, reads the guest's launch lines, connects to the guest's channel over a real loopback WebSocket,
 // sends and matches every message, makes the frame and component requests of the region scenarios, and checks the
 // test application's results. The adapter only starts the guest with the test application, runs its actions and

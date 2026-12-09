@@ -1,4 +1,4 @@
-// Runic's events over Vite's HMR connection under the access rules of the HTTP endpoints. Vite's WebSocket server asks
+// Runic Artifex's events over Vite's HMR connection under the access rules of the HTTP endpoints. Vite's WebSocket server asks
 // for its token only when the upgrade request carries an Origin, so any client that reaches the server, a program of
 // another machine included, can connect. The gate remembers each connection's socket and whether the upgrade request's
 // Host passed, and admits a connection when its peer address is loopback or one the access list admits.

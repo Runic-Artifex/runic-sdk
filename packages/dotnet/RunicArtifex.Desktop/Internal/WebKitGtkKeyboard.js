@@ -1,4 +1,4 @@
-// Browser keyboard behaviour that WebKitGTK leaves to its embedder. Runic Desktop's
+// Browser keyboard behaviour that WebKitGTK leaves to its embedder. Runic Artifex Desktop's
 // GTK 3 host and GTK 4 provider add this script to the top frame at document start,
 // in its own script world, so the page neither sees nor changes its state. Only
 // trusted (user) events act. The variable is the script's interface for tests.

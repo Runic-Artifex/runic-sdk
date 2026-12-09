@@ -54,7 +54,7 @@ internal sealed class LinuxGlobalMenu : IDBusMenuOwner, IAsyncDisposable
     internal const string RegistrarInterface = "com.canonical.AppMenu.Registrar";
     internal const string RegistrarPath = "/com/canonical/AppMenu/Registrar";
     internal const string PathPrefix = "/org/runicartifex/MenuBar/";
-    // The window diagnostics of the global menu, which Runic Desktop logs as events 3016 and 3015.
+    // The window diagnostics of the global menu, which Runic Artifex Desktop logs as events 3016 and 3015.
     internal const string FailedCode = "global-menu-failed";
     internal const string PermissionCode = "global-menu-permission";
     private static readonly TimeSpan Timeout = TimeSpan.FromSeconds(5);

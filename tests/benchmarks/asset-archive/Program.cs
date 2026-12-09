@@ -2,7 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using RunicArtifex.Assets;
 
-// Loads the embedded archive as a Runic host does (FrontendArchive.FromBuild), opens what a first page requests (the
+// Loads the embedded archive as a Runic Artifex host does (FrontendArchive.FromBuild), opens what a first page requests (the
 // entry document and the scripts and styles it loads), then every asset, and prints the times, the peak resident memory and
 // whether OpenSSL was loaded, as one JSON line.
 long start = Stopwatch.GetTimestamp();

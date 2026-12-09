@@ -6,7 +6,7 @@ namespace RunicArtifex.Application.Tool;
 
 /// <summary>
 /// The Runic DevTools extension (#1044): an unpacked Manifest V3 Chrome DevTools extension with a "Runic" panel and an
-/// Elements pane, which reads Runic Inspect's development API on pages that vite-plugin-rax's development client
+/// Elements pane, which reads Runic Artifex Inspect's development API on pages that vite-plugin-rax's development client
 /// serves. It ships in this tool's package, next to its assembly, so its path is stable for an installed tool version.
 /// <c>dev</c> prints it and writes it to the session file (<c>devtoolsExtension</c>), where a browser launch can pass it
 /// to <c>--load-extension</c> and a WebView2 Window in Development can register it.
@@ -29,15 +29,15 @@ internal static class DevToolsExtension
     }
 
     /// <summary>
-    /// The variable from which a Runic Desktop Window on Windows loads unpacked extensions into WebView2, in Development
+    /// The variable from which a Runic Artifex Desktop Window on Windows loads unpacked extensions into WebView2, in Development
     /// only (<c>DevToolsExtensionFolders</c> in RunicArtifex.Desktop, sdk#1043). Its entries are separated by <c>;</c>.
     /// </summary>
     internal const string WindowVariable = "RAX_DESKTOP_DEVTOOLS_EXTENSIONS";
 
     /// <summary>
     /// The extension folder that <c>dev</c> adds to the Window's <see cref="WindowVariable"/>, or null when it adds none:
-    /// only on Windows, where Runic Desktop's WebView2 loads it; not with <c>--no-devtools-extension</c>, under
-    /// <c>--browser</c> (no WebView2) or for a CS-WebUI-only Window; and only when a development server serves Runic
+    /// only on Windows, where Desktop's WebView2 loads it; not with <c>--no-devtools-extension</c>, under
+    /// <c>--browser</c> (no WebView2) or for a CS-WebUI-only Window; and only when a development server serves Runic Artifex
     /// Inspect, which the extension reads.
     /// </summary>
     internal static string? ForWindow(DevProjectConfiguration configuration, DevOptions options, string? extension, bool windows)
@@ -73,7 +73,7 @@ internal static class DevToolsExtension
     private static bool SameFolder(string left, string right) =>
         string.Equals(left.TrimEnd('\\', '/'), right.TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
 
-    /// <summary>The line <c>dev</c> prints when the page has a development server that serves Runic Inspect.</summary>
+    /// <summary>The line <c>dev</c> prints when the page has a development server that serves Inspect.</summary>
     internal static string Hint(string directory) =>
         $"[dev] DevTools extension: {directory} (Chrome or Edge: Load unpacked; adds a Runic panel and an Elements pane)";
 

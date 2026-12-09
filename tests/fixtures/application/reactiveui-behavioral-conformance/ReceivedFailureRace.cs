@@ -1,10 +1,10 @@
 // I-196: ReactiveUI 26 notifies an execution's own observer on the thread that ended the execution, right after it
 // scheduled the ThrownExceptions delivery of the same failure on the command's output scheduler. With a scheduler that
-// runs elsewhere, such as a model context's, the two run at the same time. When the delivery reached Runic before the
-// caller had received the failure, and the caller's call ended before Runic decided whether to hold it, nothing held it
+// runs elsewhere, such as a model context's, the two run at the same time. When the delivery reached Runic Artifex before the
+// caller had received the failure, and the caller's call ended before Runic Artifex decided whether to hold it, nothing held it
 // any more and it was logged as event 1042, although the caller had received it.
-// These cases force that order: the gate lets the execution notify its observer only after the delivery reached Runic
-// (BridgeCommandFailures.UnreceivedDelivery), and that seam lets Runic decide only after the receiving call ended.
+// These cases force that order: the gate lets the execution notify its observer only after the delivery reached Runic Artifex
+// (BridgeCommandFailures.UnreceivedDelivery), and that seam lets Runic Artifex decide only after the receiving call ended.
 using RunicArtifex.Navigation;
 using TUnit.Core;
 
@@ -114,7 +114,7 @@ internal sealed class ReceivedFailureRaceTests
     }
 
     // Delegates to the model context's scheduler. Once armed (the execution is about to fail), each item scheduled from
-    // outside the context holds the scheduling thread until it ran or the failure's delivery reached Runic: ReactiveUI
+    // outside the context holds the scheduling thread until it ran or the failure's delivery reached Runic Artifex: ReactiveUI
     // schedules the execution's end and then the delivery, and notifies the execution's observer after both returned.
 #if SYSTEM_REACTIVE
     private sealed class DeliveryGate(FlavorScheduler inner, Task delivered) : FlavorScheduler

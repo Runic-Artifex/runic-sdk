@@ -1,9 +1,9 @@
-# Runic host protocol
+# Runic Artifex host protocol
 
 Contract identity: `rax-host`, version 1 (`rax-host/1`).
 
-This is the Runic host protocol between a **host**, a Runic Desktop application that shows another application's
-windows, and a **guest**, a Runic Desktop application that opted in to being shown that way. The guest serves its
+This is the Runic Artifex host protocol between a **host**, a Runic Artifex Desktop application that shows another application's
+windows, and a **guest**, a Desktop application that opted in to being shown that way. The guest serves its
 pages as it does in serve-only mode and shows no window of its own; for each of its Windows the host opens a native
 window of its own process that loads the guest's page, and the guest controls that window over the **host channel**,
 a WebSocket that speaks this protocol.
@@ -23,9 +23,9 @@ and MAY are used as in RFC 2119.
 ## Roles and terms
 
 - **Host.** The process that starts the guest, owns its standard input and standard output, connects to the host
-  channel and presents the guest's windows. Runic's host is `IRaxHostedApplications` in
+  channel and presents the guest's windows. Runic Artifex's host is `IRaxHostedApplications` in
   `RunicArtifex.Application.Views.Desktop`; `RaxTestHost` in `RunicArtifex.Application.Testing` plays the host in tests.
-- **Guest.** The process the host started, in **hosted mode**: Runic's guest is an application that runs
+- **Guest.** The process the host started, in **hosted mode**: Runic Artifex's guest is an application that runs
   `RaxDesktopHost.Run` with `RaxDesktopHostOptions.Guest` set. It serves each Window's page on its own surface, as
   in serve-only mode, starts no window toolkit loop and never shows a window of its own.
 - **Host session.** One guest process, from its start to its exit. A host session has one host channel. A guest
@@ -39,7 +39,7 @@ and MAY are used as in RFC 2119.
 ### Starting the guest
 
 The guest decides in code whether it can be hosted. An application defines its own parameter, such as a hidden
-command `hosted` or an option `--hosted`, and runs hosted mode only on that path. Runic defines no well-known flag and
+command `hosted` or an option `--hosted`, and runs hosted mode only on that path. Runic Artifex defines no well-known flag and
 no environment variable for it, so nothing is inherited by the guest's own child processes and an application without
 that code path cannot be hosted.
 
@@ -185,13 +185,13 @@ a parent that runs as root, and the same-user check needs the guest's uids to eq
 capabilities without running as root is never hosted: with both opt-ins it refuses with
 `guest-elevated-host-not-elevated`. Elevated-peer admission on Linux identifies an elevated peer by a root-owned
 socket, and T18 relies on what processes that do not run as root cannot do to a root process, so the pair keeps root.
-Runic's guest logs the refusal (event 2010) with a message that names the capability sets.
+Runic Artifex's guest logs the refusal (event 2010) with a message that names the capability sets.
 
 The guest checks in that order: without its own opt-in, or without `elevatedGuest`, it refuses with `guest-elevated`;
 a parent that fails the same-user check refuses with `guest-other-user`; a parent of the same user that does not run
 elevated refuses with `guest-elevated-host-not-elevated`. Anything it cannot read refuses. The guest never takes the
 host's word for its elevation: `elevatedGuest` only opts in. A guest that does not run elevated ignores
-`elevatedGuest`. Runic's guest logs the accepted pair as event 2025 and a refusal as event 2010 with its code.
+`elevatedGuest`. Runic Artifex's guest logs the accepted pair as event 2025 and a refusal as event 2010 with its code.
 
 The opt-ins allow what the two processes already share: a host that runs elevated as the user controls the guest's
 rights anyway. They do not make same-user processes that do not run elevated part of the pair; what those can still
@@ -558,9 +558,9 @@ does the end of a [dialog or context menu](#dialogs-dialogs1).
 - **Rates.** A host bounds how often a guest makes the requests that can activate its windows (`present`,
   `minimize`, `set-visible`, `set-full-screen`, `toggle-maximized`, `maximize`, `restore` and `set-placement`) and how
   often it announces; a request over the
-  rate is `rejected` with `capacity`, which Runic's guest reports as `ResourceBusy` ([limits](#limits)).
+  rate is `rejected` with `capacity`, which Runic Artifex's guest reports as `ResourceBusy` ([limits](#limits)).
 - **Announcements.** An announcement speaks through the host's window, so the user's screen reader attributes it to
-  the host application. An `assertive` one interrupts the screen reader, so Runic's host makes it `polite` unless the
+  the host application. An `assertive` one interrupts the screen reader, so Runic Artifex's host makes it `polite` unless the
   user works in the window: it is active, and not because of the guest (see the clipboard rule in
   [window services](#window-services-window-services1)). The host's policy decides the announcement as it will be
   made.
@@ -588,7 +588,7 @@ pushes each change.
 | `appearance` | The members of the Views protocol's [`appearance` push](../application/README.md#appearance): `colorScheme`, `contrast`, `reducedMotion`, `textScale`, `accentColor`, `systemColors`. Every push carries every member; `null` means unknown. |
 | `locale` | `locale`: the host application's locale, a BCP 47 tag or `null` for none; `languages`: the languages the host's user prefers, most preferred first, an array of at most 32 tags. |
 
-- **Appearance.** The appearance is the one the host's own windows show: Runic's host pushes what its pages receive
+- **Appearance.** The appearance is the one the host's own windows show: Runic Artifex's host pushes what its pages receive
   (`appearance/1`), from its desktop's settings. The guest's Windows push the host's appearance to their pages, never
   the guest process's own desktop settings, since the hosted windows show on the host's desktop: a guest is not
   serve-only for the locality rule. Before the host reported one (`null` in `hello`), the pages' appearance is unknown.
@@ -601,7 +601,7 @@ pushes each change.
 - **Locale.** The guest's application locale (`IRaxApplicationLocale`) follows `locale`, unless the guest application
   set a locale of its own; an application that sets none again (`null`) follows the host's again. A `locale` of `null`
   changes the guest's locale only when it followed a host locale before. A tag that is not one, and a language that is
-  not one, are ignored. Runic's guest applies `hello`'s locale before its application's body runs, so its first Window
+  not one, are ignored. Runic Artifex's guest applies `hello`'s locale before its application's body runs, so its first Window
   opens in it, and offers the values as `RaxGuestSession.Locale`, `Languages` and `Appearance`.
 - **Direction.** Each `window-open` names its Window's `locale`, and the host gives the window that locale's direction.
   When a Window's locale changes, such as when it follows the host's, the guest sends
@@ -653,7 +653,7 @@ as the channel is open:
 
 - A guest MUST NOT give an id that an item of one of the window's bars had to another item of the same window while
   the channel is open. An item of the new bar that was in the bar before MAY keep its id; any other item gets an id
-  no item of the window had. Runic's guest numbers the window's items `i1`, `i2` and on across its bars, and keeps the
+  no item of the window had. Runic Artifex's guest numbers the window's items `i1`, `i2` and on across its bars, and keeps the
   id of an item, the same object, that stays.
 - The host pushes `menu-invoke` only for an id of the bar it applied last, and drops a choice or a shortcut that
   carries another id, such as one of the bar the window showed while the guest's new bar arrived.
@@ -664,7 +664,7 @@ another item. A context menu's ids need to be unique in that menu only: its repl
 
 ### The guest's menu bar
 
-- **What the guest sends.** Runic's guest sends its application's menu bar (`DesktopHost.MenuBar`) for each of its
+- **What the guest sends.** Runic Artifex's guest sends its application's menu bar (`DesktopHost.MenuBar`) for each of its
   hosted windows, with each item's state from the Window's command path, as a window of its own would show it: an item
   is `enabled` when it is declared enabled and the Window's root ViewModel (`IRaxMenuCommandSource`) or the
   application's menu commands (`DesktopHost.MenuCommands`) can run it now, and `checked` is the first answer of that
@@ -674,12 +674,12 @@ another item. A context menu's ids need to be unique in that menu only: its repl
   is sent as `null`. When an item's state changes, the guest sends `update-menu-items` with the items that changed. A
   guest sends one window's menu requests one at a time, each after the reply to the one before, so the host applies
   them in order; it MAY coalesce changes that happen meanwhile. A request the host's rate turned away
-  (`rejected` with `capacity`, [limits](#limits)) changed nothing: Runic's guest sends the bar, or the states, again a
+  (`rejected` with `capacity`, [limits](#limits)) changed nothing: Runic Artifex's guest sends the bar, or the states, again a
   little later, with what changed meanwhile.
 - **The host's bar.** The host shows the window's latest bar with its updates. An `update-menu-items` id that names no
   item of the current bar is ignored, since the bar may have changed meanwhile; `checked` applies to check and radio
   items only. A host MAY coalesce the bars and updates that arrive while it rebuilds the window's native bar, and
-  answer each request once a rebuild that shows it is done: Runic's host rebuilds a window's bar at most every 50
+  answer each request once a rebuild that shows it is done: Runic Artifex's host rebuilds a window's bar at most every 50
   milliseconds, however many requests arrive. The host's policy decides each bar it would show (`IRaxHostedWindowPolicy.Menu`): it may show it, show
   a changed bar, such as one without an item or with an item of the host's own, or refuse it, which is answered
   `rejected` with `refused`, and the window then shows no menus of the guest. A hosted window never shows the host
@@ -725,7 +725,7 @@ menu is open, the request is answered `unavailable` with `owner-closed`.
 - **The active window only.** A context menu takes the pointer and keyboard while it is open, so the host shows one
   only for the window the user works in: a `show-context-menu` for a window that is not active (does not have the
   keyboard focus) is `rejected` with `refused` and shows nothing. A page asks for its context menu from its
-  `contextmenu` event, which the user's click in the active window raises. Runic's host does not also require recent
+  `contextmenu` event, which the user's click in the active window raises. Runic Artifex's host does not also require recent
   input in the window, which its web views do not report on every platform. On macOS a right-click in a window that is
   not key does not make it key, so such a menu is refused.
 - **Inside the window.** The host places the menu inside the window's page: a `point` outside the viewport opens the
@@ -737,28 +737,28 @@ menu is open, the request is answered `unavailable` with `owner-closed`.
 [request timeout](#messages). The guest MAY give one up, such as when its application cancelled the call, with a
 `cancel` push: `{"kind":"cancel","request":<the request's id>}`. The host closes the menu or dialog and answers the
 request `{"ok":false,"error":{"kind":"cancelled",…}}`, unless it already answered, after the menu or dialog closed. The guest
-ignores the reply's content, but Runic's guest waits for it, within the request timeout, before the window's next dialog,
+ignores the reply's content, but Runic Artifex's guest waits for it, within the request timeout, before the window's next dialog,
 unless the window is closing: the host answers a closed window's requests after `window-closed`. A
 `cancel` that names no waiting request of these kinds is ignored. Either feature in use allows the push.
 
 ## Dialogs (`dialogs/1`)
 
 With `dialogs/1`, the guest's `IFileDialogs` and `IDesktopMessageBoxes` of a hosted Window ask the host, which shows
-each dialog owned by the hosted window, with its own activation rights. Runic's host shows its platform's own dialogs,
-the same that its windows show for itself; a guest that is not Runic's chooses how it asks.
+each dialog owned by the hosted window, with its own activation rights. Runic Artifex's host shows its platform's own dialogs,
+the same that its windows show for itself; a guest that is not Runic Artifex's chooses how it asks.
 
 | Request | Members | Reply |
 | --- | --- | --- |
 | `file-dialog` | `window`; `dialog`: `"open"`, `"open-multiple"`, `"save"`, `"folder"` or `"folder-multiple"`; optional: `title`, at most 1,024 characters without NUL; `initialDirectory`, an absolute path; `suggestedName`, a file name of 1 to 255 characters, not blank, without `/`, `\` or NUL and not `.` or `..`, required for `"save"` and absent otherwise; `filters`, for the open and save dialogs, at most 64 of `{name, extensions, mimeTypes?}` (as `FileDialogFilter`: extensions without the dot, or `"*"`); `showFilterChoice`, a boolean | A [platform outcome](#platform-outcomes); with `success`, `paths`: absolute paths, one for `"open"`, `"save"` and `"folder"`, one or more otherwise; `filter`: the index in `filters` of the filter the user chose, or `null`. A dismissed dialog is `failed` with `user-dismissed`. |
 | `message-box` | `window`; `message`: 1 to 4,096 characters, not blank; optional: `title`, at most 1,024 characters; `detail`, at most 4,096 characters; `icon`: `"none"`, `"information"`, `"warning"` or `"error"` (an open set; an unknown one shows none); `buttons`: at most 6 `{id, label, role?, accessKey?}` with unique ids, `role` `"normal"` (the default), `"default"`, `"cancel"` or `"destructive"`, at most one default and one cancel button; none shows one OK button | A platform outcome; with `success`, `button`: the chosen button's `id`, or `null` when the box closed without one of its buttons |
 
-- **Texts.** Titles, messages, details and labels are literal text without NUL. Runic's guest shortens a longer title,
+- **Texts.** Titles, messages, details and labels are literal text without NUL. Runic Artifex's guest shortens a longer title,
   message or detail to the limit, so its dialogs never fail for their length.
 - **One dialog per window, and few per guest.** A window shows one dialog at a time, and a guest at most as many at
   once, across its windows, as the host allows (one by default, [limits](#limits)), and at most as many over time as
   the host's dialog rate allows, so a guest that shows a dialog and cancels it again and again cannot bring dialogs to
   the front one after another. A dialog request for a window that shows one, or beyond the guest's dialogs or their
-  rate, is `rejected` with `busy`; Runic's guest reports either as
+  rate, is `rejected` with `busy`; Runic Artifex's guest reports either as
   `PlatformFailureCode.ResourceBusy`, the first without asking the host. A host may also serialise the dialogs of
   different windows, so a dialog that the host admitted waits until another window's closed.
 - **A box without a cancel button** may give no answer until the user chooses one of its buttons, or answer `button:
@@ -771,7 +771,7 @@ the same that its windows show for itself; a guest that is not Runic's chooses h
   sandboxed host returns paths only it was granted. The guest then reports the error of its open.
 - **Policy.** The host's policy decides each dialog (`IRaxHostedWindowPolicy.DialogAsync`): show it, show it changed
   within its kind, such as with another initial directory, or refuse it, which is answered `rejected` with `refused`
-  and which Runic's guest reports as `PermissionDenied`.
+  and which Runic Artifex's guest reports as `PermissionDenied`.
 - **When the window closes** while its dialog is open, also because the guest closed its Window, the host closes the
   dialog and answers the request `unavailable` with `owner-closed`. The guest's closed Window reports
   `OwnerClosed` for its dialogs in any case.
@@ -797,11 +797,11 @@ them for its own window, with its own rights, under its policy (`IRaxHostedWindo
 | `files-dropped` | host → guest push | `window`; `paths`: 1 to 1,024 absolute paths; optional `effect`: `"copy"` (the default), `"move"` or `"link"`; optional `target`: the page's routing label, at most 256 characters | — |
 
 A reply larger than a [message](#messages) allows is `failed` with `too-large`, and so is a request the guest cannot fit
-into one, which Runic's guest reports without sending it. A clipboard of the host that has only text, such as a custom
+into one, which Runic Artifex's guest reports without sending it. A clipboard of the host that has only text, such as a custom
 one, reads every other format as `unavailable` with `backend-unavailable`.
 
 **The clipboard.** The host's clipboard is the user's, which holds what they copy in every application, such as a
-password from a password manager. Runic's host therefore reads and writes it for a guest only while the user works in
+password from a password manager. Runic Artifex's host therefore reads and writes it for a guest only while the user works in
 the window the request names:
 
 - The window is active (it has the keyboard focus, as for [context menus](#context-menus)), and
@@ -815,7 +815,7 @@ the window the request names:
   request without answering at once, such as with a prompt of its own, and within two seconds after. An activation of
   any guest's window in that time counts as a guest's, so one request cannot hand a guest a window through another
   window's activation, and one guest, or a second instance of the same one, cannot hand another a window by
-  minimizing, hiding or closing its own. Runic's host keeps this time host-wide, across its guests.
+  minimizing, hiding or closing its own. Runic Artifex's host keeps this time host-wide, across its guests.
 - not because of a deferred request of the guest: when the guest asked to activate or show the window (`window-open`,
   `present`, `set-visible` with `visible: true`, `set-full-screen`, `toggle-maximized`, `maximize`, `restore`,
   `set-placement`) and the desktop did not activate
@@ -846,19 +846,19 @@ allow more, such as writes from any window of a trusted guest (`RaxHostedService
 whether the guest activated the window). A native application does not always have more: on Wayland only an application
 with the focus and a recent input event of the user can set the clipboard, and the host would otherwise set it, with
 its own focus, for a guest in the background. The clipboard's watch is not proxied: a guest learns of the content only
-when it reads it, never when the user copies, and Runic's guest reports its watch `unavailable` with
+when it reads it, never when the user copies, and Runic Artifex's guest reports its watch `unavailable` with
 `backend-unavailable`. Wayland's rule that only a focused application reads the clipboard applies to the host, whose
 window has the focus when the guest's has. A host never reads more of the clipboard than a reply can carry: content
 over a [message](#messages)'s size is `failed` with `too-large` however large the guest's `maximum`.
 
 **Monitors.** The host's monitors, read-only: the guest cannot move a window to a monitor, which stays the host's
 placement. After a `monitors` request, the host pushes `monitors-changed` for the window when its monitors change, and
-the guest lists them again; Runic's guest's monitor watch does that.
+the guest lists them again; Runic Artifex's guest's monitor watch does that.
 
 **Opening files and links.** The host opens them with its own launcher (`IDesktopFileLauncher`), its own activation
 rights and its rules: link schemes (`http`, `https`, `mailto`, `ms-settings`), no `mailto` attachments, no programs or
 scripts on Windows and macOS. A request outside them is `rejected` with `invalid-request`. Opening a file runs the
-application the desktop chose for its type, with the user's rights, so Runic's host allows by default only what the
+application the desktop chose for its type, with the user's rights, so Runic Artifex's host allows by default only what the
 user chose:
 
 - links with `http`, `https` and `mailto`, as the host's own pages open links in the default browser, and
@@ -868,7 +868,7 @@ user chose:
   on Windows) behind the same path with symbolic links resolved. A file the guest created itself, at a save dialog's
   destination or anywhere else, or found in a folder the user chose, is not among them, and neither is a given file the
   guest replaced, such as with a link to another file; a file saved by replacing it, as many editors do, is no longer
-  given either. Runic's host checks this again as it launches the file, through the file it opened for the launch: on
+  given either. Runic Artifex's host checks this again as it launches the file, through the file it opened for the launch: on
   Linux it hands the portal's `OpenURI.OpenFile` that descriptor, and on Windows it holds the file open, sharing neither
   delete nor, unless another process writes it, write access, until `ShellExecute` returns. macOS opens files by path
   only, so there the host checks the path right before the launch. The host checks, opens and launches one full path,
@@ -890,7 +890,7 @@ The paths come from the host's platform, never from a page; `target` and `effect
 view and are as untrusted as in a native drop. The dropped paths become paths the user gave the guest. Dropped files
 without a path, such as macOS file promises, are not forwarded: the host releases them.
 
-**Not proxied.** Dragging files out of a hosted window is not part of `window-services/1`: Runic's guest reports
+**Not proxied.** Dragging files out of a hosted window is not part of `window-services/1`: Runic Artifex's guest reports
 `IWindowPlatformServices.StartDragAsync` `OwnerUnavailable`, as in serve-only mode, and so do its taskbar badge and
 progress (`SetBadgeAsync`, `SetProgressAsync`). A later feature may add them. Application services stay guest-local
 under the guest's own identity: settings, the secret store, notifications, the status icon, global shortcuts and power
@@ -900,7 +900,7 @@ window with the base protocol's [`announce`](#presentation).
 ## Regions (`region/1`)
 
 With `region/1`, a host can show a guest Window in a **region** of one of its own pages instead of in a native window
-of its own. The host page holds an element, Runic's `<rax-hosted-region name="…">`, and the guest's page loads into
+of its own. The host page holds an element, Runic Artifex's `<rax-hosted-region name="…">`, and the guest's page loads into
 it in an `<iframe>`, from the guest's own loopback origin (**frame mode**). The engine lays the frame out, so the region
 follows the host page's size, scrolling, zoom and DPI; the user moves the keyboard focus into the region and out of it
 with Tab; and a screen reader reads the region as part of the host's window. The host page and the guest's page cannot
@@ -977,7 +977,7 @@ The host attaches a region window when its region is shown, and the guest answer
 | Member | Contract |
 | --- | --- |
 | `embedding` | `"frame"`, or `"component"` with `region-component/1` in use ([component attach](#component-attach)). An open set: a guest answers an embedding it does not implement, or one whose feature is not in use, `rejected` with `embedding-unsupported`, and the host's policy then falls back or refuses. |
-| `embedder` | The origin of the host page that frames the guest's page: `http://`, the host `127.0.0.1`, `[::1]` or `localhost`, an explicit port from 1 to 65,535 without leading zeros, and nothing after it (no path, query, fragment or user information), at most 256 characters: the form in which browsers serialize such an origin. It is the origin the host page has in its web view or browser, such as the host's own page, or in development its development server; Runic's host takes the `Origin` with which the page that declared the region connected to it. |
+| `embedder` | The origin of the host page that frames the guest's page: `http://`, the host `127.0.0.1`, `[::1]` or `localhost`, an explicit port from 1 to 65,535 without leading zeros, and nothing after it (no path, query, fragment or user information), at most 256 characters: the form in which browsers serialize such an origin. It is the origin the host page has in its web view or browser, such as the host's own page, or in development its development server; Runic Artifex's host takes the `Origin` with which the page that declared the region connected to it. |
 | `width`, `height` | The region's size in CSS pixels of the host page, integers from 0 to 32,767. |
 | `scale` | The host page's device pixel ratio, a number from 0.25 to 8. |
 | `sizing` | Optional. `"fill"` (the default): the host's layout sets the region's size, and the guest's page fills it and scrolls inside it. `"content-height"`: the region takes the height that the guest asks for with [`resize`](#presentation-in-a-region), within the host's minimum and maximum, and its width follows the host. An open set; a value the guest does not know reads as `"fill"`. |
@@ -1068,7 +1068,7 @@ a region may load, and can give it up or attach it again with a new code.
 1,024 characters without NUL. In a window the engine shows the page's `document.title`; a region window's guest sends
 it instead, whenever the page's title changes, coalesced. The host passes it to its page, which uses it as the frame's
 accessible name unless the host page names the region itself, and answers `success`. `set-title` for a window that is
-not a region window is `rejected` with `invalid-request`. The host bounds its rate ([limits](#limits)); Runic's guest
+not a region window is `rejected` with `invalid-request`. The host bounds its rate ([limits](#limits)); Runic Artifex's guest
 sends the latest title again a little later after a `capacity` rejection.
 
 ### Frame admission
@@ -1129,15 +1129,15 @@ included, since cookies do not separate ports.
 When the guest cannot listen on that family, such as on a system without IPv6:
 
 - With `allowSameSite: true`, it listens on the embedder's family and answers `sameSite: true`. The frame then receives
-  the cookies of the host page's origin. Runic's embedded hosts allow it: the web view profile of an embedded host
-  holds only the host's own cookies, and Runic's surfaces in embedded windows use none. The host logs a warning.
+  the cookies of the host page's origin. Runic Artifex's embedded hosts allow it: the web view profile of an embedded host
+  holds only the host's own cookies, and Runic Artifex's surfaces in embedded windows use none. The host logs a warning.
 - Otherwise it answers `failed` with `cross-site-unavailable`. A browser host (serve-only) never allows the fallback,
   since the user's browser holds the cookies of other local applications on the same loopback address.
 
 The frame's storage, `localStorage` and IndexedDB, lives in the host window's web view profile or browser,
 partitioned under the host page's site, and can outlive the host session: the data store of its own that a hosted
-window gets does not apply to a region. Runic's page runtime keeps only `sessionStorage`, and an application treats
-storage in a region as session-scoped. Runic clears no storage per origin.
+window gets does not apply to a region. Runic Artifex's page runtime keeps only `sessionStorage`, and an application treats
+storage in a region as session-scoped. Runic Artifex clears no storage per origin.
 
 ### Presentation in a region
 
@@ -1148,14 +1148,14 @@ The [presentation requests](#presentation) of a region window:
 | `present` | Brings the host window forward under the usual rules, and moves the focus into the region only as the [focus](#focus-in-a-region) rule allows. A request that can activate a window, for the rate and the window services. | `success`, or `rejected` with `refused` or `capacity` |
 | `minimize`, `set-visible`, `set-full-screen`, `maximize`, `restore`, `set-placement` | Not in `features`; the guest does not send them | `unavailable` with `backend-unavailable` |
 | `toggle-maximized`, `move`, `set-represented-file` | Not applicable | `unavailable` with `embedded`; a guest that does not know the reason reads it as `backend-unavailable` |
-| `resize` | The guest's **preferred size**. With `sizing: "content-height"` the host applies the height within its minimum and maximum, and the region's width keeps following the host page. Runic's guest sends its page's content height. Under the rate of requests that can activate a window. | `success` when the region follows the guest's height, else `unavailable` with `embedded` |
+| `resize` | The guest's **preferred size**. With `sizing: "content-height"` the host applies the height within its minimum and maximum, and the region's width keeps following the host page. Runic Artifex's guest sends its page's content height. Under the rate of requests that can activate a window. | `success` when the region follows the guest's height, else `unavailable` with `embedded` |
 | `set-document-edited` | In `features`; the host may show it, such as a mark on a wizard's step | `success` |
 | `set-title` | The page's title, for the region's accessible name | `success` |
 | `set-color-scheme` | Not in `features`: the region shows the host window's scheme, or the one of its [appearance override](#appearance-in-a-region-region-appearance1), which only the host sets | `unavailable` with `backend-unavailable` |
 | `set-layout-direction` | Applies to the guest's page; the host window keeps its own direction | `success` |
 | `announce` | As in a window, through the host window | as in a window |
 
-The `appearance` and `locale` pushes are as for any guest: the guest follows the host. Runic's guest page in a region
+The `appearance` and `locale` pushes are as for any guest: the guest follows the host. Runic Artifex's guest page in a region
 also sets `overscroll-behavior: contain` on its root, so scrolling at the frame's end does not scroll the host page, and
 registers no `beforeunload` listener: a region window guards its close with `close-request`. With
 [`region-appearance/1`](#appearance-in-a-region-region-appearance1), a region window's pages receive the host's
@@ -1167,7 +1167,7 @@ With `region-appearance/1`, which requires `region/1`, a host gives a region win
 of the appearance that replace the host's desktop values for that window's pages, such as an installer whose wizard
 step shows the design the user picked. The guest merges the override with the host's desktop appearance for that
 window only, and its pages receive the result through the Views protocol's [`appearance` push](../application/README.md#appearance)
-before their first content. Runic's guest, its host and its [browser host](#browser-hosts) implement it from 0.19.
+before their first content. Runic Artifex's guest, its host and its [browser host](#browser-hosts) implement it from 0.19.
 
 ```json
 {"id":4,"ok":true,"presentation":"region","features":["present","document-edited","activity","owned-windows"],"activity":{"active":false,"minimized":false,"visible":false},"region":null,"appearance":{"colorScheme":"dark","contrast":"more","reducedMotion":null,"textScale":null,"accentColor":null,"systemColors":null}}
@@ -1250,7 +1250,7 @@ host page as without the feature.
   `<scheme> only`, without a protocol change.
 - **Other media queries.** `prefers-contrast`, `forced-colors` and `prefers-reduced-motion` cannot be set on a frame
   from outside. A desktop that forces colours keeps forcing them in the frame, whatever the override says.
-- **No hooks on the guest's root.** Runic sets no `color-scheme` and no attribute on the guest page's root for the
+- **No hooks on the guest's root.** Runic Artifex sets no `color-scheme` and no attribute on the guest page's root for the
   override. A guest that styles from media queries maps its appearance to a hook of its own instead, such as a
   `data-contrast` attribute that it sets from `onAppearance`.
 - **Components.** A component lives in the host page's document, so its `prefers-*` media queries are the host page's,
@@ -1259,8 +1259,8 @@ host page as without the feature.
 
 #### Older and newer peers
 
-- **A guest without the feature**, such as Runic's 0.18 guest: the feature is not in use, so the host sends neither
-  member. Runic's host still shows a window that its policy embeds with an override, with the desktop's appearance,
+- **A guest without the feature**, such as Runic Artifex's 0.18 guest: the feature is not in use, so the host sends neither
+  member. Runic Artifex's host still shows a window that its policy embeds with an override, with the desktop's appearance,
   and logs one warning for the window; its policy can see beforehand whether the override applies
   (`RaxHostedWindowRequest.CanOverrideAppearance`).
 - **A host without the feature** never lists it, and nothing changes.
@@ -1301,7 +1301,7 @@ not implement the feature (`RaxHostedRegion.CanSetAppearance`). All of it is exp
   frame asks, WebKitGTK, denies the frame's requests, as it denies any frame of another origin's.
 - **Keys.** While the frame has the focus, keys go to the guest's page first; the host page's script does not see
   them. The host window's native menu shortcuts work as for its own pages, after the guest's page left the key
-  unhandled. On WebView2, where the page reports the keys it left unhandled, Runic's host hears those reports from an
+  unhandled. On WebView2, where the page reports the keys it left unhandled, Runic Artifex's host hears those reports from an
   attached region's frame as from its own page, and from no other frame of another origin.
 - **Owned windows.** A window that a region window owns opens in window mode, owned by the host window that shows the
   region, or last showed it; with `modality: "window"`, it is modal to that host window.
@@ -1339,7 +1339,7 @@ The guest never takes the keyboard focus from the host page:
 - **The guest goes away**: the host empties its regions, and its page shows its own content for the ended state.
 - **The frame's content process ends**: the host detaches the window with `crashed` and attaches it again with a new
   code. A host page never loads a frame launch address twice: the second load would be a launch conflict.
-- **Runic's hosts** learn of an ended content process from the engine. WebView2 names the frames of a frame render
+- **Runic Artifex's hosts** learn of an ended content process from the engine. WebView2 names the frames of a frame render
   process that ended, which then show an error page: their regions detach with `crashed` and attach again. The end of
   the host page's own process, WebView2's render process or WebKit's web content process, ends the frames it rendered
   too, since WebKit runs a page's frames in the page's process: their regions detach with `crashed`, and the page's
@@ -1348,7 +1348,7 @@ The guest never takes the keyboard focus from the host page:
 
 ### Browser hosts
 
-A **browser host** is a host whose pages run in the user's installed browser, such as a Runic application that runs
+A **browser host** is a host whose pages run in the user's installed browser, such as a Runic Artifex application that runs
 serve-only (`RAX_APPLICATION_SERVE_ONLY=1`). It has no native window of its own, so it shows a guest's Windows only
 in regions of its pages, with fewer features than a host with native windows:
 
@@ -1374,7 +1374,7 @@ in regions of its pages, with fewer features than a host with native windows:
   and `ws:`.
 - **The embedder** is the origin with which the host page connected to the host, as its browser sent it, so a page
   opened through `localhost` names `http://localhost:<port>` and the guest serves its frame from `[::1]`, else
-  `127.0.0.1` ([guest origin](#guest-origin)). Runic's surfaces admit a page's connection only from their own origin or
+  `127.0.0.1` ([guest origin](#guest-origin)). Runic Artifex's surfaces admit a page's connection only from their own origin or
   one of their additional origins.
 - **Elevated guests.** A guest that runs elevated ([elevated host](#elevated-host), on Linux also with capabilities) refuses every `region-attach` with `browser: true` (`rejected`,
   `guest-elevated`): its page would run in a process that does not run elevated. The window stays open and unattached.
@@ -1451,7 +1451,7 @@ literal, and engines ignore such a source as invalid (verified in Chromium 154).
 A same-site component surface receives the cookies of the host page's origin with its WebSocket upgrade and the
 host page's blob requests, since cookies do not separate ports. Unlike a frame's, this exposes nothing new: the
 component's code already runs in the host page's realm, the web view profile of an embedded host holds only the host's
-own cookies, and Runic's surfaces in embedded windows use none. Runic's embedded hosts allow it. A browser host
+own cookies, and Runic Artifex's surfaces in embedded windows use none. Runic Artifex's embedded hosts allow it. A browser host
 (serve-only) never does, since the user's browser holds the cookies of other local applications on the same loopback
 address: its components come from `[::1]` (D059.18), which its page's Content-Security-Policy can admit only with the
 scheme sources `http:` and `ws:`.
@@ -1492,7 +1492,7 @@ it. Instead:
 Each check covers a requester that the other does not. A browser cannot forge `Origin`, so no other page, such as
 another local application's page in the user's browser, connects as the component, even with a leaked token. A process
 that is not a browser can send any `Origin`, so it needs the token, which only the host's backend and its page hold.
-Processes of the same user that read the host's memory are outside what Runic protects.
+Processes of the same user that read the host's memory are outside what Runic Artifex protects.
 
 A component never runs script that its guest sends: a request to evaluate script is answered with a failure. It never
 navigates the host page and ignores the page wire's navigation, click and binding traffic.
@@ -1526,7 +1526,7 @@ on the component surface, and the component, whose page is the host page, reache
   `ws://127.0.0.1:*`; a browser host's page needs `http:` and `ws:` ([component origin](#component-origin)). A module
   that the policy blocks does not load, and the region shows its fallback content.
 - **Local Network Access.** Engines that gate requests from public pages to loopback addresses, such as Chromium,
-  admit a host page that is on a loopback address itself, as Runic's host pages are.
+  admit a host page that is on a loopback address itself, as Runic Artifex's host pages are.
 - **Permissions.** A component has the host page's permissions and its drops, keys and focus; the frame's permissions
   policy (`RaxHostedRegionOptions.Permissions`) does not apply.
 
@@ -1564,7 +1564,7 @@ process tree if it still runs, and reports the exit code (`RaxHostedApplication.
 
 ### Page reloads and crashes
 
-A page reload or a crash of the web content process is handled inside the hosted window, as for any Runic Desktop
+A page reload or a crash of the web content process is handled inside the hosted window, as for any Desktop
 window: the page reconnects to the guest's surface. Nothing crosses the host channel, and the launch binding keeps
 admitting the hosted window's web view. A region's frame reconnects with its frame token
 ([lifecycle in a region](#lifecycle-in-a-region)).
@@ -1608,7 +1608,7 @@ page.
 - **What passes.** The elevated host's own processes, including its web view's processes, which start from the host's
   token. An installed browser of the user, a browser (serve-only) host, and any process of the user that does not run
   elevated fail, whatever code or token they hold.
-- **macOS.** Runic's guest has no peer lookup on macOS. There an elevated guest refuses region mode (`region-attach`
+- **macOS.** Runic Artifex's guest has no peer lookup on macOS. There an elevated guest refuses region mode (`region-attach`
   `rejected` with `refused`) and component mode, and its channel listener and page surfaces keep the protections of
   the elevated pair without the peer check.
 - A guest that does not run elevated does not apply the rule.
@@ -1624,18 +1624,18 @@ page.
 | Send timeout | 10 seconds for one message | The sender closes the connection |
 | Open windows of a guest | The host's policy | `window-open` `rejected` with `refused` |
 | Requests per window | The host's policy, such as a rate | `rejected` with `capacity` |
-| Menu requests per window (`set-menu-bar`, `update-menu-items`, `show-context-menu`) | The host's policy; Runic's host: 20 a second after a burst of 20 (`RaxHostedLimits`) | `rejected` with `capacity` |
-| Menu requests of a guest, across its windows | The host's policy; Runic's host: 80 a second after a burst of 80 (`RaxHostedLimits`), which also bounds the native menu bar rebuilds of the guest's windows | `rejected` with `capacity` |
-| Native menu bar rebuilds per window | The host's choice; Runic's host: one per 50 milliseconds, coalescing the requests meanwhile | — |
+| Menu requests per window (`set-menu-bar`, `update-menu-items`, `show-context-menu`) | The host's policy; Runic Artifex's host: 20 a second after a burst of 20 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Menu requests of a guest, across its windows | The host's policy; Runic Artifex's host: 80 a second after a burst of 80 (`RaxHostedLimits`), which also bounds the native menu bar rebuilds of the guest's windows | `rejected` with `capacity` |
+| Native menu bar rebuilds per window | The host's choice; Runic Artifex's host: one per 50 milliseconds, coalescing the requests meanwhile | — |
 | Dialogs per window | 1 | `rejected` with `busy` |
-| Dialogs of a guest at once, across its windows | The host's policy; Runic's host: 1 (`RaxHostedLimits`) | `rejected` with `busy` |
-| Dialogs of a guest over time, across its windows | The host's policy; Runic's host: 10 per ten seconds after a burst of 10 (`RaxHostedLimits`), counting dialogs the guest cancelled | `rejected` with `busy` |
+| Dialogs of a guest at once, across its windows | The host's policy; Runic Artifex's host: 1 (`RaxHostedLimits`) | `rejected` with `busy` |
+| Dialogs of a guest over time, across its windows | The host's policy; Runic Artifex's host: 10 per ten seconds after a burst of 10 (`RaxHostedLimits`), counting dialogs the guest cancelled | `rejected` with `busy` |
 | Context menus | The active window's, inside its viewport | `rejected` with `refused`; the point is clamped |
 | Dialog title, message and detail | 1,024, 4,096 and 4,096 characters | `rejected` with `invalid-request` |
-| Clipboard and monitor requests of a guest, across its windows | The host's policy; Runic's host: 20 a second after a burst of 20 (`RaxHostedLimits`) | `rejected` with `capacity` |
-| Files and links a guest opens, across its windows | The host's policy; Runic's host: 5 per ten seconds after a burst of 5 (`RaxHostedLimits`) | `rejected` with `capacity` |
-| Requests that can activate a window (`present`, `minimize`, `set-visible`, `set-full-screen`, `toggle-maximized`), across a guest's windows | The host's policy; Runic's host: 2 a second after a burst of 3 (`RaxHostedLimits`) | `rejected` with `capacity` |
-| Announcements of a guest, across its windows | The host's policy; Runic's host: 2 a second after a burst of 5 (`RaxHostedLimits`); `assertive` only from the window the user works in | `rejected` with `capacity`; made `polite` |
+| Clipboard and monitor requests of a guest, across its windows | The host's policy; Runic Artifex's host: 20 a second after a burst of 20 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Files and links a guest opens, across its windows | The host's policy; Runic Artifex's host: 5 per ten seconds after a burst of 5 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Requests that can activate a window (`present`, `minimize`, `set-visible`, `set-full-screen`, `toggle-maximized`), across a guest's windows | The host's policy; Runic Artifex's host: 2 a second after a burst of 3 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Announcements of a guest, across its windows | The host's policy; Runic Artifex's host: 2 a second after a burst of 5 (`RaxHostedLimits`); `assertive` only from the window the user works in | `rejected` with `capacity`; made `polite` |
 | Clipboard reads and writes, launches | The window the user works in only, by default; writes also within a second after | `rejected` with `refused` |
 | Clipboard content, a read's value | One message; the host reads no more than that | `failed` with `too-large` |
 | Dropped paths, monitors | 1,024 paths, 64 monitors | — |
@@ -1647,7 +1647,7 @@ page.
 | Start (offer to `hello` reply) | 30 seconds by default, on both sides | Guest exits; host ends the guest |
 | Stop (`shutdown` to exit) | 10 seconds by default | Host ends the guest's process tree |
 | Host gone to exit | 10 seconds | Guest process exits |
-| `set-title` per window ([regions](#regions-region1)) | The host's policy; Runic's host: 10 a second after a burst of 10 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| `set-title` per window ([regions](#regions-region1)) | The host's policy; Runic Artifex's host: 10 a second after a burst of 10 (`RaxHostedLimits`) | `rejected` with `capacity` |
 | `resize` of a region window | Counts toward the requests that can activate a window | `rejected` with `capacity` |
 | `region-bounds` pushes | Coalesced per window, at most one per animation frame of the host page | — |
 | `region-attach` per window | One waiting for its reply | — |
@@ -1693,7 +1693,7 @@ that is not valid).
 
 ## Security requirements
 
-A Runic host and guest MUST meet these requirements; the [threat model](#threats) explains them. What they mean for an
+A Runic Artifex host and guest MUST meet these requirements; the [threat model](#threats) explains them. What they mean for an
 application is in the [security guide](../../docs/security.md#hosted-application-windows).
 
 1. **Opt-in on both sides.** A guest enters hosted mode only through a code path of its own; a host starts a guest
@@ -1776,7 +1776,7 @@ application is in the [security guide](../../docs/security.md#hosted-application
 | T17 | A malicious guest speaks through the user's screen reader as the host application, such as a fake security alert, or floods it | Announcements are bounded by a rate, and `assertive` ones, which interrupt, come only from the window the user works in; others are `polite`. Residual: an announcement's text is the guest's, as its dialogs' are (T5); a policy can refuse or reword announcements. |
 | T18 | A process of the same user that does not run elevated drives or reads an elevated guest of the [elevated pair](#elevated-host): it starts the guest itself, poses as its host, opens its channel or its surfaces, or makes the elevated host start another executable | The guest accepts only a parent that runs elevated as its user, verified against id reuse, and checks that itself; the nonce and the key travel only on pipes between the two elevated processes, and launch codes only over the channel, none of which an unelevated process can read (Windows: integrity levels keep a Medium process from reading a High one's memory or duplicating its handles; Linux and macOS: an unprivileged process can neither ptrace nor read the `/proc/<pid>/fd` and `/proc/<pid>/mem` of a root process). The host allows an elevated guest only from a fully qualified path, so it never looks one up in `PATH` or the current directory. Residual: such a process can still connect to the guest's loopback listeners, which refuse it without the key and proof, or without a launch code (on Linux a surface's launch binding also refuses another uid), and can fill their unauthenticated slots as in T12; see the screen, which the pair shows to the desktop, and read the clipboard, which the host serves the guest; and on Windows send the elevated windows only the messages UIPI lets through. An elevating launcher that relays another process's standard input and output, such as `sudo` with a pipe, or a Windows `sudo` that runs inline, makes that process the guest's parent's stand-in: it writes the offer and reads the channel line, so it is the host; the user's authentication for the launcher is the consent. The guest's executable, its directory and the directories above it must be writable only by administrators or root: the host does not check them, and the guest's runtime loads libraries from its own directory. Pages of the elevated guest load in the elevated host's web view, whose processes start from the host's token; how far the engine's own sandboxed processes are kept from unelevated ones is the engine's. |
 
-Same-user processes are outside what Runic protects ([security guide](../../docs/security.md#what-runic-protects-and-what-it-does-not)):
+Same-user processes are outside what Runic Artifex protects ([security guide](../../docs/security.md#what-runic-artifex-protects-and-what-it-does-not)):
 any process of the user that knows a guest's hosted parameter can host it, see its pages and answer its dialogs. An
 elevated guest of the [elevated pair](#elevated-host) is the exception: processes of its user that do not run elevated
 can host it only through an elevating launcher (T18).
@@ -1789,13 +1789,13 @@ The threats of [regions](#regions-region1) (`region/1`), of [component mode](#co
 
 | # | Threat | Mitigation |
 | --- | --- | --- |
-| T19 | A compromised host page, such as one with injected script or one that renders remote content, clickjacks an attached guest: it lays elements over the frame, makes it transparent, or moves it under the pointer before a click; or it misreports how the focus entered the region | Outside the host's threat model: the guest trusts its host as it trusts its own native dialogs (T7), and the host can already forge its dialogs' results, decide its closes and invoke its menu items. Such a page cannot attach a guest, since only the host's backend receives frame launch codes, and it already drives the host's own Views. Residual, not mitigated by Runic: host pages that render untrusted content should not embed guests; a guest can guard a sensitive confirmation itself, such as with IntersectionObserver v2 on Chromium |
+| T19 | A compromised host page, such as one with injected script or one that renders remote content, clickjacks an attached guest: it lays elements over the frame, makes it transparent, or moves it under the pointer before a click; or it misreports how the focus entered the region | Outside the host's threat model: the guest trusts its host as it trusts its own native dialogs (T7), and the host can already forge its dialogs' results, decide its closes and invoke its menu items. Such a page cannot attach a guest, since only the host's backend receives frame launch codes, and it already drives the host's own Views. Residual, not mitigated by Runic Artifex: host pages that render untrusted content should not embed guests; a guest can guard a sensitive confirmation itself, such as with IntersectionObserver v2 on Chromium |
 | T20 | A guest's frame takes the keyboard focus from the host page with script and reads keystrokes meant for the host | `present` never takes the focus from the host page; focus that entered the region without the user's Tab or click counts as the guest's for the window services. Residual: the guest's page reads the keys typed while it has the focus, as a process of the same user can at the desktop level |
 | T21 | A frame launch code or frame token leaks, such as through a console message of a framing that `frame-ancestors` blocked, or the host page uses the code itself | Codes are one-time and short-lived, and come only over the channel; the token is in a fragment, never sent to a server or in a `Referer`, and is removed from the address; a token admits one connected page at a time and dies at detach; a spent code presented again revokes the token; `frame-ancestors` admits only the embedder; console forwarding redacts `#rax-frame=`. Residual: a host page can keep the guest's page from loading by spending its code |
 | T22 | The guest's surface receives the host page's cookies, or its frame shares the host page's renderer process | The frame surface is cross-site to the host page ([guest origin](#guest-origin)), and frame admission uses no cookie. Residual: the same-site fallback, which only an embedded host allows and logs; and in engines without site isolation (WebKit) the frame shares the host page's content process, which the same-origin policy still separates |
 | T23 | A process that does not run elevated renders or drives an elevated guest's page, such as an installed browser or a process that obtained a frame launch code or token | [Elevated-peer admission](#elevated-peer-admission) on every listener of an elevated guest; on macOS an elevated guest refuses region mode. Residual: on Windows a process that an elevated process handed or let inherit its connected socket passes, as that process chose to, and so do services of High or System integrity |
 | T24 | A component's code reads or changes the host page, uses its Bridge, or keeps running after the region went; the host page reads the guest's token or state and acts as the guest's page | Inherent to [component mode](#component-mode-region-component1), which merges the two trust domains at the page: both sides opt in, for applications of the same vendor, and each backend keeps its own policy for what the other's page asks. The token dies at detach, and the component's connection with it. Residual: a host that embeds a component trusts the guest's code as its own page's, and the reverse |
-| T25 | Another page or process connects as the component: another local application's page in the user's browser, a web page, a process that is not a browser and sends the embedder's `Origin`, or a replay of a token after the region went | The upgrade needs both `Origin` equal to the embedder, which a browser cannot forge, and the token, which only the host's backend and page hold; the token is never in a URL; one page at a time; the token dies at detach and at the next attach. Residual: a process of the same user that reads the host's memory, outside what Runic protects |
+| T25 | Another page or process connects as the component: another local application's page in the user's browser, a web page, a process that is not a browser and sends the embedder's `Origin`, or a replay of a token after the region went | The upgrade needs both `Origin` equal to the embedder, which a browser cannot forge, and the token, which only the host's backend and page hold; the token is never in a URL; one page at a time; the token dies at detach and at the next attach. Residual: a process of the same user that reads the host's memory, outside what Runic Artifex protects |
 | T26 | Another origin loads the guest's component build or reaches its blobs and uploads through CORS | The build, blob reads that name an origin and uploads are granted to the embedder of the current attach alone, with `Vary: Origin`; nothing before an attach or after a detach. Residual: a no-cors embedding of a blob, such as an `<img>` on another page, works with its URL alone while the component is attached, as the URL is the capability |
 | T27 | A host sets an appearance that makes the guest misleading or unreadable: a forced palette with low contrast, an extreme text scale, a dark scheme with a light page | Inside T7: the guest trusts its host, which already shows and lays out its frame. The values are bounded (`textScale` 0.5 to 4, `#rrggbb` colours), and the guest reads anything else as the desktop's. Residual: a host can still pick an ugly palette |
 | T28 | The override, or the desktop appearance it is merged with, reaches someone it should not | The override is the host application's own choice, not desktop data, and reaches only the region window's pages. The desktop members merged with it follow the [locality rule](../application/README.md#appearance): a guest that pushes `null` for pages that other computers can reach keeps doing so for those members. The host page never sees the override; it receives only `colorScheme`, which its own host already knows. The guest cannot send an override back |

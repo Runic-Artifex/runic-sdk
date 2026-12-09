@@ -118,7 +118,7 @@ public sealed record NavigationRequestOptions(NavigationEntryId? ExpectedCurrent
     /// of an entry whose presentation doesn't keep views, such as a long form or a list with a scroll position in a
     /// region whose other pages are cheap to rebuild; <see langword="false"/> rebuilds the view of an entry whose
     /// presentation keeps views. <c>NavigationHost</c> in RunicArtifex.Navigation.Wpf reads it in place of
-    /// <c>RetainViews</c>; presentations that don't keep views, such as Runic Views pages, ignore it.
+    /// <c>RetainViews</c>; presentations that don't keep views, such as Runic Artifex Views pages, ignore it.
     /// </para>
     /// <para>
     /// It never changes the entry's lifetime: the entry is retained or retires as without the option, and a kept view
@@ -507,7 +507,7 @@ public abstract record NavigationResult<TContent> where TContent : class
     /// <summary>A later request of the region, or of its parent, replaced this one before it committed.</summary>
     public sealed record Superseded : NavigationResult<TContent>;
 
-    /// <summary>Gets a summary of this result that a Runic View can receive.</summary>
+    /// <summary>Gets a summary of this result that a Runic Artifex View can receive.</summary>
     public NavigationOutcome Outcome => this switch
     {
         Committed committed => new(NavigationOutcomeKind.Committed) { Arrival = committed.Arrival },

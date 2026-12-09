@@ -4,7 +4,7 @@ using RunicArtifex.Desktop.Internal;
 
 namespace RunicArtifex.Desktop;
 
-/// <summary>Provides process-wide configuration and lifetime operations for Runic Desktop windows.</summary>
+/// <summary>Provides process-wide configuration and lifetime operations for Runic Artifex Desktop windows.</summary>
 internal static class WebUiApplication
 {
     private static readonly object Gate = new();
@@ -21,7 +21,7 @@ internal static class WebUiApplication
     private static int _useCookies = 1;
     private static long _bridgeHandshakeTimeoutTicks = TimeSpan.FromSeconds(DefaultBridgeHandshakeTimeoutSeconds).Ticks;
 
-    /// <summary>Gets whether at least one Runic Desktop server is running.</summary>
+    /// <summary>Gets whether at least one Desktop server is running.</summary>
     public static bool IsRunning
     {
         get
@@ -33,7 +33,7 @@ internal static class WebUiApplication
         }
     }
 
-    /// <summary>Sets a process-wide Runic Desktop configuration option.</summary>
+    /// <summary>Sets a process-wide Desktop configuration option.</summary>
     public static void SetConfiguration(WebUiConfiguration configuration, bool enabled)
     {
         switch (configuration)
@@ -180,10 +180,10 @@ internal static class WebUiApplication
         }
     }
 
-    /// <summary>Blocks until all running Runic Desktop windows have closed.</summary>
+    /// <summary>Blocks until all running Desktop windows have closed.</summary>
     public static void Wait() => WaitAsync().GetAwaiter().GetResult();
 
-    /// <summary>Asynchronously waits until all running Runic Desktop windows have closed.</summary>
+    /// <summary>Asynchronously waits until all running Desktop windows have closed.</summary>
     public static Task WaitAsync(CancellationToken cancellationToken = default)
     {
         Task task;
@@ -216,10 +216,10 @@ internal static class WebUiApplication
         return cancellationToken.CanBeCanceled ? task.WaitAsync(cancellationToken) : task;
     }
 
-    /// <summary>Requests all running Runic Desktop windows to close.</summary>
+    /// <summary>Requests all running Desktop windows to close.</summary>
     public static void Exit() => ExitAsync().GetAwaiter().GetResult();
 
-    /// <summary>Asynchronously requests all running Runic Desktop windows to close.</summary>
+    /// <summary>Asynchronously requests all running Desktop windows to close.</summary>
     public static Task ExitAsync(CancellationToken cancellationToken = default)
     {
         WebUiWindow[] windows;

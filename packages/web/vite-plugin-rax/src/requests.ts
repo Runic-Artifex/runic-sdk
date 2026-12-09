@@ -1,4 +1,4 @@
-// Guards of the development server's endpoints: same-origin pages of this machine, and for the data Runic Inspect reads,
+// Guards of the development server's endpoints: same-origin pages of this machine, and for the data Runic Artifex Inspect reads,
 // of the hosts and networks the allow list admits (access.ts).
 
 import type { IncomingMessage } from "node:http";

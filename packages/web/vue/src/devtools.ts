@@ -198,7 +198,7 @@ function devtoolsPresent(): boolean {
 }
 
 /**
- * Registers the Runic plugin of Vue DevTools for `app` once, when Vue DevTools is on the page. `load` imports
+ * Registers the Runic Artifex plugin of Vue DevTools for `app` once, when Vue DevTools is on the page. `load` imports
  * `@vue/devtools-api` (a test passes its own).
  */
 export function attachDevtools(app: App, load: () => Promise<{ setupDevtoolsPlugin: SetupDevtoolsPlugin }> = loadDevtoolsApi): void {

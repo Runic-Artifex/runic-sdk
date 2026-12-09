@@ -72,7 +72,7 @@ internal sealed partial class MacOsWkWebViewHost
     }
 
     // Main thread, from InstallMainMenu. Adds Open Recent at the top of the standard File menu, followed by a separator:
-    // a submenu that Runic's menu delegate fills from the recent documents each time it opens (public API only).
+    // a submenu that Runic Artifex's menu delegate fills from the recent documents each time it opens (public API only).
     private static void InstallOpenRecent(nint mainMenu, DesktopStandardMenuTitles titles)
     {
         if (Volatile.Read(ref s_openRecentMenu) == 0) return;
@@ -82,7 +82,7 @@ internal sealed partial class MacOsWkWebViewHost
         if (recentDelegate == 0) return;
         Api.InsertItem(file, Api.SendNint(Api.GetClass("NSMenuItem"), "separatorItem"), 0);
         var recent = Api.InsertSubmenu(file, titles.OpenRecent, 0, MacOsMainMenu.OpenRecentIdentifier);
-        // Runic enables the items itself: Clear Menu only while there is something to clear.
+        // Runic Artifex enables the items itself: Clear Menu only while there is something to clear.
         Api.SendVoidBool(recent, "setAutoenablesItems:", false);
         // NSMenu's delegate is weak; the delegate lives for the process.
         Api.SendVoidNint(recent, "setDelegate:", recentDelegate);

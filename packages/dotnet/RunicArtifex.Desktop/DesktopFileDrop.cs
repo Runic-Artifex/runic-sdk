@@ -75,7 +75,7 @@ public sealed class DesktopFileDropEventArgs : EventArgs
     /// <remarks>
     /// <para>
     /// Empty unless the platform delivered promised content: on macOS a file promise (<c>NSFilePromiseReceiver</c>), which
-    /// Runic receives into a private staging directory. Read each lease once with
+    /// Runic Artifex receives into a private staging directory. Read each lease once with
     /// <see cref="IReadFileLease.OpenReadAsync"/>; disposing it deletes the staged copy. A lease that no handler disposes
     /// stays until the process ends, so dispose every lease of the drop, opened or not, when done with it.
     /// </para>
@@ -112,7 +112,7 @@ public sealed class DesktopFileDropEventArgs : EventArgs
 /// <summary>An optional native host that reports files the user dropped onto its window.</summary>
 /// <remarks>
 /// Report <see cref="DesktopWindowCapabilities.FileDrop"/> in <see cref="IDesktopWindowHost.Capabilities"/>. Take the
-/// paths from the platform's drag and drop, never from the page, and keep the page's own drop events working. Runic
+/// paths from the platform's drag and drop, never from the page, and keep the page's own drop events working. Runic Artifex
 /// Desktop passes each drop to <see cref="DesktopWindow.FilesDropped"/>.
 /// </remarks>
 public interface IDesktopFileDropWindowHost : IDesktopWindowHost
@@ -123,7 +123,7 @@ public interface IDesktopFileDropWindowHost : IDesktopWindowHost
 
 /// <summary>An optional native host that starts drags out of its window.</summary>
 /// <remarks>
-/// Report <see cref="DesktopWindowCapabilities.FileDrag"/> in <see cref="IDesktopWindowHost.Capabilities"/>. Runic
+/// Report <see cref="DesktopWindowCapabilities.FileDrag"/> in <see cref="IDesktopWindowHost.Capabilities"/>. Runic Artifex
 /// Desktop finds the interface by type and calls <see cref="StartDragAsync"/> for
 /// <see cref="DesktopWindow.StartDragAsync"/> with checked data.
 /// </remarks>

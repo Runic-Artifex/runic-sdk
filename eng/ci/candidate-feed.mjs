@@ -53,7 +53,7 @@ export const scpPath = path => /^[A-Za-z]:\//.test(path) ? `/${path}` : path;
 const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 
 // The machine's NuGet.config: nuget.org and the candidate folder for sdk's package ids. Both sources serve those
-// ids, because the editors' fixtures restore published Runic releases too; until the publish only the folder has the
+// ids, because the editors' fixtures restore published Runic Artifex releases too; until the publish only the folder has the
 // candidate's version. The packages go to a folder of their own, so a candidate never stands in for the published
 // package of the same version in the user's global packages folder.
 export function machineNugetConfig(remote) {

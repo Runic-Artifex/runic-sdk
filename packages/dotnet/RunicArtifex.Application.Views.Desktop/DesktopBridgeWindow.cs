@@ -216,7 +216,7 @@ public sealed class DesktopBridgeWindow<TViewModel> : IBridgeWindow, IDesktopNat
         catch (ObjectDisposedException) { /* The drain ended meanwhile. */ }
     }
 
-    // RaxCloseDrain on Runic Desktop (sdk#900): the visible phase of a close that was decided, which
+    // RaxCloseDrain on Runic Artifex Desktop (sdk#900): the visible phase of a close that was decided, which
     // DesktopWindowOptions.CloseDrainAsync or a hosted window's close runs. Admission stops, the pages get closing with
     // draining: true and stay attached, and this returns when the Window's work has ended, timeout passed or endDrain was
     // cancelled (a forced close, the shutdown's limit, the host's disposal), once the window's own presentation closed. An
@@ -348,7 +348,7 @@ public sealed class DesktopBridgeWindow<TViewModel> : IBridgeWindow, IDesktopNat
     }
 
     // The end of a drain's visible phase: the page detaches and the window's presentation closes before the drain
-    // returns, so Runic Desktop's close that follows finds it closed.
+    // returns, so Desktop's close that follows finds it closed.
     private async Task EndVisiblePhaseAsync(List<Exception> errors)
     {
         DetachPage(errors);

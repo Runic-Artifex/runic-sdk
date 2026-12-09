@@ -1,4 +1,4 @@
-// Checks the Runic host protocol conformance corpus (specs/desktop/host-conformance):
+// Checks the Runic Artifex host protocol conformance corpus (specs/desktop/host-conformance):
 // - every scenario against its JSON Schema, and its id against its path;
 // - that every scenario is self-contained: it declares exactly the identifiers it uses, creates each connection,
 //   window and action before a step names it, sends a guest's item id only after a received message carried it, waits

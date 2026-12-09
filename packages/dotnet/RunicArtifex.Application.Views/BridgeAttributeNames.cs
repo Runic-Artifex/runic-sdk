@@ -125,7 +125,7 @@ internal static class BridgeAttributeNames
                     ? Join(reader.GetString(definition.Namespace), reader.GetString(definition.Name))
                     : TypeName(reader, declaring) + "+" + reader.GetString(definition.Name);
             default:
-                // A type specification: a generic attribute, never one of Runic's.
+                // A type specification: a generic attribute, never one of Runic Artifex's.
                 return null;
         }
     }
@@ -133,7 +133,7 @@ internal static class BridgeAttributeNames
     private static string Join(string ns, string name) => ns.Length == 0 ? name : ns + "." + name;
 
     // Decodes argument values without resolving types. An enum argument is
-    // read as Int32, the underlying type of every enum Runic reads
+    // read as Int32, the underlying type of every enum Runic Artifex reads
     // (JsonIgnoreCondition); other types decode to their names.
     private sealed class ArgumentTypes : ICustomAttributeTypeProvider<object?>
     {

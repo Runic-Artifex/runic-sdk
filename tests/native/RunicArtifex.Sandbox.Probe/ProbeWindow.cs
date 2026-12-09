@@ -9,7 +9,7 @@ internal sealed record ProbeContext(DesktopSurface Surface, DesktopWindow Window
 
 /// <summary>
 /// Opens one embedded window in the App Sandbox and runs a probe mode in it. Before the mode it checks that the process
-/// is sandboxed and that the page came from Runic's loopback server and answers over the bridge, which needs the
+/// is sandboxed and that the page came from Runic Artifex's loopback server and answers over the bridge, which needs the
 /// network.server and network.client entitlements in the sandbox.
 /// </summary>
 [SupportedOSPlatform("macos")]

@@ -52,7 +52,7 @@ export function useWindowLocale(): WindowLocaleHandle {
   return { get current() { return current; } };
 }
 
-// One handle per Runic instance, created when it is first asked for.
+// One handle per Runic Artifex instance, created when it is first asked for.
 const textLocaleHandles = new WeakMap<RaxInstance, TextLocaleHandle>();
 
 function textLocaleHandle(instance: RaxInstance): TextLocaleHandle {
@@ -72,7 +72,7 @@ function textLocaleHandle(instance: RaxInstance): TextLocaleHandle {
 /**
  * Follows the locale that text is shown in (`textLocale`: the page's Translations locale, which follows the window's
  * locale). Reading `current` in a template, `$derived` or `$effect` runs it again when the locale changes. It is one
- * handle for each Runic instance and needs no component (outside one it is the page instance's), so the page's locale
+ * handle for each Runic Artifex instance and needs no component (outside one it is the page instance's), so the page's locale
  * resolver can read it: a template that calls `m.*()` then renders again on a language switch. `undefined` while the page has no Translations runtime and the
  * application sets no window locale.
  *

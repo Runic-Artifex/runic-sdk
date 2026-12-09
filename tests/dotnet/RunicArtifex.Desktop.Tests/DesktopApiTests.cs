@@ -1374,7 +1374,7 @@ public sealed class DesktopApiTests
         }));
 
         // An entry the frontend build did not emit fails at once, naming the page and the pages that exist,
-        // instead of a window that times out waiting for its Runic client script.
+        // instead of a window that times out waiting for its Runic Artifex client script.
         var root = Directory.CreateTempSubdirectory("rax-entry-").FullName;
         try
         {

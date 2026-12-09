@@ -8,7 +8,7 @@ using RaxWindowApp;
 
 // Opened as rax-packaging-probe://receipt?path=<file>, as an installed package opens its URL scheme, the probe
 // writes what the package gives it to <file> as JSON and exits: the URL, its identity on this platform, the content
-// root Runic resolves, and on Windows what notifications, login startup and registration report there and which
+// root Runic Artifex resolves, and on Windows what notifications, login startup and registration report there and which
 // activation the package delivered. Opened with .raxprobe files instead, it writes the files it received to
 // files-receipt.json beside the first. It also writes one diagnostic through the template's DiagnosticsLog, to
 // standard error and the log.

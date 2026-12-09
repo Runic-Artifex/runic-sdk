@@ -6,7 +6,7 @@ using RunicArtifex.Translations;
 using RunicArtifex.Translations.Hosting;
 using ViewsTranslationsConsumer;
 
-// The application's catalog, its build-time overrides of rax-views, and Runic's own text, in one context.
+// The application's catalog, its build-time overrides of rax-views, and Runic Artifex's own text, in one context.
 var services = new ServiceCollection();
 services.AddRaxTranslations(options => options.InitialLocale = "de")
     .AddCatalog(ConsumerTextCatalog.Registration, context => new ConsumerText(context))

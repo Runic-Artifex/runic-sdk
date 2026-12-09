@@ -1,7 +1,7 @@
 # RunicArtifex.Assets.Packer
 
 `RunicArtifex.Assets.Packer` writes a directory, usually a frontend build output such
-as Vite's `dist`, to a canonical Runic Assets archive. The archive format is
+as Vite's `dist`, to a canonical Runic Artifex Assets archive. The archive format is
 specified in [archive-v1](../../specs/assets/archive-v1.md).
 
 Most applications never run the packer themselves. Set `RaxAssetsDist` in the
@@ -17,7 +17,7 @@ for example:
 - inspecting exactly what the build would embed.
 
 The [Assets guide](https://docs.runic-artifex.eu/guides/assets/)
-walks through embedding a frontend and serving it from ASP.NET Core or Runic
+walks through embedding a frontend and serving it from ASP.NET Core or Runic Artifex
 Desktop.
 
 ## Run it
@@ -98,7 +98,7 @@ run time.
 RunicArtifex.Assets.Packer verify <archive> [--format human|json]
 ```
 
-Since 0.15, `verify` checks that an archive is a valid Runic Assets archive
+Since 0.15, `verify` checks that an archive is a valid Assets archive
 whose assets match their manifest's lengths and SHA-256 digests. The build runs
 it on `RaxAssetsEmbeddedArchive` before embedding it (a failure is build
 error `RAXAS2006`). It exits with 0 when the archive is valid, and with 1 and

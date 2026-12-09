@@ -15,7 +15,7 @@
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     in
     {
-      # Packaging Runic applications: buildRunicArtifexApplication, mkDevShell and the NixOS and Home Manager modules.
+      # Packaging Runic Artifex applications: buildRunicArtifexApplication, mkDevShell and the NixOS and Home Manager modules.
       # See nix/README.md.
       lib = import ./nix/lib;
       # nix run github:Runic-Artifex/sdk/v<version>#create -- MyApp --nix: RunicArtifex.Create without a .NET SDK on the

@@ -1,7 +1,7 @@
 # The windows-11-arm image starts its desktop session with Windows' full-screen "Microsoft account" prompt
 # (WWAHost.exe, with Explorer's Shell_OOBEProxy window) above every window. While it is up, Explorer refuses
 # Shell_NotifyIcon(NIM_ADD) with E_FAIL (#373) and DoDragDrop blocks before its first QueryContinueDrag (#391), also
-# without Runic. Closing the prompt gives the session a usable desktop. Only WWAHost is stopped: the runner's own agent
+# without Runic Artifex. Closing the prompt gives the session a usable desktop. Only WWAHost is stopped: the runner's own agent
 # has a console window on the same desktop. Where the prompt is absent (windows-2025 x64) this only logs.
 $ErrorActionPreference = 'Stop'
 Add-Type -Namespace RaxCi -Name Desktop -MemberDefinition @'

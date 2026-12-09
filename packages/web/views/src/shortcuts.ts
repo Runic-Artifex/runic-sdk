@@ -137,7 +137,7 @@ function keyName(key: string): string | undefined {
 /**
  * The shortcut as the platform shows it, such as `⇧⌘S` on Apple platforms and `Ctrl+Shift+S` elsewhere; `""` for
  * invalid text. Key and modifier names, such as `Ctrl` and `Page Up`, are in the window's language when the page has
- * Runic's text (`configureRaxText`); letters, digits and symbols are shown as they are.
+ * Runic Artifex's text (`configureRaxText`); letters, digits and symbols are shown as they are.
  */
 export function formatShortcut(shortcut: string | Shortcut, options: ShortcutOptions = {}): string {
   const parsed = typeof shortcut === "string" ? parseShortcut(shortcut) : shortcut;

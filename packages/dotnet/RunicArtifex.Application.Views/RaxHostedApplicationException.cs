@@ -3,7 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 namespace RunicArtifex.Application.Views;
 
 /// <summary>
-/// A Runic application could not be hosted in another one's windows (the Runic host protocol, <c>rax-host/1</c>): the
+/// A Runic Artifex application could not be hosted in another one's windows (the Runic Artifex host protocol, <c>rax-host/1</c>): the
 /// guest's hosted start, or a host's start of a guest, failed.
 /// </summary>
 /// <remarks>

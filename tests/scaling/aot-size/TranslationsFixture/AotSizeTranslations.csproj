@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The Translations variant of the CS-WebUI fixture (tests/scaling/README.md, "NativeAOT size"): ../Fixture with
-       RunicArtifex.Translations.Hosting and RunicArtifex.Application.Views.Translations (Runic's own en/de text) registered, K = 0.
+       RunicArtifex.Translations.Hosting and RunicArtifex.Application.Views.Translations (Runic Artifex's own en/de text) registered, K = 0.
        aot/views-translations/executable-bytes measures what an application with Translations ships. Only published,
        never run. -->
   <PropertyGroup>

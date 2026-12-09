@@ -48,7 +48,7 @@ public sealed record DesktopVolume(string Id, string DisplayName)
 /// <remarks>This set is open: a minor release may add methods, so treat unknown values as <see cref="None"/>.</remarks>
 public enum DesktopVolumeUnlockMethod
 {
-    /// <summary>Runic cannot unlock the volume, or it is not locked.</summary>
+    /// <summary>Runic Artifex cannot unlock the volume, or it is not locked.</summary>
     None = 0,
     /// <summary>The operating system asks the user, as Windows Explorer does for BitLocker: call
     /// <see cref="IDesktopVolumes.UnlockAsync(string, CancellationToken)"/>.</summary>
@@ -184,8 +184,8 @@ public interface IDesktopVolumes : IAsyncDisposable
     /// <summary>Unlocks a locked encrypted volume with a passphrase and returns it unlocked.</summary>
     /// <param name="volumeId">The volume's <see cref="DesktopVolume.Id"/>; its <see cref="DesktopVolume.UnlockMethod"/>
     /// is <see cref="DesktopVolumeUnlockMethod.Passphrase"/>.</param>
-    /// <param name="passphrase">The passphrase. Runic keeps no copy after the call: macOS writes it to <c>diskutil</c>'s
-    /// standard input from a buffer Runic clears, Linux sends it to UDisks2 over the system bus. Clear your own copy
+    /// <param name="passphrase">The passphrase. Runic Artifex keeps no copy after the call: macOS writes it to <c>diskutil</c>'s
+    /// standard input from a buffer Runic Artifex clears, Linux sends it to UDisks2 over the system bus. Clear your own copy
     /// once the call returns.</param>
     /// <param name="cancellationToken">Cancels waiting for the result; an authorization prompt the desktop already showed may stay open.</param>
     /// <returns>

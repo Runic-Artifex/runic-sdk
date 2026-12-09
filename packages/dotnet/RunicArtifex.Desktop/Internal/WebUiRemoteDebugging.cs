@@ -15,7 +15,7 @@ namespace RunicArtifex.Desktop.Internal;
 //   default profile, and the directory is where the browser reports a free port);
 // - the application's own BrowserArguments do not name --remote-debugging-port: then theirs applies, unchanged.
 // Outside Development the variable is ignored, so no build opens the port from the environment unless it runs in
-// Development. Chromium binds the port to 127.0.0.1 (--remote-debugging-address applies to headless shells, and Runic never
+// Development. Chromium binds the port to 127.0.0.1 (--remote-debugging-address applies to headless shells, and Runic Artifex never
 // passes it), or to [::1] when 127.0.0.1's is taken, and since Chromium 111 it refuses WebSocket clients that send an
 // Origin, so web pages cannot attach; local processes can (DEV-SEC-50).
 // Chromium writes DevToolsActivePort only for port 0, so a fixed port is confirmed through /json/version on 127.0.0.1,

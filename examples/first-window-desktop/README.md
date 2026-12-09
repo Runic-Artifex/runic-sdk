@@ -1,6 +1,6 @@
-# First Window on Runic Desktop
+# First Window on Runic Artifex Desktop
 
-The counter from [First Window](../first-window/README.md) hosted by Runic
+The counter from [First Window](../first-window/README.md) hosted by Runic Artifex
 Desktop instead of CS-WebUI, with a ReactiveUI ViewModel. Use this host when an
 application needs a native window, an embedded WebView, or the platform
 services described in the
@@ -29,6 +29,6 @@ authenticated surface without opening a window and print
 `RAX_APPLICATION_URL=<url>`, so an external browser test
 (`browser-smoke.mjs`) can drive the unchanged application; `--probe-owner`
 checks that closing the Window releases its ViewModel scope. CI runs both. The
-example builds the Runic packages from source; replace its `ProjectReference`
+example builds the Runic Artifex packages from source; replace its `ProjectReference`
 and `Import` lines with `RunicArtifex.Application.Views.Desktop` and
 `RunicArtifex.Application.Views.ReactiveUI` package references to copy it out.

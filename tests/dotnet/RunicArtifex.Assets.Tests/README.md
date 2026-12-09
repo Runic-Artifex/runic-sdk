@@ -1,4 +1,4 @@
-# Runic Assets tests
+# Runic Artifex Assets tests
 
 TUnit contract tests for safe paths, deterministic
 manifests, portable archives, embedded and development-directory sources,

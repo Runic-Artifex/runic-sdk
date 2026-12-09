@@ -28,7 +28,7 @@ function isAbsoluteFilePath(path: string): boolean {
  * Makes a source map's relative `sources` absolute file-system paths, resolved against the directory of `file`, the
  * absolute path of the module the map belongs to. The paths take Vite's form, with forward slashes
  * (`/home/me/app/Frontend/src/App.tsx`, `C:/Users/me/app/Frontend/src/App.tsx`), which js-debug (VS Code and Visual
- * Studio), Chrome DevTools and Runic Inspect read as files. A source that already is absolute, a URL, a virtual
+ * Studio), Chrome DevTools and Runic Artifex Inspect read as files. A source that already is absolute, a URL, a virtual
  * module (`\0…`) and a map with a `sourceRoot` stay as they are. Returns whether a source changed; the map is changed
  * in place.
  */

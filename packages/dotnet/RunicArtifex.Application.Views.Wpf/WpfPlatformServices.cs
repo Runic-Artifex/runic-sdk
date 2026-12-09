@@ -16,8 +16,8 @@ public static partial class WpfPlatformServices
     /// <summary>Creates the platform services of a WPF window: file dialogs, clipboard, launcher, screen-reader announcements, message boxes, taskbar badge and progress, and drags owned by it.</summary>
     /// <param name="window">The window, on its own thread.</param>
     /// <returns>
-    /// Services for a ViewModel that takes <see cref="IWindowPlatformServices"/>, as on Runic Desktop, where
-    /// <c>AddRaxPlatformServices()</c> binds them to each Runic window.
+    /// Services for a ViewModel that takes <see cref="IWindowPlatformServices"/>, as on Runic Artifex Desktop, where
+    /// <c>AddRaxPlatformServices()</c> binds them to each Runic Artifex window.
     /// </returns>
     /// <remarks>
     /// <para>
@@ -32,13 +32,13 @@ public static partial class WpfPlatformServices
     /// <see cref="IWindowPlatformServices.AnnounceAsync"/> raises a UI Automation notification from the window's
     /// automation peer, which Narrator and NVDA speak: polite messages are queued, assertive ones replace those not yet
     /// spoken. While the page of a <c>RaxWebView</c> in the window has the keyboard focus, the page's Bridge says the
-    /// message in a live region that it adds to the page instead, as Runic Desktop's WebView2 window does: the focus is
+    /// message in a live region that it adds to the page instead, as Desktop's WebView2 window does: the focus is
     /// then in WebView2's browser process, and NVDA speaks a notification only from the focused process. It reports
     /// <see cref="PlatformResult{T}.Success"/> once the window raised it or the page received it, also when no screen
     /// reader listens.
     /// </para>
     /// <para>
-    /// <see cref="IWindowPlatformServices.StartDragAsync"/> starts an OLE drag from the window, as Runic Desktop's window
+    /// <see cref="IWindowPlatformServices.StartDragAsync"/> starts an OLE drag from the window, as Desktop's window
     /// does: call it while the user holds the primary button, for example from a command that a <c>RaxViewHost</c>'s
     /// page sends in its <c>dragstart</c> event.
     /// </para>
@@ -94,7 +94,7 @@ public static partial class WpfPlatformServices
     }
 
     /// <summary>
-    /// The owner for a Runic Desktop window that belongs to a WPF <paramref name="window"/>
+    /// The owner for a Desktop window that belongs to a WPF <paramref name="window"/>
     /// (<see cref="DesktopWindowOptions.Owner"/>): the Desktop window stays above it, and with
     /// <see cref="DesktopWindowModality.Window"/> the WPF window takes no input until the Desktop window closed, as for
     /// <see cref="Window.ShowDialog"/>.
@@ -108,8 +108,8 @@ public static partial class WpfPlatformServices
     /// });
     /// </code>
     /// Call it on the window's UI thread. It creates the window's handle if the window has none yet
-    /// (<see cref="WindowInteropHelper.EnsureHandle"/>). Runic Desktop does not watch a WPF owner: close the Desktop window
-    /// before the WPF window closes. The other way round, a WPF dialog that belongs to a Runic Desktop window sets
+    /// (<see cref="WindowInteropHelper.EnsureHandle"/>). Desktop does not watch a WPF owner: close the Desktop window
+    /// before the WPF window closes. The other way round, a WPF dialog that belongs to a Desktop window sets
     /// <c>new WindowInteropHelper(dialog).Owner = desktopWindow.NativeHandle</c> before <see cref="Window.ShowDialog"/>.
     /// </remarks>
     /// <param name="window">The WPF window that owns the Desktop window.</param>
@@ -133,7 +133,7 @@ public static partial class WpfPlatformServices
     /// </returns>
     /// <remarks>
     /// The WPF counterpart of <see cref="DesktopPlatformServices.PresentAsync(DesktopNativeOwner, DesktopActivationContext?, CancellationToken)"/>
-    /// for Runic Desktop windows. A hidden window, or one not shown yet, is shown with <see cref="Window.Show"/>, so WPF's
+    /// for Desktop windows. A hidden window, or one not shown yet, is shown with <see cref="Window.Show"/>, so WPF's
     /// <see cref="UIElement.Visibility"/> stays current; a minimized one is restored to its previous size. Windows lets a
     /// process take the foreground only when the user just interacted with it or the process in the foreground allows
     /// it: a launch forwarded by <c>ApplicationInstance.ClaimAsync</c> allows the running instance
@@ -270,7 +270,7 @@ public static partial class WpfPlatformServices
         return first;
     }
 
-    // An OLE drag out of the window on its dispatcher, as Runic Desktop's WebView2 window starts one, while the primary
+    // An OLE drag out of the window on its dispatcher, as Desktop's WebView2 window starts one, while the primary
     // button is held over the window or its child web view.
     private static async ValueTask<PlatformResult<DesktopDragEffects>> StartDragAsync(WpfWindowOwner owner, DesktopDragData data,
         CancellationToken cancellationToken)

@@ -8,9 +8,9 @@ using Serilog.Events;
 
 namespace RunicArtifex.Application.Logging.Tests;
 
-// A Runic application wired the way a production application is: a ServiceCollection with Serilog behind
+// A Runic Artifex application wired the way a production application is: a ServiceCollection with Serilog behind
 // Microsoft.Extensions.Logging, the generated AddRaxViews(), and RaxDesktopHost.Run with default options.
-// Nothing passes a logger to Runic. Serilog writes to an in-memory sink and a TraceListener records
+// Nothing passes a logger to Runic Artifex. Serilog writes to an in-memory sink and a TraceListener records
 // System.Diagnostics.Trace; when the application ends, both are written to standard output for the test:
 //   SERILOG <tab> category <tab> level <tab> event ID <tab> event name <tab> Code property <tab> message
 //   TRACE <tab> message
@@ -27,7 +27,7 @@ internal static class LoggingApplication
     // With RAX_TEST_SECOND_WINDOW=1, the application also opens a SecondLoggingWindow and waits for both to close.
     internal const string SecondWindowVariable = "RAX_TEST_SECOND_WINDOW";
 
-    // The window options the application checks at startup. X without Y is incomplete, so Runic Desktop
+    // The window options the application checks at startup. X without Y is incomplete, so Runic Artifex Desktop
     // reports window-option-incomplete (event 3003) on every platform.
     internal static readonly RunicArtifex.Desktop.DesktopWindowOptions CheckedOptions = RaxDesktopHost.DefaultWindowOptions with { X = 100 };
 

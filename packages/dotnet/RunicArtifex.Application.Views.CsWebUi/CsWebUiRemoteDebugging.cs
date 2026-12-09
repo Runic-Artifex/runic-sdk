@@ -6,7 +6,7 @@ namespace RunicArtifex.Application.Views.CsWebUi;
 
 // sdk#1221 (D070.7, D070.17): the Chrome DevTools Protocol endpoint of a CS-WebUI browser window's Chromium or Edge, which
 // dotnet rax dev --debug-endpoint, --no-window and the template's "CS-WebUI script debugging" profile ask for with
-// RAX_WEBUI_REMOTE_DEBUGGING_PORT. Runic Desktop's installed-browser windows have had it since 0.22
+// RAX_WEBUI_REMOTE_DEBUGGING_PORT. Runic Artifex Desktop's installed-browser windows have had it since 0.22
 // (RunicArtifex.Desktop WebUiRemoteDebugging, linked here); this is the same contract for the windows WebUI's own browser
 // launcher starts. It opens only when all of these hold:
 // - Development, a valid RAX_WEBUI_REMOTE_DEBUGGING_PORT, and an untrimmed build (WebUiRemoteDebugging.RequestedPort,

@@ -217,7 +217,7 @@ internal sealed class HostedGuest : IAsyncDisposable
     // This guest runs elevated, hosted by its elevated parent (host-protocol.md, Elevated host).
     internal bool IsElevatedPair { get; private set; }
 
-    // An elevated guest without elevated-peer admission, on a system where Runic cannot look peers up (macOS), refuses
+    // An elevated guest without elevated-peer admission, on a system where Runic Artifex cannot look peers up (macOS), refuses
     // region and component mode: whoever renders a region's page would otherwise not be checked.
     internal bool RefusesEmbedding => IsElevatedPair && !_options.CanCheckPeers;
 
@@ -285,7 +285,7 @@ internal sealed class HostedGuest : IAsyncDisposable
             throw Refuse("network-exposure", "The application's Desktop host listens on other interfaces than loopback.");
 
         // An elevated pair: every listener, the channel's and the Desktop host's, admits only elevated peers, checked
-        // before anything is read (host-protocol.md, Elevated-peer admission). Where Runic cannot look peers up (macOS),
+        // before anything is read (host-protocol.md, Elevated-peer admission). Where Runic Artifex cannot look peers up (macOS),
         // the listeners keep the pair's other protections, and region and component mode are refused.
         LoopbackPeerAdmission? admission = null;
         if (facts.Elevated)

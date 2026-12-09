@@ -24,7 +24,7 @@ for (const file of [join(nugetFeed, `RunicArtifex.Application.Views.Desktop.${ve
   await readFile(file); // There is deliberately no workspace-package fallback.
 
 const directory = await mkdtemp(join(tmpdir(), "rax-operations-consumer-"));
-// Reuse third-party caches across retries, but refresh task-owned Runic entries:
+// Reuse third-party caches across retries, but refresh task-owned Runic Artifex entries:
 // a local candidate can have the same version as a previous packed build.
 const cache = resolve(process.env.RAX_OPERATIONS_CONSUMER_CACHE ?? join(homedir(), ".cache/rax-package-consumers/operations"));
 assert.ok(!isInside(sdk, cache) && !isInside(sdk, directory), "Consumer sources and cache must be outside the SDK.");

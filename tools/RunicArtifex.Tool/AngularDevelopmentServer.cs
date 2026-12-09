@@ -132,7 +132,7 @@ internal sealed class AngularDevelopmentServer : IFrontendDevelopmentServer
             [ViteDevelopmentServer.SessionEnvironmentVariable] = session,
             ["BROWSER"] = "none",
             ["NG_CLI_ANALYTICS"] = "false",
-            // raxDevSessionProxy() serves the development source map to Runic Inspect, as rax() does (#976).
+            // raxDevSessionProxy() serves the development source map to Runic Artifex Inspect, as rax() does (#976).
             ["RAX_APPLICATION_DEV_PROJECT"] = configuration.ProjectPath,
             [ViteDevelopmentServer.SourceMapEnvironmentVariable] =
                 configuration.BridgeSourceMapPath.Length == 0 ? null : configuration.BridgeSourceMapPath,

@@ -1,6 +1,6 @@
 namespace RunicArtifex.Application.Views;
 
-/// <summary>Applies observable batches on Runic's bridge publication boundary.</summary>
+/// <summary>Applies observable batches on Runic Artifex's bridge publication boundary.</summary>
 public static class BridgeSnapshotObservableExtensions
 {
     /// <summary>Defers bridge captures until the synchronous delivery of each changeset completes.</summary>

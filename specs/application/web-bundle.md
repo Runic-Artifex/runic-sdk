@@ -43,7 +43,7 @@ build write their entries side by side. Each project replaces its own folder and
 writes it, or written by builds of the same solution; a fragment that an earlier build left there stays in the manifest.
 
 `www/` holds the page's files only. The host's Views client (`rax-views.js`) is not in it: the publishing build
-copies its own, of its own Runic release, as for a page it built itself.
+copies its own, of its own Runic Artifex release, as for a page it built itself.
 
 ## Manifest
 

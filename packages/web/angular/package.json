@@ -31,7 +31,7 @@
       "optional": true
     }
   },
-  "description": "Angular outlet and signals for Runic Views",
+  "description": "Angular outlet and signals for Runic Artifex Views",
   "license": "MIT",
   "repository": {
     "type": "git",

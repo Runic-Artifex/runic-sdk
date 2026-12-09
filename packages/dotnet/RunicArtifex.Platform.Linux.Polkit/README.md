@@ -1,6 +1,6 @@
 # RunicArtifex.Platform.Linux.Polkit
 
-Declared privileged actions for Runic applications on Linux: the build generates
+Declared privileged actions for Runic Artifex applications on Linux: the build generates
 a Polkit policy, and the application runs each action through pkexec with an
 argument vector, never a shell.
 

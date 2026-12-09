@@ -320,7 +320,7 @@ public sealed class TranslatedTextTests
     }
 
     // A Window that the window-level test host opens takes the application's RaxValidationOptions from its scope,
-    // as on Runic Desktop and CS-WebUI; the test host's options name others.
+    // as on Runic Artifex Desktop and CS-WebUI; the test host's options name others.
     [Test]
     public async Task WindowsTheTestHostOpensTakeTheApplicationsValidationOptionsAsync()
     {

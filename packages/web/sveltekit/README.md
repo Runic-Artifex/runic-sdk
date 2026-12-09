@@ -1,9 +1,9 @@
 # `@runic-artifex/sveltekit`
 
-SvelteKit adapter for Runic Desktop applications. Application Views use the
+SvelteKit adapter for Runic Artifex Desktop applications. Application Views use the
 `@runic-artifex/svelte` export.
 `dotnet new rax-app --frontend sveltekit` (RunicArtifex.Application.Templates) starts
-an application with this adapter, on Runic Desktop or CS-WebUI.
+an application with this adapter, on Desktop or CS-WebUI.
 
 ```ts
 // vite.config.ts
@@ -16,7 +16,7 @@ export default defineConfig({
 });
 ```
 
-For Runic development diagnostics, add `rax({ html: false })` from
+For Runic Artifex development diagnostics, add `rax({ html: false })` from
 `@runic-artifex/vite-plugin-rax` to the plugins and load its development
 client from `src/hooks.client.ts`, as the template does:
 
@@ -85,14 +85,14 @@ type-check:
 | `mode` | | `"prerendered"` | `"prerendered"`: every page is an HTML file. `"spa"`: one fallback file renders every route in the browser. |
 | `entrypoint` | prerendered | the page of `/`, or the only page | The output-relative HTML file the host opens, for a multi-page application. |
 | `fallback` | spa | `200.html` | The output-relative fallback file, which is also the entrypoint. |
-| `desktop` | both | `false` | Loads `rax-desktop.js` and makes the page relocatable under a Runic Desktop surface. |
+| `desktop` | both | `false` | Loads `rax-desktop.js` and makes the page relocatable under a Desktop surface. |
 | `out` | both | `build` | The output directory. |
 | `precompress` | both | `false` | Writes `.br` and `.gz` copies. |
 | `strict` | both | `true` | Fails when a route is neither prerendered nor covered by a fallback. |
 
 `desktop: true` makes the page load `rax-desktop.js` and relocatable under a
-Runic Desktop surface. It stays opt-in, because Views pages and CS-WebUI do not
-need it: without it the adapter is `adapter-static` with Runic's entry-point
+Desktop surface. It stays opt-in, because Views pages and CS-WebUI do not
+need it: without it the adapter is `adapter-static` with Runic Artifex's entry-point
 checks, for a frontend that another host serves, such as CS-WebUI, or a plain
 browser build.
 

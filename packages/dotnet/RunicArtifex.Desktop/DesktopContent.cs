@@ -43,7 +43,7 @@ public sealed class ContentRequest
     public IServiceProvider Services { get; }
 
     // The raw query, such as "?v=1", or empty; the path as received, before Path's decoding; and the TCP peer.
-    // Internal: Runic's development server forwarding (RunicArtifex.Application.Views.Desktop) needs them, and the public
+    // Internal: Runic Artifex's development server forwarding (RunicArtifex.Application.Views.Desktop) needs them, and the public
     // contract stays the path.
     internal string QueryString { get; init; } = string.Empty;
 
@@ -234,7 +234,7 @@ public abstract record DesktopContent
     internal const string EntryNotFoundCode = "content-entry-not-found";
 
     // A window would otherwise wait for a page that never loads, then time out
-    // blaming the Runic client script. Name the pages the root does have: a
+    // blaming the Runic Artifex client script. Name the pages the root does have: a
     // frontend build emits one per HTML input.
     internal static DesktopConfigurationException EntryNotFound(string entry, string rootFolder)
     {

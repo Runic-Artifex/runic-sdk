@@ -1,6 +1,6 @@
-// Who may read Runic Inspect's development data from another machine (D066.27 #14): the development server answers
+// Who may read Runic Artifex Inspect's development data from another machine (D066.27 #14): the development server answers
 // pages of this machine (loopback) and, when configured, other hosts and networks, such as a Tailscale network or the
-// laptop whose browser shows a page of an agent's dev server. `rax({ allow })` and `RAX_DEV_ALLOW` name them; Runic
+// laptop whose browser shows a page of an agent's dev server. `rax({ allow })` and `RAX_DEV_ALLOW` name them; Runic Artifex
 // Translations' in-page editing API reads the same variable (vite-plugin-rax-translations, "Who may edit"), so one
 // setting admits a client to both. Entries are parsed exactly as that plugin parses them.
 //

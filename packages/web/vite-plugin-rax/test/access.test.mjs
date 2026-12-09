@@ -1,6 +1,6 @@
-// Runic Inspect from another machine (#957, D066.27 #14): `/__rax/sources` and `/__rax/handlers` answer loopback,
+// Runic Artifex Inspect from another machine (#957, D066.27 #14): `/__rax/sources` and `/__rax/handlers` answer loopback,
 // and the hosts and networks `rax({ allow })`, `raxDevSessionProxy({ allow })` and `RAX_DEV_ALLOW` name;
-// `/__rax/open` answers loopback only. The allow list parses entries as Runic Translations' in-page editing API does.
+// `/__rax/open` answers loopback only. The allow list parses entries as Runic Artifex Translations' in-page editing API does.
 // The remote client is this machine's own LAN address, which a dev server listening on every address sees as a
 // non-loopback peer.
 import assert from "node:assert/strict";
@@ -148,7 +148,7 @@ test("from another machine: the data endpoints answer only when allowed, /__rax/
   }
 });
 
-// Runic Inspect's requests over Vite's HMR connection (#1013), which reach the dev server from the .NET host's page under
+// Inspect's requests over Vite's HMR connection (#1013), which reach the dev server from the .NET host's page under
 // dotnet rax dev, follow the same rules, judged per request from the connection's address: reads (sources, handlers,
 // message) for loopback and allowed machines, open for loopback only. The connection is Vite's own, with its token.
 async function hmrRequests(host, port, token, requests) {

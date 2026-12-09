@@ -74,7 +74,7 @@ internal sealed class OutsideModelTurnReporter
         && (assembly.Length == family.Length || assembly[family.Length] == '.');
 }
 
-// Events 1090 and 1091: when a Runic Desktop, CS-WebUI or test-host window opens and ReactiveUI's main-thread
+// Events 1090 and 1091: when a Runic Artifex Desktop, CS-WebUI or test-host window opens and ReactiveUI's main-thread
 // scheduler is not the model-context scheduler that AddRaxReactiveModelContext() installs. Each is logged once
 // per scheduler type. A UI dispatcher's scheduler, such as WPF's DispatcherSequencer, is not reported: native UI
 // state belongs on it, and the WPF host's model context is that dispatcher.
@@ -93,7 +93,7 @@ internal static class ReactiveSchedulerReports
     }
 }
 
-// Registered by AddRaxReactiveModelContext(). Runic Desktop, CS-WebUI and the test host call it with the
+// Registered by AddRaxReactiveModelContext(). Desktop, CS-WebUI and the test host call it with the
 // application's logger factory before they resolve a window's ViewModel.
 internal sealed class ReactiveSchedulerWindowObserver : IRaxWindowOpeningObserver
 {

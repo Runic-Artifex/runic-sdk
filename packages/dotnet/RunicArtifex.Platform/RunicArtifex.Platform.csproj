@@ -7,7 +7,7 @@
     <AssemblyName>RunicArtifex.Platform</AssemblyName>
     <RootNamespace>RunicArtifex.Platform</RootNamespace>
     <PackageId>RunicArtifex.Platform</PackageId>
-    <Description>Host-independent native-service contracts for Runic applications.</Description>
+    <Description>Host-independent native-service contracts for Runic Artifex applications.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The privileged-action and application icon targets report RAXPA and RAXICON diagnostics with links to
          docs/diagnostics.md at the release tag. -->

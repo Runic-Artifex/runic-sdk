@@ -1,6 +1,6 @@
 # RunicArtifex.Create
 
-Create a Runic application by answering a few questions:
+Create a Runic Artifex application by answering a few questions:
 
 ```sh
 dnx RunicArtifex.Create@<VERSION>
@@ -8,7 +8,7 @@ dnx RunicArtifex.Create@<VERSION>
 
 `dnx` ships with the .NET 10 SDK and runs the tool without installing it. The
 creator asks for the project name, frontend (React, Vue, Svelte, SvelteKit or Angular),
-JavaScript package manager (npm, pnpm or Bun), Window host (Runic Desktop, which
+JavaScript package manager (npm, pnpm or Bun), Window host (Runic Artifex Desktop, which
 opens a native window, or CS-WebUI, which opens a browser window), ViewModel
 library (ReactiveUI or CommunityToolkit.Mvvm), whether to add a test
 project, a Nix flake or the packaging manifests, and whether to restore the NuGet
@@ -18,9 +18,9 @@ install goes to your `dotnet new` template store, as `dotnet new install` does,
 and replaces another installed version; an installed matching version is kept,
 whatever language the SDK uses. `dotnet new uninstall RunicArtifex.Application.Templates`
 removes it.
-Accepting every default creates a Runic Desktop and ReactiveUI project.
+Accepting every default creates a Desktop and ReactiveUI project.
 
-On NixOS, or another system with Nix but without a .NET 10 SDK, the Runic SDK
+On NixOS, or another system with Nix but without a .NET 10 SDK, the Runic Artifex SDK
 flake's `create` app runs the creator with a .NET SDK from nixpkgs; its
 arguments follow `--` as well:
 
@@ -52,16 +52,16 @@ commands in the browser.
 | Option | Choices | Default |
 | --- | --- | --- |
 | `--frontend` | `react`, `vue`, `svelte`, `sveltekit`, `angular` | `react` |
-| `--angular-build` | `cli` (the Angular CLI), `vite` (Vite with the Analog Angular plugin and the Runic Vite plugins): what builds an Angular frontend; the other frontends build with Vite, so the creator asks for it, and prints it, only with `--frontend angular` unless you pass it | `cli` |
+| `--angular-build` | `cli` (the Angular CLI), `vite` (Vite with the Analog Angular plugin and the Runic Artifex Vite plugins): what builds an Angular frontend; the other frontends build with Vite, so the creator asks for it, and prints it, only with `--frontend angular` unless you pass it | `cli` |
 | `--package-manager` | `npm`, `pnpm`, `bun` | `npm` |
 | `--host` | `desktop`, `cswebui` | `desktop` |
-| `--linux-gtk` | `3`, `4`: the GTK version of Runic Desktop on Linux; Windows, macOS and `cswebui` are the same with either, so the creator asks for it, and prints it, only with `--host desktop` unless you pass it | `3` |
-| `--desktop-server` | `native` (`RunicArtifex.Desktop.NativeServer`, no ASP.NET Core), `kestrel` (`RunicArtifex.Desktop.Kestrel`, ASP.NET Core Kestrel): the server Runic Desktop serves the page from; asked for and printed only with `--host desktop` unless you pass it | `native` |
+| `--linux-gtk` | `3`, `4`: the GTK version of Desktop on Linux; Windows, macOS and `cswebui` are the same with either, so the creator asks for it, and prints it, only with `--host desktop` unless you pass it | `3` |
+| `--desktop-server` | `native` (`RunicArtifex.Desktop.NativeServer`, no ASP.NET Core), `kestrel` (`RunicArtifex.Desktop.Kestrel`, ASP.NET Core Kestrel): the server Desktop serves the page from; asked for and printed only with `--host desktop` unless you pass it | `native` |
 | `--view-models` | `reactiveui`, `toolkit` | `reactiveui` |
 | `--editor` | `none`, `vscode` (adds `.vscode/` with tasks for `dotnet rax dev`, debug configurations for the C# extension and the recommended extensions; every project has `Properties/launchSettings.json` for Visual Studio, Rider and `dotnet run`); the commands leave out `none` | `none` |
 | `--tests` | Adds a TUnit test project for the Window | No test project |
-| `--translations` | Translates the application with [Runic Translations](https://github.com/Runic-Artifex/translations) 0.9: one catalog in English and German for the page and C#, a language switch, the application's language for every window, `RAX_LOCALE` for test runs, and a test of the translated text | English text in the code |
-| `--nix` | Adds a Nix flake that builds the application with the Runic SDK's `buildRunicArtifexApplication` | No flake |
+| `--translations` | Translates the application with [Runic Artifex Translations](https://github.com/Runic-Artifex/translations) 0.9: one catalog in English and German for the page and C#, a language switch, the application's language for every window, `RAX_LOCALE` for test runs, and a test of the translated text | English text in the code |
+| `--nix` | Adds a Nix flake that builds the application with the SDK's `buildRunicArtifexApplication` | No flake |
 | `--packaging` | Adds the `packaging/` manifests that `dotnet rax package` fills (MSIX, macOS bundle, desktop entry, AppStream metadata, Flatpak manifest), as editable overrides of the command's defaults | The command's built-in manifests |
 | `--restore` | Restores the project's NuGet packages after creating it, for an IDE that opens it next | No restore |
 | `--library` | A library project's name, such as `MyApp.Core`: a solution of the application and that library, for shared ViewModels and Views, with the library's frontend package in one JavaScript workspace (not with `--translations` or `--nix` yet: the creator refuses them with `RAXCREATE006`, `dotnet new` leaves them out with a warning) | One project |

@@ -7,7 +7,7 @@ using TUnit.Core;
 namespace RunicArtifex.Assets.Tests;
 
 // W319-003 D11, D12 and D13 for the packer: --format human|json selects the output, with --output as a hidden
-// alias until 2.0; the rax.assets.pack-result/1 payload is camelCase; the exit codes follow the Runic tool table
+// alias until 2.0; the rax.assets.pack-result/1 payload is camelCase; the exit codes follow the Runic Artifex tool table
 // (0 success, 1 the archive could not be packed, 2 usage or validation, 3 internal failure, 130 cancelled).
 // The cases run the packer this checkout built, as a separate process.
 internal sealed class PackerContractTests

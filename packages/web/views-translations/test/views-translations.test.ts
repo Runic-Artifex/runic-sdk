@@ -81,7 +81,7 @@ describe("rax-views field errors", () => {
     expect(fieldErrorText(invalid("not-a-number", { text: "1e" }))).toBe("English");
   });
 
-  // The errors Runic's own parsers report for a field's typed text.
+  // The errors Runic Artifex's own parsers report for a field's typed text.
   it("translates the errors of a number field", () => {
     const client = { snapshot: { value: undefined }, subscribe: () => () => {}, dispose() {} };
     const controller = createFieldController<{ readonly value: unknown }, typeof client, unknown>(

@@ -27,7 +27,7 @@ internal sealed partial class LinuxTextClipboard
         return new PlatformResult<DesktopClipboardFormats>.Success(Formats(names));
     }
 
-    // The formats Runic reads from a list of targets.
+    // The formats Runic Artifex reads from a list of targets.
     internal static DesktopClipboardFormats Formats(IEnumerable<string> targets)
     {
         var formats = DesktopClipboardFormats.None;

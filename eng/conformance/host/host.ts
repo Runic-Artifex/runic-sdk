@@ -1,4 +1,4 @@
-// The host role of the Runic host protocol corpus (specs/desktop/host-conformance/README.md): the driver plays the guest.
+// The host role of the Runic Artifex host protocol corpus (specs/desktop/host-conformance/README.md): the driver plays the guest.
 // The adapter starts its host with a relay guest, a process that connects to the driver's relay port and relays its
 // standard input and output there, so the driver reads the host's offer and writes the launch lines itself. The driver
 // listens on its own channel, accepts the host's connections over a real loopback WebSocket, and sends and matches every
@@ -283,7 +283,7 @@ export class HostRun {
   }
 
   // A host that fixes how long an activation after the guest's request counts as the guest's (`guestActivation`), as
-  // Runic's does, is waited at least that long (README, "Arrange").
+  // Runic Artifex's does, is waited at least that long (README, "Arrange").
   private async advance(name: string) {
     const ms = this.limits[name];
     if (name === "guestActivation") return Bun.sleep(Math.max(ms ?? 0, this.context.guestActivationMs) + 500);

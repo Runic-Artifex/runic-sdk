@@ -1,6 +1,6 @@
 # Side panel
 
-An 860 × 640 order form on Runic Desktop with a debug panel that opens beside
+An 860 × 640 order form on Runic Artifex Desktop with a debug panel that opens beside
 the window instead of covering it, with a CommunityToolkit.Mvvm ViewModel. The
 [side panel guide](../../docs/side-panel.md) describes the side panel on each
 platform.
@@ -25,7 +25,7 @@ platform.
   ViewModel, whoever closed it.
 - [`Frontend/src/app.ts`](Frontend/src/app.ts) is one bundle for both pages:
   with `#/debug` it renders the debug tool alone. The panel's address is its own:
-  Runic does not sync it with the window's navigation path, so the hash is all the
+  Runic Artifex does not sync it with the window's navigation path, so the hash is all the
   route needs. The debug tool is an `<aside aria-label="Debug tools">`, a named
   complementary landmark, and the panel's page has its own `<title>`, which does
   not rename the window.

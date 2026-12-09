@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Runic instances: two guests in one document, each under its own RaxInstanceProvider, connect the same route to their
+// Runic Artifex instances: two guests in one document, each under its own RaxInstanceProvider, connect the same route to their
 // own Bridges and show their own state, connection state and translated text.
 import * as React from "react";
 import { createElement, type ReactNode } from "react";

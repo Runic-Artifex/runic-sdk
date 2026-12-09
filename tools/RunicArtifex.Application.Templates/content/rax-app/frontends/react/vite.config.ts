@@ -4,9 +4,9 @@ import { DevTools } from "@vitejs/devtools";
 import { rax } from "@runic-artifex/vite-plugin-rax";
 
 export default defineConfig({
-  // Relative asset URLs keep the published www folder relocatable, and Runic
+  // Relative asset URLs keep the published www folder relocatable, and Runic Artifex
   // Desktop serves each window below its own path. The page names no host, so
-  // one build runs on Runic Desktop and CS-WebUI.
+  // one build runs on Runic Artifex Desktop and CS-WebUI.
   base: "./",
   plugins: [
     react(),

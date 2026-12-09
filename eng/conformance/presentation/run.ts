@@ -1,4 +1,4 @@
-// One case of the Runic Desktop presentation contract (specs/desktop/conformance/README.md). For a scenario the driver
+// One case of the Runic Artifex Desktop presentation contract (specs/desktop/conformance/README.md). For a scenario the driver
 // hands each `arrange` and `steps` operation to the adapter (`desktop.step`), in order, then asks for what the host did
 // (`desktop.observe`) until its events match or the timeout passes, and compares:
 // - `events`, the exact ordered sequence of the steps' normative events: an event matches by `type` and `subject`, and

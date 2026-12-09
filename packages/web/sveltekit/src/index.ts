@@ -6,7 +6,7 @@ import type { Adapter } from "@sveltejs/kit";
 export type RaxSvelteKitMode = "prerendered" | "spa";
 
 interface RaxSvelteKitSharedOptions {
-  /** Emits an entrypoint relocatable under a generated Runic Desktop surface namespace. Defaults to false. */
+  /** Emits an entrypoint relocatable under a generated Runic Artifex Desktop surface namespace. Defaults to false. */
   readonly desktop?: boolean;
   /** The output directory for pages and assets. Defaults to `build`. */
   readonly out?: string;

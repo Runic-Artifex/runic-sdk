@@ -200,7 +200,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
-      # The train feed (eng/ci/train-feed.mjs, eng/train/README.md "Train feed"): while the Runic Command Line or Runic
+      # The train feed (eng/ci/train-feed.mjs, eng/train/README.md "Train feed"): while the Runic Artifex Command Line or Runic Artifex
       # Translations release that Directory.Packages.props names is not on nuget.org, every job builds against the
       # packages of that repository's newest successful main CI run with exactly that version. Such a run restores
       # without its lock files and uploads the train-feed artifact, and Publish preview refuses it. Once both releases
@@ -623,7 +623,7 @@ jobs:
           dotnet run --project examples/hosted-windows/Counter/Tests -c Release --no-build
           dotnet run --project examples/hosted-region/Check/Tests -c Release --no-build
           (cd examples/notes-view-first/Frontend && bun install --frozen-lockfile && bun run test)
-      # One Runic Translations catalog for the page and C#: RAX_LOCALE starts it in German, the page switches to Arabic.
+      # One Runic Artifex Translations catalog for the page and C#: RAX_LOCALE starts it in German, the page switches to Arabic.
       - name: Exercise the translated multi-window example
         run: node examples/multi-window/browser-smoke.mjs
       # A browser (serve-only) host shows a hosted guest's window in a region of its page, in Chromium (region/1).
@@ -679,7 +679,7 @@ jobs:
           npm --prefix examples/notes-reactive-views/Angular ci
           npm --prefix examples/notes-reactive-views/Angular run build
           RAX_WEB_ROOT="$PWD/examples/notes-reactive-views/Angular/dist/angular-reactive/browser" node examples/notes-reactive-views/browser-smoke.mjs
-      # dotnet rax dev without a development server: the Runic Desktop host serves Frontend/dist live and reloads.
+      # dotnet rax dev without a development server: the Runic Artifex Desktop host serves Frontend/dist live and reloads.
       - name: Exercise dotnet rax dev with a frontend watcher
         run: node tests/fixtures/application/dev-live-assets/dev-smoke.mjs
       - name: Exercise View development reload and IDE host
@@ -696,7 +696,7 @@ jobs:
       # The example's Bridges use no blobs, so the trimmed publish leaves blobs/1 out (sdk#1193): the smoke checks that the
       # page connects and calls without it, that upload rejects with unavailable and that nothing reports an error
       # (RAX_SMOKE_BLOBS_OFF), and --probe-presented that the page in a WebKitGTK window under Xvfb presents the counter,
-      # with Runic's Trace output on standard error and no error in it.
+      # with Runic Artifex's Trace output on standard error and no error in it.
       - name: Publish the Runic Desktop Views host self-contained and trimmed, and exercise it
         run: |
           dotnet publish examples/first-window-desktop/FirstWindowDesktop.csproj -c Release -r linux-x64 --self-contained true -p:PublishTrimmed=true -p:ILLinkTreatWarningsAsErrors=true -p:TrimmerSingleWarn=false -o artifacts/desktop-views-trimmed
@@ -898,7 +898,7 @@ jobs:
       matrix:
         # The guided creator check is framework-independent; the react step runs it once.
         # The vue step owns the --linux-gtk 4 variant and opens it and the default
-        # Runic Desktop project under Xvfb.
+        # Desktop project under Xvfb.
         include:
           - first: react
             second: svelte
@@ -1502,7 +1502,7 @@ jobs:
         run: dotnet tests/native/RunicArtifex.Application.HostedWindows.Smoke/bin/Release/net10.0/RunicArtifex.Application.HostedWindows.Smoke.dll --direct-services
       # #864 B1: DesktopWindowState.Bounds round-trips and SetBoundsAsync moves the left edge and resizes in one
       # SetWindowPos or setFrame:display: (the page resizes once); the visible frame (DWMWA_EXTENDED_FRAME_BOUNDS on
-      # Windows) places a second window flush; a run-time minimum holds against a SetWindowPos from outside Runic
+      # Windows) places a second window flush; a run-time minimum holds against a SetWindowPos from outside Runic Artifex
       # (WM_GETMINMAXINFO) and sets contentMinSize on macOS; a maximized window refuses SetBoundsAsync.
       - name: Set exact bounds and a run-time minimum size on Windows and macOS
         if: matrix.shard != 'platform' && runner.os != 'Linux'
@@ -1634,7 +1634,7 @@ jobs:
           }
           Get-ItemProperty $edge | Format-List HideFirstRunExperience, AutoImportAtFirstRun, BrowserSignin, NonRemovableProfileEnabled, SyncDisabled
       # D066.25 3: the template's WebView2 script debugging (its VS Code configurations; no launch profile since D070.18) in
-      # a real Runic Desktop Window, through dotnet run --launch-profile with the configuration's variables and dotnet
+      # a real Desktop Window, through dotnet run --launch-profile with the configuration's variables and dotnet
       # rax dev -e: the DevTools Protocol endpoint and page target that VS Code's js-debug attaches to, Runtime.evaluate
       # and Debugger.enable in the Window's page, the application's own browser arguments next to the variable's, and the
       # session file's debugEndpoints (tests/fixtures/application/dev-live-assets).
@@ -2188,7 +2188,7 @@ jobs:
         if: matrix.shard != 'platform' && runner.os == 'macOS'
         timeout-minutes: 5
         run: dotnet tests/native/RunicArtifex.Desktop.WebViewSmoke/bin/Release/net10.0/RunicArtifex.Desktop.WebViewSmoke.dll --zoom
-      # M1: Runic's application delegate (launched once), the Dock menu, reopen, and the quit Apple event refused by
+      # M1: Runic Artifex's application delegate (launched once), the Dock menu, reopen, and the quit Apple event refused by
       # ConfirmQuitAsync, refused by a close guard and accepted with no window open, after which Run returns.
       - name: Exercise the macOS application lifecycle and quit path
         if: matrix.shard != 'platform' && runner.os == 'macOS'
@@ -2618,7 +2618,7 @@ jobs:
             "rax-packaging-probe://receipt?path=$(node -p 'encodeURIComponent(process.argv[1])' "$receipt")"
           node -e 'const r = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
             if (r.packageIdentity !== null) throw new Error("unbundled identity " + r.packageIdentity);' "$receipt"
-      # D045.5, D045.6: the sandboxed Runic Desktop fixture (tests/native/RunicArtifex.Sandbox.Probe), packaged for the App
+      # D045.5, D045.6: the sandboxed Desktop fixture (tests/native/RunicArtifex.Sandbox.Probe), packaged for the App
       # Sandbox (RaxMacSandbox) with its installer package. Both stay ad-hoc signed and unsigned: the maintainers'
       # Apple certificates and provisioning profiles are not in CI (I-101). The bundle's executable runs in the sandbox,
       # opens a window whose page answers over the loopback bridge, saves and bookmarks a file in its container, prints

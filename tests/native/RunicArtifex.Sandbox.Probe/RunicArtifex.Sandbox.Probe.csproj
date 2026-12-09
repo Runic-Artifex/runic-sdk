@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The sandboxed Runic Desktop application of the packaging job's macOS leg: dotnet rax package macos packages it
+  <!-- The sandboxed Runic Artifex Desktop application of the packaging job's macOS leg: dotnet rax package macos packages it
        for the App Sandbox (RaxMacSandbox) with an installer package, and CI runs the signed bundle's executable with a
        probe mode (README.md). macOS only. -->
   <Import Project="../../../eng/build/desktop.props" />

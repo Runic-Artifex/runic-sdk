@@ -2,8 +2,8 @@
 // Size and startup of examples/first-window-desktop on Kestrel (RunicArtifex.Desktop.Kestrel) and on the native
 // server, for the host's runtime identifier on Linux, macOS and Windows (X2; measure.sh is the Linux-only X1 script,
 // which adds trimmed JIT and the NativeAOT code attribution). Feeds the 1.0 default-server decision (D053.16). Each mode
-// also has a hello-world row (hello-world/, S1): a program without Runic that prints its URL line, the floor of the
-// platform's process start, so the rest of a row's "URL ready" is Runic's.
+// also has a hello-world row (hello-world/, S1): a program without Runic Artifex that prints its URL line, the floor of the
+// platform's process start, so the rest of a row's "URL ready" is Runic Artifex's.
 //
 //   node tests/benchmarks/native-server/measure.mjs [output-directory]
 //

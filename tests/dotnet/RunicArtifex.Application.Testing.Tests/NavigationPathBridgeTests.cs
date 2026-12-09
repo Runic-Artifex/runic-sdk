@@ -95,7 +95,7 @@ internal sealed class NavigationPathBridgeTests
         Require(window.Shell.Main.Current is NavEditorViewModel { Title: "b" }, "The last change did not win.");
     }
 
-    // sdk#864 (D062.6): a Runic Desktop side panel's page is another connection of the window, but keeps its own address:
+    // sdk#864 (D062.6): a Runic Artifex Desktop side panel's page is another connection of the window, but keeps its own address:
     // it is not granted navigation-path/1, receives no path pushes and cannot go back or open a path in the window.
     [Test]
     public async Task ASidePanelNeitherFollowsNorDrivesThePathAsync()

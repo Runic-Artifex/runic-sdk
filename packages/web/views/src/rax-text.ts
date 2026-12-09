@@ -1,9 +1,9 @@
-// Runic's own page text: the sentences `describeBridgeError` writes and the key names `formatShortcut` writes. Each is
+// Runic Artifex's own page text: the sentences `describeBridgeError` writes and the key names `formatShortcut` writes. Each is
 // a message of the `rax-views` catalog (RunicArtifex.Application.Views.Translations, @runic-artifex/views-translations),
 // named `group.message` as in the catalog's sources; the English here is the catalog's `en` text, which the
 // views-translations tests compare. `configureRaxText` gives the page other text for them.
 
-/** Runic's English text of each {@link RaxTextKey}, the text shown without `configureRaxText`. */
+/** Runic Artifex's English text of each {@link RaxTextKey}, the text shown without `configureRaxText`. */
 const english = {
   // describeBridgeError: a BridgeError by kind.
   "bridge.unavailable": "This page is not running in a Runic host, so it cannot reach the application.",
@@ -44,7 +44,7 @@ const english = {
 } as const;
 
 /**
- * A text Runic writes on the page itself, named after its message in the `rax-views` catalog (`bridge.failed` is
+ * A text Runic Artifex writes on the page itself, named after its message in the `rax-views` catalog (`bridge.failed` is
  * the message `failed` of the group `bridge`). Open: a minor release may add keys, so a hook returns `undefined` for a
  * key it does not know.
  */
@@ -53,7 +53,7 @@ export type RaxTextKey = keyof typeof english;
 /** Every {@link RaxTextKey}, for a test that checks that an application's hook covers them. */
 export const raxTextKeys: readonly RaxTextKey[] = Object.freeze(Object.keys(english) as RaxTextKey[]);
 
-/** @internal Runic's English text of a key. */
+/** @internal Runic Artifex's English text of a key. */
 export function englishRaxText(key: RaxTextKey): string {
   return english[key];
 }

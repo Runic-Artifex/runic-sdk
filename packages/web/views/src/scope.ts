@@ -1,9 +1,9 @@
-// Runic instances (specs/application/README.md, "Runic instances"): the page-wide state of the Views runtime — its
+// Runic Artifex instances (specs/application/README.md, "Runic Artifex instances"): the page-wide state of the Views runtime — its
 // runtime and connection, the connection state, diagnostics, translated text, the appearance, the page's fields and the
 // keep-alive pool — lives in the slots of one instance. The page instance keeps them on `globalThis` under the
 // registered keys of "Shared globals", with `__raxBridge` as its Bridge, so a page and every copy of this package on
 // it behave as before. `createRaxInstance` makes another instance with slots of its own and a Bridge it is given, so
-// several Runic guests, or a guest inside a host page, can share one document without sharing state.
+// several Runic Artifex guests, or a guest inside a host page, can share one document without sharing state.
 //
 // Code that runs later (a push, a timer, a reply) uses the slots of the object it belongs to: a runtime, a route, a
 // controller or a subscription captures them when it is created. `RaxInstance.run` makes an instance the current one
@@ -13,7 +13,7 @@
 // its one connected component element instead.
 import type { RaxBridgeClient } from "./transport.js";
 
-/** The slots of one Runic instance, which hold its page-wide state: `globalThis` for the page instance. Not part of the public API. */
+/** The slots of one Runic Artifex instance, which hold its page-wide state: `globalThis` for the page instance. Not part of the public API. */
 export type Slots = Record<string | symbol, unknown>;
 
 // The slots of the instance whose `run` is on the stack, shared by every copy of this package on the page, so a copy
@@ -68,7 +68,7 @@ export function bridgeOf(slots: Slots): RaxBridgeClient | undefined {
 }
 
 /**
- * One Runic page runtime: a Views connection over one Bridge, with its own connection state, diagnostics, translated
+ * One Runic Artifex page runtime: a Views connection over one Bridge, with its own connection state, diagnostics, translated
  * text, window locale, appearance, fields and kept clients. The page instance is the document's own (`pageInstance()`),
  * which the served host bootstrap installs `__raxBridge` for; `createRaxInstance` makes others, such as one per
  * embedded component.
@@ -158,7 +158,7 @@ function instanceFor(slots: Slots): RaxInstance {
 }
 
 /**
- * Creates a Runic instance on `options.bridge`. It shares nothing with the page instance or another instance: not the
+ * Creates a Runic Artifex instance on `options.bridge`. It shares nothing with the page instance or another instance: not the
  * connection, its routes and operations, the connection state, diagnostics, the translated text and window locale, the
  * appearance, the fields or the kept clients. Code connects its Views in it with {@link RaxInstance.run}, and a
  * framework binding through its instance provider.

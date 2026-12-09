@@ -28,7 +28,7 @@ public enum PlatformUnavailableReason
 /// </remarks>
 public enum PlatformFailureCode
 {
-    /// <summary>No code; the default value. Runic never reports it.</summary>
+    /// <summary>No code; the default value. Runic Artifex never reports it.</summary>
     Unknown = 0,
     /// <summary>The operation was denied access.</summary>
     PermissionDenied = 1,
@@ -318,7 +318,7 @@ public abstract record FileCommitResult
 /// <summary>A named file type a file dialog offers, such as "Images" for <c>png</c> and <c>jpg</c>.</summary>
 /// <remarks>
 /// A filter is a hint to the dialog: it limits which files the dialog shows, but the user can still choose or type a
-/// name that matches no filter on some platforms, and Runic does not reject such a selection. Validate the content
+/// name that matches no filter on some platforms, and Runic Artifex does not reject such a selection. Validate the content
 /// you read. Extensions match case-insensitively on every platform. macOS shows no filter pop-up unless
 /// <see cref="OpenFileOptions.ShowFilterChoice"/> or <see cref="SaveFileOptions.ShowFilterChoice"/> asks for one:
 /// without it, its panel offers the files of every filter at once.
@@ -419,7 +419,7 @@ public sealed record OpenFileOptions(OwnerPolicy OwnerPolicy = OwnerPolicy.Requi
     public string? Title { get => _title; init => _title = FileDialogOptions.ValidTitle(value); }
 
     /// <summary>The file types the dialog offers, the first selected initially; empty offers every file.</summary>
-    /// <remarks>Filters are hints that Runic does not enforce on the selection; see <see cref="FileDialogFilter"/>.</remarks>
+    /// <remarks>Filters are hints that Runic Artifex does not enforce on the selection; see <see cref="FileDialogFilter"/>.</remarks>
     /// <exception cref="ArgumentException">The array contains <see langword="null"/>.</exception>
     public ImmutableArray<FileDialogFilter> Filters { get => _filters; init => _filters = FileDialogOptions.ValidFilters(value); }
 
@@ -483,7 +483,7 @@ public sealed record SaveFileOptions(string SuggestedName, OwnerPolicy OwnerPoli
     public string? Title { get => _title; init => _title = FileDialogOptions.ValidTitle(value); }
 
     /// <summary>The file types the dialog offers, the first selected initially; empty offers every file.</summary>
-    /// <remarks>Filters are hints: Runic does not add an extension to the chosen name or reject a name that matches no
+    /// <remarks>Filters are hints: Runic Artifex does not add an extension to the chosen name or reject a name that matches no
     /// filter; see <see cref="FileDialogFilter"/>.</remarks>
     /// <exception cref="ArgumentException">The array contains <see langword="null"/>.</exception>
     public ImmutableArray<FileDialogFilter> Filters { get => _filters; init => _filters = FileDialogOptions.ValidFilters(value); }

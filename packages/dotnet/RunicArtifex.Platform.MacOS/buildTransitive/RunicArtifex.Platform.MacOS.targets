@@ -494,7 +494,7 @@ public sealed class RaxWriteMacDevelopmentBundle : Task
         var text = new StringBuilder();
         text.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
         text.Append("<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n");
-        text.Append("<!-- The Runic development bundle, written by RaxMacDevelopmentBundle; dotnet rax package macos writes the shipped one. -->\n");
+        text.Append("<!-- The Runic Artifex development bundle, written by RaxMacDevelopmentBundle; dotnet rax package macos writes the shipped one. -->\n");
         text.Append("<plist version=\"1.0\">\n<dict>\n");
         Entry(text, "CFBundleIdentifier", Escape(BundleIdentifier.Trim()));
         Entry(text, "CFBundleName", name);

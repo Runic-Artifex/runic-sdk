@@ -8,7 +8,7 @@ namespace RunicArtifex.Application.Views.CsWebUi;
 // the application, also when the application is ended without running any code of its own: a debugger's Stop, Task
 // Manager, kill -9. WebUI starts the browser detached (cmd /c START on Windows, "<browser> &" through sh elsewhere) and ends
 // it only in its own close path (webui_close, webui_exit, webui_clean), so after such an end the browser kept running and
-// kept the DevTools Protocol port, which Runic DevKit's port-owner check then refused (editors#60).
+// kept the DevTools Protocol port, which Runic Artifex DevKit's port-owner check then refused (editors#60).
 // - Windows: every browser process WebUI reports for an opener goes in a job object with JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
 //   that only the application holds (as dotnet rax dev does for the frontend server, #1163). Windows closes the handle
 //   when the process ends, however it ends, and the job ends the browser and whatever it started since. The process must

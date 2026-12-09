@@ -6,7 +6,7 @@ using RunicArtifex.Application.Views.Desktop;
 using RunicArtifex.Desktop;
 using TUnit.Core;
 
-// sdk#864, P1a (D062.1, D062.6): a Runic Desktop Window's side panel slot. The panel's page is a second connection of the
+// sdk#864, P1a (D062.1, D062.6): a Runic Artifex Desktop Window's side panel slot. The panel's page is a second connection of the
 // Window's session, so the Window's one ViewModel tree serves both pages; the connection's kind comes from the slot its
 // WebSocket was admitted to. The panel is not granted navigation-path/1, so it neither follows nor drives the Window's
 // route path; every other feature is the page's, regions (hosted-regions/1) included.

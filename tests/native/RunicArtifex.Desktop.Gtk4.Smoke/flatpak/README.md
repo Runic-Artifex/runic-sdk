@@ -5,7 +5,7 @@ Use the [container runner](https://docs.runic-artifex.eu/guides/desktop/containe
 for runtime preparation, installation and execution.
 It uses a standard GNOME Platform runtime so both the application sandbox and
 WebKit's nested process sandbox work without exposing `/nix/store` or the home
-directory. Network permission serves Runic's localhost bridge; the nested WebKit
+directory. Network permission serves Runic Artifex's localhost bridge; the nested WebKit
 process is launched with its own `--no-network` sandbox.
 
 From the SDK root, build with the locked development environment:

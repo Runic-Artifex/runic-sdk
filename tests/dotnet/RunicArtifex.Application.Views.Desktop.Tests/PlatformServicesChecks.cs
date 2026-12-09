@@ -164,7 +164,7 @@ internal sealed class PlatformServicesChecks
                 "A closed window did not report the owner closed.");
         }
 
-        // A Runic Window is presented through its Desktop window's owner: the closed presentation reports it.
+        // A Runic Artifex Window is presented through its Desktop window's owner: the closed presentation reports it.
         await using (var provider = CreateProvider())
         await using (var host = await DesktopHost.StartAsync(new DesktopHostOptions { WindowHostFactory = new NativeDispatchFactory(), WaitForConnection = false }))
         {

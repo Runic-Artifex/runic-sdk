@@ -5,7 +5,7 @@ using Microsoft.Extensions.Logging;
 namespace RunicArtifex.Application.Views;
 
 /// <summary>
-/// Called when a Runic Desktop, CS-WebUI or <c>RaxWindowTestHost.Create</c> window opens, before its ViewModel is
+/// Called when a Runic Artifex Desktop, CS-WebUI or <c>RaxWindowTestHost.Create</c> window opens, before its ViewModel is
 /// resolved. An MVVM adapter registers it to configure process-wide state with the application's logger factory.
 /// </summary>
 /// <remarks>

@@ -12,7 +12,7 @@ npm_archives=()
 for archive in "${@:3}"; do npm_archives+=("$(realpath "$archive")"); done
 script_directory="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 repository_root="$(cd "$script_directory/../.." && pwd)"
-# The Runic Translations release the template pins literally (--translations): the repository's own pin.
+# The Runic Artifex Translations release the template pins literally (--translations): the repository's own pin.
 translations_version="$(sed -n 's:.*<PackageVersion Include="RunicArtifex.Translations" Version="\([^"]*\)".*:\1:p' "$repository_root/Directory.Packages.props")"
 template_package="$package_directory/RunicArtifex.Application.Templates.$package_version.nupkg"
 template_tmp="$(mktemp -d /tmp/rax-views-templates.XXXXXXXXXX)"
@@ -187,10 +187,10 @@ npm_archive_version() {
   ' "$1"
 }
 
-# Runic npm packages share one release-train version.
+# Runic Artifex npm packages share one release-train version.
 views_npm_version="$(npm_archive_version "${npm_archives[0]}")"
 registry_ready="$template_tmp/template-npm-registry.url"
-# During a train, the registry also serves the train feed's npm candidates of the independently released Runic packages
+# During a train, the registry also serves the train feed's npm candidates of the independently released Runic Artifex packages
 # (the Translations Vite plugin of --translations); npm serves the published ones.
 mapfile -t train_npm_archives < <(cd "$repository_root" && bun -e '
   import { trainFeedNpm } from "./eng/ci/train-feed.mjs";
@@ -517,7 +517,7 @@ verify_template() {
     grep -Fq 'raxAdapter({ out: "dist" })' "$output/Frontend/vite.config.ts"
     grep -Fq "\"@runic-artifex/sveltekit\": \"$views_npm_version\"" "$output/Frontend/package.json"
   fi
-  # Every starter loads the Runic development client while serving: rax() injects it, SvelteKit's client hooks
+  # Every starter loads the Runic Artifex development client while serving: rax() injects it, SvelteKit's client hooks
   # import it for rax({ html: false }), and Angular's main.ts imports it outside production builds.
   case "$framework" in
     sveltekit)
@@ -617,7 +617,7 @@ verify_template() {
     echo "The generated $framework project contains unprocessed template syntax." >&2
     exit 1
   fi
-  # The Window project switch is the one Runic build setting the template declares, and --translations opts in to
+  # The Window project switch is the one Runic Artifex build setting the template declares, and --translations opts in to
   # RaxApplicationFrontendTranslations, which is off by default.
   if grep -vE 'RaxApplicationFrontend(WindowProject|Translations)>' "$output/$project_name.csproj" | grep -Eq 'RaxApplicationFrontend|RaxBridge|RunicViewsWindowProject'; then
     echo "The generated $framework project declares settings the Runic packages default." >&2
@@ -785,7 +785,7 @@ verify_template() {
     exit 1
   fi
   # #954: every Vite starter registers the Vite DevTools dock (DevTools() in vite.config.ts), which only vite dev
-  # serves: the production build has neither the dock, its loader nor the Runic development client.
+  # serves: the production build has neither the dock, its loader nor the Runic Artifex development client.
   if [[ "$framework" != angular ]]; then
     if ! grep -Fxq '    DevTools(),' "$output/Frontend/vite.config.ts"; then
       echo "The $framework starter does not register the Vite DevTools dock." >&2
@@ -855,7 +855,7 @@ verify_template() {
     fi
     check_published_files "$output/publish" "$host" portable
     # D072.9: a publish for this machine's RuntimeIdentifier ships only its operating system's RunicArtifex.Platform providers.
-    # Once per framework lane, with the template's defaults (the Runic Desktop host).
+    # Once per framework lane, with the template's defaults (the Runic Artifex Desktop host).
     local rid
     rid="$(host_runtime_identifier)"
     if [[ "$defaults" == defaults && -n "$rid" ]]; then
@@ -872,7 +872,7 @@ verify_template() {
     echo "The built $framework frontend contains development code of @runic-artifex/views." >&2
     exit 1
   fi
-  # Runic Desktop serves each Window below its own path, where root-absolute
+  # Desktop serves each Window below its own path, where root-absolute
   # asset URLs leave the page blank. Desktop variants are not started here.
   if grep -nE '(src|href)="/[^/]' "$output/Frontend/dist/index.html"; then
     echo "The built frontend document references root-absolute URLs." >&2
@@ -886,7 +886,7 @@ verify_template() {
   # (eng/ci/views-golden.mjs).
   bun "$repository_root/eng/ci/views-golden.mjs" --project "$output/$project_name.csproj" --configuration Release
   # One frontend build runs on every host: the built page loads rax-views.js
-  # and no host-specific script, such as the Runic Desktop bootstrap.
+  # and no host-specific script, such as the Desktop bootstrap.
   grep -Eq '<script\s[^>]*src="(\./)?rax-views\.js"' "$output/Frontend/dist/index.html"
   if grep -nE 'rax-(cswebui|desktop-views|desktop)\.js' "$output/Frontend/dist/index.html"; then
     echo "The built $host frontend loads a host-specific script." >&2
@@ -932,13 +932,13 @@ verify_template() {
     run_translations_dev_check "$output" "$framework" "$host"
   fi
   phase browser
-  # Each frontend's page runs in Chromium under its policy on both hosts: the default Runic Desktop project and the
+  # Each frontend's page runs in Chromium under its policy on both hosts: the default Desktop project and the
   # CS-WebUI variant, both with npm. The policy depends on the frontend alone, so the GTK 4 variant adds nothing.
   if [[ "$browser_check" == 1 && "$manager" == npm && "$linux_gtk" == 3 ]]; then
     run_browser_check "$output" "$project_name" "$framework" "$host"
   fi
   phase desktop-smoke
-  # The smoke lane opens the default Runic Desktop (GTK 3) project once, with
+  # The smoke lane opens the default Desktop (GTK 3) project once, with
   # npm, and every GTK 4 variant.
   if [[ "${RAX_TEMPLATE_DESKTOP_SMOKE:-0}" == 1 ]] &&
     [[ "$linux_gtk" == 4 || ( "$host" == desktop && "$manager" == npm ) ]]; then
@@ -956,7 +956,7 @@ verify_template() {
     "${restore:+|restore}" "${translations:+|translations}"
 }
 
-# The RuntimeIdentifier of this machine, or nothing on a platform Runic does not target.
+# The RuntimeIdentifier of this machine, or nothing on a platform Runic Artifex does not target.
 host_runtime_identifier() {
   case "$(uname -s)-$(uname -m)" in
     Linux-x86_64) echo linux-x64 ;;
@@ -966,7 +966,7 @@ host_runtime_identifier() {
 }
 
 # What a package consumer's publish carries (fdd-size-0.22 §7.3): no XML documentation, no Bridge code generator and no
-# source generator or compiler. RunicArtifex.Platform.Windows and RunicArtifex.Platform.MacOS come with the Runic Desktop host only,
+# source generator or compiler. RunicArtifex.Platform.Windows and RunicArtifex.Platform.MacOS come with the Desktop host only,
 # and a RID-specific publish keeps only its own operating system's (D072.9): the Linux providers and their Linux-only
 # libraries leave a Windows or macOS publish, and the publish's deps.json lists no assembly it left out.
 check_published_files() {
@@ -1044,7 +1044,7 @@ run_generated_tests() {
 
 # Serves the Release build as a production application does (RAX_APPLICATION_SERVE_ONLY, no DOTNET_ENVIRONMENT)
 # and opens its page in Chromium, which must report no Content-Security-Policy violation while the Bridge connects
-# and the Counter View increments. Runic Desktop sends the generated Program.cs policy as a header; CS-WebUI sends no
+# and the Counter View increments. Desktop sends the generated Program.cs policy as a header; CS-WebUI sends no
 # headers. SvelteKit's kit.csp adds a <meta> policy on both hosts.
 run_browser_check() {
   local output="$1"
@@ -1086,7 +1086,7 @@ run_translations_dev_check() {
 }
 
 # Opens the page of a CommunityToolkit.Mvvm Vite frontend under dotnet rax dev in Chromium, increments the Counter
-# and checks the Runic dock's row for the command and its open button, and Runic Inspect's C# location for it and
+# and checks the Runic dock's row for the command and its open button, and Runic Artifex Inspect's C# location for it and
 # its link (check-template-dock.mjs).
 run_dock_dev_check() {
   local output="$1"
@@ -1177,7 +1177,7 @@ verify_dev_browser() {
 }
 
 # The generated DiagnosticsLog keeps the Desktop diagnostics that standard error loses outside a terminal. A copy of
-# the built application whose page never loads the Runic client reports presentation-connection-timeout; the log in
+# the built application whose page never loads the Runic Artifex client reports presentation-connection-timeout; the log in
 # the user's data directory, named after the application ID, holds it once, and a second start replaces the log.
 check_diagnostics_log() {
   local output="$1"
@@ -1245,7 +1245,7 @@ verify_creator() {
     echo "The creator installs the template with --no-install." >&2
     exit 1
   fi
-  # Accepting every default selects Runic Desktop on the native server (D053.24) and ReactiveUI.
+  # Accepting every default selects Desktop on the native server (D053.24) and ReactiveUI.
   (cd "$creator_directory/guided" && "$tool_directory/rax-create" Defaults --yes --dry-run) \
     > "$creator_directory/defaults.txt"
   grep -Fq 'dotnet new rax-app --name Defaults --frontend react --package-manager npm --host desktop --linux-gtk 3 --desktop-server native --view-models reactiveui' \
@@ -1566,7 +1566,7 @@ verify_library_template() {
 frameworks=(react vue svelte sveltekit angular angular-vite)
 managers=(npm pnpm bun)
 # Every frontend and package manager uses the default host and ViewModels,
-# Runic Desktop and ReactiveUI, created without --host and --view-models.
+# Desktop and ReactiveUI, created without --host and --view-models.
 # Pairwise variants then cover each frontend with CS-WebUI and npm, whose
 # served documents the checks fetch, each frontend with CommunityToolkit.Mvvm,
 # and every host and ViewModel pairing. Variants and the npm projects add the

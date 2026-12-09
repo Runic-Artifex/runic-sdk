@@ -1,7 +1,7 @@
 // The Runic DevTools extension in Chromium (#1044): the unpacked extension from tools/RunicArtifex.Tool/devtools-extension
 // loads into a persistent context, and against a page under `vite dev` with rax() (a plain-script page with a mock
 // Bridge, as the template's pages have one generated client per View) the extension's eval protocol (page.js) returns
-// the page's Views and recent Bridge calls from Runic Inspect's `snapshot()`, and the selected element's command from
+// the page's Views and recent Bridge calls from Runic Artifex Inspect's `snapshot()`, and the selected element's command from
 // `describe`. DevTools itself cannot be automated here, so the panel page opens as a tab with a stand-in for
 // `chrome.devtools.inspectedWindow.eval` that evaluates in the application's page, and the check of its UI stays light.
 import assert from "node:assert/strict";

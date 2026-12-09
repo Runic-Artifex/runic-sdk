@@ -78,7 +78,7 @@ public sealed partial class DesktopWindow
     /// <see cref="DesktopWindowState.X"/> and <see cref="DesktopWindowState.Y"/> (physical pixels on Windows). Both
     /// <see langword="null"/> keep the window's position. On macOS a placement whose
     /// <see cref="DesktopWindowPlacement.Origin"/> is <see langword="null"/> or
-    /// <see cref="DesktopCoordinateOrigin.BottomLeft"/>, saved by Runic 0.11 or earlier, converts as at open.</description></item>
+    /// <see cref="DesktopCoordinateOrigin.BottomLeft"/>, saved by Runic Artifex 0.11 or earlier, converts as at open.</description></item>
     /// </list>
     /// </param>
     /// <param name="cancellationToken">Cancels waiting for the window and the queued native operation.</param>

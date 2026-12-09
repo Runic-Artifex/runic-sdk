@@ -4,8 +4,8 @@ using System.Net.Http.Headers;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// The HTTP side of <see cref="DevelopmentServerForwarding"/> on Runic Desktop: sends a checked target to the development
-/// server and passes a successful answer back. Only Runic Desktop proxies (CS-WebUI redirects), and only while
+/// The HTTP side of <see cref="DevelopmentServerForwarding"/> on Runic Artifex Desktop: sends a checked target to the development
+/// server and passes a successful answer back. Only Desktop proxies (CS-WebUI redirects), and only while
 /// <see cref="DevelopmentServerForwarding.IsSupported"/>, so a trimmed or NativeAOT application links no HTTP client.
 /// </summary>
 internal static class DevelopmentServerProxy

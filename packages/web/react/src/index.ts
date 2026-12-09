@@ -68,7 +68,7 @@ import {
   type ViewSource,
   type RaxInstance,
 } from "@runic-artifex/views";
-// `translationsTextRevision`: the revision of the Runic Translations text-change channel, which the Translations Vite
+// `translationsTextRevision`: the revision of the Runic Artifex Translations text-change channel, which the Translations Vite
 // plugin increments during development when it updates an edited message in place; always 0 in the production build of
 // views, which has no channel.
 import {
@@ -192,7 +192,7 @@ export function useView<TClient extends ViewClient>(source: ViewSource<TClient>,
   const instance = useRaxInstance();
   const release = useRef(options.release);
   useInsertionEffect(() => { release.current = options.release; });
-  // The controller connects in the component's Runic instance, also when it retries.
+  // The controller connects in the component's Runic Artifex instance, also when it retries.
   const [controller] = useState(() => instance.run(() => createViewController<TClient>({
     release: client => { if (release.current) release.current(client); else client.dispose(); },
     ...(options.keepAlive === undefined ? {} : { keepAlive: options.keepAlive }),
@@ -392,7 +392,7 @@ export function RegionOutlets<R extends PageReference>({ collection, registry, f
 // mount once more with a fresh controller, so feedback of runs started before the unmount ends.
 const disposedControllers = new WeakSet<object>();
 
-// It is created in the component's Runic instance.
+// It is created in the component's Runic Artifex instance.
 function useMountedController<T extends { dispose(): void }>(createIn: () => T): T {
   const instance = useRaxInstance();
   const create = () => instance.run(createIn);
@@ -1001,7 +1001,7 @@ const serverWindowLocale = (): string | null => null;
 
 /**
  * Renders the page's appearance (`appearance` from `@runic-artifex/views`): the colour scheme, contrast and reduced
- * motion of the page's engine combined with the desktop's values that a Runic host pushes (`appearance/1`), which also
+ * motion of the page's engine combined with the desktop's values that a Runic Artifex host pushes (`appearance/1`), which also
  * carry the text scale, the accent colour and the forced-colours palette. Renders again when any of them changes. The
  * server snapshot has every member `null`.
  *
@@ -1020,7 +1020,7 @@ const serverAppearance = (): Appearance => unknownAppearance;
  * Renders the locale that text is shown in (`textLocale`: the page's Translations locale, which follows the window's
  * locale), and renders again when it changes. Call it in a component that renders the page's own messages, so that
  * `m.*()` runs again after a language switch; the component's children render with it, except memoized ones. During
- * development it also renders again when the Runic Translations Vite plugin (0.12.0 or later) updates an edited
+ * development it also renders again when the Translations Vite plugin (0.12.0 or later) updates an edited
  * message in place, with the component's state kept.
  * `undefined` while the page has no Translations runtime and the application sets no window locale.
  *

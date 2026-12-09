@@ -49,10 +49,10 @@ export const diagnosticsPath = "/__rax/diagnostics";
  */
 export const maximumClientMessageBytes = 65_536;
 
-/** The development source map and the Runic open-in-editor action (sources.ts), which Runic Inspect reads and calls. */
+/** The development source map and the Runic Artifex open-in-editor action (sources.ts), which Runic Artifex Inspect reads and calls. */
 export const sourcesPath = "/__rax/sources";
 export const openPath = "/__rax/open";
-/** Runic Inspect's handler analysis of a frontend file (handlers.ts): which event handlers reach which client calls. */
+/** Inspect's handler analysis of a frontend file (handlers.ts): which event handlers reach which client calls. */
 export const handlersPath = "/__rax/handlers";
 
 /** `{ channel?: "hot", … }` on `globalThis`, set by `virtual:rax/client` before the client evaluates. */
@@ -62,7 +62,7 @@ export interface RaxClientOptions {
   readonly channel?: "hot";
   /** The Vite DevTools dock is registered: the client loads it when the document does not (client.ts, `loadDock`). */
   readonly dock?: boolean;
-  /** `false` leaves Runic Inspect out (`rax({ inspect: false })`). */
+  /** `false` leaves Inspect out (`rax({ inspect: false })`). */
   readonly inspect?: boolean;
   /** The server's base path. */
   readonly base?: string;

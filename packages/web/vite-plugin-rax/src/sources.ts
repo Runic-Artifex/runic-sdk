@@ -1,6 +1,6 @@
 // The development source map (#951): the Bridge generator's `sources.json` in the project's `obj`, which maps every
 // Bridge member to its C# symbol and file:line:column. `rax()` serves it at `/__rax/sources` while serving, and
-// opens a location from it, a frontend file Vite serves or a Runic Translations message's source (translations-source.ts)
+// opens a location from it, a frontend file Vite serves or a Runic Artifex Translations message's source (translations-source.ts)
 // in the editor at `/__rax/open`. Neither exists in `vite build` or `vite preview`, and
 // nothing of the map reaches a bundle.
 
@@ -258,7 +258,7 @@ export function listsFile(map: RaxSourceMap | undefined, file: string): boolean 
 export interface RaxOpenResolution {
   /** Whether Vite serves a frontend file to the page (index.ts: `isFileLoadingAllowed`). Without it, no frontend file. */
   readonly frontendFile?: (file: string) => boolean;
-  /** Where a Runic Translations message is (translations-source.ts). Without it, a message is refused. */
+  /** Where a Translations message is (translations-source.ts). Without it, a message is refused. */
   readonly findMessage?: (message: MessageReference) => Promise<RaxSourceLocation | undefined>;
 }
 
@@ -266,7 +266,7 @@ export interface RaxOpenResolution {
  * What `/__rax/open`, its HMR route and the dock's open action open for a request's `{ id }`, `{ file, line, column? }`
  * or `{ message: { catalog, key, locale } }`, else undefined (`invalid` for a malformed message reference): a location
  * of the current map (`findOpenLocation`), a location in a frontend file that `frontendFile` accepts (the files Vite
- * itself would serve to the page, which Runic Inspect links to), or where `findMessage` finds a Translations message;
+ * itself would serve to the page, which Runic Artifex Inspect links to), or where `findMessage` finds a Translations message;
  * in every case only while the file exists (D066.36). The one decision of what may be opened; the endpoint checks the
  * request's origin first, and the dock's RPC is limited to clients Vite DevTools trusts.
  */
@@ -309,7 +309,7 @@ export function frontendLocation(
 }
 
 /**
- * A frontend file as Runic Inspect names it, in the two forms `/__rax/open` needs: `vite`, the form Vite names files
+ * A frontend file as Inspect names it, in the two forms `/__rax/open` needs: `vite`, the form Vite names files
  * in and `isFileLoadingAllowed` compares (`/` separators; on Windows `C:/p/src/App.vue`, which Vite compares without
  * regard to case there), and `file`, the platform's form to test and open (`C:\p\src\App.vue`). Either separator is
  * accepted on Windows. Undefined unless the path is absolute and has nothing that could lead outside what Vite's check
@@ -347,7 +347,7 @@ export function launchSourceEditor(location: RaxSourceLocation, failed: (message
  * answer, under the same access rules, judged per request from the connection's `peer` address: `sources`, `handlers`
  * and `message` for this machine or one the access list admits (`rax({ allow })`, `RAX_DEV_ALLOW`), `open` for
  * this machine's user only (a loopback peer that `localUser` confirms), as `/__rax/open` (403 otherwise):
- * `sources` with the map (200) or 404; `handlers` with Runic Inspect's handler analysis of a `file` (200), 404 or 400;
+ * `sources` with the map (200) or 404; `handlers` with Inspect's handler analysis of a `file` (200), 404 or 400;
  * `message` with the Translations message API's reply for a `target` `{ catalog, key }` (200), 404 or 400;
  * `open` with the same decision as `/__rax/open` (`resolveOpenLocation`), 200 after `launch`, else 404 (400 for a
  * malformed message reference) and nothing launched. A malformed request without an id gets no answer, one with an id
@@ -398,7 +398,7 @@ export async function answerClientRequest(message: unknown, context: {
 
 /**
  * Answers `POST /__rax/open`: `{ "id" }` of a map entry, `{ "file", "line", "column" }` in a file the map lists or a
- * frontend file Vite serves, or `{ "message": { catalog, key, locale } }` of a Runic Translations message
+ * frontend file Vite serves, or `{ "message": { catalog, key, locale } }` of a Translations message
  * (`resolveOpenLocation`), as JSON from a page of this server on this machine, from a program of this server's user
  * (`localUser`, local-user.ts). Anything else is refused and opens nothing. An accepted location goes to `launch` (launch-editor, as the dock's open action) and is answered 200.
  */

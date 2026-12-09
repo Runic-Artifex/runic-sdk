@@ -1,4 +1,4 @@
-// The Runic host protocol scenarios (specs/desktop/host-conformance) as a list of cases: one per scenario file, in path
+// The Runic Artifex host protocol scenarios (specs/desktop/host-conformance) as a list of cases: one per scenario file, in path
 // order. A case's set is its directory, such as `handshake`, its roles are the scenario's `roles` (`guest` or `host`)
 // and its requirements the scenario's `requires`, the rax-host/1 features it needs.
 import { readdirSync, readFileSync, statSync } from "node:fs";

@@ -1,13 +1,13 @@
-# Security guide for Runic applications
+# Security guide for Runic Artifex applications
 
-This guide is for authors of applications built with Runic. It explains which
-defaults Runic applies, which options relax them, and which decisions stay with
+This guide is for authors of applications built with Runic Artifex. It explains which
+defaults Runic Artifex applies, which options relax them, and which decisions stay with
 the application. Package READMEs have the details; this page links to them. To
-report a vulnerability in Runic itself, follow [`SECURITY.md`](../SECURITY.md).
+report a vulnerability in Runic Artifex itself, follow [`SECURITY.md`](../SECURITY.md).
 
 ## The trust model
 
-A Runic application has two halves:
+A Runic Artifex application has two halves:
 
 - **The .NET process** runs with the user's rights. It owns state, files,
   platform services and privileged actions.
@@ -17,7 +17,7 @@ A Runic application has two halves:
   cross-site scripting bug or a compromised dependency, can call every Bridge
   member that the window exposes.
 
-The Bridge is therefore the boundary. Runic decides who may connect to it and
+The Bridge is therefore the boundary. Runic Artifex decides who may connect to it and
 bounds what arrives over it. Your ViewModels decide what a connected page may do.
 
 ## Validate every Bridge input in .NET
@@ -58,20 +58,20 @@ bounds what arrives over it. Your ViewModels decide what a connected page may do
 
 ## Embedded windows and installed browsers
 
-Runic Desktop opens a window in the platform's embedded WebView by default:
+Runic Artifex Desktop opens a window in the platform's embedded WebView by default:
 WebView2 on Windows, WKWebView on macOS, WebKitGTK on Linux. An installed browser
 is used only when the application asks for one, or as an explicit
-`EmbeddedThenBrowser` fallback. The two differ in what Runic can enforce.
+`EmbeddedThenBrowser` fallback. The two differ in what Runic Artifex can enforce.
 
 | | Embedded window | Installed browser |
 | --- | --- | --- |
-| Who receives the session credential | Only documents of the surface's origin and its `AdditionalOrigins`, through a document-start script | Only the browser that Runic launched: a one-time launch code binds the surface to it with an `HttpOnly` cookie |
-| Navigation to other origins, new windows, downloads, developer tools | Runic's web content policy: external links open in the default browser, downloads are refused, developer tools only in Development | The browser's own behaviour; Runic cannot apply the policy |
-| Camera and microphone | Granted only with `AllowedPermissions`, and only to the presented origin | Not granted by Runic; the browser asks the user, or a fallback opens without the grant |
+| Who receives the session credential | Only documents of the surface's origin and its `AdditionalOrigins`, through a document-start script | Only the browser that Runic Artifex launched: a one-time launch code binds the surface to it with an `HttpOnly` cookie |
+| Navigation to other origins, new windows, downloads, developer tools | Runic Artifex's web content policy: external links open in the default browser, downloads are refused, developer tools only in Development | The browser's own behaviour; Runic Artifex cannot apply the policy |
+| Camera and microphone | Granted only with `AllowedPermissions`, and only to the presented origin | Not granted by Runic Artifex; the browser asks the user, or a fallback opens without the grant |
 | Surfaces of one listener | Isolated from each other | Share an origin, so one surface's page can read another's credential |
 
 In an installed browser, other users of a Linux machine cannot use the launch
-code: Runic refuses a request from another user's process. On macOS that check
+code: Runic Artifex refuses a request from another user's process. On macOS that check
 is not available, so another local process that reads the browser's command line
 can use the code first. The browser then shows an error and opening the window
 fails visibly, rather than the surface being taken over silently.
@@ -80,19 +80,19 @@ A browser that restarts itself at launch (Edge with a Windows compatibility laye
 or leaving elevation) hands the launch address to a new copy. The code then stays
 valid for that copy until the connection deadline, as it would for a browser that
 starts slowly; it is still single-use and is withdrawn at the deadline or when the
-window closes. Runic does not keep Edge elevated (`--do-not-de-elevate`) to avoid
+window closes. Runic Artifex does not keep Edge elevated (`--do-not-de-elevate`) to avoid
 the restart.
 
 For a page that shows less-trusted content, or an application that runs on
 machines shared with other users, prefer embedded windows. If such an
 application can run in a browser, give the less-trusted surface its own listener
 and origin with `DesktopSurfaceOptions.UseIsolatedListener`. The
-[Runic Desktop security notes](../packages/dotnet/RunicArtifex.Desktop/README.md#security-notes)
+[Desktop security notes](../packages/dotnet/RunicArtifex.Desktop/README.md#security-notes)
 describe each case, including the remaining risks.
 
 ## Surfaces and admission
 
-A Runic Desktop surface defaults to a loopback listener, same-origin admission,
+A Desktop surface defaults to a loopback listener, same-origin admission,
 a 256-bit random session credential per surface, one client at a time, redacted
 failures and non-cacheable bootstrap content. Each of these
 `DesktopSecurityPolicy` and host options relaxes a default; treat each one as a
@@ -126,7 +126,7 @@ uploads"):
   the window that cannot see WebUI's clients, so there it is a bearer URL of the
   window. Do not put a blob URL where other pages or logs can read it.
 - A blob response is `nosniff` and carries a sandboxing
-  `Content-Security-Policy` beside the host's own (Runic Desktop's
+  `Content-Security-Policy` beside the host's own (Desktop's
   `frame-ancestors` stays in force), so serving untrusted HTML or SVG as a blob
   does not run it as the application. Cross-site loads (`Sec-Fetch-Site:
   cross-site`) are refused. CS-WebUI's endpoint also serves loopback peers only,
@@ -148,7 +148,7 @@ uploads"):
   when it starts and does not use a port that one names (event 2104); a
   reservation that an administrator adds after that is not covered.
 - On Windows, CS-WebUI's endpoint is an http.sys listener. Outside Windows, it
-  is Runic's own minimal HTTP/1.1 server (since 0.22), on the loopback address
+  is Runic Artifex's own minimal HTTP/1.1 server (since 0.22), on the loopback address
   that .NET resolves `localhost` to, with the relay on the other one. It resets
   a client whose address is not loopback before reading anything from it. Its
   parser refuses what another parser could read differently: `400` for bare CR
@@ -204,7 +204,7 @@ uploads"):
 
 ## Framing and Content-Security-Policy
 
-Since 0.11.0 every Runic Desktop surface response sends
+Since 0.11.0 every Desktop surface response sends
 `Content-Security-Policy: frame-ancestors 'self'`, followed by the surface's
 `AdditionalOrigins`, and `X-Frame-Options: SAMEORIGIN`, so a page of another
 origin cannot frame the application. A content handler that sets its own
@@ -218,9 +218,9 @@ host channel, and no `X-Frame-Options`
 
 Add a Content-Security-Policy for your pages' scripts as a defence in depth
 against injected script. Set `RaxDesktopHostOptions.ContentSecurityPolicy`
-(Views on Runic Desktop), `RaxViewHost.ContentSecurityPolicy` (WPF),
-`DesktopSurfaceOptions.ContentSecurityPolicy` (a Runic Desktop surface) or
-`AssetRoutingOptions.ContentSecurityPolicy` (Runic Assets adapters); each is
+(Views on Desktop), `RaxViewHost.ContentSecurityPolicy` (WPF),
+`DesktopSurfaceOptions.ContentSecurityPolicy` (a Desktop surface) or
+`AssetRoutingOptions.ContentSecurityPolicy` (Runic Artifex Assets adapters); each is
 sent with HTML responses. New `rax-app` projects set one outside
 `Development`:
 
@@ -235,7 +235,7 @@ comes from `[::1]`, which a CSP host source cannot name
 ([hosted windows in a region](#hosted-windows-in-a-region)).
 
 `script-src 'self'` covers the Bridge on every host, in embedded WebViews and
-installed browsers alike. Runic's bridge and bootstrap scripts and the Bridge
+installed browsers alike. Runic Artifex's bridge and bootstrap scripts and the Bridge
 WebSocket come from the page's own origin, Bridge calls are data, and since
 0.11.0 the Views Bridge's state also arrives as data that the served bridge
 script parses with `JSON.parse`, without evaluating script. In embedded
@@ -278,7 +278,7 @@ microphone to the presented origin only, in WebView2, WKWebView and WebKitGTK
 windows; a browser fallback opens without it, and an explicitly selected
 Chromium-based browser asks the user. Request only the grants a window needs, and
 ask for capture before showing frames of other origins. See the
-[Runic Desktop README](../packages/dotnet/RunicArtifex.Desktop/README.md) for the
+[Desktop README](../packages/dotnet/RunicArtifex.Desktop/README.md) for the
 diagnostics that report grants a presentation cannot apply.
 
 ## Release builds
@@ -291,7 +291,7 @@ diagnostics that report grants a presentation cannot apply.
   environment can open one whatever the developer tools setting says:
   `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` (`--remote-debugging-port`) for
   WebView2, `WEBKIT_INSPECTOR_SERVER` or `WEBKIT_INSPECTOR_HTTP_SERVER` for
-  WebKitGTK. They are the engine's, not Runic's: `DesktopWebContentPolicy.DevTools`
+  WebKitGTK. They are the engine's, not Runic Artifex's: `DesktopWebContentPolicy.DevTools`
   does not close WebKitGTK's and is not documented to close WebView2's.
   Outside Development the GTK 3 and GTK 4 hosts remove both WebKit variables
   from the process's environment before they create their first web view, and
@@ -303,7 +303,7 @@ diagnostics that report grants a presentation cannot apply.
   application passes itself (`DesktopWindowOptions.BrowserArguments`) are not
   changed. See
   [the browser's developer tools per engine](debugging.md#the-browsers-developer-tools-per-engine).
-- **CS-WebUI's DevTools Protocol port** is Runic's own switch, not the
+- **CS-WebUI's DevTools Protocol port** is Runic Artifex's own switch, not the
   engine's: RunicArtifex.Desktop (since 0.22) and the CS-WebUI host (since 0.23,
   #1221) add `--remote-debugging-port` to an installed Chromium browser's
   command line only in Development, when `RAX_WEBUI_REMOTE_DEBUGGING_PORT`
@@ -347,22 +347,22 @@ build before you run the output after such an end.
 
 The development server is not a boundary against other users of the same
 machine. Loopback admits every local account, and Vite serves the frontend
-sources to any of them. Runic's development endpoints add little to that: the
+sources to any of them. Runic Artifex's development endpoints add little to that: the
 reads are judged by address, not by account. The actions that change something
-check the account on Linux: `/__rax/open` and Runic Translations' in-page
+check the account on Linux: `/__rax/open` and Runic Artifex Translations' in-page
 editing write route accept a loopback client only when its socket belongs to
 the account that runs the server. macOS and Windows offer no such check to an
 unprivileged process, so there any local account that reaches the server can
 open a listed file in your editor and write translation sources. On a shared
 machine, run the dev server only for projects that the other accounts may see
-([vite-plugin-rax, "Security"](../packages/web/vite-plugin-rax/README.md#runic-inspect-from-another-machine)).
+([vite-plugin-rax, "Security"](../packages/web/vite-plugin-rax/README.md#runic-artifex-inspect-from-another-machine)).
 
 Since 0.22, a Window under `dev` with a Vite or Angular development server falls
 back to the server for what its own origin cannot serve. Its origin serves only
 `www/`, so a file that the page builds a URL to at run time, such as
 `<img src="brand/logo.svg">`, would otherwise 404 (#1085).
 
-- **Forwarding.** A Runic Desktop Window forwards a `GET` or `HEAD` that
+- **Forwarding.** A Desktop Window forwards a `GET` or `HEAD` that
   neither `www/` nor the application's `Resources` answer to the server, and
   serves the answer from its own origin.
 - **Redirects.** A path on the Window's listener outside every Window's own
@@ -413,7 +413,7 @@ pages, as the
 describes. Both listen on loopback only, and both can script the Window's page
 and its Bridge:
 
-- **Runic's CDP adapter (port 9222).** It refuses requests that carry an
+- **Runic Artifex's CDP adapter (port 9222).** It refuses requests that carry an
   `Origin` or a `Host` that is not an IP address or `localhost`, so web pages
   in a browser cannot reach it. Loopback admits every local user, so `dev`
   also closes each connection whose other end belongs to another user. It
@@ -423,7 +423,7 @@ and its Bridge:
 - **WebKit's `inspector://` server.** It belongs to WebKit, so `dev` cannot
   filter its clients. Any local user can connect to it, also while a debugger
   is attached: WebKit serves one client and lets a new one take its place
-  (WebKitGTK 2.54). Runic's CDP adapter then detaches the debugger and sends
+  (WebKitGTK 2.54). Runic Artifex's CDP adapter then detaches the debugger and sends
   nothing more, but a replaced client of WebKit's own, such as GNOME Web's
   `inspector://` page, can crash the Window when it sends again.
 
@@ -440,7 +440,7 @@ terminal `dotnet rax dev` opens none. It is the browser's endpoint, so:
   run script in it and so call the Window's Bridge as you, read what it shows,
   navigate it, and read its cookies and storage. The browser profile is the
   Window's own, generated per run, so your everyday browser's data is not in
-  it; on Runic Desktop only the user can open it (mode 0700, on Windows an ACL
+  it; on Desktop only the user can open it (mode 0700, on Windows an ACL
   that grants only the user and SYSTEM), and an application's `ProfilePath`
   replaces it. On
   CS-WebUI it is a new 0700 directory for the run, not WebUI's shared
@@ -451,10 +451,10 @@ terminal `dotnet rax dev` opens none. It is the browser's endpoint, so:
   `Origin`, so web pages in a browser cannot attach, and it answers `/json`
   only for a `Host` that is an IP address or `localhost`, against DNS
   rebinding. Any local process can attach, also another user's: unlike
-  Runic's adapter on Linux, Runic cannot check the account of a connection
+  Runic Artifex's adapter on Linux, Runic Artifex cannot check the account of a connection
   to a port that the browser owns.
 - **When it is open.** Only in Development, only with the variable, and
-  while that window's browser runs. Runic never adds it outside Development.
+  while that window's browser runs. Runic Artifex never adds it outside Development.
   If the Window process crashes, its browser keeps the endpoint open until
   you close that browser window.
 - **A fixed port** (9225) can be held by another user first. The Window then
@@ -531,13 +531,13 @@ Whoever it admits uses the Window as you do, Bridge included. Since 0.23
   loopback connection's user, so there the secrets alone keep other local users
   out.
 - **What the Window admits.** `dev` tells the serve-only Window the address's
-  origin (`RAX_APPLICATION_SERVE_ORIGIN`). Runic Desktop admits that origin
-  for its surfaces and connects their Bridge through the proxy; Runic's
+  origin (`RAX_APPLICATION_SERVE_ORIGIN`). Desktop admits that origin
+  for its surfaces and connects their Bridge through the proxy; Runic Artifex's
   CS-WebUI host admits it at its upload endpoint. Each host takes the variable
   only in serve-only mode, not in a guest, and only as an `http` origin on
   `localhost` or one label under `.localhost`, with a port and nothing after it.
   The proxy passes `Origin` on unchanged, gives the Window its own `Host`, and
-  keeps its own cookie out of what it forwards. On a Runic Desktop page's Bridge
+  keeps its own cookie out of what it forwards. On a Desktop page's Bridge
   socket it offers the Window no compression and replaces the Window's close
   command with the Bridge's token refusal, and it answers a Bridge socket of a
   Window that has gone with that refusal itself: the page reloads, and the new
@@ -546,13 +546,13 @@ Whoever it admits uses the Window as you do, Bridge included. Since 0.23
 
 ## Hosted application windows
 
-A Runic Desktop application can show another Runic Desktop application's windows: the **host** starts the
+A Desktop application can show another Desktop application's windows: the **host** starts the
 **guest**, which serves its pages without a window of its own, and opens a native window of its own for each of the
-guest's Windows. The two talk over the [Runic host protocol](../specs/desktop/host-protocol.md), which is
-experimental (`RAXDESK103`). What Runic enforces:
+guest's Windows. The two talk over the [Runic Artifex host protocol](../specs/desktop/host-protocol.md), which is
+experimental (`RAXDESK103`). What Runic Artifex enforces:
 
 - **Both sides opt in.** A guest can be hosted only through a code path of its own, reached by a parameter the
-  application defines; Runic has no well-known flag or environment variable for it. A host starts a guest only by
+  application defines; Runic Artifex has no well-known flag or environment variable for it. A host starts a guest only by
   an explicit call.
 - **The channel is the parent's alone.** The host passes a random nonce on the guest's standard input, and the guest
   passes a random key on its standard output: neither appears on a command line or in the environment. The guest's
@@ -636,7 +636,7 @@ experimental (`RAXDESK103`). What Runic enforces:
 
 What it means for the guest application: **any process of the same user** that knows the guest's parameter can host
 it, see its pages and answer its dialogs, as such a process can already read its memory
-([what Runic does not protect against](#what-runic-protects-and-what-it-does-not)). `RaxGuestOptions.AcceptHost`
+([what Runic Artifex does not protect against](#what-runic-artifex-protects-and-what-it-does-not)). `RaxGuestOptions.AcceptHost`
 filters hosts by name and version for the product's sake; it is not a security boundary. A host can forge what its
 dialogs return and decide its windows' close, so a guest acts only on the files a dialog returned, as with its own
 dialogs. A host should treat a guest like any other program it starts: start only the executables it chose, and keep
@@ -646,7 +646,7 @@ the policy's limits for guests it does not ship itself.
 
 With `region/1`, a host shows a guest's Window in a region of one of its own pages instead of in a window of its own:
 the guest's page loads in a frame from the guest's own loopback origin
-([regions](../specs/desktop/host-protocol.md#regions-region1)). What Runic enforces:
+([regions](../specs/desktop/host-protocol.md#regions-region1)). What Runic Artifex enforces:
 
 - **No script access either way.** The host page and the guest's page have different origins, so neither can read or
   script the other's document, address or storage. The frame's `sandbox` takes away top-level navigation, pop-ups,
@@ -680,17 +680,17 @@ What it means for applications:
 
 - **Storage in a region is session-scoped.** A region's frame keeps `localStorage` and IndexedDB in the host window's
   web view profile or browser, partitioned under the host page's site, where they can outlive the session; window
-  mode's data store per host session does not apply. Runic's page runtime uses `sessionStorage` only. Do not keep
+  mode's data store per host session does not apply. Runic Artifex's page runtime uses `sessionStorage` only. Do not keep
   secrets in a guest's persistent storage.
 - **Clickjacking is a residual (T19).** The host page can lay elements over the frame, make it transparent or move it
   under the pointer just before a click. For the host as a whole that gives nothing: a guest trusts its host as it
   trusts its own native dialogs (T7). A *compromised* host page, one with injected script or one that renders remote
   content, can however trick a click into an attached guest. It cannot attach a guest, which takes a code that only the
   host's backend receives. Do not embed guests in host pages that render untrusted content. A guest can guard a
-  sensitive confirmation itself, such as with IntersectionObserver v2 visibility on Chromium. Runic adds no input
+  sensitive confirmation itself, such as with IntersectionObserver v2 visibility on Chromium. Runic Artifex adds no input
   guard.
 - **Tokens in logs.** An engine's console message for a framing that `frame-ancestors` blocked can carry the frame's
-  full address with its token. Runic's hosts forward no engine console messages; the page messages they do log, page
+  full address with its token. Runic Artifex's hosts forward no engine console messages; the page messages they do log, page
   errors (`client-errors/1`), have frame launch codes and frame tokens redacted, as do the guest's own logs. A token in a
   log is useless while its frame is connected, and it dies at detach.
 - **Browser (serve-only) hosts.** A serve-only application can host guests and show their windows in regions of its
@@ -710,7 +710,7 @@ What it means for applications:
   drive the elevated guest's page, also with a code or token it obtained (T23). The guest looks up each connection's
   process before it reads the request and closes a refused one without a response (event 2029,
   `elevated-peer-refused`): on Windows the owning process of the connection, held open while its token is read, and on
-  Linux the socket's owner, which must be root. On macOS, where Runic cannot look up a connection's process, an
+  Linux the socket's owner, which must be root. On macOS, where Runic Artifex cannot look up a connection's process, an
   elevated guest refuses region mode, and its other listeners keep the elevated pair's protections without the check.
   Residual: on Windows a process that inherited or was handed a socket from an elevated process passes, as that
   process chose to; Windows services that run as SYSTEM or another service account pass too, since they have High
@@ -734,7 +734,7 @@ does not hold here, by design:
   do not authenticate them. **Embed components only of applications of your own vendor**, whose code you would ship in
   your own page.
 
-What Runic still enforces:
+What Runic Artifex still enforces:
 
 - **The token reaches the host's page alone.** The guest mints a component token for each attach and sends it only
   over the authenticated host channel. The host passes it only to the page that declared the region. It is never in a
@@ -749,11 +749,11 @@ What Runic still enforces:
 - **No guest script, no navigation.** The component's connection never runs script that the guest sends and never
   navigates the host page.
 - **Elevated guests.** An elevated guest offers component mode only with elevated-peer admission on its listeners
-  (event 2029 for a refused peer); on macOS, where Runic cannot check peers, it refuses component mode.
+  (event 2029 for a refused peer); on macOS, where Runic Artifex cannot check peers, it refuses component mode.
 
 What it means for applications:
 
-- **Content-Security-Policy.** The host page must allow the guest's origin for scripts and connections. Runic serves an
+- **Content-Security-Policy.** The host page must allow the guest's origin for scripts and connections. Runic Artifex serves an
   embedded host's components from `127.0.0.1` on a port that changes with each run, so a host page's policy adds
   `http://127.0.0.1:*` to `script-src` and `ws://127.0.0.1:*` to `connect-src`:
 
@@ -773,7 +773,7 @@ What it means for applications:
 
 With `region-appearance/1` (0.19), a host gives a region window an appearance of its own, such as a wizard step in the
 design the user picked: members that replace the host's desktop values for that window's pages
-([appearance in a region](../specs/desktop/host-protocol.md#appearance-in-a-region-region-appearance1)). What Runic
+([appearance in a region](../specs/desktop/host-protocol.md#appearance-in-a-region-region-appearance1)). What Runic Artifex
 enforces:
 
 - **Only the host's application sets it.** The override comes from the host's backend, over the authenticated channel
@@ -794,7 +794,7 @@ What it means for applications:
   cannot be set on a frame from outside, and whether a frame's `prefers-color-scheme` follows its `color-scheme` is best
   effort until it is recorded for every engine. A guest page reads its appearance from the Views appearance store, which
   takes the host-decided members over the engine's, and maps it to hooks of its own, such as a `data-contrast`
-  attribute. Runic sets none on the guest page's root. A component's media queries are the host page's.
+  attribute. Runic Artifex sets none on the guest page's root. A component's media queries are the host page's.
 - **Forced colours win.** A desktop that forces colours keeps forcing them in the frame, whatever the override says,
   since the engine paints them.
 
@@ -810,7 +810,7 @@ unsandboxed, or with the same file access.
 
 Administrative tools whose host and guest both need administrator rights, such as an installer that hosts a check
 tool, can opt into the **elevated pair**: the host sets `RaxGuestStartInfo.AllowElevatedGuest` and the guest
-`RaxGuestOptions.AllowElevatedHost`. A guest started by an elevated process inherits its elevation. What Runic
+`RaxGuestOptions.AllowElevatedHost`. A guest started by an elevated process inherits its elevation. What Runic Artifex
 enforces:
 
 - **Only this pair.** An elevated guest is hosted only when its parent process, the one that started it and not a newer
@@ -852,12 +852,12 @@ What the user's processes that do not run elevated can still do, and what they c
 - **Replace what the host starts: only if the location allows it.** The elevated guest runs whatever the executable,
   and the libraries its runtime loads from its directory, contain. Install host and guest where only administrators or
   root can write, such as `Program Files` or a root-owned directory, never in the user's profile, `Downloads` or a
-  temporary directory: a process that can replace the guest's files runs code with the guest's rights. Runic checks
+  temporary directory: a process that can replace the guest's files runs code with the guest's rights. Runic Artifex checks
   that the path is fully qualified, not who can write to it.
 - **Read the guest's pages in the host's web view: as far as the engine prevents it.** The elevated host's web view
   starts its processes from the host's token; the engine's own sandboxed processes, such as WebView2's renderers, run
   with fewer rights than the host, and how far the operating system keeps unelevated processes out of them is the
-  engine's design, not Runic's.
+  engine's design, not Runic Artifex's.
 
 ## CS-WebUI windows
 
@@ -872,8 +872,8 @@ Bridge, and WebUI refuses the browser's page. `SetPublic(true)`,
 serve-only mode (`RAX_APPLICATION_SERVE_ONLY=1`), multi-client configuration
 and your own WebUI build are security decisions. A window that serves an
 embedded frontend through a file handler keeps WebUI's authentication cookie on,
-which WebUI otherwise turns off for the whole process. Runic does not review native
-WebUI's admission; for untrusted content or shared machines, prefer Runic Desktop
+which WebUI otherwise turns off for the whole process. Runic Artifex does not review native
+WebUI's admission; for untrusted content or shared machines, prefer Desktop
 ([CS-WebUI security](../packages/dotnet/RunicArtifex.Application.Views.CsWebUi/README.md#security)).
 In Development, `dotnet rax dev` and the template's script debugging profile
 open the browser's DevTools Protocol endpoint on loopback
@@ -899,9 +899,9 @@ open the browser's DevTools Protocol endpoint on loopback
   `pnpm update cross-spawn` or `bun update cross-spawn`). Templates from 0.25 on
   ship 7.1.1.
 
-## What Runic protects, and what it does not
+## What Runic Artifex protects, and what it does not
 
-Runic protects:
+Runic Artifex protects:
 
 - the Bridge from clients other than the window's own page: other local users,
   other browser tabs and sites, and the network, with the defaults above;
@@ -913,7 +913,7 @@ Runic protects:
 - platform calls from unsafe arguments: link schemes, `mailto` attachments,
   executable file types (best effort) and undeclared privileged programs.
 
-Runic does not protect against:
+Runic Artifex does not protect against:
 
 - malware running as the same user, which can read the process's memory, its
   files and the session credential;
@@ -926,5 +926,5 @@ Runic does not protect against:
 - signing, notarizing and distributing your application, which the application
   owns.
 
-Runic's own packages carry build-provenance attestations; see
+Runic Artifex's own packages carry build-provenance attestations; see
 [verifying releases](../SECURITY.md#verifying-releases).

@@ -5,7 +5,7 @@ using System.Text.Json.Nodes;
 
 namespace RunicArtifex.Application.Views.Desktop.Hosting;
 
-// The Runic host protocol rax-host/1 (specs/desktop/host-protocol.md): constants, secrets, proofs and the launch
+// The Runic Artifex host protocol rax-host/1 (specs/desktop/host-protocol.md): constants, secrets, proofs and the launch
 // lines. Shared by the guest (RaxDesktopHost), the host (SH3) and RaxTestHost, which links this file.
 internal static class HostProtocol
 {

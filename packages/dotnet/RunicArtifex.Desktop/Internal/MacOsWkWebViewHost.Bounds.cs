@@ -1,7 +1,7 @@
 namespace RunicArtifex.Desktop.Internal;
 
 // DesktopWindow.SetBoundsAsync and SetMinimumSizeAsync, and the exact, visible and snapped parts of DesktopWindowState
-// (#864, B1). Bounds are the frame in points, title bar included, its top-left corner in Runic's coordinates
+// (#864, B1). Bounds are the frame in points, title bar included, its top-left corner in Runic Artifex's coordinates
 // (MacOsCoordinates); setFrame:display: takes the frame back in one call.
 internal sealed partial class MacOsWkWebViewHost
 {

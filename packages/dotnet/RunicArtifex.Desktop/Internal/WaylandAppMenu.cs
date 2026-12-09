@@ -5,9 +5,9 @@ namespace RunicArtifex.Desktop.Internal;
 
 // B10, D036.9: one Wayland window's association with its global menu through KDE's org_kde_kwin_appmenu
 // (plasma-wayland-protocols appmenu.xml, pinned in Internal/Wayland). KWin shows the dbusmenu at the address a client
-// sets on a wl_surface. GTK has no API for it, so Runic speaks the protocol itself on GDK's wl_display:
+// sets on a wl_surface. GTK has no API for it, so Runic Artifex speaks the protocol itself on GDK's wl_display:
 // - org_kde_kwin_appmenu_manager is bound once per display on a private event queue: a wrapper of the display on that
-//   queue, its own registry and one roundtrip, so GTK's queue never sees Runic's objects. Neither interface has events.
+//   queue, its own registry and one roundtrip, so GTK's queue never sees Runic Artifex's objects. Neither interface has events.
 // - The wl_interface and wl_message descriptors that wayland-scanner would generate are built once in unmanaged memory
 //   (AppMenuProtocol), with libwayland's own wl_surface_interface. GlobalMenuTests checks them against the pinned XML.
 // - Requests go through wl_proxy_marshal_array_constructor(_versioned) and wl_proxy_marshal_array, which take an
@@ -254,7 +254,7 @@ internal sealed unsafe class WaylandAppMenu : IDisposable
         }
     }
 
-    // union wl_argument: the members Runic passes.
+    // union wl_argument: the members Runic Artifex passes.
     [StructLayout(LayoutKind.Explicit)]
     private struct WlArgument
     {

@@ -905,7 +905,7 @@ internal sealed class HostedWindowHost : IDesktopWindowHost, IDesktopEphemeralDa
         DesktopWindowCapabilities.Visibility | DesktopWindowCapabilities.CloseConfirmation | DesktopWindowCapabilities.MenuBar |
         DesktopWindowCapabilities.ContextMenu | DesktopWindowCapabilities.FullScreen;
 
-    // The window has the keyboard focus from its open until SetActive says otherwise or it closes. Runic Desktop reads it
+    // The window has the keyboard focus from its open until SetActive says otherwise or it closes. Runic Artifex Desktop reads it
     // for the host's context menu rule; without the Activity capability the host pushes no activity, which the
     // scenarios do not expect.
     private volatile bool _active = true;
@@ -929,7 +929,7 @@ internal sealed class HostedWindowHost : IDesktopWindowHost, IDesktopEphemeralDa
     // The bars the window showed, in order: the native bar it shows now is the last.
     private readonly List<IReadOnlyList<DesktopMenu>> _bars = [];
 
-    // How many times Runic Desktop rebuilt the native bar.
+    // How many times Desktop rebuilt the native bar.
     public int MenuBarRebuilds
     {
         get { lock (_bars) return _bars.Count; }
@@ -944,7 +944,7 @@ internal sealed class HostedWindowHost : IDesktopWindowHost, IDesktopEphemeralDa
     private IReadOnlyList<DesktopMenu> _menuBar = [];
     private TaskCompletionSource _menuBarChanged = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
-    // The native menu bar: the menus Runic Desktop gave the window last, and the command path of their items.
+    // The native menu bar: the menus Desktop gave the window last, and the command path of their items.
     public IReadOnlyList<DesktopMenu> MenuBar => Volatile.Read(ref _menuBar);
     public IDesktopMenuCommandTarget? MenuCommands { get; set; }
     public DesktopMenuBarPlacement MenuBarPlacement => _open ? DesktopMenuBarPlacement.Window : DesktopMenuBarPlacement.None;

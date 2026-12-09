@@ -2,7 +2,7 @@
 
 A plain WPF notes app that navigates with
 [RunicArtifex.Navigation.Wpf](../../packages/dotnet/RunicArtifex.Navigation.Wpf/README.md)
-and nothing else from Runic: no Views, web View, generator or build assets.
+and nothing else from Runic Artifex: no Views, web View, generator or build assets.
 Its other packages are CommunityToolkit.Mvvm, used without its source
 generators, and Microsoft.Extensions.DependencyInjection.
 
@@ -67,7 +67,7 @@ bun examples/wpf-navigation/package-smoke.mjs
 
 Inside this repository the app references RunicArtifex.Navigation.Wpf as a project.
 In your own project, replace the conditional references in
-`NotesNavigation.csproj` with the following, at the version of your other Runic
+`NotesNavigation.csproj` with the following, at the version of your other Runic Artifex
 packages; the example follows the current API.
 
 ```xml
@@ -149,4 +149,4 @@ private async Task OpenSettingsAsync(CancellationToken token)
 `Superseded` as well as `Committed`. Navigation cancellation is a core result,
 not an exception. Forward tokens to `PushForResult` too; they dismiss a prompt
 even after its push commits. Toolkit's generated commands remain native Toolkit
-commands when the ViewModel is later presented through Runic's web bridge.
+commands when the ViewModel is later presented through Runic Artifex's web bridge.

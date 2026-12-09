@@ -1,4 +1,4 @@
-// Startup and memory of a published Runic Desktop application in serve-only mode (X1; Linux, macOS and Windows since
+// Startup and memory of a published Runic Artifex Desktop application in serve-only mode (X1; Linux, macOS and Windows since
 // X2): the time from process start until the surface printed RAX_APPLICATION_URL, until its page, bootstrap script
 // and Views client were served, and the resident memory then and at its peak (Linux: VmRSS and VmHWM; macOS: ps's
 // RSS, no peak; Windows: the working set and its peak). On Linux it also reports whether the process had loaded ICU and

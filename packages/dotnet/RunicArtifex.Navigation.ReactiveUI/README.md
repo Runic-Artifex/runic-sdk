@@ -20,7 +20,7 @@ guard for a whole region asked the same way.
 
 Apps that use the System.Reactive distribution of ReactiveUI reference
 [`RunicArtifex.Navigation.ReactiveUI.Reactive`](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive/README.md)
-instead. Runic Views apps reference this package next to
+instead. Runic Artifex Views apps reference this package next to
 `RunicArtifex.Application.Views.ReactiveUI`, which no longer brings it, so an app without
 navigation does not reference it. A project whose references contain both
 navigation adapters, directly or through another package or project, gets build
@@ -38,11 +38,11 @@ a leave guard, a result, and a guarded window close. The later sections are the
 reference. The code comes from two examples:
 
 - [Reactive Notes](https://github.com/Runic-Artifex/sdk/blob/main/examples/notes-reactive-views/README.md)
-  is a Runic Views app (web Views).
+  is a Views app (web Views).
 - [NotesNavigation.ReactiveUI](https://github.com/Runic-Artifex/sdk/blob/main/examples/wpf-navigation/README.md#the-reactiveui-variant)
   is a WPF app.
 
-Neither passes a scheduler. A Runic Views app calls
+Neither passes a scheduler. A Views app calls
 `AddRaxReactiveModelContext()` and `AddRaxNavigation()`. A WPF app calls
 `RxAppBuilder.CreateReactiveUIBuilder().WithWpf().BuildApp()` and
 `AddRaxWpfNavigation()`. Either way, ReactiveUI's main-thread scheduler is
@@ -60,7 +60,7 @@ OpenDocumentCommand = ReactiveCommand.CreateFromTask(OpenDocumentAsync,
 ```
 
 Neither command needs disposing: they observe the shell's own region (see
-[Command lifetime](#command-lifetime)). In a Runic Views app, neither needs a
+[Command lifetime](#command-lifetime)). In a Views app, neither needs a
 `ThrownExceptions` subscription either: the generated Bridge logs an unexpected
 exception.
 
@@ -141,13 +141,13 @@ that ends when the push commits.
 asking their guards. To ask the guards before the user closes the window,
 opt in on the window:
 
-- In a Runic Views app, set `GuardClose = true` on the `RaxWindow<T>`. Its
+- In a Views app, set `GuardClose = true` on the `RaxWindow<T>`. Its
   default `CanCloseAsync` clears the regions that the ViewModel exposes, and
   `RequestCloseAsync()` closes from code the way the close button does. See
   [Guarding a user close](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#guarding-a-user-close).
 - In WPF, set `GuardWindowClose="True"` on the `NavigationHost`.
 
-In a Runic Views app, the Window opts in. A ViewModel that keeps the Window
+In a Views app, the Window opts in. A ViewModel that keeps the Window
 `OpenWindowAsync` returned closes it from a `ReactiveCommand` the way the close
 button does:
 
@@ -163,7 +163,7 @@ CloseEditorCommand = ReactiveCommand.CreateFromTask(async token =>
 });
 ```
 
-The leave guard from step 3 then decides. In a Runic Views app the close is the
+The leave guard from step 3 then decides. In a Views app the close is the
 window's own departure, so the page's mounted web View asks the user, as it does
 for its Close and the shell's Back. A WPF View answers in `WhenActivated`.
 
@@ -173,7 +173,7 @@ The adapter neither sets nor needs a scheduler. Like any `ReactiveCommand`, the
 back command delivers its output and `IsExecuting` on ReactiveUI's
 `RxSchedulers.MainThreadScheduler` unless you pass an `outputScheduler`:
 
-- In a Runic Views app, `AddRaxReactiveModelContext()` from
+- In a Views app, `AddRaxReactiveModelContext()` from
   `RunicArtifex.Application.Views.ReactiveUI` makes that scheduler the model context of the
   turn that executes the command. See its
   [model-context scheduling](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md#model-context-scheduling).
@@ -230,7 +230,7 @@ Main.WhenCurrentChanged()          // TContent?, distinct by instance, on the mo
   while both the region's condition and the latest `canExecute` value are true,
   and not before `canExecute` emits. `NavigationOutcome` is
   the result's `Kind` (`Committed`, `Rejected`, `Superseded` or `Failed`) and,
-  for a rejection, its `Rejection` reason, without .NET content, so a Runic View
+  for a rejection, its `Rejection` reason, without .NET content, so a Runic Artifex View
   can bind the command. For the full `NavigationResult<TContent>`, such as a
   failure's exception, await `BackAsync` in your own command. The command can
   execute while `CanGoBack` is true and `IsTransitioning` is false, including
@@ -242,7 +242,7 @@ Main.WhenCurrentChanged()          // TContent?, distinct by instance, on the mo
   until it is disposed: dispose it only when the region outlives the command's
   owner (see [Command lifetime](#command-lifetime)). A rejected, superseded
   or failed Back is its output, not an exception, so `ThrownExceptions`
-  carries only defects and cancellation. In a Runic Views app the generated
+  carries only defects and cancellation. In a Views app the generated
   Bridge logs them; elsewhere, subscribe to `ThrownExceptions`.
   The Back's task, and so the command's `IsExecuting`, includes the resumed
   entry's arrival hook (`INavigationArrived`), such as a data load.
@@ -299,7 +299,7 @@ Tabs.WhenSelectedIndexChanged()    // int, -1 without regions, on the commit tur
   parameter and outputs the `NavigationOutcome` of `RemoveAsync`: every page of
   the tab is asked as `Retire`, and a veto is the output `Rejected` (`Guard`). A
   region that is not in `Regions` fails the execution with `ArgumentException`.
-  A Runic View closes tabs by key through a
+  A Runic Artifex View closes tabs by key through a
   [region collection](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#region-collections)
   instead.
 
@@ -369,7 +369,7 @@ public sealed class EditViewModel : ReactiveObject, IPage, INavigationDepartureG
   may veto it; the request stays open and ends `Dismissed` only when the Back
   commits.
 
-The commands output the Back's `NavigationOutcome`, which a Runic View can
+The commands output the Back's `NavigationOutcome`, which a Runic Artifex View can
 receive (no `RAXBRIDGE003`). Like `CreateBackCommand`, they take an optional
 `canExecute` and `outputScheduler` (pass it by name) and need no scheduler argument. A failure of
 `produce`, or completing an entry that was not pushed with `PushForResult`,
@@ -430,7 +430,7 @@ turn. `LeaveConfirmation.InDialog` stays for apps that prefer a dialog region.
 
 - **Superseded or cancelled.** The guard's token disposes the `Handle`
   subscription and the departure ends at once, without waiting for the handler.
-  ReactiveUI lets a running .NET handler finish and drops its answer. A Runic web
+  ReactiveUI lets a running .NET handler finish and drops its answer. A Runic Artifex web
   View's handler receives an aborted `signal`.
 - **Fails closed.** With no handler that answers, ReactiveUI's
   `UnhandledInteractionException<TInput, TOutput>` fails the departure:
@@ -472,7 +472,7 @@ handler first, so an active View's handler still answers before it. The same
 fallback answers navigation that .NET code starts outside any View, such as a
 timer or a service, because no web View is asked for it.
 
-A Runic web View answers for the departures its own window starts:
+A Runic Artifex web View answers for the departures its own window starts:
 
 | Departure | Who answers |
 | --- | --- |
@@ -494,7 +494,7 @@ using var handler = editor.ConfirmDiscard.RegisterHandler(context => context.Set
 var outcome = await editor.CloseCommand.Execute(); // NavigationOutcomeKind.Committed
 ```
 
-A Runic web View answers it with the generated client; see
+A Runic Artifex web View answers it with the generated client; see
 [Leave confirmation in a web View](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md#leave-confirmation-in-a-web-view).
 
 A question for a whole region rather than one page, such as unsaved work
@@ -554,7 +554,7 @@ The `IsNavigating` getter reads `_isNavigatingHelper.Value` (or use ReactiveUI's
 `[ObservableAsProperty]` generator convention).
 
 The command resumes on the model context after `await` because it started
-there: the Runic bridge starts commands in a model-context turn, and a WPF
+there: the Runic Artifex bridge starts commands in a model-context turn, and a WPF
 binding starts them on the dispatcher of a `DispatcherModelContext`. A command
 started elsewhere, such as directly from a test, commits its state with
 `context.InvokeAsync`.
@@ -566,18 +566,18 @@ availability is advisory; the engine still validates every request. Forward
 the token for cancellation during guards or preparation. For result requests,
 forward it to `PushForResult` to also dismiss a committed prompt on cancellation.
 
-Deliver model state on the model context (the default in a Runic Views app) and
+Deliver model state on the model context (the default in a Views app) and
 native UI state on the presentation's dispatcher. Dispose a command or
 subscription with the ViewModel only when it observes an object that outlives
 the ViewModel (see [Command lifetime](#command-lifetime)); subscriptions
 specific to a mounted View belong in `WhenActivated`.
-This command/property shape works in WPF and through Runic's web bridge. The
+This command/property shape works in WPF and through Runic Artifex's web bridge. The
 example exposes a completion-only command and handles navigation results inside
 the ViewModel, so the web boundary does not need to encode navigation's content
 and ownership objects. To return an outcome to the View, return
 `result.Outcome`, a `NavigationOutcome`.
 
-Runic has no adapter over ReactiveUI's `RoutingState`: the navigator replaces it.
+Runic Artifex has no adapter over ReactiveUI's `RoutingState`: the navigator replaces it.
 
 ## Logging
 

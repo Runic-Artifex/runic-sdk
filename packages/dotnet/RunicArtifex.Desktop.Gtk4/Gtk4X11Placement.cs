@@ -5,7 +5,7 @@ using RunicArtifex.Desktop.Internal;
 namespace RunicArtifex.Desktop.Gtk4;
 
 // GTK 4 has no API for the position of a top-level window. On X11 the window is an X window that GDK exposes
-// (gdk_x11_surface_get_xid), so Runic reads and sets its position through Xlib, as GTK 3's gtk_window_move and
+// (gdk_x11_surface_get_xid), so Runic Artifex reads and sets its position through Xlib, as GTK 3's gtk_window_move and
 // gtk_window_get_position did. Wayland has no global coordinates; there the compositor keeps placing every window.
 // The GDK X11 exports exist only when GTK was built with its X11 backend, so every entry point is optional.
 [SupportedOSPlatform("linux")]

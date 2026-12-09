@@ -14,7 +14,7 @@ export default defineConfig({
     rax({ component: { entry: "src/component.ts", name: "service-widget" } }),
   ],
   resolve: {
-    // The example takes the Runic packages from the repository's workspace, whose packages have Angular of their own:
+    // The example takes the Runic Artifex packages from the repository's workspace, whose packages have Angular of their own:
     // one copy of each in the bundle.
     dedupe: ["@angular/core", "@angular/common", "@angular/platform-browser", "@runic-artifex/views"],
   },

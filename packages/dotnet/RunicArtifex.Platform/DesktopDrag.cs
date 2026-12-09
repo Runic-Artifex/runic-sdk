@@ -29,7 +29,7 @@ public enum DesktopDragEffects
 /// </para>
 /// <para>
 /// To drag content that has no file yet, write it to a file first and drag the file's path: the desktops render
-/// promised content differently, so Runic drags only existing files.
+/// promised content differently, so Runic Artifex drags only existing files.
 /// </para>
 /// </remarks>
 public sealed record DesktopDragData

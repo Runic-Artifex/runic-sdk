@@ -49,7 +49,7 @@ namespace RunicArtifex.Application.Testing;
 /// after the scope ends. A change that a handler causes is raised after that handler returns, not inside it.
 /// </para>
 /// <para>
-/// It also decides a side panel (<see cref="OpenSidePanelAsync"/>) as a Runic
+/// It also decides a side panel (<see cref="OpenSidePanelAsync"/>) as a Runic Artifex
 /// Desktop window on Windows does: an 860-wide window at <see cref="WindowX"/> 530 on a 1920-wide work area that grows
 /// on the panel's edge and shrinks back when it closes. <see cref="IsMaximized"/>, <see cref="IsSnapped"/>, the
 /// activity, <see cref="IsFullScreen"/> and the room produce the refusals; <see cref="SetSidePanelRefusal"/> chooses
@@ -352,7 +352,7 @@ public sealed class RaxTestWindowPresentation : IRaxWindowPresentation
     // Raised after SetVisibleAsync hid or showed the window: the test host hides and shows its owned Windows with it.
     internal event Action<bool>? VisibilitySet;
 
-    // The test host hides or shows an owned Window with its owner, as Runic Desktop does, without recording a request.
+    // The test host hides or shows an owned Window with its owner, as Runic Artifex Desktop does, without recording a request.
     internal void SetVisibleWithOwner(bool visible) =>
         Apply(hidden: !visible, _minimized, active: visible && Activity.IsActive);
 
@@ -398,7 +398,7 @@ public sealed class RaxTestWindowPresentation : IRaxWindowPresentation
 
     private void Raise(string property) => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(property));
 
-    // sdk#864, P5: the side panel, decided as a Runic Desktop window on Windows decides it (side-panel/DESIGN.md §3.2).
+    // sdk#864, P5: the side panel, decided as a Desktop window on Windows decides it (side-panel/DESIGN.md §3.2).
     private TestSidePanel? _sidePanel;
     private RaxSidePanelRefusal? _sidePanelRefusal;
 
@@ -516,7 +516,7 @@ public sealed class RaxTestWindowPresentation : IRaxWindowPresentation
         lock (_gate) _requests.Add(request);
     }
 
-    // The fake's panel: it changes the window's frame as Runic Desktop does, and raises Closed once.
+    // The fake's panel: it changes the window's frame as Desktop does, and raises Closed once.
     private sealed class TestSidePanel(RaxTestWindowPresentation window, bool left, int width) : IRaxSidePanel
     {
         private readonly object _gate = new();

@@ -1,7 +1,7 @@
 using RunicArtifex.Desktop;
 
-// Runic Desktop on its own serves content and presents it. For calls between the page and .NET, use
-// Runic Windows and Views (RunicArtifex.Application.Views.Desktop), whose Bridge runs over the same surface.
+// Runic Artifex Desktop on its own serves content and presents it. For calls between the page and .NET, use
+// Runic Artifex Windows and Views (RunicArtifex.Application.Views.Desktop), whose Bridge runs over the same surface.
 var content = """
     <!doctype html>
     <html lang="en">

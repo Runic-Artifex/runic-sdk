@@ -10,7 +10,7 @@
 #     --shm-size 1g -v "$PWD:$PWD" -w "$PWD" -e NUGET_PACKAGES="$PWD/.cache/nuget" \
 #     <alpine image from ci.yml> sh eng/ci/native-musl.sh linux-musl-x64
 #
-# Runic Desktop bundles no Linux native library: it loads the distribution's GTK 3
+# Runic Artifex Desktop bundles no Linux native library: it loads the distribution's GTK 3
 # and WebKitGTK 4.1, so the checks use Alpine's packages. WebKit's bubblewrap
 # sandbox stays enabled; the container runs without the default seccomp filter so
 # bwrap can create its namespaces, and the script proves that before any window.

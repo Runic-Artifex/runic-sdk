@@ -60,7 +60,7 @@ test("exposes a real virtual client and bounded diagnostics endpoint", () => {
     });
     return paths;
   };
-  // Without a map /__rax/open still opens what Runic Inspect links to (frontend files, Translations sources).
+  // Without a map /__rax/open still opens what Runic Artifex Inspect links to (frontend files, Translations sources).
   assert.deepEqual(endpoints({ sourceMap: false }), ["/__rax/state", "/__rax/diagnostics", "/__rax/handlers", "/__rax/open"],
     "sourceMap: false serves no map; Runic Inspect still opens frontend files and Translations sources");
   assert.deepEqual(endpoints({ sourceMap: false, inspect: false }), ["/__rax/state", "/__rax/diagnostics"],

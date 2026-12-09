@@ -29,7 +29,7 @@ internal sealed partial record DoctorTargetRid(string Value, string Os, string A
 
     internal const string UsageCode = "RAXTOOL1011";
 
-    /// <summary>The OS family a Runic host build uses: win, linux (including musl) or osx.</summary>
+    /// <summary>The OS family a Runic Artifex host build uses: win, linux (including musl) or osx.</summary>
     internal string Family => Musl ? "linux" : Os;
 
     internal bool IsPortable => PortableOperatingSystems.Contains(Os);
@@ -81,7 +81,7 @@ internal static class DoctorTargetChecks
         await CheckPresentationAsync(checks, project, target, runtime, cancellationToken).ConfigureAwait(false);
     }
 
-    /// <summary>Returns false when the target cannot host a Runic Views Window at all.</summary>
+    /// <summary>Returns false when the target cannot host a Runic Artifex Views Window at all.</summary>
     private static bool CheckRid(List<DoctorCheck> checks, DoctorProjectConfiguration project, DoctorTargetRid target)
     {
         const string id = "target-rid";
@@ -116,7 +116,7 @@ internal static class DoctorTargetChecks
     }
 
     // The support entries of the project's host; a project without a known host may use any host. The WPF host runs
-    // on Runic Desktop's Windows layer, so it has the Desktop host's Windows entries.
+    // on Runic Artifex Desktop's Windows layer, so it has the Desktop host's Windows entries.
     private static IEnumerable<SupportTarget> HostTargets(RaxViewsHost host)
     {
         if (host == RaxViewsHost.Wpf)

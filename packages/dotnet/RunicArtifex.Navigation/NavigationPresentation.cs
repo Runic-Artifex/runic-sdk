@@ -2,7 +2,7 @@ namespace RunicArtifex.Navigation;
 
 /// <summary>
 /// A presentation of a navigator's content, attached with <see cref="RaxNavigator.AttachPresentation"/>.
-/// Presentation integrations, such as the Runic Views runtime, implement it; applications do not.
+/// Presentation integrations, such as the Runic Artifex Views runtime, implement it; applications do not.
 /// </summary>
 public interface INavigationPresentation
 {
@@ -20,7 +20,7 @@ public interface INavigationPresentation
 
     /// <summary>
     /// Releases everything the presentation holds for retiring owned content, like <see cref="Forget"/>, and returns a
-    /// task that completes when work the presentation keeps for the content has ended, such as Runic Views operations
+    /// task that completes when work the presentation keeps for the content has ended, such as Views operations
     /// declared with <c>RaxOperationRetirement.Cancel</c> or <c>Drain</c>. The navigator calls it instead of
     /// <see cref="Forget"/>; the default implementation calls <see cref="Forget"/> and completes at once.
     /// </summary>

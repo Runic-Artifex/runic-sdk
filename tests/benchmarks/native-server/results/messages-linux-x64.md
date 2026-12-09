@@ -1,6 +1,6 @@
 # Messages: Kestrel and the native server (linux-x64)
 
-`tests/benchmarks/RunicArtifex.Desktop.ServerBenchmarks` (BenchmarkDotNet, in-process, Release): one Runic Desktop surface on
+`tests/benchmarks/RunicArtifex.Desktop.ServerBenchmarks` (BenchmarkDotNet, in-process, Release): one Runic Artifex Desktop surface on
 either server and a page-side `ClientWebSocket` that speaks the surface's packet profile, as `rax-desktop-views.js`
 does. The handler replies with a fixed message, so the producer is not measured. Microseconds per request or push.
 

@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { root } from "../../eng/run.mjs";
 
 // docs/environment.md lists every RAX_* name that shipped code reads or writes: the settings, the handshakes between
-// Runic processes, and the names that are not environment variables (line prefixes, compile-time symbols), API-22 and
+// Runic Artifex processes, and the names that are not environment variables (line prefixes, compile-time symbols), API-22 and
 // API-27 of the 0.23 API review. This test scans the tracked sources of packages/ and tools/, which ship, for RAX_*
 // literals and fails for a name the page does not mention, as tests/engineering/msbuild-properties.test.mjs does for
 // docs/msbuild.md. Tests, test fixtures and documentation are not scanned; the repository's own build and test

@@ -135,7 +135,7 @@ internal sealed partial class ToolTests
         Equal(Path.Combine(configuration.SessionDirectory, DevSession.StoppedStampName), session.StoppedStampPath);
         True(File.GetLastWriteTimeUtc(session.StoppedStampPath) >= beforeStop, "dev did not touch the stop stamp.");
 
-        // Without a development server, a Runic Desktop Window serves the watcher's output live, as under dev.
+        // Without a development server, a Runic Artifex Desktop Window serves the watcher's output live, as under dev.
         DevProjectConfiguration watched = CreateConfiguration(workspace, string.Empty) with { ApplicationHosts = ["desktop"] };
         IReadOnlyList<KeyValuePair<string, string>> variables = DevSession.WindowEnvironment(watched, options);
         Equal(Path.GetFullPath(watched.FrontendOutputDirectory), variables.Single(variable => variable.Key == HostProcessController.DevelopmentAssetsVariable).Value);

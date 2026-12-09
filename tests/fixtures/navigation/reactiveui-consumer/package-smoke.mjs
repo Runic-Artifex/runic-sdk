@@ -2,7 +2,7 @@
 // install and run without RunicArtifex.Application.Views (W240-001 §9, §11). For each flavor it checks the
 // package layout, restores the consumer in a temporary copy from the packed feed, asserts that
 // the restored graph holds RunicArtifex.Navigation and the adapter and no RunicArtifex.Application.Views* package,
-// that NuGet imports no Runic build assets, and runs the scenario.
+// that NuGet imports no Runic Artifex build assets, and runs the scenario.
 // Usage: bun tests/fixtures/navigation/reactiveui-consumer/package-smoke.mjs [nuget-feed] [--keep]
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -65,13 +65,13 @@ for (const flavor of flavors) {
 </configuration>`);
     run(["restore", "ReactiveUiConsumer.csproj", ...properties]);
 
-    // 2. Only RunicArtifex.Navigation and the adapter are Runic libraries in the restored graph.
+    // 2. Only RunicArtifex.Navigation and the adapter are Runic Artifex libraries in the restored graph.
     const assets = JSON.parse(readFileSync(join(directory, "obj/project.assets.json"), "utf8"));
     const rax = Object.keys(assets.libraries).filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library)).sort();
     assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`, `${flavor.id}/${version}`].sort(),
       `Unexpected Runic libraries for ${flavor.id}: ${rax.join(", ")}`);
 
-    // 3. NuGet imports no Runic build assets except the adapter's own: its RAXNAV002 flavor check and help link.
+    // 3. NuGet imports no Runic Artifex build assets except the adapter's own: its RAXNAV002 flavor check and help link.
     const own = new RegExp(`/${flavor.id.toLowerCase().replaceAll(".", "\\.")}/[^/]+/buildTransitive/${flavor.id.replaceAll(".", "\\.")}\\.(props|targets)$`);
     const adapterImports = [];
     for (const file of readdirSync(join(directory, "obj")).filter(name => /\.nuget\.g\.(props|targets)$/.test(name))) {

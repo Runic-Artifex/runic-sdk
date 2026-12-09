@@ -1,7 +1,7 @@
 import { createContext, createElement, useContext, type ReactNode } from "react";
 import { defaultInstance, type RaxInstance } from "@runic-artifex/views";
 
-// The Runic instance of a subtree (`createRaxInstance` in @runic-artifex/views). Without a provider it is the page
+// The Runic Artifex instance of a subtree (`createRaxInstance` in @runic-artifex/views). Without a provider it is the page
 // instance, on `globalThis.__raxBridge`, as before instances existed.
 const RaxInstanceContext = createContext<RaxInstance | undefined>(undefined);
 
@@ -12,7 +12,7 @@ export interface RaxInstanceProviderProps {
 }
 
 /**
- * Makes `instance` the Runic instance of its subtree: `useView`, `useField`, `useText`, `useBridgeConnection`,
+ * Makes `instance` the Runic Artifex instance of its subtree: `useView`, `useField`, `useText`, `useBridgeConnection`,
  * `useAppearance` and the other hooks below it connect and read through it instead of the page instance. A guest that
  * renders inside another page, such as an embedded component, wraps its root in it.
  *
@@ -25,7 +25,7 @@ export function RaxInstanceProvider({ instance, children }: RaxInstanceProviderP
   return createElement(RaxInstanceContext.Provider, { value: instance }, children);
 }
 
-/** The Runic instance of the calling component: that of the nearest `RaxInstanceProvider`, or the default instance (`defaultInstance()`): the page instance, or in a component bundle its element's. */
+/** The Runic Artifex instance of the calling component: that of the nearest `RaxInstanceProvider`, or the default instance (`defaultInstance()`): the page instance, or in a component bundle its element's. */
 export function useRaxInstance(): RaxInstance {
   return useContext(RaxInstanceContext) ?? defaultInstance();
 }

@@ -7,7 +7,7 @@ using RunicArtifex.Desktop;
 using RunicArtifex.Platform;
 using TUnit.Core;
 
-// IRaxWindowService on Runic Desktop: a ViewModel opens another Window on the host that runs the application, the
+// IRaxWindowService on Runic Artifex Desktop: a ViewModel opens another Window on the host that runs the application, the
 // new Window binds its own platform services, and closing it natively releases its scope.
 internal sealed class WindowServiceChecks
 {

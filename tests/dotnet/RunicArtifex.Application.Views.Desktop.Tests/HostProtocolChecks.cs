@@ -3,7 +3,7 @@ using RunicArtifex.Application.Views.Desktop.Hosting;
 using RunicArtifex.Platform;
 using TUnit.Core;
 
-// The launch lines, proofs and outcome mapping of the Runic host protocol (specs/desktop/host-protocol.md), which the
+// The launch lines, proofs and outcome mapping of the Runic Artifex host protocol (specs/desktop/host-protocol.md), which the
 // guest, the host and RaxTestHost share. The handshake and window flows are checked by the conformance driver's host/1 run.
 internal sealed class HostProtocolChecks
 {

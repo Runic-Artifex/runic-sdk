@@ -1,4 +1,4 @@
-// Runic Inspect before the first click (#976): which of the analyzed event bindings (handlers.ts, served at
+// Runic Artifex Inspect before the first click (#976): which of the analyzed event bindings (handlers.ts, served at
 // `/__rax/handlers`) belong to an element, found through the framework's development metadata.
 //
 // - React: the element's `_debugStack` (where its JSX was created), mapped to the original file and line; then the

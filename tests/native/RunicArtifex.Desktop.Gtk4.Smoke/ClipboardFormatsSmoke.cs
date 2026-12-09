@@ -28,7 +28,7 @@ internal static class ClipboardFormatsSmoke
             Require(await clipboard.ReadHtmlAsync(html.Length) is PlatformResult<string?>.Success { Value: html }, "HTML");
             Require(await clipboard.ReadHtmlAsync(html.Length - 1) is PlatformResult<string?>.Failed { Code: PlatformFailureCode.TooLarge }, "the HTML bound");
             Require(await clipboard.ReadRtfAsync(rtf.Length) is PlatformResult<string?>.Success { Value: rtf }, "RTF");
-            // GDK reads the image as a texture and Runic saves it as PNG again: the pixels are the same.
+            // GDK reads the image as a texture and Runic Artifex saves it as PNG again: the pixels are the same.
             var image = await clipboard.ReadImageAsync(1 << 20);
             Require(image is PlatformResult<byte[]?>.Success { Value: { } read } && ThumbnailImages.Decode(read, 0, 0) is (2, 1, (0x30, 0x60, 0x90, 0xFF)), $"the image: {image}");
             Require(await clipboard.ReadImageAsync(8) is PlatformResult<byte[]?>.Failed { Code: PlatformFailureCode.TooLarge }, "the image bound");

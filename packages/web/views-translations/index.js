@@ -1,4 +1,4 @@
-// Runic's own page text from the rax-views catalog (English and German): field errors, the sentences of
+// Runic Artifex's own page text from the rax-views catalog (English and German): field errors, the sentences of
 // describeBridgeError and the key names of formatShortcut, and the references of RunicArtifex.Application.Views.Translations'
 // validation texts. The catalog is imported by a relative path, so an application
 // whose Vite build uses raxTranslations({ dependencies: "auto" }) gets it regenerated with its overrides and locales.
@@ -68,7 +68,7 @@ export function raxViewsText(key, locale) {
 }
 
 /**
- * Shows Runic's page text with the rax-views text in the window's language, in `instance` or the current Runic
+ * Shows Runic Artifex's page text with the rax-views text in the window's language, in `instance` or the current Runic Artifex
  * instance (the page's by default): field errors (`FieldState.error`, `resolveText`) through `configureFieldErrorText`,
  * and the sentences of `describeBridgeError` and the key names of `formatShortcut` through `configureRaxText`.
  * Returns a function that removes both. Replaces an earlier configuration of those hooks in that instance; an

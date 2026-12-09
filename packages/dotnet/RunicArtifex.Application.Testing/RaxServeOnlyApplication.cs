@@ -9,9 +9,9 @@ using System.Text;
 namespace RunicArtifex.Application.Testing;
 
 /// <summary>
-/// A built Runic application running in serve-only mode for a browser test: started with
+/// A built Runic Artifex application running in serve-only mode for a browser test: started with
 /// <c>RAX_APPLICATION_SERVE_ONLY=1</c> and without <c>DISPLAY</c> or <c>WAYLAND_DISPLAY</c>, it serves its
-/// Window's page at <see cref="Url"/> instead of opening a window, on Runic Desktop and CS-WebUI alike.
+/// Window's page at <see cref="Url"/> instead of opening a window, on Runic Artifex Desktop and CS-WebUI alike.
 /// </summary>
 /// <remarks>
 /// <code>
@@ -113,7 +113,7 @@ public sealed class RaxServeOnlyApplication : IAsyncDisposable
     /// <param name="cancellationToken">Cancels the wait; the application keeps running.</param>
     /// <returns>The Window's URL.</returns>
     /// <remarks>
-    /// The type comes from the <c>RAX_APPLICATION_WINDOW=</c> line that Runic Desktop and CS-WebUI write from 0.16
+    /// The type comes from the <c>RAX_APPLICATION_WINDOW=</c> line that Desktop and CS-WebUI write from 0.16
     /// on; an application on an earlier host never names its Windows, so wait by position there.
     /// </remarks>
     /// <exception cref="TimeoutException">The application named no such Window in time; it keeps running.</exception>

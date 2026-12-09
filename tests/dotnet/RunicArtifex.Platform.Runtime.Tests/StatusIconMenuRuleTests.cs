@@ -4,7 +4,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Platform.Runtime.Tests;
 
-// The menu entry rules of status icon menus, with the same vectors as the Runic Desktop menu bar
+// The menu entry rules of status icon menus, with the same vectors as the Runic Artifex Desktop menu bar
 // (RunicArtifex.Desktop.Tests, DesktopMenuBarTests): one model for both (D031.2).
 internal sealed class StatusIconMenuRuleTests
 {

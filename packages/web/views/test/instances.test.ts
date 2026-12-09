@@ -1,4 +1,4 @@
-// Runic instances (specs/application/README.md, "Runic instances"): two instances in one document share no state, no
+// Runic Artifex instances (specs/application/README.md, "Runic Artifex instances"): two instances in one document share no state, no
 // connection and no translations, and the page instance keeps the document-global contract of "Shared globals".
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";

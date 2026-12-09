@@ -197,7 +197,7 @@ test("a hello from another RunicArtifex.Application.Views release is reported on
 });
 
 // specs/application "Handshake" and "Rename window" (#1361, P7): a hello reply's `release` decides for a producer of any
-// name; without it, both names of Runic's producer are compared by their version. The text names no .NET host.
+// name; without it, both names of Runic Artifex's producer are compared by their version. The text names no .NET host.
 test("the version diagnostic follows the reply's release, and both names of Runic's producer without one", async () => {
   // The mock with the given identity in its hello replies; `release` only when given.
   const producer = (bridge: MockBridge, name: string, version: string, release?: unknown) => {

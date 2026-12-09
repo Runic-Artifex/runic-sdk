@@ -3,7 +3,7 @@ using System.Net;
 namespace RunicArtifex.Application.Views.CsWebUi;
 
 // One request to the CS-WebUI blob endpoint, as its listener received it: http.sys's HttpListener on Windows
-// (CsWebUiHttpSysListener), Runic's own loopback server elsewhere (LoopbackHttpServer). Its response is the exchange's.
+// (CsWebUiHttpSysListener), Runic Artifex's own loopback server elsewhere (LoopbackHttpServer). Its response is the exchange's.
 internal interface ICsWebUiBlobRequest : IBridgeBlobExchange
 {
     // The request target's path, without the query.

@@ -2,7 +2,7 @@ import { assertInInjectionContext, inject, InjectionToken, type Injector, type P
 import { defaultInstance, type RaxInstance } from "@runic-artifex/views";
 
 /**
- * The Runic instance (`createRaxInstance` in `@runic-artifex/views`) that the `inject*` helpers, `ViewOutlet` and the
+ * The Runic Artifex instance (`createRaxInstance` in `@runic-artifex/views`) that the `inject*` helpers, `ViewOutlet` and the
  * `raxText` pipe connect and read through. Without a provider it is the default instance: the page instance, on
  * `globalThis.__raxBridge`, as before instances existed, or in a component bundle its element's.
  */
@@ -33,7 +33,7 @@ export interface InjectRaxInstanceOptions {
 }
 
 /**
- * The Runic instance of the injection context: the nearest {@link provideRaxInstance}, or the default instance
+ * The Runic Artifex instance of the injection context: the nearest {@link provideRaxInstance}, or the default instance
  * (`defaultInstance()`: the page instance, or in a component bundle its element's).
  */
 export function injectRaxInstance({ injector }: InjectRaxInstanceOptions = {}): RaxInstance {
@@ -42,12 +42,12 @@ export function injectRaxInstance({ injector }: InjectRaxInstanceOptions = {}): 
   return inject(RAX_INSTANCE, { optional: true }) ?? defaultInstance();
 }
 
-/** @internal The Runic instance of `injector`. */
+/** @internal The Runic Artifex instance of `injector`. */
 export function instanceOf(injector: Injector): RaxInstance {
   return injector.get(RAX_INSTANCE, null) ?? defaultInstance();
 }
 
-/** @internal The Runic instance of the injection context, or the default instance outside one. */
+/** @internal The Runic Artifex instance of the injection context, or the default instance outside one. */
 export function contextInstance(): RaxInstance {
   try { return inject(RAX_INSTANCE, { optional: true }) ?? defaultInstance(); }
   catch { return defaultInstance(); }

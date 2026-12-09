@@ -105,14 +105,14 @@ public sealed class DesktopHost : IAsyncDisposable
     /// <c>DesktopOpenOptions.IncludeFiles</c>), as opening it in the Finder does. Note a document after the user opened
     /// it and after Save As. AppKit keeps its own bookmark of the file, which needs access to it: in the App Sandbox,
     /// note the <c>LocalPath</c> of an open document lease (<c>IDocumentFileLease</c>). The sandbox grants no access to
-    /// a document chosen in Runic's Open Recent: keep the lease's bookmark (<c>CreateBookmarkAsync</c>) with the path,
+    /// a document chosen in Runic Artifex's Open Recent: keep the lease's bookmark (<c>CreateBookmarkAsync</c>) with the path,
     /// and when the path arrives as an open request, reopen the document with
     /// <c>IDesktopFileBookmarks.OpenDocumentAsync</c>.
     /// </para>
     /// <para>
     /// Windows: <c>SHAddToRecentDocs</c>, which also fills the application's Jump List. Linux: the freedesktop.org
     /// <c>recently-used.xbel</c> that GTK and KDE read. A failure there is not reported; use
-    /// <see cref="IDesktopRecentDocuments"/> (<c>DesktopPlatformServices.CreateRecentDocuments</c> of Runic Windows) for the result.
+    /// <see cref="IDesktopRecentDocuments"/> (<c>DesktopPlatformServices.CreateRecentDocuments</c> of Runic Artifex Windows) for the result.
     /// </para>
     /// </remarks>
     /// <exception cref="ArgumentException"><paramref name="path"/> is empty, not fully qualified, or contains a NUL character.</exception>
@@ -197,9 +197,9 @@ public sealed class DesktopHost : IAsyncDisposable
     /// <param name="titles">The new titles; <see langword="null"/> returns to the English ones.</param>
     /// <exception cref="ArgumentException">A title is invalid; see <see cref="DesktopStandardMenuTitles"/>.</exception>
     /// <remarks>
-    /// The menus Runic added change on the main thread as soon as it can, which <see cref="DesktopEventLoop"/> runs; a
+    /// The menus Runic Artifex added change on the main thread as soon as it can, which <see cref="DesktopEventLoop"/> runs; a
     /// window that opens later uses the new titles too. An application that builds its own main menu keeps its titles,
-    /// and only the View menu's zoom items, which Runic adds to it, change. Windows and Linux show no standard menus:
+    /// and only the View menu's zoom items, which Runic Artifex adds to it, change. Windows and Linux show no standard menus:
     /// there the call only checks the titles.
     /// </remarks>
     public void SetStandardMenuTitles(DesktopStandardMenuTitles? titles)
@@ -893,7 +893,7 @@ public sealed class DesktopHost : IAsyncDisposable
     }
 
     // D064.15: ShutdownStarting, then the windows that drain do so in parallel while the others close, then, when every
-    // drain returned or ShutdownDrainTimeout passed, ShutdownRequested and the remaining windows close. Runic cancels no
+    // drain returned or ShutdownDrainTimeout passed, ShutdownRequested and the remaining windows close. Runic Artifex cancels no
     // work at the limit; only the visible windows close. Without a drain both tokens are cancelled together, as before.
     private async Task ShutdownAsync()
     {

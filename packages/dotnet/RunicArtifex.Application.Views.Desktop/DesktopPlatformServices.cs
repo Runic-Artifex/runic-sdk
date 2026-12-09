@@ -21,7 +21,7 @@ namespace RunicArtifex.Application.Views.Desktop;
 /// <summary>The native provider that <see cref="DesktopPlatformServices"/> selects for a Desktop window.</summary>
 public enum DesktopPlatformProvider
 {
-    /// <summary>No provider: the window has no native owner, or the process runs no toolkit Runic recognizes.</summary>
+    /// <summary>No provider: the window has no native owner, or the process runs no toolkit Runic Artifex recognizes.</summary>
     None,
     /// <summary>Win32 dialogs, clipboard and shell handoff from <c>RunicArtifex.Platform.Windows</c>.</summary>
     Windows,
@@ -809,7 +809,7 @@ public static partial class DesktopPlatformServices
 
     /// <summary>Creates the application's recent documents, which the desktop lists for reopening.</summary>
     /// <remarks>
-    /// macOS adds them to Open Recent and the Dock menu (<c>NSDocumentController</c>, on the main thread that Runic
+    /// macOS adds them to Open Recent and the Dock menu (<c>NSDocumentController</c>, on the main thread that Runic Artifex
     /// Desktop's event loop serves), Windows to Recent items and the application's Jump List (<c>SHAddToRecentDocs</c>),
     /// and Linux to the freedesktop.org <c>recently-used.xbel</c> that GTK and KDE read, with either toolkit and without
     /// loading GTK. The same as <c>DesktopHost.AddRecentDocumentAsync</c> and <c>ClearRecentDocumentsAsync</c>, with
@@ -1122,7 +1122,7 @@ public static partial class DesktopPlatformServices
     /// </remarks>
     public static IApplicationPlatformServices ForApplication() => DesktopApplicationPlatformServices.Instance;
 
-    // The application's launcher for the running operating system, or null where Runic has none.
+    // The application's launcher for the running operating system, or null where Runic Artifex has none.
     internal static IDesktopFileLauncher? CreateApplicationFileLauncher()
     {
         if (OperatingSystem.IsWindowsVersionAtLeast(8)) return CreateWindowsApplicationFileLauncher();
@@ -1147,7 +1147,7 @@ public static partial class DesktopPlatformServices
     private static IDesktopFileLauncher CreateMacOSApplicationFileLauncher() => MacOSPlatformProvider.CreateApplicationFileLauncher();
 #endif
 
-    // The application's message boxes without a window for the running operating system, or null where Runic has none.
+    // The application's message boxes without a window for the running operating system, or null where Runic Artifex has none.
     internal static IDesktopMessageBoxes? CreateApplicationMessageBoxes()
     {
         if (OperatingSystem.IsWindowsVersionAtLeast(8)) return CreateWindowsApplicationMessageBoxes();
@@ -1220,7 +1220,7 @@ public static partial class DesktopPlatformServices
 
         public IDesktopMessageBoxes MessageBoxes => _boxes.Value;
 
-        // The provider's boxes without a window, also for a window without a native owner; null where Runic has none.
+        // The provider's boxes without a window, also for a window without a native owner; null where Runic Artifex has none.
         internal IDesktopMessageBoxes? UnownedMessageBoxes => _unownedBoxes.Value;
 
         public CapabilitySnapshot GetSnapshot()
@@ -1278,7 +1278,7 @@ public static partial class DesktopPlatformServices
         catch (OwnerClosedException) { return new PlatformResult<PlatformUnit>.Unavailable(PlatformUnavailableReason.OwnerClosed); }
     }
 
-    /// <summary>Asks the desktop to bring an open Runic Window to the front, for example for a second launch.</summary>
+    /// <summary>Asks the desktop to bring an open Runic Artifex Window to the front, for example for a second launch.</summary>
     /// <param name="window">The open Window, on any host.</param>
     /// <param name="context">The activation token or startup ID that lets the desktop grant focus, such as
     /// <see cref="ApplicationLaunch.PlatformContext"/> of a forwarded launch.</param>
@@ -1304,7 +1304,7 @@ public static partial class DesktopPlatformServices
             new PlatformResult<PlatformUnit>.Unavailable(PlatformUnavailableReason.OwnerUnavailable));
     }
 
-    /// <summary>Gets the Desktop window that presents an open Runic Window, without naming its ViewModel type.</summary>
+    /// <summary>Gets the Desktop window that presents an open Runic Artifex Window, without naming its ViewModel type.</summary>
     /// <param name="window">The Window, on any host. It must have opened; it may have closed since.</param>
     /// <returns>
     /// The <see cref="DesktopBridgeWindow{TViewModel}.Window"/> of <see cref="IRaxWindow.Host"/>: the embedded window, or
@@ -1326,7 +1326,7 @@ public static partial class DesktopPlatformServices
 
     private static readonly PlatformResult<PlatformUnit> Presented = new PlatformResult<PlatformUnit>.Success(new PlatformUnit());
 
-    /// <summary>Asks the screen reader to announce a message for an open Runic Window, such as the result of an action.</summary>
+    /// <summary>Asks the screen reader to announce a message for an open Runic Artifex Window, such as the result of an action.</summary>
     /// <param name="window">The open Window, on any host.</param>
     /// <param name="message">The text to speak, in the page's language.</param>
     /// <param name="priority">
@@ -1752,7 +1752,7 @@ public sealed class DesktopWindowPlatformServices : IWindowPlatformServices, IFi
         var snapshot = current.GetSnapshot();
         if (window is null)
         {
-            // A window of another host shows its own context menus, and no menu bar of Runic's; a WPF window drags through
+            // A window of another host shows its own context menus, and no menu bar of Runic Artifex's; a WPF window drags through
             // its own dragger.
             bool hostMenus;
             lock (_gate) hostMenus = _disposal is null && _bound is not null && _contextMenu is not null;
@@ -1974,7 +1974,7 @@ public sealed class DesktopWindowPlatformServices : IWindowPlatformServices, IFi
         Current.SetBadgeAsync(badge, cancellationToken);
     ValueTask<PlatformResult<PlatformUnit>> IWindowPlatformServices.SetProgressAsync(DesktopProgress? progress, CancellationToken cancellationToken) =>
         Current.SetProgressAsync(progress, cancellationToken);
-    // Runic's window services always have a desktop clipboard.
+    // Runic Artifex's window services always have a desktop clipboard.
     private IDesktopClipboard CurrentClipboard => (IDesktopClipboard)Current.Clipboard;
     ValueTask<PlatformResult<PlatformUnit>> IDesktopFileLauncher.LaunchAsync(string path, DesktopFileOperation operation, CancellationToken cancellationToken) =>
         Current.FileLauncher.LaunchAsync(path, operation, cancellationToken);
@@ -1986,7 +1986,7 @@ public sealed class DesktopWindowPlatformServices : IWindowPlatformServices, IFi
 public static class DesktopPlatformServiceCollectionExtensions
 {
     /// <summary>
-    /// Registers every Runic platform service: one <see cref="DesktopWindowPlatformServices"/> per window scope, exposed
+    /// Registers every Runic Artifex platform service: one <see cref="DesktopWindowPlatformServices"/> per window scope, exposed
     /// as <see cref="IWindowPlatformServices"/>, <see cref="IFileDialogs"/>, <see cref="ITextClipboard"/>, <see cref="IDesktopClipboard"/> and
     /// <see cref="IDesktopFileLauncher"/>, <see cref="IDesktopMonitors"/> and <see cref="IDesktopMessageBoxes"/>, and one
     /// <see cref="IApplicationPlatformServices"/> (<see cref="DesktopPlatformServices.ForApplication"/>), <see cref="IDesktopSettings"/>, <see cref="IDesktopNotifications"/>,

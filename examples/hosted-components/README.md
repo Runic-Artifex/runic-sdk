@@ -1,6 +1,6 @@
 # Hosted components
 
-A dashboard shows two small widgets of another Runic application in its own page,
+A dashboard shows two small widgets of another Runic Artifex application in its own page,
 as components rather than frames
 ([trusted component mode](../../docs/hosted-regions.md#component-mode)). Each
 widget is a process of its own with its own ViewModel; its Views render in the
@@ -14,7 +14,7 @@ widget's token. Hosted applications are experimental: both projects suppress
 | --- | --- |
 | [`Widget/Program.cs`](Widget/Program.cs) | The guest: `WidgetTool hosted <service>`. `RaxGuestOptions.AllowComponentEmbedding` allows component mode for the dashboard only; any other host gets a frame. |
 | [`Widget/Frontend/vite.config.ts`](Widget/Frontend/vite.config.ts) | `vite build` with the `component` target of `@runic-artifex/vite-plugin-rax`: the widget's page, and its component in `dist/_rax_component/`. |
-| [`Widget/Frontend/src/component.ts`](Widget/Frontend/src/component.ts) | The component's mount function: it renders the widget into the element's shadow root, in the element's own Runic instance. |
+| [`Widget/Frontend/src/component.ts`](Widget/Frontend/src/component.ts) | The component's mount function: it renders the widget into the element's shadow root, in the element's own Runic Artifex instance. |
 | [`Widget/Frontend/src/widget.ts`](Widget/Frontend/src/widget.ts) | The widget's view, shared by its own page and its component. |
 | [`Widget/Angular/`](Widget/Angular/vite.config.ts) | The same widget in Angular, built by Vite with the Analog plugin ([an Angular widget](#an-angular-widget)). |
 | [`Dashboard/WidgetPolicy.cs`](Dashboard/WidgetPolicy.cs) | The dashboard's policy: `EmbedComponent(region)` when `CanEmbedComponent`, otherwise `Embed(region)`. |
@@ -55,7 +55,7 @@ dotnet run --project examples/hosted-components/Widget -c Release -- Indexer
   origin of the page it is attached to, with CORS, and only while attached. A
   guest without this build refuses a component attach (`embedding-unsupported`),
   and the region shows its fallback.
-- **The mount function** gets the element's container, shadow root and Runic
+- **The mount function** gets the element's container, shadow root and Runic Artifex
   instance. It runs inside that instance, so the generated client connects to
   the widget's Window, never to the dashboard's page. It touches nothing of the
   dashboard's document and returns the cleanup that runs when the page removes
@@ -101,7 +101,7 @@ stays in `Frontend/src/generated`, which both frontends import.
   also names the window.
 - [`src/component.ts`](Widget/Angular/src/component.ts) exports
   `raxComponentMount(Widget)` from `@runic-artifex/angular/experimental`: each
-  element gets an Angular application with the element's Runic instance, and
+  element gets an Angular application with the element's Runic Artifex instance, and
   Angular's component styles become stylesheets of the element's shadow root
   instead of `<style>` elements in the dashboard's `<head>`. The dashboard's
   policy admits no inline styles, and needs none.
@@ -143,7 +143,7 @@ ViewModel, a host document whose `<head>`, `<html>`, title, stylesheets and
 history do not change, and a teardown that leaves no stylesheet, instance or
 global listener behind. CI runs it in the views job.
 
-The example builds the Runic packages from source, and the widget's frontend
+The example builds the Runic Artifex packages from source, and the widget's frontend
 takes Vite and `@runic-artifex/vite-plugin-rax` from the repository's
 workspace. To copy it, replace the `ProjectReference` and `Import` lines with
 package references, as

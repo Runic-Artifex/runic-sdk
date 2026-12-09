@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <Import Project="../../../eng/build/assets.props" />
-  <!-- The startup cost of an embedded Runic Assets archive (S1): measure.mjs packs a synthetic frontend, embeds it as
+  <!-- The startup cost of an embedded Runic Artifex Assets archive (S1): measure.mjs packs a synthetic frontend, embeds it as
        RunicArtifex.Assets.StaticFiles through RaxAssetsBenchmarkArchive and runs the published program. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>

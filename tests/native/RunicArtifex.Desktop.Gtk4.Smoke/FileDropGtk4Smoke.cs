@@ -64,7 +64,7 @@ internal static partial class FileDropGtk4Smoke
                 await window.InvokeNativeAsync(_ => source?.Destroy());
             }
             await window.CloseAsync();
-            // GTK 4 places only Runic's windows (on X11): the page from x 200 to 600 and the panel left of it, from 80, on
+            // GTK 4 places only Runic Artifex's windows (on X11): the page from x 200 to 600 and the panel left of it, from 80, on
             // Xvfb's 640-pixel screen; the drag source at the origin.
             await SidePanelDropSmoke.RunAsync(host, [file, folder], new SidePanelDropSmoke.Toolkit
             {
@@ -93,7 +93,7 @@ internal static partial class FileDropGtk4Smoke
                     return true;
                 },
             });
-            // GTK 4 places only Runic's windows (on X11): the page window to the right of the test windows, which
+            // GTK 4 places only Runic Artifex's windows (on X11): the page window to the right of the test windows, which
             // open at the origin.
             List<Gtk.Window> windows = [];
             Console.WriteLine($"GTK4 smoke: GTK {Gtk.Functions.GetMajorVersion()}.{Gtk.Functions.GetMinorVersion()}.{Gtk.Functions.GetMicroVersion()}.");

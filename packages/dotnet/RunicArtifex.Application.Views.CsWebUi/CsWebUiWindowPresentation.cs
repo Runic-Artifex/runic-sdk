@@ -4,7 +4,7 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Application.Views.CsWebUi;
 
-// IRaxWindowPresentation of a Runic Window on CS-WebUI, as far as WebUI can: it brings its window to the front
+// IRaxWindowPresentation of a Runic Artifex Window on CS-WebUI, as far as WebUI can: it brings its window to the front
 // (WebUiWindow.Focus) and minimizes a WebView window. A browser window reports no focus, minimize or visibility changes
 // to WebUI and cannot be hidden, so the Window reports no activity and counts as active and visible.
 // sdk#1149: a WebView window on Windows and Linux also reports and takes its placement (WebUiWindow.TryGetPlacement and

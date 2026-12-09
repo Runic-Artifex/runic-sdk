@@ -1,6 +1,6 @@
 // A stand-in for a guest's surface in component mode (host-protocol.md, region-component/1), for the component tests:
 // it admits a WebSocket upgrade only with `rax-desktop.<token>` as its subprotocol and, when `origin` is given, with
-// that Origin, as Runic Desktop's guest does, and speaks the guest's page wire (webui.js). Views requests are answered
+// that Origin, as Runic Artifex Desktop's guest does, and speaks the guest's page wire (webui.js). Views requests are answered
 // by `answer`; `push` sends a Views push to every admitted socket.
 // The part of Bun's server that these tests use; the package's type check has no Bun types.
 interface GuestSocket { sendBinary(data: Uint8Array): void; close(): void }

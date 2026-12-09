@@ -16,7 +16,7 @@ dashboard.subscribe(render);
 render();
 
 // An engine check: scoped custom element registries (new CustomElementRegistry()) would let components keep plain tag
-// names. Runic's component builds prefix their tags in every engine regardless, so this only reports what the engine has.
+// names. Runic Artifex's component builds prefix their tags in every engine regardless, so this only reports what the engine has.
 const scopedRegistries = (() => {
   try {
     const Registry = (globalThis as { CustomElementRegistry?: new () => unknown }).CustomElementRegistry;

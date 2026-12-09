@@ -415,7 +415,7 @@ internal sealed class BridgeBlobs : IDisposable
         }
         var outcome = await StoreCoreAsync(exchange.RequestBody, declared, fileName, exchange.GetRequestHeader("Content-Type"),
             connection, exchange.RequestAborted).ConfigureAwait(false);
-        // A host that cancels its requests when the window closes (Runic Desktop's surface) stops the body's read then:
+        // A host that cancels its requests when the window closes (Runic Artifex Desktop's surface) stops the body's read then:
         // the window closed while the body was read, which is 410, not a cancelled upload.
         if (outcome.Upload is null && outcome.Reason == "cancelled" && exchange.WindowClosed)
             outcome = StoreOutcome.Rejected(410, "released", "The window closed.");
@@ -619,7 +619,7 @@ internal sealed class BridgeBlobs : IDisposable
     internal async Task ServeBlobAsync(string token, IBridgeBlobExchange exchange)
     {
         exchange.SetResponseHeader("X-Content-Type-Options", "nosniff");
-        // Appended: a host's own policy, such as Runic Desktop's frame-ancestors, stays in force beside it.
+        // Appended: a host's own policy, such as Desktop's frame-ancestors, stays in force beside it.
         exchange.AppendResponseHeader("Content-Security-Policy", ContentSecurityPolicy);
         exchange.SetResponseHeader("Cross-Origin-Resource-Policy", "same-site");
         exchange.SetResponseHeader("Referrer-Policy", "no-referrer");
@@ -922,7 +922,7 @@ internal interface IBridgeBlobExchange
     void AppendResponseHeader(string name, string value);
     Stream ResponseBody { get; }
     CancellationToken RequestAborted { get; }
-    // Whether the host cancelled the request because the window closed, as Runic Desktop's surface does.
+    // Whether the host cancelled the request because the window closed, as Desktop's surface does.
     bool WindowClosed => false;
     // Ends the connection after the answer without reading the rest of the request body; a host whose server already
     // does so keeps this default.

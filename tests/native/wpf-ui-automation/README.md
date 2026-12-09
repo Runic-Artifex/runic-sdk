@@ -1,7 +1,7 @@
 # WPF UI Automation check
 
 `wpf-ui-automation.ps1` checks what a screen reader gets from a WPF window with an
-embedded Runic web View. Narrator reads the UI Automation tree and follows its
+embedded Runic Artifex web View. Narrator reads the UI Automation tree and follows its
 focus events, so the script checks those. It drives the
 [hybrid editor example](../../../examples/wpf-hybrid-editor/README.md) with UI
 Automation and real key presses (`SendInput`):

@@ -17,7 +17,7 @@ public interface IWindowPlatformServices : IPlatformCapabilities
     IFileDialogs FileDialogs { get; }
     /// <summary>The window's clipboard, used through the window's native thread.</summary>
     /// <remarks>
-    /// The clipboard of Runic's hosts is also an <see cref="IDesktopClipboard"/>, with HTML, RTF, images, files and a
+    /// The clipboard of Runic Artifex's hosts is also an <see cref="IDesktopClipboard"/>, with HTML, RTF, images, files and a
     /// watch: <c>services.Clipboard as IDesktopClipboard</c>.
     /// </remarks>
     ITextClipboard Clipboard { get; }
@@ -155,7 +155,7 @@ public interface IWindowPlatformServices : IPlatformCapabilities
     /// <see cref="PlatformUnavailableReason.BackendUnavailable"/> when the desktop has no badges.
     /// </returns>
     /// <remarks>
-    /// Windows shows the badge on this window's taskbar button, drawn by Runic as an overlay icon with
+    /// Windows shows the badge on this window's taskbar button, drawn by Runic Artifex as an overlay icon with
     /// <see cref="DesktopBadge.Description"/> as its accessible text. macOS and Linux have one badge for the application:
     /// the most recent call of any window wins, and a window's badge goes when the window closes. On Linux the badge
     /// needs the application's ID, as for notifications. An implementation that does not override this member checks

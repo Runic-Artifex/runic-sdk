@@ -1,6 +1,6 @@
 # Hosted regions
 
-From 0.18.0 a Runic host can show a guest application's Window in a **region** of one of its own pages instead of in
+From 0.18.0 a Runic Artifex host can show a guest application's Window in a **region** of one of its own pages instead of in
 a native window of its own: an installer that shows a separate check tool as one step of its wizard, or a dashboard
 that shows small widgets of other processes. This guide covers both ways a region shows a guest:
 
@@ -27,14 +27,14 @@ first: starting guests, policies and window mode work as there. The reference is
 
 ### The guest
 
-A Runic guest of 0.18 or later implements `region/1`; it needs no code of its own to be shown in a region. Its Window's
+A Runic Artifex guest of 0.18 or later implements `region/1`; it needs no code of its own to be shown in a region. Its Window's
 `OpenWindowAsync` completes as soon as the host decided, and its page loads when the host attaches the Window to a
 region. What the guest should know:
 
 - **Its page is its built content.** A frame shows only content that the guest's surface serves itself: a guest whose
   Window shows a development server's address (`dotnet rax dev`) cannot be attached (event 2026). Develop the guest
   on its own, or in window mode, and attach its build.
-- **No `frame-ancestors` of its own.** Runic sends the frame's `frame-ancestors`, which names exactly the host page's
+- **No `frame-ancestors` of its own.** Runic Artifex sends the frame's `frame-ancestors`, which names exactly the host page's
   origin. A guest whose own Content-Security-Policy says `frame-ancestors 'none'` blocks its own region.
 - **Storage is session-scoped.** A region's `localStorage` and IndexedDB live in the host's web view profile or the
   user's browser, partitioned under the host page's site; window mode's data store per session does not apply.
@@ -180,7 +180,7 @@ React, Vue, Svelte and Angular wrap it as `RaxHostedRegion` in their `./experime
 ### Engines
 
 The engine lays the frame out: size, scrolling, zoom and DPI follow without reports, and screen readers reach the
-guest's page as part of the host's window. What Runic routes per engine:
+guest's page as part of the host's window. What Runic Artifex routes per engine:
 
 | | WebView2 | WKWebView | WebKitGTK 4.1 (GTK 3) | WebKitGTK 6 (`RunicArtifex.Desktop.Gtk4`) |
 | --- | --- | --- | --- | --- |
@@ -211,7 +211,7 @@ The native smoke records each engine (`RunicArtifex.Application.HostedWindows.Sm
 
 Chromium follows only while nothing emulates a colour scheme: Playwright's `colorScheme` emulation, for example,
 overrides every frame. On a dark desktop, WebKitGTK 4.1 follows a frame set to `light` or `only light` in the same
-way. `only dark` changes nothing on any recorded engine, so Runic keeps the plain keyword. Because WKWebView and
+way. `only dark` changes nothing on any recorded engine, so Runic Artifex keeps the plain keyword. Because WKWebView and
 WebKitGTK before 2.54 don't follow, a guest's `prefers-color-scheme` in a region is best effort: style the guest's page
 from its appearance. On every engine above, the appearance with the override reached the guest's page before its first
 content, and even before its first animation frame.
@@ -236,7 +236,7 @@ An installer that runs as administrator can host a check tool that needs adminis
 ([elevated guests](../packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#hosting-another-application)). In a
 region, the elevated guest admits connections to every listener, its frame's included, only from processes that run
 elevated, such as the elevated host's WebView2: an installed browser or another unelevated process is refused (event
-2029). On macOS, where Runic cannot look up a connection's process, an elevated guest refuses regions and components:
+2029). On macOS, where Runic Artifex cannot look up a connection's process, an elevated guest refuses regions and components:
 `Embed` leaves the window detached (event 2026, `refused`), so show fallback content that says so, as the
 [hosted region example](../examples/hosted-region/README.md#elevated) does.
 
@@ -273,7 +273,7 @@ export default defineConfig({
 ```
 
 ```ts
-// src/component.ts: the mount function. It runs inside the element's own Runic instance.
+// src/component.ts: the mount function. It runs inside the element's own Runic Artifex instance.
 import type { RaxComponentMount } from "@runic-artifex/views/experimental";
 
 const mount: RaxComponentMount = ({ container }) => {
@@ -354,7 +354,7 @@ await region.SetAppearanceAsync(AppearanceOf(design), cancellationToken);
 
 **The guest's page** receives the merged appearance as its own, before its first content: `appearance()` and
 `onAppearance` report the colour scheme, contrast and reduced motion that the host set over the engine's media queries.
-Runic sets no attribute or colour scheme on the guest page's root, so the page maps the appearance there itself, once at
+Runic Artifex sets no attribute or colour scheme on the guest page's root, so the page maps the appearance there itself, once at
 the start and on each change, and styles from that:
 
 ```ts
@@ -448,7 +448,7 @@ The host logs these events (`RunicArtifex.Application.Views.Desktop`; the
 | `cross-site-unavailable` | The guest cannot listen on the other loopback family (IPv6 disabled), and the host does not allow the same site (browser hosts, and components of browser hosts). | Enable IPv6 loopback, or use an embedded host. |
 | `embedding-unsupported` | A component attach for a guest without a component build. | Build the guest with the `component` target, or decide `Embed`. |
 | `invalid-request` | The embedder is not an `http` origin on `127.0.0.1`, `[::1]` or `localhost` with a port, or the size is out of range. | Serve the host page from a loopback origin. |
-| `invalid-reply` | The guest's reply was out of form. | Use matching Runic versions on both sides. |
+| `invalid-reply` | The guest's reply was out of form. | Use matching Runic Artifex versions on both sides. |
 | `failed` | Another failure, such as a guest Window that shows a development server's address. | Attach the guest's built content. |
 
 Other symptoms:
@@ -462,7 +462,7 @@ Other symptoms:
 | A component region is `unsupported`. | The page's policy does not admit `http://127.0.0.1:*` in `script-src` or `ws://127.0.0.1:*` in `connect-src`; the console names the blocked module. | Add both. |
 | Drops onto the frame do nothing. | A `RunicArtifex.Desktop.Gtk4` host, or a policy that refuses `FileDrop`. | GTK 3, WebView2 or WKWebView; check `ServiceAsync`. |
 | The camera does not start in the frame. | WebKitGTK, or `RegionOptions.Permissions` without `MediaCapture`. | Grant it; on Linux show the guest in a window. |
-| `native-server-unavailable`, "its library 'rax_server' could not be loaded", or "implements ABI 5, but RunicArtifex.Desktop needs ABI 6". | `RunicArtifex.Desktop.NativeServer` of an older version than `RunicArtifex.Desktop`. | Use the same version of every Runic package. |
+| `native-server-unavailable`, "its library 'rax_server' could not be loaded", or "implements ABI 5, but RunicArtifex.Desktop needs ABI 6". | `RunicArtifex.Desktop.NativeServer` of an older version than `RunicArtifex.Desktop`. | Use the same version of every Runic Artifex package. |
 
 To see what the host's web view does with region frames on Windows, set `RAX_DESKTOP_REGION_TRACE=1` before starting
 the host: WebView2 then writes each frame it creates, navigates (launch codes and fragments redacted) and destroys, each

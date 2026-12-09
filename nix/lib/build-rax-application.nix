@@ -1,4 +1,4 @@
-# buildRunicArtifexApplication: a Runic application built with nixpkgs' buildDotnetModule, without network access in
+# buildRunicArtifexApplication: a Runic Artifex application built with nixpkgs' buildDotnetModule, without network access in
 # the sandbox. See nix/README.md for the arguments and an example flake.
 {
   lib,
@@ -37,7 +37,7 @@
   # build instead of being resolved again. The lock files must then have a section for the runtime identifier
   # (<RuntimeIdentifiers>linux-x64</RuntimeIdentifiers>), which is checked at evaluation.
   nugetLockedMode ? nugetLockFiles != [ ],
-  # The frontend that the Runic MSBuild targets build:
+  # The frontend that the Runic Artifex MSBuild targets build:
   #   directory       relative to src; default: Frontend beside the project
   #   packageManager  npm, pnpm or bun: the dependencies are installed with it, and the build runs with it
   #   hash            the fixed-output hash of the dependencies; optional for npm, which can fetch each package

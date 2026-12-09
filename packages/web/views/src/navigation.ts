@@ -167,7 +167,7 @@ let historyBack: (() => boolean) | undefined;
 
 /**
  * Maps the mouse's Back button (button 3), Alt+Left, Cmd+[ on macOS and the keyboard's Browser Back key to the window's
- * Back, so they go back in its innermost presented region on Runic Desktop and CS-WebUI alike. While
+ * Back, so they go back in its innermost presented region on Runic Artifex Desktop and CS-WebUI alike. While
  * {@link installNavigationPath} is active they go back in the page's history instead, whose `popstate` then opens the
  * previous path, so a Back never runs twice; at the first history entry they fall back to {@link navigateBack}.
  * The page's own handlers win: an event whose default was prevented is left alone, and Alt+Left and Cmd+[ are left to

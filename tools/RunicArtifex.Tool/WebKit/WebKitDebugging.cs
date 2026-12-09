@@ -9,7 +9,7 @@ namespace RunicArtifex.Application.Tool.WebKit;
 
 /// <summary>
 /// What <c>dotnet rax dev</c> opens for debugging the Window's pages on Linux (D066.38, D066.39): by default WebKit's
-/// remote inspector server (<c>WEBKIT_INSPECTOR_SERVER</c>) on a loopback port, and Runic's CDP adapter on 9222 for
+/// remote inspector server (<c>WEBKIT_INSPECTOR_SERVER</c>) on a loopback port, and Runic Artifex's CDP adapter on 9222 for
 /// JavaScript debuggers; with <c>--webkit-inspector</c>, WebKit's own inspector over HTTP instead, where WebKitGTK refuses
 /// other origins (bug 330602). WebKit never serves both: with <c>WEBKIT_INSPECTOR_HTTP_SERVER</c> it ignores
 /// <c>WEBKIT_INSPECTOR_SERVER</c> and its HTTP server takes the inspector server's only client slot

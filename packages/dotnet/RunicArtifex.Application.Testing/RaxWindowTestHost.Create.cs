@@ -69,7 +69,7 @@ public static class RaxWindowTestHost
     /// using var host = RaxWindowTestHost.Create(services, shell);
     /// </code>
     /// The MVVM adapters receive the logger factory before this call returns, but after the test built the ViewModel,
-    /// so a ReactiveUI command it created earlier does not report a scheduler that is not Runic's.
+    /// so a ReactiveUI command it created earlier does not report a scheduler that is not Runic Artifex's.
     /// </remarks>
     /// <param name="services">The services with the application's generated <c>AddRaxViews()</c> registrations.</param>
     /// <param name="viewModel">The root ViewModel; the caller keeps ownership.</param>

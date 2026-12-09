@@ -58,7 +58,7 @@ public sealed class RaxInteractionInvocation
     /// The key the window's transport authenticated for the request, never a value in its JSON. A Window's
     /// <see cref="IRaxConnections.Caller"/> reads it.
     /// The window gives each connection a key that is unique for its lifetime: the transport's key with a <c>#n</c> suffix
-    /// from a counter that never repeats, or the transport's key itself for a transport whose keys never repeat (Runic
+    /// from a counter that never repeats, or the transport's key itself for a transport whose keys never repeat (Runic Artifex
     /// Desktop). A command that runs on after its connection closed therefore never reaches the connection that reused
     /// its transport key.
     /// </remarks>

@@ -5,7 +5,7 @@
 > `tests/dotnet/RunicArtifex.Application.Testing.Tests` still translates those fixtures to protocol-4 pushes.
 
 This is the contract for incremental collection updates in the
-[Runic Application Views wire protocol](https://github.com/Runic-Artifex/runic-sdk/blob/v0.12.1/specs/application/README.md), version 1. The producer is
+[Runic Artifex Application Views wire protocol](https://github.com/Runic-Artifex/runic-sdk/blob/v0.12.1/specs/application/README.md), version 1. The producer is
 the generated `ViewModelBridge` in `RunicArtifex.Application.Views`. The consumer is the
 shared browser runtime in `@runic-artifex/views`, used by generated clients.
 Both are tested against the [conformance fixtures](fixtures/collection-deltas).

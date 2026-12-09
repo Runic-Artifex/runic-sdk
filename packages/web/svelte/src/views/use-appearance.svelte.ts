@@ -8,7 +8,7 @@ export interface AppearanceHandle {
 
 /**
  * Follows the page's appearance (`appearance` from `@runic-artifex/views`) while its owner lives: the colour scheme,
- * contrast and reduced motion of the page's engine combined with the desktop's values that a Runic host pushes
+ * contrast and reduced motion of the page's engine combined with the desktop's values that a Runic Artifex host pushes
  * (`appearance/1`), which also carry the text scale, the accent colour and the forced-colours palette.
  *
  * ```svelte

@@ -60,7 +60,7 @@ internal sealed class FileDialogOptionsTests
             "directory request folder");
         Check(new PortalFilePicker(new Owner(), transport).SupportsMultipleSelection, "the portal picker declares multiple selection");
 
-        // #713: the application's title replaces Runic's default title argument of every kind of dialog.
+        // #713: the application's title replaces Runic Artifex's default title argument of every kind of dialog.
         transport = new FakeTransport(new(1, []));
         await new PortalFilePicker(new Owner(), transport).SelectAsync(new NativeFileDialogRequest(false, null) { Title = "Import backup" }, default);
         Check(transport.Chooser is { Title: "Import backup" } && PortalChooserOptions.DialogTitle("OpenFile", transport.Chooser) == "Import backup",

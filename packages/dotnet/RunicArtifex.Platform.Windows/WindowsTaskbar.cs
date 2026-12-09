@@ -11,7 +11,7 @@ using Windows.Win32.UI.WindowsAndMessaging;
 namespace RunicArtifex.Platform.Windows;
 
 // Badge and progress on a window's taskbar button through ITaskbarList3, on the window's thread: the badge as an overlay
-// icon Runic draws (WindowsBadgeGlyph) at the window's DPI, with the badge's description as its accessible text. Each
+// icon Runic Artifex draws (WindowsBadgeGlyph) at the window's DPI, with the badge's description as its accessible text. Each
 // window's state is kept, so the host can apply it again when Explorer sends TaskbarButtonCreated, as it does when the
 // button appears and after Explorer restarts.
 [SupportedOSPlatform("windows8.0")]

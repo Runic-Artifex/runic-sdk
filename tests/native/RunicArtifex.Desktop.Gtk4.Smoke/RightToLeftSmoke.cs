@@ -8,7 +8,7 @@ using RunicArtifex.Desktop.Gtk4;
 // `LC_ALL=ar_EG.UTF-8 LANGUAGE=ar dbus-run-session -- xvfb-run -a`. Checks what the right-to-left guide tells an
 // application to rely on with GTK 4 and WebKitGTK 6:
 // - the page reads the process locale in navigator.language, so it can choose its own lang and dir;
-// - WebKitGTK has Intl.Locale.prototype.maximize, which Runic Translations' localeDirection uses;
+// - WebKitGTK has Intl.Locale.prototype.maximize, which Runic Artifex Translations' localeDirection uses;
 // - a page with dir="rtl" lays out right to left;
 // - GTK's own direction, which mirrors the window's header bar and GTK dialogs, is right to left for the Arabic
 //   locale. GTK 4 derives it from the language's script, so it needs no translation: on the Ubuntu runner, whose

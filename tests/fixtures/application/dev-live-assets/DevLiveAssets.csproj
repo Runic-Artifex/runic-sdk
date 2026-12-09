@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- `dotnet rax dev` without a Vite or Angular development server: a frontend watcher (the `dev` script) writes
-       Frontend/dist, and the Runic Desktop host serves it live and reloads the window (dev-smoke.mjs). -->
+       Frontend/dist, and the Runic Artifex Desktop host serves it live and reloads the window (dev-smoke.mjs). -->
   <PropertyGroup>
     <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
     <OutputType>Exe</OutputType>

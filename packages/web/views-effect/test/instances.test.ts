@@ -1,4 +1,4 @@
-// Runic instances: Effects provided with CurrentRaxInstance connect and read through that instance, so two guests in one
+// Runic Artifex instances: Effects provided with CurrentRaxInstance connect and read through that instance, so two guests in one
 // document share no state, connection state or translated text.
 import { configureTranslatedText, createRaxInstance, pageInstance, type RaxInstance, type TextReference, type ViewClient } from "@runic-artifex/views";
 import { connectView } from "@runic-artifex/views/generated";

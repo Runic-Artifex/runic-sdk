@@ -5,7 +5,7 @@ using RunicArtifex.Platform;
 namespace CounterTool.Tests;
 
 // The counter in hosted mode, without a shell: RaxTestHost starts the built counter with its `hosted` parameter, plays
-// the host of the Runic host protocol and answers its menus, message boxes and links. No browser loads the page: the
+// the host of the Runic Artifex host protocol and answers its menus, message boxes and links. No browser loads the page: the
 // counter does not wait for it (Program.cs), and the menu bar's items run the Window's commands without it.
 public sealed class HostedCounterTests
 {

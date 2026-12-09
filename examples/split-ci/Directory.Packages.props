@@ -1,7 +1,7 @@
 <Project>
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
-    <!-- The Runic release. .config/dotnet-tools.json (RunicArtifex.Tool) and src/Acme.App/Frontend/package.json
+    <!-- The Runic Artifex release. .config/dotnet-tools.json (RunicArtifex.Tool) and src/Acme.App/Frontend/package.json
          (@runic-artifex/views) name the same version; update the three together. -->
     <RaxVersion>0.24.0</RaxVersion>
   </PropertyGroup>

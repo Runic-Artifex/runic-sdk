@@ -1,9 +1,9 @@
-// How the Runic DevTools extension reads the inspected page: through `chrome.devtools.inspectedWindow.eval` of Runic
+// How the Runic DevTools extension reads the inspected page: through `chrome.devtools.inspectedWindow.eval` of Runic Artifex
 // Inspect's development API, `globalThis[Symbol.for("rax.vite.inspect")]`, which vite-plugin-rax's development
 // client installs under `vite dev` (a production build has none). Its methods return promises and `eval` returns only
 // plain values, so a call starts in the page and keeps its JSON result on a registered symbol until the extension
 // takes it. The API is read-only apart from `open`, which asks the development server to open a source location in the
-// editor, as Runic Inspect's own links do. No Chrome API here, so the expressions are testable outside DevTools.
+// editor, as Runic Artifex Inspect's own links do. No Chrome API here, so the expressions are testable outside DevTools.
 
 const inspect = 'globalThis[Symbol.for("rax.vite.inspect")]';
 const results = 'Symbol.for("rax.devtools.results")';
@@ -12,9 +12,9 @@ const results = 'Symbol.for("rax.devtools.results")';
 export const defaultTimeout = 15_000;
 
 /**
- * The expression that starts `method(...args)` on Runic Inspect's API and keeps its result under `id`. `args` are
+ * The expression that starts `method(...args)` on Inspect's API and keeps its result under `id`. `args` are
  * JavaScript expressions evaluated in the page, such as `$0` (the Elements panel's selection) or a JSON literal. It
- * evaluates to `"started"`, `"missing"` (no Runic development client on the page) or `"unsupported"` (an older
+ * evaluates to `"started"`, `"missing"` (no Runic Artifex development client on the page) or `"unsupported"` (an older
  * vite-plugin-rax whose API lacks the method).
  */
 export function startExpression(id, method, args = []) {
@@ -44,7 +44,7 @@ export function takeExpression(id) {
 })()`;
 }
 
-/** The expression that tells whether the page has Runic Inspect and which of its methods. */
+/** The expression that tells whether the page has Inspect and which of its methods. */
 export const probeExpression = `(() => {
   const api = ${inspect};
   if (typeof api !== "object" || api === null) return { available: false };

@@ -14,7 +14,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// A guest application that this application hosts (the Runic host protocol, <c>rax-host/1</c>): its process, its host
+/// A guest application that this application hosts (the Runic Artifex host protocol, <c>rax-host/1</c>): its process, its host
 /// channel and the native windows that show its Windows.
 /// </summary>
 /// <remarks>
@@ -883,7 +883,7 @@ public sealed partial class RaxHostedApplication : IAsyncDisposable
         }
     }
 
-    // set-placement's members (HostProtocol.Placement) as Runic Desktop's placement.
+    // set-placement's members (HostProtocol.Placement) as Runic Artifex Desktop's placement.
     private static DesktopWindowPlacement? PlacementOf(JsonObject message) => HostProtocol.Placement(message) is { } placement
         ? new DesktopWindowPlacement
         {

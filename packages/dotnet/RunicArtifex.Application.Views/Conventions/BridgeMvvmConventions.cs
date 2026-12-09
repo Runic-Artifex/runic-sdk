@@ -7,14 +7,14 @@ namespace RunicArtifex.Application.Views;
 // with an input and a result, a command with only an input, an asynchronous
 // command, an interaction, and the attributed method a library generates a
 // command from. ICommand, INotifyPropertyChanged, INotifyDataErrorInfo and the
-// Runic attributes need no convention.
+// Runic Artifex attributes need no convention.
 //
 // Each supported library contributes one descriptor in its own file. They are
 // metadata names, not references: this package depends on neither library.
 // They stay in this package, rather than being registered by an adapter at run
 // time, because the contract fingerprint must be identical in the generator
 // and in a running application whichever adapter assemblies have loaded, and
-// because CommunityToolkit needs no Runic adapter package at all (D017).
+// because CommunityToolkit needs no Runic Artifex adapter package at all (D017).
 internal sealed record BridgeMvvmConvention(
     string Library,
     // Exact full names of base classes that end a DTO's public hierarchy.
@@ -38,7 +38,7 @@ internal sealed record BridgeMvvmConvention(
 internal static class BridgeMvvmConventions
 {
     // ReactiveUI is the primary MVVM path and CommunityToolkit is supported
-    // (D018.9); the Runic View members work with either. Their names do not
+    // (D018.9); the Runic Artifex View members work with either. Their names do not
     // overlap, so the order is not significant.
     internal static readonly BridgeMvvmConvention[] All =
         [ReactiveUIConventions.Descriptor, CommunityToolkitConventions.Descriptor, RaxViewConventions.Descriptor];

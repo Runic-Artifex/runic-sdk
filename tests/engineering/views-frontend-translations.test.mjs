@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { root } from "../../eng/run.mjs";
 
-// RaxApplicationFrontendTranslations mirrors Runic Translations' ESM into the frontend for a page that imports it
+// RaxApplicationFrontendTranslations mirrors Runic Artifex Translations' ESM into the frontend for a page that imports it
 // without the Vite plugin (the rax-app template's --translations option, the multi-window example). These tests run
 // the real RunicArtifex.Translations.Build targets and RunicArtifex.Translations.Tool tool of the repository's pins.
 const viewsTargets = resolve(root, "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets");
@@ -24,7 +24,7 @@ before(() => {
   directory = mkdtempSync(join(tmpdir(), "rax-views-translations-"));
   mkdirSync(join(directory, ".config"));
   cpSync(resolve(root, ".config/dotnet-tools.json"), join(directory, ".config/dotnet-tools.json"));
-  // During a train, Runic Translations' release comes from the train feed (eng/ci/train-feed.mjs).
+  // During a train, Translations' release comes from the train feed (eng/ci/train-feed.mjs).
   const feed = process.env.RAX_TRAIN_FEED ? ["--add-source", process.env.RAX_TRAIN_FEED] : [];
   const restoredTool = run("dotnet", ["tool", "restore", ...feed], directory);
   assert.equal(restoredTool.status, 0, restoredTool.output);

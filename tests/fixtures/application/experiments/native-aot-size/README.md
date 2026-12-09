@@ -3,18 +3,18 @@
 This experiment compares two matched minimal desktop applications:
 
 - `CsWebUiBaseline` uses cs-webui and its native WebUI library.
-- `RaxDesktopBaseline` uses Runic Desktop and its ASP.NET Core/Kestrel host.
+- `RaxDesktopBaseline` uses Runic Artifex Desktop and its ASP.NET Core/Kestrel host.
 
 Both open their page in an installed browser, make one `ping` round trip
 between JavaScript and .NET, verify the returned value, and close
 automatically. `CsWebUiBaseline` calls a bound .NET function from JavaScript.
-Runic Desktop keeps its capability transport internal since 0.10.0, so
+Desktop keeps its capability transport internal since 0.10.0, so
 `RaxDesktopBaseline` runs the page's `ping` from .NET with
 `ExecuteJavaScriptAsync` once the page has connected. The September 3 result
 below was measured with the earlier JavaScript-to-.NET version.
 
 `AspNetCoreDiagnostic` is not a third comparison candidate. It is a diagnostic
-Minimal API host used only to estimate how much of the Runic executable is the
+Minimal API host used only to estimate how much of the Runic Artifex executable is the
 ASP.NET Core NativeAOT floor.
 
 ## Run on Linux x64
@@ -38,7 +38,7 @@ artifacts/native-aot-size/linux-x64/run.*
 Each run contains the three publish directories, full and normalized compressed
 artifacts, publish logs, file inventories, measurements, and environment/source
 revisions. The normalized runtime payload includes the cs-webui executable and
-`libwebui-2.so`, and the Runic Desktop executable. It excludes XML documentation
+`libwebui-2.so`, and the Desktop executable. It excludes XML documentation
 and native binaries for other RIDs that cannot participate in a Linux run.
 
 The script smoke-runs both primary binaries under Xvfb after publishing. Set

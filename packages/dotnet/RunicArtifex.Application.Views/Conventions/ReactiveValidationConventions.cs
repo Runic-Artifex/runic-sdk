@@ -2,7 +2,7 @@ using System.Reflection;
 
 namespace RunicArtifex.Application.Views;
 
-// ReactiveUI.Validation's IValidatableViewModel, matched by name (no Runic package references ReactiveUI.Validation):
+// ReactiveUI.Validation's IValidatableViewModel, matched by name (no Runic Artifex package references ReactiveUI.Validation):
 // RunicArtifex.ReactiveUI.Validation (namespace root ReactiveUI.Validation) and its System.Reactive flavor
 // (ReactiveUI.Validation.Reactive). A ViewModel or DTO that implements one has the validation member, read and
 // observed through its ValidationContext (D033, D053.3), whether or not it implements INotifyDataErrorInfo.

@@ -4,7 +4,7 @@ using RunicArtifex.Platform.Linux.DBus;
 namespace RunicArtifex.Platform.Linux.DBus.Menus;
 
 // A com.canonical.dbusmenu server (libdbusmenu's dbus-menu.xml, Version 3), shared by the status icon menu
-// (RunicArtifex.Platform.Linux.Portal) and the Linux global menu of Runic Desktop's GTK 3 and GTK 4 windows. Source-linked into
+// (RunicArtifex.Platform.Linux.Portal) and the Linux global menu of Runic Artifex Desktop's GTK 3 and GTK 4 windows. Source-linked into
 // both packages and RunicArtifex.Desktop.Gtk4, so it stays self-contained.
 //
 // The owner publishes immutable layouts; calls read the current one on the connection's thread. Calls are answered one

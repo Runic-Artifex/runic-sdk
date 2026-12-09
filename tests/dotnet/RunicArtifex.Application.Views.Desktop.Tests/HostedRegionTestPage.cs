@@ -3,7 +3,7 @@ using RunicArtifex.Application.Views.Desktop.Hosting;
 using RunicArtifex.Desktop;
 
 // A host page that the tests play (region/1, hosted-regions/1): it declares regions, reports their size, visibility
-// and focus to the host's region directory, and records what the host shows in each. Like Runic's element, it moves the
+// and focus to the host's region directory, and records what the host shows in each. Like Runic Artifex's element, it moves the
 // focus into a region at the host's request only while the page holds no focus of its own, and then reports the focus
 // as the script's, a little later, as a page does after its next animation frame.
 // A browser page (browser) stands for a browser (serve-only) host's page, which no native window shows.

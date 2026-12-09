@@ -1,7 +1,7 @@
-# mkDevShell: a development shell for a Runic application, with the .NET SDK, Node, the frontend's package
+# mkDevShell: a development shell for a Runic Artifex application, with the .NET SDK, Node, the frontend's package
 # manager, the NativeAOT toolchain, and the run-time environment of the hosts the application uses.
 #
-# Runic Desktop (desktop, desktop-gtk4) needs GTK and WebKitGTK on LD_LIBRARY_PATH, with their GSettings schemas
+# Runic Artifex Desktop (desktop, desktop-gtk4) needs GTK and WebKitGTK on LD_LIBRARY_PATH, with their GSettings schemas
 # on XDG_DATA_DIRS and glib-networking's GIO modules. CS-WebUI (cswebui) gets a browser instead and keeps GTK off
 # the library path: it initialises GTK whenever it can load it, even when it serves without a display. A shell
 # for both hosts therefore has the Desktop libraries, and headless CS-WebUI runs belong in a shell without them.

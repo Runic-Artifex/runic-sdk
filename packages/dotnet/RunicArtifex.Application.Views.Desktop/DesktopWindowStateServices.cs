@@ -6,7 +6,7 @@ namespace RunicArtifex.Application.Views.Desktop;
 public static partial class DesktopPlatformServices
 {
     /// <summary>
-    /// Gets the bounds, maximized and full-screen state of an open Runic Window, or of a closed one as it last was, to
+    /// Gets the bounds, maximized and full-screen state of an open Runic Artifex Window, or of a closed one as it last was, to
     /// save its <see cref="DesktopWindowState.Placement"/> for the next start.
     /// </summary>
     /// <param name="window">The Window, on any host. It must have opened; it may have closed since.</param>

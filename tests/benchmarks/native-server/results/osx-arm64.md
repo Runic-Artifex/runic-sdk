@@ -12,7 +12,7 @@ osx-arm64, darwin 25.6.0, .NET SDK 10.0.403, macos26 20261013.0424.1; startup me
 
 ## S1: with the hello-world floor (CI, 2026-10-31)
 
-`native-server.yml` platform job of PR #782 (S1). The hello-world rows are a program without Runic that prints its URL line as serve-only does. On this runner a NativeAOT hello world prints its URL after 8.7 ms, the Runic example on the native server after 77.1 ms: almost all of macOS's time to URL is Runic's, not process start.
+`native-server.yml` platform job of PR #782 (S1). The hello-world rows are a program without Runic Artifex that prints its URL line as serve-only does. On this runner a NativeAOT hello world prints its URL after 8.7 ms, the Runic Artifex example on the native server after 77.1 ms: almost all of macOS's time to URL is Runic Artifex's, not process start.
 
 osx-arm64, darwin 25.6.0, .NET SDK 10.0.403, macos26 20261026.0455.2; startup medians of 9 serve-only runs.
 

@@ -5,7 +5,7 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 import { root, workspace } from "../../eng/run.mjs";
 
-// #614: the tools that a Runic app build or its developer runs target net10.0. Without roll-forward a machine with
+// #614: the tools that a Runic Artifex app build or its developer runs target net10.0. Without roll-forward a machine with
 // only a newer runtime (for example the .NET 11 SDK alone) fails with exit 150. MSBuild starts BridgeCodegen and the
 // assets packer as `dotnet <tool>.dll`; RunicArtifex.Tool and rax-create start through the .NET tool shim or `dnx`.
 // Every path reads rollForward from the tool's runtimeconfig.json, which the SDK writes from RollForward.

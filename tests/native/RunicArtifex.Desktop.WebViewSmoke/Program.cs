@@ -715,7 +715,7 @@ static void AssertClosed(DesktopWindow window)
 
 // The job's first WebView2 starts a browser process on a fresh runner. Rarely that process never registers, and
 // CreateCoreWebView2Controller fails with CO_E_SERVER_EXEC_FAILURE once COM's two-minute server start timeout ends
-// (#307). The runtime, not Runic, failed to start, and a rerun of the job passes, so the smoke records what was
+// (#307). The runtime, not Runic Artifex, failed to start, and a rerun of the job passes, so the smoke records what was
 // running and opens the window once more, in a new profile, within its three-minute deadline.
 static async Task<DesktopWindow> OpenFirstWindowAsync(DesktopSurface surface, DesktopWindowOptions options)
 {

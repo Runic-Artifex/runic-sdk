@@ -5,7 +5,7 @@
   <!-- The presentation server (X2): RunicArtifex.Desktop has none of its own. The project references RunicArtifex.Desktop.Kestrel
        (ASP.NET Core Kestrel) or the experimental RunicArtifex.Desktop.NativeServer, whose props set the Referenced properties.
        With both, the native server serves unless RaxDesktopServer is Kestrel. None declares an executable that opens
-       no Runic Desktop window, such as a tool that only uses Runic Desktop's types. -->
+       no Runic Artifex Desktop window, such as a tool that only uses Desktop's types. -->
   <PropertyGroup>
     <!-- The server packages of 0.20 and earlier set the markers without the underscore; read them through 0.21. -->
     <_RaxDesktopNativeServerReferenced Condition="'$(_RaxDesktopNativeServerReferenced)' == '' and '$(RaxDesktopNativeServerReferenced)' == 'true'">true</_RaxDesktopNativeServerReferenced>
@@ -51,7 +51,7 @@
     <Error Code="RAXDESK003" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk003"
            Condition="'$(RaxDesktopServer)' != '' and '$(RaxDesktopServer)' != 'Native' and '$(RaxDesktopServer)' != 'Kestrel' and '$(RaxDesktopServer)' != 'None'"
            Text="RaxDesktopServer is '$(RaxDesktopServer)'; it must be Native, Kestrel or None." />
-    <!-- Every Runic Desktop window is served; an executable without a server would fail at its first window. -->
+    <!-- Every Desktop window is served; an executable without a server would fail at its first window. -->
     <Error Code="RAXDESK004" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk004"
            Condition="'$(RaxDesktopServer)' == '' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(IsTestProject)' != 'true'"
            Text="Runic Desktop has no presentation server since 0.15. Add a PackageReference to RunicArtifex.Desktop.NativeServer (the native server, without ASP.NET Core; new applications use it) or to RunicArtifex.Desktop.Kestrel (ASP.NET Core Kestrel, the server of 0.14), or set RaxDesktopServer to None if the executable opens no Runic Desktop window." />

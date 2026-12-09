@@ -1,20 +1,20 @@
 namespace RunicArtifex.Platform;
 
 /// <summary>
-/// The text that Runic itself shows in native UI where the platform has no translated text of its own, such as the
+/// The text that Runic Artifex itself shows in native UI where the platform has no translated text of its own, such as the
 /// suggested name of a save dialog or the error pages of a browser window. Every text defaults to English, and
 /// <see cref="Current"/> is the set every provider of the process uses.
 /// </summary>
 /// <remarks>
 /// <para>
-/// Take the texts from the application's own translations, for example its Runic Translations catalog, and set
+/// Take the texts from the application's own translations, for example its Runic Artifex Translations catalog, and set
 /// <see cref="Current"/> again after a language switch, as for <c>DesktopHost.SetMenuBar</c>. The optional
 /// <c>RunicArtifex.Application.Views.Translations</c> package has them in English and German and keeps them in the application's
 /// locale. Dialogs and pages
 /// that open later use the new texts; open ones keep theirs.
 /// </para>
 /// <para>
-/// Where the platform has a translated default, Runic uses it and these texts do not apply: the buttons of file dialogs
+/// Where the platform has a translated default, Runic Artifex uses it and these texts do not apply: the buttons of file dialogs
 /// come from the portal backend, GTK or AppKit, a macOS panel shows no title, and GTK and AppKit draw their menus'
 /// shortcut labels themselves. The xdg-desktop-portal FileChooser and the GTK 3 dialog need a title, which is the
 /// request's <c>Title</c> or one of the dialog titles here.
@@ -73,20 +73,20 @@ public sealed record DesktopPlatformTexts
     public string ChooseApplicationTitle { get; init; } = "Choose an application";
 
     /// <summary>
-    /// Gets the label of the Secret Service collection Runic creates on Linux when the user has no default keyring yet;
+    /// Gets the label of the Secret Service collection Runic Artifex creates on Linux when the user has no default keyring yet;
     /// <c>Default keyring</c>. The keyring manager shows it.
     /// </summary>
     public string SecretCollectionLabel { get; init; } = "Default keyring";
 
     /// <summary>
-    /// Gets the name of the Control key in shortcut labels that Runic writes itself: the Windows menu bar and context
+    /// Gets the name of the Control key in shortcut labels that Runic Artifex writes itself: the Windows menu bar and context
     /// menus, and the in-page menu bar on Windows and Linux; <c>Ctrl</c> when it is <see langword="null"/> and another
     /// key name is set.
     /// </summary>
     /// <remarks>
     /// All three names come from one source, so a label does not mix two languages. Once the application sets one of
     /// <see cref="ControlKeyName"/>, <see cref="ShiftKeyName"/> and <see cref="AltKeyName"/>, the labels use its names
-    /// and English for the others. Without them, Runic Desktop's Windows windows take the names of the keyboard layout
+    /// and English for the others. Without them, Runic Artifex Desktop's Windows windows take the names of the keyboard layout
     /// the user types with (<c>Strg</c> and <c>Umschalt</c> on a German layout) and lay their menu bars out again when
     /// the user switches layout; other hosts, such as the CS-WebUI in-page bar, and Linux show English names. Set the
     /// three names to match the application's language whatever the layout. Key names such as <c>Del</c> stay English.
@@ -100,7 +100,7 @@ public sealed record DesktopPlatformTexts
     public string? AltKeyName { get; init; }
 
     /// <summary>
-    /// Gets the title of the page a Runic Desktop browser window shows when it may not connect; <c>Access Denied</c>.
+    /// Gets the title of the page a Desktop browser window shows when it may not connect; <c>Access Denied</c>.
     /// CS-WebUI windows show WebUI's own English page, which these texts do not reach.
     /// </summary>
     public string AccessDeniedTitle { get; init; } = "Access Denied";
@@ -118,7 +118,7 @@ public sealed record DesktopPlatformTexts
         "This window's launch link is not valid or was already used by another client. Close this window and open it again from the application.";
 
     /// <summary>
-    /// Gets the title of the page for a resource a Runic Desktop browser window does not serve;
+    /// Gets the title of the page for a resource a Desktop browser window does not serve;
     /// <c>Resource Not Available</c>. A CS-WebUI window that serves an embedded frontend shows it too; WebUI's own page
     /// for a file missing from a web root folder stays English.
     /// </summary>
@@ -156,7 +156,7 @@ public sealed record DesktopPlatformTexts
 
     /// <summary>
     /// Gets the banner of a CS-WebUI page whose connection to the application ended; <c>Connection with the backend is
-    /// lost</c>. Runic's page script handles the connection itself, so its pages do not show it.
+    /// lost</c>. Runic Artifex's page script handles the connection itself, so its pages do not show it.
     /// </summary>
     public string ConnectionLostMessage { get; init; } = "Connection with the backend is lost";
 

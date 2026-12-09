@@ -110,7 +110,7 @@ public sealed class NativePickerBackend(INativeWindowOwner owner, INativeFilePic
 {
     private readonly Guid _generation = owner.Generation;
 
-    // The picker itself, for a host of the Runic host protocol (rax-host/1 dialogs/1), which shows the owned dialog for
+    // The picker itself, for a host of the Runic Artifex host protocol (rax-host/1 dialogs/1), which shows the owned dialog for
     // a guest and hands the guest the paths instead of leases.
     internal INativeFilePicker Picker => picker;
 

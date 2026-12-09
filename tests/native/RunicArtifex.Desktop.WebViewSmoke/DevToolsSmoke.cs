@@ -127,7 +127,7 @@ internal static partial class DevToolsSmoke
         else await CheckAsync(options, phase, rax is null ? [extension, extra] : [extension, extra, rax], profile, development, rax);
     }
 
-    // The second extension, which Runic installed in the Development phase, is removed: its script no longer runs, and
+    // The second extension, which Runic Artifex installed in the Development phase, is removed: its script no longer runs, and
     // the profile's record names the first extension only.
     private static async Task CheckPrunedAsync(DesktopHostOptions options, string extension, string profile)
     {

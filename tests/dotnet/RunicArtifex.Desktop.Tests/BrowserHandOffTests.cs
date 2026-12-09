@@ -9,8 +9,8 @@ using RunicArtifex.Desktop.Internal;
 namespace RunicArtifex.Desktop.Tests;
 
 // #1097: a browser can restart itself at launch. Edge does when its environment carries a compatibility layer
-// (__COMPAT_LAYER, which Explorer sets for some starts) and to shed elevation; the process Runic started then exits
-// before the new copy requests the launch address. Runic keeps the compatibility layer from Edge, and treats such an exit
+// (__COMPAT_LAYER, which Explorer sets for some starts) and to shed elevation; the process Runic Artifex started then exits
+// before the new copy requests the launch address. Runic Artifex keeps the compatibility layer from Edge, and treats such an exit
 // as a hand-off, not as the window closing.
 public sealed class BrowserHandOffTests
 {
@@ -266,7 +266,7 @@ public sealed class BrowserHandOffTests
             using var timeout = TestTimeouts.Cancellation(TimeSpan.FromSeconds(30));
             while (surface.ConnectionCount == 0) await Task.Delay(20, timeout.Token);
             Assert.True(window.IsOpen);
-            // Edge kept the process Runic started: it did not hand off.
+            // Edge kept the process Runic Artifex started: it did not hand off.
             Assert.True(window.ProcessId > 0);
             Assert.DoesNotContain(diagnostics, static diagnostic => diagnostic.Code == "presentation-browser-handed-off");
             Assert.Equal("Installer", Environment.GetEnvironmentVariable(WebUiBrowserHost.CompatLayerVariable));

@@ -5,7 +5,7 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Application.Views.Menus
 {
-    // On Runic Desktop the binding is the target of DesktopWindow.MenuCommands and DesktopHost.MenuCommands, and a hosted
+    // On Runic Artifex Desktop the binding is the target of DesktopWindow.MenuCommands and DesktopHost.MenuCommands, and a hosted
     // window's menu-invoke waits for each of its items in turn (MenuCommandChain.TryExecuteAsync).
     internal sealed partial class MenuCommandBinding : IDesktopMenuCommandTarget, RunicArtifex.Desktop.Internal.IAwaitableMenuCommandTarget
     {
@@ -22,7 +22,7 @@ namespace RunicArtifex.Application.Views.Menus
 
 namespace RunicArtifex.Application.Views.Desktop
 {
-    // The in-page menu bar of a Runic Desktop window (MenuBarPageRoutes): DesktopHost's bar and application commands.
+    // The in-page menu bar of a Desktop window (MenuBarPageRoutes): DesktopHost's bar and application commands.
     internal sealed class DesktopMenuBarSource(DesktopHost host) : IMenuBarSource
     {
         public IReadOnlyList<DesktopMenu> MenuBar => host.MenuBar;
@@ -68,7 +68,7 @@ namespace RunicArtifex.Application.Views.Desktop
         // that became runnable meanwhile would otherwise run there without the page's identity, in the window scope.
         public ValueTask<bool> TryExecuteAsync(DesktopMenuItem item, BridgeConnection invoker, CancellationToken cancellationToken)
         {
-            // Runic's standard commands (DesktopMenuItem.OpenDevToolsCommandId) are the window's, never a ViewModel's.
+            // Runic Artifex's standard commands (DesktopMenuItem.OpenDevToolsCommandId) are the window's, never a ViewModel's.
             if (commands is not null && item.IsEnabled && !RunicArtifex.Desktop.Internal.MenuCommandChain.IsStandard(item) && commands.CanExecute(item))
             {
                 cancellationToken.ThrowIfCancellationRequested();

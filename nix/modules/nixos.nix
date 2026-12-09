@@ -1,4 +1,4 @@
-# NixOS module: programs.runic-artifex.applications.<name> installs a Runic application system-wide, registers its
+# NixOS module: programs.runic-artifex.applications.<name> installs a Runic Artifex application system-wide, registers its
 # Polkit policy and, optionally, starts it in every user's graphical session.
 #
 #   imports = [ rax-sdk.nixosModules.rax-applications ];

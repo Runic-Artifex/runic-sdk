@@ -127,7 +127,7 @@ public sealed record DesktopTrashItem(string Id, string OriginalPath)
     /// <summary>When the item was moved to the trash, when known.</summary>
     public DateTimeOffset? DeletedAt { get; init; }
     /// <summary>The item's size in bytes, when known. A directory's size is known only where the trash records it,
-    /// such as the freedesktop.org <c>directorysizes</c> file; Runic never walks a trashed directory to measure it.</summary>
+    /// such as the freedesktop.org <c>directorysizes</c> file; Runic Artifex never walks a trashed directory to measure it.</summary>
     public long? Size { get; init; }
     /// <summary>Whether the item is a directory.</summary>
     public bool IsDirectory { get; init; }

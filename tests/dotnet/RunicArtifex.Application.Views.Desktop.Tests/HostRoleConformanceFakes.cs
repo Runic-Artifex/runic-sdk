@@ -6,7 +6,7 @@ using RunicArtifex.Application.Views.Desktop.Hosting;
 using RunicArtifex.Desktop;
 using RunicArtifex.Platform;
 
-// The fakes of the host role of the Runic host protocol corpus (specs/desktop/host-conformance, "Runner seams"), which the
+// The fakes of the host role of the Runic Artifex host protocol corpus (specs/desktop/host-conformance, "Runner seams"), which the
 // driver's adapter (HostRoleConformanceAdapter) uses.
 
 // The scenario's policy: the defaults, or one that fails for window services, or one that asks the user before each

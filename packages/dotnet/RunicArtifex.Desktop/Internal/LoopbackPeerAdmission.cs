@@ -39,7 +39,7 @@ internal sealed class LoopbackPeerAdmission(Func<IPEndPoint, IPEndPoint, bool> c
 
 // Whether the process at the other end of a loopback TCP connection runs elevated, as the elevated pair defines it
 // (host-protocol.md, Elevated host): on Windows an elevated token or an integrity level of High or above, on Linux the
-// socket's owner is root. False whenever that cannot be shown, and on macOS, where Runic has no peer lookup.
+// socket's owner is root. False whenever that cannot be shown, and on macOS, where Runic Artifex has no peer lookup.
 internal static class ElevatedPeers
 {
     internal static bool IsAvailable => OperatingSystem.IsWindows() || OperatingSystem.IsLinux();

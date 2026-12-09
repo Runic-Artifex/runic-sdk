@@ -1,7 +1,7 @@
 # CommunityToolkit Notes
 
 A notes application with nested content, dialogs, and two windows, built with
-CommunityToolkit.Mvvm ViewModels and explicit Runic Windows and Views.
+CommunityToolkit.Mvvm ViewModels and explicit Runic Artifex Windows and Views.
 
 The [ViewModels](ViewModels.cs) use CommunityToolkit.Mvvm. A partial
 [Window](NotesWindow.cs) owns the scoped root ViewModel. Partial
@@ -129,7 +129,7 @@ completion depends on a later command.
 ## In-page menu bar
 
 The React, Vue, Svelte and Angular frontends render the window's menu bar in the
-page, as a CS-WebUI window always does and a Runic Desktop window with
+page, as a CS-WebUI window always does and a Runic Artifex Desktop window with
 `DesktopMenuBarPresentation.Page` does, each with a popular headless menubar
 library. [NotesMenu.cs](NotesMenu.cs) declares the bar
 (`RaxCsWebUiHostOptions.MenuBar`): File, Edit, View and Help, with Save's
@@ -137,7 +137,7 @@ shortcut, an Undo that its command's `CanExecute` keeps disabled, a radio group
 for the pane and a check item for the sidebar. `ShellViewModel`, the window's
 root ViewModel, runs the items (`IRaxMenuCommandSource`), and a View choice,
 which this example only records, replaces the bar with
-`RaxCsWebUiHost.SetMenuBar` so the checked state follows. Runic ships no
+`RaxCsWebUiHost.SetMenuBar` so the checked state follows. Runic Artifex ships no
 menubar component:
 the adapter's `useMenuBar` or `injectMenuBar` provides the menus, `invoke` and
 the Alt/F10 and access-key requests, and the library provides the WAI-ARIA
@@ -183,7 +183,7 @@ with `matchCase`. The Angular, React and Vue editors read it from their command
 helper's `failure`, Svelte from `useCommand` too, and the Effect editor from the
 `ViewDomainFailure` error of `@runic-artifex/views-effect`.
 
-This example builds the Runic packages from source. To copy it out, replace the
+This example builds the Runic Artifex packages from source. To copy it out, replace the
 `ProjectReference` and `Import` lines in `NotesViewFirst.csproj` with a
 `RunicArtifex.Application.Views.CsWebUi` package reference, as described in the
 [First Window README](../first-window/README.md#copy-it-into-your-own-project).

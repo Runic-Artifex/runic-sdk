@@ -5,7 +5,7 @@ using RunicArtifex.Application.Views;
 namespace WpfReactive;
 
 // A bridged ReactiveObject: a property raised with RaiseAndSetIfChanged and a ReactiveCommand, whose generated
-// member calls the helpers of the Runic ReactiveUI adapter of the inferred flavor.
+// member calls the helpers of the Runic Artifex ReactiveUI adapter of the inferred flavor.
 public sealed class NotesViewModel : ReactiveObject
 {
     private string _title = "";

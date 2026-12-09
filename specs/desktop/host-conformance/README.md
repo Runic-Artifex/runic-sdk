@@ -1,6 +1,6 @@
-# Runic host protocol conformance scenarios
+# Runic Artifex host protocol conformance scenarios
 
-Portable scenarios for the [Runic host protocol](../host-protocol.md), `rax-host` version 1, and for the host side of a
+Portable scenarios for the [Runic Artifex host protocol](../host-protocol.md), `rax-host` version 1, and for the host side of a
 desktop application ([application scenarios](#application-scenarios)). They are normative test inputs. An
 implementation checks itself with a runner that plays the other side, and reports, for each scenario id, its own
 implementation identity and one outcome: pass, fail, unsupported (an optional feature it does not implement) or
@@ -20,7 +20,7 @@ The language-neutral [conformance driver](../../../eng/conformance/README.md) ru
 host for the `guest` role and the guest for the `host` role, and talks to the implementation through a small adapter
 ([`rax.conformance-adapter/1`](../../../eng/conformance/PROTOCOL.md#host-protocol-host1)). For the `host` role, the
 host starts a relay guest that relays its standard input and output to the driver, which listens on its own channel.
-`bun run conformance dotnet-desktop` runs Runic's .NET guest and host (`IRaxHostedApplications`) and its desktop host
+`bun run conformance dotnet-desktop` runs Runic Artifex's .NET guest and host (`IRaxHostedApplications`) and its desktop host
 as an application of its own (`RaxDesktopHost`); [`cases.json`](cases.json)
 is the case list and [`status/dotnet-desktop.json`](status/dotnet-desktop.json) the expected outcomes
 ([outcomes](#outcomes-and-statuses)).
@@ -107,7 +107,7 @@ uses, and `steps` what happens, in order.
   `set-placement`) per second, and `announcementRate`,
   its announcements per second (each rate also its burst), which are the host's defaults when absent. Also for the
   `host` role, `guestActivation`: how long after the guest's last request that can activate one of its windows the host
-  counts an activation as the guest's; a host that fixes it, as Runic's does at 2,000, is not configured with it, and its
+  counts an activation as the guest's; a host that fixes it, as Runic Artifex's does at 2,000, is not configured with it, and its
   runner waits at least the host's own value. Rates are the host's policy, not the protocol's: a host may choose others, and a scenario
   that checks one names it. The protocol's own values are in its [limits](../host-protocol.md#limits). A scenario that waits for
   a limit names it in an [`advance`](#steps) step; a runner waits the configured time, so scenarios use small values.
@@ -404,7 +404,7 @@ New steps and actions the runners need:
 
 The scenarios of [`region-appearance/1`](../host-protocol.md#appearance-in-a-region-region-appearance1) are in
 `scenarios/region/`, with `requires: ["region/1", "region-appearance/1"]` (a scenario of the feature's absence requires
-`region/1` alone, and one of component mode `region-component/1` too). Runic's guest and host, its browser host
+`region/1` alone, and one of component mode `region-component/1` too). Runic Artifex's guest and host, its browser host
 included (`region.host-browser`), list the feature from 0.19.
 
 | # | Scenario | Roles | Checks |
@@ -468,7 +468,7 @@ action `setAppearance` changes.
   and web engine (the capability `webview`), for the inspector variables. Serve-only is a variable of `environment`.
 - `environment`: the [development variables](../development-host-profile.md#development-variables) and others, by
   name, a text or `null` (removed), or `{"$devServer": "/"}`, the development server's address with that path. A
-  scenario names Runic's variables by their 0.25 names: the runner sets each `RAX_` name also as its `RUNIC_` name, and <!-- rax-rename: keep -->
+  scenario names Runic Artifex's variables by their 0.25 names: the runner sets each `RAX_` name also as its `RUNIC_` name, and <!-- rax-rename: keep -->
   `RAX_ENVIRONMENT` also as `DOTNET_ENVIRONMENT`, as the development tool does, so a host for 0.24 and one for 0.25 read
   the same environment; every variable of the profile that the scenario does not set is removed.
 - `devServer`: the development server's answers by path: `status`, and optionally `type`, `body` and `headers`.

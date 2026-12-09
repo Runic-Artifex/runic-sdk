@@ -34,7 +34,7 @@ public sealed class WindowPlacementTests
         var error = await Assert.ThrowsAsync<ArgumentException>(async () => await window.SetPlacementAsync(placement with { Y = null }));
         Assert.Equal("placement", error.ParamName);
         await Assert.ThrowsAsync<ArgumentException>(async () => await window.SetPlacementAsync(placement with { Origin = (DesktopCoordinateOrigin)7 }));
-        // A placement saved before Runic 0.12 has no origin, and macOS converts it as at open.
+        // A placement saved before Runic Artifex 0.12 has no origin, and macOS converts it as at open.
         await window.SetPlacementAsync(placement with { Origin = null });
         Assert.Equal(6, native.Calls.Count);
     }

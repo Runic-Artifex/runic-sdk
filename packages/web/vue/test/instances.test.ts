@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Runic instances: two apps in one document, each under its own provideRaxInstance, connect the same route to their
+// Runic Artifex instances: two apps in one document, each under its own provideRaxInstance, connect the same route to their
 // own Bridges and show their own state, connection state, translated text and window locale.
 import { createApp, defineComponent, h, nextTick, type App } from "vue";
 import { afterEach, describe, expect, test } from "vitest";

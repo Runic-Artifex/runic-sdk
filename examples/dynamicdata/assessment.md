@@ -26,11 +26,11 @@ per source batch; the [raw report](benchmark-results.json) also contains 1 and
 | Direct collection binding | 10,000 | 1.747 ms | 2.77 MB | 0 |
 | Full snapshot per notification | 10,000 | 142.388 ms | 232.29 MB | 1,000,000 |
 | One batched full snapshot | 10,000 | 4.243 ms | 5.09 MB | 10,000 |
-| Runic incremental | 10,000 | 1.990 ms | 3.04 MB | 100 |
+| Runic Artifex incremental | 10,000 | 1.990 ms | 3.04 MB | 100 |
 | Direct viewport binding | 100 | 0.875 ms | 0.45 MB | 0 |
-| Runic viewport | 100 | 1.050 ms | 0.71 MB | 100 |
+| Runic Artifex viewport | 100 | 1.050 ms | 0.71 MB | 100 |
 
-Runic adds about 0.24 ms (14%) to the full collection binding boundary and
+Runic Artifex adds about 0.24 ms (14%) to the full collection binding boundary and
 0.18 ms (20%) to the matched viewport boundary. Those percentages describe
 small backend times, not total UI cost. Incremental encoding is about 72 times
 faster than per-notification snapshots in this workload and allocates about
@@ -63,7 +63,7 @@ End-to-end parity with Avalonia and MAUI is **not established**. The direct
 binding baseline measures their common DynamicData collection boundary, not
 either framework's native list or its rendering. The current backend overhead
 is bounded and small in this workload, which makes a matched native comparison
-useful; it does not justify claiming Runic is faster.
+useful; it does not justify claiming Runic Artifex is faster.
 
 Compare the same fork, source cache, row template, scheduler policy and
 virtualized visible range on a common supported platform. Include initial

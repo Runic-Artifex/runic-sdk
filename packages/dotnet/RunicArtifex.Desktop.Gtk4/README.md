@@ -1,4 +1,4 @@
-# Runic Desktop GTK 4
+# Runic Artifex Desktop GTK 4
 
 `RunicArtifex.Desktop.Gtk4` is the optional GTK 4/WebKitGTK 6 embedded-window provider.
 Select it explicitly; it never loads beside the GTK 3 provider and is not
@@ -45,7 +45,7 @@ in the callback.
 `LinuxEmbeddedBackend.Gtk4WebKit6` and sets `WindowHostFactory` to a
 `Gtk4WindowHostFactory`, so the two cannot disagree. The factory is a
 [custom window host](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#custom-window-hosts)
-of Runic Desktop; its former experimental ID `RAXDESK100` is retired since
+of Desktop; its former experimental ID `RAXDESK100` is retired since
 0.10.0, so remove its suppressions. On Windows and macOS it
 keeps the platform's own embedded host. It throws `ArgumentException` when the
 options already carry another factory. When the profile cannot run,
@@ -93,21 +93,21 @@ parented through `RunicArtifex.Platform.Linux.Gtk4`, so KDE uses its own picker.
 A window shows `DesktopHostOptions.MenuBar` above the page as a
 `GtkPopoverMenuBar` built from a `GMenu`, with one action per item in the
 window's `rax` action group, and reports `DesktopWindowCapabilities.MenuBar`
-and `ContextMenu`. Runic does not use `gtk_application_set_menubar` or
+and `ContextMenu`. Runic Artifex does not use `gtk_application_set_menubar` or
 application accelerators, which run before the page: an item's shortcut is
 shown through the menu's `accel` attribute and answered only after the page left
 the key alone. `DesktopWindow.ShowContextMenuAsync` shows a `GtkPopoverMenu` on
 the web view. On X11 and on Wayland the bar goes into the desktop's global menu,
 such as KDE Plasma's, while one is shown, and the in-window bar is hidden
 meanwhile; on Wayland that needs KWin's `org_kde_kwin_appmenu`, which GTK 4
-cannot set itself, so Runic sets it on the window's surface. A
+cannot set itself, so Runic Artifex sets it on the window's surface. A
 Flatpak made by `dotnet rax package` includes `--talk-name=com.canonical.AppMenu.Registrar`
 in its finish arguments for that; a hand-written manifest needs it too, and
 without it the bar stays in the window. See
 [Linux: GTK 3 and GTK 4](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#linux-gtk-3-and-gtk-4)
 and [the global menu](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#linux-the-desktops-global-menu).
 
-GTK 4 itself has no window position API. On X11 Runic reads and sets the
+GTK 4 itself has no window position API. On X11 Runic Artifex reads and sets the
 position of the window's X window through Xlib, as GTK 3 did: `X` and `Y` open
 the window there, the window reports `DesktopWindowCapabilities.Move` and
 `MoveAsync` moves it, and `DesktopWindow.State` and its `Placement` report the
@@ -189,7 +189,7 @@ sets them. See [Spell checking](../RunicArtifex.Desktop/README.md#spell-checking
 
 The window reports `DesktopWindowCapabilities.FileDrop` once it finds WebKit's
 own drop target on the view. WebKit's target claims a drop, so a second target
-would leave the page without its drop event; Runic instead adds GLib emission
+would leave the page without its drop event; Runic Artifex instead adds GLib emission
 hooks for WebKit's target, reads the drop's `GdkFileList` when the drag is
 accepted, and delivers the paths when the drop happens, while WebKit performs
 the drop as before. See [File drops](../RunicArtifex.Desktop/README.md#file-drops).

@@ -47,7 +47,7 @@ export function injectView<TClient extends ViewClient>(source: Signal<ViewSource
   options: InjectViewOptions<TClient> = {}): ViewHandle<TClient> {
   if (!options.injector) assertInInjectionContext(injectView);
   const injector = options.injector ?? inject(Injector);
-  // The controller connects in the injection context's Runic instance, also when the source changes or it retries.
+  // The controller connects in the injection context's Runic Artifex instance, also when the source changes or it retries.
   const instance = instanceOf(injector);
   const controller = instance.run(() => createViewController<TClient>({
     ...(options.release ? { release: options.release } : {}),

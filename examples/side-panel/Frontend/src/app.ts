@@ -2,7 +2,7 @@ import { connectMain, type MainState } from "./generated/main";
 
 // One bundle for two pages of the same Window. The Window's page shows the order form; the debug panel's page, which
 // MainViewModel opens beside the Window with OpenSidePanelAsync({ Path: "#/debug" }), shows the debug tool. Both are
-// connections of the Window and bind to the same MainViewModel. The panel's address is its own: Runic does not sync it
+// connections of the Window and bind to the same MainViewModel. The panel's address is its own: Runic Artifex does not sync it
 // with the Window's navigation path, so a route such as this hash is all the panel needs.
 const isPanel = location.hash === "#/debug";
 const main = await connectMain();

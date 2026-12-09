@@ -15,7 +15,7 @@
 //   node eng/native/verify-native-server-package.mjs <feed> [--rid <rid>] [--no-aot] [--no-app-native] [--keep]
 //
 // <feed> holds RunicArtifex.Desktop.NativeServer and RunicArtifex.Desktop.NativeServer.Static.<rid> packages; the script packs
-// RunicArtifex.Desktop and its Runic dependencies from this checkout into it with the same version. Writes
+// RunicArtifex.Desktop and its Runic Artifex dependencies from this checkout into it with the same version. Writes
 // <feed>/../native-server-consumer.json with the sizes it saw.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -75,7 +75,7 @@ try {
   const consumer = join(directory, "consumer");
   cpSync(join(root, "tests/fixtures/desktop/RunicArtifex.Desktop.PackageConsumer"), consumer, { recursive: true,
     filter: source => !/[\\/](bin|obj)$/.test(source) });
-  // No parent Directory.Build.* or NuGet.config of this repository; Runic packages only from the feed.
+  // No parent Directory.Build.* or NuGet.config of this repository; Runic Artifex packages only from the feed.
   writeFileSync(join(directory, "Directory.Build.props"), "<Project />\n");
   writeFileSync(join(directory, "Directory.Build.targets"), "<Project />\n");
   writeFileSync(join(directory, "Directory.Packages.props"), "<Project><PropertyGroup><ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally></PropertyGroup></Project>\n");
@@ -170,7 +170,7 @@ try {
     assert.equal(sharedServer.length, 1, `the Shared output has no single native server library: ${shared.join(", ")}`);
     report.aotShared = { files: shared.length, bytes: bytes(shared) };
 
-    // Application: the crate in the application's own library, which exports its C ABI; Runic links no library.
+    // Application: the crate in the application's own library, which exports its C ABI; Runic Artifex links no library.
     const linked = buildNative("cargo-linked", ["--features", "runic-artifex-server"]);
     const shipped = lockVersions(join(root, "native/Cargo.lock"));
     const drifted = [...lockVersions(join(cargoProject, "Cargo.lock"))]

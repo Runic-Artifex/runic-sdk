@@ -3,7 +3,7 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Application.Views.Desktop.Hosting;
 
-// The features menus/1 and dialogs/1 of the Runic host protocol (host-protocol.md, Menus and Dialogs): their names,
+// The features menus/1 and dialogs/1 of the Runic Artifex host protocol (host-protocol.md, Menus and Dialogs): their names,
 // limits and the checks of their messages' shapes. Shared by the guest, the host and RaxTestHost, which links this file.
 internal static class HostFeatures
 {
@@ -18,12 +18,12 @@ internal static class HostFeatures
     // pages only; requires region/1 (host-protocol.md, Appearance in a region).
     internal const string RegionAppearance = "region-appearance/1";
 
-    // What Runic's guest and host implement, in the order their hellos list them.
+    // What Runic Artifex's guest and host implement, in the order their hellos list them.
     internal static readonly string[] Implemented = [Menus, Dialogs, HostServices.Feature];
 
-    // What Runic's guest implements, in the order its hello lists them (region-component/1, which the application allows,
+    // What Runic Artifex's guest implements, in the order its hello lists them (region-component/1, which the application allows,
     // goes before region-appearance/1), and what its host implements, in the order its hello lists them: the shared
-    // features and the region features, whose two sides are Runic's guest's and host's alone.
+    // features and the region features, whose two sides are Runic Artifex's guest's and host's alone.
     internal static readonly string[] GuestImplemented = [.. Implemented, Region, RegionAppearance];
     internal static readonly string[] HostImplemented = [.. Implemented, Region, RegionComponent, RegionAppearance];
 

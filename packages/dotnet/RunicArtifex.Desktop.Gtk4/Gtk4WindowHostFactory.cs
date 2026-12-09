@@ -1103,7 +1103,7 @@ internal sealed partial class Gtk4WindowHost : IDesktopNativeDispatchWindowHost,
     {
         ArgumentNullException.ThrowIfNull(options);
         List<DesktopDiagnostic> diagnostics = [];
-        // On X11 Runic positions the window through Xlib (Gtk4X11Placement), also at a restored placement's position.
+        // On X11 Runic Artifex positions the window through Xlib (Gtk4X11Placement), also at a restored placement's position.
         // On Wayland a placement keeps its size and maximized state and its position is ignored, not rejected, so a
         // placement saved on X11 or by another backend still opens.
         var x11 = Gtk4X11Placement.IsActive;

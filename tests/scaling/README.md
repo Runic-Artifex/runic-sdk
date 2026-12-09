@@ -113,9 +113,9 @@ bun tests/scaling/aot-size/measure.mjs --keep     # also keep the executables, m
   package. mstat bytes do not move with section alignment, so they need no noise.
 
 An assembly owns the methods, type nodes, frozen objects and RVA data that MstatReader attributes to it: the declaring
-type's assembly, for a generic instantiation its definition's (a `List<T>` over a Runic type is
+type's assembly, for a generic instantiation its definition's (a `List<T>` over a Runic Artifex type is
 System.Private.CoreLib's), and for a frozen object the assembly of the type whose static holds it. Blobs (metadata,
-stack-trace data, hashtables) and string literals belong to no Runic assembly.
+stack-trace data, hashtables) and string literals belong to no Runic Artifex assembly.
 
 Two more fixtures share the ViewModels, each published once with K = 0 (sizes `[0, 0]`):
 
@@ -128,14 +128,14 @@ Two more fixtures share the ViewModels, each published once with K = 0 (sizes `[
 - [`aot-size/Net11Fixture`](aot-size/Net11Fixture): the Desktop fixture's application targeting `net11.0` (D088.1),
   published with ILC 11, on the `net11.0` builds of the libraries, which are compiled with runtime async (#1460).
   `aot/desktop-net11/executable-bytes` (2 % margin; 10,695,584 B on the `net10.0` builds, 10,262,320 B on the
-  `net11.0` ones) and `aot/desktop-net11/rax-async-state-machines`: the compiler-generated state machines of Runic
+  `net11.0` ones) and `aot/desktop-net11/rax-async-state-machines`: the compiler-generated state machines of Runic Artifex
   assemblies that an async method builder or state machine box is instantiated over, which runtime async leaves only
   to async iterators (282 on the `net10.0` builds, 4 on the `net11.0` ones), so a library whose `net11.0` build loses
   runtime async fails it.
 
 `measure.mjs` also checks two things a publish must do, and fails without changing a budget. ILC's response file
 (`obj/Release/<tfm>/<rid>/native/<assembly>.ilc.rsp`) of the Desktop fixture on `net10.0` (ILC 10) and on `net11.0`
-(ILC 11) must have a `--feature:` line for each of Runic's publish switches, `RunicArtifex.Application.Views.Blobs`,
+(ILC 11) must have a `--feature:` line for each of Runic Artifex's publish switches, `RunicArtifex.Application.Views.Blobs`,
 `…Desktop.DevelopmentAssets`, `RunicArtifex.Application.DevelopmentServerForwarding`, `RunicArtifex.Desktop.WebUiRemoteDebugging` and
 `RunicArtifex.Application.Views.DevelopmentOnlyViews`, all `false` (#1456). And the `net11.0` build must have generated its
 Shell Bridge with the .NET 10 runtime installed too, where the generator would otherwise run on .NET 10 and fail to load
@@ -159,12 +159,12 @@ the `aot-size-<rid>-<run>` artifact.
 After the NativeAOT publishes, `measure.mjs` publishes the CS-WebUI fixture and the Desktop host fixture once more
 with `-r linux-x64 --self-contained false` and K = 0. This takes about 6–8 s each with the projects built by the
 NativeAOT publishes. It lists every file of each folder with its category, as the 0.22 framework-dependent research's
-`attribute.py` does (app, apphost, Runic, Microsoft, third-party, native, www, deps and runtimeconfig, XML docs, PDBs
+`attribute.py` does (app, apphost, Runic Artifex, Microsoft, third-party, native, www, deps and runtimeconfig, XML docs, PDBs
 and tools), and the job summary gets a table of the bytes per category. The metrics follow the `aot/` names, with the
 Desktop fixture's under `fdd/desktop/`:
 
 - `fdd/folder-bytes` and `fdd/desktop/folder-bytes` (`total`, 2 % margin): the bytes of every file in the folder.
-  The fixtures reach Runic through project references, and a project-reference publish here holds what a package
+  The fixtures reach Runic Artifex through project references, and a project-reference publish here holds what a package
   consumer's does (FD5): no `BridgeCodegen` apphost, `deps.json` or `runtimeconfig.json` (the codegen
   `ProjectReference` in `RunicArtifex.Application.Views.targets` has `Private="false"`), and no referenced project's XML doc
   or PDB (`Directory.Build.props`). The fixture's own PDB is published, as a consumer application's is. `--update`

@@ -1,5 +1,5 @@
 /*
- * The C ABI of the experimental native Runic Desktop server (native/runic-artifex-server, src/ffi.rs). ABI version 6.
+ * The C ABI of the experimental native Runic Artifex Desktop server (native/runic-artifex-server, src/ffi.rs). ABI version 6.
  *
  * Threading: every function may be called from any thread. Callbacks run on the server's threads, never while a
  * caller waits inside a rax_server_* function, and none starts after rax_server_stop returned. A callback must

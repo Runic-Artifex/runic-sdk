@@ -5,8 +5,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// Starts other Runic applications as <b>guests</b> and shows their Windows in native windows of this application, the
-/// <b>host</b> (the Runic host protocol, <c>rax-host/1</c>, in window mode).
+/// Starts other Runic Artifex applications as <b>guests</b> and shows their Windows in native windows of this application, the
+/// <b>host</b> (the Runic Artifex host protocol, <c>rax-host/1</c>, in window mode).
 /// </summary>
 /// <remarks>
 /// <para>
@@ -65,7 +65,7 @@ public interface IRaxHostedApplications
     /// <see cref="RaxHostedRegion.Attached"/>), on a thread-pool thread, in order with the window events.
     /// </summary>
     /// <remarks>
-    /// Runic's implementation (<see cref="RaxDesktopHost.HostedApplications"/>) raises it. The interface's default
+    /// Runic Artifex's implementation (<see cref="RaxDesktopHost.HostedApplications"/>) raises it. The interface's default
     /// implementation, which a test double of an earlier release keeps, never raises it.
     /// </remarks>
     event EventHandler<RaxHostedRegionEventArgs>? RegionAttached
@@ -79,7 +79,7 @@ public interface IRaxHostedApplications
     /// on a thread-pool thread, in order with the window events.
     /// </summary>
     /// <remarks>
-    /// Runic's implementation (<see cref="RaxDesktopHost.HostedApplications"/>) raises it. The interface's default
+    /// Runic Artifex's implementation (<see cref="RaxDesktopHost.HostedApplications"/>) raises it. The interface's default
     /// implementation, which a test double of an earlier release keeps, never raises it.
     /// </remarks>
     event EventHandler<RaxHostedRegionEventArgs>? RegionDetached
@@ -113,7 +113,7 @@ public interface IRaxHostedApplications
         CancellationToken cancellationToken = default);
 }
 
-/// <summary>How a host starts a guest application (the Runic host protocol, <c>rax-host/1</c>).</summary>
+/// <summary>How a host starts a guest application (the Runic Artifex host protocol, <c>rax-host/1</c>).</summary>
 /// <param name="FileName">
 /// The guest's executable: an absolute path, a path relative to the current directory, or a name to look up in
 /// <c>PATH</c>. It is started directly, never through a shell.
@@ -205,7 +205,7 @@ public sealed record RaxGuestStartInfo(string FileName, IReadOnlyList<string> Ar
     }
 }
 
-/// <summary>How a host runs one guest application (the Runic host protocol, <c>rax-host/1</c>).</summary>
+/// <summary>How a host runs one guest application (the Runic Artifex host protocol, <c>rax-host/1</c>).</summary>
 /// <remarks>Experimental; see <c>docs/experimental.md</c>.</remarks>
 [Experimental("RAXDESK103", UrlFormat = RaxReleaseLinks.ExperimentalUrlFormat)]
 public sealed record RaxHostedApplicationOptions
@@ -276,7 +276,7 @@ public sealed class RaxHostedWindowEventArgs : EventArgs
     public RaxHostedWindow Window { get; }
 }
 
-/// <summary>Registers <see cref="IRaxHostedApplications"/> (the Runic host protocol, <c>rax-host/1</c>).</summary>
+/// <summary>Registers <see cref="IRaxHostedApplications"/> (the Runic Artifex host protocol, <c>rax-host/1</c>).</summary>
 /// <remarks>Experimental; see <c>docs/experimental.md</c>.</remarks>
 [Experimental("RAXDESK103", UrlFormat = RaxReleaseLinks.ExperimentalUrlFormat)]
 public static class RaxHostedApplicationServiceCollectionExtensions

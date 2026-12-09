@@ -15,7 +15,7 @@ namespace RunicArtifex.Platform.MacOS;
 //   application is inactive;
 // - key-value observation of NSApp's effectiveAppearance, which AppKit changes after the theme notification, so a read
 //   that raced it is repeated.
-// AppKit posts them on the main run loop, which Runic Desktop's event loop runs; the observation is added and removed
+// AppKit posts them on the main run loop, which Runic Artifex Desktop's event loop runs; the observation is added and removed
 // there, in order. One observer object, an instance of RaxSettingsObserver mapped back to this instance, receives them
 // all; each is only a wake-up for the watch's read.
 internal sealed partial class MacSettingsChanges : IDisposable

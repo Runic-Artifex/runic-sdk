@@ -70,7 +70,7 @@ internal sealed class ConnectionsTests
     public async Task TwoConnectionsAreListedAndEachCommandRunsWithItsOwnCallerAsync()
     {
         await using var provider = Provider();
-        // OpenWindowAsync binds the Window scope's service when the Bridge attaches, as on Runic Desktop and CS-WebUI.
+        // OpenWindowAsync binds the Window scope's service when the Bridge attaches, as on Runic Artifex Desktop and CS-WebUI.
         await using var window = await new TestWindowHost(provider).OpenWindowAsync<ConnectionsWindow>();
         var host = ((TestWindow<ConnectionsViewModel>)window.Host).Host;
         var vm = window.ViewModel;

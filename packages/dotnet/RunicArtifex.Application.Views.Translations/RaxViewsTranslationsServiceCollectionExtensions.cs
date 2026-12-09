@@ -7,7 +7,7 @@ using RunicArtifex.Translations.Hosting;
 
 namespace Microsoft.Extensions.DependencyInjection;
 
-/// <summary>Registers Runic's own English and German text (<see cref="RaxViewsTranslations"/>).</summary>
+/// <summary>Registers Runic Artifex's own English and German text (<see cref="RaxViewsTranslations"/>).</summary>
 public static class RaxViewsTranslationsServiceCollectionExtensions
 {
     /// <summary>

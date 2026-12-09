@@ -5,7 +5,7 @@
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>RunicArtifex.Application.Testing</PackageId>
-    <Description>Headless Window and View test host for Runic applications.</Description>
+    <Description>Headless Window and View test host for Runic Artifex applications.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The experimental rax-host/1 API links its RAXDESK103 entry at the release tag. -->
     <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>
@@ -29,7 +29,7 @@
     <None Include="README.md" Pack="true" PackagePath="/" />
     <!-- The test clipboard checks writes with the real clipboard's rules, as RunicArtifex.Platform.Runtime does. -->
     <Compile Include="../RunicArtifex.Platform/DesktopClipboardRules.cs" Link="Shared/DesktopClipboardRules.cs" />
-    <!-- RaxTestHost speaks the Runic host protocol with the code the guest and the host share. -->
+    <!-- RaxTestHost speaks the Runic Artifex host protocol with the code the guest and the host share. -->
     <Compile Include="../RunicArtifex.Application.Views.Desktop/Hosting/Protocol/*.cs" Link="Shared/Hosting/%(Filename)%(Extension)" />
   </ItemGroup>
   <Import Project="../../../eng/build/application.targets" />

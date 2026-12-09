@@ -7,7 +7,7 @@ using WorkArea = cswebui::RunicArtifex.Application.Views.CsWebUi.WorkArea;
 
 // sdk#1149: a CS-WebUI window's placement. The presentation's polling, maximize and restore run against a real window in
 // the probes' --probe-webview-placement; these check the arithmetic: the conversion, and that a saved placement stays on
-// a work area that exists now, by Runic Desktop's rule.
+// a work area that exists now, by Runic Artifex Desktop's rule.
 internal sealed class CsWebUiPlacementChecks
 {
     private static readonly WorkArea Primary = new(0, 0, 1920, 1040), Left = new(-1280, 0, 1280, 984);

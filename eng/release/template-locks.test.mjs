@@ -89,7 +89,7 @@ for (const {directory, raxPackages, independentPackages} of templateLockDirector
       const bound = bindTemplateLock(text, filename, train, registry);
       expect(bound).not.toContain(published);
       expect(bound).toContain(trainIntegrity);
-      // Only the plugin's integrity (and npm's URLs) change; the Runic SDK candidates stay verified.
+      // Only the plugin's integrity (and npm's URLs) change; the Runic Artifex SDK candidates stay verified.
       if (filename !== 'package-lock.json') {
         expect(bound).toBe(text.replaceAll(published, trainIntegrity));
         expect(verifyTemplateLock(bound, filename, sdk, {expectedPackages: [...raxPackages, ...independentPackages]})).toBe(sdk.size);

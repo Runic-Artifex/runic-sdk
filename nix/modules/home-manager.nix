@@ -1,4 +1,4 @@
-# Home Manager module: programs.runic-artifex.applications.<name> installs a Runic application for one user and,
+# Home Manager module: programs.runic-artifex.applications.<name> installs a Runic Artifex application for one user and,
 # optionally, starts it in the graphical session.
 #
 #   imports = [ rax-sdk.homeManagerModules.rax-applications ];

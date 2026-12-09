@@ -9,7 +9,7 @@ using TUnit.Core;
 // parallel (AssemblyInfo.cs), so no other case uses them meanwhile.
 #pragma warning disable TUnit0055 // Overwriting the Console writer can break TUnit logging
 
-// RAX_APPLICATION_SERVE_ONLY has CS-WebUI's contract on Runic Desktop: the surface serves without a window, its
+// RAX_APPLICATION_SERVE_ONLY has CS-WebUI's contract on Runic Artifex Desktop: the surface serves without a window, its
 // URL is written as RAX_APPLICATION_URL=<url>, and WaitForCloseAsync returns once a line is read from standard
 // input. It takes precedence over RAX_APPLICATION_CLOSE_AFTER_OPEN.
 internal sealed class ServeOnlyChecks
@@ -571,7 +571,7 @@ internal sealed class ServeOnlyChecks
             [new(DesktopErrorCategory.Unavailable, Code, "The test window host has no display.", Retryable: false)];
     }
 
-    // The lines both hosts write (Runic Desktop and CS-WebUI share ServeOnlyAnnouncement): the URL line, then the
+    // The lines both hosts write (Desktop and CS-WebUI share ServeOnlyAnnouncement): the URL line, then the
     // window line whose type field has no spaces, even for a closed generic Window type.
     [Test]
     public void ServeOnlyLinesNameTheWindowTypeWithoutSpaces()

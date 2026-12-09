@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 namespace RunicArtifex.Desktop.Internal;
 
 /// <summary>
-/// The icon of a Runic Desktop window without <see cref="DesktopWindowOptions.IconFile"/> on Windows (sdk#1207): the
+/// The icon of a Runic Artifex Desktop window without <see cref="DesktopWindowOptions.IconFile"/> on Windows (sdk#1207): the
 /// application's own icon, the first icon group (RT_GROUP_ICON) of its executable, as Explorer shows it. Nothing else is
 /// shipped for it: the build embeds the ApplicationIcon, which RunicArtifex.Platform's targets generate from the package icon
 /// when the project sets none, in the managed assembly, and the SDK copies it into the application host (when it

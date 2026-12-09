@@ -1,6 +1,6 @@
 namespace RunicArtifex.Desktop.Internal;
 
-// The icon of a Runic Desktop window without DesktopWindowOptions.IconFile on macOS (sdk#1207). The icon is the
+// The icon of a Runic Artifex Desktop window without DesktopWindowOptions.IconFile on macOS (sdk#1207). The icon is the
 // application's: in a bundle with an icon (CFBundleIconFile or CFBundleIconName), such as the development bundle of
 // dotnet run or a packaged .app, AppKit already shows it. Outside one, such as dotnet app.dll or a build run with
 // RaxMacDevelopmentBundle=false, the Dock would show the generic icon, so the application's icon is the package icon

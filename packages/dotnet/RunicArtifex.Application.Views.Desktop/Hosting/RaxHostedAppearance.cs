@@ -5,7 +5,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// An appearance override for a hosted region (the Runic host protocol, <c>region-appearance/1</c>): each member that is
+/// An appearance override for a hosted region (the Runic Artifex host protocol, <c>region-appearance/1</c>): each member that is
 /// not <see langword="null"/> replaces the host's desktop value for the pages of the region's window, such as a wizard
 /// step in the design the user picked; <see langword="null"/> keeps the desktop's value.
 /// </summary>

@@ -1,9 +1,9 @@
 # RunicArtifex.Desktop.NativeServer
 
-The server new Runic Desktop applications use (`dotnet new rax-app`), and the
+The server new Runic Artifex Desktop applications use (`dotnet new rax-app`), and the
 default Desktop server from 1.0 on, with `RunicArtifex.Desktop.Kestrel` as the opt-in.
 
-Referencing it serves your Runic Desktop windows from a native HTTP and
+Referencing it serves your Desktop windows from a native HTTP and
 WebSocket server written in Rust ([axum](https://github.com/tokio-rs/axum) on
 Tokio and hyper) instead of ASP.NET Core Kestrel (`RunicArtifex.Desktop.Kestrel`).
 Nothing else changes: the same Views protocol, bootstrap scripts, origin and
@@ -46,7 +46,7 @@ page after 18.7 instead of 33.6 ms, on macOS 8.65 instead of 11.83 MiB):
   application stays one file, also when it has a Rust library of its own
   ([see below](#nativeaot-and-an-applications-own-rust-library)).
 - File responses answer a single byte range (`206`, `416`), which media
-  elements need for seeking. Kestrel's path in Runic Desktop sends whole files.
+  elements need for seeking. Kestrel's path in Desktop sends whole files.
 - A WebSocket buffers at most 64 unread messages; a slow page holds the peer
   back instead of growing memory, and a full send queue makes the sender wait.
 
@@ -114,7 +114,7 @@ publish gets the server instead (since 0.17.1):
 | --- | --- |
 | `Static` (the default) | Links `RunicArtifex.Desktop.NativeServer.Static.<rid>`'s library into the executable. |
 | `Shared` | Puts the shared library (`librax_server.so`, `librax_server.dylib` or `rax_server.dll`) beside the executable, which loads it at the first window, as a JIT application does. |
-| `Application` | Links no library of Runic's. The application's own static library contains the `runic-artifex-server` crate and exports its C functions, which the executable binds at link time. |
+| `Application` | Links no library of Runic Artifex's. The application's own static library contains the `runic-artifex-server` crate and exports its C functions, which the executable binds at link time. |
 
 The property changes nothing under the JIT (`dotnet run`, tests), which loads
 the package's shared library. Any other value fails with
@@ -155,7 +155,7 @@ The project sets the property beside the `NativeLibrary` and
 </PropertyGroup>
 ```
 
-Runic then adds `DirectPInvoke` for `rax_server` and, on Windows, the system
+Runic Artifex then adds `DirectPInvoke` for `rax_server` and, on Windows, the system
 libraries Rust's standard library needs. A library without the crate fails to
 link with undefined `rax_server_*` symbols.
 
@@ -166,10 +166,10 @@ link with undefined `rax_server_*` symbols.
   the package version together.
 - **Toolchain and crates.** The crate needs Rust 1.98 or later (its
   `rust-version`) and Cargo resolves its dependencies in the application's
-  `Cargo.lock`. `native/Cargo.lock` at the tag lists the versions Runic ships
+  `Cargo.lock`. `native/Cargo.lock` at the tag lists the versions Runic Artifex ships
   and tests.
 - **Panics.** The application's release profile applies to the crate: Cargo
-  ignores a dependency's profile. Runic builds its libraries with
+  ignores a dependency's profile. Runic Artifex builds its libraries with
   `panic = "abort"`; with the application's `panic = "unwind"`, a panic that
   reaches one of the crate's C functions still ends the process, since Rust
   aborts rather than unwind out of an `extern "C"` function, and a panic in a

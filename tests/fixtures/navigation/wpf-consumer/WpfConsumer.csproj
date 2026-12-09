@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Built only by package-smoke.mjs, in a temporary copy that restores the packed
-       RunicArtifex.Navigation.Wpf from a local feed. It references no other Runic package. -->
+       RunicArtifex.Navigation.Wpf from a local feed. It references no other Runic Artifex package. -->
   <PropertyGroup>
     <!-- Exe, not WinExe, so the smoke run reports to the console. -->
     <OutputType>Exe</OutputType>

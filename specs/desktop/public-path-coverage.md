@@ -23,8 +23,8 @@ X11 do not certify every compositor, WebView runtime, or native permission scena
 ## Public API boundary
 
 The public .NET API models windows, surfaces, requests, and native capabilities.
-It does not publish a separate TypeScript Desktop transport package. Runic
+It does not publish a separate TypeScript Desktop transport package. Runic Artifex
 Application Views selects explicit Window and View contracts and generates
-TypeScript application clients; its host adapters target Runic Desktop
+TypeScript application clients; its host adapters target Runic Artifex Desktop
 (`RunicArtifex.Application.Views.Desktop`) and CS-WebUI
 (`RunicArtifex.Application.Views.CsWebUi`).

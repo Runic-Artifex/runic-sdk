@@ -1,4 +1,4 @@
-- **Generated WebView2 and browser profiles on Windows only open for the user.** A Runic Desktop window without
+- **Generated WebView2 and browser profiles on Windows only open for the user.** A Runic Artifex Desktop window without
   `ProfilePath` keeps its WebView2 or installed browser profile in a new folder of the temporary folder. On Windows
   that folder inherited the temporary folder's permissions, so on a machine where other accounts have rights in `TEMP`
   they applied to the profile's cookies, storage and cache as well. As defence in depth, the folder is now created with

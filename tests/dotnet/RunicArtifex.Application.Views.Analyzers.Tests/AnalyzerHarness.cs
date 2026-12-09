@@ -78,7 +78,7 @@ internal static class AnalyzerHarness
         }
         """;
 
-    // The Runic ReactiveUI adapter the application references (RAXBRIDGE025): an empty assembly of that name.
+    // The Runic Artifex ReactiveUI adapter the application references (RAXBRIDGE025): an empty assembly of that name.
     internal const string PrimitivesAdapter = "RunicArtifex.Application.Views.ReactiveUI";
     internal const string ReactiveAdapter = "RunicArtifex.Application.Views.ReactiveUI.Reactive";
 

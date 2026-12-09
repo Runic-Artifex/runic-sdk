@@ -1,5 +1,5 @@
 // I-188: a ReactiveCommand reports a cancelled execution on ThrownExceptions when its work stops, which can be after
-// the Bridge call was cancelled and the Bridge detached (a retiring navigation entry cancels its operation). Runic keeps
+// the Bridge call was cancelled and the Bridge detached (a retiring navigation entry cancels its operation). Runic Artifex keeps
 // observing the command until the executions it started have ended, so with no application subscriber nothing reaches
 // ReactiveUI's default handler, which would end the process. These cases run after BridgeExceptionSemanticsAsync and
 // read the recording default handler it installs.

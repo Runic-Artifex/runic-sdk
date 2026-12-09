@@ -179,7 +179,7 @@ public sealed record DesktopHostOptions
     /// On macOS every quit takes one path, also with no window open: Quit in the application menu (Command and Q) or
     /// another sender of <c>terminate:</c> (<see cref="DesktopQuitSource.Menu"/>), Quit in the Dock or a script's quit
     /// Apple event (<see cref="DesktopQuitSource.Dock"/>), and logging out, restarting or shutting down
-    /// (<see cref="DesktopQuitSource.System"/>). Runic first asks this callback, then each window's close guard
+    /// (<see cref="DesktopQuitSource.System"/>). Runic Artifex first asks this callback, then each window's close guard
     /// (<see cref="DesktopWindowOptions.ConfirmCloseAsync"/>) one at a time; a window whose guard agrees closes. When all
     /// agree, <see cref="DesktopHost.ShutdownRequested"/> is cancelled and the remaining windows close without asking, as
     /// for a signal, and AppKit's reply to the system waits until the application's work returns. A refusal at any step
@@ -216,7 +216,7 @@ public sealed record DesktopHostOptions
     /// before 0.19. The time runs from the start of the shutdown; a window's own, shorter drain still applies.
     /// </para>
     /// <para>
-    /// Runic cancels none of the application's work at this limit; only the visible windows close. The process ends
+    /// Runic Artifex cancels none of the application's work at this limit; only the visible windows close. The process ends
     /// earlier only through the operating system or a second Ctrl+C: Windows ends a process about 5 seconds after its
     /// console was closed and at logoff or shutdown, systemd sends SIGKILL after <c>TimeoutStopSec</c> (90 seconds by
     /// default), <c>docker stop</c> after 10 seconds, and a hosting application after its stop timeout. Keep those
@@ -251,10 +251,10 @@ public sealed record DesktopHostOptions
     /// <see langword="null"/>, the default, for the English titles.
     /// </summary>
     /// <remarks>
-    /// Take the titles from the application's own translations, for example from its Runic Translations catalog for the
+    /// Take the titles from the application's own translations, for example from its Runic Artifex Translations catalog for the
     /// user's language, as for <see cref="MenuBar"/>, or from the optional <c>RunicArtifex.Application.Views.Translations</c>
     /// package (English and German). They apply when the first window opens and to
-    /// the menus Runic adds to an empty main menu; an application that builds its own main menu keeps its titles.
+    /// the menus Runic Artifex adds to an empty main menu; an application that builds its own main menu keeps its titles.
     /// <see cref="DesktopHost.SetStandardMenuTitles"/> changes them while the application runs. Windows
     /// and Linux show no standard menus. Building the host throws <see cref="ArgumentException"/> for an invalid title,
     /// and <see cref="DesktopHost.Validate"/> reports it as <c>menu-title-invalid</c>; see
@@ -326,7 +326,7 @@ public sealed record DesktopHostOptions
     /// <para>
     /// Extensions belong to the WebView2 profile, so every window of a profile (<see cref="DesktopWindowOptions.ProfilePath"/>)
     /// runs them, also one whose developer tools are off. WebView2 keeps an installed extension in the profile until
-    /// its files change. In Development, Runic removes from the profile the extensions it installed whose folders are no
+    /// its files change. In Development, Runic Artifex removes from the profile the extensions it installed whose folders are no
     /// longer listed, once per profile and process; it records them in <c>RunicArtifex.DevToolsExtensions.json</c> in the user
     /// data folder and never removes an extension it did not install. Hosted windows load none. WKWebView,
     /// WebKitGTK and installed browsers ignore the option. A folder that WebView2 cannot install, or a runtime without
@@ -460,7 +460,7 @@ public enum BrowserKind
 
     /// <summary>Apple Safari: detection only.</summary>
     /// <remarks>
-    /// Not a presentation: Runic Desktop neither discovers nor launches it, and <see cref="DesktopPlatform.GetAvailability"/>
+    /// Not a presentation: Runic Artifex Desktop neither discovers nor launches it, and <see cref="DesktopPlatform.GetAvailability"/>
     /// does not list it. Requesting it reports <c>browser-unsupported</c> naming this browser, so a configured value,
     /// such as one read from settings, is recognized and reported precisely instead of being rejected as unknown.
     /// </remarks>
@@ -471,7 +471,7 @@ public enum BrowserKind
 
     /// <summary>Opera: detection only.</summary>
     /// <remarks>
-    /// Not a presentation: Runic Desktop neither discovers nor launches it, and <see cref="DesktopPlatform.GetAvailability"/>
+    /// Not a presentation: Desktop neither discovers nor launches it, and <see cref="DesktopPlatform.GetAvailability"/>
     /// does not list it. Requesting it reports <c>browser-unsupported</c> naming this browser, so a configured value,
     /// such as one read from settings, is recognized and reported precisely instead of being rejected as unknown.
     /// </remarks>
@@ -702,7 +702,7 @@ public enum DesktopWindowCapabilities
 
     /// <summary>
     /// The window changes the direction of its native parts while it is open (<see cref="DesktopWindow.SetLayoutDirectionAsync"/>):
-    /// on Windows its frame, caption buttons, system menu and menu bar, on Linux the GTK window and Runic's widgets in it.
+    /// on Windows its frame, caption buttons, system menu and menu bar, on Linux the GTK window and Runic Artifex's widgets in it.
     /// </summary>
     LayoutDirection = 1 << 20,
 
@@ -767,7 +767,7 @@ public sealed record DesktopWindowOptions
     /// The token is cancelled when the window is closed by force (<see cref="DesktopWindow.CloseAsync"/>, disposal),
     /// when the host's shutdown reaches <see cref="DesktopHostOptions.ShutdownDrainTimeout"/>, and when the host is
     /// disposed; the window then closes even if the callback has not returned. Cancellation ends only the visible phase:
-    /// Runic cancels none of the application's work. An exception is logged (event 3022,
+    /// Runic Artifex cancels none of the application's work. An exception is logged (event 3022,
     /// <c>WindowCloseDrainFailed</c>) and the window closes.
     /// </para>
     /// <para>
@@ -1027,7 +1027,7 @@ public sealed record DesktopWindowOptions
     /// <para>
     /// <see cref="RunicArtifex.Platform.DesktopLayoutDirection.RightToLeft"/> mirrors the Windows window: its title bar, caption
     /// buttons and system menu (<c>WS_EX_LAYOUTRTL</c>); the WebView2 page keeps its own layout, which it sets with
-    /// <c>&lt;html dir="rtl"&gt;</c>. On Linux it sets the direction of the GTK window and of Runic's widgets in it. macOS
+    /// <c>&lt;html dir="rtl"&gt;</c>. On Linux it sets the direction of the GTK window and of Runic Artifex's widgets in it. macOS
     /// ignores it: AppKit lays windows out for the application bundle's localization.
     /// </para>
     /// <para>
@@ -1066,7 +1066,7 @@ public sealed record DesktopWindowOptions
     /// <para>
     /// With the default, every platform checks the fields the HTML <c>spellcheck</c> attribute selects: text areas,
     /// text inputs and <c>contenteditable</c> elements, unless they or an ancestor have <c>spellcheck="false"</c>.
-    /// WebView2 and WKWebView do so on their own; on Linux, Runic turns WebKitGTK's spell checker on. The languages are
+    /// WebView2 and WKWebView do so on their own; on Linux, Runic Artifex turns WebKitGTK's spell checker on. The languages are
     /// the application's, <see cref="DesktopHostOptions.SpellCheckingLanguages"/>.
     /// </para>
     /// <para>
@@ -1083,7 +1083,7 @@ public sealed record DesktopWindowOptions
     /// <summary>Gets additional command-line arguments for the browser or WebView2 runtime.</summary>
     /// <remarks>
     /// The string is split like a command line and appended to the launch arguments. When set, installed browsers
-    /// no longer receive Runic Desktop's default isolation flags. The macOS and GTK 3 embedded windows ignore it.
+    /// no longer receive Desktop's default isolation flags. The macOS and GTK 3 embedded windows ignore it.
     /// </remarks>
     public string? BrowserArguments { get; init; }
 

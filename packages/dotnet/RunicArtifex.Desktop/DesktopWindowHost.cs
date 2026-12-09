@@ -85,7 +85,7 @@ public interface IDesktopNativeDispatchWindowHost : IDesktopWindowHost
 
 /// <summary>An optional native host that reports its window's bounds, maximized and full-screen state.</summary>
 /// <remarks>
-/// Runic Desktop reads <see cref="State"/> when <see cref="StateChanged"/> is raised and passes it to
+/// Runic Artifex Desktop reads <see cref="State"/> when <see cref="StateChanged"/> is raised and passes it to
 /// <see cref="DesktopWindow.State"/> and <see cref="DesktopWindow.StateChanged"/>. Report
 /// <see cref="DesktopWindowCapabilities.State"/> in <see cref="IDesktopWindowHost.Capabilities"/> and apply
 /// <see cref="DesktopWindowHostOptions.Placement"/> when opening. Use the units of the host's own
@@ -107,9 +107,9 @@ public interface IDesktopWindowStateHost : IDesktopWindowHost
 /// </summary>
 /// <remarks>
 /// <para>
-/// Runic Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>. Report
+/// Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>. Report
 /// <see cref="DesktopWindowCapabilities.Bounds"/> and <see cref="DesktopWindowCapabilities.MinimumSize"/> in
-/// <see cref="IDesktopWindowHost.Capabilities"/> for the operations the window supports; Runic Desktop calls a member only
+/// <see cref="IDesktopWindowHost.Capabilities"/> for the operations the window supports; Desktop calls a member only
 /// with its flag. With <see cref="DesktopWindowCapabilities.Bounds"/>, report <see cref="DesktopWindowState.Bounds"/>
 /// in the state in the units <see cref="SetBoundsAsync"/> takes, and <see cref="DesktopWindowState.VisibleBounds"/>
 /// and <see cref="DesktopWindowState.IsSnapped"/> where the toolkit knows them.
@@ -123,7 +123,7 @@ public interface IDesktopBoundsWindowHost : IDesktopWindowHost
 {
     /// <summary>Moves and resizes the window in one native operation, so it is never shown moved but not resized.</summary>
     /// <param name="bounds">
-    /// The frame in the units of <see cref="DesktopWindowState.Bounds"/>, checked by Runic Desktop: a positive size, and
+    /// The frame in the units of <see cref="DesktopWindowState.Bounds"/>, checked by Desktop: a positive size, and
     /// <see cref="DesktopWindowBounds.X"/> and <see cref="DesktopWindowBounds.Y"/> both set or both
     /// <see langword="null"/>, which keeps the top-left corner where it is.
     /// </param>
@@ -148,14 +148,14 @@ public interface IDesktopBoundsWindowHost : IDesktopWindowHost
 /// </summary>
 /// <remarks>
 /// <para>
-/// Runic Desktop finds it by type, like <see cref="IDesktopBoundsWindowHost"/>, and calls its members only when
+/// Desktop finds it by type, like <see cref="IDesktopBoundsWindowHost"/>, and calls its members only when
 /// <see cref="IDesktopWindowHost.Capabilities"/> includes <see cref="DesktopWindowCapabilities.Placement"/>. Each
 /// member runs on the window's own thread and completes when the window has been asked; report the result through
 /// <see cref="IDesktopWindowStateHost.StateChanged"/>, with <see cref="DesktopWindowState.Placement"/> in the units the
 /// host applies at open (<see cref="DesktopWindowHostOptions.Placement"/>).
 /// </para>
 /// <para>
-/// Runic Desktop checks the arguments and refuses a <see cref="DesktopWindowOptions.Kiosk"/> window before it calls a
+/// Desktop checks the arguments and refuses a <see cref="DesktopWindowOptions.Kiosk"/> window before it calls a
 /// member. A host without it, or without the flag, makes <see cref="DesktopWindow.MaximizeAsync"/>,
 /// <see cref="DesktopWindow.RestoreAsync"/> and <see cref="DesktopWindow.SetPlacementAsync"/> fail with
 /// <c>window-capability-unavailable</c>.
@@ -182,7 +182,7 @@ public interface IDesktopShowStateWindowHost : IDesktopWindowHost
 
     /// <summary>Gives the open window a placement, as <see cref="DesktopWindowHostOptions.Placement"/> gives a window that opens.</summary>
     /// <param name="placement">
-    /// The placement, checked by Runic Desktop: <see cref="DesktopWindowPlacement.X"/> and
+    /// The placement, checked by Desktop: <see cref="DesktopWindowPlacement.X"/> and
     /// <see cref="DesktopWindowPlacement.Y"/> both set or both <see langword="null"/>, which keeps the position, and a
     /// <see cref="DesktopWindowPlacement.Width"/> or <see cref="DesktopWindowPlacement.Height"/> of zero or less keeps that
     /// dimension.
@@ -200,9 +200,9 @@ public interface IDesktopShowStateWindowHost : IDesktopWindowHost
 /// <summary>An optional native host that enters full screen and places its window on a chosen monitor.</summary>
 /// <remarks>
 /// <para>
-/// Runic Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>. Report
+/// Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>. Report
 /// <see cref="DesktopWindowCapabilities.FullScreen"/> and <see cref="DesktopWindowCapabilities.MonitorPlacement"/> in
-/// <see cref="IDesktopWindowHost.Capabilities"/> for the operations the window supports; Runic Desktop calls a member only
+/// <see cref="IDesktopWindowHost.Capabilities"/> for the operations the window supports; Desktop calls a member only
 /// with its flag. When opening, apply <see cref="DesktopWindowHostOptions.MonitorId"/> and a
 /// <see cref="DesktopWindowPlacement.FullScreen"/> placement, and report <see cref="DesktopWindowState.IsFullScreen"/>,
 /// <see cref="DesktopWindowState.MonitorId"/> and <see cref="DesktopWindowPlacement.FullScreen"/> in the state. Monitor
@@ -230,7 +230,7 @@ public interface IDesktopPlacementWindowHost : IDesktopWindowHost
 
 /// <summary>An optional native host whose spell checker takes languages.</summary>
 /// <remarks>
-/// Runic Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>, and calls
+/// Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>, and calls
 /// <see cref="SetSpellCheckingLanguagesAsync"/> after <see cref="DesktopHost.SetSpellCheckingLanguagesAsync"/>, and after
 /// the window opened when the languages changed while it was opening. When opening, apply
 /// <see cref="DesktopWindowHostOptions.SpellCheckingLanguages"/>. A host whose checker has no languages, such as
@@ -247,7 +247,7 @@ public interface IDesktopSpellCheckingWindowHost : IDesktopWindowHost
 
 /// <summary>An optional native host that reports whether its window is active, minimized and visible.</summary>
 /// <remarks>
-/// Runic Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>, reads <see cref="Activity"/> when
+/// Desktop finds it by type, like <see cref="IDesktopWindowStateHost"/>, reads <see cref="Activity"/> when
 /// <see cref="ActivityChanged"/> is raised, and passes it to <see cref="DesktopWindow.Activity"/> and
 /// <see cref="DesktopWindow.ActivityChanged"/>. Report <see cref="DesktopWindowCapabilities.Activity"/> in
 /// <see cref="IDesktopWindowHost.Capabilities"/>, and raise the event when the window gains or loses the keyboard focus,
@@ -265,7 +265,7 @@ public interface IDesktopActivityWindowHost : IDesktopWindowHost
 
 /// <summary>An optional native host that changes its window's light or dark appearance while it is open.</summary>
 /// <remarks>
-/// Runic Desktop finds it by type and calls <see cref="SetColorSchemeAsync"/> after
+/// Desktop finds it by type and calls <see cref="SetColorSchemeAsync"/> after
 /// <see cref="DesktopWindow.SetColorSchemeAsync"/> and <see cref="DesktopHost.SetColorSchemeAsync"/>. Report
 /// <see cref="DesktopWindowCapabilities.ColorScheme"/> in <see cref="IDesktopWindowHost.Capabilities"/>. The page's
 /// <c>prefers-color-scheme</c> should follow, as it does for <see cref="DesktopWindowHostOptions.ColorScheme"/>.
@@ -284,7 +284,7 @@ public interface IDesktopColorSchemeWindowHost : IDesktopWindowHost
 
 /// <summary>An optional native host that changes the direction of its window's native parts while it is open.</summary>
 /// <remarks>
-/// Runic Desktop finds it by type and calls <see cref="SetLayoutDirectionAsync"/> after
+/// Desktop finds it by type and calls <see cref="SetLayoutDirectionAsync"/> after
 /// <see cref="DesktopWindow.SetLayoutDirectionAsync"/>. Report <see cref="DesktopWindowCapabilities.LayoutDirection"/> in
 /// <see cref="IDesktopWindowHost.Capabilities"/>. The page keeps its own <c>dir</c>, as for
 /// <see cref="DesktopWindowHostOptions.LayoutDirection"/>.
@@ -303,7 +303,7 @@ public interface IDesktopLayoutDirectionWindowHost : IDesktopWindowHost
 /// <summary>An optional native host that shows the menu bar and context menus.</summary>
 /// <remarks>
 /// <para>
-/// Runic Desktop finds it by type and calls <see cref="SetMenuBarAsync"/> once the window has opened and again after
+/// Desktop finds it by type and calls <see cref="SetMenuBarAsync"/> once the window has opened and again after
 /// every <see cref="DesktopHost.SetMenuBar"/>, whatever <see cref="DesktopWindowHostOptions.MenuBarPresentation"/> says:
 /// the host shows the bar only for <see cref="DesktopMenuBarPresentation.Native"/>, but matches the items' shortcuts
 /// for every presentation, after the page has seen the key and left it alone. Report
@@ -322,9 +322,9 @@ public interface IDesktopLayoutDirectionWindowHost : IDesktopWindowHost
 public interface IDesktopMenuWindowHost : IDesktopWindowHost
 {
     /// <summary>
-    /// Gets or sets the commands of the window's menu items: Runic Desktop sets a target that asks the window's
+    /// Gets or sets the commands of the window's menu items: Desktop sets a target that asks the window's
     /// <see cref="DesktopWindow.MenuCommands"/> and then <see cref="DesktopHost.MenuCommands"/>, and logs a target that
-    /// throws (event 3014). <see langword="null"/> until Runic Desktop sets it.
+    /// throws (event 3014). <see langword="null"/> until Desktop sets it.
     /// </summary>
     IDesktopMenuCommandTarget? MenuCommands { get; set; }
 
@@ -347,7 +347,7 @@ public interface IDesktopMenuWindowHost : IDesktopWindowHost
     /// <param name="cancellationToken">Closes the menu; the task then completes as cancelled.</param>
     /// <returns>The chosen item, one of <paramref name="items"/>, or <see langword="null"/>.</returns>
     /// <remarks>
-    /// Runic Desktop calls it only when <see cref="IDesktopWindowHost.Capabilities"/> includes
+    /// Desktop calls it only when <see cref="IDesktopWindowHost.Capabilities"/> includes
     /// <see cref="DesktopWindowCapabilities.ContextMenu"/>. A new context menu of the window dismisses the open one,
     /// which completes with <see langword="null"/>, as does a menu open while the window closes.
     /// </remarks>
@@ -357,7 +357,7 @@ public interface IDesktopMenuWindowHost : IDesktopWindowHost
 
 /// <summary>Hosts one Desktop surface in a platform-native window.</summary>
 /// <remarks>
-/// Runic Desktop creates one host per opened window, calls its members from arbitrary threads, and disposes it
+/// Desktop creates one host per opened window, calls its members from arbitrary threads, and disposes it
 /// after it closes. Implementations marshal native work to the thread that owns the window.
 /// </remarks>
 public interface IDesktopWindowHost : IAsyncDisposable
@@ -377,7 +377,7 @@ public interface IDesktopWindowHost : IAsyncDisposable
         DesktopWindowCapabilities.Resize | DesktopWindowCapabilities.Move;
 
     /// <summary>Occurs once after the native window has closed, whether the user or <see cref="CloseAsync"/> closed it.</summary>
-    /// <remarks>It may be raised on the window's owning thread; Runic Desktop then disposes the host.</remarks>
+    /// <remarks>It may be raised on the window's owning thread; Desktop then disposes the host.</remarks>
     event EventHandler? Closed;
 
     /// <summary>Gets whether the native window is open.</summary>
@@ -395,7 +395,7 @@ public interface IDesktopWindowHost : IAsyncDisposable
     /// <param name="options">The initial window state.</param>
     /// <param name="cancellationToken">Cancels opening.</param>
     /// <returns>A task that completes when the window exists and navigation has started.</returns>
-    /// <remarks>A failed or cancelled open must release any native resources it created; Runic Desktop then disposes the host.</remarks>
+    /// <remarks>A failed or cancelled open must release any native resources it created; Desktop then disposes the host.</remarks>
     ValueTask OpenAsync(Uri url, DesktopWindowHostOptions options, CancellationToken cancellationToken = default);
 
     /// <summary>Navigates the open window's WebView to <paramref name="url"/>.</summary>
@@ -448,7 +448,7 @@ public interface IDesktopWindowHost : IAsyncDisposable
     /// <param name="cancellationToken">Cancels the operation.</param>
     /// <returns>A task that completes when the move has started.</returns>
     /// <remarks>
-    /// Runic Desktop ignores a faulted task, so a host that cannot move the window may return a task faulted with
+    /// Desktop ignores a faulted task, so a host that cannot move the window may return a task faulted with
     /// <see cref="NotSupportedException"/>. Do not throw synchronously: that ends the session's receive loop.
     /// </remarks>
     ValueTask BeginMoveAsync(CancellationToken cancellationToken = default);
@@ -459,7 +459,7 @@ public interface IDesktopWindowHost : IAsyncDisposable
     /// <param name="cancellationToken">Cancels the queued request.</param>
     /// <returns>A task that completes when the request has been passed to the platform's accessibility API.</returns>
     /// <remarks>
-    /// Runic Desktop calls it only when <see cref="Capabilities"/> includes
+    /// Desktop calls it only when <see cref="Capabilities"/> includes
     /// <see cref="DesktopWindowCapabilities.Announcements"/>. The default throws <see cref="NotSupportedException"/>.
     /// </remarks>
     ValueTask AnnounceAsync(string message, DesktopAnnouncementPriority priority, CancellationToken cancellationToken = default) =>
@@ -467,7 +467,7 @@ public interface IDesktopWindowHost : IAsyncDisposable
 }
 
 /// <summary>Describes the immutable initial state of an embedded window host.</summary>
-/// <remarks>Runic Desktop derives these values from <see cref="DesktopWindowOptions"/>.</remarks>
+/// <remarks>Desktop derives these values from <see cref="DesktopWindowOptions"/>.</remarks>
 public sealed record DesktopWindowHostOptions
 {
     /// <summary>When set, suppress user close requests and invoke this callback. CloseAsync must bypass it.</summary>
@@ -538,7 +538,7 @@ public sealed record DesktopWindowHostOptions
 
     /// <summary>
     /// Gets what the window does with navigation away from the application, new windows, downloads and developer tools
-    /// (<see cref="DesktopWindowOptions.WebContent"/>). Runic Desktop resolves the Development default, so
+    /// (<see cref="DesktopWindowOptions.WebContent"/>). Desktop resolves the Development default, so
     /// <see cref="DesktopWebContentPolicy.DevTools"/> is never <see langword="null"/> here.
     /// </summary>
     /// <remarks>
@@ -594,7 +594,7 @@ public sealed record DesktopWindowHostOptions
     /// <remarks>
     /// A host reporting <see cref="DesktopWindowCapabilities.Ownership"/> keeps the window above its owner, as a
     /// toolkit's transient or owned window does. Use the handle only on the window's UI thread, and only while opening
-    /// and closing the window. Runic Desktop passes zero to a host without the capability.
+    /// and closing the window. Desktop passes zero to a host without the capability.
     /// </remarks>
     public nint OwnerHandle { get; init; }
 
@@ -622,7 +622,7 @@ public sealed record DesktopWindowHostOptions
     /// <see langword="true"/> by default.
     /// </summary>
     /// <remarks>
-    /// Runic Desktop applies <see langword="false"/> through <see cref="DocumentStartScript"/>, which then sets
+    /// Desktop applies <see langword="false"/> through <see cref="DocumentStartScript"/>, which then sets
     /// <c>spellcheck="false"</c> on every document's root element, so a host that runs that script need do nothing
     /// more. A host with a spell checker that is off until it is turned on, such as WebKitGTK's, turns it on.
     /// </remarks>
@@ -642,10 +642,10 @@ public sealed record DesktopWindowHostOptions
     /// </summary>
     public Action<DesktopDiagnostic>? DiagnosticSink { get; init; }
 
-    // The Bridge handshake log of the presentation (WebUiEmbeddedHostOptions.StartupProgress), for Runic's own hosts.
+    // The Bridge handshake log of the presentation (WebUiEmbeddedHostOptions.StartupProgress), for Runic Artifex's own hosts.
     internal Action<string>? StartupProgress { get; init; }
 
-    // The connection deadline's startup signals (WebUiEmbeddedHostOptions.StartupSignal), for Runic's own hosts.
+    // The connection deadline's startup signals (WebUiEmbeddedHostOptions.StartupSignal), for Runic Artifex's own hosts.
     internal Action<Internal.WebViewStartupSignal>? StartupSignal { get; init; }
 
     /// <summary>
@@ -653,10 +653,10 @@ public sealed record DesktopWindowHostOptions
     /// the host's usual data store.
     /// </summary>
     /// <remarks>
-    /// Runic Desktop sets it for the windows of a hosted application (the Runic host protocol, <c>rax-host/1</c>): their
+    /// Desktop sets it for the windows of a hosted application (the Runic Artifex host protocol, <c>rax-host/1</c>): their
     /// cookies, storage and caches must stay in memory, shared by the windows of the same key and by no other window, so
     /// the hosted application's server never receives the host application's cookies and two hosted applications never
-    /// share storage. Runic Desktop gives a key only to a host that implements
+    /// share storage. Desktop gives a key only to a host that implements
     /// <see cref="IDesktopEphemeralDataStoreWindowHost"/>; a hosted window fails to open on any other. Experimental with the
     /// rest of the protocol; see <c>docs/experimental.md</c>.
     /// </remarks>
@@ -672,7 +672,7 @@ internal sealed class DesktopWindowHostFactoryAdapter(IDesktopWindowHostFactory 
 }
 
 // A window host inside a window of its own toolkit, whose announcements its page makes while the page has the
-// keyboard focus (I-203): RaxWebView in WPF, where WpfPlatformServices announces for the WPF window. Runic Desktop
+// keyboard focus (I-203): RaxWebView in WPF, where WpfPlatformServices announces for the WPF window. Desktop
 // gives it the window's in-page announcer (WebUiWindow.AnnounceInPageAsync), which reports false when no page is
 // connected, and prepares the page's live regions when a page connects.
 /// <summary>
@@ -680,7 +680,7 @@ internal sealed class DesktopWindowHostFactoryAdapter(IDesktopWindowHostFactory 
 /// data store that is not persisted, which only the windows of the same key share.
 /// </summary>
 /// <remarks>
-/// Runic Desktop shows a hosted application's window (the Runic host protocol, <c>rax-host/1</c>) only in a window host
+/// Desktop shows a hosted application's window (the Runic Artifex host protocol, <c>rax-host/1</c>) only in a window host
 /// that implements it, since the window's page would otherwise share the host application's cookies and storage.
 /// RunicArtifex.Desktop.Gtk4 implements it with an ephemeral WebKitNetworkSession for each key. Experimental with the rest of the
 /// protocol; see <c>docs/experimental.md</c>.

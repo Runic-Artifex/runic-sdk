@@ -34,7 +34,7 @@ let
         ++ extra
       );
     };
-  # Every SDK package's lock file except RunicArtifex.Application.Views.Translations': it is the only one with Runic
+  # Every SDK package's lock file except RunicArtifex.Application.Views.Translations': it is the only one with Runic Artifex
   # Translations, which no example here uses and which releases on its own. A train builds the SDK against a Translations
   # release before nuget.org has it (eng/train/README.md, "Train feed"), and these fetches come from nuget.org.
   sdkLockFiles =

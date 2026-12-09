@@ -4,15 +4,15 @@
     <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
   </PropertyGroup>
   <Import Project="../../../eng/build/desktop.props" />
-  <!-- ASP.NET Core Kestrel as Runic Desktop's presentation server (X2). RunicArtifex.Desktop has no ASP.NET Core reference and
+  <!-- ASP.NET Core Kestrel as Runic Artifex Desktop's presentation server (X2). RunicArtifex.Desktop has no ASP.NET Core reference and
        creates this server by name (PresentationServers.KestrelFactoryType) when the application references this package
        and not RunicArtifex.Desktop.NativeServer. The package has no public API. -->
   <PropertyGroup>
     <AssemblyName>RunicArtifex.Desktop.Kestrel</AssemblyName>
     <RootNamespace>RunicArtifex.Desktop.Kestrel</RootNamespace>
     <PackageId>RunicArtifex.Desktop.Kestrel</PackageId>
-    <Title>Runic Desktop Kestrel server</Title>
-    <Description>Serves Runic Desktop surfaces from ASP.NET Core Kestrel.</Description>
+    <Title>Runic Artifex Desktop Kestrel server</Title>
+    <Description>Serves Runic Artifex Desktop surfaces from ASP.NET Core Kestrel.</Description>
     <PackageTags>runic-artifex;dotnet;desktop;webview;kestrel;aspnetcore</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsAotCompatible>true</IsAotCompatible>

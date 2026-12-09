@@ -169,7 +169,7 @@ public sealed class InMemoryBridgeTransport : IBridgeConnectionTransport, IDispo
         return Encoding.UTF8.GetString(reply.Span);
     }
 
-    // Marks a connection as a side panel's page of the window (RaxConnectionKind.SidePanel), as Runic Desktop's panel
+    // Marks a connection as a side panel's page of the window (RaxConnectionKind.SidePanel), as Runic Artifex Desktop's panel
     // slot admits it (sdk#864). Mark it before its first request.
     internal void MarkSidePanel(string connectionKey)
     {

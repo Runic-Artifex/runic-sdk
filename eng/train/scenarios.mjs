@@ -326,7 +326,7 @@ async function tools(context) {
     if (result.code !== 0 || !result.output.split(/\s+/).includes(expected))
       context.fail('S5', 'run', `dotnet tool run ${command} --version: exit code ${result.code}, '${result.output.trim().split('\n')[0]}'; expected ${expected}`);
   }
-  // doctor checks the restored Runic package set (compatibility-set); what the runner lacks, such as WebKitGTK for
+  // doctor checks the restored Runic Artifex package set (compatibility-set); what the runner lacks, such as WebKitGTK for
   // desktop-runtime, is the machine's business, not the train's.
   if (!dotnet(context, 'S5', 'restore', ['restore'], { cwd: output })) return;
   const doctor = context.run('S5', 'dotnet', ['tool', 'run', 'rax', 'doctor'], { cwd: output });

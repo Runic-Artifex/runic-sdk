@@ -1,6 +1,6 @@
 // Trusted component mode for Angular guests (docs/hosted-regions.md, "Component mode"): the mount function that the
 // `component` build target of `@runic-artifex/vite-plugin-rax` calls for each element. It starts one Angular
-// application per element, zoneless, with the element's Runic instance, and renders the guest's standalone component
+// application per element, zoneless, with the element's Runic Artifex instance, and renders the guest's standalone component
 // into the element's shadow root.
 //
 // The component contract (`@runic-artifex/views/experimental`) allows no document stylesheets. Angular adds component
@@ -30,7 +30,7 @@ import { provideRaxInstance } from "@runic-artifex/angular";
 export interface RaxComponentMountOptions {
   /**
    * The providers of each element's application, after the ones the mount function adds (zoneless change detection,
-   * the element's Runic instance and the shadow root's styles). Leave out the document-level ones, such as the router's
+   * the element's Runic Artifex instance and the shadow root's styles). Leave out the document-level ones, such as the router's
    * history, `provideBrowserGlobalErrorListeners` and `Title`: a component touches no document-level state.
    */
   readonly providers?: ReadonlyArray<Provider | EnvironmentProviders>;
@@ -39,7 +39,7 @@ export interface RaxComponentMountOptions {
 /**
  * The mount function of an Angular guest's component: the default export of the component build's entry module.
  * Each element of the component gets an Angular application of its own, zoneless, whose `RAX_INSTANCE` is the
- * element's Runic instance, and `component`, a standalone component, renders in the element's shadow root. Its styles
+ * element's Runic Artifex instance, and `component`, a standalone component, renders in the element's shadow root. Its styles
  * (`styles`, `styleUrl`, with any `ViewEncapsulation` but `ShadowDom`) become constructable stylesheets of that shadow
  * root. Removing the element destroys the application and removes its stylesheets.
  *

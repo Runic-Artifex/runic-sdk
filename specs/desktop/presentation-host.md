@@ -5,12 +5,12 @@ requirements for `rax.desktop.presentation/1`.
 
 ## Scope
 
-Runic Desktop owns browser and embedded-WebView presentation hosting, local UI
+Runic Artifex Desktop owns browser and embedded-WebView presentation hosting, local UI
 transport, connected presentation sessions, request-scoped content delivery,
 and platform-window adapters. It carries application-owned payloads without
 interpreting their domain meaning.
 
-Runic Desktop does not define application commands, domain events, revisions,
+Desktop does not define application commands, domain events, revisions,
 asset manifests, localization, build or HMR behavior, framework state, or
 WebUI API compatibility. Those boundaries are fixed in the
 [ownership map](ownership.md).
@@ -60,7 +60,7 @@ across languages.
 - A credential admits a session only on its own surface. A host whose
   sessions are selected by their credential, with one surface per
   application, meets this by construction.
-- A multi-surface host, such as Runic Desktop, must support more than one
+- A multi-surface host, such as Desktop, must support more than one
   surface without requiring one listener per surface. A host with one surface
   per application is not required to.
 - Routes, credentials, sessions, capabilities, content, and window operations
@@ -199,7 +199,7 @@ start: it removes a folder in the user's temporary folder that carries the
 marker, whose marker it can itself open without sharing (no host uses the
 folder) and whose contents have not changed for a day, never a link, a reparse
 point or a folder the application named. The marker is the contract between
-hosts: any Runic host may remove such a folder, whichever host created it.
+hosts: any Runic Artifex host may remove such a folder, whichever host created it.
 
 Closing a window closes only resources owned by that presentation. It does not
 implicitly terminate its surface when other windows, sessions, or a server-only

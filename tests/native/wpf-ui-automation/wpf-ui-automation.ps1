@@ -1,4 +1,4 @@
-# UI Automation check of a WPF window with an embedded Runic web View: what Narrator reads and how keyboard focus
+# UI Automation check of a WPF window with an embedded Runic Artifex web View: what Narrator reads and how keyboard focus
 # moves between the WPF shell and the WebView2 content. It drives the published examples/wpf-hybrid-editor app.
 # See README.md beside this script.
 [CmdletBinding()]

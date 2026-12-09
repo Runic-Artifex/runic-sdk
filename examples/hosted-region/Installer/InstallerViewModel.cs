@@ -67,7 +67,7 @@ public sealed class InstallerViewModel : ReactiveObject, IDisposable
 
     // Why the page shows no check while it is detached: the fallback content says it (Frontend/index.html).
     public string CheckNote => _options.Elevated && OperatingSystem.IsMacOS()
-        // An elevated check refuses regions on macOS, where Runic cannot check which process connects to it (event 2026,
+        // An elevated check refuses regions on macOS, where Runic Artifex cannot check which process connects to it (event 2026,
         // refused). It would show only in a window of its own.
         ? "The system check runs as administrator, and on macOS such a check cannot show inside the installer's window."
         : "The system check is not shown right now. It shows again when the installer attaches it.";

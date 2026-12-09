@@ -1,4 +1,4 @@
-<!-- The Thumbnailer1 members Runic uses, written from the freedesktop.org Thumbnail Management D-Bus Specification
+<!-- The Thumbnailer1 members Runic Artifex uses, written from the freedesktop.org Thumbnail Management D-Bus Specification
      (https://wiki.gnome.org/DraftSpecs/ThumbnailerSpec). Not a copy of a thumbnailer's introspection data. -->
 <node>
   <interface name="org.freedesktop.thumbnails.Thumbnailer1">

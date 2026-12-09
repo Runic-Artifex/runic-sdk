@@ -21,7 +21,7 @@ internal static class CsWebUiPlacement
     // WebUI's own SetSize and SetPosition, which a window takes before it is shown, refuse values outside these.
     internal const int MinimumShowSize = 100, MaximumShowSize = 3840, MaximumShowX = 3000, MaximumShowY = 1800;
 
-    // The largest size a placement may ask for, as on Runic Desktop (WindowPlacementClamp.MaximumDimension).
+    // The largest size a placement may ask for, as on Runic Artifex Desktop (WindowPlacementClamp.MaximumDimension).
     internal const int MaximumDimension = 65_535;
 
     internal static RaxWindowPlacement ToRax(WebUiWindowPlacement placement) => new()
@@ -34,7 +34,7 @@ internal static class CsWebUiPlacement
     };
 
     // The native placement for target, from the window's current one: a missing position or size keeps the current, and
-    // the bounds stay on a work area that exists now, the one they overlap most or the nearest, by Runic Desktop's rule
+    // the bounds stay on a work area that exists now, the one they overlap most or the nearest, by Desktop's rule
     // (WindowPlacementClamp). Without a position (Wayland) only the size fits, to the largest work area, since the
     // compositor places the window.
     internal static WebUiWindowPlacement Fit(RaxWindowPlacement target, WebUiWindowPlacement current, WorkArea[] workAreas)

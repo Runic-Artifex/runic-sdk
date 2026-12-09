@@ -1,6 +1,6 @@
 # Views protocol 5: values and the canonical form
 
-This document belongs to the [Runic Application Views protocol](README.md), version 4. It defines how values are
+This document belongs to the [Runic Artifex Application Views protocol](README.md), version 4. It defines how values are
 written in messages (the wire value types) and the canonical form used to compare JSON values. The cases are in
 [`conformance/vectors/values`](conformance/vectors/values) and
 [`conformance/vectors/canonical`](conformance/vectors/canonical).
@@ -92,7 +92,7 @@ Examples: `P1DT2H3M4.5S`, `PT0.0000001S`, `-PT1H`, `P1D`, and the extremes `-P10
 | object | object | one member per field the contract defines, named by its wire name (below) |
 | union | object | a member `$case` (string) names the case; the other members are the fields of that case |
 | content reference | `{"kind", "id"}` or `null` | `kind` is the presented View's kind name and `id` the content's id (see [Content](README.md#content)) |
-| `text-reference` | object | a text reference of Runic Translations ([below](#text-reference)) |
+| `text-reference` | object | a text reference of Runic Artifex Translations ([below](#text-reference)) |
 | custom | any | a value type with its own codec; its contract specifies its JSON |
 
 ### Blobs and uploads
@@ -118,7 +118,7 @@ For objects and unions:
 
 ### `text-reference`
 
-A text reference identifies a message of a Runic Translations catalog, its typed arguments and an optional fallback
+A text reference identifies a message of a Translations catalog, its typed arguments and an optional fallback
 text, so that the page shows it in the window's language ([translated text](README.md#translated-text)). Its JSON is
 the reference as the
 [Translations transport](https://github.com/Runic-Artifex/translations/blob/main/specs/translations/transport-v2.md)
@@ -157,7 +157,7 @@ to the application as they are. Two conventions apply to the names that generate
 - Multi-word protocol tokens, such as `kind` and `reason` values, are kebab-case (`domain-failed`, `result-too-large`).
   A new token follows the rule.
 
-How Runic's .NET generator chooses the names is in the [language mappings](language-mappings.md#names). Enum names and
+How Runic Artifex's .NET generator chooses the names is in the [language mappings](language-mappings.md#names). Enum names and
 union case tags follow different conventions there on purpose.
 
 ## Canonical form

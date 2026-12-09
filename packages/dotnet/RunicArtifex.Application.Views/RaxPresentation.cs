@@ -165,7 +165,7 @@ public abstract class RaxWindow<TViewModel> : RaxView<TViewModel>, IRaxWindow wh
     /// presents, as WPF's <c>NavigationHost.GuardWindowClose</c> does.
     /// </para>
     /// <para>
-    /// Runic Desktop's embedded window asks it; the window closes when it returns <see langword="true"/>. A
+    /// Runic Artifex Desktop's embedded window asks it; the window closes when it returns <see langword="true"/>. A
     /// presentation that cannot keep its window open, CS-WebUI or a browser, opens unguarded and logs
     /// <c>WindowCloseGuardUnavailable</c> (event 1053). <see cref="RequestCloseAsync"/> asks it on every host.
     /// <see cref="CloseAsync"/>, <see cref="DisposeAsync"/> and a host shutdown (Ctrl+C, SIGTERM) close without
@@ -183,7 +183,7 @@ public abstract class RaxWindow<TViewModel> : RaxView<TViewModel>, IRaxWindow wh
     /// <para>
     /// A request while another request or a user close is being decided waits for the same decision. When the
     /// window may close, its visible window closes at once, and accepted operations finish before
-    /// <see cref="DisposeAsync"/> releases its scope, as after a user close. On Runic Desktop's embedded window the
+    /// <see cref="DisposeAsync"/> releases its scope, as after a user close. On Desktop's embedded window the
     /// request is the native close request, so a <c>DesktopWindowOptions.ConfirmCloseAsync</c> of the host is asked
     /// too. On CS-WebUI and in a browser, where the user's close cannot be guarded, this request still is.
     /// </para>
@@ -491,7 +491,7 @@ public sealed class RaxIgnoreAttribute : Attribute;
 /// annotated assembly. Without it, a property marked with <c>System.Text.Json.Serialization.JsonIgnoreAttribute</c>
 /// whose condition is <c>Always</c> (including an unspecified condition), or with <c>JsonExtensionDataAttribute</c>,
 /// is not part of the contract, throughout nested DTO graphs and including DTOs from assemblies that do not
-/// reference Runic. Conditional JSON ignores and <c>Never</c> stay included either way. ViewModel properties use
+/// reference Runic Artifex. Conditional JSON ignores and <c>Never</c> stay included either way. ViewModel properties use
 /// <see cref="RaxIgnoreAttribute"/>.
 /// </summary>
 /// <remarks>Adding or removing the attribute changes the generated contract, and the frontend's types with it.</remarks>

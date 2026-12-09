@@ -7,11 +7,11 @@ namespace RunicArtifex.Desktop.Gtk4;
 
 // B10: the GTK 4 window's menu bar, its shortcuts and its context menus.
 // - The bar is a GtkPopoverMenuBar built from a GMenu, above the web view in a vertical GtkBox, for the Native
-//   presentation of a decorated window. Runic does not use gtk_application_set_menubar, which depends on the shell
+//   presentation of a decorated window. Runic Artifex does not use gtk_application_set_menubar, which depends on the shell
 //   and would add application accels that run before the page.
 // - Every item has its own action in one GSimpleActionGroup ("rax.item-N"): stateless for plain items, a boolean
 //   state for check items, and an int32 state with the item's own target for radio items, so GTK draws the check or
-//   radio mark from the declaration and each item has its own enabled state. Runic handles activate, so GTK never
+//   radio mark from the declaration and each item has its own enabled state. Runic Artifex handles activate, so GTK never
 //   changes a state itself. Actions follow CanExecute and IsChecked when a popover of the bar is shown.
 // - The "accel" attribute shows the shortcut text without registering the key; the unhandled-key controller matches
 //   it after the page (GtkMenuShortcuts).
@@ -244,7 +244,7 @@ internal sealed partial class Gtk4WindowHost : IDesktopMenuWindowHost
     }
 
     // As AppKit validates items: enabled while the declaration and a target's CanExecute allow it, and check and radio
-    // items checked as the target's IsChecked answers. Runic sets the states; GTK never changes one itself.
+    // items checked as the target's IsChecked answers. Runic Artifex sets the states; GTK never changes one itself.
     private void RefreshBarActions(Gtk4MenuModel model)
     {
         try
@@ -270,7 +270,7 @@ internal sealed partial class Gtk4WindowHost : IDesktopMenuWindowHost
 
     private bool RunMenuItem(DesktopMenuItem item)
     {
-        // Runic Desktop's target logs and swallows a target's failure (event 3014).
+        // Runic Artifex Desktop's target logs and swallows a target's failure (event 3014).
         if (MenuCommands is not { } commands || !commands.CanExecute(item)) return false;
         commands.Execute(item);
         return true;

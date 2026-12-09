@@ -2,7 +2,7 @@
 
 The wire between a page and a native desktop host (the Rust host `runic-artifex-desktop` and the C++ host
 `runic_artifex::desktop`) when the host carries the page's transport (`__raxBridge`, the
-[host bridge](../application/README.md#host-bridge-page)) over a WebSocket of its surface. Like Runic Desktop's
+[host bridge](../application/README.md#host-bridge-page)) over a WebSocket of its surface. Like Runic Artifex Desktop's
 `webui-compat` profile, it is private wire ([wire profile](wire-profile.md)): no application, page or frontend SDK
 speaks it except through the host's own script. It is written down because the native hosts share it, so that they
 stay alike, and because the development tooling (the Vite plugin, `rax dev --browser`) names its bootstrap route. Its

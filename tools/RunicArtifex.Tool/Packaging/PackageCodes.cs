@@ -17,7 +17,7 @@ internal static class PackageCodes
 
     /// <summary>
     /// The target, or the selected runtime identifier, needs another operating system; several runtime identifiers; or a
-    /// runtime identifier Runic does not support, such as osx-x64. Exit 2.
+    /// runtime identifier Runic Artifex does not support, such as osx-x64. Exit 2.
     /// </summary>
     internal const string WrongOperatingSystem = "RAXPKG1004";
 

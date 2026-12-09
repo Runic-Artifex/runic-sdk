@@ -4,7 +4,7 @@ using RunicArtifex.Desktop;
 
 namespace RunicArtifex.Application.Views.Desktop;
 
-// Whether a Runic Desktop window's pages can only be reached from this computer, so the host may push them what it read
+// Whether a Runic Artifex Desktop window's pages can only be reached from this computer, so the host may push them what it read
 // from this computer's desktop (appearance/1): accessibility settings and a custom palette describe the user at this
 // computer, and are fingerprinting bits for anyone else. The rule CS-WebUI's window locality applies to unowned dialogs
 // (sdk#834, CsWebUiWindowLocality), for a DesktopHost:

@@ -1,11 +1,11 @@
-# Runic Desktop
+# Runic Artifex Desktop
 
-Runic Desktop is a managed .NET runtime for web-powered desktop applications.
+Desktop is a managed .NET runtime for web-powered desktop applications.
 It serves application content from a loopback server, carries the connection between
 the page and .NET, and opens the interface in an installed browser or an
 embedded platform WebView. For calls between JavaScript and .NET, use
-[Runic Windows and Views](https://github.com/Runic-Artifex/sdk/tree/main/packages/dotnet/RunicArtifex.Application.Views.Desktop)
-(`RunicArtifex.Application.Views.Desktop`), whose Bridge runs on Runic Desktop. It does not load the native WebUI library.
+[Runic Artifex Windows and Views](https://github.com/Runic-Artifex/sdk/tree/main/packages/dotnet/RunicArtifex.Application.Views.Desktop)
+(`RunicArtifex.Application.Views.Desktop`), whose Bridge runs on Desktop. It does not load the native WebUI library.
 
 ## Capabilities
 
@@ -134,7 +134,7 @@ fallback opens without the grant.
 The retained `webui-compat/52f9e75` direct-capability profile cannot carry a
 structured invocation failure on its legacy wire response. It reports only the
 stable empty compatibility result while the host emits a redacted,
-correlation-bearing diagnostic. Runic Application Views hosted through
+correlation-bearing diagnostic. Runic Artifex Application Views hosted through
 `RunicArtifex.Application.Views.Desktop` report their own typed, redacted, correlation-bearing errors.
 
 ## Troubleshooting
@@ -161,12 +161,12 @@ reports each missing prerequisite with a stable code and remediation:
 
 ## Relationship to WebUI and CS-WebUI
 
-Runic Desktop began as a behavioral port of WebUI. WebUI remains a compatibility
+Desktop began as a behavioral port of WebUI. WebUI remains a compatibility
 oracle for its established window, bridge, binding, content, and lifecycle
-behavior, while Runic Desktop owns its implementation and public API.
+behavior, while Desktop owns its implementation and public API.
 
 [CS-WebUI](https://github.com/Runic-Artifex/cs-webui) remains the independently
-maintained .NET binding for unmodified upstream WebUI. Runic Desktop has no
+maintained .NET binding for unmodified upstream WebUI. Desktop has no
 production dependency on CS-WebUI or the WebUI native library.
 
 The internal WebUI-profile engine remains differential evidence; it is not part
@@ -177,17 +177,17 @@ compatibility boundary.
 
 ## Product contract
 
-Runic Desktop implements the language-neutral
-[Runic Desktop presentation contract](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/README.md). The contract defines
+Desktop implements the language-neutral
+[Desktop presentation contract](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/README.md). The contract defines
 host, surface, window, session, request, streaming, cancellation, security, and
 error semantics independently of .NET and TypeScript APIs. Its
-[ownership map](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/ownership.md) keeps Runic Application Views, Assets,
-Translations, Vite, and framework responsibilities with their existing Runic
+[ownership map](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/ownership.md) keeps Runic Artifex Application Views, Assets,
+Translations, Vite, and framework responsibilities with their existing Runic Artifex
 products.
 
 ## License and attribution
 
-Runic Desktop is MIT licensed. Its managed bridge implementation is informed by
+Desktop is MIT licensed. Its managed bridge implementation is informed by
 WebUI's MIT-licensed wire protocol and TypeScript bridge. The upstream license
 is retained in `eng/licenses/WebUI-LICENSE.txt` and the relevant attribution is
 recorded in `NOTICE`.
@@ -196,7 +196,7 @@ recorded in `NOTICE`.
 
 With `RunicArtifex.Desktop.Kestrel`, set `RaxDesktopMinimalHost=true` to use the opt-in empty ASP.NET Core builder
 with explicit Kestrel core and socket transport. A NativeAOT linker feature switch
-removes the default slim-builder path. Runic's surface, transport and admission
+removes the default slim-builder path. Runic Artifex's surface, transport and admission
 behavior is retained; default configuration providers are omitted. Test any custom
 service assumptions. See the SDK's [size and tuning guide](https://docs.runic-artifex.eu/guides/desktop/size-and-tuning/).
 Any value other than `true` or `false` fails the build with

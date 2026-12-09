@@ -1,4 +1,4 @@
-# DynamicData on current Runic SDK
+# DynamicData on current Runic Artifex SDK
 
 This .NET 10 example keeps 100,000 immutable rows in a shared `SourceCache`
 and presents a small, independently virtualized collection per window. The
@@ -22,7 +22,7 @@ The build fails when the checkout is not at the pinned revision; pass
 `-p:RaxCheckDynamicDataForkRevision=false` to try another revision.
 The source dependency is explicit; it is not an SDK shipping dependency. To
 copy the example outside this repository, replace the SDK source imports and
-project references with the corresponding Runic packages, and the fork source
+project references with the corresponding Runic Artifex packages, and the fork source
 reference with the [`RunicArtifex.DynamicData`](https://www.nuget.org/packages/RunicArtifex.DynamicData)
 package from nuget.org (`RunicArtifex.DynamicData.Reactive` for the System.Reactive
 flavor). The Primitives flavor keeps upstream's namespaces (`DynamicData`,
@@ -80,7 +80,7 @@ pull requests it skips.
 The fork reviews upstream DynamicData monthly
 ([procedure](https://github.com/Runic-Artifex/DynamicData/blob/main/docs/maintenance.md#monthly-upstream-review))
 and publishes tested commits as `v{version}` releases, pushed to nuget.org as
-`RunicArtifex.DynamicData` and `RunicArtifex.DynamicData.Reactive`. Runic pins the
+`RunicArtifex.DynamicData` and `RunicArtifex.DynamicData.Reactive`. Runic Artifex pins the
 stable [`10.0.0`](https://github.com/Runic-Artifex/DynamicData/releases/tag/v10.0.0);
 the fork's `main` publishes `10.1.0-rax.N` prereleases after it.
 Its [fork differences](https://github.com/Runic-Artifex/DynamicData/blob/main/docs/fork-differences.md)

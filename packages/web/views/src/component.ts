@@ -1,9 +1,9 @@
-// Trusted component mode (specs/application/README.md, "Runic instances"; host-protocol.md, `region-component/1`): a
+// Trusted component mode (specs/application/README.md, "Runic Artifex instances"; host-protocol.md, `region-component/1`): a
 // guest's Views as a custom element in the host page's own document. The `component` build target of
 // `@runic-artifex/vite-plugin-rax` bundles this module, the guest's framework runtime and its own copy of this
 // package into one ES module, which defines the element when it loads.
 //
-// Each element owns a Runic instance on its own Bridge and mounts the guest's Views in an open shadow root, with the
+// Each element owns a Runic Artifex instance on its own Bridge and mounts the guest's Views in an open shadow root, with the
 // bundle's CSS as constructable stylesheets. The bundle's copy of this package defaults to the instance of its one
 // connected element (scope.ts), so code outside a provider never reaches the host page's instance. The element touches
 // no document-level state: no history, no global listeners, no `<html lang dir>` and no document stylesheets.
@@ -27,7 +27,7 @@ export interface RaxComponentContext {
   readonly root: ShadowRoot;
   /** The element in the shadow root to render the framework's root into. */
   readonly container: HTMLElement;
-  /** The element's Runic instance: provide it to the framework binding (`RaxInstanceProvider` and the like). */
+  /** The element's Runic Artifex instance: provide it to the framework binding (`RaxInstanceProvider` and the like). */
   readonly instance: RaxInstance;
   /** The element's tag name, also the prefix for other custom elements the component defines. */
   readonly tag: string;

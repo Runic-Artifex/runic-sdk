@@ -29,7 +29,7 @@ internal sealed record SpellingEnvironment(SpellingPlatform Platform, Func<strin
 // Where dictionaries are looked for and installed (README.md, "Where dictionaries are").
 internal static class SpellingFolders
 {
-    // The folder all Runic applications of the user share: $XDG_DATA_HOME/rax, %LOCALAPPDATA%\Runic,
+    // The folder all Runic Artifex applications of the user share: $XDG_DATA_HOME/rax, %LOCALAPPDATA%\Runic,
     // ~/Library/Application Support/Runic.
     internal static string SharedRaxFolder(SpellingEnvironment environment) => environment.Platform switch
     {

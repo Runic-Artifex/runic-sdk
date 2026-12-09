@@ -3,7 +3,7 @@ using System.Text.Unicode;
 
 namespace RunicArtifex.Platform.Runtime;
 
-// Encodes secrets for Runic's IDesktopSecretStore providers. Internal: a mutable array of secret material is not a
+// Encodes secrets for Runic Artifex's IDesktopSecretStore providers. Internal: a mutable array of secret material is not a
 // public helper signature (W319-003 rt-02). The Windows and macOS providers reach it through their existing
 // InternalsVisibleTo; RunicArtifex.Platform.Linux.Portal compiles this file itself, so no new cross-package internals are needed.
 internal static class SecretEncoding

@@ -12,7 +12,7 @@ win-x64, win32 10.0.26100, .NET SDK 10.0.403, win25-vs2026 20261021.278.1; start
 
 ## S1: with the hello-world floor (CI, 2026-10-31)
 
-`native-server.yml` platform job of PR #782 (S1). The hello-world rows are a program without Runic that prints its URL line as serve-only does. A NativeAOT hello world takes 11.1 ms here, the Runic example on the native server 17.2 ms.
+`native-server.yml` platform job of PR #782 (S1). The hello-world rows are a program without Runic Artifex that prints its URL line as serve-only does. A NativeAOT hello world takes 11.1 ms here, the Runic Artifex example on the native server 17.2 ms.
 
 win-x64, win32 10.0.26100, .NET SDK 10.0.403, win25-vs2026 20261021.278.1; startup medians of 9 serve-only runs.
 

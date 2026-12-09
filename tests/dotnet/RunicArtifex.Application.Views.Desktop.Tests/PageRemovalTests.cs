@@ -6,7 +6,7 @@ using TUnit.Core;
 using static DesktopChecks;
 
 
-// A page leaving a navigation region on Runic Desktop (W250-044). The browser closes a page after it received the
+// A page leaving a navigation region on Runic Artifex Desktop (W250-044). The browser closes a page after it received the
 // state that removed it, so its close request can arrive after .NET released the page's route. The host's browser is a
 // wire-level client: it reads the shell's state, opens and closes pages the way the generated client does.
 internal sealed class PageRemovalTests

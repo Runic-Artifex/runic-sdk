@@ -7,7 +7,7 @@ namespace RunicArtifex.Platform;
 [Flags]
 public enum DesktopClipboardFormats
 {
-    /// <summary>Nothing Runic reads.</summary>
+    /// <summary>Nothing Runic Artifex reads.</summary>
     None = 0,
     /// <summary>Unicode text, read through <see cref="ITextClipboard.ReadTextAsync"/>.</summary>
     Text = 1 << 0,
@@ -69,7 +69,7 @@ public sealed record DesktopClipboardContent
 /// <summary>The window's clipboard with text, HTML, Rich Text Format, PNG images and file lists, and a watch of its formats.</summary>
 /// <remarks>
 /// <para>
-/// Every window clipboard of Runic implements this interface: take it in a ViewModel's constructor, or test
+/// Every window clipboard of Runic Artifex implements this interface: take it in a ViewModel's constructor, or test
 /// <see cref="IWindowPlatformServices.Clipboard"/> with <c>as IDesktopClipboard</c>. A custom
 /// <see cref="ITextClipboard"/> stays text-only. Each operation runs on the window's native thread, as the text
 /// operations do; before the window opens it reports <see cref="PlatformUnavailableReason.OwnerUnavailable"/>, and once it
@@ -91,7 +91,7 @@ public interface IDesktopClipboard : ITextClipboard
 {
     /// <summary>Reads which formats the clipboard has, without reading any of them.</summary>
     /// <param name="cancellationToken">Cancels before the request reaches the window.</param>
-    /// <returns>The formats; <see cref="DesktopClipboardFormats.None"/> for an empty clipboard or one with only formats Runic does not read.</returns>
+    /// <returns>The formats; <see cref="DesktopClipboardFormats.None"/> for an empty clipboard or one with only formats Runic Artifex does not read.</returns>
     ValueTask<PlatformResult<DesktopClipboardFormats>> GetFormatsAsync(CancellationToken cancellationToken = default);
 
     /// <summary>Reads bounded HTML; a successful <see langword="null"/> means no HTML.</summary>

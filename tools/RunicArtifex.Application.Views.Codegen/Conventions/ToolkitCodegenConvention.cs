@@ -5,7 +5,7 @@ using RunicArtifex.Application.Views.Codegen.Toolkit;
 /// <summary>
 /// CommunityToolkit.Mvvm commands: IRelayCommand and IAsyncRelayCommand, typed
 /// or not, plus the generated cancel command. Execution and IsRunning go
-/// through the Toolkit API directly; there is no Runic runtime adapter. Async
+/// through the Toolkit API directly; there is no Runic Artifex runtime adapter. Async
 /// commands run through the assembly's generated RaxToolkitCommands
 /// (<see cref="BridgeSupportFiles.Toolkit"/>).
 /// </summary>

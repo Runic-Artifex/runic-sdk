@@ -1,6 +1,6 @@
 # Train compatibility gate
 
-Runic Command Line (command-line), Runic Translations (translations) and Runic SDK release as one train
+Runic Artifex Command Line (command-line), Runic Artifex Translations (translations) and Runic Artifex SDK release as one train
 (D060, D043.7: Command Line, then Translations, then SDK). This gate restores, builds and runs real consumers of one
 combination of the three repositories' packages with warnings as errors, before any of them is published (D061.11 to
 D061.20). The audit that designed it and the incompatibilities it names (I1 to I7) are in

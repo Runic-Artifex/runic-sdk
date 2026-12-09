@@ -15,7 +15,7 @@ project does not silently change its language, analyzer or package settings.
 of their build-mode switch (`RaxApplicationBuildMode`, `RaxAssetsBuildMode`).
 `Development` is the default; CI selects `Verification`, which treats warnings as errors and enables
 NuGet audit and trim/AOT analyzers for shipping projects. A shipping project sets
-`Runic<Component>ShippingProject`, which also marks it trimmable and AOT-compatible
+`Rax<Component>ShippingProject`, which also marks it trimmable and AOT-compatible
 unless it sets `RaxTrimmable=false` (the test-only `RunicArtifex.Application.Testing` does);
 build-time tools such as BridgeCodegen leave it unset. Package versions come
 from `eng/Versions.props`: `RaxSdkVersion`, and `RaxCsWebUiPackageVersion`
@@ -86,7 +86,7 @@ It also keeps the other links that leave a package on the release tag:
 
 - Packing a project with a `PackageReadmeFile` packs a copy of the README in which
   this repository's `blob/main` and `tree/main` links name the tag and relative
-  links become absolute links at the tag. A remaining `main` link of any Runic
+  links become absolute links at the tag. A remaining `main` link of any Runic Artifex
   Artifex repository fails the pack; link to the package registry or the
   documentation portal instead. Nothing else in the README changes: the copy is
   written byte for byte, so backslashes such as shell line continuations survive

@@ -3,11 +3,11 @@ using RunicArtifex.Platform;
 
 namespace RunicArtifex.Desktop.Internal;
 
-// The modifier names of the shortcut labels Runic writes itself (DesktopMenuPlanner.DisplayText): the Win32 menus and
+// The modifier names of the shortcut labels Runic Artifex writes itself (DesktopMenuPlanner.DisplayText): the Win32 menus and
 // the in-page menu bar. One source names all three, so a label never mixes two languages: the application's
 // (DesktopPlatformTexts, English for a name it leaves out) once it sets one, else on Windows the keyboard layout's
 // (GetKeyNameText: Strg and Umschalt on a German layout), else English. GTK and AppKit draw their own labels.
-// GetKeyNameText reads the calling thread's layout, so only a Runic Desktop window thread reads it (ReadKeyboardLayout:
+// GetKeyNameText reads the calling thread's layout, so only a Runic Artifex Desktop window thread reads it (ReadKeyboardLayout:
 // when the window opens, is activated and its input language changes), and every bar plans with the names it read last.
 // Without such a window, as on CS-WebUI, the names are English unless the application sets them.
 // RunicArtifex.Desktop.Gtk4 and RunicArtifex.Application.Views.CsWebUi link this file. Without unsafe code or LibraryImport, which

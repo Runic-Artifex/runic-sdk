@@ -1,8 +1,8 @@
 # Spell checking in an application
 
-A Runic application can check spelling in two ways.
+A Runic Artifex application can check spelling in two ways.
 
-- **The webview's checker.** Runic Desktop turns it on and sets its languages for the whole application
+- **The webview's checker.** Runic Artifex Desktop turns it on and sets its languages for the whole application
   ([RunicArtifex.Desktop, Spell checking](../packages/dotnet/RunicArtifex.Desktop/README.md#spell-checking)). It is enough for
   fields in the user's own language. It cannot check one field in German and another in English: the checkers of
   WebKitGTK and macOS belong to the process, and WebView2 cannot be told the languages at all.
@@ -39,7 +39,7 @@ A Runic application can check spelling in two ways.
        await dictionaries.DownloadAsync(availability.Download!, progress, cancellationToken);
    ```
 
-   A download is shared by every Runic application of the user, so a language downloaded in one is checked in all.
+   A download is shared by every Runic Artifex application of the user, so a language downloaded in one is checked in all.
 4. Offer "Add to dictionary" with `userWords.AddAsync(word)`, and suggestions with `checker.Suggest(word)`.
 
 English (United States and United Kingdom) ships with the package. The system's Hunspell dictionaries are used where

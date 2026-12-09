@@ -13,8 +13,8 @@ linux-x64, linux 7.3.0, .NET SDK 10.0.403; startup medians of 15 serve-only runs
 ## S1: startup without OpenSSL and ICU, and the hello-world floor (2026-10-31)
 
 Local runs of `measure.mjs` (`RAX_MEASURE_MODES="aot fdd"`, 21 runs) on the same machine, before (main `11b487a93`)
-and after S1. The hello-world rows are a program without Runic that prints its URL line as serve-only does
-(`hello-world/`): the rest of a row's "URL ready" is Runic's. In a UTF-8 locale, .NET's console loads ICU for its
+and after S1. The hello-world rows are a program without Runic Artifex that prints its URL line as serve-only does
+(`hello-world/`): the rest of a row's "URL ready" is Runic Artifex's. In a UTF-8 locale, .NET's console loads ICU for its
 charset lookup in any program that writes to it, serve-only included, so the second table runs with `LANG=C` to show
 what the host itself loads. On this NixOS machine a framework-dependent process maps ICU and OpenSSL when it starts
 (the Nix-packaged runtime links them), so their column means nothing for `fdd` here.
@@ -53,7 +53,7 @@ ReadyToRun (framework-dependent, native server, after S1; `startup.mjs`, 21 runs
 
 ## S1: with the hello-world floor (CI, 2026-10-31)
 
-`native-server.yml` platform job of PR #782 (S1). The hello-world rows are a program without Runic that prints its URL line as serve-only does.
+`native-server.yml` platform job of PR #782 (S1). The hello-world rows are a program without Runic Artifex that prints its URL line as serve-only does.
 
 linux-x64, linux 7.0.0-1017-azure, .NET SDK 10.0.403, ubuntu24 20261026.354.1; startup medians of 9 serve-only runs.
 

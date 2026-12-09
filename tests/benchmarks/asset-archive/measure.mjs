@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Startup cost of an embedded Runic Assets archive (S1, D053.25), Linux only (the program reads /proc).
+// Startup cost of an embedded Runic Artifex Assets archive (S1, D053.25), Linux only (the program reads /proc).
 //
 //   node tests/benchmarks/asset-archive/measure.mjs [output-directory]
 //

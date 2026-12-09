@@ -2,7 +2,7 @@
 // as npm.cmd, which dev must find through PATHEXT and start through cmd.exe. The fixture's frontend runs here as an npm
 // project: dev's build installs it (`npm ci`, through the Views targets, which start it through cmd.exe; since 0.24 dev
 // runs no install of its own, devtools-library-dx S3), dev starts its watcher (`npm run dev`, which copies the page to
-// Frontend/dist), and the Runic Desktop host serves that directory (`--browser`, serve-only). A page edit then reaches
+// Frontend/dist), and the Runic Artifex Desktop host serves that directory (`--browser`, serve-only). A page edit then reaches
 // the served page, so the watcher that npm started is running. The repository turns the frontend install off for its
 // own projects (Directory.Build.props) and the fixture lies below the repository's Bun workspace without being a
 // member, so the smoke turns the install on and makes the frontend its own root. The page is read through dev's --browser address with the code of the

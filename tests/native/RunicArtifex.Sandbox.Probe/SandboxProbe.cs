@@ -10,7 +10,7 @@ using static RunicArtifex.Sandbox.Probe.ProbeWindow;
 namespace RunicArtifex.Sandbox.Probe;
 
 /// <summary>
-/// <c>--sandbox-probe &lt;outside&gt;</c>: what Runic Desktop can do in the App Sandbox without a dialog. It prints the
+/// <c>--sandbox-probe &lt;outside&gt;</c>: what Runic Artifex Desktop can do in the App Sandbox without a dialog. It prints the
 /// window's capability snapshot and the application services that report themselves unavailable, saves a file in the
 /// container twice through a save lease, keeps it with a security-scoped bookmark, and finds that a file outside the
 /// container, which the user never chose, can be neither saved nor bookmarked.

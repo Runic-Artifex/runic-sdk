@@ -1,4 +1,4 @@
-// Runic Inspect's translation editor (#957): the panel's state machine against the replies of Runic Translations'
+// Runic Artifex Inspect's translation editor (#957): the panel's state machine against the replies of Runic Artifex Translations'
 // in-page editing API (translations#182): read, edit, switch locale, save, 422 diagnostics, 409 conflict with
 // reapply or discard, 403 and failures.
 import assert from "node:assert/strict";

@@ -28,7 +28,7 @@ if (args is ["hosted"])
                 {
                     ApplicationName = "System check",
                     // The check needs administrator rights where the installer has them (README, "Elevated"): it accepts
-                    // an elevated host, and Runic then checks that its parent is that host, elevated and the same user.
+                    // an elevated host, and Runic Artifex then checks that its parent is that host, elevated and the same user.
                     // Unelevated, this changes nothing.
                     AllowElevatedHost = true,
                 },
@@ -37,7 +37,7 @@ if (args is ["hosted"])
     }
     catch (RaxHostedApplicationException error)
     {
-        // Started with `hosted` but not by a Runic host, such as from a terminal.
+        // Started with `hosted` but not by a Runic Artifex host, such as from a terminal.
         Console.Error.WriteLine($"The check runs hosted only when a Runic application starts it ({error.Code}): {error.Message}");
         return 1;
     }

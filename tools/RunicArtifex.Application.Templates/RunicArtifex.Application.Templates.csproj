@@ -4,8 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <PackageId>RunicArtifex.Application.Templates</PackageId>
     <PackageVersion Condition="'$(PackageVersion)' == ''">$(RaxSdkVersion)</PackageVersion>
-    <Title>Runic Application project template</Title>
-    <Description>The dotnet new rax-app template for Runic Views Window applications with a React, Vue, Svelte, SvelteKit, or Angular frontend, and the rax-view item template that adds a View to an existing project.</Description>
+    <Title>Runic Artifex Application project template</Title>
+    <Description>The dotnet new rax-app template for Runic Artifex Views Window applications with a React, Vue, Svelte, SvelteKit, or Angular frontend, and the rax-view item template that adds a View to an existing project.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageType>Template</PackageType>
     <IncludeContentInPack>true</IncludeContentInPack>

@@ -1,10 +1,10 @@
 # RunicArtifex.Platform.Linux.DBus
 
-D-Bus client and service API for Runic applications on Linux: connections to the
+D-Bus client and service API for Runic Artifex applications on Linux: connections to the
 session and system buses, typed values, calls, properties, signals, well-known names
 and exported objects. Many Linux desktop integrations are plain D-Bus services, such
 as UDisks2, UPower, NetworkManager and MPRIS media players; this package is how a
-Runic application talks to them, or offers its own.
+Runic Artifex application talks to them, or offers its own.
 
 Targets .NET 10 and NativeAOT; it uses no reflection. A source generator turns
 introspection XML into typed proxies and services. The wire protocol comes from
@@ -296,7 +296,7 @@ as `org.freedesktop.DBus.Error.ServiceUnknown` or a service's own error. The
 message is the peer's text, meant for logs. A closed connection reports
 `DBusException.Disconnected`, a call past its `Timeout` reports
 `DBusException.NoReply`, and cancelling a call's token throws
-`OperationCanceledException` and ignores the reply. Higher-level Runic services
+`OperationCanceledException` and ignores the reply. Higher-level Runic Artifex services
 built on this package report their outcomes as `PlatformResult`.
 
 ## Platforms

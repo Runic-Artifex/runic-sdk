@@ -20,7 +20,7 @@
   } = $props();
   let Resolved = $derived(content ? registry[content.kind as R["kind"]] as Component<{ page: R }> | undefined : undefined);
   const development = isDevelopment();
-  // A missing kind is reported to the component's Runic instance.
+  // A missing kind is reported to the component's Runic Artifex instance.
   const instance = getRaxInstance();
   $effect.pre(() => {
     const kind = content && !Resolved && !missing && !development ? content.kind : undefined;

@@ -8,12 +8,12 @@
     <AssemblyName>RunicArtifex.Desktop.Gtk4</AssemblyName>
     <RootNamespace>RunicArtifex.Desktop.Gtk4</RootNamespace>
     <PackageId>RunicArtifex.Desktop.Gtk4</PackageId>
-    <Title>Runic Desktop GTK 4</Title>
-    <Description>Explicit GTK 4 and WebKitGTK 6 embedded presentation provider for Runic Desktop.</Description>
+    <Title>Runic Artifex Desktop GTK 4</Title>
+    <Description>Explicit GTK 4 and WebKitGTK 6 embedded presentation provider for Runic Artifex Desktop.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <IsAotCompatible>true</IsAotCompatible>
     <IsTrimmable>true</IsTrimmable>
-    <!-- The GTK 4 window host honours Runic Desktop's experimental rax-host/1 data store option. -->
+    <!-- The GTK 4 window host honours Runic Artifex Desktop's experimental rax-host/1 data store option. -->
     <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
   </PropertyGroup>
   <ItemGroup>

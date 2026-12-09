@@ -1,4 +1,4 @@
-// Where a Runic Translations message is defined, for Runic Inspect's "open in editor" (#956). The open action never takes
+// Where a Runic Artifex Translations message is defined, for Runic Artifex Inspect's "open in editor" (#956). The open action never takes
 // a path from the page for a message: it asks the Translations dev server's message API (`GET
 // /__rax-translations/message`, vite-plugin-rax-translations 0.12 in project mode) for the message's locale, on the
 // same development server, and opens the `.ramf2`/`.mf2` source that answer names. So it opens only a source the
@@ -9,7 +9,7 @@ import { request as httpsRequest } from "node:https";
 import type { AddressInfo } from "node:net";
 import type { RaxSourceLocation } from "./sources.js";
 
-/** A message as Runic Inspect names it: its catalog, key and the locale whose text the page shows. */
+/** A message as Inspect names it: its catalog, key and the locale whose text the page shows. */
 export interface MessageReference {
   readonly catalog: string;
   readonly key: string;
@@ -80,7 +80,7 @@ export async function findMessageSource(server: TranslationsServer, message: Mes
 }
 
 /**
- * This development server's Translations message API reply for a message (`message.locales[]`), for Runic Inspect's
+ * This development server's Translations message API reply for a message (`message.locales[]`), for Inspect's
  * requests over Vite's HMR connection (sources.ts, `answerClientRequest`). Undefined when the API is not there or
  * refuses.
  */

@@ -151,7 +151,7 @@ package's `MacDesktopBlock`, without runtime-generated delegates.
 
 - Running the desktop's `.thumbnailer` programs on Linux, sandboxed with
   bubblewrap as GNOME does, where no Thumbnailer1 service runs: on GNOME and
-  KDE, Runic returns only what their file managers cached.
+  KDE, Runic Artifex returns only what their file managers cached.
 - Writing thumbnails to the Linux cache, and the shared repositories of
   removable media (`.sh_thumbnails`).
 - Requests for several files at once, which Thumbnailer1 can batch.

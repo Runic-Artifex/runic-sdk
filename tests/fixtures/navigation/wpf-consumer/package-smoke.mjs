@@ -1,7 +1,7 @@
 // Proves that the packed RunicArtifex.Navigation.Wpf installs and runs in a plain WPF app
 // (W240-001 §8, §11). It checks the package layout, restores the consumer in a temporary
 // copy from the packed feed, asserts that the restored graph holds RunicArtifex.Navigation and
-// RunicArtifex.Navigation.Wpf as its only Runic packages and that NuGet imports no Runic build
+// RunicArtifex.Navigation.Wpf as its only Runic Artifex packages and that NuGet imports no Runic Artifex build
 // assets, builds it with warnings as errors, and on Windows runs it with --smoke: show the
 // window, push, Back, exit 0.
 // Other platforms stop after the build, because WPF runs only on Windows.
@@ -35,7 +35,7 @@ assert.ok(dotnet, "dotnet is not on PATH.");
 
 const nupkg = join(feed, `${id}.${version}.nupkg`);
 assert.ok(existsSync(nupkg), `Pack ${id} ${version} into ${feed} first.`);
-// 1. Layout, and RunicArtifex.Navigation as the only Runic dependency.
+// 1. Layout, and RunicArtifex.Navigation as the only Runic Artifex dependency.
 verifyPackageLayout(nupkg, id, version);
 const raxDependencies = nupkgDependencies(nupkg).filter(name => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(name));
 assert.deepEqual(raxDependencies, ["RunicArtifex.Navigation"], `${id} depends on ${raxDependencies.join(", ")}`);
@@ -66,12 +66,12 @@ try {
 </configuration>`);
   run(["restore", "WpfConsumer.csproj", ...properties]);
 
-  // 2. Only RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf are Runic libraries in the restored graph.
+  // 2. Only RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf are Runic Artifex libraries in the restored graph.
   const assets = JSON.parse(readFileSync(join(directory, "obj/project.assets.json"), "utf8"));
   const rax = Object.keys(assets.libraries).filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library)).sort();
   assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`, `${id}/${version}`].sort(), `Unexpected Runic libraries: ${rax.join(", ")}`);
 
-  // 3. NuGet imports no Runic build assets.
+  // 3. NuGet imports no Runic Artifex build assets.
   const raxImports = [];
   for (const file of readdirSync(join(directory, "obj")).filter(name => /\.nuget\.g\.(props|targets)$/.test(name))) {
     const imports = [...readFileSync(join(directory, "obj", file), "utf8").matchAll(/<Import\s+Project="([^"]+)"/g)].map(([, path]) => path);

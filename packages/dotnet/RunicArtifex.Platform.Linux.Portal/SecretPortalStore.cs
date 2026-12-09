@@ -75,7 +75,7 @@ internal sealed partial class SecretPortalStore : IDesktopSecretStore
             if (keyring is null) return new PlatformResult<byte[]?>.Success(null);
             byte[] key = await KeyAsync(keyring, token).ConfigureAwait(false);
             var search = Search(service, account);
-            // libsecret's replace matches the whole attribute set, so secret-tool may add an item next to Runic's for the
+            // libsecret's replace matches the whole attribute set, so secret-tool may add an item next to Runic Artifex's for the
             // same service and account: the most recently modified one is the secret, the later one in the file on a tie.
             LibsecretKeyring.Item? newest = null;
             foreach (var (attributes, blob) in keyring.Items)
@@ -416,7 +416,7 @@ internal sealed partial class SecretPortalStore : IDesktopSecretStore
         finally { if (added) handle.DangerousRelease(); }
     }
 
-    // An advisory lock on <keyring>.lock that serialises Runic's writers; null when another writer held it too long.
+    // An advisory lock on <keyring>.lock that serialises Runic Artifex's writers; null when another writer held it too long.
     private async Task<IAsyncDisposable?> LockAsync(CancellationToken cancellationToken)
     {
         string directory = Path.GetDirectoryName(_path)!;

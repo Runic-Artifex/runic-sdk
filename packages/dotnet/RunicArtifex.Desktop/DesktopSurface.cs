@@ -173,7 +173,7 @@ public sealed class DesktopSurface : IAsyncDisposable, Internal.IWindowCloseDrai
     /// A page connects once it has authenticated with the surface's session credential. The events of one page run
     /// one at a time, <see cref="DesktopConnectionEventKind.Connected"/> before
     /// <see cref="DesktopConnectionEventKind.Disconnected"/>, and its disconnection follows every call of that page
-    /// the surface accepted, such as a Bridge call of Runic Windows and Views. Every subscription receives every
+    /// the surface accepted, such as a Bridge call of Runic Artifex Windows and Views. Every subscription receives every
     /// event, in subscription order. Subscribing does not change how the page navigates or reloads. With
     /// <see cref="DesktopHostOptions.WaitForConnection"/>, opening the window returns after its page's
     /// <see cref="DesktopConnectionEventKind.Connected"/> handlers, so a handler must not wait for that open.
@@ -1183,7 +1183,7 @@ public sealed partial class DesktopWindow : IAsyncDisposable
     /// window. After the window closed it reports the window inactive and not visible.
     /// </para>
     /// <para>
-    /// Runic Windows read it through <c>IRaxWindowPresentation</c> (RunicArtifex.Application.Views), which a ViewModel takes
+    /// Runic Artifex Windows read it through <c>IRaxWindowPresentation</c> (RunicArtifex.Application.Views), which a ViewModel takes
     /// in its constructor on every host.
     /// </para>
     /// </remarks>
@@ -1286,7 +1286,7 @@ public sealed partial class DesktopWindow : IAsyncDisposable
     private string? _colorSchemeScope;
 
     /// <summary>
-    /// Gets the light or dark appearance the window shows now, as Runic set it: its own scheme
+    /// Gets the light or dark appearance the window shows now, as Runic Artifex set it: its own scheme
     /// (<see cref="DesktopWindowOptions.ColorScheme"/> or its last <see cref="SetColorSchemeAsync"/>), else the
     /// application's (<see cref="DesktopHost.ColorScheme"/>); <see cref="DesktopColorScheme.NoPreference"/> when it
     /// follows the system.
@@ -1417,7 +1417,7 @@ public sealed partial class DesktopWindow : IAsyncDisposable
     /// <para>
     /// Requires <see cref="DesktopWindowCapabilities.LayoutDirection"/>. It applies what
     /// <see cref="DesktopWindowOptions.LayoutDirection"/> applies when the window opens: on Windows the frame, caption
-    /// buttons, system menu and native menu bar are mirrored; on Linux the GTK window and Runic's widgets in it, such as
+    /// buttons, system menu and native menu bar are mirrored; on Linux the GTK window and Runic Artifex's widgets in it, such as
     /// the menu bar, change direction. The page keeps its own layout, which it sets with <c>&lt;html dir&gt;</c>
     /// (<c>syncDocumentLocale</c> in <c>@runic-artifex/views</c>). macOS reports no capability: AppKit lays windows out
     /// for the application bundle's localization.
@@ -1453,7 +1453,7 @@ public sealed partial class DesktopWindow : IAsyncDisposable
     /// An item of <see cref="DesktopHostOptions.MenuBar"/> asks the window's target first: on macOS the key window's.
     /// It is enabled while <see cref="IDesktopMenuCommandTarget.CanExecute"/> returns <see langword="true"/> and runs
     /// <see cref="IDesktopMenuCommandTarget.Execute"/> when chosen, when its shortcut is pressed, or through
-    /// <see cref="TryExecuteMenuItemAsync"/>. Runic Windows set it for a root ViewModel that implements
+    /// <see cref="TryExecuteMenuItemAsync"/>. Runic Artifex Windows set it for a root ViewModel that implements
     /// <c>IRaxMenuCommandSource</c>.
     /// </remarks>
     public IDesktopMenuCommandTarget? MenuCommands

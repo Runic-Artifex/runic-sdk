@@ -10,7 +10,7 @@ using RunicArtifex.Navigation.ReactiveUI;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 #endif
 
-// A consumer of the packed navigation ReactiveUI adapter and nothing else from Runic: no
+// A consumer of the packed navigation ReactiveUI adapter and nothing else from Runic Artifex: no
 // RunicArtifex.Application.Views, generator or host (package-smoke.mjs checks the restored graph). Model-context
 // scheduling comes from RunicArtifex.Application.Views.ReactiveUI, so this consumer uses ReactiveUI's default scheduler.
 await using var context = new RaxModelContext();

@@ -12,7 +12,7 @@ using RunicArtifex.Desktop.Internal;
 // key and takes typed keys. Run with --window-chrome on macOS.
 //
 // The mouse-downs are NSEvents sent to the window, which hit-tests them to the web view as the window server's would.
-// performWindowDragWithEvent:, zoom: and miniaturize: of Runic's window class are replaced by recorders, so the run
+// performWindowDragWithEvent:, zoom: and miniaturize: of Runic Artifex's window class are replaced by recorders, so the run
 // counts the calls without starting AppKit's drag loop or changing the window.
 internal static partial class MacOsWindowChromeSmoke
 {
@@ -58,7 +58,7 @@ internal static partial class MacOsWindowChromeSmoke
         Console.WriteLine("WINDOW CHROME DONE");
     });
 
-    // The window class is Runic's own; the recorders replace NSWindow's methods for its windows only.
+    // The window class is Runic Artifex's own; the recorders replace NSWindow's methods for its windows only.
     private static unsafe void InstallRecorders(nint windowClass)
     {
         var name = Marshal.PtrToStringUTF8(ClassName(windowClass));

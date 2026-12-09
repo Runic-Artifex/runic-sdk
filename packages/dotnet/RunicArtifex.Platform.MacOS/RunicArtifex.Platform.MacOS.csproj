@@ -4,7 +4,7 @@
     <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <PackageId>RunicArtifex.Platform.MacOS</PackageId>
-    <Description>AppKit owned file dialogs, scoped file access, text clipboard, desktop services and privileged actions for Runic on macOS.</Description>
+    <Description>AppKit owned file dialogs, scoped file access, text clipboard, desktop services and privileged actions for Runic Artifex on macOS.</Description>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsAotCompatible>true</IsAotCompatible>

@@ -1,6 +1,6 @@
 # RunicArtifex.Platform.Linux.Gtk4
 
-GTK 4 services for a Runic application with an explicitly selected GTK 4 desktop host.
+GTK 4 services for a Runic Artifex application with an explicitly selected GTK 4 desktop host.
 
 The package has no public API. RunicArtifex.Application.Views.Desktop creates its services for each
 GTK 4 window from `DesktopPlatformServices.ForWindow` and `services.AddRaxPlatformServices()`: the

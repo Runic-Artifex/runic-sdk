@@ -27,7 +27,7 @@ namespace RunicArtifex.Application.Views.Menus;
 //   Changed from CanExecuteChanged and, for check marks (IRaxMenuCheckedSource), from the ViewModel's PropertyChanged.
 //   A custom IDesktopMenuCommandTarget without it is asked when the state is built.
 
-// The bar a host declares and its application-wide commands: DesktopHost on Runic Desktop, RaxCsWebUiHost's bar on
+// The bar a host declares and its application-wide commands: DesktopHost on Runic Artifex Desktop, RaxCsWebUiHost's bar on
 // CS-WebUI. MenuBarChanged may be raised on any thread.
 internal interface IMenuBarSource
 {

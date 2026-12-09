@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 // The train feed (local-planning COMPATIBILITY.md 3.4; eng/train/README.md, "Train feed"): builds sdk against
-// the Runic Command Line and Runic Translations releases of its train before they are on nuget.org.
+// the Runic Artifex Command Line and Runic Artifex Translations releases of its train before they are on nuget.org.
 //
 //   bun eng/ci/train-feed.mjs prepare [--output <dir>] [--cli run@<commit>|run:<id>] [--translations run@<commit>|run:<id>]
 //   bun eng/ci/train-feed.mjs exit [--wait <minutes>] [--out <dir>] [--tree <checkout>] [--dry-run]

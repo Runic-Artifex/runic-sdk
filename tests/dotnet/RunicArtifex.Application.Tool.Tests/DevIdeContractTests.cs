@@ -85,7 +85,7 @@ internal sealed partial class ToolTests
         Equal("CS1002", rebuild.Groups["code"].Value);
         Equal("[host] /src/App/CounterViewModel.cs",
             Regex.Match("[host] /src/App/CounterViewModel.cs(18,5): error CS1002: ; expected", MsCompilePattern).Groups[1].Value);
-        // A frontend module that does not compile, from the Runic Vite plugin after dev's [vite] label (#1160).
+        // A frontend module that does not compile, from the Runic Artifex Vite plugin after dev's [vite] label (#1160).
         Match frontend = Regex.Match("[vite] /src/App/Frontend/src/App.tsx(29,50): error RAXVITE008: [vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'.",
             DocumentedDiagnosticPattern);
         Equal(("/src/App/Frontend/src/App.tsx", "29", "50", "RAXVITE008"),

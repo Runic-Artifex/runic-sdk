@@ -5,14 +5,14 @@ using RunicArtifex.Desktop.Internal;
 using RunicArtifex.Platform;
 
 // M1 (D045.2, D045.4) on the macOS runner: the application lifecycle that DesktopEventLoop.Run owns. finishLaunching
-// once, Runic's application delegate, the Dock menu and its commands, reopen, and the quit Apple event: refused by
+// once, Runic Artifex's application delegate, the Dock menu and its commands, reopen, and the quit Apple event: refused by
 // ConfirmQuitAsync, refused by a window's close guard, and accepted with no window open, which cancels
 // ShutdownRequested and lets Run return the application's result. The events are sent to the process itself from the
 // main thread, where AppKit handles them, as the Dock, a script or loginwindow send them (the logout one names its
 // reason). The Apple Event Manager hands an event a process sends itself straight to the handler, and AESend reports
-// errAETimeout as soon as Runic's handler suspends it to wait for the decision, so the sender cannot see the reply that
-// Runic resumes later: the smoke reads the replies Runic resumed (MacOsApplication.ResumedQuitReplies) instead. Another
-// process, such as the Dock, receives the reply when Runic resumes it. Run with --lifecycle on macOS.
+// errAETimeout as soon as Runic Artifex's handler suspends it to wait for the decision, so the sender cannot see the reply that
+// Runic Artifex resumes later: the smoke reads the replies Runic Artifex resumed (MacOsApplication.ResumedQuitReplies) instead. Another
+// process, such as the Dock, receives the reply when Runic Artifex resumes it. Run with --lifecycle on macOS.
 internal static partial class MacOsLifecycleSmoke
 {
     private static readonly TimeSpan StepTimeout = TimeSpan.FromSeconds(15);
@@ -181,7 +181,7 @@ internal static partial class MacOsLifecycleSmoke
         return status;
     }
 
-    // The error number of the count-th quit reply Runic resumed.
+    // The error number of the count-th quit reply Runic Artifex resumed.
     private static async Task<long> ReplyAsync(int count)
     {
         await WaitAsync(() => MacOsApplication.ResumedQuitReplies.Count >= count, $"the quit reply {count} resumed");

@@ -43,7 +43,7 @@ public sealed class RaxUnionAttribute(params Type[] cases) : Attribute
         : throw new ArgumentException("A Runic union needs at least one concrete case.", nameof(cases));
 }
 
-/// <summary>Sets the stable discriminator used for one case of a Runic union.</summary>
+/// <summary>Sets the stable discriminator used for one case of a Runic Artifex union.</summary>
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Struct, AllowMultiple = false, Inherited = false)]
 public sealed class RaxUnionCaseAttribute(string name) : Attribute
 {

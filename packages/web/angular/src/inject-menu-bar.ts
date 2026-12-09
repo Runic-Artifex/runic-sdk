@@ -39,7 +39,7 @@ export interface InjectMenuBarOptions extends Omit<MenuBarControllerOptions, "si
 }
 
 /**
- * Follows the window's declared menu bar (Runic Desktop's `DesktopMenuBarPresentation.Page`) as a signal, as headless
+ * Follows the window's declared menu bar (Runic Artifex Desktop's `DesktopMenuBarPresentation.Page`) as a signal, as headless
  * state for the application's own menubar (for example the CDK Menu's `cdkMenuBar`), through
  * `createMenuBarController`, for the lifetime of the injection context. Destruction disposes the controller. Under
  * server rendering (`PLATFORM_ID` `"server"`) it creates none and stays `connecting`.

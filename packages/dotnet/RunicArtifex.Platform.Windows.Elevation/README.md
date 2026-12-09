@@ -1,6 +1,6 @@
 # RunicArtifex.Platform.Windows.Elevation
 
-Declared privileged actions for Runic applications on Windows: the application
+Declared privileged actions for Runic Artifex applications on Windows: the application
 starts a NativeAOT helper with the UAC prompt (`ShellExecuteExW` and `runas`),
 and the helper sends its output back and takes cancellation over a named pipe.
 Arguments are an argument vector, never a shell command line.
@@ -63,7 +63,7 @@ is reserved: every exit code of a helper that ran is its own.
 | --- | --- |
 | `ApplicationDirectory` | Where relative helper paths start. Default: `AppContext.BaseDirectory`. |
 | `Programs` | Each action's `WindowsProgram`; the generated `WindowsElevation` fills it. |
-| `Owner` | The window that owns the UAC prompt, so the prompt comes to the front: an `INativeWindowOwner`, such as a Runic Desktop window's `NativeOwner`. Its handle is read on the window's thread when the prompt is shown; a window that has closed by then leaves the prompt unowned. |
+| `Owner` | The window that owns the UAC prompt, so the prompt comes to the front: an `INativeWindowOwner`, such as a Runic Artifex Desktop window's `NativeOwner`. Its handle is read on the window's thread when the prompt is shown; a window that has closed by then leaves the prompt unowned. |
 | `TerminateAfterCancellation` | How long a cancelled action may run before its process is terminated (exit code `WindowsPrivilegedActions.TerminatedExitCode`, 1223). Default: never. The process handle UAC returns to a non-elevated application may not allow termination; the run then ends with `Failed(PermissionDenied)` while the helper may still run. |
 
 ### Output and cancellation

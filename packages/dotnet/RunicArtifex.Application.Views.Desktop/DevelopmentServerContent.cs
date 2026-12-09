@@ -3,7 +3,7 @@ using RunicArtifex.Desktop;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// The Runic Desktop side of <see cref="DevelopmentServerForwarding"/>: a Window's resources after its own (a path
+/// The Runic Artifex Desktop side of <see cref="DevelopmentServerForwarding"/>: a Window's resources after its own (a path
 /// relative to its document), and the host listener's paths outside every Window (root-relative paths such as the Vite
 /// DevTools dock's).
 /// </summary>

@@ -27,7 +27,7 @@ public sealed record MacOSDesktopOptions
     /// </summary>
     /// <remarks>
     /// <para>
-    /// Each time the submenu opens, Runic lists the application's recent documents
+    /// Each time the submenu opens, Runic Artifex lists the application's recent documents
     /// (<c>NSDocumentController.recentDocumentURLs</c>, the list the Dock menu also shows), most recent first, with
     /// their display names and file icons, above a Clear Menu item that empties the list and is disabled while it is
     /// empty. Choosing a document delivers its path as an open request (<c>IDesktopOpenRequests.Opened</c> of
@@ -41,7 +41,7 @@ public sealed record MacOSDesktopOptions
     /// the one for the delivered path and reopens the document with <c>IDesktopFileBookmarks.OpenDocumentAsync</c>.
     /// </para>
     /// <para>
-    /// Runic adds Open Recent to the main menu that it completes, as the other standard menus, not to a main menu of
+    /// Runic Artifex adds Open Recent to the main menu that it completes, as the other standard menus, not to a main menu of
     /// the application's own. <see cref="DesktopStandardMenuTitles.OpenRecent"/> and
     /// <see cref="DesktopStandardMenuTitles.ClearMenu"/> give the titles. The first host started with this option
     /// adds it; the menu stays for the process.
@@ -55,19 +55,19 @@ public sealed record MacOSDesktopOptions
     /// </summary>
     /// <remarks>
     /// <para>
-    /// <see cref="DesktopEventLoop"/> sets Runic's own application delegate before the application's code runs; an
+    /// <see cref="DesktopEventLoop"/> sets Runic Artifex's own application delegate before the application's code runs; an
     /// application that sets <c>NSApp.delegate</c> itself replaces it and loses quit handling, reopen, the Dock menu, open
-    /// requests and universal links. Runic's delegate forwards every message it does not handle to this object, such as
+    /// requests and universal links. Runic Artifex's delegate forwards every message it does not handle to this object, such as
     /// <c>applicationDidFinishLaunching:</c>, <c>applicationDidBecomeActive:</c> or
     /// <c>applicationShouldTerminateAfterLastWindowClosed:</c>, and also <c>applicationWillFinishLaunching:</c>
-    /// after its own handling. It asks this object when Runic does not answer: a Dock menu while
+    /// after its own handling. It asks this object when Runic Artifex does not answer: a Dock menu while
     /// <see cref="DockMenu"/> is empty, a continued user activity that is not one of the application's universal links,
     /// and reopen, whose answer it uses after raising <see cref="DesktopHost.ReopenRequested"/>.
-    /// <c>applicationShouldTerminate:</c> is Runic's: use <see cref="DesktopHostOptions.ConfirmQuitAsync"/>. The
+    /// <c>applicationShouldTerminate:</c> is Runic Artifex's: use <see cref="DesktopHostOptions.ConfirmQuitAsync"/>. The
     /// open-documents and get-URL Apple events go to the open requests of RunicArtifex.Platform.MacOS, not to
     /// <c>application:openURLs:</c>.
     /// </para>
-    /// <para>Runic retains the object for the process lifetime. The first host started with one supplies it.</para>
+    /// <para>Runic Artifex retains the object for the process lifetime. The first host started with one supplies it.</para>
     /// </remarks>
     public nint ForwardingApplicationDelegate { get; init; }
 }

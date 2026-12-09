@@ -8,7 +8,7 @@
     <AssemblyName>RunicArtifex.Platform.Runtime</AssemblyName>
     <RootNamespace>RunicArtifex.Platform.Runtime</RootNamespace>
     <PackageId>RunicArtifex.Platform.Runtime</PackageId>
-    <Description>Single instance, requests to open files and URLs, and file transfers for Runic applications, and the contract for native platform providers.</Description>
+    <Description>Single instance, requests to open files and URLs, and file transfers for Runic Artifex applications, and the contract for native platform providers.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>

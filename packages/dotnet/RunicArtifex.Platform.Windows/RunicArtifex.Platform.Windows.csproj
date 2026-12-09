@@ -7,7 +7,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <IsAotCompatible>true</IsAotCompatible>
     <PackageId>RunicArtifex.Platform.Windows</PackageId>
-    <Description>The Windows provider of the RunicArtifex.Platform services: desktop services, status icon, and the window services of Runic hosts.</Description>
+    <Description>The Windows provider of the RunicArtifex.Platform services: desktop services, status icon, and the window services of Runic Artifex hosts.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
   <ItemGroup>

@@ -64,7 +64,7 @@ public sealed class RaxWindowTestHostOptions
     /// How the window's Bridges write validation (<see cref="WindowContentSessionOptions.Validation"/>), such as
     /// <see cref="RaxValidationOptions.TextFor"/>. <c>RaxWindowTestHost.Create(services)</c> takes the services'
     /// <see cref="RaxValidationOptions"/> when this is <see langword="null"/>, and each Window that
-    /// <c>RaxWindowTestHost.CreateWindowAsync</c> opens takes its scope's, as on Runic Desktop and CS-WebUI.
+    /// <c>RaxWindowTestHost.CreateWindowAsync</c> opens takes its scope's, as on Runic Artifex Desktop and CS-WebUI.
     /// </summary>
     public RaxValidationOptions? Validation { get; init; }
 

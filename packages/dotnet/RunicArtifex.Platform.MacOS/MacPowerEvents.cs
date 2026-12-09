@@ -15,7 +15,7 @@ namespace RunicArtifex.Platform.MacOS;
 // - IOKit's providing power source (IOPSGetProvidingPowerSourceType), followed with notify(3)'s
 //   com.apple.system.powersources.source on a private dispatch queue.
 // - NSProcessInfo's lowPowerModeEnabled (macOS 12) and NSProcessInfoPowerStateDidChangeNotification.
-// AppKit posts the workspace and distributed notifications on the main run loop, which Runic Desktop's event loop runs.
+// AppKit posts the workspace and distributed notifications on the main run loop, which Runic Artifex Desktop's event loop runs.
 internal sealed partial class MacPowerEvents : IPowerEventSource
 {
     private const string IOKit = "/System/Library/Frameworks/IOKit.framework/IOKit";

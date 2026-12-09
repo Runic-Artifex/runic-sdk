@@ -24,7 +24,7 @@ for (const id of ["RunicArtifex.Application.Views", "RunicArtifex.Application.Vi
   assert.ok(existsSync(join(feed, `${id}.${packageVersion(workspace, id)}.nupkg`)), `Pack ${id} ${packageVersion(workspace, id)} into ${feed} first.`);
 
 // The temporary tree has no parent workspace and its own package cache, so
-// only the packed Runic packages can satisfy the references.
+// only the packed Runic Artifex packages can satisfy the references.
 const directory = mkdtempSync(join(tmpdir(), "rax-navigation-consumer-"));
 const env = { ...process.env, NUGET_PACKAGES: join(directory, "nuget-cache"), DOTNET_CLI_HOME: join(directory, "dotnet-home") };
 const properties = [`-p:RaxPackageVersion=${version}`, `-p:DependencyInjectionVersion=${dependencyInjection}`];

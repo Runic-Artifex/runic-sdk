@@ -181,7 +181,7 @@ A case passes when it passes in every mode. `expectLazy`, where a case has it, r
 ## Desktop server (`desktop-server/1`)
 
 The corpus is [`specs/desktop/server`](../../specs/desktop/server/README.md): the requests, responses and WebSocket
-frames of the server under a Runic Desktop host. Every case has the role `server`. The adapter runs the server with
+frames of the server under a Runic Artifex Desktop host. Every case has the role `server`. The adapter runs the server with
 the corpus's [test application](../../specs/desktop/server/README.md#test-application) and records what the
 application sees; the driver is the client, over real sockets to the port the adapter reports, and checks every byte
 the server writes.
@@ -201,7 +201,7 @@ that requires one the adapter does not list is `unsupported`.
 ## Host protocol (`host/1`)
 
 The corpus is [`specs/desktop/host-conformance`](../../specs/desktop/host-conformance/README.md): the scenarios of the
-Runic host protocol, `rax-host/1`. For the `guest` role the driver plays the host. It writes the offer, reads the
+Runic Artifex host protocol, `rax-host/1`. For the `guest` role the driver plays the host. It writes the offer, reads the
 launch lines, connects to the guest's channel over a real loopback WebSocket, sends and matches every message, computes
 the nonce, keys and proofs, and makes the region scenarios' frame and component requests. The adapter starts the guest
 with the corpus's [test application](../../specs/desktop/host-conformance/README.md#test-application) and runs its
@@ -213,12 +213,12 @@ application, and reports what the host shows.
 `describe` adds:
 
 - `pageTransport`, the guest's [page-transport profile](../../specs/desktop/host-conformance/README.md#page-transport)
-  (`webui-compat/52f9e75` for Runic's .NET guest);
+  (`webui-compat/52f9e75` for Runic Artifex's .NET guest);
 - `hostFeatures`, the features the host lists in its `hello`; a host scenario whose `requires` names another is
   `unsupported`. `features` are the features the guest lists in its `hello` reply when its application opts in to
   everything the corpus uses;
 - `guestActivationMs`, for a host that fixes how long an activation after the guest's request counts as the guest's
-  (2000 for Runic's): an `advance` of `guestActivation` waits at least that long.
+  (2000 for Runic Artifex's): an `advance` of `guestActivation` waits at least that long.
 
 One guest runs at a time:
 

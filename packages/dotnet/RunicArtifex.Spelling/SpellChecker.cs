@@ -203,7 +203,7 @@ public sealed partial class SpellChecker
     private bool IsKnown(string word, KnownWords[] known)
     {
         if (Skips(word) || Listed(word, known)) return true;
-        // Runic's, the King’s: the word the 's is added to.
+        // Runic Artifex's, the King’s: the word the 's is added to.
         var plain = Apostrophes(word);
         if (plain.Length > 2 && (plain.EndsWith("'s", StringComparison.Ordinal) || plain.EndsWith("'S", StringComparison.Ordinal)) && Listed(plain[..^2], known))
             return true;
@@ -318,7 +318,7 @@ internal sealed class KnownWords
     internal bool Contains(string word)
     {
         if (_words.Contains(word) || _words.Contains(SpellChecker.Apostrophes(word))) return true;
-        // Runic at the start of a sentence for rax; RUNIC in capitals.
+        // Runic Artifex at the start of a sentence for rax; RUNIC in capitals.
         if (word.Length > 1 && char.IsUpper(word[0]) && _words.Contains(char.ToLowerInvariant(word[0]) + word[1..])) return true;
         return word.All(c => !char.IsLower(c)) && _upper.Contains(word.ToUpperInvariant());
     }

@@ -1,4 +1,4 @@
-//! Experimental native HTTP and WebSocket engine for Runic Desktop surfaces (X1).
+//! Experimental native HTTP and WebSocket engine for Runic Artifex Desktop surfaces (X1).
 //!
 //! The server owns the network side of `rax.desktop.presentation/1` (specs/desktop/presentation-host.md): the
 //! loopback listener, the `Host` check against DNS rebinding, HTTP/1.1 framing, WebSocket framing, file streaming with

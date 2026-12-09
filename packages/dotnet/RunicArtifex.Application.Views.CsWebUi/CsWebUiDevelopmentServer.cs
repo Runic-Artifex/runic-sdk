@@ -44,7 +44,7 @@ internal static class CsWebUiDevelopmentServer
         if (target is null || !local()) return WebUiFileHandlerResult.NotHandled;
         if (string.Equals(requestPath, DevelopmentServerForwarding.DockScriptPath, StringComparison.Ordinal))
         {
-            // As on Runic Desktop: one module instance of the dock's script, under the server's URL.
+            // As on Runic Artifex Desktop: one module instance of the dock's script, under the server's URL.
             var module = Encoding.UTF8.GetBytes(forwarding.DockScriptModule());
             var head = Encoding.ASCII.GetBytes(string.Create(CultureInfo.InvariantCulture,
                 $"HTTP/1.1 200 OK\r\nContent-Type: text/javascript; charset=utf-8\r\nContent-Length: {module.Length}\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nConnection: close\r\n\r\n"));

@@ -126,7 +126,7 @@ internal sealed class ApiShapeTests
     }
 
     // D33/D34 (W319-003 B2): every provider offers the same application-scoped services, the window services are
-    // internal to Runic's hosts, and the providers that throw off their platform say so for CA1416.
+    // internal to Runic Artifex's hosts, and the providers that throw off their platform say so for CA1416.
     [Test]
     public void ProvidersAreUniformAndAnnotated()
     {
@@ -174,7 +174,7 @@ internal sealed class ApiShapeTests
         Check(factory?.ReturnType == typeof(IPickerBackend), $"{provider.Name}.{name}() returns IPickerBackend");
     }
 
-    // Every provider offers the same application-scoped services, and no window service: Runic's hosts create those.
+    // Every provider offers the same application-scoped services, and no window service: Runic Artifex's hosts create those.
     private static void CheckProvider([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicMethods)] Type provider)
     {
         var methods = provider.GetMethods(BindingFlags.Public | BindingFlags.Static | BindingFlags.Instance | BindingFlags.DeclaredOnly);

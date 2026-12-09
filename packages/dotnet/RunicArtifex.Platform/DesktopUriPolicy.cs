@@ -34,7 +34,7 @@ internal static class DesktopUriPolicy
     }
 
     // Some mail clients attach the file an attach= or attachment= header field names, without the user choosing it
-    // (SEC-07); Runic Desktop's embedded windows apply this rule to the links they open externally too. Every header field
+    // (SEC-07); Runic Artifex Desktop's embedded windows apply this rule to the links they open externally too. Every header field
     // name of the URI handed over (AbsoluteUri) is checked, unescaped as often as it unescapes, case-insensitively and
     // without whitespace or control characters, and a name beginning with "attach" is refused.
     private static bool NamesAttachment(string mailto)

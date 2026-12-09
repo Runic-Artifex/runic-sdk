@@ -1,4 +1,4 @@
-// The application icon (sdk#1207, D078.1): the Windows .ico and the macOS .icns that Runic derives from the
+// The application icon (sdk#1207, D078.1): the Windows .ico and the macOS .icns that Runic Artifex derives from the
 // application's package icon, RaxPackageIcon (by default the 512 px icons/icon.png).
 //
 // RunicArtifex.Platform.targets compiles this file with RoslynCodeTaskFactory as the RaxWriteApplicationIcon task, and

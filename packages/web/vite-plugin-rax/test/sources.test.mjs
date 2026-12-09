@@ -1,5 +1,5 @@
 // The development source map (#951): `/__rax/sources` serves the Bridge generator's sources.json in `vite dev`,
-// `/__rax/open` opens only a location the map lists, or the source of a Runic Translations message that the
+// `/__rax/open` opens only a location the map lists, or the source of a Runic Artifex Translations message that the
 // Translations dev server names, and `vite build` output does not depend on the map.
 import assert from "node:assert/strict";
 import { cp, mkdir, mkdtemp, readFile, readdir, rm, stat, symlink, utimes, writeFile } from "node:fs/promises";
@@ -192,7 +192,7 @@ test("/__rax/open refuses everything but a location in a listed file or a served
       assert.equal(await open({ file: join(fixture.directory, "record-editor.sh"), line: 1, column: 1 }), 404, "a file the map does not list");
       assert.equal(await open({ file: "/etc/passwd", line: 1, column: 1 }), 404);
       assert.equal(await open({ file: `${location.file}:${location.line}:${location.column}` }), 404);
-      // Frontend files (Runic Inspect's component links): only what Vite serves, by a normalized absolute path.
+      // Frontend files (Runic Artifex Inspect's component links): only what Vite serves, by a normalized absolute path.
       assert.equal(await open({ file: join(fixture.frontend, ".env"), line: 1 }), 404, "a file server.fs.deny keeps from the page");
       assert.equal(await open({ file: `${fixture.frontend}/src/../index.html`, line: 1 }), 404, "a path that is not normalized");
       assert.equal(await open({ file: "index.html", line: 1 }), 404, "a relative path");
@@ -223,7 +223,7 @@ test("/__rax/open refuses everything but a location in a listed file or a served
       assert.equal(response.status, 404);
       assert.equal(await exists(record), false, "sourceMap: false opens no map entry");
       if (process.platform !== "win32") {
-        // It still opens a frontend file Vite serves, such as Runic Inspect's component links.
+        // It still opens a frontend file Vite serves, such as Inspect's component links.
         const page = join(fixture.frontend, "index.html");
         const frontend = await fetch(`${base}/__rax/open`, {
           method: "POST", headers: { "Content-Type": "application/json", Origin: base }, body: JSON.stringify({ file: page, line: 1 }),
@@ -264,7 +264,7 @@ test("the dock's open action opens only a location in a file the map lists", { s
             { file: join(fixture.directory, "record-editor.sh"), line: 1, column: 1 }, { file: "/etc/passwd", line: 1 },
             { id: "Demo.CounterViewModel/state/count" }, { id: "Demo.CounterViewModel/command/missing" },
             { file: location.file, line: 0 }, "Demo.CounterViewModel/command/increment", null,
-            // A frontend file: /__rax/open opens it for Runic Inspect, the dock links only the map's files.
+            // A frontend file: /__rax/open opens it for Inspect, the dock links only the map's files.
             { file: join(fixture.frontend, "index.html"), line: 1 },
             ...(sourceMap === false ? [{ id: fixture.map.members[0].id }, { file: location.file, line: 2 }] : []),
           ]) {
@@ -283,7 +283,7 @@ test("the dock's open action opens only a location in a file the map lists", { s
   } finally { await rm(fixture.directory, { recursive: true, force: true }); }
 });
 
-// Runic Inspect's requests over Vite's HMR connection (#1012), which under dotnet rax dev reach the Vite server from the
+// Inspect's requests over Vite's HMR connection (#1012), which under dotnet rax dev reach the Vite server from the
 // .NET host's page: the same answers as /__rax/sources, /__rax/handlers, the Translations message API and
 // /__rax/open, the same decision for what opens, and like those endpoints only for a connection from this machine.
 test("requests over Vite's connection answer like the HTTP endpoints and open only what /__rax/open opens", async () => {
@@ -405,7 +405,7 @@ test("/__rax/open opens a Translations message's source that the Translations de
         requests.length = 0;
       }, [api]));
     }
-    // Without Runic Inspect and the map there is no open action; without the Translations API a message opens nothing.
+    // Without Inspect and the map there is no open action; without the Translations API a message opens nothing.
     await withEnvironment({ LAUNCH_EDITOR: editor, RAX_TEST_EDITOR_RECORD: record }, () => withServer(fixture.frontend, {}, async (base) => {
       const response = await fetch(`${base}/__rax/open`, {
         method: "POST", headers: { "Content-Type": "application/json", Origin: base },

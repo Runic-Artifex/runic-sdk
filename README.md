@@ -1,4 +1,4 @@
-# Runic SDK
+# Runic Artifex SDK
 
 Build native desktop applications with C# logic and React, Vue, Svelte or Angular.
 Adopt Application Views, Desktop and Assets independently. Command Line and
@@ -16,7 +16,7 @@ dotnet rax dev
 ```
 
 The creator asks for the frontend (React, Vue, Svelte, SvelteKit or Angular), package
-manager (npm, pnpm or Bun), Window host (the default Runic Desktop opens a
+manager (npm, pnpm or Bun), Window host (the default Runic Artifex Desktop opens a
 native window, CS-WebUI opens a browser window) and ViewModel library
 (ReactiveUI by default, or CommunityToolkit.Mvvm), then prints a command
 that recreates the project without questions. The
@@ -40,7 +40,7 @@ same status for your project. The table is generated from `eng/support.json`;
 edit that file and run `bun tools/RunicArtifex.Tool/metadata/generate.mjs --write`.
 
 <!-- support-matrix:begin (generated from eng/support.json) -->
-| RID | Runic Desktop | CS-WebUI |
+| RID | Desktop | CS-WebUI |
 | --- | --- | --- |
 | `linux-x64` | CI-verified | CI-verified |
 | `win-x64` | CI-verified | CI-verified |
@@ -51,35 +51,35 @@ edit that file and run `bun tools/RunicArtifex.Tool/metadata/generate.mjs --writ
 | `win-arm64` | CI-verified, with limits | Unsupported |
 | `osx-x64` | Unsupported | Unsupported |
 
-- CI-verified: Runic CI builds and runs the host's native window layer on this RID for changes that affect it.
-- Packaged, not CI-verified: The packages ship native assets for it, but Runic CI does not run it. Test the published application on a real target machine.
-- Unsupported: Runic does not support the host on this RID: it ships no native assets for it, or the platform is not a Runic target.
+- CI-verified: Runic Artifex CI builds and runs the host's native window layer on this RID for changes that affect it.
+- Packaged, not CI-verified: The packages ship native assets for it, but Runic Artifex CI does not run it. Test the published application on a real target machine.
+- Unsupported: Runic Artifex does not support the host on this RID: it ships no native assets for it, or the platform is not a Runic Artifex target.
 
 | OS | Host | Requirement | Notes |
 | --- | --- | --- | --- |
-| Windows | Runic Desktop, CS-WebUI | Windows 11, or a Windows 10 release that .NET 10 supports | The .NET 10 supported-OS policy. |
-| Windows | Runic Desktop, CS-WebUI | Microsoft Edge WebView2 Runtime | Evergreen runtime; Windows 11 includes it. CS-WebUI uses it only when no Chromium-family browser is installed. |
-| macOS | Runic Desktop | macOS 15 or newer | The documented minimum stays macOS 15, the oldest macOS in the .NET 10 supported-OS policy; CI tests only the latest macOS on Apple silicon. WKWebView is part of macOS. |
+| Windows | Desktop, CS-WebUI | Windows 11, or a Windows 10 release that .NET 10 supports | The .NET 10 supported-OS policy. |
+| Windows | Desktop, CS-WebUI | Microsoft Edge WebView2 Runtime | Evergreen runtime; Windows 11 includes it. CS-WebUI uses it only when no Chromium-family browser is installed. |
+| macOS | Desktop | macOS 15 or newer | The documented minimum stays macOS 15, the oldest macOS in the .NET 10 supported-OS policy; CI tests only the latest macOS on Apple silicon. WKWebView is part of macOS. |
 | macOS | CS-WebUI | macOS 15 or newer | The bundled native library loads on macOS 15 (cs-webui package smoke on macos-15). |
 | Linux | CS-WebUI | glibc 2.34 or newer | The CsWebUi.Native Linux library; musl distributions are unsupported. |
-| Linux | Runic Desktop, CS-WebUI | GTK 3 and WebKitGTK 4.1 | Runic Desktop's default Linux host, and CS-WebUI's fallback when no Chromium-family browser is installed. |
-| Linux | Runic Desktop | Alpine Linux (musl), an Alpine release that .NET 10 supports | For the linux-musl RIDs, with Alpine's gtk+3.0 and webkit2gtk-4.1 packages. CI runs Alpine 3.22 with WebKit's sandbox enabled; RunicArtifex.Desktop.Gtk4 is not CI-verified on musl. |
-| Linux | Runic Desktop | GTK 4.12 or newer | With RunicArtifex.Desktop.Gtk4. |
-| Linux | Runic Desktop | WebKitGTK 6.0 or newer | With RunicArtifex.Desktop.Gtk4. |
+| Linux | Desktop, CS-WebUI | GTK 3 and WebKitGTK 4.1 | Desktop's default Linux host, and CS-WebUI's fallback when no Chromium-family browser is installed. |
+| Linux | Desktop | Alpine Linux (musl), an Alpine release that .NET 10 supports | For the linux-musl RIDs, with Alpine's gtk+3.0 and webkit2gtk-4.1 packages. CI runs Alpine 3.22 with WebKit's sandbox enabled; RunicArtifex.Desktop.Gtk4 is not CI-verified on musl. |
+| Linux | Desktop | GTK 4.12 or newer | With RunicArtifex.Desktop.Gtk4. |
+| Linux | Desktop | WebKitGTK 6.0 or newer | With RunicArtifex.Desktop.Gtk4. |
 
 Notes on targets that CI does not verify:
 
-- Runic Desktop, `osx-x64`: Intel Macs are not a Runic target; Runic supports macOS on Apple silicon only.
+- Desktop, `osx-x64`: Intel Macs are not a Runic Artifex target; Runic Artifex supports macOS on Apple silicon only.
 - CS-WebUI, `linux-musl-x64`: CS-WebUI ships no native library for linux-musl-x64; its Linux library needs glibc 2.34 or newer.
 - CS-WebUI, `linux-musl-arm64`: CS-WebUI ships no native library for linux-musl-arm64; its Linux library needs glibc 2.34 or newer.
 - CS-WebUI, `win-arm64`: CS-WebUI ships no native library for win-arm64.
-- CS-WebUI, `osx-x64`: Intel Macs are not a Runic target; Runic supports macOS on Apple silicon only, although CsWebUi.Native ships an osx-x64 library.
+- CS-WebUI, `osx-x64`: Intel Macs are not a Runic Artifex target; Runic Artifex supports macOS on Apple silicon only, although CsWebUi.Native ships an osx-x64 library.
 
 Limits of CI-verified targets (CI-verified, with limits):
 
-- Runic Desktop, `linux-musl-x64`: `RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
-- Runic Desktop, `linux-musl-arm64`: `RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
-- Runic Desktop, `win-arm64`: Drag-and-drop with WebView2 ([#391](https://github.com/Runic-Artifex/sdk/issues/391)) and the side panel's frame capture and Tab between its views are not CI-verified: the hosted Arm runner delivers no input to WebView2 and captures no frames. Everything else runs in CI. Accepted for 1.0.
+- Desktop, `linux-musl-x64`: `RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
+- Desktop, `linux-musl-arm64`: `RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
+- Desktop, `win-arm64`: Drag-and-drop with WebView2 ([#391](https://github.com/Runic-Artifex/sdk/issues/391)) and the side panel's frame capture and Tab between its views are not CI-verified: the hosted Arm runner delivers no input to WebView2 and captures no frames. Everything else runs in CI. Accepted for 1.0.
 <!-- support-matrix:end -->
 
 ## Start developing
@@ -116,7 +116,7 @@ set `CONFIGURATION=Release` for release builds.
 | `eng` | Shared build policy, focused checks, package inventory and release tooling |
 
 Source dependencies use explicit `ProjectReference` and `workspace:*` links.
-They never fall back to a published Runic package when a sibling project is missing.
+They never fall back to a published Runic Artifex package when a sibling project is missing.
 The root Bun lockfile and NuGet configuration own active workspace restores.
 Root `Directory.Packages.props` centralizes shared .NET dependencies; a documented
 translation compiler pin remains local. Product-specific analyzer/build policies
@@ -147,7 +147,7 @@ bun run ci               # Optional: debug the GitHub workflow locally
 bun run affected main    # Changed components plus their dependent components
 ```
 
-Package consumers use a fresh NuGet cache and map Runic identities to the local
+Package consumers use a fresh NuGet cache and map Runic Artifex identities to the local
 candidate feed. npm consumers install tarballs outside the workspace and reject
 source links or unpublished dependency specifiers. Template acceptance additionally
 requires Bash and the npm and pnpm versions from `bun eng/toolchain.mjs`. Artifacts are written to

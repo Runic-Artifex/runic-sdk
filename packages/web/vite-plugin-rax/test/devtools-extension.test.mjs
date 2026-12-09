@@ -1,4 +1,4 @@
-// The Runic DevTools extension's data path without a browser (#1044): Runic Inspect's call log and page snapshot
+// The Runic DevTools extension's data path without a browser (#1044): Runic Artifex Inspect's call log and page snapshot
 // (inspect-snapshot.ts), the extension's eval protocol against a stand-in page (tools/RunicArtifex.Tool/devtools-extension/
 // page.js), and the rows and sections its panel and Elements pane draw (model.js).
 import assert from "node:assert/strict";

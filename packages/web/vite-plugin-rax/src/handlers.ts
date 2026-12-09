@@ -1,12 +1,12 @@
-// Runic Inspect before the first click (#976): which event handlers of a frontend file reach which generated-client
-// call, found in the file's source. The development server analyzes a file when Runic Inspect asks for it
+// Runic Artifex Inspect before the first click (#976): which event handlers of a frontend file reach which generated-client
+// call, found in the file's source. The development server analyzes a file when Inspect asks for it
 // (`/__rax/handlers?file=…`); served modules are not changed, and the build never runs it.
 //
 // Per file, the analysis takes each event binding of the markup (JSX `onClick={…}`, Svelte `onclick={…}` and
 // `on:click={…}`, Vue `@click="…"`, Angular `(click)="…"`) and follows its expression through the file: identifiers
 // to their declarations (variables, functions, destructuring), `this.x` and template names to class members and
-// object methods, into the callbacks of Runic's helpers (`useCommand(() => client.save())`, `injectCommand(…)`, …).
-// Every `x.member(…)` call it reaches is a candidate; `x.command("member")` too. Runic Inspect keeps the candidates
+// object methods, into the callbacks of Runic Artifex's helpers (`useCommand(() => client.save())`, `injectCommand(…)`, …).
+// Every `x.member(…)` call it reaches is a candidate; `x.command("member")` too. Inspect keeps the candidates
 // that are commands of a ViewModel in the Bridge source map. Names imported from other files are reported, not
 // followed: their commands are learned from the first click, as before.
 
@@ -30,7 +30,7 @@ export interface RaxHandlerPosition {
 export interface RaxHandlerCall extends RaxHandlerPosition {
   readonly member: string;
   /**
-   * `direct`: in the handler's expression; `helper`: in the callback of a Runic helper (`useCommand`, `injectCommand`,
+   * `direct`: in the handler's expression; `helper`: in the callback of a Runic Artifex helper (`useCommand`, `injectCommand`,
    * …) the handler uses; `local`: through another declaration of the file.
    */
   readonly via: "direct" | "helper" | "local";
@@ -86,7 +86,7 @@ function children(node: Node): Node[] {
   return result;
 }
 
-/** Runic helpers whose result's methods (`run`, `cancel`, `commit`, `client`) are not commands. */
+/** Runic Artifex helpers whose result's methods (`run`, `cancel`, `commit`, `client`) are not commands. */
 const helperNames = new Set([
   "useCommand", "useOperation", "useLatestOperation", "useField", "useTextField", "useForm", "useView", "useViewState",
   "useSuspenseView", "useText", "useQueryCollection", "useCollectionViewport", "useMenuBar",

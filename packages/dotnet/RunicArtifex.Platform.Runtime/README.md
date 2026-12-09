@@ -1,6 +1,6 @@
 # RunicArtifex.Platform.Runtime
 
-Single instance, requests to open files and URLs, and file transfers for Runic applications, and the contract for native platform providers.
+Single instance, requests to open files and URLs, and file transfers for Runic Artifex applications, and the contract for native platform providers.
 
 Preview API targeting .NET 10. Native providers are explicitly selected; this package has no Desktop or ASP.NET Core dependency.
 
@@ -15,7 +15,7 @@ The package has two audiences:
 - **Hosts and native providers** implement the [provider contract](#provider-contract).
 
 The presentation lifetime, the argument checks the providers share and the
-settings base class are internal to Runic's own providers and hosts.
+settings base class are internal to Runic Artifex's own providers and hosts.
 
 ## Provider contract
 
@@ -163,7 +163,7 @@ To open a URL's page in a window, read its route with
 ## File transfers
 
 `LocalFileTransfers.Create()` is the `IDesktopFileTransfers` engine every
-platform uses, and what `AddRaxPlatformServices()` registers on Runic
+platform uses, and what `AddRaxPlatformServices()` registers on Runic Artifex
 Desktop. It copies in 1 MiB blocks under hidden temporary names, renames into
 place with an exclusive rename, and moves by renaming within a file system. A
 CS-WebUI application can register it itself. See

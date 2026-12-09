@@ -38,7 +38,7 @@ internal static class HostedServiceRequests
 }
 
 // The clipboard of a hosted Window: the host's clipboard, through its window. The host's policy decides each read and
-// write; Runic's host reads only for the active window (host-protocol.md, Window services). The watch is not proxied: a
+// write; Runic Artifex's host reads only for the active window (host-protocol.md, Window services). The watch is not proxied: a
 // guest learns of the clipboard's content only when it reads it.
 internal sealed class HostedClipboard(HostedWindow window) : IDesktopClipboard
 {
@@ -192,7 +192,7 @@ internal sealed class HostedMonitors(HostedWindow window) : IDesktopMonitors
 }
 
 // The file launcher of a hosted Window: the host opens the file or URI with its own activation rights, under its policy.
-// Runic's host by default opens web and mail links, and only the files the user gave the guest through the host, such as
+// Runic Artifex's host by default opens web and mail links, and only the files the user gave the guest through the host, such as
 // in its file dialogs (host-protocol.md, Window services).
 internal sealed class HostedFileLauncher(HostedWindow window) : IDesktopFileLauncher
 {

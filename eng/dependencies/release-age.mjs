@@ -1,5 +1,5 @@
 // D038: third-party packages resolve to versions published at least a day ago, so a version published while an
-// install runs (sdk#772's queue run met devframe@1.3.0 3 s after its install started) cannot fail it. The Runic
+// install runs (sdk#772's queue run met devframe@1.3.0 3 s after its install started) cannot fail it. The Runic Artifex
 // packages are first-party and exempt; the checks install them from local archives anyway. No dependencies.
 
 /** The minimum age of a third-party version, in seconds. */

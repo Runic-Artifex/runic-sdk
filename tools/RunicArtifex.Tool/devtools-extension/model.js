@@ -1,4 +1,4 @@
-// The Runic DevTools extension's view models: what the panel and the Elements sidebar show, derived from Runic
+// The Runic DevTools extension's view models: what the panel and the Elements sidebar show, derived from Runic Artifex
 // Inspect's `snapshot()` and `describe(element)` (vite-plugin-rax's inspect-snapshot.ts and inspect-data.ts). Plain
 // data and strings, no DOM, so they are testable on their own; render.js draws them with text nodes only.
 
@@ -22,7 +22,7 @@ export function formatValue(value, maximum = 120) {
   return text.length > maximum ? `${text.slice(0, maximum - 1)}…` : text;
 }
 
-/** `EditorViewModel.cs:42` for a location of Runic Inspect. */
+/** `EditorViewModel.cs:42` for a location of Runic Artifex Inspect. */
 export function locationLabel(location) {
   if (typeof location?.file !== "string") return "";
   const name = location.file.split(/[\\/]/u).pop();

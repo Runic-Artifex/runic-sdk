@@ -37,7 +37,7 @@ internal static class PresentationServers
     internal static bool UseNativeServer =>
         AppContext.TryGetSwitch("RunicArtifex.Desktop.NativeServer", out var enabled) && enabled;
 
-    // RaxDesktopServer=None declares an executable that opens no Runic Desktop window: its build turns this switch off,
+    // RaxDesktopServer=None declares an executable that opens no Runic Artifex Desktop window: its build turns this switch off,
     // so a trimmed or NativeAOT application keeps neither server, also when it references a server package (sdk#1109).
     [FeatureSwitchDefinition("RunicArtifex.Desktop.PresentationServer")]
     internal static bool HasServer =>

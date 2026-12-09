@@ -137,7 +137,7 @@ export const platformRules = [
     "packages/dotnet/RunicArtifex.Application.Views.CsWebUi", "examples/first-window", "tests/fixtures/application/cswebui-window-probes",
     "packages/dotnet/RunicArtifex.Application.Testing", "tests/dotnet/RunicArtifex.Application.Testing.Tests",
     // The development-directory source's per-OS root and watcher, tested in the native job's Windows and macOS step,
-    // and its Desktop adapter, which the Runic Desktop Views host references.
+    // and its Desktop adapter, which the Runic Artifex Desktop Views host references.
     "packages/dotnet/RunicArtifex.Assets", "packages/dotnet/RunicArtifex.Assets.Desktop", "tests/dotnet/RunicArtifex.Assets.Tests",
     // The CS-WebUI blob endpoint's checks, which the native job's Windows and macOS steps run.
     "tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/CsWebUiBlobEndpointChecks*", "eng/ci/windows-httpsys-*",
@@ -190,7 +190,7 @@ export const platformRules = [
     "packages/dotnet/RunicArtifex.Application.Views.Analyzers*",
     "packages/dotnet/RunicArtifex.Platform.Administration.Windows", "tests/dotnet/RunicArtifex.Platform.Administration.Windows.Tests",
     "examples/dotnet/RunicArtifex.Administration.Console", "tools/RunicArtifex.Administration.Verify"] },
-  // The macOS providers and the App Sandbox fixtures (the sandboxed Runic Desktop app runs in the macOS packaging leg).
+  // The macOS providers and the App Sandbox fixtures (the sandboxed Desktop app runs in the macOS packaging leg).
   { platforms: ["osx-arm64"], paths: ["packages/dotnet/RunicArtifex.Platform.MacOS*", "tests/dotnet/RunicArtifex.Platform.MacOS*", "tests/native/platform-sandbox",
     "tests/native/RunicArtifex.Sandbox.Probe",
     // The macOS legs' CI scripts: VoiceOver, appearance and open probes (native job), hdiutil retries (packaging job).

@@ -84,7 +84,7 @@ public sealed class RaxOperationCloseAttribute(RaxOperationClose close) : Attrib
 /// without a drain: they are waited for, and at a timeout asked to cancel.
 /// </para>
 /// <para>
-/// Runic Desktop's embedded windows, a hosted application's Windows and <c>RaxWindowTestHost</c> drain; a host's
+/// Runic Artifex Desktop's embedded windows, a hosted application's Windows and <c>RaxWindowTestHost</c> drain; a host's
 /// shutdown drains them too, within <c>DesktopHostOptions.ShutdownDrainTimeout</c>.
 /// </para>
 /// </remarks>

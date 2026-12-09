@@ -94,7 +94,7 @@ public sealed partial class RaxTestHost
         switch (request.Kind)
         {
             case "clipboard-read":
-                // As Runic's host by default: the clipboard's content goes to the active window only.
+                // As Runic Artifex's host by default: the clipboard's content goes to the active window only.
                 if (_options.ClipboardReadsOnlyActiveWindow && !window.IsActive)
                 {
                     await request.FailAsync("rejected", "refused", "The test host reads the clipboard only for the active window.").ConfigureAwait(false);

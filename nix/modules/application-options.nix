@@ -1,4 +1,4 @@
-# The options of one Runic application, shared by the NixOS and Home Manager modules.
+# The options of one Runic Artifex application, shared by the NixOS and Home Manager modules.
 { lib }:
 { name, ... }:
 {

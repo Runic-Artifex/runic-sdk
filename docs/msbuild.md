@@ -1,6 +1,6 @@
 # MSBuild properties and items
 
-Every MSBuild property and item that a Runic SDK package or tool reads from an
+Every MSBuild property and item that a Runic Artifex SDK package or tool reads from an
 application's project, by package. Each row links to the section that describes
 it in full; the defaults there are the reference. The
 [release policy](../eng/release/README.md#what-counts-as-breaking) covers the
@@ -8,7 +8,7 @@ names on this page: a removed or renamed one, or a changed default that breaks a
 build, is a breaking change.
 
 Not on this page, and not settings: names that start with `_Rax`, the
-targets of the Runic packages, the Bridge generator's command line and the files
+targets of the Runic Artifex packages, the Bridge generator's command line and the files
 it writes under `obj/`. A target's name and order are internal, so run your own
 targets around MSBuild's (`AfterTargets="Build"`), except for the three extension
 points that RunicArtifex.Application.Views documents, `RaxViewsGenerateBridge`,
@@ -18,7 +18,7 @@ Internal properties and items start with `_Rax`. Two exceptions predate that rul
 RunicArtifex.Desktop still reads `RaxDesktopKestrelReferenced` and `RaxDesktopNativeServerReferenced`, the markers
 that the server packages of 0.20 and earlier set (since 0.21 they set `_RaxDesktopKestrelReferenced` and
 `_RaxDesktopNativeServerReferenced`); they are internal, not settings. The `RaxTranslationsGeneratedFile` item is
-the handshake between Runic Translations' build, which adds the files it
+the handshake between Runic Artifex Translations' build, which adds the files it
 generates, and RunicArtifex.Application.Views, which mirrors them into the frontend
 (`RaxApplicationFrontendTranslations`); it is not a setting either, and the
 two packages change it together. Likewise `RaxPrivilegedActionsDependsOn`, to which each platform package appends its
@@ -28,7 +28,7 @@ an action cannot have): they are the protocol between RunicArtifex.Platform and 
 settings.
 
 Runtime feature-switch names are not settings either: the `RunicArtifex.*` `RuntimeHostConfigurationOption` items that the
-Runic targets add, such as `RunicArtifex.Application.Views.Blobs`, `RunicArtifex.Application.Views.DevelopmentOnlyViews` or
+Runic Artifex targets add, such as `RunicArtifex.Application.Views.Blobs`, `RunicArtifex.Application.Views.DevelopmentOnlyViews` or
 `RunicArtifex.Desktop.WebUiRemoteDebugging`. Set the MSBuild property on this page instead (`RaxBridgeBlobs`,
 `RaxDevelopmentOnlyViews`, `RaxDesktopRegionHost`, `RaxDesktopServer`); a name, value or meaning of a
 feature switch can change in any release. `RaxDevelopmentOnly.FeatureSwitch` is public, for `AppContext` checks
@@ -71,7 +71,7 @@ The host adapters (Desktop, CS-WebUI, WPF) bring these targets in.
 | `RaxApplicationFrontendDevSessionEnabled` | property | `true` | `false` makes a build ignore a running `dotnet rax dev` session, which otherwise skips the frontend build and keeps dev's development pages in the web root (since 0.20). |
 | `RaxApplicationFrontendOutputDirectory` | property | `dist` | The frontend build's output, relative to the frontend directory. |
 | `RaxApplicationFrontendWebRoot` | property | `www` | The web root below the build and publish output. |
-| `RaxApplicationFrontendTranslations` | property | `false` | `true` mirrors the Runic Translations ESM of the project's catalog into the frontend before it builds, for a page that imports it without the Translations Vite plugin. Needs `RaxTranslationsEmitEsm=true`. |
+| `RaxApplicationFrontendTranslations` | property | `false` | `true` mirrors the Translations ESM of the project's catalog into the frontend before it builds, for a page that imports it without the Translations Vite plugin. Needs `RaxTranslationsEmitEsm=true`. |
 | `RaxApplicationFrontendTranslationsDirectory` | property | `<frontend>/.rax/translations` | Where `RaxApplicationFrontendTranslations` mirrors the ESM. |
 | `RaxApplicationToolRestoreEnabled` | property | `true` | `false` keeps the build from running `dotnet tool restore` for a project that declares a `RaxTranslationProject` and whose tool manifest lists `RunicArtifex.Translations.Tool` (since 0.25). A failed restore is [`RAXBRIDGE097`](diagnostics.md#raxbridge097). |
 | `RaxApplicationFrontendDelivery` | property | `Files` | `Files` or `Embedded`. |
@@ -157,7 +157,7 @@ See [MSBuild properties](../packages/dotnet/RunicArtifex.Desktop/README.md#msbui
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RaxDesktopServer` | the referenced server package: `Native` with `RunicArtifex.Desktop.NativeServer` (also when both are referenced), else `Kestrel` with `RunicArtifex.Desktop.Kestrel` | The presentation server: `Native`, `Kestrel`, or `None` for an executable that opens no Runic Desktop window. A trimmed or NativeAOT build keeps only the selected server, and none for `None`. Diagnostics [`RAXDESK003`](diagnostics.md#raxdesk003), [`RAXDESK004`](diagnostics.md#raxdesk004) and [`RAXDESK007`](diagnostics.md#raxdesk007) report a wrong value or a missing or unused server package. |
+| `RaxDesktopServer` | the referenced server package: `Native` with `RunicArtifex.Desktop.NativeServer` (also when both are referenced), else `Kestrel` with `RunicArtifex.Desktop.Kestrel` | The presentation server: `Native`, `Kestrel`, or `None` for an executable that opens no Runic Artifex Desktop window. A trimmed or NativeAOT build keeps only the selected server, and none for `None`. Diagnostics [`RAXDESK003`](diagnostics.md#raxdesk003), [`RAXDESK004`](diagnostics.md#raxdesk004) and [`RAXDESK007`](diagnostics.md#raxdesk007) report a wrong value or a missing or unused server package. |
 | `RaxDesktopMinimalHost` | `false` | Build each surface's listener from an empty ASP.NET Core builder. |
 
 ## RunicArtifex.Desktop.NativeServer
@@ -188,7 +188,7 @@ See [Declare privileged actions](../packages/dotnet/RunicArtifex.Platform/README
 | `RaxPrivilegedCommand` | item | none | A command under one action. |
 | `RaxPrivilegedActionsClassName` | property | `PrivilegedActions` | The generated class. |
 | `RaxPrivilegedActionsNamespace` | property | `$(RootNamespace)` | Its namespace. |
-| `RaxApplicationIconGenerationEnabled` | property | `true` | `false` turns off the icons the build derives from `RaxPackageIcon` (since 0.23): the `.ico` it uses as `ApplicationIcon` when the project sets none, the PNG beside the executable that a Runic Desktop window shows on macOS outside a bundle, and the macOS development bundle's `icon.icns`. A project with its own `ApplicationIcon` (or `Win32Resource`) keeps it either way. See [the application icon](packaging.md#the-application-icon). |
+| `RaxApplicationIconGenerationEnabled` | property | `true` | `false` turns off the icons the build derives from `RaxPackageIcon` (since 0.23): the `.ico` it uses as `ApplicationIcon` when the project sets none, the PNG beside the executable that a Desktop window shows on macOS outside a bundle, and the macOS development bundle's `icon.icns`. A project with its own `ApplicationIcon` (or `Win32Resource`) keeps it either way. See [the application icon](packaging.md#the-application-icon). |
 | `RaxPublishAllPlatformAssemblies` | property | `false` | `true` keeps every operating system's `RunicArtifex.Platform` providers and Linux-only libraries in a `dotnet publish -r` for a Windows, macOS or Linux RuntimeIdentifier. By default (since 0.22) such a publish, framework-dependent or self-contained without trimming, with or without ReadyToRun or single-file, ships only its own operating system's (`RunicArtifex.Desktop.Gtk4`, whose `WithGtk4()` runs on every operating system, stays; its GirCore bindings ship only for Linux), and code that calls another operating system's provider from a method that also runs on this one gets `FileNotFoundException`. Builds, `dotnet run`, publishes without `-r`, trimmed and NativeAOT publishes, and so every `dotnet rax package` output (NativeAOT), are not affected. |
 
 [RunicArtifex.Platform.Linux.Polkit](../packages/dotnet/RunicArtifex.Platform.Linux.Polkit/README.md#declare-actions):

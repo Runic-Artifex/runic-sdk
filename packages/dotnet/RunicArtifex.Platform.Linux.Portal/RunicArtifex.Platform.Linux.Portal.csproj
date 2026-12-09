@@ -13,7 +13,7 @@
     <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
     <!-- The IDesktopApplications argument checks, shared with DesktopApplications.Unavailable without a public type. -->
     <Compile Include="../RunicArtifex.Platform/DesktopApplicationNames.cs" Link="Shared/DesktopApplicationNames.cs" />
-    <!-- The com.canonical.dbusmenu server, shared with the Linux global menu of Runic Desktop's GTK windows. -->
+    <!-- The com.canonical.dbusmenu server, shared with the Linux global menu of Runic Artifex Desktop's GTK windows. -->
     <Compile Include="../RunicArtifex.Desktop/Internal/DBusMenuServer.cs" Link="Shared/DBusMenuServer.cs" />
     <!-- Every D-Bus call goes through RunicArtifex.Platform.Linux.DBus, with proxies its generator makes from the XML here. -->
     <ProjectReference Include="../RunicArtifex.Platform.Linux.DBus/RunicArtifex.Platform.Linux.DBus.csproj" />
@@ -30,7 +30,7 @@
     <InternalsVisibleTo Include="RunicArtifex.Platform.Linux.Portal.Tests" />
     <!-- Shipping packages pin each other exactly; GTK 3 shares document-portal classification. -->
     <InternalsVisibleTo Include="RunicArtifex.Platform.Linux" />
-    <!-- Runic's hosts create the window services (dialogs, file handoff, window inhibition) for each window. -->
+    <!-- Runic Artifex's hosts create the window services (dialogs, file handoff, window inhibition) for each window. -->
     <InternalsVisibleTo Include="RunicArtifex.Application.Views.Desktop" />
     <InternalsVisibleTo Include="RunicArtifex.Desktop.Gtk4.Smoke" />
     <InternalsVisibleTo Include="RunicArtifex.Platform.Runtime.Tests" />

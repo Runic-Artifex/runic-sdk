@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run only inside a disposable Runic test container with GNOME Platform 50 installed.
+# Run only inside a disposable Runic Artifex test container with GNOME Platform 50 installed.
 set -euo pipefail
 binary=$(realpath "${1:?Pass the portable test executable}")
 backend=${2:-wayland}

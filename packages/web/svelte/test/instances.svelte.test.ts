@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Runic instances: two guests in one document, each under its own setRaxInstance, connect the same route to their
+// Runic Artifex instances: two guests in one document, each under its own setRaxInstance, connect the same route to their
 // own Bridges and show their own state, connection state, translated text and window locale.
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, describe, expect, test } from "vitest";

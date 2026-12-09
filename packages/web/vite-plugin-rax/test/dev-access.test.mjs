@@ -1,5 +1,5 @@
-// Who may use Runic's development endpoints and HMR events: the access list for /__rax/state, /__rax/diagnostics
-// and Runic's HMR events, the plugin's own Host check when Vite's is off (server.allowedHosts: true), and the owner of a
+// Who may use Runic Artifex's development endpoints and HMR events: the access list for /__rax/state, /__rax/diagnostics
+// and Runic Artifex's HMR events, the plugin's own Host check when Vite's is off (server.allowedHosts: true), and the owner of a
 // loopback client for the open action (local-user.ts).
 import assert from "node:assert/strict";
 import { request as httpRequest, createServer as createHttpServer } from "node:http";
@@ -205,7 +205,7 @@ test("with server.allowedHosts: true, Runic's endpoints refuse a DNS-rebinding H
       assert.equal(await get(port, "/__rax/state", `127.0.0.1:${port}`), 200);
       assert.equal(await get(port, "/__rax/state", `localhost:${port}`), 200);
       assert.equal(await get(port, "/__rax/state", `laptop.example:${port}`), allowedHosts ? 200 : 403, "a host name of the allow list");
-      // Vite's own check refuses it by default; with allowedHosts: true, Runic's.
+      // Vite's own check refuses it by default; with allowedHosts: true, Runic Artifex's.
       assert.equal(await get(port, "/__rax/state", `rebind.attacker.example:${port}`), 403);
       assert.equal(await get(port, "/__rax/handlers?file=src/App.tsx", `rebind.attacker.example:${port}`), 403);
       assert.equal(logged.some((message) => message.includes("server.allowedHosts is true")), allowedHosts === true);

@@ -35,7 +35,7 @@ const menu = (key, label, accessKey, role, entries, extra = {}) => ({
   kind: "menu", key, label, accessKey, accessKeyIndex: label.indexOf(accessKey), role, enabled: true, entries, ...extra,
 });
 const shortcut = (key, text, aria) => ({ shortcut: `Primary+${key}`, shortcutText: text, ariaKeyShortcuts: aria });
-// The bar Runic Desktop reports on Linux for File, Edit, View and Help (specs/desktop/menu-bar-page.md).
+// The bar Runic Artifex Desktop reports on Linux for File, Edit, View and Help (specs/desktop/menu-bar-page.md).
 const bar = pane => [
   menu("1m", "File", "F", "file", [
     item("1m/0i", "New", "N", "file.new", shortcut("N", "Ctrl+N", "Control+N")),

@@ -201,7 +201,7 @@
 
   // The window's all-events binding delivers disconnects to .NET, and WebUI has
   // no narrower way to receive them. With it, WebUI also sends a click event for
-  // every element with an id. Runic does not use the click events, so they only
+  // every element with an id. Runic Artifex does not use the click events, so they only
   // add traffic next to the Bridge calls each click starts. WebUI skips elements
   // it already marked, so mark each element with an id before WebUI's next scan.
   function suppressClickEvents(node) {

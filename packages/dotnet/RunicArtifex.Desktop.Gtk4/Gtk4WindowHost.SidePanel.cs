@@ -5,7 +5,7 @@ using WebKit;
 
 namespace RunicArtifex.Desktop.Gtk4;
 
-// sdk#864, P4: the side panel on WebKitGTK 6 and GTK 4 (side-panel/DESIGN.md §1.2), through Runic Desktop's internal
+// sdk#864, P4: the side panel on WebKitGTK 6 and GTK 4 (side-panel/DESIGN.md §1.2), through Runic Artifex Desktop's internal
 // side panel seam (IDesktopSidePanelWindowHost). As on GTK 3 (LinuxWebKitGtkHost.SidePanel.cs): a GtkOverlay holds the
 // page's view and the panel's, and places both from its width and SidePanelLayout; the panel is a related view of the
 // page with a user content manager of its own; it loads outside the content and the window grows once it loaded, on X11

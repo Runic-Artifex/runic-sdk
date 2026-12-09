@@ -3,7 +3,7 @@ using RunicArtifex.Desktop.Internal;
 namespace RunicArtifex.Desktop.Gtk4;
 
 // DesktopWindow.MaximizeAsync, RestoreAsync and SetPlacementAsync (sdk#897, W1a; window-api-0.19/DESIGN.md §3.1). GTK 4
-// keeps the unmaximized size in the default size; on X11 Runic sets the position through Xlib. GTK 4 has no call to
+// keeps the unmaximized size in the default size; on X11 Runic Artifex sets the position through Xlib. GTK 4 has no call to
 // un-minimize a window: presenting it brings it back.
 //
 // A placement that changes a maximized window's restored bounds, or maximizes a window at new bounds, waits for the
@@ -28,13 +28,13 @@ internal sealed partial class Gtk4WindowHost : IDesktopShowStateWindowHost
     // window again when it comes back from maximized elsewhere.
     private readonly WindowRestoreBounds _restore = new();
     private readonly System.Diagnostics.Stopwatch _restoreClock = System.Diagnostics.Stopwatch.StartNew();
-    // GTK thread only: when Runic last asked GTK to maximize the shown window (Environment.TickCount64), until GTK reports
-    // it maximized or Runic unmaximizes it (MaximizePending).
+    // GTK thread only: when Runic Artifex last asked GTK to maximize the shown window (Environment.TickCount64), until GTK reports
+    // it maximized or Runic Artifex unmaximizes it (MaximizePending).
     private long? _maximizeRequestedAt;
     // How long a maximize GTK does not report counts as pending: a window manager may refuse it.
     private const long MaximizeRequestWait = 3000;
 
-    // GTK thread only: Runic asked for a maximize that GTK does not report yet.
+    // GTK thread only: Runic Artifex asked for a maximize that GTK does not report yet.
     private bool MaximizePending => _maximizeRequestedAt is { } at && Environment.TickCount64 - at < MaximizeRequestWait;
 
     // GTK thread only: GTK's maximize and unmaximize, with the request recorded for MaximizePending.

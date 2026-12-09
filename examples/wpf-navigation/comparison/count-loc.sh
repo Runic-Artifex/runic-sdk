@@ -2,11 +2,11 @@
 # Counts navigation-scenario lines in one comparison project.
 # Rules (W240-007):
 #  - Files: *.cs and *.xaml under the project, excluding bin/, obj/, the shared domain (../shared, or Domain/
-#    in the Runic app) and, for the Runic app, its tests (Tests/) and this comparison folder.
+#    in the Runic Artifex app) and, for the Runic Artifex app, its tests (Tests/) and this comparison folder.
 #  - A line counts if it is not blank, not a comment-only line (//, ///, <!-- -->), not a `using` directive,
 #    not a `namespace` line, and not an xmlns-only XAML attribute line.
 #  - A line with a trailing tag [S1]..[S4] counts for that scenario. Otherwise the folder decides:
-#    S1/, S2/, S3/ -> that scenario (the Runic app names them Notes/, Dialogs/, Settings/); App.* and Shell/
+#    S1/, S2/, S3/ -> that scenario (the Runic Artifex app names them Notes/, Dialogs/, Settings/); App.* and Shell/
 #    -> Setup. S4 exists only as tags.
 #  - Files a .csproj links from another project (Link= or LinkBase=) count as if they were at their link path.
 # Usage: count-loc.sh <project dir>, e.g. count-loc.sh prism or count-loc.sh ../NotesNavigation

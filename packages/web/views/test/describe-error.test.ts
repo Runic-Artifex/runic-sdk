@@ -72,7 +72,7 @@ test("configureRaxText gives describeBridgeError and formatShortcut the applicat
     assert.equal(formatShortcut("Primary+Shift+Delete", { apple: false }), "Strg+Shift+Entf");
     assert.equal(formatShortcut("Primary+Space", { apple: true }), "⌘Leertaste");
     assert.equal(formatShortcut("Primary+Delete", { apple: true }), "⌘⌦");
-    // undefined keeps Runic's English text.
+    // undefined keeps Runic Artifex's English text.
     assert.match(describeBridgeError(new BridgeError("timeout", "x")), /did not answer in time/);
     locale = "en";
     assert.equal(describeBridgeError(new BridgeError("failed", "Save failed.")), "The request failed.");

@@ -69,7 +69,7 @@ internal sealed partial class ToolTests
             new Dictionary<string, string?>(), static _ => null, [new(BrowserEntry.ServeOnlyVariable, "0"), new(BrowserEntry.ServeOriginVariable, "http://127.0.0.1:1")],
             browser: true, browserOrigin: "http://k3v9q2m8x4c7w1z5r6t0y2b8n4.localhost:9224");
         Equal("1", served[BrowserEntry.ServeOnlyVariable]);
-        // The Window admits --browser's address, and a Runic Desktop page's Bridge connects through it (#1187, D077.14).
+        // The Window admits --browser's address, and a Runic Artifex Desktop page's Bridge connects through it (#1187, D077.14).
         Equal("http://k3v9q2m8x4c7w1z5r6t0y2b8n4.localhost:9224", served[BrowserEntry.ServeOriginVariable]);
         IReadOnlyDictionary<string, string?> chosen = HostProcessController.CreateDevelopmentEnvironment(desktop,
             new Dictionary<string, string?>(), static _ => null, [new(BrowserEntry.ServeOnlyVariable, "1")]);
@@ -79,7 +79,7 @@ internal sealed partial class ToolTests
     }
 
 
-    // A Runic Desktop surface's page, below its surface path, and a second process's after a restart.
+    // A Desktop surface's page, below its surface path, and a second process's after a restart.
     private const string DesktopSurfaceUrl = "http://127.0.0.1:41234/surface-a/index.html";
     private const string RestartedSurfaceUrl = "http://127.0.0.1:41236/surface-b/index.html";
 
@@ -268,7 +268,7 @@ internal sealed partial class ToolTests
         // The refusal is the Bridge's token check reply with a refused token: the page's client reloads on it.
         SequenceEqual(new byte[] { 0x82, 9, 221, 0, 0, 0, 0, 0, 0, 245, 0 }, BrowserEntry.TurnAwayFrame);
 
-        // The navigation command (251) to the Window's own address, as Runic Desktop's reload of live assets sends it,
+        // The navigation command (251) to the Window's own address, as Desktop's reload of live assets sends it,
         // moves to the session's address, so the tab stays there; other navigations pass unchanged.
         static byte[] Navigation(string url) => [221, 1, 2, 3, 4, 0, 0, 251, .. Encoding.UTF8.GetBytes(url), 0];
         static byte[] Frame(byte[] payload) => payload.Length < 126 ? [0x82, (byte)payload.Length, .. payload]

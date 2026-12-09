@@ -7,7 +7,7 @@ using RunicArtifex.Desktop;
 using RunicArtifex.Platform;
 using TUnit.Core;
 
-// B1 and B2 on Runic Desktop: a ViewModel's IRaxWindowPresentation follows its embedded window, presents it with the
+// B1 and B2 on Runic Artifex Desktop: a ViewModel's IRaxWindowPresentation follows its embedded window, presents it with the
 // platform's presentation and the activation context, and switches its color scheme.
 internal sealed class WindowPresentationChecks
 {

@@ -478,7 +478,7 @@ internal static class DoctorChecks
         };
 
     /// <summary>
-    /// Checks the default Runic Desktop backend's embedded window on this machine: GTK 3 with WebKitGTK 4.1 on Linux,
+    /// Checks the default Runic Artifex Desktop backend's embedded window on this machine: GTK 3 with WebKitGTK 4.1 on Linux,
     /// the WebView2 Runtime on Windows and WKWebView on macOS. The GTK 4 profile is checked by gtk4-profile.
     /// </summary>
     /// <remarks>
@@ -1013,7 +1013,7 @@ internal static class DoctorChecks
     private static void CheckPlatformServices(List<DoctorCheck> checks, DoctorProjectConfiguration project, IDoctorRuntime runtime)
     {
         const string id = "platform-services";
-        // With both hosts, Runic Desktop owns the native services, so its portal check runs.
+        // With both hosts, Desktop owns the native services, so its portal check runs.
         if (!project.Hosts.Contains(RaxViewsHost.Desktop))
         {
             if (!project.Hosts.Contains(RaxViewsHost.CsWebUi)) return;
@@ -1204,7 +1204,7 @@ internal static class DoctorChecks
         return separator > 0 ? version[..separator] : version;
     }
 
-    // The Runic npm packages that run in Node and the rax-app starters declare engines.node ^24.18.0 || ^26.0.0
+    // The Runic Artifex npm packages that run in Node and the rax-app starters declare engines.node ^24.18.0 || ^26.0.0
     // (D031.3). The compatibility set certifies Node 24; Node 26 is supported too, with a warning that names it.
     internal const string AdditionalNodeBaseline = "26.0.0";
 

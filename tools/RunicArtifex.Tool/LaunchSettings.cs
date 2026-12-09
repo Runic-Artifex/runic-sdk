@@ -9,7 +9,7 @@ namespace RunicArtifex.Application.Tool;
 
 /// <summary>
 /// A profile of <c>Properties/launchSettings.json</c>: the keys that dev and doctor read (design/ide-run-debug §3.2), and
-/// what is wrong with its optional <c>rax</c> object, whose keys Runic DevKit reads (D084.4).
+/// what is wrong with its optional <c>rax</c> object, whose keys Runic Artifex DevKit reads (D084.4).
 /// </summary>
 internal sealed record LaunchProfile(
     string Name,
@@ -26,7 +26,7 @@ internal sealed record LaunchProfile(
     /// </summary>
     internal IReadOnlyList<KeyValuePair<string, string>> Environment { get; init; } = [];
 
-    /// <summary>A <c>Project</c> profile: the only kind that dotnet run, dev, vsdbg and Runic DevKit apply.</summary>
+    /// <summary>A <c>Project</c> profile: the only kind that dotnet run, dev, vsdbg and DevKit apply.</summary>
     internal bool IsProject => CommandName.Equals("Project", StringComparison.Ordinal);
 }
 
@@ -209,7 +209,7 @@ internal sealed record LaunchSettings(string Path, IReadOnlyList<LaunchProfile> 
 /// <summary>
 /// Which launch profile dev runs the Window with (D084.3), and the arguments dev passes itself so that none is lost
 /// (D084.2): dotnet run drops a profile's <c>commandLineArgs</c> when the project sets <c>StartArguments</c> or the
-/// command line has arguments, while Visual Studio and Runic DevKit pass the project's, then the profile's.
+/// command line has arguments, while Visual Studio and DevKit pass the project's, then the profile's.
 /// </summary>
 internal static class DevLaunch
 {

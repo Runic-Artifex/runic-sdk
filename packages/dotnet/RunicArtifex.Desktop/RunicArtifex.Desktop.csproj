@@ -8,11 +8,11 @@
     <AssemblyName>RunicArtifex.Desktop</AssemblyName>
     <RootNamespace>RunicArtifex.Desktop</RootNamespace>
     <PackageId>RunicArtifex.Desktop</PackageId>
-    <Title>Runic Desktop</Title>
+    <Title>Runic Artifex Desktop</Title>
     <Description>A managed .NET runtime for web-powered desktop applications.</Description>
     <PackageTags>runic-artifex;dotnet;managed;desktop;webview</PackageTags>
     <NoWarn>$(NoWarn);CA1720</NoWarn>
-    <!-- Runic Desktop uses its own experimental rax-host/1 window host option. -->
+    <!-- Runic Artifex Desktop uses its own experimental rax-host/1 window host option. -->
     <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
     <IsAotCompatible>true</IsAotCompatible>
     <IsTrimmable>true</IsTrimmable>
@@ -41,7 +41,7 @@
     <InternalsVisibleTo Include="RunicArtifex.Desktop.Tests" />
     <!-- RunicArtifex.Desktop.Kestrel implements the internal presentation server seam; packing pins the exact version. -->
     <InternalsVisibleTo Include="RunicArtifex.Desktop.Kestrel" />
-    <!-- The Bridge of Runic Windows and Views runs over the internal presentation transport: capabilities, scripts in
+    <!-- The Bridge of Runic Artifex Windows and Views runs over the internal presentation transport: capabilities, scripts in
          every session and the connection identity (D029.2). The exact-version package reference keeps the two in step. -->
     <InternalsVisibleTo Include="RunicArtifex.Application.Views.Desktop" />
     <InternalsVisibleTo Include="RunicArtifex.Application.Views.Desktop.Tests" />

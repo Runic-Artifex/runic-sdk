@@ -39,7 +39,7 @@ namespace RunicArtifex.Application.Tool;
 /// <para>
 /// Forwarding: a request of the bound browser goes to the Window's own loopback server with its <c>Host</c> rewritten
 /// and its <c>Origin</c> kept, which the Window admits (<c>RAX_APPLICATION_SERVE_ORIGIN</c>); a redirect to the
-/// Window's address comes back as one to this address. A Runic Desktop page's Bridge WebSocket comes here too. After a
+/// Window's address comes back as one to this address. A Runic Artifex Desktop page's Bridge WebSocket comes here too. After a
 /// restart, its reconnection to the old Window's surface path gets the Bridge's token refusal from this address (the new
 /// Window would refuse the old session credential before any token check, and the page would keep reconnecting), so the
 /// page reloads itself, and its reload goes to the new Window. A CS-WebUI page's WebUI connection goes to the Window's
@@ -284,7 +284,7 @@ internal sealed class BrowserEntry : IAsyncDisposable
     private static Uri? LoopbackHttp(string text) =>
         Uri.TryCreate(text, UriKind.Absolute, out Uri? uri) && uri.Scheme == Uri.UriSchemeHttp && uri.IsLoopback ? uri : null;
 
-    // The directory of the Window's page, ending in a slash: /surface-<id>/ on Runic Desktop, / on CS-WebUI.
+    // The directory of the Window's page, ending in a slash: /surface-<id>/ on Desktop, / on CS-WebUI.
     internal static string BasePath(Uri target)
     {
         string path = target.AbsolutePath;
@@ -457,7 +457,7 @@ internal sealed class BrowserEntry : IAsyncDisposable
                 : null;
     }
 
-    /// <summary>The Runic Desktop Bridge's WebSocket path below a surface's base (RunicArtifex.Desktop WebUiWindow.WebSocketPath).</summary>
+    /// <summary>The Desktop Bridge's WebSocket path below a surface's base (RunicArtifex.Desktop WebUiWindow.WebSocketPath).</summary>
     internal const string BridgeSocketPath = "_webui_ws_connect";
 
     /// <summary>
@@ -477,7 +477,7 @@ internal sealed class BrowserEntry : IAsyncDisposable
     /// The Bridge's navigation command (251: an 8-byte header, the URL, a terminating byte) with the URL moved from the
     /// Window's own address (<paramref name="windowAuthority"/>, by name or as a loopback address at its port) to this
     /// one's (<paramref name="entryHost"/>); null for any other packet. The page follows the command with
-    /// <c>location.replace</c>, so a navigation to the Window's own address, such as Runic Desktop's reload of live
+    /// <c>location.replace</c>, so a navigation to the Window's own address, such as Desktop's reload of live
     /// assets, would take the tab off the session's address.
     /// </summary>
     internal static byte[]? MovedNavigation(ReadOnlySpan<byte> payload, string windowAuthority, string entryHost)
@@ -941,7 +941,7 @@ internal sealed class BrowserEntry : IAsyncDisposable
         if (answer is null) return;
         string response = ForwardedResponseHead(Encoding.Latin1.GetString(answer), upgrade, authority, host ?? Host);
         await client.WriteAsync(Encoding.Latin1.GetBytes(response), done.Token).ConfigureAwait(false);
-        // A Runic Desktop page's Bridge: the Window's close command becomes the token refusal (RelayBridgeAsync).
+        // A Desktop page's Bridge: the Window's close command becomes the token refusal (RelayBridgeAsync).
         Task download = upgrade && path.EndsWith("/" + BridgeSocketPath, StringComparison.Ordinal)
             ? RelayBridgeAsync(server, client, done.Token, () => BridgeClosed(path), authority, host ?? Host)
             : server.CopyToAsync(client, done.Token);

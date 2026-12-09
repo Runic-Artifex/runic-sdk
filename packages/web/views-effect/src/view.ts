@@ -6,7 +6,7 @@ import {
   upload as uploadBlob, type BlobRef, type UploadOptions,
   defaultInstance, type RaxInstance,
 } from "@runic-artifex/views";
-// `translationsTextRevision`: the revision of the Runic Translations text-change channel, which the Translations Vite
+// `translationsTextRevision`: the revision of the Runic Artifex Translations text-change channel, which the Translations Vite
 // plugin increments during development when it updates an edited message in place; always 0 in the production build of
 // views, which has no channel.
 import { translationsTextRevision } from "@runic-artifex/views/bindings";
@@ -34,7 +34,7 @@ function attempt<A, E>(run: () => PromiseLike<A>, map: (cause: unknown) => E | u
 }
 
 /**
- * The Runic instance that the Effects and streams of this package connect and read through: the default instance
+ * The Runic Artifex instance that the Effects and streams of this package connect and read through: the default instance
  * (`defaultInstance()` from `@runic-artifex/views`, the page instance or in a component bundle its element's) unless
  * one is provided. A guest that runs inside another page provides
  * its own:
@@ -136,7 +136,7 @@ export function textChanges(): Stream.Stream<void> {
 
 /**
  * The page's appearance (`appearance` from `@runic-artifex/views`): the appearance now, then each new one. It combines
- * the colour scheme, contrast and reduced motion of the page's engine with the desktop's values that a Runic host
+ * the colour scheme, contrast and reduced motion of the page's engine with the desktop's values that a Runic Artifex host
  * pushes (`appearance/1`), which also carry the text scale, the accent colour and the forced-colours palette. A slow
  * consumer skips to the latest. It never ends on its own; interrupting it stops watching.
  *
@@ -161,7 +161,7 @@ export function appearances(): Stream.Stream<Appearance> {
  * The locale that text is shown in (`textLocale` from `@runic-artifex/views`: the page's Translations locale, which
  * follows the window's locale): the locale now, then each new one. `undefined` while the page has no Translations
  * runtime and the application sets no window locale. Render the page's own messages (`m.*()`) again on each. During
- * development it emits the same locale again when the Runic Translations Vite plugin (0.12.0 or later) updates an
+ * development it emits the same locale again when the Translations Vite plugin (0.12.0 or later) updates an
  * edited message in place.
  *
  * ```ts

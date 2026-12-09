@@ -146,7 +146,7 @@ internal static class DevApplication
         {
             return Program.Success;
         }
-        // Linux: WebKit's remote inspector for the Window and Runic's CDP adapter for JavaScript debuggers (D066.39).
+        // Linux: WebKit's remote inspector for the Window and Runic Artifex's CDP adapter for JavaScript debuggers (D066.39).
         WebKitDebugging.Plan debugging = WebKitDebugging.Decide(configuration, options, Environment.GetEnvironmentVariable,
             OperatingSystem.IsLinux(), LoopbackPort.Reserve, WebKitDebugging.ReadInstalledVersion);
         string? devToolsExtension = DevToolsExtension.Find();
@@ -381,7 +381,7 @@ internal static class DevApplication
         }
         catch (OperationCanceledException) when (stop.IsCancellationRequested)
         {
-            // Stopping dev with Ctrl+C is how it ends normally, but it is still a cancellation: 130, as every Runic
+            // Stopping dev with Ctrl+C is how it ends normally, but it is still a cancellation: 130, as every Runic Artifex
             // tool reports it, after the frontend and application process trees have stopped.
             return Program.Cancelled;
         }
@@ -489,8 +489,8 @@ internal static class DevApplication
             started: contract.WindowStarted,
             exited: contract.WindowExited,
             monitorToken);
-        // Runic Views owns source contract generation; the CLI coordinates the frontend and native Window process
-        // only. Without a development server, the Runic Desktop host serves the frontend output directory live.
+        // Runic Artifex Views owns source contract generation; the CLI coordinates the frontend and native Window process
+        // only. Without a development server, the Runic Artifex Desktop host serves the frontend output directory live.
         var compilerReloadMonitors = new List<Task>();
         if (compilerReload is not null)
         {
@@ -1129,7 +1129,7 @@ internal static class DevApplication
             : "dotnet";
 
     /// <summary>
-    /// The assets line: with a development server, the directory it builds into; without one, Runic Desktop serves the
+    /// The assets line: with a development server, the directory it builds into; without one, Desktop serves the
     /// directory live (RAX_APPLICATION_DEVELOPMENT_ASSETS), and CS-WebUI keeps the initial build.
     /// </summary>
     internal static string? DescribeAssets(DevProjectConfiguration configuration, DevOptions options)

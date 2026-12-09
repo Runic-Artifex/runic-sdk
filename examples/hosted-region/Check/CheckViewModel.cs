@@ -67,7 +67,7 @@ public sealed class CheckViewModel : ReactiveObject, IDisposable
         _ = RunAsync(run.Token);
     }
 
-    // Writes the page's appearance to standard error, where a Runic host logs a guest's lines (event 2022). The installer's
+    // Writes the page's appearance to standard error, where a Runic Artifex host logs a guest's lines (event 2022). The installer's
     // probe reads it to check that the page shows the installer's design.
     private static void ReportAppearance(string appearance)
     {

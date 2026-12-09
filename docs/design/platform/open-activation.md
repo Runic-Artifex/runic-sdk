@@ -17,7 +17,7 @@ files across launches (W319 0.11 B16, I-069).
 | --- | --- | --- |
 | Linux | Implemented: the desktop starts the application with the files or URLs as arguments (`Exec=… %U`); `ApplicationInstance` forwards a later launch to the running instance; `DesktopOpenRequests.FromLaunch` takes the registered URLs and existing files. Registration: a marked desktop entry and MIME definitions in `XDG_DATA_HOME`. D-Bus activation: `PortalApplication.ExportApplicationAsync` serves `org.freedesktop.Application`. | Portable tests for the parser, delivery through the instance, the entry and MIME XML writer, foreign entries refused without writes, and `ActivateAction`'s `Exec` mapping. D-Bus (dbus-run-session, JIT and NativeAOT): `Activate` with a token, `Open` into the open requests, `ActivateAction`, a taken name refused, the name released. CI isolated session: a desktop entry written through `IDesktopOpenRegistration` opened with `gio open` reaches the running instance, a packaged entry is refused; a D-Bus service file in `XDG_DATA_HOME` starts the activatable probe for `Open` (cold), then `Open`, `Activate` and `ActivateAction` reach it (warm). Packaging job: the Flatpak exports `DBusActivatable=true`, the file type's MIME definition and the service file; the deb (its registered handler's `Exec` line), the rpm (installed in Fedora) and the AppImage open the probe with a URL. Manual: GNOME Shell and KDE launching a `DBusActivatable` application. |
 | Windows | Implemented: the shell starts the application with `"%1"`, then as on Linux. Registration: per-user `HKCU\Software\Classes` keys, `Capabilities` and `RegisteredApplications`. MSIX: `GetLaunch` reads the activation (protocol URI, every file), login startup uses the package's `StartupTask`. | The same portable tests. Registration round trip, update from a new path, foreign user and machine keys refused with nothing written, in a scratch key (JIT and NativeAOT). CI: a URL protocol registered through `IDesktopOpenRegistration` opened by the shell reaches the running instance, a foreign protocol is refused, JIT and NativeAOT. Packaging job: the MSIX probe is activated by its protocol (`GetLaunch` sees `Protocol`), its `StartupTask` is turned on and off, and two `.raxprobe` files opened together through the shell (`FolderItems.InvokeVerbEx`, as Explorer opens a selection) reach one process. Manual: Default apps listing, Explorer multi-select, `AppUriHandler` on a verified domain. |
-| macOS | Implemented: LaunchServices sends the open-documents (`odoc`) and get-URL (`GURL`) Apple events to the running application, at launch and later. RunicArtifex.Platform.MacOS installs `NSAppleEventManager` handlers before the application finishes launching. Launches from a terminal also forward their arguments. With `WebLinkHosts`, a Runic application delegate receives universal links. Registration: `LSRegisterURL` of the running bundle after checking its `Info.plist`. Bookmarks: security-scoped inside the App Sandbox. | CI, JIT and NativeAOT: `odoc` and `GURL` events dispatched through `NSAppleEventManager`'s handler table; synthetic web-browsing `NSUserActivity` objects passed to the delegate at launch and later, also through an application's own delegate class; a bundle around the NativeAOT test executable registers itself with `LSRegisterURL` and is listed for its scheme and plain text, then, registered with `lsregister`, launched by `open -a … file` and by `open <scheme>://…`, receives each at launch; bookmarks round trip, follow a moved file and report a deleted one, unsandboxed and in the ad-hoc signed App Sandbox fixture, where a file outside the container gets none. Manual: universal links on a Mac with the Associated Domains entitlement and an `apple-app-site-association` file. |
+| macOS | Implemented: LaunchServices sends the open-documents (`odoc`) and get-URL (`GURL`) Apple events to the running application, at launch and later. RunicArtifex.Platform.MacOS installs `NSAppleEventManager` handlers before the application finishes launching. Launches from a terminal also forward their arguments. With `WebLinkHosts`, a Runic Artifex application delegate receives universal links. Registration: `LSRegisterURL` of the running bundle after checking its `Info.plist`. Bookmarks: security-scoped inside the App Sandbox. | CI, JIT and NativeAOT: `odoc` and `GURL` events dispatched through `NSAppleEventManager`'s handler table; synthetic web-browsing `NSUserActivity` objects passed to the delegate at launch and later, also through an application's own delegate class; a bundle around the NativeAOT test executable registers itself with `LSRegisterURL` and is listed for its scheme and plain text, then, registered with `lsregister`, launched by `open -a … file` and by `open <scheme>://…`, receives each at launch; bookmarks round trip, follow a moved file and report a deleted one, unsandboxed and in the ad-hoc signed App Sandbox fixture, where a file outside the container gets none. Manual: universal links on a Mac with the Associated Domains entitlement and an `apple-app-site-association` file. |
 
 ## Contract
 
@@ -165,7 +165,7 @@ listed in `Actions`; its parameter is not used. `activation-token` and
 directly (a Runtime hook), not through the instance socket. Another process
 owning the name is `ResourceBusy` with `dbus-activation-name-taken`. Portal
 notifications of the same ID share the name and the object, which answers
-their `ActivateAction` too. The application calls it explicitly; Runic does
+their `ActivateAction` too. The application calls it explicitly; Runic Artifex does
 not infer it from an installed entry.
 
 ### MSIX activation
@@ -187,7 +187,7 @@ application opens.
 
 - macOS: AppKit hands a universal link (an `NSUserActivity` of type
   `NSUserActivityTypeBrowsingWeb`) only to the application delegate. With web
-  link hosts, Runic sets a delegate that implements
+  link hosts, Runic Artifex sets a delegate that implements
   `application:continueUserActivity:restorationHandler:` and
   `applicationSupportsSecureRestorableState:` (YES); an application that sets
   its own delegate gets the first method added to its class where it has none
@@ -198,7 +198,7 @@ application opens.
   Domains entitlement (`com.apple.developer.associated-domains` with
   `applinks:<host>`), which a provisioning profile grants, and
   `https://<host>/.well-known/apple-app-site-association` naming the
-  application's team and bundle identifier. Runic tests the delivery with
+  application's team and bundle identifier. Runic Artifex tests the delivery with
   synthetic activities; the consuming project verifies its association.
 - Windows: a package's `uap3:AppUriHandler` lists the hosts, and each host
   serves `/.well-known/windows-app-web-link` naming the package family. The

@@ -21,7 +21,7 @@ package does not discover providers or depend on Desktop.
 A window's file dialogs require its owner. A presentation without a native window,
 such as a CS-WebUI browser window or a tray-only application, uses
 `WindowsPlatformProvider.CreateUnownedFileDialogs()`: the same dialogs without a
-parent, each on a single-threaded apartment thread of its own that Runic starts for
+parent, each on a single-threaded apartment thread of its own that Runic Artifex starts for
 it, so dialogs that two windows show at once close independently. Dialogs asked for
 at the same moment open one after another, each once the previous one is shown. Pass
 it to RunicArtifex.Application.Views.CsWebUi's `services.AddRaxPlatformServices(...)` so
@@ -58,11 +58,11 @@ times over about 740 ms, as text does; the format query and the watch need no
 open clipboard. The watch is a message-only window on a thread of its own
 registered with `AddClipboardFormatListener`.
 
-Badges and progress use `ITaskbarList3` on the window's thread. Runic draws the
+Badges and progress use `ITaskbarList3` on the window's thread. Runic Artifex draws the
 badge as the overlay icon, white digits on red at the window's DPI (a dot without
 a count, `99+` above 99), with the badge's description as its accessible text.
 Each window's state is applied again when Explorer sends `TaskbarButtonCreated`,
-after it restarts: the Runic Desktop window and a WPF window from
+after it restarts: the Runic Artifex Desktop window and a WPF window from
 `WpfPlatformServices.ForWindow` forward that message. A call before the window has
 its taskbar button, such as before it is shown, succeeds and applies when the
 button appears.
@@ -235,11 +235,11 @@ last), with `&` marking the access key; the cancel button is `IDCANCEL`, so Esc,
 Alt+F4 and the close button choose it, and only a box with a cancel button, or
 without buttons of the application, can be closed that way. A box without buttons
 shows the localized OK button. Windows has no destructive button style. A window
-with a right-to-left layout (`WS_EX_LAYOUTRTL`, as Runic Desktop's right-to-left
+with a right-to-left layout (`WS_EX_LAYOUTRTL`, as Desktop's right-to-left
 windows have) gets a mirrored dialog (`TDF_RTL_LAYOUT`). Cancellation clicks a
 button of the dialog through its window and throws.
 
-Task dialogs exist only in Common Controls version 6, which Runic's hosts do not
+Task dialogs exist only in Common Controls version 6, which Runic Artifex's hosts do not
 declare in a manifest. The provider activates an activation context that does
 around each dialog: the manifest resource shell32.dll embeds for its own dialogs
 (resource 124), or else `WindowsShell.Manifest` in the Windows directory, and

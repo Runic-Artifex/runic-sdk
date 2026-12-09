@@ -9,7 +9,7 @@ using RunicArtifex.Application.Views;
 // shape tests type-check these modules.
 namespace RunicArtifex.Application.Testing.Tests.ReservedNames;
 
-// Named like Runic types that the generated C# bridges and their registration
+// Named like Runic Artifex types that the generated C# bridges and their registration
 // use. The bridges for this namespace's ViewModels are generated into it,
 // where these declarations would hide the types of `using RunicArtifex.Application.Views;`.
 #pragma warning disable CA1040, CA1711, CA1715 // The names are the shape under test.

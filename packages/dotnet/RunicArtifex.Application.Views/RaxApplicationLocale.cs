@@ -20,7 +20,7 @@ namespace RunicArtifex.Application.Views;
 /// </para>
 /// <code>
 /// var locale = services.GetRequiredService&lt;IRaxApplicationLocale&gt;();
-/// locale.Follow(translations.SetLocaleAsync);           // a Runic Translations TranslationContext
+/// locale.Follow(translations.SetLocaleAsync);           // a Runic Artifex Translations TranslationContext
 /// locale.LocaleChanged += (_, _) =&gt; RebuildMenuBar();
 /// await locale.SetLocaleAsync(settings.Language ?? Negotiate(DesktopLanguages.Preferred));
 /// </code>
@@ -33,7 +33,7 @@ namespace RunicArtifex.Application.Views;
 /// switch when there was none.
 /// </para>
 /// <para>
-/// In hosted mode (another Runic application shows this application's Windows, <c>RaxDesktopHostOptions.Guest</c>), the
+/// In hosted mode (another Runic Artifex application shows this application's Windows, <c>RaxDesktopHostOptions.Guest</c>), the
 /// locale follows the host application's until this application sets one of its own with <see cref="SetLocaleAsync"/>;
 /// setting <see langword="null"/> follows the host's again.
 /// </para>
@@ -88,7 +88,7 @@ public interface IRaxApplicationLocale
 
     /// <summary>
     /// Registers a follower that prepares each new locale before the Windows and <see cref="LocaleChanged"/> see it, such
-    /// as <c>TranslationContext.SetLocaleAsync</c> of Runic Translations: <c>locale.Follow(context.SetLocaleAsync)</c>.
+    /// as <c>TranslationContext.SetLocaleAsync</c> of Translations: <c>locale.Follow(context.SetLocaleAsync)</c>.
     /// </summary>
     /// <remarks>
     /// Followers run in the order they were registered, each awaited before the next, and only for a locale that is not

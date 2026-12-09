@@ -1,9 +1,9 @@
-# Runic Windows Administration verifier
+# Runic Artifex Windows Administration verifier
 
 Copy this folder to a **Windows x64 Server VM**, preferably under
 C:\RaxVerify. Run RunicArtifex.AdminVerify.exe from PowerShell or Windows Terminal.
 This is a self-contained NativeAOT executable: no .NET SDK/runtime, browser,
-Runic Desktop or UI host installation is required.
+Runic Artifex Desktop or UI host installation is required.
 
 The tool exercises the current administration library. It is a diagnostic fixture
 runner, not a production health check or certification of every library operation.
@@ -61,7 +61,7 @@ still fails. Shortcut and inspection checks still run.
 
 ## Command line
 
-The verifier follows the Runic command-line conventions:
+The verifier follows the Runic Artifex command-line conventions:
 
 - `--help` works for the tool and for each command (`local --help`, `domain --help`).
 - `--version` prints the version.

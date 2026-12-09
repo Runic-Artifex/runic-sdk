@@ -2,7 +2,7 @@
 
 This companion to [WPF navigation](../wpf-navigation/README.md) keeps the shell,
 notes list and confirmation dialogs in WPF. Only the note editor can switch to
-an embedded Runic web View. Open a note, edit it, and select **Use web editor**
+an embedded Runic Artifex web View. Open a note, edit it, and select **Use web editor**
 or **Use native editor**: the title, body, dirty state, validation and save command
 and current navigation entry belong to the same `EditorViewModel` throughout.
 **Reload web editor** reconnects that model through a fresh web session.
@@ -49,7 +49,7 @@ public sealed partial class EditorWebView : RaxView<EditorViewModel>;
 ```
 
 This is enough to generate the client and bridge registrations. The application
-keeps its WPF `Window`; it does not need a Runic `Window`. Register the generated
+keeps its WPF `Window`; it does not need a Runic Artifex `Window`. Register the generated
 `AddRaxViews()` with your application services and build the frontend with the
 Views targets, as [HybridNotes.Model.csproj](Model/HybridNotes.Model.csproj) does.
 The WPF application sets `RaxApplicationFrontendGenerationEnabled` to `false` and needs no copy

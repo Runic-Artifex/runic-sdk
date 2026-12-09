@@ -1,6 +1,6 @@
 # Translations test fixture
 
-`translated-text.esm.test.ts` resolves references with a real Runic Translations runtime:
+`translated-text.esm.test.ts` resolves references with a real Runic Artifex Translations runtime:
 
 - `catalog/` is a small application catalog (`notes`) in English and German.
 - `library/` is a component library's catalog (`acme.grid`) in English, German and Arabic. The test resolves

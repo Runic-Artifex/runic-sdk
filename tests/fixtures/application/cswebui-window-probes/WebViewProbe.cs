@@ -168,7 +168,7 @@ internal static partial class WebViewProbe
         && (actual.X is null || (actual.X == expected.X && actual.Y == expected.Y));
 
     // The bundled WebUI, a page that loads webui.js so WebUI sees the window connect, and a watchdog. False on macOS,
-    // where WebUI's WebView cannot keep a window open and Runic's CI does not show WKWebView windows.
+    // where WebUI's WebView cannot keep a window open and Runic Artifex's CI does not show WKWebView windows.
     private static bool Prepare(out string root)
     {
         root = "";

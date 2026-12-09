@@ -1,4 +1,4 @@
-// The Views runtime of one Runic instance (specs/application, "Shared globals" and "Runic instances"): one per instance
+// The Views runtime of one Runic Artifex instance (specs/application, "Shared globals" and "Runic Artifex instances"): one per instance
 // and Bridge — on the page, per `__raxBridge` — shared by every generated module and every copy of this package
 // through the instance's `rax.views.generated-client-runtime` slot. It owns
 // the connection (`hello` per connection, its features, and the requests sent with it), the only `onMessage`
@@ -322,7 +322,7 @@ function createRuntime(slots: Slots, bridge: RaxBridgeClient): SharedRuntime {
         grant = features.has(blobsFeature) ? readBlobGrant(reply["blobs"]) : undefined;
       }
       const implementation = reply["implementation"] as { readonly name: string; readonly version: string };
-      // A Runic producer in any language names its release; without `release`, only a producer under one of Runic's
+      // A Runic Artifex producer in any language names its release; without `release`, only a producer under one of Runic Artifex's
       // names is compared, by its version (specs/application, "Handshake").
       const release = reply["release"] as string | undefined;
       const skewed = release !== undefined ? release !== viewsVersion

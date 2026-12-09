@@ -2,7 +2,7 @@
 // development server, which keeps them on its timeline, reports each View's state and superseded command replies to
 // the state inspector, sends each settled Bridge call to the dock's call timeline and draws it on a "Runic" track of
 // the browser's Performance panel, sends the spans of Bridge calls for the server's OTLP export when it has one, warns
-// about script that overwrites a focused text field with an older value (`stale-input`), adds Runic Inspect
+// about script that overwrites a focused text field with an older value (`stale-input`), adds Runic Artifex Inspect
 // (Alt+Shift+X, inspect.ts), and loads the Vite DevTools dock where the document does not (`loadDock`). It has no
 // exports.
 //
@@ -56,7 +56,7 @@ const data: Record<string, unknown> = hot?.data ?? {};
 const maximumPendingMessages = 100;
 const pending: string[] = [];
 let posting = false;
-// `open` after the endpoint first answered, `closed` after it did not: then the page has no Runic development server
+// `open` after the endpoint first answered, `closed` after it did not: then the page has no Runic Artifex development server
 // (a build that kept the client, a server without the endpoint), and the client stops.
 let channel: "unknown" | "open" | "closed" = "unknown";
 
@@ -497,7 +497,7 @@ connectViewsCalls();
 // Requests to the development server over Vite's HMR connection (channel.ts, requestEvent). Under `dotnet rax dev` the
 // page is the .NET host's, so a relative URL such as /__rax/open names the host; the HMR connection is Vite's own, and
 // Vite admits it only with the token of its client module. Without that connection (the Angular CLI, or a page that
-// loaded the client without Vite's HMR) there is no request, and Runic Inspect uses the HTTP endpoints.
+// loaded the client without Vite's HMR) there is no request, and Inspect uses the HTTP endpoints.
 const requestTimeout = 10_000;
 const pendingRequests = new Map<number, (response: RaxClientResponse) => void>();
 let nextRequest = 1;

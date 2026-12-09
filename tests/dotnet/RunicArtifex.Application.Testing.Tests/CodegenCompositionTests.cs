@@ -93,7 +93,7 @@ internal sealed partial class CodegenDiagnosticsTests
             && internalLines.Any(line => line.TrimStart().StartsWith("at Diagnostics.InjectInternalErrorForTests", StringComparison.Ordinal)),
             $"An internal generator error was not RAXBRIDGE024 with its stack trace:\n{internalOutput}");
 
-        // Q7 (D031.2): without a Runic ReactiveUI adapter (the build passes "none"), a ReactiveUI command or
+        // Q7 (D031.2): without a Runic Artifex ReactiveUI adapter (the build passes "none"), a ReactiveUI command or
         // interaction is RAXBRIDGE025, not a C# error in the generated code; so is an interaction of the other
         // flavor than the adapter's. A model without ReactiveUI members builds with "none".
         const string ReactiveCommand = """

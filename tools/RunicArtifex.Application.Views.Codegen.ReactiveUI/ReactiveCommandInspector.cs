@@ -15,7 +15,7 @@ public static class ReactiveCommandInspector
     /// <summary>
     /// Returns the typed ReactiveUI command contract implemented by a property. ReactiveUI declares
     /// <c>IReactiveCommand&lt;TParam, TResult&gt;</c> once, in ReactiveUI.Core, for both distributions, so a command
-    /// does not reveal its flavor: it is <paramref name="declaredFlavor"/>, which the build infers from the Runic
+    /// does not reveal its flavor: it is <paramref name="declaredFlavor"/>, which the build infers from the Runic Artifex
     /// ReactiveUI adapter the project references.
     /// </summary>
     public static ReactiveCommandContract? InspectContract(PropertyInfo command,

@@ -89,7 +89,7 @@ internal sealed partial class WindowsWebView2Host
     }
 
     // Before the first navigation, so an extension's content scripts, such as React DevTools' hook, run in the first page.
-    // A folder that fails is reported and skipped; the window opens without it. Then the extensions that Runic installed
+    // A folder that fails is reported and skipped; the window opens without it. Then the extensions that Runic Artifex installed
     // into this user data folder earlier and that are no longer listed are removed (D067.6).
     private async Task InstallDevToolsExtensionsAsync(WebUiEmbeddedHostOptions options)
     {
@@ -152,7 +152,7 @@ internal sealed partial class WindowsWebView2Host
         try { DevToolsExtensionRecord.Write(profile, record); }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            // The next run cannot tell which extensions Runic installed, so it removes none of them.
+            // The next run cannot tell which extensions Runic Artifex installed, so it removes none of them.
             ReportDevTools(options, DevToolsExtensionFailedCode,
                 $"Runic could not record its DevTools extensions in the user data folder: {error.Message}",
                 "Check that the application can write to its WebView2 user data folder.", "DesktopHostOptions.DevToolsExtensions");

@@ -11,9 +11,9 @@ const support = readSupport(root);
 const workflow = Bun.YAML.parse(readFileSync(resolve(root, ".github/workflows/ci.yml"), "utf8"));
 
 test("ci-verified support entries match the Native CI jobs", () => {
-  // Every Native entry builds and runs Runic Desktop's native window layer (the WebView
+  // Every Native entry builds and runs Runic Artifex Desktop's native window layer (the WebView
   // smoke); entries with `cswebui: true` also run the CS-WebUI window probes. The musl
-  // entries run Runic Desktop's checks in Alpine through eng/ci/native-musl.sh.
+  // entries run Desktop's checks in Alpine through eng/ci/native-musl.sh.
   // The plan selects the Native legs from eng/ci/platforms.mjs; nightly and manual runs run them all.
   assert.equal(workflow.jobs.native.strategy.matrix, "${{ fromJSON(needs.plan.outputs.native) }}");
   const matrix = nativeLegs;
@@ -76,7 +76,7 @@ const nativeVersion = /<PackageVersion Include="CsWebUi\.Native" Version="([^"]+
 const nativePackage = [process.env.NUGET_PACKAGES, resolve(root, ".cache/nuget"), resolve(homedir(), ".nuget/packages")]
   .filter(Boolean).map(cache => resolve(cache, "cswebui.native", nativeVersion ?? "missing")).find(path => existsSync(path));
 test("CS-WebUI support follows the CsWebUi.Native runtimes", { skip: !nativePackage }, () => {
-  // Every shipped runtime is listed; one Runic does not target (osx-x64, Intel Macs) is listed as unsupported.
+  // Every shipped runtime is listed; one Runic Artifex does not target (osx-x64, Intel Macs) is listed as unsupported.
   const targets = support.hosts.find(host => host.id === "cswebui").targets;
   const notTargeted = targets.filter(target => target.status === "unsupported").map(target => target.rid);
   const shipped = readdirSync(resolve(nativePackage, "runtimes")).filter(rid => !notTargeted.includes(rid)).sort();

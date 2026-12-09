@@ -1,5 +1,5 @@
 /// <reference lib="esnext.disposable" preserve="true" />
-// The in-page menu bar (Runic Desktop's DesktopMenuBarPresentation.Page): the declared menu bar as headless state for
+// The in-page menu bar (Runic Artifex Desktop's DesktopMenuBarPresentation.Page): the declared menu bar as headless state for
 // the application's own menubar component, and `invoke` through the native bar's command path. The wire is menu bar
 // page protocol 2 (specs/desktop/menu-bar-page.md): requests to the reserved route `rax.menu-bar` on the Views
 // channel and targeted `menu-bar` pushes. A host without it leaves the controller `unavailable`.

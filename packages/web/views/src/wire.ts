@@ -269,7 +269,7 @@ export function json(value: unknown, nullable = true): unknown {
 }
 
 /**
- * A text reference of Runic Translations (the `text-reference` wire type, values.md): a catalog, a message key, typed
+ * A text reference of Runic Artifex Translations (the `text-reference` wire type, values.md): a catalog, a message key, typed
  * arguments and an optional fallback text, as the Translations transport writes it. The page shows it in the window's
  * language with `resolveText` or a framework's `useText`, which call the application's Translations runtime
  * (`resolveTextReference`). Its type is structural, so a `TextReferenceWire` of a generated `transport.js` is one.

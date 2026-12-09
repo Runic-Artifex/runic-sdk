@@ -6,7 +6,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>RunicArtifex.Platform.Linux.Polkit</PackageId>
-    <Description>Declared privileged actions for Runic applications on Linux: a generated Polkit policy and pkexec.</Description>
+    <Description>Declared privileged actions for Runic Artifex applications on Linux: a generated Polkit policy and pkexec.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The targets report RAXPA diagnostics with links to docs/diagnostics.md at the release tag. -->
     <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>

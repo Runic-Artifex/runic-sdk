@@ -111,7 +111,7 @@ or the Home greeting with `RAX_HOT_RELOAD_SCENARIO=getter`. The edit must apply
 without restarting the View's activation. The check fails before it starts when
 the line it edits is missing. The dev server proxies `/webui.js` from the native host.
 
-This example builds the Runic packages from source. To copy it out, replace the
+This example builds the Runic Artifex packages from source. To copy it out, replace the
 `ProjectReference` and `Import` lines in `NotesReactiveViews.csproj` with
 `RunicArtifex.Application.Views.CsWebUi`, `RunicArtifex.Application.Views.ReactiveUI` and
 `RunicArtifex.Navigation.ReactiveUI` package references, as described in the

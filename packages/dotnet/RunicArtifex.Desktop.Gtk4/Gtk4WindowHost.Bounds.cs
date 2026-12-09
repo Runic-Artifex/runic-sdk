@@ -64,8 +64,8 @@ internal sealed partial class Gtk4WindowHost : IDesktopBoundsWindowHost
     // window manager has given the window that size (SettleFrameRequest). GTK 4 takes the window manager's size as its
     // default size. A default size set first makes GDK resize the window itself at its next layout, while the window
     // still has its old size, with an XMoveResizeWindow at the position the window has at that moment
-    // (gdk_x11_surface_toplevel_resize). When GDK sends that before the window manager has applied Runic's request, the
-    // window manager applies GDK's request after Runic's: the window goes back to its old position, offset by the
+    // (gdk_x11_surface_toplevel_resize). When GDK sends that before the window manager has applied Runic Artifex's request, the
+    // window manager applies GDK's request after Runic Artifex's: the window goes back to its old position, offset by the
     // window manager's decorations, which GDK's root position includes (#926). A window that does not have the frame
     // after FrameRequestWait gets the request once more. False without an X11 surface.
     private bool RequestFrame(Gtk.Window window, int x, int y, int width, int height)

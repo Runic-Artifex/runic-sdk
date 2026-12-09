@@ -13,7 +13,7 @@ namespace RunicArtifex.Platform.Linux.Portal;
 /// their identity comes from the process: the AppUserModelID or the bundle. On Linux the portals identify the application
 /// by the desktop ID it registers once per connection, and report setup problems to the sink, so both live on this
 /// object.</para>
-/// <para>Window services (file dialogs, the clipboard and file handoff) belong to a window: Runic's hosts create them
+/// <para>Window services (file dialogs, the clipboard and file handoff) belong to a window: Runic Artifex's hosts create them
 /// for each window, such as <c>DesktopPlatformServices.ForWindow</c> of RunicArtifex.Application.Views.Desktop.</para>
 /// </remarks>
 [SupportedOSPlatform("linux")]
@@ -159,7 +159,7 @@ public sealed class PortalApplication
     /// that gap are missed.
     /// Inside Flatpak the application needs <c>--system-talk-name</c> for each name.
     /// </para>
-    /// <para>Runic takes no logind delay lock, so the system does not wait for the application before it sleeps. It
+    /// <para>Runic Artifex takes no logind delay lock, so the system does not wait for the application before it sleeps. It
     /// needs no window, works with either toolkit and without GTK, and connects to nothing until the first request.</para>
     /// </remarks>
     public IDesktopPowerEvents CreatePowerEvents() => new PowerEventsService(new PortalPowerEvents(this));
@@ -265,7 +265,7 @@ public sealed class PortalApplication
         return new NativePickerBackend(owner, picker);
     }
     /// <summary>Creates explicitly unparented file dialogs for an application without a window.</summary>
-    /// <remarks>Linux only: the portal may show such a dialog without a parent. Windows in a Runic host get dialogs owned
+    /// <remarks>Linux only: the portal may show such a dialog without a parent. Windows in a Runic Artifex host get dialogs owned
     /// by the window from the host instead.</remarks>
     public IPickerBackend CreateUnparentedFileDialogs() => CreateFileDialogs(new PortalPlatformProvider.UnparentedOwner());
 

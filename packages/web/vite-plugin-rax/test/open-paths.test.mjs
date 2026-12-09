@@ -1,5 +1,5 @@
 // The paths of /__rax/open's frontend locations on Windows and POSIX, judged on any platform with `path.win32` and
-// `path.posix` (WIN-02, WIN-03): Vite and Runic Inspect name Windows files with `/` (`C:/p/src/App.vue`), Vite's
+// `path.posix` (WIN-02, WIN-03): Vite and Runic Artifex Inspect name Windows files with `/` (`C:/p/src/App.vue`), Vite's
 // `isFileLoadingAllowed` compares that form, and only absolute drive or POSIX paths without `.`/`..` segments, UNC,
 // device or stream paths reach it. The component entry's module ID is Vite's form too.
 import assert from "node:assert/strict";

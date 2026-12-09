@@ -11,7 +11,7 @@ disposable VMs and run manually (see "Rerunning the suites" below).
 These results apply to the local development machine, not an AD/server test
 environment.
 
-- Release build with Runic verification analyzers; no warnings.
+- Release build with Runic Artifex verification analyzers; no warnings.
 - Windows x64 NativeAOT publish with the entire administration assembly rooted;
   no warning suppressions for reachable interop.
 - Native execution of temporary shortcut roundtrips: arguments, Unicode, UNC
@@ -302,6 +302,6 @@ failure; do not add a parallel transport.
 ## Scope limits
 
 The SDK integration adds this standalone package to the coordinated package
-inventory and native Windows CI. Local read-only tests also passed on the Runic
+inventory and native Windows CI. Local read-only tests also passed on the Runic Artifex
 Windows VM on 2026-09-11. This does not establish the administrative/domain
 coverage listed above. Consumer adoption is separate from SDK integration.

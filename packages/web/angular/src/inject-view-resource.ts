@@ -73,7 +73,7 @@ export function injectViewResource<TClient extends ViewClient>(source: Signal<Vi
     injector,
     params: () => identity(),
     stream: async ({ abortSignal }) => {
-      // Each load connects in the injection context's Runic instance.
+      // Each load connects in the injection context's Runic Artifex instance.
       const controller = instance.run(() => createViewController<TClient>(controllerOptions));
       active = controller;
       abortSignal.addEventListener("abort", () => {

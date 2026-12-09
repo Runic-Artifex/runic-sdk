@@ -1,4 +1,4 @@
-// One case of the Runic host protocol corpus: a scenario of the guest, host or application role
+// One case of the Runic Artifex host protocol corpus: a scenario of the guest, host or application role
 // (specs/desktop/host-conformance/README.md). A role the implementation does not have is `excluded`, and a scenario
 // whose `requires` names a feature the implementation does not list is `unsupported` (R2 DT-13): a guest's features are
 // `describe`'s `features`, a host's its `hostFeatures` (the features of its hello), or `features` when it names none.

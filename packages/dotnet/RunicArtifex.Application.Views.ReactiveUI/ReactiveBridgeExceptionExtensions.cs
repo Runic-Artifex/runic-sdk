@@ -130,12 +130,12 @@ public static class ReactiveBridgeExceptionExtensions
 // - while a Bridge call of the same command runs;
 // - while the Bridge call runs in whose flow the exception was raised (#473), so an exception that hand-written code
 //   received from a plain Execute and let propagate, or wrapped, reaches the call first. ReactiveUI delivers
-//   ThrownExceptions in the failing execution's execution context, which descends from the call: Runic's schedulers
+//   ThrownExceptions in the failing execution's execution context, which descends from the call: Runic Artifex's schedulers
 //   and a UI dispatcher restore it per item, and the immediate scheduler runs inline. A call whose flow raised it
 //   hands it to the enclosing call when it ends; the outermost one logs it.
 // A call can receive the exception and end while a concurrent delivery is being decided, after the first received
 // check and before the hold (I-196): Report checks the received mark again, after the holds.
-// The subscription also lasts until every execution that Runic started (a Bridge call, RunAsync) has ended (I-188):
+// The subscription also lasts until every execution that Runic Artifex started (a Bridge call, RunAsync) has ended (I-188):
 // ReactiveUI reports a cancelled execution's end on ThrownExceptions when its work stops, which can be after the call
 // returned and the Bridge detached, as when a retiring navigation entry cancels its operation. Without a subscriber,
 // ReactiveUI's default handler would end the process. An execution has ended when its observer received its end and,
@@ -185,7 +185,7 @@ internal sealed class BridgeCommandFailures
         return logging;
     }
 
-    // Observes source's ThrownExceptions from one execution that Runic starts until that execution ended, also after
+    // Observes source's ThrownExceptions from one execution that Runic Artifex starts until that execution ended, also after
     // the call that started it returned and after every Bridge detached. Call it before subscribing to the execution.
     internal Execution BeginExecution(IHandleObservableErrors source)
     {
@@ -235,7 +235,7 @@ internal sealed class BridgeCommandFailures
     }
 
     // The conformance suites' seam (I-196): runs when ThrownExceptions delivered an exception that no call had received
-    // yet, before Runic holds or reports it, so a case can let the receiving call end in between.
+    // yet, before Runic Artifex holds or reports it, so a case can let the receiving call end in between.
     internal static Action<Exception>? UnreceivedDelivery;
 
     private void Handle(Exception error)
@@ -311,11 +311,11 @@ internal sealed class BridgeCommandFailures
 
     private void Ended()
     {
-        // Deliveries that no execution claimed came from executions that Runic did not start.
+        // Deliveries that no execution claimed came from executions that Runic Artifex did not start.
         if (--_executions == 0) _delivered.Clear();
     }
 
-    // Ends the subscription once no Bridge presents the command and every execution that Runic started has ended.
+    // Ends the subscription once no Bridge presents the command and every execution that Runic Artifex started has ended.
     private void ReleaseIfIdle()
     {
         IDisposable? subscription;
@@ -363,7 +363,7 @@ internal sealed class BridgeCommandFailures
         }
     }
 
-    // One execution that Runic started. End is called when the execution's observer receives its end.
+    // One execution that Runic Artifex started. End is called when the execution's observer receives its end.
     internal sealed class Execution(BridgeCommandFailures owner)
     {
         private int _ended;

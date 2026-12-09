@@ -5,7 +5,7 @@ using RunicArtifex.Application.Views.Desktop;
 using RunicArtifex.Desktop;
 using TUnit.Core;
 
-// IRaxConnections on Runic Desktop: OpenWindowAsync binds the Window scope's service to the Window's own session when
+// IRaxConnections on Runic Artifex Desktop: OpenWindowAsync binds the Window scope's service to the Window's own session when
 // RaxWindowOpening.AttachBridge attaches its Bridge, the step RaxCsWebUiHost shares. The Desktop transport's keys
 // never repeat, so its dispatcher uses them unchanged.
 internal sealed class ConnectionsWiringChecks

@@ -94,8 +94,8 @@ public sealed record RaxCsWebUiHostOptions
     /// </summary>
     /// <remarks>
     /// <para>
-    /// The menus follow the rules of Runic Desktop's <c>DesktopHostOptions.MenuBar</c>, and the page reads them, as a
-    /// Runic Desktop window with <c>DesktopMenuBarPresentation.Page</c> does, through <c>createMenuBarController</c> of
+    /// The menus follow the rules of Runic Artifex Desktop's <c>DesktopHostOptions.MenuBar</c>, and the page reads them, as a
+    /// Desktop window with <c>DesktopMenuBarPresentation.Page</c> does, through <c>createMenuBarController</c> of
     /// <c>@runic-artifex/views</c> or the framework adapters' <c>useMenuBar</c> and <c>injectMenuBar</c>, with its own
     /// menubar component. Its <c>placement</c> is <c>"page"</c> while there are menus, on every platform.
     /// </para>
@@ -152,7 +152,7 @@ public sealed record RaxCsWebUiHostOptions
     /// <see cref="IRaxWindowPresentation.Placement"/> saved when the Window closed, or <see langword="null"/> for none,
     /// and replaces the size of <see cref="RaxWindowOptions"/>. The bounds are kept on a monitor that exists now: bounds
     /// off every monitor's work area move onto the one they are nearest, and bounds larger than it shrink to fit, as on
-    /// Runic Desktop.
+    /// Desktop.
     /// </para>
     /// <code>
     /// return RaxCsWebUiHost.Run(provider, new RaxCsWebUiHostOptions
@@ -188,7 +188,7 @@ public sealed record RaxCsWebUiHostOptions
     /// <para>
     /// A <see cref="UseWebView"/> window on Windows (WebView2) or Linux (WebKitGTK) stays open after the user's close,
     /// or <see cref="RaxWindow{TViewModel}.RequestCloseAsync"/>, was decided, with its page connected, until the
-    /// Window's operations, awaited commands and drained scopes have ended or the drain's time passed, as Runic Desktop's
+    /// Window's operations, awaited commands and drained scopes have ended or the drain's time passed, as Desktop's
     /// embedded window does; a second user close meanwhile is ignored. Under <c>RAX_APPLICATION_SERVE_ONLY=1</c> the
     /// Windows drain when serving ends, with a line on standard input, before WebUI's wait ends.
     /// </para>

@@ -1,5 +1,5 @@
 <Project>
-  <!-- Runic Desktop serves a page that loads webui.js and its Views client. The
+  <!-- Runic Artifex Desktop serves a page that loads webui.js and its Views client. The
        client is copied as rax-views.js, the host-neutral name a page loads on
        every host, when RaxApplicationHost is desktop. RaxViewsResolveHost in
        RunicArtifex.Application.Views sets RaxApplicationHost to the only host

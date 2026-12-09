@@ -4,15 +4,15 @@ using System.Reflection;
 namespace RunicArtifex.Application.Views.Desktop;
 
 /// <summary>
-/// Runs a Runic Desktop application in <b>hosted mode</b>: another Runic application, the host, started it and shows
-/// its Windows in native windows of its own (the Runic host protocol, <c>rax-host/1</c>). Pass it as
+/// Runs a Runic Artifex Desktop application in <b>hosted mode</b>: another Runic Artifex application, the host, started it and shows
+/// its Windows in native windows of its own (the Runic Artifex host protocol, <c>rax-host/1</c>). Pass it as
 /// <see cref="RaxDesktopHostOptions.Guest"/> to
 /// <see cref="RaxDesktopHost.Run(IServiceProvider, RunicArtifex.Desktop.DesktopHostOptions, RaxDesktopHostOptions, Func{RaxDesktopHost, Task{int}})"/>.
 /// </summary>
 /// <remarks>
 /// <para>
 /// The application decides when it can be hosted: it defines its own parameter, such as a hidden command
-/// <c>hosted</c>, and runs hosted mode only on that path. Runic defines no well-known flag and no environment variable
+/// <c>hosted</c>, and runs hosted mode only on that path. Runic Artifex defines no well-known flag and no environment variable
 /// for it, so an application without that code path cannot be hosted:
 /// </para>
 /// <code>
@@ -118,7 +118,7 @@ public sealed record RaxGuestOptions
     /// Like <see cref="AcceptHost"/>, the decision reads what the host says about itself: it is a filter for the
     /// product, not a security boundary. When it returns <see langword="false"/>, the guest does not list
     /// <c>region-component/1</c>, and a component attach is refused with <c>embedding-unsupported</c>; the host can
-    /// still show the Window in a frame. An application that runs elevated offers component mode only where Runic checks
+    /// still show the Window in a frame. An application that runs elevated offers component mode only where Runic Artifex checks
     /// that its loopback peers are elevated too (elevated-peer admission); on macOS it never does.
     /// </para>
     /// </remarks>
@@ -252,7 +252,7 @@ public sealed class RaxGuestSession
     /// <summary>The host that shows this application's windows.</summary>
     public RaxHostInfo Host { get; }
 
-    /// <summary>The version of the Runic host protocol in use: 1.</summary>
+    /// <summary>The version of the Runic Artifex host protocol in use: 1.</summary>
     public int Protocol { get; }
 
     /// <summary>The protocol's features in use on the channel, such as <c>dialogs/1</c>; empty for the base protocol.</summary>

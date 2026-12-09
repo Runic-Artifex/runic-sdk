@@ -49,7 +49,7 @@ internal sealed class RunAsyncTests
             await CaptureAsync(failing, error => outside = error);
             await WaitUntilAsync(() => inTurn is not null, "RunAsync in a turn did not fail.");
             Require(ReferenceEquals(inTurn, failure) && ReferenceEquals(outside, failure), "RunAsync did not rethrow the command's exception unchanged.");
-            // Both calls have ended; once ThrownExceptions delivered both failures, Runic has decided about them.
+            // Both calls have ended; once ThrownExceptions delivered both failures, Runic Artifex has decided about them.
             await deliveries.WaitAsync(2, "The failures that RunAsync received were not delivered on ThrownExceptions.");
             await Task.Delay(150);
             await context.InvokeAsync(() => { });

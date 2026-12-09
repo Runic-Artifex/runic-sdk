@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 
 namespace RunicArtifex.Platform;
 
-// The rules every menu shares, for the Runic Desktop menu bar and status icon menus. One source: RunicArtifex.Desktop uses
+// The rules every menu shares, for the Runic Artifex Desktop menu bar and status icon menus. One source: RunicArtifex.Desktop uses
 // this copy through InternalsVisibleTo, and RunicArtifex.Platform.Runtime compiles the file too, as it does DesktopUriPolicy.
 internal static class DesktopMenuRules
 {
@@ -20,7 +20,7 @@ internal static class DesktopMenuRules
     }
 
     // Throws for a command id outside the identifier rule or with the reserved prefix, naming the id and the rule. A menu
-    // bar's items (standardCommands) may name Runic's standard commands (DesktopMenuItem.OpenDevToolsCommandId).
+    // bar's items (standardCommands) may name Runic Artifex's standard commands (DesktopMenuItem.OpenDevToolsCommandId).
     internal static void CommandId(string? commandId, string what, bool standardCommands = false) =>
         Identifier(commandId, "command id", what, standardCommands);
 
@@ -45,7 +45,7 @@ internal static class DesktopMenuRules
     }
 
     // Throws for an item whose command id, parameter, access key or radio group breaks the rules; the title is checked
-    // separately. A menu bar item (standardCommands) may name Runic's standard commands.
+    // separately. A menu bar item (standardCommands) may name Runic Artifex's standard commands.
     internal static void Item(DesktopMenuItem item, string what, bool standardCommands = false)
     {
         CommandId(item.CommandId, what, standardCommands);

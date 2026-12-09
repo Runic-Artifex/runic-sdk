@@ -12,7 +12,7 @@ import { buildDevelopment } from "../../../../eng/web/development-build.mjs";
 await buildDevelopment({
   root: fileURLToPath(new URL("..", import.meta.url)),
   // What only the development build may contain: the Bridge-call channel and its async stack tasks (calls.ts), with the
-  // development tools' Views protocol features and trace context (calls.ts, #958), the Runic Translations text channel
+  // development tools' Views protocol features and trace context (calls.ts, #958), the Runic Artifex Translations text channel
   // (translated-text.ts), the View descriptions that the bindings' DevTools labels read (describe.ts, #1041), and the
   // console's custom object formatters (formatters.ts, #1042).
   markers: ["rax.views.calls", "createTask", "rax.translations.text", "trace-context/1", "handler-timing/1", "traceparent",

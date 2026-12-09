@@ -19,7 +19,7 @@ namespace RunicArtifex.Application.Views;
 //   directory. There is no shared fixed path, so one user's folder never affects another's uploads.
 // - The sweep: when a base is first used in the process, every rax-uploads-* directory in it that this user can
 //   delete and in which nothing changed for a day is deleted, so the folders of runs that crashed do not accumulate.
-//   That includes the folder of another Runic application of this user that is still running but received no upload
+//   That includes the folder of another Runic Artifex application of this user that is still running but received no upload
 //   for a day; such a Window creates a new folder at its next upload. Files still open are not detected (it would need
 //   a scan of every process's descriptors); deleting them is harmless on Linux and macOS, and fails on Windows, where
 //   the folder then stays. Links are never followed or deleted through, and another user's folders cannot be deleted.

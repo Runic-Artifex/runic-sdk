@@ -87,7 +87,7 @@ function createMenuBarStore(shortcuts: MenuBarControllerOptions["shortcuts"]): M
 }
 
 /**
- * Follows the window's declared menu bar (Runic Desktop's `DesktopMenuBarPresentation.Page`) while the component is
+ * Follows the window's declared menu bar (Runic Artifex Desktop's `DesktopMenuBarPresentation.Page`) while the component is
  * mounted, as headless state for the application's own menubar component, through `createMenuBarController`. Pass
  * `invoke` to the component's item `onSelect`/`onClick` and map `onRequest` to it. A changed `shortcuts` or
  * `keyboard` creates a new controller; unmounting disposes it. The server snapshot is `connecting`.
@@ -105,7 +105,7 @@ export function useMenuBar(options: UseMenuBarOptions = {}): MenuBarHandle {
   const instance = useRaxInstance();
   const [store] = useState(() => createMenuBarStore(shortcuts));
   useEffect(() => {
-    // The menu bar of the component's Runic instance.
+    // The menu bar of the component's Runic Artifex instance.
     const controller = instance.run(() => createMenuBarController({
       ...(shortcuts === undefined ? {} : { shortcuts }),
       ...(keyboard === undefined ? {} : { keyboard }),

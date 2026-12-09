@@ -7,7 +7,7 @@
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
     <EnableAotAnalyzer>true</EnableAotAnalyzer>
     <PackageId>RunicArtifex.Platform.Administration.Windows</PackageId>
-    <Description>Host-independent Windows administration capabilities for Runic.</Description>
+    <Description>Host-independent Windows administration capabilities for Runic Artifex.</Description>
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <IsPackable>true</IsPackable>
     <IsPublishable>false</IsPublishable>

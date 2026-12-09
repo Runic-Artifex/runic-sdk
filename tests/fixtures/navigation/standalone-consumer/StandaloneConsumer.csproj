@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Built only by package-smoke.mjs, in a temporary copy that restores the
        packed RunicArtifex.Navigation (RaxPackageVersion) from a local feed. It
-       references no other Runic package: no build targets, generator, Node or host. -->
+       references no other Runic Artifex package: no build targets, generator, Node or host. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>

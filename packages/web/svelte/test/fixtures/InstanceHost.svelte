@@ -1,5 +1,5 @@
 <script lang="ts">
-  // Sets the Runic instance of its subtree, when it is given one, and renders a widget below it.
+  // Sets the Runic Artifex instance of its subtree, when it is given one, and renders a widget below it.
   import type { RaxInstance } from "@runic-artifex/views";
   import { setRaxInstance } from "../../src/views/index.js";
   import InstanceWidget from "./InstanceWidget.svelte";

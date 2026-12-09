@@ -77,7 +77,7 @@ internal sealed class CsWebUiUserClose
     }
 
     // WebUI's close handler, on the window's user-interface thread: true lets the window close at once. With a guard
-    // it returns false and decides in the background; a close while a decision runs is ignored, as on Runic Desktop.
+    // it returns false and decides in the background; a close while a decision runs is ignored, as on Runic Artifex Desktop.
     internal bool OnUserClose()
     {
         BeforeUserClose?.Invoke();

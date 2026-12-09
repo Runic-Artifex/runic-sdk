@@ -19,7 +19,7 @@ public sealed class DocumentConventionsTests
 
         foreach (var invalid in (string[])["", "notes/plan.md", "plan.md", "/tmp/a\0b"])
             await Assert.ThrowsAnyAsync<ArgumentException>(async () => await window.SetRepresentedFileAsync(invalid));
-        // Also on macOS: a custom window host has no NSWindow of Runic's.
+        // Also on macOS: a custom window host has no NSWindow of Runic Artifex's.
         await window.SetRepresentedFileAsync(Document);
         await window.SetRepresentedFileAsync(null);
         await window.SetDocumentEditedAsync(true);

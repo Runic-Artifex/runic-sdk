@@ -1,8 +1,8 @@
-// Runic Inspect under `vite dev` in Chromium: the injected development client learns which ViewModel members an
+// Runic Artifex Inspect under `vite dev` in Chromium: the injected development client learns which ViewModel members an
 // element calls, Alt+Shift+X turns select mode on, a selecting click shows the overview without running the page's
 // handler, its links open C# locations and frontend files through /__rax/open, and `describe(element)` returns the same data. A React
 // page and a Svelte page, each with a mock Bridge that answers over a MessageChannel, as a host transport does.
-// On the React and Vue pages, a stand-in Runic Translations catalog marks its messages while select mode is on (the
+// On the React and Vue pages, a stand-in Runic Artifex Translations catalog marks its messages while select mode is on (the
 // text-change channel's `markers`), and a stand-in message API names their .ramf2 lines: select mode shows a text's
 // message key and source line, and the page's text has no markers outside it.
 import assert from "node:assert/strict";
@@ -241,7 +241,7 @@ async function withPage(files, plugins, run, engine = engines.chromium) {
     const page = await browser.newPage();
     const errors = [];
     page.on("pageerror", error => errors.push(String(error)));
-    // The clicks the page saw, with the element they reached, inside Runic Inspect's shadow root too.
+    // The clicks the page saw, with the element they reached, inside Inspect's shadow root too.
     await page.addInitScript(() => {
       const clicks = globalThis.raxTestClicks = [];
       addEventListener("click", (event) => {

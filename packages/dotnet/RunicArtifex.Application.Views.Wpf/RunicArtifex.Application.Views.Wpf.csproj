@@ -9,7 +9,7 @@
     <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
     <ImplicitUsings>enable</ImplicitUsings>
     <PackageId>RunicArtifex.Application.Views.Wpf</PackageId>
-    <Description>Optional WPF child WebView presentation for existing Runic ViewModels.</Description>
+    <Description>Optional WPF child WebView presentation for existing Runic Artifex ViewModels.</Description>
     <PackageTags>runic-artifex;wpf;webview;mvvm;dotnet</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>

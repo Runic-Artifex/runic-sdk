@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http;
 
 namespace RunicArtifex.Assets.AspNetCore;
 
-/// <summary>Creates minimal-API results that serve Runic Assets.</summary>
+/// <summary>Creates minimal-API results that serve Runic Artifex Assets.</summary>
 public static class RaxAssetResults
 {
     /// <summary>

@@ -6,7 +6,7 @@
     <AssemblyName>RunicArtifex.Assets.AspNetCore</AssemblyName>
     <RootNamespace>RunicArtifex.Assets.AspNetCore</RootNamespace>
     <PackageId>RunicArtifex.Assets.AspNetCore</PackageId>
-    <Description>ASP.NET Core endpoint integration for Runic Assets.</Description>
+    <Description>ASP.NET Core endpoint integration for Runic Artifex Assets.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 

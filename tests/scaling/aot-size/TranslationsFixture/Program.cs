@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using RunicArtifex.Application.Views;
 using RunicArtifex.Application.Views.CsWebUi;
 
-// ../Fixture/Program.cs with Translations: the application's context in German and Runic's own catalog.
+// ../Fixture/Program.cs with Translations: the application's context in German and Runic Artifex's own catalog.
 var services = new ServiceCollection();
 FixtureModels.Register(services);
 services.AddRaxViews();

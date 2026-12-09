@@ -130,7 +130,7 @@ let
         user("systemd-run --user --unit dbusmenu-monitor -p StandardOutput=file:/run/test/monitor.log"
              " stdbuf -oL dbus-monitor --session \"type='method_call',interface='com.canonical.dbusmenu',member='GetLayout'\"")
 
-    # plasmashell read the window's menu: a GetLayout from plasmashell's connection to a Runic menu path.
+    # plasmashell read the window's menu: a GetLayout from plasmashell's connection to a Runic Artifex menu path.
     def plasmashell_read_menu(since):
         def check(_):
             senders = re.findall(r"sender=(\S+) -> destination=\S+ serial=\d+ path=/org/runicartifex/MenuBar/\d+; interface=com.canonical.dbusmenu; member=GetLayout",

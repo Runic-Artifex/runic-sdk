@@ -1,4 +1,4 @@
-// The application role of the Runic host conformance corpus (specs/desktop/host-conformance/README.md, "Application
+// The application role of the Runic Artifex host conformance corpus (specs/desktop/host-conformance/README.md, "Application
 // scenarios"): a desktop host that runs an application of its own, neither hosted nor hosting. The driver plays the
 // development tool (the process's environment, standard input and output), the window's page (HTTP requests and the
 // page transport, as a browser's page) and the development server. The adapter only starts the test application's
@@ -22,7 +22,7 @@ const show = (value: unknown) => redact(JSON.stringify(value) ?? "undefined");
 // the 0.25 rename.
 const LINE = /^(?:RUNIC|RAX)_APPLICATION_(URL|WINDOW|OPENED|DEBUG_ENDPOINT|DEBUG_ENDPOINT_CLOSED)=(.*)$/; // rax-rename: keep
 
-// The Runic variables of the profile, without their prefix. A scenario names a variable by its 0.25 name (RAX_); the
+// The Runic Artifex variables of the profile, without their prefix. A scenario names a variable by its 0.25 name (RAX_); the
 // driver sets it in both spellings, since a host for 0.24 reads the RAX_ name and a host for 0.25 only the RAX_ name
 // (development-host-profile.md, "Names"), and removes every one the scenario does not set, so the adapter's own
 // environment does not decide a case.

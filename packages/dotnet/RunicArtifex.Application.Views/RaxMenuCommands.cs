@@ -7,7 +7,7 @@ namespace RunicArtifex.Application.Views;
 /// </summary>
 /// <remarks>
 /// <para>
-/// The host's menu bar names commands by id, such as <c>file.save</c> (Runic Desktop's <c>DesktopHostOptions.MenuBar</c>).
+/// The host's menu bar names commands by id, such as <c>file.save</c> (Runic Artifex Desktop's <c>DesktopHostOptions.MenuBar</c>).
 /// The host asks the root ViewModel once for each id when the Window opens, and again when the menu bar changes, in
 /// the ViewModel's model turn:
 /// <code>
@@ -29,7 +29,7 @@ namespace RunicArtifex.Application.Views;
 /// (<c>RaxDesktopHost.UseApplicationMenu</c>), and is disabled without one.
 /// </para>
 /// <para>
-/// Runic Desktop shows the menu bar natively, and a page can render the same bar with the window's
+/// Desktop shows the menu bar natively, and a page can render the same bar with the window's
 /// <c>MenuBarPresentation</c> set to <c>Page</c>: its items run through the same commands.
 /// </para>
 /// </remarks>

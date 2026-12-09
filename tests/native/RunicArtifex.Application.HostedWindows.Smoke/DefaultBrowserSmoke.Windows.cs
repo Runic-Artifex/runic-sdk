@@ -237,7 +237,7 @@ internal static partial class DefaultBrowserSmoke
     private static unsafe partial int AssocQueryStringW(int flags, int kind, string association, string? extra, char* output, uint* length);
 
     // AssocIsDangerous against a type Windows registers itself: .cer (CERFile, the certificate dialog), which the shell
-    // lists as dangerous and Runic's own list of program types does not name. Opening it is refused before the shell, so
+    // lists as dangerous and Runic Artifex's own list of program types does not name. Opening it is refused before the shell, so
     // no certificate dialog opens.
     [SupportedOSPlatform("windows")]
     private static async Task DangerousTypeAsync()

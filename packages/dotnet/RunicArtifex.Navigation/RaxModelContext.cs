@@ -137,7 +137,7 @@ public sealed class RaxModelContext : IRaxModelContext, IRaxModelHookScheduler, 
     /// </para>
     /// <para>
     /// Another <see cref="IRaxModelContext"/> implementation is not reported: under RunicArtifex.Navigation.Wpf's
-    /// <c>DispatcherModelContext</c> it is always <see langword="null"/>. Runic has no static accessor for "the UI
+    /// <c>DispatcherModelContext</c> it is always <see langword="null"/>. Runic Artifex has no static accessor for "the UI
     /// thread's context", so code that needs one receives it from the container or from
     /// <see cref="NavigationEntryContext.ModelContext"/>, and works with every implementation.
     /// </para>

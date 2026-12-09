@@ -323,7 +323,7 @@ internal sealed class ConnectionKeyReuseTests
         public void Dispose() { }
     }
 
-    // A transport whose keys never repeat, as Runic Desktop's: a new page always gets a new key.
+    // A transport whose keys never repeat, as Runic Artifex Desktop's: a new page always gets a new key.
     private sealed class UniqueKeysTransport : MailboxTransport, IBridgeUniqueConnectionKeys;
 
     private static void Require(bool condition, string message)

@@ -110,7 +110,7 @@ export interface RaxViteOptions {
    * replaces with an empty module in the build. Cannot be combined with `desktop`. Defaults to `true`.
    */
   readonly html?: boolean;
-  /** Injects the Runic Desktop bootstrap without taking ownership of Vite or HMR. */
+  /** Injects the Runic Artifex Desktop bootstrap without taking ownership of Vite or HMR. */
   readonly desktop?: boolean | Readonly<{
     /** Absolute development bootstrap URL; production uses the surface-relative default. */
     bootstrapUrl?: string;
@@ -125,16 +125,16 @@ export interface RaxViteOptions {
    */
   readonly sourceMap?: string | false;
   /**
-   * `false` leaves Runic Inspect out of the development client: the select mode (Alt+Shift+X) that shows how an
+   * `false` leaves Runic Artifex Inspect out of the development client: the select mode (Alt+Shift+X) that shows how an
    * element is connected to its ViewModels, and `globalThis[Symbol.for("rax.vite.inspect")]`. Defaults to `true`.
    * The build never contains it.
    */
   readonly inspect?: boolean;
   /**
-   * Hosts and networks besides this machine whose pages may read Runic's development data (`/__rax/state`,
+   * Hosts and networks besides this machine whose pages may read Runic Artifex's development data (`/__rax/state`,
    * `/__rax/sources`, `/__rax/handlers`, and the state and events over HMR) when the development server is reachable from them (`server.host`): IPv4 or IPv6 addresses,
    * CIDR networks (a Tailscale network: `100.64.0.0/10`, `fd7a:115c:a1e0::/48`) and host names, resolved when a request
-   * arrives. The `RAX_DEV_ALLOW` environment variable adds to them; Runic Translations' in-page editing API reads the
+   * arrives. The `RAX_DEV_ALLOW` environment variable adds to them; Runic Artifex Translations' in-page editing API reads the
    * same variable. Loopback only by default. `/__rax/open` stays loopback-only: it launches the editor on this machine.
    */
   readonly allow?: readonly string[];
@@ -177,7 +177,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
   const client = options.devtools !== false;
   const allowRules = options.allow === undefined ? [] : parseAllowList(options.allow, "allow");
   let server: ViteDevServer | undefined;
-  // Who may exchange Runic's events over the HMR connection (client-gate.ts), while serving.
+  // Who may exchange Runic Artifex's events over the HMR connection (client-gate.ts), while serving.
   let clients: ClientGate | undefined;
   // The OTLP export of the page's spans, while serving with the development client.
   let otlp: OtlpForwarder | undefined;
@@ -209,7 +209,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
     clients?.broadcast(stateEvent, state);
   });
   // What /__rax/open opens besides the map's files: a frontend file Vite itself would serve to the page
-  // (server.fs.allow and deny; with fs.strict: false, any file, as Vite then serves any), such as a component Runic
+  // (server.fs.allow and deny; with fs.strict: false, any file, as Vite then serves any), such as a component Runic Artifex
   // Inspect links to. Nothing before Vite serves. The dock's open action opens the map's files only. The client
   // environment's configuration is the one Vite checks a page's request against (Vite 8.4 types it so).
   const frontendFile = (file: string): boolean =>
@@ -218,7 +218,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
   // (sources.ts, launchSourceEditor), so the editor is chosen as Vite chooses it.
   const openLocation = (location: RaxSourceLocation): void =>
     launchSourceEditor(location, (message) => server?.config.logger.warn(`[rax] ${message}`));
-  // What else /__rax/open opens besides the map's locations: frontend files Vite serves, and with Runic Inspect, where
+  // What else /__rax/open opens besides the map's locations: frontend files Vite serves, and with Inspect, where
   // the Translations dev server says a message is.
   const openResolution = (viteServer: ViteDevServer): RaxOpenResolution => ({
     frontendFile,
@@ -345,9 +345,9 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
       // Absolute file paths as the sources of the modules' maps, which Visual Studio's JavaScript debugger needs: it
       // attaches with no web root (dev-source-paths.ts). Only the development server; a build keeps Vite's maps.
       serveAbsoluteSourceMapSources(viteServer);
-      // Who besides this machine may read Runic Inspect's data: rax({ allow }) and RAX_DEV_ALLOW (access.ts).
+      // Who besides this machine may read Inspect's data: rax({ allow }) and RAX_DEV_ALLOW (access.ts).
       const access = resolveAccessList(allowRules);
-      // With server.allowedHosts: true Vite answers any Host, so a DNS-rebinding name would reach Runic's endpoints as a
+      // With server.allowedHosts: true Vite answers any Host, so a DNS-rebinding name would reach Runic Artifex's endpoints as a
       // same-origin page of this machine. They then check Host themselves: IP literals, localhost and the allow list's names.
       const checkHost = viteServer.config?.server?.allowedHosts === true;
       if (checkHost) {
@@ -355,7 +355,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
           `IP addresses, localhost and the host names of rax({ allow }) and ${allowVariable}`, { timestamp: true });
       }
       const trustedHost = (request: IncomingMessage): boolean => !checkHost || isTrustedHost(requestHost(request), access);
-      // Runic's events over Vite's HMR connection, judged per connection by its peer address and the upgrade request's
+      // Runic Artifex's events over Vite's HMR connection, judged per connection by its peer address and the upgrade request's
       // Host, as the HTTP endpoints judge a request: the page's diagnostics, views, calls and spans are taken, and the
       // state sent, only for connections the access list admits.
       clients = createClientGate(access, trustedHost, () => viteServer.ws.clients ?? []);
@@ -369,7 +369,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
         viteServer.config?.logger?.info(`[rax] On ${process.platform}, /__rax/open cannot tell this machine's users apart: ` +
           "any local account that reaches the dev server can open a listed file in your editor", { timestamp: true });
       }
-      // Runic Inspect's source map, handler analysis, message and open requests over the HMR connection, which the page
+      // Inspect's source map, handler analysis, message and open requests over the HMR connection, which the page
       // has also when it is not Vite's own, as under dotnet rax dev (channel.ts, requestEvent). The same answers and the
       // same access rules as the HTTP endpoints, per request from the connection's peer address (reads: loopback or
       // allowed; open: loopback, of this server's user).
@@ -419,7 +419,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
         });
       }
       if (client && options.inspect !== false) {
-        // Runic Inspect asks which of a file's event handlers reach which client calls, before any click.
+        // Inspect asks which of a file's event handlers reach which client calls, before any click.
         const analyze = createHandlerAnalyzer(() => resolvedRoot);
         viteServer.middlewares.use(handlersPath, (request, response, next) => {
           // A mounted handler sees the URL without the mount path.
@@ -428,7 +428,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
         });
       }
       // The open action (sources.ts, resolveOpenLocation; D066.36): the source map's locations, frontend files Vite
-      // serves, and Runic Inspect's Translations messages. With sourceMap: false the reader has no map, so it opens only
+      // serves, and Inspect's Translations messages. With sourceMap: false the reader has no map, so it opens only
       // what Inspect links to.
       if (options.sourceMap !== false || options.inspect !== false) {
         const resolution = openResolution(viteServer);

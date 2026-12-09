@@ -26,7 +26,7 @@ export interface InteractionSurface {
 /** The presentation one set of interaction handlers belongs to. Created by `connectView`. */
 export interface InteractionScope {
   readonly route: string;
-  /** @internal The slots of the View's Runic instance. */
+  /** @internal The slots of the View's Runic Artifex instance. */
   readonly slots: Slots;
   /** The presentation id, which stays the same across reconnects. */
   readonly presentation: string;

@@ -21,7 +21,7 @@ namespace RunicArtifex.Application.Views;
 /// open.
 /// </para>
 /// <para>
-/// The paths come from the native window, never from the page: Runic Desktop's embedded window on Windows, macOS and
+/// The paths come from the native window, never from the page: Runic Artifex Desktop's embedded window on Windows, macOS and
 /// Linux (GTK 3 and GTK 4) and the WPF child web View deliver drops. CS-WebUI and an installed browser have no
 /// native window that could report them; the page there only gets HTML5 <c>File</c> objects without paths. The page
 /// still receives its own <c>dragenter</c>, <c>dragover</c> and <c>drop</c> events, so it can highlight a drop target;

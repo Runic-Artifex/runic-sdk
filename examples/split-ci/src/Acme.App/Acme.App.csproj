@@ -9,7 +9,7 @@
     <ApplicationId>com.example.AcmeApp</ApplicationId>
     <ApplicationTitle>Acme App</ApplicationTitle>
     <Version>1.0.0</Version>
-    <Description>The split CI example of Runic</Description>
+    <Description>The split CI example of Runic Artifex</Description>
     <PackageProjectUrl>https://example.com</PackageProjectUrl>
     <RaxApplicationPublisher>CN=Example</RaxApplicationPublisher>
   </PropertyGroup>
@@ -17,7 +17,7 @@
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="RunicArtifex.Application.Views.Desktop" />
-    <!-- The server Runic Desktop serves the page from. -->
+    <!-- The server Runic Artifex Desktop serves the page from. -->
     <PackageReference Include="RunicArtifex.Desktop.Kestrel" />
   </ItemGroup>
 </Project>

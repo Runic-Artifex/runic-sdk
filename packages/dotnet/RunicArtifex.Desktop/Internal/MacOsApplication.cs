@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace RunicArtifex.Desktop.Internal;
 
 // The AppKit application that DesktopEventLoop.Run owns on macOS (D045.2, D045.4). Before application code runs, Run creates NSApp, sets
-// Runic's application delegate and installs the open-documents and get-URL Apple event handlers; then the main thread
+// Runic Artifex's application delegate and installs the open-documents and get-URL Apple event handlers; then the main thread
 // runs [NSApp run], which sends finishLaunching once, and managed work reaches it through the main dispatch queue
 // (MacOsMainThread). The delegate keeps the open events and universal links that arrive before RunicArtifex.Platform.MacOS's
 // open requests attach their handler (raxAttachOpenEventHandler:), so the open requests can be created at any time:
@@ -53,9 +53,9 @@ internal static unsafe partial class MacOsApplication
     private static nint s_forward;
     // Quit Apple events suspended until the application's work returns. Main thread only.
     private static readonly List<nint> s_pendingQuitReplies = [];
-    // The error numbers of the quit replies Runic resumed, in order (0 for success); for the native smoke.
+    // The error numbers of the quit replies Runic Artifex resumed, in order (0 for success); for the native smoke.
     internal static readonly System.Collections.Concurrent.ConcurrentQueue<int> ResumedQuitReplies = new();
-    // Set when Runic itself terminates the process, which applicationShouldTerminate: then allows.
+    // Set when Runic Artifex itself terminates the process, which applicationShouldTerminate: then allows.
     private static int s_terminating;
 
     // Whether Run created the application and its delegate: AppKit's run sends finishLaunching then.
@@ -67,7 +67,7 @@ internal static unsafe partial class MacOsApplication
     // The number of open events and universal links kept for the open requests; for the native smoke.
     internal static int BufferedCount { get { lock (Gate) return s_buffered.Count; } }
 
-    // Main thread. Creates NSApp and sets Runic's delegate, which installs the open event handlers.
+    // Main thread. Creates NSApp and sets Runic Artifex's delegate, which installs the open event handlers.
     internal static nint Start()
     {
         // objc_getClass finds NSApplication only once AppKit is loaded. Nothing else may have loaded it yet, as in a
@@ -279,7 +279,7 @@ internal static unsafe partial class MacOsApplication
                 break;
             default:
                 // Nothing would end the application (no host, or no surface without HandlesShutdownWithoutWindow, as for
-                // a signal): AppKit terminates the process, as it would have without Runic.
+                // a signal): AppKit terminates the process, as it would have without Runic Artifex.
                 ResumeQuitReplies(refused: false);
                 Terminate();
                 break;
@@ -373,8 +373,8 @@ internal static unsafe partial class MacOsApplication
         catch { return 1; }
     }
 
-    // terminate: from Quit, Command and Q or any other sender. Runic starts its quit and cancels AppKit's, which would
-    // end the process before DesktopEventLoop.Run returns; without a Desktop host, or when Runic itself terminates, AppKit
+    // terminate: from Quit, Command and Q or any other sender. Runic Artifex starts its quit and cancels AppKit's, which would
+    // end the process before DesktopEventLoop.Run returns; without a Desktop host, or when Runic Artifex itself terminates, AppKit
     // goes ahead.
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     private static nuint ShouldTerminate(nint self, nint selector, nint application)
@@ -434,7 +434,7 @@ internal static unsafe partial class MacOsApplication
         catch { return 0; /* A delegate method must not throw into AppKit. */ }
     }
 
-    // Runic's methods, then the forwarding delegate's.
+    // Runic Artifex's methods, then the forwarding delegate's.
     [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
     private static byte RespondsToSelector(nint self, nint selector, nint asked)
     {
@@ -470,7 +470,7 @@ internal static unsafe partial class MacOsApplication
         if (handler != 0) Args(handler, Sel("handleEvent:withReplyEvent:"), appleEvent, reply);
     }
 
-    // A document chosen in Runic's Open Recent menu (MacOsWkWebViewHost.Documents) reaches the open requests as the
+    // A document chosen in Runic Artifex's Open Recent menu (MacOsWkWebViewHost.Documents) reaches the open requests as the
     // open-documents event that the Dock's recent documents and the Finder send, so the application receives it through
     // the same IDesktopOpenRequests.Opened. Main thread: the file URLs become one open-documents Apple event addressed to
     // this process.

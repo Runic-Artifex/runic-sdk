@@ -16,7 +16,7 @@ namespace RunicArtifex.Application.Tool;
 /// <see cref="Terminate"/> ends every process in the job. Closing the job's handle ends them too, so a <c>dev</c> that
 /// crashes or is killed leaves none of them behind: Windows closes its handles when it exits. The handle is not
 /// inherited, so no child keeps the job open. A process is assigned right after it started, before it has had the time
-/// to start its own; Windows 8 and later nest jobs, so a <c>dev</c> that an IDE runs in its own job (Runic DevKit for
+/// to start its own; Windows 8 and later nest jobs, so a <c>dev</c> that an IDE runs in its own job (Runic Artifex DevKit for
 /// Visual Studio does) can still assign its children. Only processes that need it get a job: the build servers that
 /// <c>dotnet watch</c> or a build start must outlive <c>dev</c>, and a job would end them with it.
 /// </remarks>

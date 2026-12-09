@@ -5,7 +5,7 @@ namespace RunicArtifex.Platform.Linux.Portal;
 // The wrapper a package starts the program through (the Nix builder's sets the libraries' paths), which names itself
 // in RAX_APPLICATION_EXECUTABLE. It is read once, when this assembly loads, and removed from the environment, so
 // the processes the application starts later do not take it for theirs. Native code that spawns processes, such as
-// WebKitGTK's, reads the C environment, which .NET does not change; those processes are not Runic applications.
+// WebKitGTK's, reads the C environment, which .NET does not change; those processes are not Runic Artifex applications.
 internal static class PackagedExecutable
 {
     internal const string Variable = "RAX_APPLICATION_EXECUTABLE";

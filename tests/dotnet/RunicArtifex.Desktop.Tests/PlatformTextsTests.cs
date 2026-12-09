@@ -5,7 +5,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Desktop.Tests;
 
-// S4 (L3-7, L3-8, L3-21): the text Runic itself shows comes from DesktopPlatformTexts.Current, which the application
+// S4 (L3-7, L3-8, L3-21): the text Runic Artifex itself shows comes from DesktopPlatformTexts.Current, which the application
 // replaces at run time; the error pages take the window's language and direction.
 public sealed class PlatformTextsTests
 {

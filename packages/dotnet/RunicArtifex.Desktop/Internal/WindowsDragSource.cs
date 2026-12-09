@@ -6,7 +6,7 @@ namespace RunicArtifex.Desktop.Internal;
 
 // A drag out of a Win32 window: the shell's own data object for the paths (the shell ID list and what Explorer asks
 // for), with CF_HDROP, the text, the first URI and the preferred effect added, dragged through SHDoDragDrop with the
-// shell's drag image and Runic's drop source. It runs on the window's STA thread while the primary button is held: the
+// shell's drag image and Runic Artifex's drop source. It runs on the window's STA thread while the primary button is held: the
 // WebView2 child shares the window's input state, so the OLE loop takes the capture over from the browser process
 // after the page cancelled its own dragstart.
 internal static partial class WindowsDragSource

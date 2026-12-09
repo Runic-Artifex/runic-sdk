@@ -47,7 +47,7 @@ internal sealed record TrainRepository(
     internal bool OwnsNpmPackage(string name) => NpmPackages.Contains(name, StringComparer.Ordinal);
 }
 
-/// <summary>How well Runic supports a Window host on a runtime identifier (eng/support.json).</summary>
+/// <summary>How well Runic Artifex supports a Window host on a runtime identifier (eng/support.json).</summary>
 internal enum SupportStatus
 {
     Unsupported,

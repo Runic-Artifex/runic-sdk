@@ -1,6 +1,6 @@
 using RunicArtifex.Sandbox.Probe;
 
-// The sandboxed Runic Desktop application CI runs from its signed bundle (README.md). Each mode opens a real window
+// The sandboxed Runic Artifex Desktop application CI runs from its signed bundle (README.md). Each mode opens a real window
 // in the App Sandbox and exits 0 when its checks pass, 1 when one fails and 2 for a wrong command line. Later batches
 // add their own mode here.
 using var watchdog = new Timer(static _ =>

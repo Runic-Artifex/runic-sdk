@@ -71,7 +71,7 @@ dotnet run --project examples/document-tabs -- document-tabs://documents/1/info 
 dotnet run --project examples/document-tabs/Tests
 ```
 
-The example builds the Runic packages from source, and the frontend bundles
+The example builds the Runic Artifex packages from source, and the frontend bundles
 `@runic-artifex/react` from its workspace source. To copy it out, replace the
 `ProjectReference` and `Import` lines with a `RunicArtifex.Application.Views.CsWebUi`
 package reference, add a `RunicArtifex.Platform.Runtime` package reference, install `@runic-artifex/views`, `@runic-artifex/react`,

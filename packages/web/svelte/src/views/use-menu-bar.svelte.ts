@@ -27,7 +27,7 @@ export interface MenuBarHandle {
 }
 
 /**
- * Follows the window's declared menu bar (Runic Desktop's `DesktopMenuBarPresentation.Page`) while its owner lives,
+ * Follows the window's declared menu bar (Runic Artifex Desktop's `DesktopMenuBarPresentation.Page`) while its owner lives,
  * as headless state for the application's own menubar component, through `createMenuBarController`. The controller
  * starts with the owner's effects, so server rendering never creates one and `state` stays `connecting`. Call during
  * component initialization (or in `$effect.root`); owner destruction disposes the controller.
@@ -47,7 +47,7 @@ export function useMenuBar(options: UseMenuBarOptions = {}): MenuBarHandle {
   let controller: MenuBarController | undefined;
   const instance = getRaxInstance();
   $effect.pre(() => untrack(() => {
-    // The menu bar of the component's Runic instance.
+    // The menu bar of the component's Runic Artifex instance.
     const created = instance.run(() => createMenuBarController(controllerOptions));
     controller = created;
     state = created.current;

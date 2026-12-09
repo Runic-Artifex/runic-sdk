@@ -21,7 +21,7 @@ public sealed partial class RaxNavigator
     /// </para>
     /// <para>
     /// Called on the navigator, every region counts as presented. A presentation host's Back counts only the regions it
-    /// presents: a Runic Views page's Back (<c>navigation-path/1</c>) skips a region that no Bridge of the window presents,
+    /// presents: a Runic Artifex Views page's Back (<c>navigation-path/1</c>) skips a region that no Bridge of the window presents,
     /// and the regions below it.
     /// </para>
     /// </remarks>
@@ -30,7 +30,7 @@ public sealed partial class RaxNavigator
     public ValueTask<NavigationResult<object>> BackAsync(NavigationRequestOptions? options = null, CancellationToken cancellationToken = default) =>
         PresentedBackAsync(null, options, cancellationToken);
 
-    // A presentation host's Back: only the regions it presents count (Runic Views: the regions a window's Bridges present).
+    // A presentation host's Back: only the regions it presents count (Views: the regions a window's Bridges present).
     internal ValueTask<NavigationResult<object>> PresentedBackAsync(Func<NavigationRegion, bool>? presented, NavigationRequestOptions? options,
         CancellationToken cancellationToken)
     {

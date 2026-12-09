@@ -7,14 +7,14 @@ using System.Text.Json.Serialization.Metadata;
 namespace RunicArtifex.Application.Views;
 
 /// <summary>
-/// A text reference of Runic Translations, held as its wire JSON: a catalog, a message key, typed arguments and an
+/// A text reference of Runic Artifex Translations, held as its wire JSON: a catalog, a message key, typed arguments and an
 /// optional fallback text. The page shows it in the window's language with the Translations ESM runtime, so text that a
 /// ViewModel produces follows a language switch without a call per string (the <c>text-reference</c> wire type).
 /// </summary>
 /// <remarks>
 /// <para>
 /// A ViewModel member, DTO member or command result of type <c>RunicArtifex.Translations.TranslationReference</c> crosses the
-/// Bridge without this type; the generator recognizes it by name, so the Views packages do not depend on Runic
+/// Bridge without this type; the generator recognizes it by name, so the Views packages do not depend on Runic Artifex
 /// Translations. Use <see cref="RaxTextReference"/> where Views code needs a reference, such as
 /// <see cref="RaxValidationMessage.Text"/> and <see cref="RaxValidationResult.Text"/>, or where the application only has the
 /// JSON:

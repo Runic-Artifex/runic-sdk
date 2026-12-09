@@ -5,7 +5,7 @@ using RunicArtifex.Platform.Runtime;
 
 namespace RunicArtifex.Application.Views.Desktop.Hosting;
 
-// The menus/1 and dialogs/1 messages as Runic's models (host-protocol.md, Menus and Dialogs), both ways: the guest
+// The menus/1 and dialogs/1 messages as Runic Artifex's models (host-protocol.md, Menus and Dialogs), both ways: the guest
 // writes its menus, file dialogs and message boxes; the host reads them into the models its native windows show.
 internal static class HostedWire
 {
@@ -80,7 +80,7 @@ internal static class HostedWire
     // ----- Host: menus
 
     // The host's model of checked wire entries (HostFeatures.CheckMenu): a guest item runs ItemCommand with its id. Throws
-    // ArgumentException for an entry Runic's menus do not accept, such as a radio group name outside the command id rule.
+    // ArgumentException for an entry Runic Artifex's menus do not accept, such as a radio group name outside the command id rule.
     internal static ImmutableArray<DesktopMenuEntry> ReadEntries(JsonArray entries)
     {
         var list = ImmutableArray.CreateBuilder<DesktopMenuEntry>(entries.Count);
@@ -193,7 +193,7 @@ internal static class HostedWire
         return message;
     }
 
-    // A text shortened to the protocol's limit, which Runic's guest sends instead of a longer one (host-protocol.md,
+    // A text shortened to the protocol's limit, which Runic Artifex's guest sends instead of a longer one (host-protocol.md,
     // Dialogs); it never ends in half a surrogate pair.
     internal static string Shorten(string text, int maximum)
     {

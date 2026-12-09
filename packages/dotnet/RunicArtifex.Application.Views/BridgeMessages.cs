@@ -127,9 +127,9 @@ internal static class BridgeMessages
         return buffer.WrittenSpan.ToArray();
     }
 
-    // Every hello reply names the protocol and the implementation, and the Runic release the producer belongs to
+    // Every hello reply names the protocol and the implementation, and the Runic Artifex release the producer belongs to
     // (specs/application/README.md, "Handshake"): a client of another release reports the version diagnostic for any
-    // Runic producer, whatever its implementation name. The .NET producer's release is its package version.
+    // Runic Artifex producer, whatever its implementation name. The .NET producer's release is its package version.
     private static void WriteIdentity(Utf8JsonWriter writer)
     {
         writer.WriteNumber("protocol", BridgeDispatcher.ProtocolVersion);

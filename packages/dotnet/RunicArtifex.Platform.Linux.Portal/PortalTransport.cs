@@ -207,7 +207,7 @@ internal interface IPortalTransport
 // FileChooser options other than the suggested name, and the dialog's title. Each is a hint the portal backend may ignore.
 internal sealed record PortalChooserOptions(ImmutableArray<FileDialogFilter> Filters, string? CurrentFolder, bool Multiple)
 {
-    // The application's title for the dialog; null takes Runic's default ("Open file", "Save file", ...).
+    // The application's title for the dialog; null takes Runic Artifex's default ("Open file", "Save file", ...).
     internal string? Title { get; init; }
 
     internal static PortalChooserOptions? From(ImmutableArray<FileDialogFilter> filters, string? currentFolder, bool multiple, string? title = null) =>

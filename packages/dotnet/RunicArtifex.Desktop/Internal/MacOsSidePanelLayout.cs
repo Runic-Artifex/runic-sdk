@@ -1,13 +1,13 @@
 namespace RunicArtifex.Desktop.Internal;
 
 // sdk#864, P3: the AppKit side of the side panel's geometry on macOS, beside SidePanelPlanner (which plans in
-// DesktopWindowState.Bounds, whole points with the top-left corner in Runic's coordinates). Portable, so Linux CI tests it.
+// DesktopWindowState.Bounds, whole points with the top-left corner in Runic Artifex's coordinates). Portable, so Linux CI tests it.
 internal static class MacOsSidePanelLayout
 {
     // The AppKit frame (bottom-left origin) for a planned target, from the window's AppKit frame and its bounds as
     // reported now. The plan's change applies as a difference to the frame, so a frame at fractional points keeps its
     // fraction, and a close back to the bounds before the open restores that frame exactly. The top edge stays where the
-    // plan puts it, as Y in Runic's coordinates grows downwards and AppKit's upwards.
+    // plan puts it, as Y in Runic Artifex's coordinates grows downwards and AppKit's upwards.
     internal static (double X, double Y, double Width, double Height) Frame(
         (double X, double Y, double Width, double Height) frame, DesktopWindowBounds current, DesktopWindowBounds target)
     {

@@ -603,7 +603,7 @@ public sealed partial class RaxNavigator : IAsyncDisposable, IDisposable
 
     /// <summary>
     /// Attaches a presentation that shows this navigator's content. Presentation integrations, such as the
-    /// Runic Views runtime, call it; applications do not.
+    /// Runic Artifex Views runtime, call it; applications do not.
     /// </summary>
     /// <remarks>
     /// When owned content retires, after its child regions are closed and before the content is disposed,
@@ -708,7 +708,7 @@ public sealed partial class RaxNavigator : IAsyncDisposable, IDisposable
     /// </summary>
     /// <remarks>
     /// The rules of <see cref="NavigationRegion.AddDepartureGuard"/> apply. A window close that clears its regions
-    /// one after another, such as WPF's <c>GuardWindowClose</c> or a Runic View's <c>CanCloseAsync</c>, asks the guard once
+    /// one after another, such as WPF's <c>GuardWindowClose</c> or a Runic Artifex View's <c>CanCloseAsync</c>, asks the guard once
     /// per region that has entries; to ask once per close, register it on the window's main region instead, or remember the
     /// answer. A guard asked <see cref="NavigationRegionGuardOrder.BeforeEntries"/> that vetoes is asked for the first such
     /// region, before any page's guard, so the window stays open with every region as it was.
@@ -762,7 +762,7 @@ public sealed partial class RaxNavigator : IAsyncDisposable, IDisposable
     /// <see cref="RaxNavigatorOptions.CloseTimeout"/> (transition wait plus clearing turns), plus content disposal.
     /// <para>
     /// Retired content whose presentation keeps work for it (<see cref="INavigationPresentation.ForgetAsync"/>), such as a
-    /// Runic Views operation declared with <c>RaxOperationRetirement.Drain</c>, is disposed when that work ends. Disposal
+    /// Views operation declared with <c>RaxOperationRetirement.Drain</c>, is disposed when that work ends. Disposal
     /// waits for it up to one more <see cref="RaxNavigatorOptions.CloseTimeout"/>, then logs a warning (1077) per entry
     /// and completes; the content, its entry scope and its lease are still released once the work ends.
     /// </para>

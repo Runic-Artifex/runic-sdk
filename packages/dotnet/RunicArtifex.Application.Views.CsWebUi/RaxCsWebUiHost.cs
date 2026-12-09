@@ -11,7 +11,7 @@ using RunicArtifex.Platform;
 namespace RunicArtifex.Application.Views.CsWebUi;
 
 /// <summary>
-/// Opens Runic Windows with CS-WebUI, in an installed browser in app mode or the platform WebView. Start it with
+/// Opens Runic Artifex Windows with CS-WebUI, in an installed browser in app mode or the platform WebView. Start it with
 /// <see cref="Run(IServiceProvider, Func{RaxCsWebUiHost, Task{int}})"/> and open Windows with
 /// <see cref="RaxWindowHostExtensions.OpenWindowAsync{TWindow}"/>:
 /// <code>

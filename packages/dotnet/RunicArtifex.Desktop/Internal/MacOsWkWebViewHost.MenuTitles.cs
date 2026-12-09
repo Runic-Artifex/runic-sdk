@@ -1,8 +1,8 @@
 namespace RunicArtifex.Desktop.Internal;
 
-// DesktopHost.SetStandardMenuTitles: the standard menus Runic added to the main menu take new titles while the
+// DesktopHost.SetStandardMenuTitles: the standard menus Runic Artifex added to the main menu take new titles while the
 // application runs, for example after a language switch. Items are found by their action and the menus by the
-// identifiers Runic gave them, never by their English titles; an application's own main menu keeps its titles.
+// identifiers Runic Artifex gave them, never by their English titles; an application's own main menu keeps its titles.
 internal sealed partial class MacOsWkWebViewHost
 {
     // Main thread only: whether InstallMainMenu completed an empty main menu with the standard menus.

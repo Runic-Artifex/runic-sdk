@@ -121,7 +121,7 @@ internal static class PackageApplication
     }
 
     /// <summary>
-    /// Checks that this OS builds the target and that the one runtime is the target's OS and one Runic supports. Without
+    /// Checks that this OS builds the target and that the one runtime is the target's OS and one Runic Artifex supports. Without
     /// <c>--runtime</c>, the host's architecture.
     /// </summary>
     internal static IReadOnlyList<string> ResolveRuntimes(PackageOptions options, string? currentFamily = null, string? currentArchitecture = null)

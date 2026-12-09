@@ -23,7 +23,7 @@ Namespace: `RunicArtifex.Assets`
 - `AssetSourceChangedEventArgs`
 
 No API lets an environment variable replace an application's content. The
-Runic Desktop Views host reads the directory that `dotnet rax dev` passes
+Runic Artifex Desktop Views host reads the directory that `dotnet rax dev` passes
 (`RAX_APPLICATION_DEVELOPMENT_ASSETS`, an internal contract) only in a
 `Development` environment and only when the application sets no surface
 options of its own.

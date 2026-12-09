@@ -16,7 +16,7 @@ The types are in the `RunicArtifex.Navigation.ReactiveUI.Reactive` namespace.
 dotnet add package RunicArtifex.Navigation.ReactiveUI.Reactive --prerelease
 ```
 
-Runic Views apps reference this package next to `RunicArtifex.Application.Views.ReactiveUI.Reactive`,
+Runic Artifex Views apps reference this package next to `RunicArtifex.Application.Views.ReactiveUI.Reactive`,
 which no longer brings it. Choose one flavor per app: with a RunicArtifex.Application.Views
 ReactiveUI adapter, a mix of flavors fails with `RAXBRIDGE023`. The two
 navigation adapters add extension methods with the same names in different
@@ -31,7 +31,7 @@ BackCommand = Main.CreateBackCommand(); // on this ViewModel's own region: no di
 
 The Back command returns a
 `ReactiveCommand<Unit, NavigationOutcome>` and, without an `outputScheduler`,
-delivers on ReactiveUI's main-thread scheduler: the model context in a Runic
+delivers on ReactiveUI's main-thread scheduler: the model context in a Runic Artifex
 Views app that calls `AddRaxReactiveModelContext()` from
 `RunicArtifex.Application.Views.ReactiveUI.Reactive`, the dispatcher in WPF; see
 [Scheduling](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Navigation.ReactiveUI/README.md#scheduling).

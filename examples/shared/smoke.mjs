@@ -17,7 +17,7 @@ export { reportIfSlow, scaled, startWait, timeoutScale };
 export const pause = milliseconds => new Promise(resolve => setTimeout(resolve, milliseconds));
 
 // What only the development build of @runic-artifex/views contains (views README, "Development build", #975): the
-// Bridge-call channel with its async stack tagging and the Runic Translations text channel, which are globals on the
+// Bridge-call channel with its async stack tagging and the Runic Artifex Translations text channel, which are globals on the
 // page, and the development tools' Views protocol features (#958).
 const viewsDevelopmentGlobalKeys = ["rax.views.calls", "rax.translations.text"];
 const viewsDevelopmentMarkers = [...viewsDevelopmentGlobalKeys, "trace-context/1", "handler-timing/1"];

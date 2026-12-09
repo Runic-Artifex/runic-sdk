@@ -72,7 +72,7 @@ internal sealed partial class WindowsPowerEvents : IPowerEventSource
     }
 
     // WTSINFOEXW: Level (DWORD), then WTSINFOEX_LEVEL1_W: SessionId, SessionState, SessionFlags (WTS_SESSIONSTATE_LOCK 0,
-    // WTS_SESSIONSTATE_UNLOCK 1). Windows 7 reported the two the other way round; Runic needs Windows 10.
+    // WTS_SESSIONSTATE_UNLOCK 1). Windows 7 reported the two the other way round; Runic Artifex needs Windows 10.
     private static unsafe bool? IsSessionLocked()
     {
         global::Windows.Win32.System.RemoteDesktop.WTS_INFO_CLASS sessionInfoEx = (global::Windows.Win32.System.RemoteDesktop.WTS_INFO_CLASS)25;
