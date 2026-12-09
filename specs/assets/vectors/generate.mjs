@@ -441,7 +441,7 @@ const outputs = {
   "crafted.json": write("assets.crafted",
     "Archives built byte by byte by generate.mjs, with stored entries: valid ones, and invalid ones that each break one rule.",
     crafted),
-  "packer.json": write("assets.packer", "Archives that the .NET packer (rax-sdk de807a135) wrote: packer/*.zip.", packer),
+  "packer.json": write("assets.packer", "Archives that the .NET packer wrote: packer/*.zip, packed again by the renamed packer of 0.25.0.", packer),
 };
 
 const check = process.argv.includes("--check");
