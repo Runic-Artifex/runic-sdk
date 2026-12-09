@@ -19,7 +19,7 @@
     {"id":"assets.crafted.version-unknown","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"fae16df9dfcba806e62d1ad2945aefc0a80e19bdc9c09f529f289de44e0b6752"},
     {"id":"assets.crafted.version-missing","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"04bf1f0cc0ff2081f81d65e820e633dc026581ff87f522f93f5dbcab28229a97"},
     {"id":"assets.crafted.not-json","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"2664a6ecc1a0097d3ddcaacd96ee6ea6f054291a8562f171f975684b001e61a1"},
-    {"id":"assets.crafted.manifest-missing","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"7b730e956484e7eec307a121c1127dfa6536624875ec16e102844e930e5251dd"},
+    {"id":"assets.crafted.manifest-missing","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"f4e707cdaa0029c05064e11e2aafc9975bc55a5797f0bdbc86964db552c3d827"},
     {"id":"assets.crafted.assets-empty","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"acfe4b49208fe77ddf1425cfa8be2ed3b265368dece100e5456aa618883c2d44"},
     {"id":"assets.crafted.content-path-in-schema-1","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"316f859273f28c202900acc4c24d932054874e5c73b91724700405036b3f3dff"},
     {"id":"assets.crafted.content-path-chain","kind":"vector","set":"assets.crafted","file":"crafted.json","roles":["reader"],"requires":[],"sha256":"4c8661091273d20d17bfbbaf3aa0c6719724258cc0ff8cb8b18731e05189c929"},
