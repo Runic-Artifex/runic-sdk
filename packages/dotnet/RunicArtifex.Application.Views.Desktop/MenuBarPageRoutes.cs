@@ -65,7 +65,7 @@ internal sealed class MenuBarPageRoutes : IDisposable, IBridgeRouteHandler
     // The route's name after the rename of 0.25, served beside FormerRoute during the rename window.
     internal const string RenamedRoute = "rax.menu-bar";
     // The name pushes carry by default and commands run under; the rename of 0.25 makes it RenamedRoute.
-    internal const string Route = FormerRoute;
+    internal const string Route = RenamedRoute;
     internal const string PushKind = "menu-bar";
     // The version of the state; a later host may add members, never change these.
     internal const int Protocol = 2;
