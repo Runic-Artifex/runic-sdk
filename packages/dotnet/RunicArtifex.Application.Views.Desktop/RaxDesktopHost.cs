@@ -101,6 +101,8 @@ public sealed class RaxDesktopHost : IRaxWindowHost
         ArgumentNullException.ThrowIfNull(desktop);
         ArgumentNullException.ThrowIfNull(options);
         ArgumentNullException.ThrowIfNull(options.WindowOptions);
+        // D079.25: a variable of a former name that is set is reported once, as an error, and the host starts anyway.
+        RenamedEnvironmentReport.ReportOnce(services.GetService<ILoggerFactory>());
         Services = services;
         Desktop = desktop;
         WindowOptions = options.WindowOptions;

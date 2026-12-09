@@ -47,6 +47,8 @@
     <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/linux/flatpak.yml" LogicalName="RunicArtifex.Application.Tool.Packaging.linux.flatpak.yml" />
     <Compile Include="../../packages/dotnet/RunicArtifex.Desktop/Internal/Gtk4NativeLibraries.cs" Link="Shared/Gtk4NativeLibraries.cs" />
     <Compile Include="../../packages/dotnet/RunicArtifex.Desktop/Internal/Gtk3NativeLibraries.cs" Link="Shared/Gtk3NativeLibraries.cs" />
+    <!-- The old-name guards' environment list (D079.25), generated from old-names.json; the hosts read the same file. -->
+    <Compile Include="../../packages/dotnet/RunicArtifex.Application.Views/rename/RenamedEnvironmentVariables.g.cs" Link="Shared/RenamedEnvironmentVariables.g.cs" />
   </ItemGroup>
   <Import Project="../../eng/build/application.targets" />
   <!--

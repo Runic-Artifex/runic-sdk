@@ -67,6 +67,8 @@ public sealed class RaxCsWebUiHost : IRaxWindowHost
     {
         ArgumentNullException.ThrowIfNull(services);
         ArgumentNullException.ThrowIfNull(options);
+        // D079.25: a variable of a former name that is set is reported once, as an error, and the host starts anyway.
+        RenamedEnvironmentReport.ReportOnce(services.GetService<ILoggerFactory>());
         Services = services;
         UseWebView = options.UseWebView;
         ConfigureWindow = options.ConfigureWindow;

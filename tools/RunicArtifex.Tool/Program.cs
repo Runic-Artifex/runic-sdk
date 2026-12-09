@@ -343,6 +343,9 @@ internal static partial class Program
         bool stream,
         Func<StringWriter, Task<CommandOutcome<T>>> operation)
     {
+        // D079.25: a variable of a former name, which 0.25 no longer reads, fails the command before it starts.
+        if (RenamedEnvironment.Fault(context.Path, Environment.GetEnvironmentVariable) is { } renamed)
+            return Failure<T>(CommandExitCategory.Validation, RenamedEnvironment.DiagnosticId, renamed);
         TextWriter originalOutput = Console.Out;
         TextWriter originalError = Console.Error;
         using var output = new StringWriter(CultureInfo.InvariantCulture);

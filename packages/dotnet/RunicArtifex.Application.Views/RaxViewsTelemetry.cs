@@ -332,6 +332,10 @@ internal static partial class ViewsLog
         Message = "A handler of IRaxConnections.{Event} threw {ErrorType}; the other handlers still ran.")]
     internal static partial void ConnectionHandlerFailed(ILogger logger, Exception? exception, string @event, string errorType);
 
+    [LoggerMessage(EventId = 1240, EventName = "RenamedEnvironmentVariableSet", Level = LogLevel.Error,
+        Message = "The environment variable {Variable} is set, but 0.25 renamed it to {NewName}, and the former name no longer applies; the application runs without it. Set {NewName} instead and remove {Variable} from the environment ({DiagnosticId}).")]
+    internal static partial void RenamedEnvironmentVariableSet(ILogger logger, string variable, string newName, string diagnosticId);
+
     [LoggerMessage(EventId = 1231, EventName = "ConnectionStateDisposeFailed", Level = LogLevel.Error,
         Message = "Disposing the {ValueType} of a connection in a RaxConnectionState threw {ErrorType}; the other values were still disposed.")]
     internal static partial void ConnectionStateDisposeFailed(ILogger logger, Exception? exception, string valueType, string errorType);

@@ -6,12 +6,13 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { crc32 } from "node:zlib";
 import { root } from "../../eng/run.mjs";
-import { generate, load, render } from "../../packages/dotnet/RunicArtifex.Application.Views/rename/old-names.mjs";
+import { generate, load, render, renderEnvironmentSource } from "../../packages/dotnet/RunicArtifex.Application.Views/rename/old-names.mjs";
 
 // The old-name guards (D079.11): RunicArtifex.Sdk.RenamedNames.targets, which RunicArtifex.Application.Views and RunicArtifex.Desktop ship,
 // is generated from rename/old-names.json. 0.24 lists only the RAXBRIDGE017 names of 0.7.0-preview.6 and 0.8; the
-// rename release adds old package IDs (RAXBRIDGE085) and environment variables (RAXBRIDGE086). These tests run the
-// generator with a test-only list as well as the shipped one.
+// rename release adds old package IDs (RAXBRIDGE085) and environment variables (RAXBRIDGE086), whose list the tool and
+// the hosts read too (RenamedEnvironmentVariables.g.cs). These tests run the generator with a test-only list as well as
+// the shipped one.
 const inputFile = resolve(root, "packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json");
 const shipped = load(inputFile);
 let directory;
@@ -76,9 +77,16 @@ const oldNames = `  <PropertyGroup>
     <PackageDependencies Include="Runic.Example.Transitive" />
   </ItemGroup>`;
 
+// The environment of a build: this process's, without the shipped list's variables of either name, and with env.
+function environment(env) {
+  const result = { ...process.env };
+  for (const entry of shipped.input.environment) { delete result[entry.old]; delete result[entry.new]; }
+  return { ...result, ...env };
+}
+
 function run(project, env = {}) {
   const result = spawnSync("dotnet", ["msbuild", project, "-t:PrepareForBuild;ResolvePackageAssets", "-nologo", "-noAutoResponse",
-    "-nodeReuse:false", "-v:m", "-clp:NoSummary"], { cwd: directory, encoding: "utf8", env: { ...process.env, ...env } });
+    "-nodeReuse:false", "-v:m", "-clp:NoSummary"], { cwd: directory, encoding: "utf8", env: environment(env) });
   const output = `${result.stdout}${result.stderr}`;
   return { status: result.status, output, errors: output.split(/\r?\n/).filter(line => / error [A-Z]+\d+:/.test(line)) };
 }
@@ -94,9 +102,51 @@ test("the shipped guard files match old-names.json", () => {
   const desktop = readFileSync(resolve(root, "packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Desktop.targets"), "utf8");
   for (const targets of [views, desktop])
     assert.match(targets, /<Import Project="\$\(MSBuildThisFileDirectory\)RunicArtifex\.Sdk\.RenamedNames\.targets" Condition="'\$\(_RaxSdkRenamedNamesImported\)' != 'true'" \/>/);
-  // 0.25 lists the packages that shipped under the old names in 0.24; the environment list waits for the D090.1 review.
-  assert.deepEqual([shipped.input.packages.length, shipped.input.environment], [41, []]);
+  // 0.25 lists the packages that shipped under the old names in 0.24, and the variables that 0.24 read.
+  assert.deepEqual([shipped.input.packages.length, shipped.input.environment.length], [41, 24]);
   assert.deepEqual(shipped.input.family.diagnostics, { packages: "RAXBRIDGE085", msbuild: "RAXBRIDGE017", environment: "RAXBRIDGE086" });
+  assert.equal(shipped.environmentSource.slice(root.length + 1).replaceAll("\\", "/"),
+    "packages/dotnet/RunicArtifex.Application.Views/rename/RenamedEnvironmentVariables.g.cs");
+  const tool = readFileSync(resolve(root, "tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj"), "utf8");
+  assert.match(tool, /<Compile Include="\.\.\/\.\.\/packages\/dotnet\/RunicArtifex\.Application\.Views\/rename\/RenamedEnvironmentVariables\.g\.cs"/);
+});
+
+// The review of 0.24's variables (D079.25, D090.1): each one 0.24's packages and tools read, renamed RUNIC_X -> RAX_X,
+// and read by 0.25 only under its new name. Not listed: RAX_DEV_STOP_ON_INPUT, which Runic DevKit 0.24 sets for every
+// dev run under its former name (a failure there would stop DevKit 0.24 with this release); RAX_LOCALE, which only the
+// template's Program.cs reads, the application's own code; RAX_BATCH_COMMAND_LINE, which the tool sets for the cmd.exe it
+// starts; the five variables D085.5 removed, which nothing read; and other families' variables (RAX_COMMANDLINE_*,
+// RAX_TRANSLATIONS_*).
+test("the shipped environment list is 0.24's variables that 0.25 reads only by their new names", () => {
+  const listed = shipped.input.environment;
+  assert.deepEqual(listed.map(entry => entry.new), [
+    "RAX_APPIMAGE_RUNTIME", "RAX_APPLICATION_CLOSE_AFTER_OPEN", "RAX_APPLICATION_DEVELOPMENT_ASSETS",
+    "RAX_APPLICATION_DEV_PROJECT", "RAX_APPLICATION_DEV_SESSION", "RAX_APPLICATION_DEV_SOURCE_MAP",
+    "RAX_APPLICATION_EXECUTABLE", "RAX_APPLICATION_FRONTEND_DEV_SERVER", "RAX_APPLICATION_SERVE_ONLY",
+    "RAX_APPLICATION_SERVE_ORIGIN", "RAX_APPLICATION_VITE_DEBUG", "RAX_APPLICATION_VITE_DEV_SERVER",
+    "RAX_BRIDGE_CODEGEN_CACHE", "RAX_BRIDGE_CODEGEN_FORCE", "RAX_BRIDGE_CODEGEN_TEST_INTERNAL_ERROR",
+    "RAX_DESKTOP_DEVTOOLS_EXTENSIONS", "RAX_DESKTOP_REGION_TRACE", "RAX_DEV_ALLOW", "RAX_DEV_CDP_TRACE",
+    "RAX_DEV_CDP_TRACE_SOURCES", "RAX_SIGNING_PASSWORD", "RAX_SPELLING_DICTIONARIES", "RAX_TEST_PLATFORM_DIRECTORY",
+    "RAX_WEBUI_REMOTE_DEBUGGING_PORT",
+  ]);
+  const formerPrefix = "RUNIC_"; // rax-rename: keep
+  for (const entry of listed) assert.equal(entry.old, formerPrefix + entry.new.slice("RAX_".length));
+  for (const name of ["RAX_DEV_STOP_ON_INPUT", "RAX_LOCALE", "RAX_BATCH_COMMAND_LINE", "RAX_APPLICATION_VITE_ENTRY"])
+    assert.ok(!listed.some(entry => entry.new === name), `${name} is not guarded`);
+  assert.ok(!listed.some(entry => /^RAX_(COMMANDLINE|TRANSLATIONS)_/.test(entry.new)), "another family's variable is listed");
+});
+
+test("the C# list holds the same names, each line kept by a later apply of the rename map", () => {
+  const text = renderEnvironmentSource(shipped.input);
+  assert.equal(readFileSync(shipped.environmentSource, "utf8").replaceAll("\r\n", "\n"), text);
+  assert.match(text, /internal static class RenamedEnvironmentVariables/);
+  assert.match(text, /internal const string DiagnosticId = "RAXBRIDGE086";/);
+  const lines = text.split("\n").filter(line => line.trimStart().startsWith("(\""));
+  assert.deepEqual(lines, shipped.input.environment.map(entry => `        ("${entry.old}", "${entry.new}"), // rax-rename: keep`));
+  assert.throws(() => renderEnvironmentSource({ ...shipped.input, family: { ...shipped.input.family, environmentSource: undefined } }),
+    /no family.environmentSource/);
+  assert.throws(() => render({ ...shipped.input, family: { ...shipped.input.family, environmentSource: { path: "a.txt" } } }),
+    /must name a \.cs file/);
 });
 
 test("the generator rejects an invalid list", () => {
@@ -143,9 +193,25 @@ test("a test-only list reports each old name once and names the new one", () => 
   assert.match(of("RAXBRIDGE086")[0], /The environment variable RUNIC_EXAMPLE_SET is renamed to RAX_EXAMPLE_SET\. The old name no longer applies; set RAX_EXAMPLE_SET instead/);
 });
 
+test("an old variable beside its new name reports nothing, as a launcher for both releases sets them", () => {
+  const result = run(fixture("both-names", withLists({ environment: testLists.environment }), ""),
+    { RUNIC_EXAMPLE_SET: "1", RAX_EXAMPLE_SET: "1" });
+  assert.equal(result.status, 0, result.output);
+  assert.doesNotMatch(result.output, /RAXBRIDGE086/, result.output);
+});
+
+test("a variable of the shipped list fails the build and names its new name", () => {
+  const signing = shipped.input.environment.find(entry => entry.new === "RAX_SIGNING_PASSWORD");
+  const result = run(fixture("shipped-variable", shipped.input, ""), { [signing.old]: "not-printed" });
+  assert.notEqual(result.status, 0, result.output);
+  assert.equal(result.errors.length, 1, result.output);
+  assert.match(result.errors[0], new RegExp(`error RAXBRIDGE086: The environment variable ${signing.old} is renamed to RAX_SIGNING_PASSWORD\\.`));
+  assert.doesNotMatch(result.output, /not-printed/);
+});
+
 test("a design-time build reports nothing", () => {
   const result = spawnSync("dotnet", ["msbuild", fixture("design-time", withLists(testLists), oldNames), "-t:PrepareForBuild;ResolvePackageAssets",
-    "-p:DesignTimeBuild=true", "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:m"], { cwd: directory, encoding: "utf8", env: { ...process.env, RUNIC_EXAMPLE_SET: "1" } });
+    "-p:DesignTimeBuild=true", "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:m"], { cwd: directory, encoding: "utf8", env: environment({ RUNIC_EXAMPLE_SET: "1" }) });
   assert.equal(result.status, 0, result.stdout + result.stderr);
 });
 

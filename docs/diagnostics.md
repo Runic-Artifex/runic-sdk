@@ -1241,15 +1241,28 @@ with that package: update it to a release of the new names.
 
 ### RAXBRIDGE086
 
-An error from the build targets of `RunicArtifex.Application.Views` and `RunicArtifex.Desktop`
-(since 0.24): an environment variable that the build read under a former name is
-set. The old name no longer applies, and the message names the new one. It is
-one of the old-name guards (D079.11), like `RAXBRIDGE085`. Neither 0.24 nor 0.25 lists an
-environment variable yet, so a former `RUNIC_*` variable is not reported: set the `RAX_*` name. <!-- rax-rename: keep -->
+An environment variable of a former name is set, and its new name is not. 0.25
+renamed the `RUNIC_*` variables to `RAX_*` (D079.25) and reads only the new names, <!-- rax-rename: keep -->
+so the old one no longer applies; the message names the new one. It is one of the
+old-name guards (D079.11), like `RAXBRIDGE085`, and reported for one minor (D079.25):
+
+- **The build** (since 0.24): an error from the build targets of
+  `RunicArtifex.Application.Views` and `RunicArtifex.Desktop`.
+- **`rax`** (since 0.25): every command but `migrate` fails with exit code 2
+  before it starts, and names `rax migrate`; `--help` and `--version` still run.
+- **The hosts** (since 0.25): `RaxDesktopHost` and `RaxCsWebUiHost` log it once
+  at startup, as event 1240 `RenamedEnvironmentVariableSet` at `Error` level and
+  on standard error, and the application starts anyway.
+
+The list is the 24 variables that 0.24's packages and tools read
+(`rename/old-names.json` of `RunicArtifex.Application.Views`; its README names
+those left out and why). A variable set beside its new name is not reported, since a
+launcher that serves releases of both names sets both.
 
 **Fix:** set the variable by its new name and remove the old one from the
-environment, for example from a `launchSettings.json`, a CI workflow or a shell
-profile.
+environment, for example from a `launchSettings.json`, a CI workflow, an `.env`
+file or a shell profile. `rax migrate --include-scripts` renames it in the
+project's scripts, launch settings and CI workflows.
 
 ### RAXBRIDGE087
 

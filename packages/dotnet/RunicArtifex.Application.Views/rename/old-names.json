@@ -17,7 +17,12 @@
     "outputs": [
       "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Sdk.RenamedNames.targets",
       "packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Sdk.RenamedNames.targets"
-    ]
+    ],
+    "environmentSource": {
+      "path": "packages/dotnet/RunicArtifex.Application.Views/rename/RenamedEnvironmentVariables.g.cs",
+      "namespace": "RunicArtifex.Application.Views",
+      "class": "RenamedEnvironmentVariables"
+    }
   },
   "packages": [
     {
@@ -761,5 +766,102 @@
       "kind": "property"
     }
   ],
-  "environment": []
+  "environment": [
+    {
+      "old": "RUNIC_APPIMAGE_RUNTIME",
+      "new": "RAX_APPIMAGE_RUNTIME"
+    },
+    {
+      "old": "RUNIC_APPLICATION_CLOSE_AFTER_OPEN",
+      "new": "RAX_APPLICATION_CLOSE_AFTER_OPEN"
+    },
+    {
+      "old": "RUNIC_APPLICATION_DEVELOPMENT_ASSETS",
+      "new": "RAX_APPLICATION_DEVELOPMENT_ASSETS"
+    },
+    {
+      "old": "RUNIC_APPLICATION_DEV_PROJECT",
+      "new": "RAX_APPLICATION_DEV_PROJECT"
+    },
+    {
+      "old": "RUNIC_APPLICATION_DEV_SESSION",
+      "new": "RAX_APPLICATION_DEV_SESSION"
+    },
+    {
+      "old": "RUNIC_APPLICATION_DEV_SOURCE_MAP",
+      "new": "RAX_APPLICATION_DEV_SOURCE_MAP"
+    },
+    {
+      "old": "RUNIC_APPLICATION_EXECUTABLE",
+      "new": "RAX_APPLICATION_EXECUTABLE"
+    },
+    {
+      "old": "RUNIC_APPLICATION_FRONTEND_DEV_SERVER",
+      "new": "RAX_APPLICATION_FRONTEND_DEV_SERVER"
+    },
+    {
+      "old": "RUNIC_APPLICATION_SERVE_ONLY",
+      "new": "RAX_APPLICATION_SERVE_ONLY"
+    },
+    {
+      "old": "RUNIC_APPLICATION_SERVE_ORIGIN",
+      "new": "RAX_APPLICATION_SERVE_ORIGIN"
+    },
+    {
+      "old": "RUNIC_APPLICATION_VITE_DEBUG",
+      "new": "RAX_APPLICATION_VITE_DEBUG"
+    },
+    {
+      "old": "RUNIC_APPLICATION_VITE_DEV_SERVER",
+      "new": "RAX_APPLICATION_VITE_DEV_SERVER"
+    },
+    {
+      "old": "RUNIC_BRIDGE_CODEGEN_CACHE",
+      "new": "RAX_BRIDGE_CODEGEN_CACHE"
+    },
+    {
+      "old": "RUNIC_BRIDGE_CODEGEN_FORCE",
+      "new": "RAX_BRIDGE_CODEGEN_FORCE"
+    },
+    {
+      "old": "RUNIC_BRIDGE_CODEGEN_TEST_INTERNAL_ERROR",
+      "new": "RAX_BRIDGE_CODEGEN_TEST_INTERNAL_ERROR"
+    },
+    {
+      "old": "RUNIC_DESKTOP_DEVTOOLS_EXTENSIONS",
+      "new": "RAX_DESKTOP_DEVTOOLS_EXTENSIONS"
+    },
+    {
+      "old": "RUNIC_DESKTOP_REGION_TRACE",
+      "new": "RAX_DESKTOP_REGION_TRACE"
+    },
+    {
+      "old": "RUNIC_DEV_ALLOW",
+      "new": "RAX_DEV_ALLOW"
+    },
+    {
+      "old": "RUNIC_DEV_CDP_TRACE",
+      "new": "RAX_DEV_CDP_TRACE"
+    },
+    {
+      "old": "RUNIC_DEV_CDP_TRACE_SOURCES",
+      "new": "RAX_DEV_CDP_TRACE_SOURCES"
+    },
+    {
+      "old": "RUNIC_SIGNING_PASSWORD",
+      "new": "RAX_SIGNING_PASSWORD"
+    },
+    {
+      "old": "RUNIC_SPELLING_DICTIONARIES",
+      "new": "RAX_SPELLING_DICTIONARIES"
+    },
+    {
+      "old": "RUNIC_TEST_PLATFORM_DIRECTORY",
+      "new": "RAX_TEST_PLATFORM_DIRECTORY"
+    },
+    {
+      "old": "RUNIC_WEBUI_REMOTE_DEBUGGING_PORT",
+      "new": "RAX_WEBUI_REMOTE_DEBUGGING_PORT"
+    }
+  ]
 }
