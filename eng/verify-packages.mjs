@@ -337,10 +337,10 @@ function verifyConsumerGraph(consumer, label, { platformOnly = false, selectedPr
       `${label} unexpectedly depends on native provider ${library}`);
     assert.ok(!name.startsWith("microsoft.aspnetcore"),
       `${label} unexpectedly depends on ASP.NET Core package ${library}`);
-    assert.ok(!/^runic\.(desktop|assets\.desktop)(\.|$)/.test(name),
+    assert.ok(!/^runicartifex\.(desktop|assets\.desktop)(\.|$)/.test(name),
       `${label} unexpectedly depends on Desktop package ${library}`);
     if (platformOnly) {
-      assert.ok(!name.startsWith("rax.") || allowedPlatform.has(name),
+      assert.ok(!name.startsWith("runicartifex.") || allowedPlatform.has(name),
         `${label} unexpectedly depends on host/application package ${library}`);
       assert.ok(name !== "cswebui", `${label} unexpectedly depends on CS-WebUI`);
     }

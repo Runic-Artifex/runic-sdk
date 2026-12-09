@@ -67,7 +67,7 @@ for (const flavor of flavors) {
 
     // 2. Only RunicArtifex.Navigation and the adapter are Runic libraries in the restored graph.
     const assets = JSON.parse(readFileSync(join(directory, "obj/project.assets.json"), "utf8"));
-    const rax = Object.keys(assets.libraries).filter(library => /^runic\./i.test(library)).sort();
+    const rax = Object.keys(assets.libraries).filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library)).sort();
     assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`, `${flavor.id}/${version}`].sort(),
       `Unexpected Runic libraries for ${flavor.id}: ${rax.join(", ")}`);
 

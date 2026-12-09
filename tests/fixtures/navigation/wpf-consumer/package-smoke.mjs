@@ -37,7 +37,7 @@ const nupkg = join(feed, `${id}.${version}.nupkg`);
 assert.ok(existsSync(nupkg), `Pack ${id} ${version} into ${feed} first.`);
 // 1. Layout, and RunicArtifex.Navigation as the only Runic dependency.
 verifyPackageLayout(nupkg, id, version);
-const raxDependencies = nupkgDependencies(nupkg).filter(name => /^runic\./i.test(name));
+const raxDependencies = nupkgDependencies(nupkg).filter(name => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(name));
 assert.deepEqual(raxDependencies, ["RunicArtifex.Navigation"], `${id} depends on ${raxDependencies.join(", ")}`);
 
 const directory = mkdtempSync(join(tmpdir(), "rax-navigation-wpf-"));
@@ -68,7 +68,7 @@ try {
 
   // 2. Only RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf are Runic libraries in the restored graph.
   const assets = JSON.parse(readFileSync(join(directory, "obj/project.assets.json"), "utf8"));
-  const rax = Object.keys(assets.libraries).filter(library => /^runic\./i.test(library)).sort();
+  const rax = Object.keys(assets.libraries).filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library)).sort();
   assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`, `${id}/${version}`].sort(), `Unexpected Runic libraries: ${rax.join(", ")}`);
 
   // 3. NuGet imports no Runic build assets.

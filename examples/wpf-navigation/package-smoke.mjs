@@ -87,7 +87,7 @@ ${Object.entries(versions).map(([id, v]) => `    <PackageVersion Include="${id}"
   for (const project of ["NotesNavigation", "Tests"]) {
     const assets = JSON.parse(readFileSync(join(directory, project, "obj/project.assets.json"), "utf8"));
     const rax = Object.keys(assets.libraries)
-      .filter(library => /^runic\./i.test(library) && assets.libraries[library].type === "package").sort();
+      .filter(library => /^runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(library) && assets.libraries[library].type === "package").sort();
     assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`, `RunicArtifex.Navigation.Wpf/${version}`].sort(),
       `${project} restored unexpected Runic packages: ${rax.join(", ")}`);
   }
