@@ -75,43 +75,43 @@
           "Splat.Core": "22.1.1"
         }
       },
-      "runic.application.views": {
+      "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "Runic.Navigation": "[0.25.0, )",
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       },
-      "runic.application.views.cswebui": {
+      "runicartifex.application.views.cswebui": {
         "type": "Project",
         "dependencies": {
           "CsWebUi": "[2.5.0-beta.4.11, 3.0.0)",
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
-          "Runic.Application.Views": "[0.25.0, )",
-          "Runic.Assets": "[0.25.0, )",
-          "Runic.Platform": "[0.25.0, )",
-          "Runic.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Application.Views": "[0.25.0, )",
+          "RunicArtifex.Assets": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
         }
       },
-      "runic.assets": {
+      "runicartifex.assets": {
         "type": "Project"
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )"
         }
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.runtime": {
+      "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       },
       "CsWebUi": {

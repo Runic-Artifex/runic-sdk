@@ -78,7 +78,7 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.spelling": {
+      "runicartifex.spelling": {
         "type": "Project",
         "dependencies": {
           "WeCantSpell.Hunspell": "[7.0.1, )"

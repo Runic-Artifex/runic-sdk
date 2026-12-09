@@ -78,13 +78,13 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.linux.polkit": {
+      "runicartifex.platform.linux.polkit": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       }
     },
@@ -165,13 +165,13 @@
         "resolved": "0.11.6",
         "contentHash": "f33RkDtZO8VlGXCtmQIviOtxgnUdym9xx/b1p9h91CRGOsJFxCFOFK1FDbVt1OCf1aWwYejUFa2MOQyFWTFjbA=="
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.linux.polkit": {
+      "runicartifex.platform.linux.polkit": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       }
     }

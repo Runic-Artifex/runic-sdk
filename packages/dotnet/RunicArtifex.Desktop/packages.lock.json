@@ -69,14 +69,14 @@
         "resolved": "10.0.15",
         "contentHash": "NjzLiZ1/bYx8VwLqHxNnCfDTQQbCY7P1dwT7JM5FiANiaSfI6UKHi0/sla+jyRbOIbPAMJkhWQ/9pH3tMf+IrQ=="
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.linux.dbus": {
+      "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
-          "Runic.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
@@ -133,13 +133,13 @@
         "resolved": "1.0.4370.26",
         "contentHash": "fCmdjhw8Gg+cbvEkyF+ygObcByFk35WVxTUmLkjSwjhDuLg4V9P7EVPn3rj3g9M2I3WHes/efHS2tIpGX/NCEA=="
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
-      "runic.platform.linux.dbus": {
+      "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
-          "Runic.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },

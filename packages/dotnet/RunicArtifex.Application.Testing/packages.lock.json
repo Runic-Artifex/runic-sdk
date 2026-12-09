@@ -14,23 +14,23 @@
         "resolved": "10.11.1",
         "contentHash": "+ao8Sj5oSSANi3rM1JN0u/76bTE61Afxb2idMhlLjB84Z/bFArnUQeRrXOqzqaqj8bxqPQQUKXwv3jai+IN+GA=="
       },
-      "runic.application.views": {
+      "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "Runic.Navigation": "[0.25.0, )",
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )"
         }
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -62,17 +62,17 @@
         "resolved": "10.11.1",
         "contentHash": "+ao8Sj5oSSANi3rM1JN0u/76bTE61Afxb2idMhlLjB84Z/bFArnUQeRrXOqzqaqj8bxqPQQUKXwv3jai+IN+GA=="
       },
-      "runic.application.views": {
+      "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
-          "Runic.Navigation": "[0.25.0, )",
-          "Runic.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.25.0, )"
         }
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project"
       },
-      "runic.platform": {
+      "runicartifex.platform": {
         "type": "Project"
       }
     }

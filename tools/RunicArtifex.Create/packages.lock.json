@@ -8,19 +8,19 @@
         "resolved": "10.0.15",
         "contentHash": "u0WnRcZgBZYHlVFpbe/3Adpmb9rmNJ8/fmEwqc/xjB7fFppq+gfaLJd3Sdaw+J02zV0eP/T9dneQ3Dv5jWw6bw=="
       },
-      "Runic.CommandLine": {
+      "RunicArtifex.CommandLine": {
         "type": "Direct",
-        "requested": "[0.15.0, )",
-        "resolved": "0.15.0",
-        "contentHash": "AvQEMt80HZVCwCSAOX3D2f2q9bqkrstUKuCsOYkVjuigTspJEYSPZz24gVK4j9Dp+iNi8OMfDTkSE1hIQDTJgQ=="
+        "requested": "[0.16.0, )",
+        "resolved": "0.16.0",
+        "contentHash": "oC/RaFOYjtkS1V9b13xrxtIA2D5PzEJa8mbzqKQ9XAVWdH5X/Qc08hM/poVIIuEqKVuRZ8bkXT6kVMroGsm+Nw=="
       },
-      "Runic.CommandLine.Spectre": {
+      "RunicArtifex.CommandLine.Spectre": {
         "type": "Direct",
-        "requested": "[0.15.0, )",
-        "resolved": "0.15.0",
-        "contentHash": "XMOS2W7S2KWlVX3WnL1GFZ3n0yqfdXwgYClMm9aKWwDkeRF7WNgCXSTi/jYAKoYA2aA5+USzYcjTKosrQIxb4w==",
+        "requested": "[0.16.0, )",
+        "resolved": "0.16.0",
+        "contentHash": "Sdt3fNSXdbj67IGMg8DBtbl6IZCkFSyBrEhB/MrzsNUzweUw9esXjrVXp85xZa2bF662zSCyct01VLamTtWhBg==",
         "dependencies": {
-          "Runic.CommandLine": "[0.15.0]",
+          "RunicArtifex.CommandLine": "[0.16.0]",
           "Spectre.Console": "[0.57.2, 0.58.0)"
         }
       },

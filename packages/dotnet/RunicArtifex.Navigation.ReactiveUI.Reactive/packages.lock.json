@@ -90,7 +90,7 @@
           "Splat.Core": "22.1.1"
         }
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
@@ -246,7 +246,7 @@
           "Splat.Core": "22.1.1"
         }
       },
-      "runic.navigation": {
+      "runicartifex.navigation": {
         "type": "Project"
       },
       "ReactiveUI.Core": {

@@ -223,7 +223,7 @@
           "System.Runtime.CompilerServices.Unsafe": "4.5.3"
         }
       },
-      "runic.application.views.analyzers": {
+      "runicartifex.application.views.analyzers": {
         "type": "Project"
       },
       "Microsoft.CodeAnalysis.CSharp": {
