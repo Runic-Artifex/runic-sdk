@@ -42,7 +42,7 @@ test("defineCollections names keyed collections and text fields, and validates t
   both.validate("title", 7);
   assert.throws(() => both.validate("rows", [{ id: 1, label: "one" }, { id: 1, label: "again" }]), /unique/);
   assert.throws(() => both.validate("rows", {}), /not an array/);
-  // A development-only collection or text field that a publish left out is absent ([RunicDevelopmentOnly]).
+  // A development-only collection or text field that a publish left out is absent ([RaxDevelopmentOnly]).
   both.validate("rows", undefined);
   defineCollections({ log: defineText() }).validate("log", undefined);
   assert.throws(() => defineCollections({ log: defineText() }).validate("log", null), /not a string/);

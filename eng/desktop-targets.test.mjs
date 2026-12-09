@@ -5,10 +5,10 @@ import { dirname, relative, resolve } from "node:path";
 import { test } from "node:test";
 import { root } from "./run.mjs";
 
-// Package consumers receive Runic.Desktop.targets through buildTransitive. In this
+// Package consumers receive RunicArtifex.Desktop.targets through buildTransitive. In this
 // repository a ProjectReference does not, so Directory.Build.targets imports it only
-// for projects that set RunicImportDesktopTargets. Keep that opt-in exact.
-const desktop = "packages/dotnet/Runic.Desktop/Runic.Desktop.csproj";
+// for projects that set RaxImportDesktopTargets. Keep that opt-in exact.
+const desktop = "packages/dotnet/RunicArtifex.Desktop/RunicArtifex.Desktop.csproj";
 
 function projectGraph() {
   const files = execFileSync("git", ["ls-files", "*.csproj"], { cwd: root, encoding: "utf8" }).trim().split("\n");
@@ -20,7 +20,7 @@ function projectGraph() {
   }));
 }
 
-test("Desktop build targets are imported exactly where Runic.Desktop is referenced", () => {
+test("Desktop build targets are imported exactly where RunicArtifex.Desktop is referenced", () => {
   const graph = projectGraph();
   const memo = new Map();
   const usesDesktop = file => {
@@ -32,22 +32,22 @@ test("Desktop build targets are imported exactly where Runic.Desktop is referenc
     return result;
   };
   assert.match(readFileSync(resolve(root, "Directory.Build.targets"), "utf8"),
-    /<Import Project="packages\/dotnet\/Runic\.Desktop\/buildTransitive\/Runic\.Desktop\.targets" Condition="'\$\(RunicImportDesktopTargets\)' == 'true' and '\$\(TargetFramework\)' != ''" \/>/);
+    /<Import Project="packages\/dotnet\/RunicArtifex\.Desktop\/buildTransitive\/RunicArtifex\.Desktop\.targets" Condition="'\$\(RaxImportDesktopTargets\)' == 'true' and '\$\(TargetFramework\)' != ''" \/>/);
   const consumers = [];
   for (const [file, { text }] of graph) {
-    const optedIn = /<RunicImportDesktopTargets>true<\/RunicImportDesktopTargets>/.test(text);
+    const optedIn = /<RaxImportDesktopTargets>true<\/RaxImportDesktopTargets>/.test(text);
     // Libraries only flow the reference; the consuming executable applies the targets.
     const expected = !file.startsWith("packages/") && usesDesktop(file);
-    assert.equal(optedIn, expected, `${file}: ${expected ? "set" : "remove"} RunicImportDesktopTargets`);
+    assert.equal(optedIn, expected, `${file}: ${expected ? "set" : "remove"} RaxImportDesktopTargets`);
     if (expected) consumers.push(file);
   }
   assert.ok(consumers.length > 0);
 });
 
-// Runic.Desktop has no presentation server since 0.15 (X2): every Desktop executable in this repository references
-// Runic.Desktop.Kestrel, directly or through a project, as a package consumer references the package. A build with
-// -p:RunicDesktopServer=Native selects the native server instead (Directory.Build.targets).
-const kestrel = "packages/dotnet/Runic.Desktop.Kestrel/Runic.Desktop.Kestrel.csproj";
+// RunicArtifex.Desktop has no presentation server since 0.15 (X2): every Desktop executable in this repository references
+// RunicArtifex.Desktop.Kestrel, directly or through a project, as a package consumer references the package. A build with
+// -p:RaxDesktopServer=Native selects the native server instead (Directory.Build.targets).
+const kestrel = "packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj";
 
 test("Desktop executables reference a presentation server", () => {
   const graph = projectGraph();
@@ -59,13 +59,13 @@ test("Desktop executables reference a presentation server", () => {
   };
   const executables = [];
   for (const [file, { text }] of graph) {
-    if (!/<RunicImportDesktopTargets>true<\/RunicImportDesktopTargets>/.test(text)) continue;
+    if (!/<RaxImportDesktopTargets>true<\/RaxImportDesktopTargets>/.test(text)) continue;
     if (!/<OutputType>(Win)?Exe<\/OutputType>/.test(text)) continue;
-    // RunicDesktopServer None: an executable that opens no window with a server, such as the NativeAOT size fixture.
-    if (/<RunicDesktopServer>None<\/RunicDesktopServer>/.test(text)) continue;
+    // RaxDesktopServer None: an executable that opens no window with a server, such as the NativeAOT size fixture.
+    if (/<RaxDesktopServer>None<\/RaxDesktopServer>/.test(text)) continue;
     executables.push(file);
     assert.ok(reaches(kestrel, file), `${file}: reference ${kestrel}`);
   }
   assert.ok(executables.length > 0);
-  assert.ok(!reaches(kestrel, desktop), "Runic.Desktop must not reference Runic.Desktop.Kestrel");
+  assert.ok(!reaches(kestrel, desktop), "RunicArtifex.Desktop must not reference RunicArtifex.Desktop.Kestrel");
 });

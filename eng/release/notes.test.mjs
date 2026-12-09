@@ -12,7 +12,7 @@ const exists = repositoryPaths();
 const anywhere = () => true;
 
 function scratch(body) {
-  const base = mkdtempSync(join(tmpdir(), 'runic-notes-'));
+  const base = mkdtempSync(join(tmpdir(), 'rax-notes-'));
   try { return body(join(base, '9.9.0')); } finally { rmSync(base, {recursive: true, force: true}); }
 }
 function files(directory, entries) {

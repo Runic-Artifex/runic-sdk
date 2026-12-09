@@ -1,0 +1,11 @@
+#nullable enable
+RunicArtifex.Assets.AspNetCore.RaxAssetEndpointExtensions
+static RunicArtifex.Assets.AspNetCore.RaxAssetEndpointExtensions.MapRaxAssetSource(this Microsoft.AspNetCore.Routing.IEndpointRouteBuilder! endpoints, RunicArtifex.Assets.IAssetSource! source, string! routePrefix = "", RunicArtifex.Assets.AssetRoutingOptions? routing = null) -> Microsoft.AspNetCore.Builder.IEndpointConventionBuilder!
+static RunicArtifex.Assets.AspNetCore.RaxAssetEndpointExtensions.WriteAssetAsync(this Microsoft.AspNetCore.Http.HttpContext! context, RunicArtifex.Assets.IAssetSource! source, RunicArtifex.Assets.AssetDescriptor! descriptor) -> System.Threading.Tasks.Task!
+RunicArtifex.Assets.AspNetCore.RaxAssetFileProvider
+RunicArtifex.Assets.AspNetCore.RaxAssetFileProvider.GetDirectoryContents(string! subpath) -> Microsoft.Extensions.FileProviders.IDirectoryContents!
+RunicArtifex.Assets.AspNetCore.RaxAssetFileProvider.GetFileInfo(string! subpath) -> Microsoft.Extensions.FileProviders.IFileInfo!
+RunicArtifex.Assets.AspNetCore.RaxAssetFileProvider.RaxAssetFileProvider(RunicArtifex.Assets.IAssetSource! source) -> void
+RunicArtifex.Assets.AspNetCore.RaxAssetFileProvider.Watch(string! filter) -> Microsoft.Extensions.Primitives.IChangeToken!
+RunicArtifex.Assets.AspNetCore.RaxAssetResults
+static RunicArtifex.Assets.AspNetCore.RaxAssetResults.Asset(RunicArtifex.Assets.IAssetSource! source, string! relativePath, RunicArtifex.Assets.AssetRoutingOptions? routing = null) -> Microsoft.AspNetCore.Http.IResult!

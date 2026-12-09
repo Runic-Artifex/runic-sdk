@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Size and startup of examples/first-window-desktop on Kestrel (Runic.Desktop.Kestrel) and on the native
+// Size and startup of examples/first-window-desktop on Kestrel (RunicArtifex.Desktop.Kestrel) and on the native
 // server, for the host's runtime identifier on Linux, macOS and Windows (X2; measure.sh is the Linux-only X1 script,
 // which adds trimmed JIT and the NativeAOT code attribution). Feeds the 1.0 default-server decision (D053.16). Each mode
 // also has a hello-world row (hello-world/, S1): a program without Runic that prints its URL line, the floor of the
@@ -7,8 +7,8 @@
 //
 //   node tests/benchmarks/native-server/measure.mjs [output-directory]
 //
-// Needs eng/native/build-runic-server.sh for the host first. RUNIC_MEASURE_MODES (default "fdd sc aot") and
-// RUNIC_MEASURE_RUNS (default 15) choose what runs. Writes <output>/results.json and <output>/results.md
+// Needs eng/native/build-rax-server.sh for the host first. RAX_MEASURE_MODES (default "fdd sc aot") and
+// RAX_MEASURE_RUNS (default 15) choose what runs. Writes <output>/results.json and <output>/results.md
 // (artifacts/native-server-measure/<rid> by default) and prints the table.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -19,8 +19,8 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const rid = `${{ win32: "win", darwin: "osx", linux: existsSync("/etc/alpine-release") ? "linux-musl" : "linux" }[platform()]}-${arch() === "arm64" ? "arm64" : "x64"}`;
 const out = resolve(process.argv[2] ?? join(root, "artifacts/native-server-measure", rid));
-const modes = (process.env.RUNIC_MEASURE_MODES ?? "fdd sc aot").split(/\s+/).filter(Boolean);
-const runs = process.env.RUNIC_MEASURE_RUNS ?? "15";
+const modes = (process.env.RAX_MEASURE_MODES ?? "fdd sc aot").split(/\s+/).filter(Boolean);
+const runs = process.env.RAX_MEASURE_RUNS ?? "15";
 const project = join(root, "examples/first-window-desktop/FirstWindowDesktop.csproj");
 const helloWorld = join(root, "tests/benchmarks/native-server/hello-world/HelloWorld.csproj");
 const executableSuffix = platform() === "win32" ? ".exe" : "";
@@ -37,7 +37,7 @@ function publish(server, mode) {
   const name = hello ? "HelloWorld" : "FirstWindowDesktop";
   const directory = join(out, `${hello ? "hello" : server}-${mode}`);
   rmSync(directory, { recursive: true, force: true });
-  const properties = hello ? [] : [`-p:RunicDesktopServer=${server}`];
+  const properties = hello ? [] : [`-p:RaxDesktopServer=${server}`];
   if (mode === "fdd") properties.push("--self-contained", "false");
   if (mode === "sc") properties.push("--self-contained", "true");
   if (mode === "trimmed") properties.push("--self-contained", "true", "-p:PublishTrimmed=true");

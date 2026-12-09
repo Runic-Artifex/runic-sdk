@@ -68,12 +68,12 @@ export interface FieldErrorDetail {
   readonly arguments?: FieldErrorArguments;
 }
 
-const fieldErrorBrand = Symbol.for("runic.views.FieldError");
+const fieldErrorBrand = Symbol.for("rax.views.FieldError");
 const noArguments: FieldErrorArguments = Object.freeze({});
 
 /**
  * A checked write's receipt that is not a plain success, or a text that does not parse. See {@link FieldErrorKind}.
- * `message` is English. Show a translated text with `resolveText(error)` (`useText`, `runicText` in the framework
+ * `message` is English. Show a translated text with `resolveText(error)` (`useText`, `raxText` in the framework
  * packages) after `configureFieldErrorText`, which reads {@link reason} and {@link arguments}.
  */
 export class FieldError extends Error {

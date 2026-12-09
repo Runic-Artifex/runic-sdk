@@ -1,60 +1,60 @@
 # The native Desktop server (X1, X2). Runs only when the native server,
-# its .NET binding or this workflow changes; applications that do not reference Runic.Desktop.NativeServer are covered
+# its .NET binding or this workflow changes; applications that do not reference RunicArtifex.Desktop.NativeServer are covered
 # by ci.yml alone.
-# The server's paths are native/runic-server (its notices file included) and the workspace files that change its bytes
+# The server's paths are native/runic-artifex-server (its notices file included) and the workspace files that change its bytes
 # (Cargo.toml's profiles, the toolchain, the format rules). native/Cargo.lock is not one: a lock change that touches the
-# server's graph changes native/runic-server/THIRD-PARTY-NOTICES.md (eng/native/crates.mjs), and the other crates under
+# server's graph changes native/runic-artifex-server/THIRD-PARTY-NOTICES.md (eng/native/crates.mjs), and the other crates under
 # native/ are ci.yml's `rust` component (eng/ci/README.md, "Windows and macOS legs").
 name: Native Desktop server
 on:
   push:
     branches: [main]
     paths:
-      - 'native/runic-server/**'
+      - 'native/runic-artifex-server/**'
       - 'native/Cargo.toml'
       - 'native/rust-toolchain.toml'
       - 'native/rustfmt.toml'
-      - 'eng/native/build-runic-server.sh'
+      - 'eng/native/build-rax-server.sh'
       - 'eng/native/crates.mjs'
       - 'eng/native/symbols.mjs'
       - 'eng/native/verify-native-server-package.mjs'
-      - 'packages/dotnet/Runic.Desktop.NativeServer/**'
-      - 'packages/dotnet/Runic.Desktop.NativeServer.Static/**'
-      - 'tests/fixtures/desktop/Runic.Desktop.PackageConsumer/**'
-      - 'packages/dotnet/Runic.Desktop/Internal/NativeServer/**'
-      - 'packages/dotnet/Runic.Desktop/Internal/Presentation*.cs'
-      - 'packages/dotnet/Runic.Desktop.Kestrel/**'
-      - 'packages/dotnet/Runic.Desktop/buildTransitive/**'
-      - 'packages/dotnet/Runic.Desktop/WebUiWindow.cs'
-      - 'packages/dotnet/Runic.Desktop/Internal/WebUiSession.cs'
+      - 'packages/dotnet/RunicArtifex.Desktop.NativeServer/**'
+      - 'packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/**'
+      - 'tests/fixtures/desktop/RunicArtifex.Desktop.PackageConsumer/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/Internal/NativeServer/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/Internal/Presentation*.cs'
+      - 'packages/dotnet/RunicArtifex.Desktop.Kestrel/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/buildTransitive/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/WebUiWindow.cs'
+      - 'packages/dotnet/RunicArtifex.Desktop/Internal/WebUiSession.cs'
       - 'tests/benchmarks/native-server/**'
-      - 'tests/benchmarks/Runic.Desktop.ServerBenchmarks/**'
-      - 'nix/runic-server.nix'
+      - 'tests/benchmarks/RunicArtifex.Desktop.ServerBenchmarks/**'
+      - 'nix/runic-artifex-server.nix'
       - '.github/workflows/native-server.yml'
       - '.github/workflows/native-libraries.yml'
       - '.github/actions/native-server-libraries/**'
   pull_request:
     paths:
-      - 'native/runic-server/**'
+      - 'native/runic-artifex-server/**'
       - 'native/Cargo.toml'
       - 'native/rust-toolchain.toml'
       - 'native/rustfmt.toml'
-      - 'eng/native/build-runic-server.sh'
+      - 'eng/native/build-rax-server.sh'
       - 'eng/native/crates.mjs'
       - 'eng/native/symbols.mjs'
       - 'eng/native/verify-native-server-package.mjs'
-      - 'packages/dotnet/Runic.Desktop.NativeServer/**'
-      - 'packages/dotnet/Runic.Desktop.NativeServer.Static/**'
-      - 'tests/fixtures/desktop/Runic.Desktop.PackageConsumer/**'
-      - 'packages/dotnet/Runic.Desktop/Internal/NativeServer/**'
-      - 'packages/dotnet/Runic.Desktop/Internal/Presentation*.cs'
-      - 'packages/dotnet/Runic.Desktop.Kestrel/**'
-      - 'packages/dotnet/Runic.Desktop/buildTransitive/**'
-      - 'packages/dotnet/Runic.Desktop/WebUiWindow.cs'
-      - 'packages/dotnet/Runic.Desktop/Internal/WebUiSession.cs'
+      - 'packages/dotnet/RunicArtifex.Desktop.NativeServer/**'
+      - 'packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/**'
+      - 'tests/fixtures/desktop/RunicArtifex.Desktop.PackageConsumer/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/Internal/NativeServer/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/Internal/Presentation*.cs'
+      - 'packages/dotnet/RunicArtifex.Desktop.Kestrel/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/buildTransitive/**'
+      - 'packages/dotnet/RunicArtifex.Desktop/WebUiWindow.cs'
+      - 'packages/dotnet/RunicArtifex.Desktop/Internal/WebUiSession.cs'
       - 'tests/benchmarks/native-server/**'
-      - 'tests/benchmarks/Runic.Desktop.ServerBenchmarks/**'
-      - 'nix/runic-server.nix'
+      - 'tests/benchmarks/RunicArtifex.Desktop.ServerBenchmarks/**'
+      - 'nix/runic-artifex-server.nix'
       - '.github/workflows/native-server.yml'
       - '.github/workflows/native-libraries.yml'
       - '.github/actions/native-server-libraries/**'
@@ -106,22 +106,22 @@ jobs:
           package-managers: "false"
       - uses: ./.github/actions/install-browser
       - name: Build the native server
-        run: eng/native/build-runic-server.sh linux-x64
+        run: eng/native/build-rax-server.sh linux-x64
       - name: Build the shared Views runtime
         working-directory: packages/web/views
         run: bun run --bun build
       # The same suite the native job runs on Kestrel, with every surface on the native server.
       - name: Build managed desktop contracts on the native server
-        run: dotnet build tests/dotnet/Runic.Desktop.Tests -c Release -p:RunicDesktopServer=Native
+        run: dotnet build tests/dotnet/RunicArtifex.Desktop.Tests -c Release -p:RaxDesktopServer=Native
       - name: Test managed desktop contracts on the native server
         timeout-minutes: 8
         run: >-
-          dotnet run --project tests/dotnet/Runic.Desktop.Tests -c Release --no-build --
+          dotnet run --project tests/dotnet/RunicArtifex.Desktop.Tests -c Release --no-build --
           --timeout 6m --output detailed
           --results-directory ${{ github.workspace }}/artifacts/native-server-tests --report-trx --report-trx-filename desktop.trx
       - name: Exercise the Desktop example on the native server
         run: |
-          dotnet build examples/first-window-desktop -c Release -p:RunicDesktopServer=Native
+          dotnet build examples/first-window-desktop -c Release -p:RaxDesktopServer=Native
           node examples/first-window-desktop/browser-smoke.mjs
       # The NativeAOT publish and its S1 startup check (no ICU or OpenSSL before the first page) are in ci.yml's
       # Native / linux-x64 (platform) shard, which every change to the server, the Views runtime, the generated Bridges or the
@@ -155,30 +155,30 @@ jobs:
       # Every runtime identifier's library, from this run or the cache, against the committed symbol list; each library
       # job checked its own when it built it.
       - name: Check the exported symbols
-        run: node eng/native/symbols.mjs check artifacts/native/runic-server
+        run: node eng/native/symbols.mjs check artifacts/native/runic-artifex-server
       # The main package carries the shared libraries of every runtime identifier and a runtime.json; each static
       # library, which NativeAOT links, is a package of its own that NuGet restores only for its runtime identifier.
       - name: Pack with every runtime identifier
         run: |
-          dotnet pack packages/dotnet/Runic.Desktop.NativeServer -c Release -p:RunicNativeServerRequireAllRuntimes=true -o artifacts/native-server-package
+          dotnet pack packages/dotnet/RunicArtifex.Desktop.NativeServer -c Release -p:RaxNativeServerRequireAllRuntimes=true -o artifacts/native-server-package
           for rid in linux-x64 linux-arm64 linux-musl-x64 linux-musl-arm64 win-x64 win-arm64 osx-arm64; do
-            dotnet pack "packages/dotnet/Runic.Desktop.NativeServer.Static/$rid" -c Release -o artifacts/native-server-package
+            dotnet pack "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/$rid" -c Release -o artifacts/native-server-package
           done
       - name: Check the package layout
         run: |
           cd artifacts/native-server-package
-          package=$(ls Runic.Desktop.NativeServer.[0-9]*.nupkg)
+          package=$(ls RunicArtifex.Desktop.NativeServer.[0-9]*.nupkg)
           unzip -l "$package" | tee contents.txt
           for rid in linux-x64 linux-arm64 linux-musl-x64 linux-musl-arm64 osx-arm64; do
             grep -q "runtimes/$rid/native/librax_server" contents.txt
-            unzip -l Runic.Desktop.NativeServer.Static.$rid.*.nupkg | grep -q "runtimes/$rid/native/librax_server.a"
+            unzip -l RunicArtifex.Desktop.NativeServer.Static.$rid.*.nupkg | grep -q "runtimes/$rid/native/librax_server.a"
           done
           for rid in win-x64 win-arm64; do
             grep -q "runtimes/$rid/native/rax_server.dll" contents.txt
-            unzip -l Runic.Desktop.NativeServer.Static.$rid.*.nupkg | grep -q "runtimes/$rid/native/rax_server.lib"
+            unzip -l RunicArtifex.Desktop.NativeServer.Static.$rid.*.nupkg | grep -q "runtimes/$rid/native/rax_server.lib"
           done
           if grep -Eq 'librax_server\.a|rax_server\.lib' contents.txt; then echo "the main package carries a static library"; exit 1; fi
-          grep -q "buildTransitive/Runic.Desktop.NativeServer.targets" contents.txt
+          grep -q "buildTransitive/RunicArtifex.Desktop.NativeServer.targets" contents.txt
           grep -q "THIRD-PARTY-NOTICES.md" contents.txt
           unzip -p "$package" runtime.json | node -e '
             const graph = JSON.parse(require("node:fs").readFileSync(0, "utf8"));
@@ -187,7 +187,7 @@ jobs:
           du -b -- ./*.nupkg | tee sizes.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: runic-desktop-native-server-package-${{ github.run_id }}
+          name: rax-desktop-native-server-package-${{ github.run_id }}
           path: artifacts/native-server-package
 
   # The Desktop suite on the native server on Windows and macOS (Linux: the desktop job above), the package-consumer
@@ -206,7 +206,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 75
     env:
-      RUNIC_SMOKE_TIMEOUT_SCALE: ${{ matrix.smoke-timeout-scale || '1' }}
+      RAX_SMOKE_TIMEOUT_SCALE: ${{ matrix.smoke-timeout-scale || '1' }}
     defaults:
       run:
         shell: bash
@@ -226,19 +226,19 @@ jobs:
           built: ${{ needs.libraries.outputs.built }}
       - uses: ./.github/actions/download-artifact
         with:
-          name: runic-desktop-native-server-package-${{ github.run_id }}
+          name: rax-desktop-native-server-package-${{ github.run_id }}
           path: artifacts/native-server-package
       - name: Build the shared Views runtime
         working-directory: packages/web/views
         run: bun run --bun build
       - name: Build managed desktop contracts on the native server
         if: runner.os != 'Linux'
-        run: dotnet build tests/dotnet/Runic.Desktop.Tests -c Release -p:RunicDesktopServer=Native
+        run: dotnet build tests/dotnet/RunicArtifex.Desktop.Tests -c Release -p:RaxDesktopServer=Native
       - name: Test managed desktop contracts on the native server
         if: runner.os != 'Linux'
         timeout-minutes: 12
         run: >-
-          dotnet run --project tests/dotnet/Runic.Desktop.Tests -c Release --no-build --
+          dotnet run --project tests/dotnet/RunicArtifex.Desktop.Tests -c Release --no-build --
           --timeout 10m --output detailed
           --results-directory "${{ github.workspace }}/artifacts/native-server-tests" --report-trx --report-trx-filename desktop-${{ matrix.rid }}.trx
       - name: Consume the packages from the feed
@@ -247,7 +247,7 @@ jobs:
       - name: Measure size and startup on Kestrel and on the native server
         timeout-minutes: 30
         env:
-          RUNIC_MEASURE_RUNS: "9"
+          RAX_MEASURE_RUNS: "9"
         run: |
           node tests/benchmarks/native-server/measure.mjs artifacts/native-server-measure/${{ matrix.rid }}
           cat artifacts/native-server-measure/${{ matrix.rid }}/results.md >> "$GITHUB_STEP_SUMMARY"

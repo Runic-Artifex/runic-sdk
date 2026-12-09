@@ -14,18 +14,18 @@ export function shippingProjects(workspace) {
     identities.add(name.toLowerCase()); paths.add(project.toLowerCase());
     return { name, project };
   });
-  const items = projects.map(({ name, project }) => `    <RunicShippingProject Include="$(MSBuildThisFileDirectory)../../${project}" PackageId="${name}" />`);
-  const flags = projects.map(({ project }) => `    <RunicIsShippingProject Condition="'$(_RunicProjectPath)' == '${project}'">true</RunicIsShippingProject>`);
-  return `<Project>\n  <!-- Generated from eng/workspace.json by eng/generate-shipping-projects.mjs. -->\n  <ItemGroup>\n${items.join("\n")}\n  </ItemGroup>\n  <PropertyGroup>\n    <_RunicProjectPath>$([MSBuild]::MakeRelative($([MSBuild]::NormalizeDirectory($(MSBuildThisFileDirectory)../..)), $(MSBuildProjectFullPath)).Replace('\\', '/'))</_RunicProjectPath>\n${flags.join("\n")}\n  </PropertyGroup>\n</Project>\n`;
+  const items = projects.map(({ name, project }) => `    <RaxShippingProject Include="$(MSBuildThisFileDirectory)../../${project}" PackageId="${name}" />`);
+  const flags = projects.map(({ project }) => `    <RaxIsShippingProject Condition="'$(_RaxProjectPath)' == '${project}'">true</RaxIsShippingProject>`);
+  return `<Project>\n  <!-- Generated from eng/workspace.json by eng/generate-shipping-projects.mjs. -->\n  <ItemGroup>\n${items.join("\n")}\n  </ItemGroup>\n  <PropertyGroup>\n    <_RaxProjectPath>$([MSBuild]::MakeRelative($([MSBuild]::NormalizeDirectory($(MSBuildThisFileDirectory)../..)), $(MSBuildProjectFullPath)).Replace('\\', '/'))</_RaxProjectPath>\n${flags.join("\n")}\n  </PropertyGroup>\n</Project>\n`;
 }
 
 // Each component policy owns the flag that marks a project as trimmable, AOT-compatible
 // and analyzed as shipping code. Desktop keeps its separate policy and sets both explicitly.
 // platform.props is the application policy with Runic Desktop's package icon.
 const policies = [
-  { props: "application.props", required: ["RunicApplicationShippingProject"] },
-  { props: "platform.props", required: ["RunicApplicationShippingProject"] },
-  { props: "assets.props", required: ["RunicAssetsShippingProject"] },
+  { props: "application.props", required: ["RaxApplicationShippingProject"] },
+  { props: "platform.props", required: ["RaxApplicationShippingProject"] },
+  { props: "assets.props", required: ["RaxAssetsShippingProject"] },
   { props: "desktop.props", required: ["IsAotCompatible", "IsTrimmable"] },
 ];
 export function shippingPolicyErrors(workspace, read = project => readFileSync(resolve(root, project), "utf8")) {

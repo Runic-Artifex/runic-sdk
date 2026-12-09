@@ -1,0 +1,43 @@
+#nullable enable
+override RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.DataContext.get -> TViewModel?
+override RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.DataContext.set -> void
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.ReactiveRaxView() -> void
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.ViewModel.get -> TViewModel?
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.ViewModel.set -> void
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxViewLocator
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxViewLocator.Locate<TView, TViewModel>() -> TView!
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxViewLocator.Locate<TView, TViewModel>(string? contract) -> TView!
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxViewLocator.ReactiveRaxViewLocator(ReactiveUI.Binding.Reactive.IViewLocator! locator) -> void
+virtual RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.OnAttached() -> void
+virtual RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.OnDetached() -> void
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveServiceCollectionExtensions
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveServiceCollectionExtensions.AddRaxReactiveModelContext(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.CanExecute<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command, TInput input) -> bool
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.Execute<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command, TInput input, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<TResult>!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.ExecuteCompletion<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command, TInput input, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.ExecuteLast<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command, TInput input, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<TResult>!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.ExecuteStream<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command, TInput input, RunicArtifex.Application.Views.Generated.BridgeOperationStream! stream, System.Func<TResult, string!>! encode, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<RunicArtifex.Application.Views.Generated.BridgeOperationResult!>!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.IsExecuting<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command) -> bool
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.Observe<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command, System.Action! changed) -> System.IDisposable!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveCommandExecution.ObserveFailures<TInput, TResult>(ReactiveUI.IReactiveCommand<TInput, TResult>! command, Microsoft.Extensions.Logging.ILogger! logger, string! source) -> System.IDisposable!
+RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveInteractionDescriptor
+RunicArtifex.Application.Views.ReactiveUI.Reactive.IReactiveSchedulerProvider
+RunicArtifex.Application.Views.ReactiveUI.Reactive.IReactiveSchedulerProvider.For(RunicArtifex.Navigation.IRaxModelContext! context) -> System.Reactive.Concurrency.IScheduler!
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveBridgeExceptionExtensions
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveBridgeExceptionExtensions.ObserveBridgeExceptions(this ReactiveUI.IHandleObservableErrors! source, Microsoft.Extensions.Logging.ILogger! logger, string? sourceName = null) -> System.IDisposable!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveBridgeExceptionExtensions.ObserveBridgeExceptions(this ReactiveUI.IHandleObservableErrors! source, System.Action<System.Exception!>! onUnexpected) -> System.IDisposable!
+virtual RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.OnWebMounted() -> void
+virtual RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveRaxView<TViewModel>.OnWebUnmounted() -> void
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveSchedulerProvider
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveSchedulerProvider.For(RunicArtifex.Navigation.IRaxModelContext! context) -> System.Reactive.Concurrency.IScheduler!
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveSchedulers
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveSchedulers.For(RunicArtifex.Navigation.IRaxModelContext! context) -> System.Reactive.Concurrency.IScheduler!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveSchedulers.InstallMainThreadScheduler(Microsoft.Extensions.Logging.ILoggerFactory? loggerFactory = null) -> bool
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveUIBuilderExtensions
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveUIBuilderExtensions.WithRaxModelContext(this ReactiveUI.Reactive.Builder.IReactiveUIBuilder! builder) -> ReactiveUI.Reactive.Builder.IReactiveUIBuilder!
+RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveCommandExecutionExtensions
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveCommandExecutionExtensions.RunAsync<TInput, TResult>(this ReactiveUI.IReactiveCommand<TInput, TResult>! command, TInput input, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.ReactiveSchedulers.For(object! viewModel) -> System.Reactive.Concurrency.IScheduler!
+static RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated.ReactiveInteractionDescriptor.Create<TInput, TOutput>(string! name, string! contract, System.Func<object!, ReactiveUI.Binding.Reactive.IInteraction<TInput, TOutput>!>! getInteraction, System.Func<TInput, string!>! encodeInput, System.Func<System.Text.Json.JsonElement, TOutput>! decodeOutput, System.TimeSpan? timeout = null) -> RunicArtifex.Application.Views.Generated.BridgeInteractionDescriptor!

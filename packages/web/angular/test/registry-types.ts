@@ -20,7 +20,7 @@ export const slot = { counter: CounterPage, welcome: WelcomePage } satisfies Vie
 // @ts-expect-error A nullable reference still needs a component for every kind.
 export const slotMissing = { counter: CounterPage } satisfies ViewRegistry<Page | null>;
 
-// Shared clients ([RunicSharedClient]): generated references name the shared reference they extend under
+// Shared clients ([RaxSharedClient]): generated references name the shared reference they extend under
 // sharedPageReferences, so one component registers for each of its kinds without a cast.
 type ResultClient = { readonly title: string };
 type ResultPage = { readonly kind: "orders" | "invoices"; connect(): Promise<ResultClient> };

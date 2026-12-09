@@ -1,10 +1,10 @@
 using CounterTool;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Desktop;
-using Runic.Platform;
-using Runic.Translations;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Desktop;
+using RunicArtifex.Platform;
+using RunicArtifex.Translations;
 
 await using var provider = new ServiceCollection().AddCounter().BuildServiceProvider(new ServiceProviderOptions
 {
@@ -24,8 +24,8 @@ if (args is ["hosted"])
     {
         // OpenWindowAsync returns without waiting for the host's window to connect the page, so the tests can run the
         // counter without a browser (Tests/HostedCounterTests.cs).
-        return RunicDesktopHost.Run(provider, new DesktopHostOptions { WaitForConnection = false },
-            new RunicDesktopHostOptions { Guest = RunicGuestOptions.FromStandardInput() with { ApplicationName = "Counter" } },
+        return RaxDesktopHost.Run(provider, new DesktopHostOptions { WaitForConnection = false },
+            new RaxDesktopHostOptions { Guest = RaxGuestOptions.FromStandardInput() with { ApplicationName = "Counter" } },
             async host =>
             {
                 // No SetLocaleAsync: the application's language follows the host's (host.Guest.Locale).
@@ -33,7 +33,7 @@ if (args is ["hosted"])
                 return await RunWindowAsync(host);
             });
     }
-    catch (RunicHostedApplicationException error)
+    catch (RaxHostedApplicationException error)
     {
         // Started with `hosted` but not by a Runic host, such as from a terminal.
         Console.Error.WriteLine($"The counter runs hosted only when a Runic application starts it ({error.Code}): {error.Message}");
@@ -41,19 +41,19 @@ if (args is ["hosted"])
     }
 }
 
-return RunicDesktopHost.Run(provider, async host =>
+return RaxDesktopHost.Run(provider, async host =>
 {
     // On its own, the counter picks its language from the operating system's.
-    await provider.GetRequiredService<IRunicApplicationLocale>().SetLocaleAsync(
+    await provider.GetRequiredService<IRaxApplicationLocale>().SetLocaleAsync(
         LocaleNegotiation.Negotiate(DesktopLanguages.Preferred, translations.SupportedLocales, CounterTextCatalog.DefaultLocale));
     provider.ShowMenuBar(host.Desktop);
     return await RunWindowAsync(host);
 });
 
-static async Task<int> RunWindowAsync(RunicDesktopHost host)
+static async Task<int> RunWindowAsync(RaxDesktopHost host)
 {
     // Hosted, a host that goes away while the Window opens or is open ends the body; Run then returns 0.
-    await using var window = await host.OpenWindowAsync<CounterWindow>(new RunicWindowOptions { Width = 480, Height = 320 });
+    await using var window = await host.OpenWindowAsync<CounterWindow>(new RaxWindowOptions { Width = 480, Height = 320 });
     await window.WaitForCloseAsync();
     return 0;
 }

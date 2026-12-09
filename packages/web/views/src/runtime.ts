@@ -1,6 +1,6 @@
 // The Views runtime of one Runic instance (specs/application, "Shared globals" and "Runic instances"): one per instance
-// and Bridge — on the page, per `__runicBridge` — shared by every generated module and every copy of this package
-// through the instance's `runic.views.generated-client-runtime` slot. It owns
+// and Bridge — on the page, per `__raxBridge` — shared by every generated module and every copy of this package
+// through the instance's `rax.views.generated-client-runtime` slot. It owns
 // the connection (`hello` per connection, its features, and the requests sent with it), the only `onMessage`
 // listener, which dispatches pushes by kind and route, the page's edit numbers and the reconnect of open routes.
 import { clock, randomId } from "./clock.js";
@@ -10,9 +10,9 @@ import {
   clientErrorsFeature, fieldFlushFeature, fieldPathsFeature, invalidResponse, openEndedInteractionsFeature, presentationEpochFeature, presentedFeature, queryCollectionsFeature, readPush,
   viewContractFeature, viewRequestsFeature, requestSessionFeature, readReply, replyError, type Message, type Push, type PushReading, type Reply,
 } from "./protocol.js";
-import { protocolMismatchError, reportBridgeError, reportProtocolMismatch, type RunicBridgeClient } from "./transport.js";
+import { protocolMismatchError, reportBridgeError, reportProtocolMismatch, type RaxBridgeClient } from "./transport.js";
 import { onInstanceDisposed, type Slots } from "./scope.js";
-import { bridgeProtocol, clientName, runicProducerNames, viewsVersion } from "./version.js";
+import { bridgeProtocol, clientName, raxProducerNames, viewsVersion } from "./version.js";
 import { textSpliceFeature } from "./text.js";
 import { translationTextFeature, validationPendingFeature } from "./validation.js";
 import { reportWindowLocale } from "./translated-text.js";
@@ -82,10 +82,10 @@ export const clientFeatures: readonly string[] = [
   openEndedInteractionsFeature, hostedRegionLoadingFeature,
   // Development tools (calls.ts): only the development build lists them, and a request carries their members only while
   // a reader of the Bridge-call channel follows its call. The production build's hello is the same as without them.
-  ...__RUNIC_DEVELOPMENT__ ? [traceContextFeature, handlerTimingFeature] : [],
+  ...__RAX_DEVELOPMENT__ ? [traceContextFeature, handlerTimingFeature] : [],
   // view-contract/1 (connection.ts): the development build checks that an opened route's Bridge comes from the build
   // of the page's generated client.
-  ...__RUNIC_DEVELOPMENT__ ? [viewContractFeature] : [],
+  ...__RAX_DEVELOPMENT__ ? [viewContractFeature] : [],
 ];
 
 /** A push handler, registered per push kind and route. */
@@ -104,7 +104,7 @@ export type InvalidPushHandler = (reading: Extract<PushReading, { result: "inval
 export interface SharedRuntime {
   /** The protocol this runtime speaks; a runtime of another protocol at the shared key is replaced. */
   readonly protocol: 4;
-  readonly bridge: RunicBridgeClient;
+  readonly bridge: RaxBridgeClient;
   /**
    * The slots of the instance the runtime belongs to (`globalThis` for the page instance). A runtime of an earlier
    * release does not have it; it is always the page's.
@@ -163,7 +163,7 @@ export interface SharedRuntime {
   dispose(): void;
 }
 
-const sharedRuntimeKey = Symbol.for("runic.views.generated-client-runtime");
+const sharedRuntimeKey = Symbol.for("rax.views.generated-client-runtime");
 
 /** The runtime of the instance with `slots`, without creating one. */
 export function currentRuntime(slots: Slots): SharedRuntime | undefined {
@@ -176,7 +176,7 @@ export function runtimeSlots(runtime: SharedRuntime): Slots {
 }
 
 /** Returns the runtime of the instance with `slots` for a Bridge, replacing one of another Bridge or protocol. */
-export function sharedRuntimeFor(slots: Slots, bridge: RunicBridgeClient): SharedRuntime {
+export function sharedRuntimeFor(slots: Slots, bridge: RaxBridgeClient): SharedRuntime {
   const existing = slots[sharedRuntimeKey] as Partial<SharedRuntime> | undefined;
   if (existing?.protocol === bridgeProtocol && existing.bridge === bridge) return existing as SharedRuntime;
   if (existing?.protocol === bridgeProtocol) existing.dispose?.();
@@ -185,7 +185,7 @@ export function sharedRuntimeFor(slots: Slots, bridge: RunicBridgeClient): Share
   return runtime;
 }
 
-function createRuntime(slots: Slots, bridge: RunicBridgeClient): SharedRuntime {
+function createRuntime(slots: Slots, bridge: RaxBridgeClient): SharedRuntime {
   const pushHandlers = new Map<string, Set<PushHandler>>();
   const windowHandlers = new Map<string, Set<PushHandler>>();
   const invalidHandlers = new Map<string, Set<InvalidPushHandler>>();
@@ -326,7 +326,7 @@ function createRuntime(slots: Slots, bridge: RunicBridgeClient): SharedRuntime {
       // names is compared, by its version (specs/application, "Handshake").
       const release = reply["release"] as string | undefined;
       const skewed = release !== undefined ? release !== viewsVersion
-        : runicProducerNames.includes(implementation.name) && implementation.version !== viewsVersion;
+        : raxProducerNames.includes(implementation.name) && implementation.version !== viewsVersion;
       if (skewed && !versionReported) {
         versionReported = true;
         const producer = `${implementation.name} ${implementation.version}`;

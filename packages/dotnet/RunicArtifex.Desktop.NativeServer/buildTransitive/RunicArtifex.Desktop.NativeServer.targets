@@ -1,0 +1,80 @@
+<Project>
+  <!-- RunicArtifex.Desktop's targets choose the server (RaxDesktopServer, Native by default with this package) and write the
+       RunicArtifex.Desktop.NativeServer runtime switch.
+
+       Where the library comes from:
+       - JIT: the package's runtimes/<rid>/native/ shared library, for every supported runtime identifier.
+       - NativeAOT: RaxDesktopNativeServerLinkage (README.md, "NativeAOT and an application's own Rust library"):
+         - Static (the default): the static library of RunicArtifex.Desktop.NativeServer.Static.<rid>, which NuGet restores
+           for a runtime-specific restore through this package's runtime.json, linked into the executable.
+         - Shared: the shared library beside the executable, which loads it at the first window, as under the JIT.
+         - Application: the application links the runic-artifex-server crate into a static library of its own, so the
+           program has one copy of Rust's standard library; the executable binds the crate's C functions from it.
+       - RaxDesktopNativeServerLibraryDirectory replaces the package's libraries with a directory's
+         librax_server.so/.dylib/.a or rax_server.dll/.lib, such as the source-built library of
+         buildRunicArtifexApplication (nix/README.md). -->
+  <PropertyGroup>
+    <RaxDesktopNativeServerLinkage Condition="'$(RaxDesktopNativeServerLinkage)' == ''">Static</RaxDesktopNativeServerLinkage>
+    <_RaxDesktopNativeServerOverride Condition="'$(RaxDesktopNativeServerLibraryDirectory)' != ''">$([MSBuild]::EnsureTrailingSlash('$(RaxDesktopNativeServerLibraryDirectory)'))</_RaxDesktopNativeServerOverride>
+    <_RaxDesktopNativeServerRid>$(RuntimeIdentifier)</_RaxDesktopNativeServerRid>
+    <_RaxDesktopNativeServerRid Condition="'$(_RaxDesktopNativeServerRid)' == ''">$(NETCoreSdkRuntimeIdentifier)</_RaxDesktopNativeServerRid>
+    <_RaxDesktopNativeServerSharedName Condition="$(_RaxDesktopNativeServerRid.StartsWith('win-'))">rax_server.dll</_RaxDesktopNativeServerSharedName>
+    <_RaxDesktopNativeServerSharedName Condition="$(_RaxDesktopNativeServerRid.StartsWith('osx-'))">librax_server.dylib</_RaxDesktopNativeServerSharedName>
+    <_RaxDesktopNativeServerSharedName Condition="'$(_RaxDesktopNativeServerSharedName)' == ''">librax_server.so</_RaxDesktopNativeServerSharedName>
+    <_RaxDesktopNativeServerStaticName Condition="$(_RaxDesktopNativeServerRid.StartsWith('win-'))">rax_server.lib</_RaxDesktopNativeServerStaticName>
+    <_RaxDesktopNativeServerStaticName Condition="'$(_RaxDesktopNativeServerStaticName)' == ''">librax_server.a</_RaxDesktopNativeServerStaticName>
+  </PropertyGroup>
+  <!-- Like the package's shared library, in every build and publish output; a NativeAOT publish that links the server
+       removes it (_RaxDesktopRemoveLinkedNativeServer). -->
+  <ItemGroup Condition="'$(_RaxDesktopNativeServer)' == 'true' and '$(_RaxDesktopNativeServerOverride)' != ''">
+    <None Include="$(_RaxDesktopNativeServerOverride)$(_RaxDesktopNativeServerSharedName)" Link="$(_RaxDesktopNativeServerSharedName)"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Visible="false" />
+  </ItemGroup>
+  <Target Name="_RaxDesktopValidateNativeServer" BeforeTargets="PrepareForBuild">
+    <Error Code="RAXDESK006" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk006"
+           Condition="'$(_RaxDesktopNativeServer)' == 'true' and '$(RaxDesktopNativeServerLinkage)' != 'Static' and '$(RaxDesktopNativeServerLinkage)' != 'Shared' and '$(RaxDesktopNativeServerLinkage)' != 'Application'"
+           Text="RaxDesktopNativeServerLinkage is '$(RaxDesktopNativeServerLinkage)'; it must be Static, Shared or Application." />
+    <Error Code="RAXDESK005" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk005"
+           Condition="'$(_RaxDesktopNativeServer)' == 'true' and '$(_RaxDesktopNativeServerOverride)' != '' and !Exists('$(_RaxDesktopNativeServerOverride)$(_RaxDesktopNativeServerSharedName)') and !Exists('$(_RaxDesktopNativeServerOverride)$(_RaxDesktopNativeServerStaticName)')"
+           Text="RaxDesktopNativeServerLibraryDirectory is '$(RaxDesktopNativeServerLibraryDirectory)', which has neither $(_RaxDesktopNativeServerSharedName) nor $(_RaxDesktopNativeServerStaticName)." />
+  </Target>
+  <!-- The static libraries are for the NativeAOT linker only: they never reach the output, and a replaced library
+       leaves the package's out. -->
+  <Target Name="_RaxDesktopResolveNativeServer" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <_RaxDesktopNativeServerStaticAsset Include="@(NativeCopyLocalItems)"
+          Condition="$([System.String]::Copy('%(NativeCopyLocalItems.NuGetPackageId)').StartsWith('RunicArtifex.Desktop.NativeServer.Static.')) and '%(NativeCopyLocalItems.Filename)%(NativeCopyLocalItems.Extension)' == '$(_RaxDesktopNativeServerStaticName)'" />
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)"
+          Condition="$([System.String]::Copy('%(NativeCopyLocalItems.NuGetPackageId)').StartsWith('RunicArtifex.Desktop.NativeServer.Static.'))" />
+      <NativeCopyLocalItems Remove="@(NativeCopyLocalItems)"
+          Condition="'$(_RaxDesktopNativeServer)' == 'true' and '$(_RaxDesktopNativeServerOverride)' != '' and '%(NativeCopyLocalItems.NuGetPackageId)' == 'RunicArtifex.Desktop.NativeServer'" />
+    </ItemGroup>
+  </Target>
+  <!-- NativeAOT links the server into the executable, one file with no librax_server next to it: the static library
+       (Static), or the application's own library with the runic-artifex-server crate in it (Application), whose C functions the
+       executable binds at link time all the same. Shared leaves the shared library beside the executable. -->
+  <Target Name="_RaxDesktopLinkNativeServer" AfterTargets="_RaxDesktopResolveNativeServer"
+          Condition="'$(_RaxDesktopNativeServer)' == 'true' and '$(PublishAot)' == 'true' and '$(RuntimeIdentifier)' != '' and '$(RaxDesktopNativeServerLinkage)' != 'Shared'">
+    <PropertyGroup>
+      <_RaxDesktopNativeServerLinked>true</_RaxDesktopNativeServerLinked>
+      <_RaxDesktopNativeServerStatic Condition="'$(RaxDesktopNativeServerLinkage)' == 'Static' and '$(_RaxDesktopNativeServerOverride)' != ''">$(_RaxDesktopNativeServerOverride)$(_RaxDesktopNativeServerStaticName)</_RaxDesktopNativeServerStatic>
+      <_RaxDesktopNativeServerStatic Condition="'$(RaxDesktopNativeServerLinkage)' == 'Static' and '$(_RaxDesktopNativeServerStatic)' == ''">@(_RaxDesktopNativeServerStaticAsset)</_RaxDesktopNativeServerStatic>
+    </PropertyGroup>
+    <Error Code="RAXDESK005" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk005"
+           Condition="'$(RaxDesktopNativeServerLinkage)' == 'Static' and ('$(_RaxDesktopNativeServerStatic)' == '' or !Exists('$(_RaxDesktopNativeServerStatic)'))"
+           Text="A NativeAOT publish for $(RuntimeIdentifier) links the native Desktop server statically, but no $(_RaxDesktopNativeServerStaticName) was restored (RunicArtifex.Desktop.NativeServer.Static.$(RuntimeIdentifier)). Restore for the runtime identifier (dotnet publish -r $(RuntimeIdentifier) restores it), or check that the runtime identifier is supported." />
+    <ItemGroup>
+      <DirectPInvoke Include="rax_server" />
+      <NativeLibrary Include="$(_RaxDesktopNativeServerStatic)" Condition="'$(_RaxDesktopNativeServerStatic)' != ''" />
+      <!-- Rust's standard library on Windows. -->
+      <NativeLibrary Include="ntdll.lib;ws2_32.lib;userenv.lib;bcrypt.lib" Condition="$(RuntimeIdentifier.StartsWith('win-'))" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_RaxDesktopRemoveLinkedNativeServer" AfterTargets="ComputeFilesToPublish"
+          Condition="'$(_RaxDesktopNativeServerLinked)' == 'true'">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+          Condition="'%(ResolvedFileToPublish.Filename)' == 'librax_server' or '%(ResolvedFileToPublish.Filename)' == 'rax_server'" />
+    </ItemGroup>
+  </Target>
+</Project>

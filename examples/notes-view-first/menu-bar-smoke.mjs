@@ -1,9 +1,9 @@
-// The in-page menu bar of a Notes frontend (RUNIC_WEB_ROOT: React, Vue, Svelte or Angular) in Chromium, driven
+// The in-page menu bar of a Notes frontend (RAX_WEB_ROOT: React, Vue, Svelte or Angular) in Chromium, driven
 // with real keys and clicks. Checks the menubar library's integration: click and invoke, Alt and F10 focus, arrows,
 // Alt plus an access key, Escape, checked, radio and disabled items, a page-matched shortcut, and an axe-core scan of
 // the open menubar.
 // By default the built page is served as it is, with `installMockMenuBar` as the host. With
-// RUNIC_MENU_BAR_HOST=cswebui the example's CS-WebUI host serves it instead (the Release build of NotesViewFirst,
+// RAX_MENU_BAR_HOST=cswebui the example's CS-WebUI host serves it instead (the Release build of NotesViewFirst,
 // --serve-only --trace-menu): the bar is the one NotesMenu.cs declares, the ViewModel's commands run the items and
 // report them on standard output, and the ViewModel replaces the bar when the pane changes.
 import { spawn } from "node:child_process";
@@ -15,13 +15,13 @@ import { build } from "esbuild";
 import { chromium } from "playwright-core";
 import { pause, scaled, tail, waitFor } from "../shared/smoke.mjs";
 
-const root = process.env.RUNIC_WEB_ROOT;
-if (!root) throw new Error("Set RUNIC_WEB_ROOT to a built Notes frontend.");
-const realHost = process.env.RUNIC_MENU_BAR_HOST === "cswebui";
-if (!realHost && process.env.RUNIC_MENU_BAR_HOST) throw new Error(`RUNIC_MENU_BAR_HOST is "cswebui" or unset, not "${process.env.RUNIC_MENU_BAR_HOST}".`);
+const root = process.env.RAX_WEB_ROOT;
+if (!root) throw new Error("Set RAX_WEB_ROOT to a built Notes frontend.");
+const realHost = process.env.RAX_MENU_BAR_HOST === "cswebui";
+if (!realHost && process.env.RAX_MENU_BAR_HOST) throw new Error(`RAX_MENU_BAR_HOST is "cswebui" or unset, not "${process.env.RAX_MENU_BAR_HOST}".`);
 // A secure origin, as the host's own, for the page's crypto.randomUUID; nothing listens there.
 const origin = "http://localhost:4173";
-// The production build of @runic-artifex/views' mock. Not src/: the source references __RUNIC_DEVELOPMENT__, which only
+// The production build of @runic-artifex/views' mock. Not src/: the source references __RAX_DEVELOPMENT__, which only
 // the package's build (scripts/build.mjs) defines.
 const mock = fileURLToPath(new URL("../../packages/web/views/dist/mock.js", import.meta.url));
 // axe-core is a development dependency of the plain frontend, installed by its test step.
@@ -96,7 +96,7 @@ try {
   if (!realHost) await page.route(`${origin}/**`, async route => {
     const path = decodeURIComponent(new URL(route.request().url()).pathname);
     // The CS-WebUI scripts would install their own Bridge over the mock.
-    if (/^\/(?:webui|runic-views|runic-dev-reload)\.js$/.test(path)) return route.fulfill({ contentType: "text/javascript", body: "" });
+    if (/^\/(?:webui|rax-views|rax-dev-reload)\.js$/.test(path)) return route.fulfill({ contentType: "text/javascript", body: "" });
     const file = normalize(join(root, path === "/" ? "index.html" : path));
     if (!file.startsWith(normalize(root) + sep)) return route.fulfill({ status: 404, body: "" });
     try { return route.fulfill({ contentType: types[extname(file)] ?? "application/octet-stream", body: await readFile(file) }); }

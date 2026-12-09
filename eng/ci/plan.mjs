@@ -8,21 +8,21 @@ import { platforms, nativeLegs, wpfLegs, packagingLegs, screenReaderLegs, screen
   globalPaths, matchesPath } from "./platforms.mjs";
 
 export const managedGroups = ["platform", "assets", "navigation", "application"];
-// Suites that another job runs instead of the managed job. Runic.Desktop.Tests drives browsers and
+// Suites that another job runs instead of the managed job. RunicArtifex.Desktop.Tests drives browsers and
 // native windows, so the native job runs it on every OS; the views job runs the Views examples' tests
 // with the examples' other checks.
 export const jobSuites = {
-  native: ["tests/dotnet/Runic.Desktop.Tests/Runic.Desktop.Tests.csproj"],
+  native: ["tests/dotnet/RunicArtifex.Desktop.Tests/RunicArtifex.Desktop.Tests.csproj"],
   views: ["examples/notes-view-first/Tests/NotesViewFirst.Tests.csproj", "examples/multi-window/Tests/MultiWindow.Tests.csproj",
     "examples/document-tabs/Tests/DocumentTabs.Tests.csproj", "examples/hosted-windows/Counter/Tests/CounterTool.Tests.csproj",
     "examples/hosted-region/Check/Tests/CheckTool.Tests.csproj"],
 };
 // The frameworks of a suite that also runs against the libraries' net11.0 builds (#1460;
-// RunicNet11TestTargetFrameworks in eng/build/target-frameworks.props). Such a suite runs once per framework, each
+// RaxNet11TestTargetFrameworks in eng/build/target-frameworks.props). Such a suite runs once per framework, each
 // with --framework; every other suite targets one framework and runs without it.
 export const net11TestFrameworks = ["net10.0", "net11.0"];
 export function managedTests(base = root, platform = process.platform) {
-  return [...readFileSync(resolve(base, "RunicSdk.Core.slnx"), "utf8").matchAll(/<Project Path="([^"]+)"/g)]
+  return [...readFileSync(resolve(base, "RunicArtifexSdk.Core.slnx"), "utf8").matchAll(/<Project Path="([^"]+)"/g)]
     .map(([, path]) => path)
     .map(path => ({ path, project: /Tests\.csproj$/.test(path) ? readFileSync(resolve(base, path), "utf8") : "" }))
     .filter(({ path, project }) => {
@@ -30,11 +30,11 @@ export function managedTests(base = root, platform = process.platform) {
       return /<OutputType>Exe<\/OutputType>/.test(project)
         && (platform === "win32" || !/<TargetFramework>[^<]*-windows<\/TargetFramework>/.test(project));
     })
-    .map(({ path, project }) => ({ path, group: path.includes("Runic.Navigation.") || path.startsWith("examples/wpf-navigation/") ? "navigation"
-      : path.includes("Runic.Application.") || path.startsWith("examples/wpf-hybrid-editor/") ? "application"
-      : path.includes("Runic.Assets") ? "assets"
+    .map(({ path, project }) => ({ path, group: path.includes("RunicArtifex.Navigation.") || path.startsWith("examples/wpf-navigation/") ? "navigation"
+      : path.includes("RunicArtifex.Application.") || path.startsWith("examples/wpf-hybrid-editor/") ? "application"
+      : path.includes("RunicArtifex.Assets") ? "assets"
       : "platform",
-      frameworks: /<TargetFrameworks>\$\(RunicNet11TestTargetFrameworks\)<\/TargetFrameworks>/.test(project) ? net11TestFrameworks : [] }));
+      frameworks: /<TargetFrameworks>\$\(RaxNet11TestTargetFrameworks\)<\/TargetFrameworks>/.test(project) ? net11TestFrameworks : [] }));
 }
 
 // TUnit suites run on Microsoft.Testing.Platform (CONTRIBUTING.md). They reference TUnit.Engine, or
@@ -82,7 +82,7 @@ export function applicationFixtureCommands(configuration, base = root, platform 
 
 export function webTests() {
   return workspace.npm.filter(item => JSON.parse(readFileSync(resolve(root, item.path, "package.json"), "utf8")).scripts?.test)
-    .map(item => ({ package: item.path.split("/").at(-1), node: item.name === "@runic-artifex/vite-plugin-runic" }));
+    .map(item => ({ package: item.path.split("/").at(-1), node: item.name === "@runic-artifex/vite-plugin-rax" }));
 }
 
 // The npm packages that run in Node declare `engines.node` (the browser-only packages declare none).
@@ -111,7 +111,7 @@ export const ciComponent = "ci";
 // Components that no NuGet or npm package is built from, so their changes alone run no package consumers or templates
 // (D080, R7 G1). They have no dependents and no platform rules, so they plan Linux only, and until their own jobs land
 // no skippable job:
-// - rust: the Rust workspace's shared files and crates (native/crates); runic-server stays desktop's, and the workspace
+// - rust: the Rust workspace's shared files and crates (native/crates); runic-artifex-server stays desktop's, and the workspace
 //   files that change its bytes (Cargo.toml, the toolchain, the format rules) belong to both. Its ci.yml job comes with
 //   the first crate's CI slice.
 // - cpp: the C++ layer (native/cpp); its jobs come with its CI slice (CX).
@@ -219,7 +219,7 @@ function unscopedAffected(files, defined = null) {
 export const workflowPath = ".github/workflows/ci.yml";
 export const packScripts = ["eng/release", "eng/verify-packages.mjs", "eng/version.mjs"];
 // The artifact of packed packages that the build job uploads; the jobs that download it test the packages.
-export const packageArtifact = "runic-sdk-${{ github.run_id }}";
+export const packageArtifact = "rax-sdk-${{ github.run_id }}";
 // The relative modules a JavaScript file imports (static and dynamic imports and re-exports), as repository paths.
 const importSpecifier = /(?:\bfrom\s*|\bimport\s*\(\s*|^\s*import\s*)(["'])(\.{1,2}\/[^"'\n]+)\1/gm;
 export const scriptFile = file => /\.[cm]?[jt]s$/.test(file);
@@ -556,7 +556,7 @@ export function planFor({ full, components, screenReaders: readers = true, webKi
     ? list.filter(leg => !leg.platform || jobs[job].platforms.includes(leg.platform) || componentLegs.includes(leg)) : componentLegs;
   // Package consumers and templates cover every shipped component (every component but unpackagedComponents).
   const packages = full || components.some(name => !unpackagedComponents.includes(name));
-  // Desktop contracts, native windows, platform services, NativeAOT Views apps and Windows administration; and Runic.Spelling's
+  // Desktop contracts, native windows, platform services, NativeAOT Views apps and Windows administration; and RunicArtifex.Spelling's
   // private word list when its Windows x64 rule planned that leg (DEV-SEC-88), whose step checks the Windows access list.
   const nativeChecks = full || has("desktop", "platform", "application", "examples", "administration-windows")
     || (has("spelling") && planned.includes("win-x64"));
@@ -582,7 +582,7 @@ export function planFor({ full, components, screenReaders: readers = true, webKi
     "native-musl": nativeChecks || forced("native-musl"),
     packaging: packaging.length > 0,
     "screen-readers": screenReaders.length > 0,
-    // js-debug attaches through dotnet runic dev's CDP adapter to the template's Window on GTK 3 and GTK 4 (Linux).
+    // js-debug attaches through dotnet rax dev's CDP adapter to the template's Window on GTK 3 and GTK 4 (Linux).
     "webkit-cdp": full || webKitCdp || forced("webkit-cdp"),
   };
   // The Windows and macOS legs that run: those the files plan, and those of the planned jobs.
@@ -647,7 +647,7 @@ export const reusedPlan = url => ({
 export const versionToken = /\d+\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?/g;
 export const versionFiles = [/^eng\/workspace\.json$/, /^eng\/Versions\.props$/, /^packages\/web\/[^/]+\/package\.json$/, /^bun\.lock$/,
   /(?:^|\/)packages(?:\.[^/]+)?\.lock\.json$/, /^packages\/web\/views\/src\/version\.ts$/, /^native\/Cargo\.(?:toml|lock)$/,
-  /^tools\/dotnet-runic\/metadata\/runic\.compatibility-set\.json$/, /^(?!.*(?:^|\/)AnalyzerReleases\.[^/]*\.md$).*\.md$/];
+  /^tools\/RunicArtifex.Tool\/metadata\/rax\.compatibility-set\.json$/, /^(?!.*(?:^|\/)AnalyzerReleases\.[^/]*\.md$).*\.md$/];
 const releaseNotes = /^eng\/release\/notes\/[^/]+\.md$/;
 const publicApi = /(?:^|\/)PublicAPI\.(Shipped|Unshipped)\.txt$/;
 const baselineProperty = /<(Runic\w*PackageValidationBaselineVersion)>([^<]*)<\/\1>/g;

@@ -1,4 +1,4 @@
-// Shared by the test and smoke projects that set RunicTestTimeouts=true (eng/build/test-timeouts.targets).
+// Shared by the test and smoke projects that set RaxTestTimeouts=true (eng/build/test-timeouts.targets).
 #nullable enable
 using System;
 using System.Collections.Generic;
@@ -23,7 +23,7 @@ using System.Threading.Tasks;
 /// <para>
 /// <see cref="StopTreeAsync"/> therefore ends the tree and waits for the root and, on Linux, for every descendant seen
 /// before the kill. <see cref="DeleteDirectory"/> deletes on Windows with a bounded retry on <see cref="IOException"/> and
-/// <see cref="UnauthorizedAccessException"/>; the limit is scaled by <c>RUNIC_TEST_TIMEOUT_SCALE</c>, and a delete that
+/// <see cref="UnauthorizedAccessException"/>; the limit is scaled by <c>RAX_TEST_TIMEOUT_SCALE</c>, and a delete that
 /// still fails names the files left. Elsewhere a failure is not retried: POSIX deletes open files, and a failure there
 /// is a real one.
 /// </para>

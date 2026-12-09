@@ -8,18 +8,18 @@ dashboard's document, take the dashboard's theme and layout, and Tab moves
 through them as through the page. Component mode is for applications of the same
 vendor: the widget's code runs in the dashboard's page, and the page holds the
 widget's token. Hosted applications are experimental: both projects suppress
-[`RUNICDESK103`](../../docs/experimental.md#RUNICDESK103).
+[`RAXDESK103`](../../docs/experimental.md#RAXDESK103).
 
 | File | What it does |
 | --- | --- |
-| [`Widget/Program.cs`](Widget/Program.cs) | The guest: `WidgetTool hosted <service>`. `RunicGuestOptions.AllowComponentEmbedding` allows component mode for the dashboard only; any other host gets a frame. |
-| [`Widget/Frontend/vite.config.ts`](Widget/Frontend/vite.config.ts) | `vite build` with the `component` target of `@runic-artifex/vite-plugin-runic`: the widget's page, and its component in `dist/_runic_component/`. |
+| [`Widget/Program.cs`](Widget/Program.cs) | The guest: `WidgetTool hosted <service>`. `RaxGuestOptions.AllowComponentEmbedding` allows component mode for the dashboard only; any other host gets a frame. |
+| [`Widget/Frontend/vite.config.ts`](Widget/Frontend/vite.config.ts) | `vite build` with the `component` target of `@runic-artifex/vite-plugin-rax`: the widget's page, and its component in `dist/_rax_component/`. |
 | [`Widget/Frontend/src/component.ts`](Widget/Frontend/src/component.ts) | The component's mount function: it renders the widget into the element's shadow root, in the element's own Runic instance. |
 | [`Widget/Frontend/src/widget.ts`](Widget/Frontend/src/widget.ts) | The widget's view, shared by its own page and its component. |
 | [`Widget/Angular/`](Widget/Angular/vite.config.ts) | The same widget in Angular, built by Vite with the Analog plugin ([an Angular widget](#an-angular-widget)). |
 | [`Dashboard/WidgetPolicy.cs`](Dashboard/WidgetPolicy.cs) | The dashboard's policy: `EmbedComponent(region)` when `CanEmbedComponent`, otherwise `Embed(region)`. |
 | [`Dashboard/Program.cs`](Dashboard/Program.cs) | The host and its page's Content-Security-Policy, which admits the widgets' origin. |
-| [`Dashboard/Frontend/index.html`](Dashboard/Frontend/index.html) | Two `<runic-hosted-region>` elements, with content for each state. |
+| [`Dashboard/Frontend/index.html`](Dashboard/Frontend/index.html) | Two `<rax-hosted-region>` elements, with content for each state. |
 
 Run the dashboard. It builds the widget first:
 
@@ -43,15 +43,15 @@ dotnet run --project examples/hosted-components/Widget -c Release -- Indexer
   for a host it allows: its `AllowComponentEmbedding` filter compares the host's
   name, which is what the host says about itself, so it is a product filter, not
   a security boundary. The dashboard's policy then decides
-  `RunicHostedWindowDecision.EmbedComponent`, which
-  `RunicHostedWindowRequest.CanEmbedComponent` allows; for any other guest it
+  `RaxHostedWindowDecision.EmbedComponent`, which
+  `RaxHostedWindowRequest.CanEmbedComponent` allows; for any other guest it
   falls back to a frame (`Embed`).
 - **The component build.** `vite build` builds the widget's page and then,
   with `runic({ component: { entry, name } })` (the experimental entry
-  `@runic-artifex/vite-plugin-runic/experimental`), an ES module that defines the
+  `@runic-artifex/vite-plugin-rax/experimental`), an ES module that defines the
   widget's custom element, with the bundle's CSS as constructable stylesheets,
-  its own copy of `@runic-artifex/views`, and `runic-component.json`. The .NET
-  build copies both to `www/`; the widget serves `_runic_component/` only to the
+  its own copy of `@runic-artifex/views`, and `rax-component.json`. The .NET
+  build copies both to `www/`; the widget serves `_rax_component/` only to the
   origin of the page it is attached to, with CORS, and only while attached. A
   guest without this build refuses a component attach (`embedding-unsupported`),
   and the region shows its fallback.
@@ -77,7 +77,7 @@ dotnet run --project examples/hosted-components/Widget -c Release -- Indexer
   the policy admits no inline styles. Without the widgets' origin, the module
   does not load and the region shows its `unsupported` content.
 - **In a component** the widget has the dashboard page's permissions, focus,
-  drops and keys; `RunicHostedRegionOptions.Permissions` and
+  drops and keys; `RaxHostedRegionOptions.Permissions` and
   `sizing="content-height"` do not apply, and the guest sends no title.
 
 ## An Angular widget
@@ -91,7 +91,7 @@ Angular components:
 dotnet run --project examples/hosted-components/Dashboard -c Release -p:WidgetFrontend=Angular
 ```
 
-`-p:WidgetFrontend=Angular` sets `RunicApplicationFrontendDirectory` to
+`-p:WidgetFrontend=Angular` sets `RaxApplicationFrontendDirectory` to
 `Angular` in [`WidgetTool.csproj`](Widget/WidgetTool.csproj); the generated client
 stays in `Frontend/src/generated`, which both frontends import.
 
@@ -100,7 +100,7 @@ stays in `Frontend/src/generated`, which both frontends import.
   On the widget's own page ([`src/main.ts`](Widget/Angular/src/main.ts)) it
   also names the window.
 - [`src/component.ts`](Widget/Angular/src/component.ts) exports
-  `runicComponentMount(Widget)` from `@runic-artifex/angular/experimental`: each
+  `raxComponentMount(Widget)` from `@runic-artifex/angular/experimental`: each
   element gets an Angular application with the element's Runic instance, and
   Angular's component styles become stylesheets of the element's shadow root
   instead of `<style>` elements in the dashboard's `<head>`. The dashboard's
@@ -109,7 +109,7 @@ stays in `Frontend/src/generated`, which both frontends import.
   `runic({ component })`. Its `resolve.dedupe` is for this repository only, whose
   workspace packages bring Angular of their own; a copied project takes
   `@runic-artifex/angular`, `@runic-artifex/views` and
-  `@runic-artifex/vite-plugin-runic` from npm instead.
+  `@runic-artifex/vite-plugin-rax` from npm instead.
 - `vite build` checks no types: the `build` script also runs
   `ngc -p tsconfig.app.json --noEmit`.
 
@@ -144,9 +144,9 @@ history do not change, and a teardown that leaves no stylesheet, instance or
 global listener behind. CI runs it in the views job.
 
 The example builds the Runic packages from source, and the widget's frontend
-takes Vite and `@runic-artifex/vite-plugin-runic` from the repository's
+takes Vite and `@runic-artifex/vite-plugin-rax` from the repository's
 workspace. To copy it, replace the `ProjectReference` and `Import` lines with
 package references, as
 [First Window](../first-window/README.md#copy-it-into-your-own-project) shows,
-and add `vite` and `@runic-artifex/vite-plugin-runic` to the widget's
+and add `vite` and `@runic-artifex/vite-plugin-rax` to the widget's
 `Frontend/package.json`.

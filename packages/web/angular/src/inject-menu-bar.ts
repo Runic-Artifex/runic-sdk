@@ -59,7 +59,7 @@ export function injectMenuBar({ injector: provided, onRequest, ...options }: Inj
     }));
     return {
       state: state.asReadonly(),
-      invoke: () => Promise.reject(new BridgeError("unavailable", "The menu bar is not followed during server rendering.", { route: "runic.menu-bar" })),
+      invoke: () => Promise.reject(new BridgeError("unavailable", "The menu bar is not followed during server rendering.", { route: "rax.menu-bar" })),
       handleKeyDown: () => false,
     };
   }

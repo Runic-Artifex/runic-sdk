@@ -6,11 +6,11 @@ region with its own back stack.
 
 | File | What it does |
 | --- | --- |
-| [`ViewModels.cs`](ViewModels.cs) | `DocumentsViewModel` holds the tabs in a `[RunicRegionCollection]` `NavigationSelection`; `NewDocument` opens `documents/{id}` in a new tab and selects it. `ShowDetails` pushes `DocumentInfoViewModel` (`documents/{id}/info`) into the same tab, and its `Back` returns to the document. `SaveNavigation`, `RestoreNavigationAsync` and `OpenLinkAsync` save the tabs, reopen them and open deep links. `AddDocumentTabs` registers the navigator, the route map and the ViewModels. |
+| [`ViewModels.cs`](ViewModels.cs) | `DocumentsViewModel` holds the tabs in a `[RaxRegionCollection]` `NavigationSelection`; `NewDocument` opens `documents/{id}` in a new tab and selects it. `ShowDetails` pushes `DocumentInfoViewModel` (`documents/{id}/info`) into the same tab, and its `Back` returns to the document. `SaveNavigation`, `RestoreNavigationAsync` and `OpenLinkAsync` save the tabs, reopen them and open deep links. `AddDocumentTabs` registers the navigator, the route map and the ViewModels. |
 | [`Views.cs`](Views.cs) | The Window and the Views of the two pages a tab presents. |
 | [`Program.cs`](Program.cs) | Claims the running instance, opens the Window on CS-WebUI, reopens the saved tabs, and routes `document-tabs://` links from this launch and later ones to the Window. |
 | [`Frontend/src/app.tsx`](Frontend/src/app.tsx) | A tab bar from `regionEntries(state.documents)`, with `selectDocuments(key)` and `closeDocuments(key)`, and a panel per tab that renders its page with `ViewOutlet`. |
-| [`Tests/DocumentTabsTests.cs`](Tests/DocumentTabsTests.cs) | Opens, switches, pushes and closes tabs through the generated Bridges with `RunicWindowTestHost`, reopens them in a new window scope as after a restart, and opens links as a second launch and a notification deliver them. |
+| [`Tests/DocumentTabsTests.cs`](Tests/DocumentTabsTests.cs) | Opens, switches, pushes and closes tabs through the generated Bridges with `RaxWindowTestHost`, reopens them in a new window scope as after a restart, and opens links as a second launch and a notification deliver them. |
 
 The generated client lists the tabs as `state.documents`: each region's `key`
 and current page, and the `selected` index. The page selects and closes a tab
@@ -34,10 +34,10 @@ label connects to its page with `useView` to show the title.
 
 ## Reopening tabs and deep links
 
-The pages have routes, registered with `AddRunicNavigationRoutes`:
+The pages have routes, registered with `AddRaxNavigationRoutes`:
 `documents/{id:int}` for a document and `documents/{id:int}/info` for its
 details. See
-[Routes, saved paths and deep links](../../packages/dotnet/Runic.Navigation/README.md#routes-saved-paths-and-deep-links).
+[Routes, saved paths and deep links](../../packages/dotnet/RunicArtifex.Navigation/README.md#routes-saved-paths-and-deep-links).
 
 - **Restart.** After each change of the tabs or of a tab's page,
   `DocumentsViewModel` saves `navigator.GetPath()` as JSON in the user's local
@@ -73,7 +73,7 @@ dotnet run --project examples/document-tabs/Tests
 
 The example builds the Runic packages from source, and the frontend bundles
 `@runic-artifex/react` from its workspace source. To copy it out, replace the
-`ProjectReference` and `Import` lines with a `Runic.Application.Views.CsWebUi`
-package reference, add a `Runic.Platform.Runtime` package reference, install `@runic-artifex/views`, `@runic-artifex/react`,
+`ProjectReference` and `Import` lines with a `RunicArtifex.Application.Views.CsWebUi`
+package reference, add a `RunicArtifex.Platform.Runtime` package reference, install `@runic-artifex/views`, `@runic-artifex/react`,
 `react` and `react-dom`, and remove the `paths` in `tsconfig.json` and the
 plug-in in `build.mjs`.

@@ -1,11 +1,11 @@
 # The Runic SDK's Nix library, exported by the flake as `lib`. Each function takes the consumer's nixpkgs first:
 #
-#   runic-sdk.lib.buildRunicApplication pkgs { pname = "my-app"; ... }
-#   runic-sdk.lib.mkDevShell pkgs { hosts = [ "desktop" ]; }
+#   rax-sdk.lib.buildRunicArtifexApplication pkgs { pname = "my-app"; ... }
+#   rax-sdk.lib.mkDevShell pkgs { hosts = [ "desktop" ]; }
 #
-# The overlay (overlays.default) adds pkgs.buildRunicApplication for callPackage-style package files.
+# The overlay (overlays.default) adds pkgs.buildRunicArtifexApplication for callPackage-style package files.
 {
-  buildRunicApplication = pkgs: pkgs.callPackage ./build-runic-application.nix { };
+  buildRunicArtifexApplication = pkgs: pkgs.callPackage ./build-rax-application.nix { };
   nugetDepsFromLockFiles =
     pkgs: lockFiles:
     (pkgs.callPackage ./nuget-lock-deps.nix { inherit (pkgs.dotnetCorePackages) fetchNupkg; } { inherit lockFiles; })

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Built only by package-smoke.mjs, in a temporary copy that restores the
-       packed Runic.Navigation (RunicPackageVersion) from a local feed. It
+       packed RunicArtifex.Navigation (RaxPackageVersion) from a local feed. It
        references no other Runic package: no build targets, generator, Node or host. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -11,9 +11,9 @@
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Runic.Navigation" Version="$(RunicPackageVersion)" />
+    <PackageReference Include="RunicArtifex.Navigation" Version="$(RaxPackageVersion)" />
     <!-- The container that builds container-resolved targets (W240-004). package-smoke.mjs passes
          the version from the repository's Directory.Packages.props. -->
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RunicDependencyInjectionVersion)" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RaxDependencyInjectionVersion)" />
   </ItemGroup>
 </Project>

@@ -1,5 +1,5 @@
 // Types for tests/support/timeouts.mjs.
-export declare const variable: "RUNIC_TEST_TIMEOUT_SCALE";
+export declare const variable: "RAX_TEST_TIMEOUT_SCALE";
 export declare function readScale(value: string | undefined): number;
 export declare const timeoutScale: number;
 export declare function scaled(milliseconds: number): number;

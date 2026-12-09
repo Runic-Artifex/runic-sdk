@@ -14,4 +14,4 @@ export const clientName = "@runic-artifex/views";
  * (specs/application, "Rename window") a client treats both as Runic's producer. Without a `release` in the hello reply,
  * only such a producer's `implementation.version` is compared with {@link viewsVersion}.
  */
-export const runicProducerNames: readonly string[] = ["Runic.Application.Views", "RunicArtifex.Application.Views"];  // rax-rename: keep
+export const raxProducerNames: readonly string[] = ["Runic.Application.Views", "RunicArtifex.Application.Views"];  // rax-rename: keep

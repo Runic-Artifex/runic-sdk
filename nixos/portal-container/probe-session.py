@@ -7,7 +7,7 @@ import subprocess
 
 from gi.repository import Gio, GLib
 
-if Path("/etc/hostname").read_text().strip() not in {"runic-headless-gnome", "runic-headless-kde"}:
+if Path("/etc/hostname").read_text().strip() not in {"runic-artifex-headless-gnome", "runic-artifex-headless-kde"}:
     raise SystemExit("Run inside a disposable Runic desktop container")
 if os.environ.get("XDG_SESSION_TYPE") == "x11":
     if not Path("/tmp/.X11-unix/X0").is_socket():

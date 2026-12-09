@@ -7,15 +7,15 @@ import { deflateRawSync } from 'node:zlib';
 import { trainCommits, trainVersions, trainFeedSource, activeTrainFeed, trainFeedNpm, trainFeedNpmSpec, assertPropsExit, dropTrainCommits, exit, exitReport,
   feedRun, lockChanges, NIX_FIXTURE, PROPS } from './train-feed.mjs';
 
-test('the train versions are the central versions of Runic.CommandLine and Runic.Translations', () => {
+test('the train versions are the central versions of RunicArtifex.CommandLine and RunicArtifex.Translations', () => {
   const props = `<Project><ItemGroup>
-    <PackageVersion Include="Runic.Translations" Version="0.10.0" />
-    <PackageVersion Include="Runic.Translations.Hosting" Version="0.10.0" />
-    <PackageVersion Include="Runic.CommandLine" Version="0.12.0" />
-    <PackageVersion Include="Runic.CommandLine.Spectre" Version="0.12.0" />
+    <PackageVersion Include="RunicArtifex.Translations" Version="0.10.0" />
+    <PackageVersion Include="RunicArtifex.Translations.Hosting" Version="0.10.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine" Version="0.12.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="0.12.0" />
   </ItemGroup></Project>`;
   assert.deepEqual(trainVersions(props), { cli: '0.12.0', translations: '0.10.0' });
-  assert.throws(() => trainVersions('<Project />'), /no PackageVersion for Runic.CommandLine/);
+  assert.throws(() => trainVersions('<Project />'), /no PackageVersion for RunicArtifex.CommandLine/);
   // The repository's own pins parse.
   assert.match(trainVersions().cli, /^\d+\.\d+\.\d+/);
 });
@@ -23,13 +23,13 @@ test('the train versions are the central versions of Runic.CommandLine and Runic
 test('a train version not on nuget.org names the upstream commit of the train candidate', () => {
   const commit = 'c1eb5af8'.padEnd(40, '0');
   const props = `<Project><ItemGroup>
-    <PackageVersion Include="Runic.Translations" Version="0.14.0" TrainCommit="${commit}" />
-    <PackageVersion Include="Runic.Translations.Hosting" Version="0.14.0" TrainCommit="${'f'.repeat(40)}" />
-    <PackageVersion Include="Runic.CommandLine" Version="0.13.0" />
+    <PackageVersion Include="RunicArtifex.Translations" Version="0.14.0" TrainCommit="${commit}" />
+    <PackageVersion Include="RunicArtifex.Translations.Hosting" Version="0.14.0" TrainCommit="${'f'.repeat(40)}" />
+    <PackageVersion Include="RunicArtifex.CommandLine" Version="0.13.0" />
   </ItemGroup></Project>`;
   assert.deepEqual(trainCommits(props), { cli: null, translations: commit });
   assert.deepEqual(trainVersions(props), { cli: '0.13.0', translations: '0.14.0' });
-  assert.throws(() => trainCommits('<PackageVersion Include="Runic.CommandLine" Version="0.13.0" TrainCommit="c1eb5af8" />'), /not a full commit SHA/);
+  assert.throws(() => trainCommits('<PackageVersion Include="RunicArtifex.CommandLine" Version="0.13.0" TrainCommit="c1eb5af8" />'), /not a full commit SHA/);
   // The repository's own pins parse.
   assert.equal(typeof trainCommits(), 'object');
 });
@@ -37,11 +37,11 @@ test('a train version not on nuget.org names the upstream commit of the train ca
 test('consumers add the feed with a mapping for the upstream package ids only while it is active', () => {
   assert.equal(activeTrainFeed({}), null);
   assert.deepEqual(trainFeedSource({}), { source: '', mapping: '' });
-  const { source, mapping } = trainFeedSource({ RUNIC_TRAIN_FEED: '/feeds/a&b' });
-  assert.equal(source, '<add key="runic-train-feed" value="/feeds/a&amp;b"/>');
-  for (const pattern of ['Runic.CommandLine', 'Runic.CommandLine.*', 'Runic.Translations', 'Runic.Translations.*', 'dotnet-runic-translations'])
+  const { source, mapping } = trainFeedSource({ RAX_TRAIN_FEED: '/feeds/a&b' });
+  assert.equal(source, '<add key="rax-train-feed" value="/feeds/a&amp;b"/>');
+  for (const pattern of ['RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.*', 'RunicArtifex.Translations', 'RunicArtifex.Translations.*', 'RunicArtifex.Translations.Tool'])
     assert.ok(mapping.includes(`<package pattern="${pattern}"/>`), pattern);
-  assert.ok(!mapping.includes('pattern="Runic.*"'));
+  assert.ok(!mapping.includes('pattern="RunicArtifex.*"'));
 });
 
 test('npm consumers install a candidate tarball of the feed only for its exact version', () => {
@@ -49,13 +49,13 @@ test('npm consumers install a candidate tarball of the feed only for its exact v
   try {
     mkdirSync(join(output, 'nuget'));
     writeFileSync(join(output, 'train-feed.json'), JSON.stringify({ upstreams: { translations: { npm: [
-      { name: '@runic-artifex/vite-plugin-runic-translations', version: '0.10.0', file: 'runic-artifex-vite-plugin-runic-translations-0.10.0.tgz' }] } } }));
-    const environment = { RUNIC_TRAIN_FEED: join(output, 'nuget') };
-    assert.deepEqual(Object.keys(trainFeedNpm(environment)), ['@runic-artifex/vite-plugin-runic-translations']);
-    assert.equal(trainFeedNpmSpec('@runic-artifex/vite-plugin-runic-translations', '0.10.0', environment),
-      `file:${join(output, 'npm', 'runic-artifex-vite-plugin-runic-translations-0.10.0.tgz')}`);
-    assert.equal(trainFeedNpmSpec('@runic-artifex/vite-plugin-runic-translations', '0.9.1', environment), '0.9.1');
-    assert.equal(trainFeedNpmSpec('@runic-artifex/vite-plugin-runic-translations', '0.10.0', {}), '0.10.0');
+      { name: '@runic-artifex/vite-plugin-rax-translations', version: '0.10.0', file: 'runic-artifex-vite-plugin-rax-translations-0.10.0.tgz' }] } } }));
+    const environment = { RAX_TRAIN_FEED: join(output, 'nuget') };
+    assert.deepEqual(Object.keys(trainFeedNpm(environment)), ['@runic-artifex/vite-plugin-rax-translations']);
+    assert.equal(trainFeedNpmSpec('@runic-artifex/vite-plugin-rax-translations', '0.10.0', environment),
+      `file:${join(output, 'npm', 'runic-artifex-vite-plugin-rax-translations-0.10.0.tgz')}`);
+    assert.equal(trainFeedNpmSpec('@runic-artifex/vite-plugin-rax-translations', '0.9.1', environment), '0.9.1');
+    assert.equal(trainFeedNpmSpec('@runic-artifex/vite-plugin-rax-translations', '0.10.0', {}), '0.10.0');
   } finally {
     rmSync(output, { recursive: true, force: true });
   }
@@ -63,30 +63,30 @@ test('npm consumers install a candidate tarball of the feed only for its exact v
 
 // The feed exit (train-feed.mjs exit, train-feed-exit.yml).
 const cliCommit = 'a4e64ba4'.padEnd(40, '1'), trCommit = 'efc6dc3a'.padEnd(40, '2'), since = 'a6d6c9f0'.padEnd(40, '3'), base = 'c1a288dc'.padEnd(40, '4');
-const vite = '@runic-artifex/vite-plugin-runic-translations';
+const vite = '@runic-artifex/vite-plugin-rax-translations';
 const trainProps = (cli = ` TrainCommit="${cliCommit}"`, translations = ` TrainCommit="${trCommit}"`) => `<Project>
   <ItemGroup>
     <!-- The train's Translations release. -->
-    <PackageVersion Include="Runic.Translations" Version="0.15.0"${translations} />
-    <PackageVersion Include="Runic.Translations.Hosting" Version="0.15.0" />
-    <PackageVersion Include="Runic.CommandLine" Version="0.14.0"${cli} />
-    <PackageVersion Include="Runic.CommandLine.Spectre" Version="0.14.0" />
+    <PackageVersion Include="RunicArtifex.Translations" Version="0.15.0"${translations} />
+    <PackageVersion Include="RunicArtifex.Translations.Hosting" Version="0.15.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine" Version="0.14.0"${cli} />
+    <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="0.14.0" />
   </ItemGroup>
 </Project>
 `;
 const nixProject = version => `<Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <PackageReference Include="Runic.CommandLine" Version="${version}" />
+    <PackageReference Include="RunicArtifex.CommandLine" Version="${version}" />
   </ItemGroup>
 </Project>
 `;
 const feed = {
-  run: { id: 44658026910, url: 'https://github.com/Runic-Artifex/runic-sdk/actions/runs/44658026910', headSha: since, event: 'push' },
+  run: { id: 44658026910, url: 'https://github.com/Runic-Artifex/sdk/actions/runs/44658026910', headSha: since, event: 'push' },
   feed: { upstreams: {
-    cli: { version: '0.14.0', run: { id: 7, url: 'https://github.com/Runic-Artifex/runic-cli-sdk/actions/runs/7', headSha: cliCommit },
-      packages: [{ id: 'Runic.CommandLine', version: '0.14.0' }, { id: 'Runic.CommandLine.Spectre', version: '0.14.0' }], npm: [] },
-    translations: { version: '0.15.0', run: { id: 8, url: 'https://github.com/Runic-Artifex/runic-translations-sdk/actions/runs/8', headSha: trCommit },
-      packages: [{ id: 'Runic.Translations', version: '0.15.0' }, { id: 'Runic.Translations.Hosting', version: '0.15.0' }],
+    cli: { version: '0.14.0', run: { id: 7, url: 'https://github.com/Runic-Artifex/command-line/actions/runs/7', headSha: cliCommit },
+      packages: [{ id: 'RunicArtifex.CommandLine', version: '0.14.0' }, { id: 'RunicArtifex.CommandLine.Spectre', version: '0.14.0' }], npm: [] },
+    translations: { version: '0.15.0', run: { id: 8, url: 'https://github.com/Runic-Artifex/translations/actions/runs/8', headSha: trCommit },
+      packages: [{ id: 'RunicArtifex.Translations', version: '0.15.0' }, { id: 'RunicArtifex.Translations.Hosting', version: '0.15.0' }],
       npm: [{ name: vite, version: '0.15.0', sha256: 'ab'.repeat(32) }] },
   } },
 };
@@ -120,10 +120,10 @@ test('the feed exit drops every TrainCommit and nothing else', async () => {
     assert.equal(exited.read(PROPS), `<Project>
   <ItemGroup>
     <!-- The train's Translations release. -->
-    <PackageVersion Include="Runic.Translations" Version="0.15.0" />
-    <PackageVersion Include="Runic.Translations.Hosting" Version="0.15.0" />
-    <PackageVersion Include="Runic.CommandLine" Version="0.14.0" />
-    <PackageVersion Include="Runic.CommandLine.Spectre" Version="0.14.0" />
+    <PackageVersion Include="RunicArtifex.Translations" Version="0.15.0" />
+    <PackageVersion Include="RunicArtifex.Translations.Hosting" Version="0.15.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine" Version="0.14.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="0.14.0" />
   </ItemGroup>
 </Project>
 `);
@@ -133,7 +133,7 @@ test('the feed exit drops every TrainCommit and nothing else', async () => {
     assert.deepEqual(result.nix, { project: NIX_FIXTURE, from: '0.13.0', to: '0.14.0' });
     // The feed run is the one at or after the last change of Directory.Packages.props, for both leaving upstreams.
     assert.deepEqual(exited.calls.feed[0].slice(0, 3), [since, { cli: '0.14.0', translations: '0.15.0' }, ['cli', 'translations']]);
-    assert.deepEqual(exited.calls.lists.sort(), ['Runic.CommandLine', 'Runic.CommandLine.Spectre', 'Runic.Translations', 'Runic.Translations.Hosting']);
+    assert.deepEqual(exited.calls.lists.sort(), ['RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.Spectre', 'RunicArtifex.Translations', 'RunicArtifex.Translations.Hosting']);
   } finally {
     exited.done();
   }
@@ -181,10 +181,10 @@ test('without a TrainCommit there is nothing to exit', async () => {
 });
 
 test('the feed exit leaves the whole feed or nothing: one release not indexed refuses it', async () => {
-  const exited = exitCase({ listed: name => !name.startsWith('Runic.Translations') });
+  const exited = exitCase({ listed: name => !name.startsWith('RunicArtifex.Translations') });
   try {
     await assert.rejects(exited.run(['--wait', '2', '--out', 'out']),
-      /^Error: Translations 0.15.0 is not on nuget.org after 2 minutes \(missing: Runic.Translations 0.15.0, Runic.Translations.Hosting 0.15.0\); the feed exit leaves the whole feed at once/);
+      /^Error: Translations 0.15.0 is not on nuget.org after 2 minutes \(missing: RunicArtifex.Translations 0.15.0, RunicArtifex.Translations.Hosting 0.15.0\); the feed exit leaves the whole feed at once/);
     assert.equal(exited.read(PROPS), trainProps());
     assert.equal(exited.read(NIX_FIXTURE), nixProject('0.13.0'));
     assert.equal(existsSync(join(exited.cwd, 'out', 'exit.json')), false);
@@ -195,12 +195,12 @@ test('the feed exit leaves the whole feed or nothing: one release not indexed re
 
 test('the wait polls until every package is indexed, and its timeout names the missing packages', async () => {
   // nuget.org lists Hosting after one minute; npm serves the Vite plugin after two.
-  const late = exitCase({ props: trainProps(''), nix: '0.14.0', listed: (name, _, time) => name !== 'Runic.Translations.Hosting' || time >= 60000,
+  const late = exitCase({ props: trainProps(''), nix: '0.14.0', listed: (name, _, time) => name !== 'RunicArtifex.Translations.Hosting' || time >= 60000,
     npmListed: (_, __, time) => time >= 120000 });
   try {
     const result = await late.run(['--wait', '5', '--out', 'out']);
     assert.equal(result.title, 'Train feed exit: Translations 0.15.0 from nuget.org');
-    assert.ok(late.calls.logs.some(line => line.includes('Waiting for nuget.org to list 1 package(s): Runic.Translations.Hosting 0.15.0')));
+    assert.ok(late.calls.logs.some(line => line.includes('Waiting for nuget.org to list 1 package(s): RunicArtifex.Translations.Hosting 0.15.0')));
     assert.ok(late.calls.logs.some(line => line.includes(`Waiting for npm to serve 1 package(s): ${vite} 0.15.0`)));
   } finally {
     late.done();
@@ -235,7 +235,7 @@ test('exit.json and pr-body.md record the exit, and a dry run leaves the checkou
     assert.equal(exited.read(NIX_FIXTURE), nixProject('0.13.0'));
     const record = JSON.parse(exited.read('out/exit.json'));
     assert.deepEqual(record, result);
-    assert.equal(record.schema, 'runic.sdk.train-feed-exit/1');
+    assert.equal(record.schema, 'rax.sdk.train-feed-exit/1');
     assert.equal(record.dryRun, true);
     assert.equal(record.base, base);
     assert.equal(record.since, since);
@@ -245,18 +245,18 @@ test('exit.json and pr-body.md record the exit, and a dry run leaves the checkou
     assert.deepEqual(record.upstreams.cli.tag, { name: 'v0.14.0', commit: cliCommit, equalsTrainCommit: true });
     assert.deepEqual(record.upstreams.translations.tag, { name: 'v0.15.0', commit: 'f'.repeat(40), equalsTrainCommit: false });
     assert.deepEqual(record.upstreams.translations.npm, [{ name: vite, version: '0.15.0', sha256: 'ab'.repeat(32), npmMatches: true }]);
-    assert.deepEqual(record.upstreams.translations.servedRun, { id: 8, url: 'https://github.com/Runic-Artifex/runic-translations-sdk/actions/runs/8', headSha: trCommit });
+    assert.deepEqual(record.upstreams.translations.servedRun, { id: 8, url: 'https://github.com/Runic-Artifex/translations/actions/runs/8', headSha: trCommit });
     assert.deepEqual(record.edits.map(edit => `${edit.file}:${edit.line}`), [`${PROPS}:4`, `${PROPS}:6`, `${NIX_FIXTURE}:3`]);
-    assert.equal(record.edits[0].after, '<PackageVersion Include="Runic.Translations" Version="0.15.0" />');
+    assert.equal(record.edits[0].after, '<PackageVersion Include="RunicArtifex.Translations" Version="0.15.0" />');
     assert.equal(record.locks, null);
     const body = exited.read('out/pr-body.md');
-    assert.ok(body.startsWith(`${record.marker}\nCommand Line 0.14.0 and Translations 0.15.0 are on nuget.org and npm, so runic-sdk leaves the train feed`));
+    assert.ok(body.startsWith(`${record.marker}\nCommand Line 0.14.0 and Translations 0.15.0 are on nuget.org and npm, so rax-sdk leaves the train feed`));
     for (const text of [
-      `- \`Directory.Packages.props\` drops the \`TrainCommit\` of Runic.CommandLine 0.14.0 (\`${cliCommit}\`).`,
-      '- Lock files (`bun run lock:nuget` without `RUNIC_TRAIN_FEED`, NuGet cache filled only from nuget.org): not rewritten yet',
-      `- The Nix completions fixture \`${NIX_FIXTURE}\` moves from Runic.CommandLine 0.13.0 to 0.14.0, with its lock file.`,
-      '| Translations | 0.15.0 | `efc6dc3a2` | [44658026910](https://github.com/Runic-Artifex/runic-sdk/actions/runs/44658026910) on `a6d6c9f03` | ' +
-        '[8](https://github.com/Runic-Artifex/runic-translations-sdk/actions/runs/8) on `efc6dc3a2` | `v0.15.0` → `fffffffff` (**not** the TrainCommit; the lock files are the check) |',
+      `- \`Directory.Packages.props\` drops the \`TrainCommit\` of RunicArtifex.CommandLine 0.14.0 (\`${cliCommit}\`).`,
+      '- Lock files (`bun run lock:nuget` without `RAX_TRAIN_FEED`, NuGet cache filled only from nuget.org): not rewritten yet',
+      `- The Nix completions fixture \`${NIX_FIXTURE}\` moves from RunicArtifex.CommandLine 0.13.0 to 0.14.0, with its lock file.`,
+      '| Translations | 0.15.0 | `efc6dc3a2` | [44658026910](https://github.com/Runic-Artifex/sdk/actions/runs/44658026910) on `a6d6c9f03` | ' +
+        '[8](https://github.com/Runic-Artifex/translations/actions/runs/8) on `efc6dc3a2` | `v0.15.0` → `fffffffff` (**not** the TrainCommit; the lock files are the check) |',
       '`v0.14.0` → `a4e64ba41` (the TrainCommit)',
       '- nuget.org lists all 4 NuGet packages the feed served.',
       `- npm serves the same bytes (SHA-256) as the feed for \`${vite}@0.15.0\`, so the template locks keep their integrities.`,
@@ -291,7 +291,7 @@ test('the exit report checks the whole change and records the lock files', async
     assert.throws(() => exitReport(['--out', 'out'], { cwd: exited.cwd, git, log: () => {} }), /may only remove TrainCommit/);
     writeFileSync(join(exited.cwd, PROPS), trainProps('', ''));
     writeFileSync(join(exited.cwd, NIX_FIXTURE), nixProject('0.14.1'));
-    assert.throws(() => exitReport(['--out', 'out'], { cwd: exited.cwd, git, log: () => {} }), /may only change its Runic.CommandLine version to 0.14.0/);
+    assert.throws(() => exitReport(['--out', 'out'], { cwd: exited.cwd, git, log: () => {} }), /may only change its RunicArtifex.CommandLine version to 0.14.0/);
   } finally {
     exited.done();
   }
@@ -337,5 +337,5 @@ test('the feed run is the newest main run at or after the props change whose tra
   assert.deepEqual(found.run, { id: 20, url: 'https://github.com/Runic-Artifex/sdk/actions/runs/20', headSha: since, event: 'push' });
   assert.equal(found.feed.upstreams.translations.version, '0.15.0');
   await assert.rejects(feedRun(since, { cli: '0.14.0', translations: '0.15.2' }, ['translations'], { fetchImpl }),
-    /30 \(b25555555, push, completed\/success\): its feed serves Runic.Translations 0.15.1, not 0.15.2; 25 .*no unexpired train-feed artifact/);
+    /30 \(b25555555, push, completed\/success\): its feed serves RunicArtifex.Translations 0.15.1, not 0.15.2; 25 .*no unexpired train-feed artifact/);
 });

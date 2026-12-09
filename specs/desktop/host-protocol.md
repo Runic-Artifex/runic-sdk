@@ -1,6 +1,6 @@
 # Runic host protocol
 
-Contract identity: `runic-host`, version 1 (`runic-host/1`).
+Contract identity: `rax-host`, version 1 (`rax-host/1`).
 
 This is the Runic host protocol between a **host**, a Runic Desktop application that shows another application's
 windows, and a **guest**, a Runic Desktop application that opted in to being shown that way. The guest serves its
@@ -8,7 +8,7 @@ pages as it does in serve-only mode and shows no window of its own; for each of 
 window of its own process that loads the guest's page, and the guest controls that window over the **host channel**,
 a WebSocket that speaks this protocol.
 
-The protocol and the .NET API that implements it are experimental (`RUNICDESK103`, [experimental APIs](../../docs/experimental.md)).
+The protocol and the .NET API that implements it are experimental (`RAXDESK103`, [experimental APIs](../../docs/experimental.md)).
 With the npm `./experimental` exports of hosted regions and components, they are the explicit exception that stays
 experimental after 1.0: they may change in any minor release until they graduate (D055.8, D075.4, D075.7). The design, its use cases and the
 decisions behind it are in the S11 design record; this document is the contract. The key words MUST, MUST NOT, SHOULD
@@ -23,10 +23,10 @@ and MAY are used as in RFC 2119.
 ## Roles and terms
 
 - **Host.** The process that starts the guest, owns its standard input and standard output, connects to the host
-  channel and presents the guest's windows. Runic's host is `IRunicHostedApplications` in
-  `Runic.Application.Views.Desktop`; `RunicTestHost` in `Runic.Application.Testing` plays the host in tests.
+  channel and presents the guest's windows. Runic's host is `IRaxHostedApplications` in
+  `RunicArtifex.Application.Views.Desktop`; `RaxTestHost` in `RunicArtifex.Application.Testing` plays the host in tests.
 - **Guest.** The process the host started, in **hosted mode**: Runic's guest is an application that runs
-  `RunicDesktopHost.Run` with `RunicDesktopHostOptions.Guest` set. It serves each Window's page on its own surface, as
+  `RaxDesktopHost.Run` with `RaxDesktopHostOptions.Guest` set. It serves each Window's page on its own surface, as
   in serve-only mode, starts no window toolkit loop and never shows a window of its own.
 - **Host session.** One guest process, from its start to its exit. A host session has one host channel. A guest
   process serves one host session (D055.8): it does not claim or forward a single-instance launch.
@@ -46,15 +46,15 @@ that code path cannot be hosted.
 The host:
 
 1. starts the guest's executable directly, without a shell, with the file name and arguments the host application
-   chose (`RunicGuestStartInfo`);
+   chose (`RaxGuestStartInfo`);
 2. pipes the guest's standard input and standard output, and reads standard error as diagnostic text;
-3. removes `RUNIC_APPLICATION_SERVE_ONLY` and `RUNIC_APPLICATION_CLOSE_AFTER_OPEN` from the guest's environment and
+3. removes `RAX_APPLICATION_SERVE_ONLY` and `RAX_APPLICATION_CLOSE_AFTER_OPEN` from the guest's environment and
    passes no secret in its arguments or environment, which other users can read on Linux and macOS
    (`/proc/<pid>/cmdline`, `/proc/<pid>/environ`, `ps`);
 4. ties the guest's lifetime to its own: on Windows a job object that kills its processes when the host's handle
    closes, elsewhere a process group of its own that the host ends.
 
-A guest in hosted mode ignores `RUNIC_APPLICATION_SERVE_ONLY` and `RUNIC_APPLICATION_CLOSE_AFTER_OPEN`.
+A guest in hosted mode ignores `RAX_APPLICATION_SERVE_ONLY` and `RAX_APPLICATION_CLOSE_AFTER_OPEN`.
 
 ### Lines
 
@@ -63,9 +63,9 @@ mark, ended by LF or CR LF, at most 4,096 bytes before its end, that starts with
 
 | Line | Pipe | Written by | Content |
 | --- | --- | --- | --- |
-| `RUNIC_HOST_OFFER=<json>` | standard input | host | The [offer](#offer) |
-| `RUNIC_HOST_CHANNEL=<json>` | standard output | guest | The [channel](#channel-line) |
-| `RUNIC_HOST_REFUSED=<json>` | standard output | guest | A [refusal](#refusal-line) |
+| `RAX_HOST_OFFER=<json>` | standard input | host | The [offer](#offer) |
+| `RAX_HOST_CHANNEL=<json>` | standard output | guest | The [channel](#channel-line) |
+| `RAX_HOST_REFUSED=<json>` | standard output | guest | A [refusal](#refusal-line) |
 
 `<json>` is one JSON object (I-JSON, UTF-8) on the rest of the line. Both sides ignore members of it they do not know.
 
@@ -75,7 +75,7 @@ mark, ended by LF or CR LF, at most 4,096 bytes before its end, that starts with
 - The guest writes exactly one channel line or one refusal line to standard output, as one write. Its standard output
   is also its console, so other lines, such as its own logging, may come before and after; the host reads every line,
   acts on the first line with one of the two prefixes and treats the others as diagnostic text. A guest in hosted mode
-  writes no `RUNIC_APPLICATION_URL=` or `RUNIC_APPLICATION_WINDOW=` lines: its Windows' addresses travel over the
+  writes no `RAX_APPLICATION_URL=` or `RAX_APPLICATION_WINDOW=` lines: its Windows' addresses travel over the
   channel.
 - The host MUST NOT log the offer or the channel line, which carry secrets, and SHOULD log the guest's other output
   lines and standard error at a diagnostic level.
@@ -83,7 +83,7 @@ mark, ended by LF or CR LF, at most 4,096 bytes before its end, that starts with
 ### Offer
 
 ```text
-RUNIC_HOST_OFFER={"protocols":[1],"nonce":"q2Tz0bB7m5PpY4m1yq3HnN4vL3dQK8bS0w2a6e9JtXc","host":{"name":"Runic Control Center","version":"2.1.0"}}
+RAX_HOST_OFFER={"protocols":[1],"nonce":"q2Tz0bB7m5PpY4m1yq3HnN4vL3dQK8bS0w2a6e9JtXc","host":{"name":"Runic Control Center","version":"2.1.0"}}
 ```
 
 | Member | Contract |
@@ -91,7 +91,7 @@ RUNIC_HOST_OFFER={"protocols":[1],"nonce":"q2Tz0bB7m5PpY4m1yq3HnN4vL3dQK8bS0w2a6
 | `protocols` | The protocol versions the host implements, an array of 1 to 16 distinct positive integers. |
 | `nonce` | 32 bytes from a cryptographically secure random generator, new for each guest process, in base64url without padding (43 characters). It never crosses the channel; both sides prove that they know it ([proofs](#proofs)). |
 | `host` | `{name, version}`: the host application's name (1 to 128 characters) and version (1 to 64 characters). Informational, and a filter for `AcceptHost`, not a credential. |
-| `elevatedGuest` | Optional. `true` when the host runs elevated and allows an elevated guest (`RunicGuestStartInfo.AllowElevatedGuest`); absent otherwise. Only `true` opts in: another value reads as absent. It is the host's opt-in, not evidence of its elevation, which the guest checks against its parent ([elevated host](#elevated-host)). |
+| `elevatedGuest` | Optional. `true` when the host runs elevated and allows an elevated guest (`RaxGuestStartInfo.AllowElevatedGuest`); absent otherwise. Only `true` opts in: another value reads as absent. It is the host's opt-in, not evidence of its elevation, which the guest checks against its parent ([elevated host](#elevated-host)). |
 
 The guest reads the offer before it opens its listener. It waits for it up to its start timeout (30 seconds by
 default): when standard input ends or the time passes first, the guest writes no line and exits with a failure. An
@@ -103,12 +103,12 @@ The guest chooses the protocol version, the highest version of the offer's `prot
 [channel listener](#channel-listener) and writes:
 
 ```text
-RUNIC_HOST_CHANNEL={"url":"ws://127.0.0.1:41234/_runic_host","key":"Jm8pXcQ0yB4rT6wZ1aN3dF5hK7lP9sV2uE4iO6gH8jA","protocol":1}
+RAX_HOST_CHANNEL={"url":"ws://127.0.0.1:41234/_rax_host","key":"Jm8pXcQ0yB4rT6wZ1aN3dF5hK7lP9sV2uE4iO6gH8jA","protocol":1}
 ```
 
 | Member | Contract |
 | --- | --- |
-| `url` | The listener's address: `ws://`, an IPv4 or IPv6 loopback literal (`127.0.0.1`, `[::1]`), its port, and the path `/_runic_host`. |
+| `url` | The listener's address: `ws://`, an IPv4 or IPv6 loopback literal (`127.0.0.1`, `[::1]`), its port, and the path `/_rax_host`. |
 | `key` | The channel key: 32 bytes from a cryptographically secure random generator, new for each guest process, in base64url without padding (43 characters). |
 | `protocol` | The protocol version the guest chose from the offer. |
 
@@ -121,7 +121,7 @@ A guest that cannot be hosted with this offer writes a refusal instead of a chan
 with a non-zero exit code:
 
 ```text
-RUNIC_HOST_REFUSED={"code":"protocol-unsupported","message":"The host offers runic-host versions 2; this application implements 1.","protocols":[1]}
+RAX_HOST_REFUSED={"code":"protocol-unsupported","message":"The host offers rax-host versions 2; this application implements 1.","protocols":[1]}
 ```
 
 | Member | Contract |
@@ -134,7 +134,7 @@ RUNIC_HOST_REFUSED={"code":"protocol-unsupported","message":"The host offers run
 | --- | --- |
 | `offer-invalid` | The offer is not a JSON object with valid `protocols`, `nonce` and `host`. |
 | `protocol-unsupported` | It implements none of the offer's `protocols`. |
-| `host-not-accepted` | The application's own filter (`RunicGuestOptions.AcceptHost`) declined the offer's `host`. |
+| `host-not-accepted` | The application's own filter (`RaxGuestOptions.AcceptHost`) declined the offer's `host`. |
 | `guest-elevated` | It runs elevated: as root on Linux or macOS, on Linux also with a non-empty effective or permitted capability set, or with an elevated token on Windows; and it does not allow an elevated host, or the offer has no `elevatedGuest` ([elevated host](#elevated-host)). |
 | `guest-elevated-host-not-elevated` | It runs elevated and both sides allow an elevated pair, but its parent, of the same user, does not run elevated ([elevated host](#elevated-host)). |
 | `guest-other-user` | It runs as another user than the process that started it, or it cannot tell ([same user](#same-user)). |
@@ -162,8 +162,8 @@ controlling a guest that has rights the host does not have; it is not a boundary
 
 A guest that runs elevated, as root on Linux and macOS (an effective uid of 0) or with an elevated token on Windows,
 refuses hosted mode with `guest-elevated`, unless both sides opted into the one elevated pair: the guest allows an
-elevated host (`RunicGuestOptions.AllowElevatedHost`) and the offer has `elevatedGuest: true`
-(`RunicGuestStartInfo.AllowElevatedGuest`, which only an elevated host may set). Such a guest is hosted only when its
+elevated host (`RaxGuestOptions.AllowElevatedHost`) and the offer has `elevatedGuest: true`
+(`RaxGuestStartInfo.AllowElevatedGuest`, which only an elevated host may set). Such a guest is hosted only when its
 parent, as the [same user](#same-user) check finds and verifies it, also runs elevated:
 
 - **Linux.** The parent's effective uid (`Uid:`, second field) is 0, from the same read of `/proc/<ppid>/status` as the
@@ -203,7 +203,7 @@ The guest opens the host channel on a listener of its own, separate from the lis
 
 - It listens on one loopback literal, `127.0.0.1` or `::1`, on a port the operating system chooses, and never on
   another interface.
-- It answers only an HTTP/1.1 WebSocket upgrade (RFC 6455) of `GET /_runic_host`: a request without a body,
+- It answers only an HTTP/1.1 WebSocket upgrade (RFC 6455) of `GET /_rax_host`: a request without a body,
   `Upgrade: websocket`, `Connection: Upgrade`, `Sec-WebSocket-Version: 13` and a valid `Sec-WebSocket-Key`. It answers
   another path with 404, another method with 405, and a malformed upgrade with 400, and closes the connection.
 - It refuses, with 403, an upgrade that carries an `Origin` header. Browsers send one with every WebSocket upgrade, so
@@ -266,10 +266,10 @@ the channel line, in base64url without padding (43 characters):
 
 | Proof | Label | Sent in |
 | --- | --- | --- |
-| host proof | `runic-host/1 host` | `hello` |
-| guest proof | `runic-host/1 guest` | every reply to an authenticated `hello`, successful or failed |
+| host proof | `rax-host/1 host` | `hello` |
+| guest proof | `rax-host/1 guest` | every reply to an authenticated `hello`, successful or failed |
 
-For example, `proof` in `hello` is `base64url(HMAC-SHA256(nonce, "runic-host/1 host " + key))`. With the nonce
+For example, `proof` in `hello` is `base64url(HMAC-SHA256(nonce, "rax-host/1 host " + key))`. With the nonce
 bytes 0 to 31 (`AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8`) and the key of bytes 32 to 63
 (`ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8`), the host proof is
 `yimS5xcNM_YD_FItXRTnVjS5J28tOoyGrJDDyVNWtLc` and the guest proof `_GCMgx2rs30ncRjekFxud93sLUfLdj2fZ08dXHOFyOI`.
@@ -360,7 +360,7 @@ A failed reply's `error` is an object, as in the [Views protocol](../application
 | `reason` | `kind` | Sent when |
 | --- | --- | --- |
 | `invalid-request` | `rejected` | The request is not one of this protocol: an unknown `kind`, a kind of a feature that is not in use, a missing member, a member of the wrong type or out of range, or a `window` that names no window this channel opened. |
-| `refused` | `rejected` | The host's policy refused it (`IRunicHostedWindowPolicy`), such as another window, full screen or a dialog. |
+| `refused` | `rejected` | The host's policy refused it (`IRaxHostedWindowPolicy`), such as another window, full screen or a dialog. |
 | `busy` | `rejected` | The window already shows a dialog, or the guest shows as many as the host allows at once or for now ([dialogs](#dialogs-dialogs1)). |
 | `capacity` | `rejected` | A [limit](#limits) is reached, such as a menu larger than [menus](#menu-entries) allow. |
 | `embedding-unsupported` | `rejected` | A `region-attach` names an `embedding` the guest does not implement ([regions](#region-attach)). |
@@ -415,7 +415,7 @@ When the guest opens a Window, it creates the Window's surface, starts a one-tim
 host for a window:
 
 ```json
-{"id":4,"kind":"window-open","window":"w1","type":"Tool.MainWindow","url":"http://127.0.0.1:38211/_runic_launch/7sQ2…","title":"Tool","width":1024,"height":768,"minWidth":480,"minHeight":320,"owner":null,"modality":"none","guardClose":true,"permissions":[]}
+{"id":4,"kind":"window-open","window":"w1","type":"Tool.MainWindow","url":"http://127.0.0.1:38211/_rax_launch/7sQ2…","title":"Tool","width":1024,"height":768,"minWidth":480,"minHeight":320,"owner":null,"modality":"none","guardClose":true,"permissions":[]}
 {"id":4,"ok":true,"features":["present","minimize","visibility","full-screen","color-scheme","activity","owned-windows"],"activity":{"active":true,"minimized":false,"visible":true},"colorScheme":"no-preference"}
 ```
 
@@ -423,7 +423,7 @@ host for a window:
 | --- | --- |
 | `window` | The window id: a string of 1 to 128 characters from U+0021 to U+007E, new on the channel. The guest never reuses an id, also not after the window closed. |
 | `type` | The Window's type, as the serve-only window line names it (`MyApp.DocumentWindow`1[Report]`), at most 512 characters. Informational: the host's policy and placement may key on it. |
-| `url` | The page's one-time launch address: `http://` on a loopback literal and the surface's port, with a path that ends in `/_runic_launch/<code>` (a surface of a shared listener has a path of its own before it), at most 2,048 characters. The first request with it binds the surface to the hosted window's web view ([page admission](#page-admission)). |
+| `url` | The page's one-time launch address: `http://` on a loopback literal and the surface's port, with a path that ends in `/_rax_launch/<code>` (a surface of a shared listener has a path of its own before it), at most 2,048 characters. The first request with it binds the surface to the hosted window's web view ([page admission](#page-admission)). |
 | `title` | Optional. The title the window shows until the page sets `document.title`, at most 1,024 characters. |
 | `width`, `height` | Optional. The requested size of the window's content in device-independent pixels, integers from 1 to 32,767. |
 | `minWidth`, `minHeight` | Optional. The smallest size of the window's content, as above. |
@@ -434,12 +434,12 @@ host for a window:
 | `locale` | Optional. The Window's locale, a BCP 47 tag of 1 to 64 letters, digits and `-` that starts with a letter. The host gives the window the locale's direction (right to left for Arabic, Hebrew and the other right-to-left scripts) unless its own window options fix one; [appearance and locale](#appearance-and-locale). |
 | `fileDrops` | Optional, `false` by default. Whether the Window takes files the user drops onto it: with [`window-services/1`](#window-services-window-services1) in use, the host then forwards each drop with `files-dropped`. |
 
-The host's policy decides (`IRunicHostedWindowPolicy`; by default every window is allowed, D055.8). The host opens a
+The host's policy decides (`IRaxHostedWindowPolicy`; by default every window is allowed, D055.8). The host opens a
 native window, navigates it to `url` and answers:
 
 | Member | Contract |
 | --- | --- |
-| `features` | What the hosted window can do, the presentation [requests](#presentation) the host serves for it: `present`, `minimize`, `visibility`, `full-screen`, `document-edited`, `color-scheme`, `per-window-color-scheme`, `activity`, `owned-windows`, `maximize`, `placement`. Open. They map to `RunicWindowPresentationFeatures`. |
+| `features` | What the hosted window can do, the presentation [requests](#presentation) the host serves for it: `present`, `minimize`, `visibility`, `full-screen`, `document-edited`, `color-scheme`, `per-window-color-scheme`, `activity`, `owned-windows`, `maximize`, `placement`. Open. They map to `RaxWindowPresentationFeatures`. |
 | `activity` | The window's activity, as in the [`activity` push](#activity-and-placement). |
 | `placement` | Optional, with the `placement` feature. The window's placement when it opened: `restored`, `maximized` and `fullScreen`, as in the [`placement` push](#activity-and-placement). The guest's `Placement` starts with it. |
 | `colorScheme` | Optional. The window's colour scheme, as in the [`color-scheme` push](#activity-and-placement). |
@@ -447,7 +447,7 @@ native window, navigates it to `url` and answers:
 | `region` | With `presentation: "region"`: the region's size, or `null` ([presentation of a window](#presentation-of-a-window)). |
 | `appearance` | Optional, with [`region-appearance/1`](#appearance-in-a-region-region-appearance1) in use and only with `presentation: "region"`: the region window's appearance override, or `null` for none. |
 
-A refusal is answered `rejected` with `refused`, and the guest's open fails (`RunicWindowConfigurationException` with
+A refusal is answered `rejected` with `refused`, and the guest's open fails (`RaxWindowConfigurationException` with
 the code `hosted-window-refused`); the guest closes the Window's surface. A `window` already used, an `owner` that is
 not an open window of the channel, or a `url` not of the form above is `rejected` with `invalid-request`. The guest
 treats the window as open when the reply arrives; when its Desktop options wait for the page's connection, its open
@@ -480,7 +480,7 @@ When the user closes a hosted window, or the host's application asks to close it
 {"id":9,"ok":true,"allow":true}
 ```
 
-- A Window with `guardClose` runs its close decision, `RunicWindow.CanCloseAsync` with any confirmation it shows
+- A Window with `guardClose` runs its close decision, `RaxWindow.CanCloseAsync` with any confirmation it shows
   through its own page or the proxied dialogs, and answers `allow`. A Window without it answers `allow: true` at once.
 - With `allow: true` the guest closes the Window, which pushes `window-closed`; the host closes the hosted window when
   that push arrives, not when the reply does, so the page receives its `closing` pushes in the window. With
@@ -489,9 +489,9 @@ When the user closes a hosted window, or the host's application asks to close it
   is quitting without confirmation: the guest skips the close decision, answers `allow: true` and closes the Window.
 - A `close-request` for a window that is closing or closed is answered `allow: true`. A second `close-request` for a
   window whose decision is pending waits for the same decision.
-- `RunicWindow.RequestCloseAsync` in the guest asks the same decision locally: the guest runs the guard and, when it
+- `RaxWindow.RequestCloseAsync` in the guest asks the same decision locally: the guest runs the guard and, when it
   allows, closes the Window, which pushes `window-closed`.
-- A Window with a close drain (`RunicWindowOptions.CloseDrain`) answers `allow: true` once its guard
+- A Window with a close drain (`RaxWindowOptions.CloseDrain`) answers `allow: true` once its guard
   agreed, then stays open while its accepted work drains: its page receives `closing` with `draining: true` and stays
   connected. It pushes `window-closed` after the drain, which may take as long as the work does; the host keeps the
   hosted window, or the region, until then, and may show it as closing. `"force": true` skips the decision, not the
@@ -512,7 +512,7 @@ guest sets its stop timeout above the guest's drain.
 
 ## Presentation
 
-The guest's `IRunicWindowPresentation` of a hosted Window sends the requests of the base protocol; each names its
+The guest's `IRaxWindowPresentation` of a hosted Window sends the requests of the base protocol; each names its
 `window` and is answered with a [platform outcome](#platform-outcomes). A request whose presentation feature the
 `window-open` reply did not list is answered `outcome: "unavailable"` with `backend-unavailable`; the guest does not
 send it.
@@ -597,12 +597,12 @@ pushes each change.
   push's, as the window's web view applies it.
 - **A region's override.** With [`region-appearance/1`](#appearance-in-a-region-region-appearance1), a host can
   override members of the appearance for one region window. The guest merges the override into what that window's
-  pages receive; the `appearance` push itself, and `RunicGuestSession.Appearance`, stay the host's desktop appearance.
-- **Locale.** The guest's application locale (`IRunicApplicationLocale`) follows `locale`, unless the guest application
+  pages receive; the `appearance` push itself, and `RaxGuestSession.Appearance`, stay the host's desktop appearance.
+- **Locale.** The guest's application locale (`IRaxApplicationLocale`) follows `locale`, unless the guest application
   set a locale of its own; an application that sets none again (`null`) follows the host's again. A `locale` of `null`
   changes the guest's locale only when it followed a host locale before. A tag that is not one, and a language that is
   not one, are ignored. Runic's guest applies `hello`'s locale before its application's body runs, so its first Window
-  opens in it, and offers the values as `RunicGuestSession.Locale`, `Languages` and `Appearance`.
+  opens in it, and offers the values as `RaxGuestSession.Locale`, `Languages` and `Appearance`.
 - **Direction.** Each `window-open` names its Window's `locale`, and the host gives the window that locale's direction.
   When a Window's locale changes, such as when it follows the host's, the guest sends
   [`set-layout-direction`](#presentation) with the new locale's direction, or `"default"` for no locale; a guest
@@ -666,9 +666,9 @@ another item. A context menu's ids need to be unique in that menu only: its repl
 
 - **What the guest sends.** Runic's guest sends its application's menu bar (`DesktopHost.MenuBar`) for each of its
   hosted windows, with each item's state from the Window's command path, as a window of its own would show it: an item
-  is `enabled` when it is declared enabled and the Window's root ViewModel (`IRunicMenuCommandSource`) or the
+  is `enabled` when it is declared enabled and the Window's root ViewModel (`IRaxMenuCommandSource`) or the
   application's menu commands (`DesktopHost.MenuCommands`) can run it now, and `checked` is the first answer of that
-  path (`IRunicMenuCheckedSource`) or the declaration.
+  path (`IRaxMenuCheckedSource`) or the declaration.
 - **When.** After a successful `window-open` reply, the guest sends `set-menu-bar` when its bar has a menu, and again
   each time the application declares another bar, such as one with titles in another language; a bar that became empty
   is sent as `null`. When an item's state changes, the guest sends `update-menu-items` with the items that changed. A
@@ -680,7 +680,7 @@ another item. A context menu's ids need to be unique in that menu only: its repl
   item of the current bar is ignored, since the bar may have changed meanwhile; `checked` applies to check and radio
   items only. A host MAY coalesce the bars and updates that arrive while it rebuilds the window's native bar, and
   answer each request once a rebuild that shows it is done: Runic's host rebuilds a window's bar at most every 50
-  milliseconds, however many requests arrive. The host's policy decides each bar it would show (`IRunicHostedWindowPolicy.Menu`): it may show it, show
+  milliseconds, however many requests arrive. The host's policy decides each bar it would show (`IRaxHostedWindowPolicy.Menu`): it may show it, show
   a changed bar, such as one without an item or with an item of the host's own, or refuse it, which is answered
   `rejected` with `refused`, and the window then shows no menus of the guest. A hosted window never shows the host
   application's own menu bar. A request for a window the host closed is answered `unavailable` with `owner-closed`.
@@ -769,7 +769,7 @@ the same that its windows show for itself; a guest that is not Runic's chooses h
   ([security](#security-requirements)). Access the operating system grants through its picker is not handed over:
   a sandboxed guest (an App Sandbox on macOS, a Flatpak or Snap on Linux) may receive paths it cannot open, and a
   sandboxed host returns paths only it was granted. The guest then reports the error of its open.
-- **Policy.** The host's policy decides each dialog (`IRunicHostedWindowPolicy.DialogAsync`): show it, show it changed
+- **Policy.** The host's policy decides each dialog (`IRaxHostedWindowPolicy.DialogAsync`): show it, show it changed
   within its kind, such as with another initial directory, or refuse it, which is answered `rejected` with `refused`
   and which Runic's guest reports as `PermissionDenied`.
 - **When the window closes** while its dialog is open, also because the guest closed its Window, the host closes the
@@ -783,7 +783,7 @@ the same that its windows show for itself; a guest that is not Runic's chooses h
 ## Window services (`window-services/1`)
 
 With `window-services/1`, the guest's clipboard, monitors and file launcher of a hosted Window ask the host, which serves
-them for its own window, with its own rights, under its policy (`IRunicHostedWindowPolicy.ServiceAsync`) and its
+them for its own window, with its own rights, under its policy (`IRaxHostedWindowPolicy.ServiceAsync`) and its
 [limits](#limits); and the host forwards the files the user drops onto the window. Without the feature they report
 `OwnerUnavailable`, as in serve-only mode.
 
@@ -825,7 +825,7 @@ the window the request names:
   switching away and back ends it.
 - A guest's windows start guest-activated, its first one included: a link the user clicks in a guest's fresh window
   is refused until the user switches to it. A host that started the guest at the user's request may count the first
-  activation of the guest's first window as the user's (in .NET, `RunicGuestStartInfo.UserStarted`); since the guest
+  activation of the guest's first window as the user's (in .NET, `RaxGuestStartInfo.UserStarted`); since the guest
   chooses when it opens that window, a host should not do this by default. The host sees the user's work in the window when
   the user activates it later, chooses an item of its native menu bar, chooses an item of a context menu that the host
   showed while the user worked in the window, or drops files onto it. It does not see the user's input in the guest's
@@ -842,7 +842,7 @@ user copies elsewhere or replace it (such as with a command line or an account n
 guest cannot poll the clipboard in the background. A guest that the user works in can read the clipboard as any
 application with the focus can. The page's own copy and paste, such as Ctrl+C and Ctrl+V, use the host's web view and
 are not window services. The host's policy may require more, such as no reads at all, writes of plain text only, or
-allow more, such as writes from any window of a trusted guest (`RunicHostedServiceRequest.IsGuestActivated` tells it
+allow more, such as writes from any window of a trusted guest (`RaxHostedServiceRequest.IsGuestActivated` tells it
 whether the guest activated the window). A native application does not always have more: on Wayland only an application
 with the focus and a recent input event of the user can set the clipboard, and the host would otherwise set it, with
 its own focus, for a guest in the background. The clipboard's watch is not proxied: a guest learns of the content only
@@ -900,7 +900,7 @@ window with the base protocol's [`announce`](#presentation).
 ## Regions (`region/1`)
 
 With `region/1`, a host can show a guest Window in a **region** of one of its own pages instead of in a native window
-of its own. The host page holds an element, Runic's `<runic-hosted-region name="…">`, and the guest's page loads into
+of its own. The host page holds an element, Runic's `<rax-hosted-region name="…">`, and the guest's page loads into
 it in an `<iframe>`, from the guest's own loopback origin (**frame mode**). The engine lays the frame out, so the region
 follows the host page's size, scrolling, zoom and DPI; the user moves the keyboard focus into the region and out of it
 with Tab; and a screen reader reads the region as part of the host's window. The host page and the guest's page cannot
@@ -909,10 +909,10 @@ host page never sees ([frame admission](#frame-admission)). How a host page decl
 backend is the Views protocol's [`hosted-regions/1`](../application/README.md#hosted-regions).
 
 - **In use.** A host shows a Window in a region only while `region/1` is in use. Without it, the host's policy cannot
-  embed the Window (in .NET, `RunicHostedWindowRequest.CanEmbed` is `false`), and opens the window or refuses it as
+  embed the Window (in .NET, `RaxHostedWindowRequest.CanEmbed` is `false`), and opens the window or refuses it as
   without the feature.
 - **The host decides.** The host's policy decides at `window-open` whether a Window shows in a window or in a region
-  (in .NET, `RunicHostedWindowDecision.Embed`). The guest does not ask for either.
+  (in .NET, `RaxHostedWindowDecision.Embed`). The guest does not ask for either.
 - **Terms.** A **region window** is a guest Window whose `window-open` reply named `presentation: "region"`. Its **host
   window** is the host's native window whose page shows the region, or for a [browser host](#browser-hosts) the page
   in the user's browser. The region window is **attached** from its `region-attach` reply until its `region-detach`.
@@ -971,7 +971,7 @@ The host attaches a region window when its region is shown, and the guest answer
 
 ```json
 {"id":5,"kind":"region-attach","window":"w1","embedding":"frame","embedder":"http://127.0.0.1:38200","width":800,"height":520,"scale":1.5,"sizing":"fill","allowSameSite":true}
-{"id":5,"ok":true,"frame":{"url":"http://[::1]:40117/_runic_frame/Xk2bT9…","sameSite":false}}
+{"id":5,"ok":true,"frame":{"url":"http://[::1]:40117/_rax_frame/Xk2bT9…","sameSite":false}}
 ```
 
 | Member | Contract |
@@ -988,7 +988,7 @@ Reply members:
 
 | Member | Contract |
 | --- | --- |
-| `frame.url` | A new one-time **frame launch address**: `http://`, a loopback literal and the frame surface's port, and a path that ends in `/_runic_frame/<code>` (a surface of a shared listener has a path of its own before it), at most 2,048 characters. |
+| `frame.url` | A new one-time **frame launch address**: `http://`, a loopback literal and the frame surface's port, and a path that ends in `/_rax_frame/<code>` (a surface of a shared listener has a path of its own before it), at most 2,048 characters. |
 | `frame.sameSite` | `true` when the guest fell back to the embedder's loopback family, `false` otherwise. A host logs a warning when it is `true`. |
 
 - **Before the reply** the guest revokes the frame code and token of the window's earlier attach, if any, sets the
@@ -1057,7 +1057,7 @@ The guest reports the state of the page that the window's frame token admitted:
 | `revoked` | The guest revoked the token after a [launch conflict](#frame-admission). The host detaches the window and MAY attach it again. |
 
 The guest pushes it only while the window is attached, in order. The host shows the region as loading from its
-`region-attach` until `connected` (in .NET, `RunicHostedRegion.State`), and tells its page with the Views protocol's
+`region-attach` until `connected` (in .NET, `RaxHostedRegion.State`), and tells its page with the Views protocol's
 [`hosted-region-loading/1`](../application/README.md#loading-and-failure), so the page keeps its own content over the
 frame until then: an engine also finishes loading a frame whose navigation failed. The host application decides how long
 a region may load, and can give it up or attach it again with a new code.
@@ -1080,13 +1080,13 @@ listener of the loopback family that the [guest origin](#guest-origin) rule choo
    generator, in base64url without padding (43 characters), for the reply's `frame.url`. It is one-time and expires
    30 seconds after the reply if no request used it.
 2. **Frame token.** The first request with the code is answered `303 See Other` to the page, with a **frame token** in
-   the address's fragment, such as `Location: /index.html#runic-frame=<token>`: 32 random bytes in base64url. The
+   the address's fragment, such as `Location: /index.html#rax-frame=<token>`: 32 random bytes in base64url. The
    response carries `Cache-Control: no-store`. The code is then spent. A fragment is never sent to a server and never appears in
    a `Referer`.
 3. **The page keeps it.** The guest's page script reads the token before any other script of the page runs, removes
    it from the address (`history.replaceState`), and keeps it in `sessionStorage` under a key that names its surface's
    path, so a reload of the frame, or of its crashed content process, reconnects. It offers the token only with its
-   Bridge WebSocket upgrade, as the subprotocol `Sec-WebSocket-Protocol: runic-desktop.<token>`, never in a URL's path
+   Bridge WebSocket upgrade, as the subprotocol `Sec-WebSocket-Protocol: rax-desktop.<token>`, never in a URL's path
    or query. A frame surface's bootstrap script carries no credential and needs no token: a `<script src>` cannot send
    a header, and the surface's session credential never leaves the guest process.
 4. **One page at a time.** A token admits one connected page at a time: a WebSocket upgrade with the token, while a
@@ -1103,13 +1103,13 @@ an origin before the first attach, `Referrer-Policy: no-referrer`, and no `X-Fra
 ignore `X-Frame-Options` when `frame-ancestors` is present, and leaving it out avoids depending on that. A content
 handler's own `Content-Security-Policy` header is sent as a second header, as on any surface. The guest's other
 surfaces, and the host's, keep `frame-ancestors 'self'`, so a guest cannot frame its host's pages. The window-mode
-launch binding (`/_runic_launch/` and its cookie) does not apply on a frame surface.
+launch binding (`/_rax_launch/` and its cookie) does not apply on a frame surface.
 
 The host page holds only the frame's `src`, whose code the frame's own navigation spends. It can read neither the
 frame's address nor its storage, which are cross-origin, and a `fetch` of the code returns an opaque or blocked
 response but spends the code, so the frame then fails with a launch conflict. A host page can therefore show the
 guest's page or keep it from loading, but never act as it. A host that forwards its page's console messages redacts
-the value of `#runic-frame=` in them: an engine's message for a frame that `frame-ancestors` blocked can carry the
+the value of `#rax-frame=` in them: an engine's message for a frame that `frame-ancestors` blocked can carry the
 frame's full address.
 
 ### Guest origin
@@ -1206,7 +1206,7 @@ value or `null`, which keeps the host's desktop value; an absent member is `null
 
 - **One window.** The override applies to the named region window's pages only, also to a
   [component](#component-mode-region-component1)'s connection. Windows that the region window owns open in window mode
-  with the desktop's appearance, and so do the guest's other windows. `RunicGuestSession.Appearance` stays the
+  with the desktop's appearance, and so do the guest's other windows. `RaxGuestSession.Appearance` stays the
   desktop's, and the host's own pages are untouched.
 - **Window-mode windows.** A host sends neither member for a window shown in a window. A guest ignores `appearance` in
   a reply without `"region"`, and a `region-appearance` push for a window that is not a region window of the channel,
@@ -1262,17 +1262,17 @@ host page as without the feature.
 - **A guest without the feature**, such as Runic's 0.18 guest: the feature is not in use, so the host sends neither
   member. Runic's host still shows a window that its policy embeds with an override, with the desktop's appearance,
   and logs one warning for the window; its policy can see beforehand whether the override applies
-  (`RunicHostedWindowRequest.CanOverrideAppearance`).
+  (`RaxHostedWindowRequest.CanOverrideAppearance`).
 - **A host without the feature** never lists it, and nothing changes.
 - **Pages.** The Views `override` member and the `hosted-regions/1` `colorScheme` member are additive: older clients
   ignore them, as both sides ignore members they do not know. An older guest page still receives the merged values,
   but its combined appearance prefers the engine's media queries.
 
-In .NET the host sets the override with `RunicHostedRegionOptions.Appearance` and `RunicHostedRegion.SetAppearanceAsync`,
-which takes a `RunicHostedAppearance`, a record whose `null` members keep the desktop's values and whose
+In .NET the host sets the override with `RaxHostedRegionOptions.Appearance` and `RaxHostedRegion.SetAppearanceAsync`,
+which takes a `RaxHostedAppearance`, a record whose `null` members keep the desktop's values and whose
 `DesktopColorScheme.NoPreference` reads as `null`. `SetAppearanceAsync` accepts an override while the region window is
 detached and records it for the next page; it returns `false` only for a region that ended and for a guest that does
-not implement the feature (`RunicHostedRegion.CanSetAppearance`). All of it is experimental under `RUNICDESK103`.
+not implement the feature (`RaxHostedRegion.CanSetAppearance`). All of it is experimental under `RAXDESK103`.
 
 ### Features in a region
 
@@ -1331,7 +1331,7 @@ The guest never takes the keyboard focus from the host page:
 
 - **The host page removes the region**, reloads, navigates or crashes: the host pushes `region-detach` with `removed`,
   `reload` or `crashed`. The guest's Window stays open and detached. The host attaches it again when a region of the
-  same name appears in the same host window (in .NET, `RunicHostedRegionOptions.ReattachOnReload`), or closes it with
+  same name appears in the same host window (in .NET, `RaxHostedRegionOptions.ReattachOnReload`), or closes it with
   `close-request`.
 - **The host decides a departure**, such as a wizard's Back or Next, or a close of the host window: it asks the guest
   with `close-request` first, as for a user's close, and the region window closes only when the guest allows.
@@ -1349,14 +1349,14 @@ The guest never takes the keyboard focus from the host page:
 ### Browser hosts
 
 A **browser host** is a host whose pages run in the user's installed browser, such as a Runic application that runs
-serve-only (`RUNIC_APPLICATION_SERVE_ONLY=1`). It has no native window of its own, so it shows a guest's Windows only
+serve-only (`RAX_APPLICATION_SERVE_ONLY=1`). It has no native window of its own, so it shows a guest's Windows only
 in regions of its pages, with fewer features than a host with native windows:
 
 - **Features.** Its `hello` lists `region/1`, `region-component/1` and `region-appearance/1` alone. Without `menus/1`, `dialogs/1` and `window-services/1`, a guest's
   menus, dialogs and window services report `OwnerUnavailable`, as in serve-only mode.
 - **No windows of their own.** It answers a `window-open` that its policy does not show in a region `rejected` with
   `refused`, so the guest's open fails with `hosted-window-refused`. Owned windows are among them. In .NET,
-  `RunicHostedWindowRequest.CanOpenWindow` is `false` and only `RunicHostedWindowDecision.Embed` and `EmbedComponent`
+  `RaxHostedWindowRequest.CanOpenWindow` is `false` and only `RaxHostedWindowDecision.Embed` and `EmbedComponent`
   show a window.
 - **Presentation.** A region window's `features` list neither `present` nor `owned-windows`. `present` and `announce`
   are answered `unavailable` with `backend-unavailable`: the host can neither bring the user's browser forward nor speak
@@ -1396,10 +1396,10 @@ layout, and without a frame boundary for focus, drops and accessibility. Several
   trust domains merge at the page; the backends stay separate processes, each with its own channel and policy.
   Component mode is for applications of the same vendor.
 - **Both sides opt in.** The guest lists `region-component/1` in its `hello` reply only when its application allows
-  component embedding for the host the offer names (in .NET, `RunicGuestOptions.AllowComponentEmbedding`, a filter like
+  component embedding for the host the offer names (in .NET, `RaxGuestOptions.AllowComponentEmbedding`, a filter like
   `AcceptHost`, not a security boundary). The host lists it when it implements it, and shows a window as a component
-  only when its policy decides so (in .NET, `RunicHostedWindowDecision.EmbedComponent`, which
-  `RunicHostedWindowRequest.CanEmbedComponent` allows) and its page's Content-Security-Policy admits the guest's origin
+  only when its policy decides so (in .NET, `RaxHostedWindowDecision.EmbedComponent`, which
+  `RaxHostedWindowRequest.CanEmbedComponent` allows) and its page's Content-Security-Policy admits the guest's origin
   ([the host page](#the-host-page)). Without the feature in use, the host's policy cannot decide it, and a guest answers
   `embedding: "component"` with `embedding-unsupported`; frame mode still applies.
 
@@ -1407,7 +1407,7 @@ layout, and without a frame boundary for focus, drops and accessibility. Several
 
 ```json
 {"id":5,"kind":"region-attach","window":"w1","embedding":"component","embedder":"http://127.0.0.1:38200","width":800,"height":520,"scale":1.5,"allowSameSite":true}
-{"id":5,"ok":true,"component":{"module":"http://127.0.0.1:40117/w1/_runic_component/component.js","url":"ws://127.0.0.1:40117/w1/_webui_ws_connect","token":"q3VtYm…","sameSite":true}}
+{"id":5,"ok":true,"component":{"module":"http://127.0.0.1:40117/w1/_rax_component/component.js","url":"ws://127.0.0.1:40117/w1/_webui_ws_connect","token":"q3VtYm…","sameSite":true}}
 ```
 
 `embedder`, `width`, `height`, `scale` and `allowSameSite` are those of [`region-attach`](#region-attach); `sizing` does
@@ -1415,7 +1415,7 @@ not apply, since the component takes part in the host page's layout. Reply membe
 
 | Member | Contract |
 | --- | --- |
-| `component.module` | The address of the component build's module: `http://`, a loopback literal and the component surface's port, and a path that ends in `/_runic_component/` and the module the build's manifest names, ending in `.js`; at most 2,048 characters, without a query or fragment |
+| `component.module` | The address of the component build's module: `http://`, a loopback literal and the component surface's port, and a path that ends in `/_rax_component/` and the module the build's manifest names, ending in `.js`; at most 2,048 characters, without a query or fragment |
 | `component.url` | The WebSocket address the component connects to: `ws://` on the module's authority, with a path that ends in `/_webui_ws_connect`; at most 2,048 characters |
 | `component.token` | A new **component token**: 32 bytes from a cryptographically secure random generator, in base64url without padding (43 characters) |
 | `component.sameSite` | `true` when the component surface is of the embedder's own site ([component origin](#component-origin)), `false` otherwise |
@@ -1458,8 +1458,8 @@ scheme sources `http:` and `ws:`.
 
 #### Component build
 
-A guest's surface serves its **component build** below `_runic_component/`, as the `component` build target of
-`@runic-artifex/vite-plugin-runic` writes it: the manifest `runic-component.json`
+A guest's surface serves its **component build** below `_rax_component/`, as the `component` build target of
+`@runic-artifex/vite-plugin-rax` writes it: the manifest `rax-component.json`
 (`{"version": 1, "name", "module", "tag"}`), the module and its chunks and assets.
 
 - It answers `GET` and `HEAD` only with an `Origin` that is the embedder of the window's current component attach,
@@ -1468,7 +1468,7 @@ A guest's surface serves its **component build** below `_runic_component/`, as t
   component is attached get `403` (diagnostic `component-origin-not-allowed`). It serves no pages (`.html`, folders)
   there, sets no cookie, and the files carry no credential.
 - The guest reads the manifest through its own surface, with the embedder's `Origin`, to answer the attach. `module` is
-  a relative path below `_runic_component/` that ends in `.js`.
+  a relative path below `_rax_component/` that ends in `.js`.
 
 #### Component admission
 
@@ -1480,7 +1480,7 @@ it. Instead:
    [`hosted-region-content`](../application/README.md#hosted-regions).
 2. **Upgrade.** The guest admits a WebSocket upgrade of `component.url` only on the listener that serves the component,
    only with `Origin` equal to `embedder` (otherwise `403`, `origin-not-allowed`), and only with the subprotocol
-   `runic-desktop.<token>` (otherwise `401`, `credential-required`). The token is compared in constant time. No cookie
+   `rax-desktop.<token>` (otherwise `401`, `credential-required`). The token is compared in constant time. No cookie
    takes part. The token is never in a URL.
 3. **One page at a time.** An upgrade with the token while a page that it admitted is connected is refused with `403`.
    A component that lost its connection connects again with the same token while the window stays attached.
@@ -1509,8 +1509,8 @@ on the component surface, and the component, whose page is the host page, reache
   capability of at least 128 random bits.
 - **Uploads.** The upload's custom headers need a CORS preflight. The guest answers an `OPTIONS` of the upload address
   from the embedder with `204`, `Access-Control-Allow-Origin` repeating it, `Access-Control-Allow-Credentials: true`,
-  `Access-Control-Allow-Methods: POST` and `Access-Control-Allow-Headers: Content-Type, X-Runic-Upload-Token,
-  X-Runic-Upload-Name`, and any other origin with `403`. The `POST` must come from the embedder and carry the
+  `Access-Control-Allow-Methods: POST` and `Access-Control-Allow-Headers: Content-Type, X-Rax-Upload-Token,
+  X-Rax-Upload-Name`, and any other origin with `403`. The `POST` must come from the embedder and carry the
   connection's upload token, as on any surface; its answer carries the same `Access-Control-Allow-Origin` and
   `-Credentials`.
 - After the detach, the frame and window rules of `blobs/1` apply again.
@@ -1520,7 +1520,7 @@ on the component surface, and the component, whose page is the host page, reache
 - The host pushes the reply's `module`, `url` and `token` to the page that declared the region, as
   [`hosted-region-content`](../application/README.md#hosted-regions) with `embedding: "component"`. The page imports the
   module, creates the element whose name the module exports as `tag`, and connects it with `url` and `token`
-  (`<runic-hosted-region>` does this). A component that is removed closes its connection.
+  (`<rax-hosted-region>` does this). A component that is removed closes its connection.
 - **Content-Security-Policy.** A host page with a policy must admit the component surface's origin in `script-src` and
   `connect-src`. Its port changes with each run, so a host page of an embedded host names `http://127.0.0.1:*` and
   `ws://127.0.0.1:*`; a browser host's page needs `http:` and `ws:` ([component origin](#component-origin)). A module
@@ -1528,7 +1528,7 @@ on the component surface, and the component, whose page is the host page, reache
 - **Local Network Access.** Engines that gate requests from public pages to loopback addresses, such as Chromium,
   admit a host page that is on a loopback address itself, as Runic's host pages are.
 - **Permissions.** A component has the host page's permissions and its drops, keys and focus; the frame's permissions
-  policy (`RunicHostedRegionOptions.Permissions`) does not apply.
+  policy (`RaxHostedRegionOptions.Permissions`) does not apply.
 
 #### Elevated guests
 
@@ -1560,7 +1560,7 @@ the backstop.
 
 The host treats either of these as the guest going away: the host channel closes, or the guest process exits. It
 closes the guest's hosted windows (an application may show its own error page instead, D055.8), ends the guest's
-process tree if it still runs, and reports the exit code (`RunicHostedApplication.Exited`).
+process tree if it still runs, and reports the exit code (`RaxHostedApplication.Exited`).
 
 ### Page reloads and crashes
 
@@ -1624,18 +1624,18 @@ page.
 | Send timeout | 10 seconds for one message | The sender closes the connection |
 | Open windows of a guest | The host's policy | `window-open` `rejected` with `refused` |
 | Requests per window | The host's policy, such as a rate | `rejected` with `capacity` |
-| Menu requests per window (`set-menu-bar`, `update-menu-items`, `show-context-menu`) | The host's policy; Runic's host: 20 a second after a burst of 20 (`RunicHostedLimits`) | `rejected` with `capacity` |
-| Menu requests of a guest, across its windows | The host's policy; Runic's host: 80 a second after a burst of 80 (`RunicHostedLimits`), which also bounds the native menu bar rebuilds of the guest's windows | `rejected` with `capacity` |
+| Menu requests per window (`set-menu-bar`, `update-menu-items`, `show-context-menu`) | The host's policy; Runic's host: 20 a second after a burst of 20 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Menu requests of a guest, across its windows | The host's policy; Runic's host: 80 a second after a burst of 80 (`RaxHostedLimits`), which also bounds the native menu bar rebuilds of the guest's windows | `rejected` with `capacity` |
 | Native menu bar rebuilds per window | The host's choice; Runic's host: one per 50 milliseconds, coalescing the requests meanwhile | — |
 | Dialogs per window | 1 | `rejected` with `busy` |
-| Dialogs of a guest at once, across its windows | The host's policy; Runic's host: 1 (`RunicHostedLimits`) | `rejected` with `busy` |
-| Dialogs of a guest over time, across its windows | The host's policy; Runic's host: 10 per ten seconds after a burst of 10 (`RunicHostedLimits`), counting dialogs the guest cancelled | `rejected` with `busy` |
+| Dialogs of a guest at once, across its windows | The host's policy; Runic's host: 1 (`RaxHostedLimits`) | `rejected` with `busy` |
+| Dialogs of a guest over time, across its windows | The host's policy; Runic's host: 10 per ten seconds after a burst of 10 (`RaxHostedLimits`), counting dialogs the guest cancelled | `rejected` with `busy` |
 | Context menus | The active window's, inside its viewport | `rejected` with `refused`; the point is clamped |
 | Dialog title, message and detail | 1,024, 4,096 and 4,096 characters | `rejected` with `invalid-request` |
-| Clipboard and monitor requests of a guest, across its windows | The host's policy; Runic's host: 20 a second after a burst of 20 (`RunicHostedLimits`) | `rejected` with `capacity` |
-| Files and links a guest opens, across its windows | The host's policy; Runic's host: 5 per ten seconds after a burst of 5 (`RunicHostedLimits`) | `rejected` with `capacity` |
-| Requests that can activate a window (`present`, `minimize`, `set-visible`, `set-full-screen`, `toggle-maximized`), across a guest's windows | The host's policy; Runic's host: 2 a second after a burst of 3 (`RunicHostedLimits`) | `rejected` with `capacity` |
-| Announcements of a guest, across its windows | The host's policy; Runic's host: 2 a second after a burst of 5 (`RunicHostedLimits`); `assertive` only from the window the user works in | `rejected` with `capacity`; made `polite` |
+| Clipboard and monitor requests of a guest, across its windows | The host's policy; Runic's host: 20 a second after a burst of 20 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Files and links a guest opens, across its windows | The host's policy; Runic's host: 5 per ten seconds after a burst of 5 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Requests that can activate a window (`present`, `minimize`, `set-visible`, `set-full-screen`, `toggle-maximized`), across a guest's windows | The host's policy; Runic's host: 2 a second after a burst of 3 (`RaxHostedLimits`) | `rejected` with `capacity` |
+| Announcements of a guest, across its windows | The host's policy; Runic's host: 2 a second after a burst of 5 (`RaxHostedLimits`); `assertive` only from the window the user works in | `rejected` with `capacity`; made `polite` |
 | Clipboard reads and writes, launches | The window the user works in only, by default; writes also within a second after | `rejected` with `refused` |
 | Clipboard content, a read's value | One message; the host reads no more than that | `failed` with `too-large` |
 | Dropped paths, monitors | 1,024 paths, 64 monitors | — |
@@ -1647,7 +1647,7 @@ page.
 | Start (offer to `hello` reply) | 30 seconds by default, on both sides | Guest exits; host ends the guest |
 | Stop (`shutdown` to exit) | 10 seconds by default | Host ends the guest's process tree |
 | Host gone to exit | 10 seconds | Guest process exits |
-| `set-title` per window ([regions](#regions-region1)) | The host's policy; Runic's host: 10 a second after a burst of 10 (`RunicHostedLimits`) | `rejected` with `capacity` |
+| `set-title` per window ([regions](#regions-region1)) | The host's policy; Runic's host: 10 a second after a burst of 10 (`RaxHostedLimits`) | `rejected` with `capacity` |
 | `resize` of a region window | Counts toward the requests that can activate a window | `rejected` with `capacity` |
 | `region-bounds` pushes | Coalesced per window, at most one per animation frame of the host page | — |
 | `region-attach` per window | One waiting for its reply | — |
@@ -1658,7 +1658,7 @@ page.
 
 ## Host start failures
 
-A host reports a guest that it cannot host with one failure code (`RunicHostedApplicationException.Code` in .NET).
+A host reports a guest that it cannot host with one failure code (`RaxHostedApplicationException.Code` in .NET).
 The vocabulary is open.
 
 | Code | Cause |
@@ -1689,7 +1689,7 @@ that is not valid).
 
 | Version | Release | Change |
 | --- | --- | --- |
-| 1 | 0.17 | First version, experimental (`RUNICDESK103`). 0.18 added, without a version change, the features `region/1` and `region-component/1`, and 0.19 added `region-appearance/1`. |
+| 1 | 0.17 | First version, experimental (`RAXDESK103`). 0.18 added, without a version change, the features `region/1` and `region-component/1`, and 0.19 added `region-appearance/1`. |
 
 ## Security requirements
 
@@ -1770,7 +1770,7 @@ application is in the [security guide](../../docs/security.md#hosted-application
 | T11 | A local process that read one of the pipes, such as the guest's standard output in a log, opens the channel first | It needs both the key (standard output) and the host proof (standard input) |
 | T12 | Another local user fills the listener's unauthenticated slots, or sends large first messages, to keep the host out | The oldest pending connection is closed for a new one, the hello timeout is 2 seconds, a first message is at most 16 KiB, and the host retries within its start timeout |
 | T13 | A host that never answers, or a guest event handler that blocks, hangs the other side | The request timeout; a guest raises a window's events off the channel's receive loop and bounds its sends |
-| T14 | A malicious guest snoops on the clipboard, such as a password the user copies in another application, or replaces it (pastejacking), also by making its own window active first | Reads and writes only for the window the user works in by default, not for one that became active within two seconds after any guest's request that can activate one of its windows (`window-open`, `present`, `minimize`, `set-visible`, `set-full-screen`, `toggle-maximized`, `window-closed`, the end of its dialogs and context menus, and a host policy's decision that did not answer at once), host-wide across guests, nor the first activation of a window whose activation the guest asked for and the desktop deferred, however late, writes also within a second after; only the host's own UI gives the window back to the user (the user's later activation, a choice in its native menu bar or in a context menu shown while the user worked in it, a drop), never a shortcut or the page; the WebView2 page's key and drop reports carry a token the page cannot read; no clipboard watch; the service rate and the rate of requests that can activate a window. Residual: a guest the user works in reads what the clipboard holds and writes it, as any focused application can; a policy can refuse reads or narrow writes. The host's own windows are not tracked: when one of them closes, hides or minimizes by itself, such as a finished progress window, the desktop may activate a guest's window, which then counts as the user's. With `RunicGuestStartInfo.UserStarted`, the guest's first window counts as the user's when it is first activated, whenever the guest opens it. A guest's process runs as the user, so it can reach the desktop's own interfaces, such as the global menu's D-Bus objects, as any of the user's processes can; this rule covers what the protocol gives it. |
+| T14 | A malicious guest snoops on the clipboard, such as a password the user copies in another application, or replaces it (pastejacking), also by making its own window active first | Reads and writes only for the window the user works in by default, not for one that became active within two seconds after any guest's request that can activate one of its windows (`window-open`, `present`, `minimize`, `set-visible`, `set-full-screen`, `toggle-maximized`, `window-closed`, the end of its dialogs and context menus, and a host policy's decision that did not answer at once), host-wide across guests, nor the first activation of a window whose activation the guest asked for and the desktop deferred, however late, writes also within a second after; only the host's own UI gives the window back to the user (the user's later activation, a choice in its native menu bar or in a context menu shown while the user worked in it, a drop), never a shortcut or the page; the WebView2 page's key and drop reports carry a token the page cannot read; no clipboard watch; the service rate and the rate of requests that can activate a window. Residual: a guest the user works in reads what the clipboard holds and writes it, as any focused application can; a policy can refuse reads or narrow writes. The host's own windows are not tracked: when one of them closes, hides or minimizes by itself, such as a finished progress window, the desktop may activate a guest's window, which then counts as the user's. With `RaxGuestStartInfo.UserStarted`, the guest's first window counts as the user's when it is first activated, whenever the guest opens it. A guest's process runs as the user, so it can reach the desktop's own interfaces, such as the global menu's D-Bus objects, as any of the user's processes can; this rule covers what the protocol gives it. |
 | T15 | A malicious guest opens files or links to run programs, phish or flood the desktop | Only `http`, `https` and `mailto` links and files the user gave the guest, only for the window the user works in and not one the guest activated itself (as for T14), by default; the host's launcher's own rules (no programs, scripts or `mailto` attachments, the `ms-settings` page rule); the launch rate |
 | T16 | Paths in a drop or in the given set lead a guest elsewhere: a page forges a drop, a guest names a path through a given one (`../`), opens a file it wrote at a save dialog's destination, or replaces a given file, or links it to another, before it opens it | Dropped paths come from the host's platform only, never from a page; the page's `target` and `effect` are routing hints; given paths are compared without `.` and `..` segments, only open and folder dialogs and drops give paths, a folder the user chose does not give its contents, and a given path opens only while its file identity and its target with links resolved are the ones it had when given, checked again through the file the host opens for the launch: Linux launches that descriptor, Windows holds it, sharing neither delete nor write, across `ShellExecute`. Residual: macOS checks the path right before the launch, so a guest that wins that race there opens its own file, with the same user's rights and the launcher's rules; a change of content that keeps the file's identity (a rewrite in place, a new mode) passes everywhere; the opened application reads the path after the launch |
 | T17 | A malicious guest speaks through the user's screen reader as the host application, such as a fake security alert, or floods it | Announcements are bounded by a rate, and `assertive` ones, which interrupt, come only from the window the user works in; others are `polite`. Residual: an announcement's text is the guest's, as its dialogs' are (T5); a policy can refuse or reword announcements. |
@@ -1780,7 +1780,7 @@ Same-user processes are outside what Runic protects ([security guide](../../docs
 any process of the user that knows a guest's hosted parameter can host it, see its pages and answer its dialogs. An
 elevated guest of the [elevated pair](#elevated-host) is the exception: processes of its user that do not run elevated
 can host it only through an elevating launcher (T18).
-`RunicGuestOptions.AcceptHost` filters hosts by their name and version for the product's sake; it is not a security
+`RaxGuestOptions.AcceptHost` filters hosts by their name and version for the product's sake; it is not a security
 boundary.
 
 #### Threats in a region
@@ -1791,7 +1791,7 @@ The threats of [regions](#regions-region1) (`region/1`), of [component mode](#co
 | --- | --- | --- |
 | T19 | A compromised host page, such as one with injected script or one that renders remote content, clickjacks an attached guest: it lays elements over the frame, makes it transparent, or moves it under the pointer before a click; or it misreports how the focus entered the region | Outside the host's threat model: the guest trusts its host as it trusts its own native dialogs (T7), and the host can already forge its dialogs' results, decide its closes and invoke its menu items. Such a page cannot attach a guest, since only the host's backend receives frame launch codes, and it already drives the host's own Views. Residual, not mitigated by Runic: host pages that render untrusted content should not embed guests; a guest can guard a sensitive confirmation itself, such as with IntersectionObserver v2 on Chromium |
 | T20 | A guest's frame takes the keyboard focus from the host page with script and reads keystrokes meant for the host | `present` never takes the focus from the host page; focus that entered the region without the user's Tab or click counts as the guest's for the window services. Residual: the guest's page reads the keys typed while it has the focus, as a process of the same user can at the desktop level |
-| T21 | A frame launch code or frame token leaks, such as through a console message of a framing that `frame-ancestors` blocked, or the host page uses the code itself | Codes are one-time and short-lived, and come only over the channel; the token is in a fragment, never sent to a server or in a `Referer`, and is removed from the address; a token admits one connected page at a time and dies at detach; a spent code presented again revokes the token; `frame-ancestors` admits only the embedder; console forwarding redacts `#runic-frame=`. Residual: a host page can keep the guest's page from loading by spending its code |
+| T21 | A frame launch code or frame token leaks, such as through a console message of a framing that `frame-ancestors` blocked, or the host page uses the code itself | Codes are one-time and short-lived, and come only over the channel; the token is in a fragment, never sent to a server or in a `Referer`, and is removed from the address; a token admits one connected page at a time and dies at detach; a spent code presented again revokes the token; `frame-ancestors` admits only the embedder; console forwarding redacts `#rax-frame=`. Residual: a host page can keep the guest's page from loading by spending its code |
 | T22 | The guest's surface receives the host page's cookies, or its frame shares the host page's renderer process | The frame surface is cross-site to the host page ([guest origin](#guest-origin)), and frame admission uses no cookie. Residual: the same-site fallback, which only an embedded host allows and logs; and in engines without site isolation (WebKit) the frame shares the host page's content process, which the same-origin policy still separates |
 | T23 | A process that does not run elevated renders or drives an elevated guest's page, such as an installed browser or a process that obtained a frame launch code or token | [Elevated-peer admission](#elevated-peer-admission) on every listener of an elevated guest; on macOS an elevated guest refuses region mode. Residual: on Windows a process that an elevated process handed or let inherit its connected socket passes, as that process chose to, and so do services of High or System integrity |
 | T24 | A component's code reads or changes the host page, uses its Bridge, or keeps running after the region went; the host page reads the guest's token or state and acts as the guest's page | Inherent to [component mode](#component-mode-region-component1), which merges the two trust domains at the page: both sides opt in, for applications of the same vendor, and each backend keeps its own policy for what the other's page asks. The token dies at detach, and the component's connection with it. Residual: a host that embeds a component trusts the guest's code as its own page's, and the reverse |
@@ -1799,7 +1799,7 @@ The threats of [regions](#regions-region1) (`region/1`), of [component mode](#co
 | T26 | Another origin loads the guest's component build or reaches its blobs and uploads through CORS | The build, blob reads that name an origin and uploads are granted to the embedder of the current attach alone, with `Vary: Origin`; nothing before an attach or after a detach. Residual: a no-cors embedding of a blob, such as an `<img>` on another page, works with its URL alone while the component is attached, as the URL is the capability |
 | T27 | A host sets an appearance that makes the guest misleading or unreadable: a forced palette with low contrast, an extreme text scale, a dark scheme with a light page | Inside T7: the guest trusts its host, which already shows and lays out its frame. The values are bounded (`textScale` 0.5 to 4, `#rrggbb` colours), and the guest reads anything else as the desktop's. Residual: a host can still pick an ugly palette |
 | T28 | The override, or the desktop appearance it is merged with, reaches someone it should not | The override is the host application's own choice, not desktop data, and reaches only the region window's pages. The desktop members merged with it follow the [locality rule](../application/README.md#appearance): a guest that pushes `null` for pages that other computers can reach keeps doing so for those members. The host page never sees the override; it receives only `colorScheme`, which its own host already knows. The guest cannot send an override back |
-| T29 | A compromised host page sets or changes a region's appearance | No page message sets it, only the host application (in .NET, `RunicHostedRegionOptions.Appearance` and `RunicHostedRegion.SetAppearanceAsync`); `hosted-region-content` and `hosted-region-update` carry `colorScheme` from the producer to the page only |
+| T29 | A compromised host page sets or changes a region's appearance | No page message sets it, only the host application (in .NET, `RaxHostedRegionOptions.Appearance` and `RaxHostedRegion.SetAppearanceAsync`); `hosted-region-content` and `hosted-region-update` carry `colorScheme` from the producer to the page only |
 
 A flood of overrides is bounded like any push: the host coalesces them per window, and the channel's message limits
 apply; pushes from a trusted host are not rate-limited further. An override from the host of an

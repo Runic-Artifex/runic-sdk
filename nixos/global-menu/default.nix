@@ -1,6 +1,6 @@
 # The Linux global menu (B10, D036.9) on real desktops, in VMs: Plasma 6 on X11 and on Wayland, and GNOME. Each boots
-# the desktop and runs tests/native/Runic.Desktop.Gtk4.Smoke --global-menu-session for GTK 3 and GTK 4 (published with
-# NativeAOT; its path in RUNIC_GLOBAL_MENU_SMOKE).
+# the desktop and runs tests/native/RunicArtifex.Desktop.Gtk4.Smoke --global-menu-session for GTK 3 and GTK 4 (published with
+# NativeAOT; its path in RAX_GLOBAL_MENU_SMOKE).
 # - Plasma: with the Global Menu applet in the panel, kded owns com.canonical.AppMenu.Registrar and the window's bar goes
 #   global. On X11 kded knows the window (GetMenuForWindow); on both, KWin reports the window's application menu
 #   (hasApplicationMenu, read by a KWin script) and plasmashell reads the menu (GetLayout from plasmashell's connection,
@@ -11,7 +11,7 @@
 # They need KVM and run outside the sandbox:
 #
 #   nix build .#global-menu-plasma-x11.driver
-#   RUNIC_GLOBAL_MENU_SMOKE=/path/to/Runic.Desktop.Gtk4.Smoke result/bin/nixos-test-driver --no-interactive -o out
+#   RAX_GLOBAL_MENU_SMOKE=/path/to/RunicArtifex.Desktop.Gtk4.Smoke result/bin/nixos-test-driver --no-interactive -o out
 { pkgs }:
 let
   lib = pkgs.lib;
@@ -22,7 +22,7 @@ let
     "--setenv=LIBGL_ALWAYS_SOFTWARE=1"
   ];
   # Owns the registrar name on the session bus, as a GNOME extension could; for the GNOME case.
-  registrar = pkgs.writers.writePython3 "runic-test-registrar" {
+  registrar = pkgs.writers.writePython3 "rax-test-registrar" {
     libraries = [ pkgs.python3Packages.pygobject3 ];
   } ''
     from gi.repository import Gio, GLib
@@ -42,13 +42,13 @@ let
     };
     systemd.tmpfiles.rules = [ "d /run/test 0777 root root -" ];
     environment.systemPackages = [ pkgs.dbus pkgs.gobject-introspection ];
-    environment.etc."runic-test/registrar".source = registrar;
+    environment.etc."rax-test/registrar".source = registrar;
   };
   helpers = ''
     import os
     from datetime import timedelta
 
-    smoke = os.environ["RUNIC_GLOBAL_MENU_SMOKE"]
+    smoke = os.environ["RAX_GLOBAL_MENU_SMOKE"]
     bus = "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus XDG_RUNTIME_DIR=/run/user/1000"
 
     def user(command):
@@ -194,7 +194,7 @@ let
         machine.screenshot("plasma-applet")
   '';
   plasma = x11: pkgs.testers.runNixOSTest {
-    name = "runic-global-menu-plasma-${if x11 then "x11" else "wayland"}";
+    name = "rax-global-menu-plasma-${if x11 then "x11" else "wayland"}";
     nodes.machine = {
       imports = [ common ];
       services.xserver.enable = x11;
@@ -221,7 +221,7 @@ in
   plasma-wayland = plasma false;
 
   gnome = pkgs.testers.runNixOSTest {
-    name = "runic-global-menu-gnome";
+    name = "runic-artifex-global-menu-gnome";
     nodes.machine = {
       imports = [ common ];
       services.displayManager.gdm.enable = true;
@@ -252,7 +252,7 @@ in
 
           with subtest(f"{toolkit}: also while another client owns the registrar"):
               assert not registrar_owned()
-              user("systemd-run --user --unit registrar /etc/runic-test/registrar")
+              user("systemd-run --user --unit registrar /etc/rax-test/registrar")
               machine.wait_until_succeeds(
                   f"runuser -u alice -- env {bus} busctl --user call org.freedesktop.DBus /org/freedesktop/DBus"
                   " org.freedesktop.DBus NameHasOwner s com.canonical.AppMenu.Registrar | grep -q true",

@@ -32,16 +32,16 @@ test('unknown or missing Runic resolutions fail closed', () => {
   expect(() => verifyTemplateLock('{"packages":{"":{}}}', 'package-lock.json', candidates)).toThrow('no Runic');
 });
 // Real committed pnpm/Bun layouts exercise parser boundaries and peer suffixes.
-for (const {directory, runicPackages, independentPackages} of templateLockDirectories) {
+for (const {directory, raxPackages, independentPackages} of templateLockDirectories) {
   test(`${directory} real locks parse every Runic package and reject a changed candidate`, () => {
-    const base = new URL(`../../tools/Runic.Application.Templates/content/${directory}/`, import.meta.url);
+    const base = new URL(`../../tools/RunicArtifex.Application.Templates/content/${directory}/`, import.meta.url);
     const npm = JSON.parse(readFileSync(new URL('package-lock.json', base), 'utf8'));
     // A library variant's workspace links its own packages, the application's frontend among them.
     const resolved = Object.entries(npm.packages).filter(([p, v]) => p.startsWith('node_modules/@runic-artifex/') && !v.link).map(([p, v]) => [p.slice('node_modules/'.length), {version: v.version, integrity: v.integrity}]);
-    expect(resolved.map(([name]) => name).sort()).toEqual([...runicPackages, ...independentPackages].sort());
+    expect(resolved.map(([name]) => name).sort()).toEqual([...raxPackages, ...independentPackages].sort());
     // The candidates; the independently released packages are npm's, which the checks leave alone.
     const real = new Map(resolved.filter(([name]) => !independentPackages.includes(name)));
-    const expectedPackages = [...runicPackages, ...independentPackages];
+    const expectedPackages = [...raxPackages, ...independentPackages];
     for (const filename of ['package-lock.json', 'pnpm-lock.yaml', 'bun.lock']) {
       const text = readFileSync(new URL(filename, base), 'utf8');
       for (const name of independentPackages) expect(text).toContain(name);
@@ -64,7 +64,7 @@ test('the translated Vite frontends resolve the published Translations Vite plug
   const plugin = `node_modules/${templateTranslationsVitePlugin}`;
   const lock = JSON.parse(fixtures['package-lock.json']);
   lock.packages[''].devDependencies = {[templateTranslationsVitePlugin]: '0.11.0'};
-  lock.packages[plugin] = {version: '0.11.0', integrity: 'sha512-published', resolved: `https://registry.npmjs.org/${templateTranslationsVitePlugin}/-/vite-plugin-runic-translations-0.11.0.tgz`};
+  lock.packages[plugin] = {version: '0.11.0', integrity: 'sha512-published', resolved: `https://registry.npmjs.org/${templateTranslationsVitePlugin}/-/vite-plugin-rax-translations-0.11.0.tgz`};
   expect(verifyTemplateLock(JSON.stringify(lock), 'package-lock.json', candidates, {expectedPackages: [name, templateTranslationsVitePlugin]})).toBe(1);
   // It still comes from npm itself.
   lock.packages[plugin].resolved = 'http://127.0.0.1:42111/x.tgz';
@@ -75,13 +75,13 @@ test('the translated Vite frontends resolve the published Translations Vite plug
 // committed hash goes stale.
 const registry = 'http://127.0.0.1:42111';
 const trainIntegrity = 'sha512-train-candidate-of-this-run';
-for (const {directory, runicPackages, independentPackages} of templateLockDirectories.filter(entry => entry.translations)) {
+for (const {directory, raxPackages, independentPackages} of templateLockDirectories.filter(entry => entry.translations)) {
   test(`${directory} locks of every manager take the Translations train candidate's integrity`, () => {
-    const base = new URL(`../../tools/Runic.Application.Templates/content/${directory}/`, import.meta.url);
+    const base = new URL(`../../tools/RunicArtifex.Application.Templates/content/${directory}/`, import.meta.url);
     const npm = JSON.parse(readFileSync(new URL('package-lock.json', base), 'utf8'));
     const locked = name => npm.packages[`node_modules/${name}`];
     const published = locked(templateTranslationsVitePlugin).integrity;
-    const sdk = new Map(runicPackages.map(name => [name, {version: locked(name).version, integrity: locked(name).integrity}]));
+    const sdk = new Map(raxPackages.map(name => [name, {version: locked(name).version, integrity: locked(name).integrity}]));
     const train = new Map([...sdk, [templateTranslationsVitePlugin, {version: locked(templateTranslationsVitePlugin).version, integrity: trainIntegrity}]]);
     for (const filename of ['package-lock.json', 'pnpm-lock.yaml', 'bun.lock']) {
       const text = readFileSync(new URL(filename, base), 'utf8');
@@ -92,7 +92,7 @@ for (const {directory, runicPackages, independentPackages} of templateLockDirect
       // Only the plugin's integrity (and npm's URLs) change; the Runic SDK candidates stay verified.
       if (filename !== 'package-lock.json') {
         expect(bound).toBe(text.replaceAll(published, trainIntegrity));
-        expect(verifyTemplateLock(bound, filename, sdk, {expectedPackages: [...runicPackages, ...independentPackages]})).toBe(sdk.size);
+        expect(verifyTemplateLock(bound, filename, sdk, {expectedPackages: [...raxPackages, ...independentPackages]})).toBe(sdk.size);
       } else {
         const lock = JSON.parse(bound);
         const plugin = lock.packages[`node_modules/${templateTranslationsVitePlugin}`];
@@ -122,29 +122,29 @@ test('a pnpm or Bun lock whose Translations resolution the binding cannot parse 
 test('the library variants lock a workspace of the application frontend and the library package for every frontend', () => {
   const library = templateLockDirectories.filter(entry => entry.library);
   expect(library.map(entry => entry.framework)).toEqual(['react', 'vue', 'svelte', 'sveltekit', 'angular', 'angular-vite']);
-  const content = new URL('../../tools/Runic.Application.Templates/content/', import.meta.url);
+  const content = new URL('../../tools/RunicArtifex.Application.Templates/content/', import.meta.url);
   const read = path => readFileSync(new URL(path, content), 'utf8');
   for (const {directory, members} of library) {
     const root = JSON.parse(read(`${directory}/package.json`));
     expect(root.workspaces).toEqual(Object.keys(members));
     expect(read(`${directory}/pnpm-workspace.yaml`)).toContain(Object.keys(members).map(folder => `  - ${folder}`).join('\n'));
     const manifests = Object.fromEntries(Object.entries(members).map(([folder, file]) => [folder, JSON.parse(read(file))]));
-    expect(manifests['RunicCoreLibrary/Frontend'].name).toBe(templateLibraryPackageName);
-    expect(manifests['RunicWindowApp/Frontend'].dependencies[templateLibraryPackageName]).toBe('__LIBRARY_DEPENDENCY__');
+    expect(manifests['RaxCoreLibrary/Frontend'].name).toBe(templateLibraryPackageName);
+    expect(manifests['RaxWindowApp/Frontend'].dependencies[templateLibraryPackageName]).toBe('__LIBRARY_DEPENDENCY__');
     const npm = JSON.parse(read(`${directory}/package-lock.json`));
-    expect(npm.packages[`node_modules/${templateLibraryPackageName}`]).toEqual({resolved: 'RunicCoreLibrary/Frontend', link: true});
-    expect(npm.packages['RunicWindowApp/Frontend'].dependencies[templateLibraryPackageName]).toBe(templateLibraryDependency('npm'));
-    expect(read(`${directory}/pnpm-lock.yaml`)).toMatch(/^  RunicWindowApp\/Frontend:\n[\s\S]*?      runic-library-starter:\n        specifier: workspace:\*\n        version: link:\.\.\/\.\.\/RunicCoreLibrary\/Frontend$/m);
+    expect(npm.packages[`node_modules/${templateLibraryPackageName}`]).toEqual({resolved: 'RaxCoreLibrary/Frontend', link: true});
+    expect(npm.packages['RaxWindowApp/Frontend'].dependencies[templateLibraryPackageName]).toBe(templateLibraryDependency('npm'));
+    expect(read(`${directory}/pnpm-lock.yaml`)).toMatch(/^  RaxWindowApp\/Frontend:\n[\s\S]*?      rax-library-starter:\n        specifier: workspace:\*\n        version: link:\.\.\/\.\.\/RaxCoreLibrary\/Frontend$/m);
     const bun = read(`${directory}/bun.lock`);
     expect(bun).toContain(`"${templateLibraryPackageName}": "workspace:*",`);
-    expect(bun).toContain(`"${templateLibraryPackageName}": ["${templateLibraryPackageName}@workspace:RunicCoreLibrary/Frontend"],`);
+    expect(bun).toContain(`"${templateLibraryPackageName}": ["${templateLibraryPackageName}@workspace:RaxCoreLibrary/Frontend"],`);
   }
 });
 test('a workspace link to a Runic-scoped member resolves nothing and fails nothing', () => {
-  const app = '@runic-artifex/runic-app-starter';
+  const app = '@runic-artifex/rax-app-starter';
   const lock = JSON.parse(fixtures['package-lock.json']);
-  lock.packages[`node_modules/${app}`] = {resolved: 'RunicWindowApp/Frontend', link: true};
+  lock.packages[`node_modules/${app}`] = {resolved: 'RaxWindowApp/Frontend', link: true};
   expect(verifyTemplateLock(JSON.stringify(lock), 'package-lock.json', candidates)).toBe(1);
-  const bun = fixtures['bun.lock'].replace('  "packages": {', `  "packages": {\n    "${app}": ["${app}@workspace:RunicWindowApp/Frontend"],`);
+  const bun = fixtures['bun.lock'].replace('  "packages": {', `  "packages": {\n    "${app}": ["${app}@workspace:RaxWindowApp/Frontend"],`);
   expect(verifyTemplateLock(bun, 'bun.lock', candidates)).toBe(1);
 });

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>RunicArtifex.Elevation.Smoke</RootNamespace>
+    <!-- The elevated helper of RunicArtifex.Platform.Windows.Elevation.Tests' RealElevation cases, with the package's
+         requireAdministrator manifest. CI publishes it for win-x64 with -p:PublishAot=true (RAXEL002 refuses
+         anything else) and installs it under Program Files. PublishAot is not set here, so the RID-neutral restore of
+         RunicArtifexSdk.Core.slnx keeps a lock file; an application's helper sets it in its project. -->
+    <RaxWindowsElevatedHelper>true</RaxWindowsElevatedHelper>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Windows.Elevation/RunicArtifex.Platform.Windows.Elevation.csproj" />
+  </ItemGroup>
+  <Import Project="actions.props" />
+  <!-- A package consumer gets these targets from the packages' buildTransitive folders. -->
+  <Import Project="../../../packages/dotnet/RunicArtifex.Platform/buildTransitive/RunicArtifex.Platform.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Platform.Windows.Elevation/buildTransitive/RunicArtifex.Platform.Windows.Elevation.targets" />
+</Project>

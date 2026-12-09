@@ -7,21 +7,21 @@ import { test } from "node:test";
 import { root } from "../../eng/run.mjs";
 import { attachSelects, cdpEndpoint, webView2Debugging } from "../fixtures/application/dev-live-assets/webview2-debugging.mjs";
 
-// The runic-app template's packaging inputs. dotnet runic package (tools/dotnet-runic/Packaging) embeds the template's
-// packaging/ manifests and fills them; Runic.Application.Tool.Tests (PackageTests.cs) checks the identity rules and the
+// The rax-app template's packaging inputs. dotnet rax package (tools/RunicArtifex.Tool/Packaging) embeds the template's
+// packaging/ manifests and fills them; RunicArtifex.Application.Tool.Tests (PackageTests.cs) checks the identity rules and the
 // filled manifests, and the packaging CI job builds, installs and opens the packages on each platform.
-const packaging = resolve(root, "tools/Runic.Application.Templates/content/runic-app/packaging");
-const translationsVersion = JSON.parse(readFileSync(resolve(root, ".config/dotnet-tools.json"), "utf8")).tools["dotnet-runic-translations"].version;
-const translationsPlugin = "@runic-artifex/vite-plugin-runic-translations";
+const packaging = resolve(root, "tools/RunicArtifex.Application.Templates/content/rax-app/packaging");
+const translationsVersion = JSON.parse(readFileSync(resolve(root, ".config/dotnet-tools.json"), "utf8")).tools["RunicArtifex.Translations.Tool"].version;
+const translationsPlugin = "@runic-artifex/vite-plugin-rax-translations";
 
 test("the template's packaging folder holds the manifests the command embeds, without package.mjs", () => {
   const files = readdirSync(packaging, { recursive: true, withFileTypes: true }).filter(entry => entry.isFile())
     .map(entry => join(entry.parentPath, entry.name).slice(packaging.length + 1).replaceAll("\\", "/")).sort();
   assert.deepEqual(files, ["linux/app.desktop", "linux/app.metainfo.xml", "linux/app.service", "linux/flatpak.yml",
     "macos/Info.plist", "macos/entitlements.plist", "windows/AppxManifest.xml"]);
-  const tool = readFileSync(resolve(root, "tools/dotnet-runic/Runic.Application.Tool.csproj"), "utf8");
+  const tool = readFileSync(resolve(root, "tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj"), "utf8");
   for (const file of files)
-    assert.match(tool, new RegExp(`<EmbeddedResource Include="\\.\\./Runic\\.Application\\.Templates/content/runic-app/packaging/${file.replaceAll(".", "\\.")}"`), file);
+    assert.match(tool, new RegExp(`<EmbeddedResource Include="\\.\\./RunicArtifex\\.Application\\.Templates/content/rax-app/packaging/${file.replaceAll(".", "\\.")}"`), file);
   for (const file of files) assert.doesNotMatch(readFileSync(resolve(packaging, file), "utf8"), /package\.mjs/, file);
 });
 
@@ -31,90 +31,90 @@ test("the template's flatpak manifest lets the app reach the global menu registr
 });
 
 test("the packaging probe declares what the template's packaging reads", () => {
-  const probe = readFileSync(resolve(root, "tests/native/Runic.Packaging.Probe/Runic.Packaging.Probe.csproj"), "utf8");
-  const template = readFileSync(resolve(packaging, "../RunicWindowApp.csproj"), "utf8");
+  const probe = readFileSync(resolve(root, "tests/native/RunicArtifex.Packaging.Probe/RunicArtifex.Packaging.Probe.csproj"), "utf8");
+  const template = readFileSync(resolve(packaging, "../RaxWindowApp.csproj"), "utf8");
   // W319-003 D17: the identity uses the MSBuild names ApplicationId and ApplicationTitle, which the assembly
   // metadata that ApplicationIdentity.cs reads repeats.
-  for (const property of ["ApplicationId", "ApplicationTitle", "Version", "Description", "PackageProjectUrl", "RunicApplicationPublisher", "RunicApplicationUrlSchemes", "RunicApplicationFileTypes", "RunicApplicationDBusActivatable"]) {
+  for (const property of ["ApplicationId", "ApplicationTitle", "Version", "Description", "PackageProjectUrl", "RaxApplicationPublisher", "RaxApplicationUrlSchemes", "RaxApplicationFileTypes", "RaxApplicationDBusActivatable"]) {
     assert.match(probe, new RegExp(`<${property}>[^<]+</${property}>`), property);
     assert.match(template, new RegExp(`<${property}>`), property);
   }
   for (const project of [probe, template]) {
     assert.match(project, /<AssemblyMetadata Include="ApplicationId" Value="\$\(ApplicationId\)" \/>/);
     assert.match(project, /<AssemblyMetadata Include="ApplicationTitle" Value="\$\(ApplicationTitle\)" \/>/);
-    assert.doesNotMatch(project, /RunicApplication(Id|Name)\b/);
+    assert.doesNotMatch(project, /RaxApplication(Id|Name)\b/);
   }
   const identitySource = readFileSync(resolve(packaging, "../ApplicationIdentity.cs"), "utf8");
   assert.match(identitySource, /Read\("ApplicationId"\)/);
   assert.match(identitySource, /Read\("ApplicationTitle"\)/);
-  const identityReader = readFileSync(resolve(root, "tools/dotnet-runic/Packaging/PackageIdentity.cs"), "utf8");
+  const identityReader = readFileSync(resolve(root, "tools/RunicArtifex.Tool/Packaging/PackageIdentity.cs"), "utf8");
   assert.match(identityReader, /"ApplicationId", "ApplicationTitle"/);
-  assert.doesNotMatch(identityReader, /RunicApplication(Id|Name)\b/);
-  assert.match(probe, /<Compile Include="\.\.\/\.\.\/\.\.\/tools\/Runic\.Application\.Templates\/content\/runic-app\/ApplicationIdentity\.cs"/);
+  assert.doesNotMatch(identityReader, /RaxApplication(Id|Name)\b/);
+  assert.match(probe, /<Compile Include="\.\.\/\.\.\/\.\.\/tools\/RunicArtifex\.Application\.Templates\/content\/rax-app\/ApplicationIdentity\.cs"/);
 });
 
-// tmpl-01: Runic.Application.Views.CsWebUi is the preview package and ships on a prerelease version of its own, so
+// tmpl-01: RunicArtifex.Application.Views.CsWebUi is the preview package and ships on a prerelease version of its own, so
 // --host cswebui must not reference the release train's version. tests/templates/Test-Templates.sh restores the
 // cswebui variants from the candidate feed with the stamped default.
 test("the cswebui host references the preview package's separately stamped version", () => {
-  const content = resolve(root, "tools/Runic.Application.Templates/content/runic-app");
-  const project = readFileSync(resolve(content, "RunicWindowApp.csproj"), "utf8");
+  const content = resolve(root, "tools/RunicArtifex.Application.Templates/content/rax-app");
+  const project = readFileSync(resolve(content, "RaxWindowApp.csproj"), "utf8");
   const references = [...project.matchAll(/<PackageReference Include="([^"]+)" Version="(__[A-Z_]+__)" \/>/g)]
     .map(([, id, version]) => [id, version]);
   assert.deepEqual(references, [
-    ["Runic.Application.Views.ReactiveUI", "__RUNIC_NUGET_VERSION__"],
-    ["Runic.Application.Views.Desktop", "__RUNIC_NUGET_VERSION__"],
-    ["Runic.Desktop.NativeServer", "__RUNIC_NUGET_VERSION__"],
-    ["Runic.Desktop.Kestrel", "__RUNIC_NUGET_VERSION__"],
-    ["Runic.Desktop.Gtk4", "__RUNIC_NUGET_VERSION__"],
-    ["Runic.Application.Views.CsWebUi", "__RUNIC_CSWEBUI_NUGET_VERSION__"],
+    ["RunicArtifex.Application.Views.ReactiveUI", "__RAX_NUGET_VERSION__"],
+    ["RunicArtifex.Application.Views.Desktop", "__RAX_NUGET_VERSION__"],
+    ["RunicArtifex.Desktop.NativeServer", "__RAX_NUGET_VERSION__"],
+    ["RunicArtifex.Desktop.Kestrel", "__RAX_NUGET_VERSION__"],
+    ["RunicArtifex.Desktop.Gtk4", "__RAX_NUGET_VERSION__"],
+    ["RunicArtifex.Application.Views.CsWebUi", "__RAX_CSWEBUI_NUGET_VERSION__"],
   ]);
   const symbols = JSON.parse(readFileSync(resolve(content, ".template.config/template.json"), "utf8")).symbols;
-  assert.deepEqual(symbols.runicCsWebUiVersion, {
-    type: "generated", generator: "constant", parameters: { value: "__RUNIC_CSWEBUI_NUGET_VERSION_DEFAULT__" },
-    replaces: "__RUNIC_CSWEBUI_NUGET_VERSION__", description: symbols.runicCsWebUiVersion.description,
+  assert.deepEqual(symbols.raxCsWebUiVersion, {
+    type: "generated", generator: "constant", parameters: { value: "__RAX_CSWEBUI_NUGET_VERSION_DEFAULT__" },
+    replaces: "__RAX_CSWEBUI_NUGET_VERSION__", description: symbols.raxCsWebUiVersion.description,
   });
 
   // The template pack stamps the default from the version the package itself ships with.
-  const templates = resolve(root, "tools/Runic.Application.Templates/Runic.Application.Templates.csproj");
-  assert.match(readFileSync(templates, "utf8"), /\.Replace\('__RUNIC_CSWEBUI_NUGET_VERSION_DEFAULT__', '\$\(RunicCsWebUiNuGetTemplateVersion\)'\)/);
+  const templates = resolve(root, "tools/RunicArtifex.Application.Templates/RunicArtifex.Application.Templates.csproj");
+  assert.match(readFileSync(templates, "utf8"), /\.Replace\('__RAX_CSWEBUI_NUGET_VERSION_DEFAULT__', '\$\(RaxCsWebUiNuGetTemplateVersion\)'\)/);
   const evaluate = (path, properties, extra = []) => {
     const result = spawnSync("dotnet", ["msbuild", path, "-nologo", `-getProperty:${properties.join(",")}`, ...extra],
       { cwd: root, encoding: "utf8" });
     assert.equal(result.status, 0, result.stdout + result.stderr);
     return properties.length === 1 ? { [properties[0]]: result.stdout.trim() } : JSON.parse(result.stdout).Properties;
   };
-  const cswebui = resolve(root, "packages/dotnet/Runic.Application.Views.CsWebUi/Runic.Application.Views.CsWebUi.csproj");
-  const preview = ["-p:RunicSdkVersion=1.0.0", "-p:RunicCsWebUiPackageVersion=1.0.0-preview.1"];
-  assert.deepEqual(evaluate(templates, ["RunicNuGetTemplateVersion", "RunicCsWebUiNuGetTemplateVersion"], preview),
-    { RunicNuGetTemplateVersion: "1.0.0", RunicCsWebUiNuGetTemplateVersion: "1.0.0-preview.1" });
+  const cswebui = resolve(root, "packages/dotnet/RunicArtifex.Application.Views.CsWebUi/RunicArtifex.Application.Views.CsWebUi.csproj");
+  const preview = ["-p:RaxSdkVersion=1.0.0", "-p:RaxCsWebUiPackageVersion=1.0.0-preview.1"];
+  assert.deepEqual(evaluate(templates, ["RaxNuGetTemplateVersion", "RaxCsWebUiNuGetTemplateVersion"], preview),
+    { RaxNuGetTemplateVersion: "1.0.0", RaxCsWebUiNuGetTemplateVersion: "1.0.0-preview.1" });
   assert.deepEqual(evaluate(cswebui, ["PackageVersion"], preview), { PackageVersion: "1.0.0-preview.1" });
   // Without overrides, the template uses the preview package's version from eng/workspace.json.
   const workspace = JSON.parse(readFileSync(resolve(root, "eng/workspace.json"), "utf8"));
-  const shipped = workspace.nuget.find(entry => entry.name === "Runic.Application.Views.CsWebUi")?.version ?? workspace.version;
-  const train = evaluate(templates, ["RunicSdkVersion", "RunicCsWebUiNuGetTemplateVersion"]);
-  assert.deepEqual(train, { RunicSdkVersion: workspace.version, RunicCsWebUiNuGetTemplateVersion: shipped });
+  const shipped = workspace.nuget.find(entry => entry.name === "RunicArtifex.Application.Views.CsWebUi")?.version ?? workspace.version;
+  const train = evaluate(templates, ["RaxSdkVersion", "RaxCsWebUiNuGetTemplateVersion"]);
+  assert.deepEqual(train, { RaxSdkVersion: workspace.version, RaxCsWebUiNuGetTemplateVersion: shipped });
 });
 
-const templateProject = resolve(root, "tools/Runic.Application.Templates/Runic.Application.Templates.csproj");
-const templateContent = resolve(root, "tools/Runic.Application.Templates/content/runic-app");
+const templateProject = resolve(root, "tools/RunicArtifex.Application.Templates/RunicArtifex.Application.Templates.csproj");
+const templateContent = resolve(root, "tools/RunicArtifex.Application.Templates/content/rax-app");
 const versions = { nuget: "9.8.7", cswebui: "9.8.7-preview.1", npm: "9.8.6" };
 
 // Runs the pack's StampTemplateJson target into a temporary directory and returns the template.json it ships.
 function stampTemplateJson(directory) {
   const result = spawnSync("dotnet", ["msbuild", templateProject, "-nologo", "-v:q", "-t:StampTemplateJson",
-    `-p:TemplatePackContentRoot=${directory}/`, `-p:RunicNuGetTemplateVersion=${versions.nuget}`,
-    `-p:RunicCsWebUiNuGetTemplateVersion=${versions.cswebui}`, `-p:RunicNpmTemplateVersion=${versions.npm}`],
+    `-p:TemplatePackContentRoot=${directory}/`, `-p:RaxNuGetTemplateVersion=${versions.nuget}`,
+    `-p:RaxCsWebUiNuGetTemplateVersion=${versions.cswebui}`, `-p:RaxNpmTemplateVersion=${versions.npm}`],
     { cwd: root, encoding: "utf8" });
   assert.equal(result.status, 0, result.stdout + result.stderr);
-  return readFileSync(join(directory, "runic-app/.template.config/template.json"), "utf8");
+  return readFileSync(join(directory, "rax-app/.template.config/template.json"), "utf8");
 }
 
 // W319-003 D19 tmpl-04: the shipped template has no hidden or version parameters. The pack stamps the versions it
-// was built with into the content, so a candidate for other versions is packed with -p:RunicNuGetTemplateVersion=...
+// was built with into the content, so a candidate for other versions is packed with -p:RaxNuGetTemplateVersion=...
 test("the shipped template has no hidden or version parameters, and the pack stamps the versions", () => {
   const host = JSON.parse(readFileSync(resolve(templateContent, ".template.config/dotnetcli.host.json"), "utf8"));
-  const directory = mkdtempSync(join(tmpdir(), "runic-template-stamp-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-template-stamp-"));
   try {
     const shipped = stampTemplateJson(directory);
     assert.doesNotMatch(shipped, /__[A-Z_]+_DEFAULT__|__[A-Z_]+_PACKAGE_MANAGER_VERSION__/);
@@ -128,12 +128,12 @@ test("the shipped template has no hidden or version parameters, and the pack sta
     }
     assert.deepEqual(Object.keys(host.symbolInfo), parameters);
     assert.ok(Object.values(host.symbolInfo).every(info => !("isHidden" in info)), "dotnetcli.host.json hides a parameter");
-    assert.doesNotMatch(JSON.stringify(host), /runic-(cswebui-|npm-)?version/);
+    assert.doesNotMatch(JSON.stringify(host), /rax-(cswebui-|npm-)?version/);
     // The versions are constants the template replaces in the content; nothing on the command line changes them.
     for (const [name, token, version] of [
-      ["runicVersion", "__RUNIC_NUGET_VERSION__", versions.nuget],
-      ["runicCsWebUiVersion", "__RUNIC_CSWEBUI_NUGET_VERSION__", versions.cswebui],
-      ["runicNpmVersion", "__RUNIC_NPM_VERSION__", versions.npm],
+      ["raxVersion", "__RAX_NUGET_VERSION__", versions.nuget],
+      ["raxCsWebUiVersion", "__RAX_CSWEBUI_NUGET_VERSION__", versions.cswebui],
+      ["raxNpmVersion", "__RAX_NPM_VERSION__", versions.npm],
     ]) {
       assert.equal(symbols[name].type, "generated", name);
       assert.equal(symbols[name].generator, "constant", name);
@@ -149,7 +149,7 @@ test("the shipped template has no hidden or version parameters, and the pack sta
 // --host desktop-gtk4; CS-WebUI has no GTK choice, so --linux-gtk leaves its project unchanged. The projects come from a
 // copy of the content with the stamped template.json, as the pack ships it.
 test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchanged", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-template-hosts-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-template-hosts-"));
   try {
     const content = join(directory, "content");
     cpSync(templateContent, content, { recursive: true });
@@ -163,7 +163,7 @@ test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchange
     dotnet("new", "install", content);
     // Every generated file by path, with the project file, Program.cs and flake.nix by name.
     const create = (output, ...options) => {
-      dotnet("new", "runic-app", "--name", "Hosts", "--output", output, "--nix", "--packaging", "--tests", ...options);
+      dotnet("new", "rax-app", "--name", "Hosts", "--output", output, "--nix", "--packaging", "--tests", ...options);
       const files = Object.fromEntries(readdirSync(join(directory, output), { recursive: true, withFileTypes: true })
         .filter(entry => entry.isFile())
         .map(entry => join(entry.parentPath, entry.name))
@@ -177,14 +177,14 @@ test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchange
     assert.deepEqual(create("gtk3-explicit", "--host", "desktop", "--linux-gtk", "3", "--desktop-server", "native"), gtk3);
     // The native Desktop server by default (D053.24); it is no longer experimental (D053.26), so nothing is suppressed.
     assert.deepEqual(references(gtk3.project),
-      [`Runic.Application.Views.ReactiveUI@${versions.nuget}`, `Runic.Application.Views.Desktop@${versions.nuget}`,
-        `Runic.Desktop.NativeServer@${versions.nuget}`]);
-    assert.doesNotMatch(gtk3.project + gtk3.files["Hosts.Tests/Hosts.Tests.csproj"], /RUNICDESK102/);
+      [`RunicArtifex.Application.Views.ReactiveUI@${versions.nuget}`, `RunicArtifex.Application.Views.Desktop@${versions.nuget}`,
+        `RunicArtifex.Desktop.NativeServer@${versions.nuget}`]);
+    assert.doesNotMatch(gtk3.project + gtk3.files["Hosts.Tests/Hosts.Tests.csproj"], /RAXDESK102/);
     const kestrel = create("kestrel", "--desktop-server", "kestrel");
     assert.deepEqual(references(kestrel.project),
-      [`Runic.Application.Views.ReactiveUI@${versions.nuget}`, `Runic.Application.Views.Desktop@${versions.nuget}`,
-        `Runic.Desktop.Kestrel@${versions.nuget}`]);
-    assert.doesNotMatch(kestrel.project, /RUNICDESK102|NativeServer/);
+      [`RunicArtifex.Application.Views.ReactiveUI@${versions.nuget}`, `RunicArtifex.Application.Views.Desktop@${versions.nuget}`,
+        `RunicArtifex.Desktop.Kestrel@${versions.nuget}`]);
+    assert.doesNotMatch(kestrel.project, /RAXDESK102|NativeServer/);
     assert.match(gtk3.project, /<ApplicationId>com\.example\.Hosts<\/ApplicationId>/);
     assert.match(gtk3.project, /<ApplicationTitle>Hosts<\/ApplicationTitle>/);
     assert.match(gtk3.program, /EmbeddedBackend = LinuxEmbeddedBackend\.Gtk3WebKit41/);
@@ -192,10 +192,10 @@ test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchange
     assert.match(gtk3.flake, /host = "desktop";/);
 
     const gtk4 = create("gtk4", "--host", "desktop", "--linux-gtk", "4");
-    assert.deepEqual(references(gtk4.project), [`Runic.Application.Views.ReactiveUI@${versions.nuget}`,
-      `Runic.Application.Views.Desktop@${versions.nuget}`, `Runic.Desktop.NativeServer@${versions.nuget}`,
-      `Runic.Desktop.Gtk4@${versions.nuget}`]);
-    assert.match(gtk4.program, /using Runic\.Desktop\.Gtk4;/);
+    assert.deepEqual(references(gtk4.project), [`RunicArtifex.Application.Views.ReactiveUI@${versions.nuget}`,
+      `RunicArtifex.Application.Views.Desktop@${versions.nuget}`, `RunicArtifex.Desktop.NativeServer@${versions.nuget}`,
+      `RunicArtifex.Desktop.Gtk4@${versions.nuget}`]);
+    assert.match(gtk4.program, /using RunicArtifex\.Desktop\.Gtk4;/);
     assert.match(gtk4.program, /\.WithGtk4\(ApplicationIdentity\.Id\);/);
     assert.match(gtk4.flake, /host = "desktop-gtk4";/);
     assert.match(gtk4.flake, /hosts = \[ "desktop-gtk4" \];/);
@@ -205,7 +205,7 @@ test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchange
     assert.deepEqual(create("cswebui-gtk4", "--host", "cswebui", "--linux-gtk", "4"), cswebui);
     assert.deepEqual(create("cswebui-kestrel", "--host", "cswebui", "--desktop-server", "kestrel"), cswebui);
     assert.deepEqual(references(cswebui.project),
-      [`Runic.Application.Views.ReactiveUI@${versions.nuget}`, `Runic.Application.Views.CsWebUi@${versions.cswebui}`]);
+      [`RunicArtifex.Application.Views.ReactiveUI@${versions.nuget}`, `RunicArtifex.Application.Views.CsWebUi@${versions.cswebui}`]);
     assert.match(cswebui.flake, /host = "cswebui";/);
 
     const frontend = gtk3.files["Frontend/package.json"];
@@ -213,9 +213,9 @@ test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchange
     assert.match(gtk3.files[".config/dotnet-tools.json"], new RegExp(`"version": "${versions.nuget.replaceAll(".", "\\.")}"`));
 
     for (const removed of [["--host", "desktop-gtk4"], ["--runic-version", "1.0.0"], ["--linux-gtk", "5"]]) {  // rax-rename: keep
-      const result = spawnSync("dotnet", ["new", "runic-app", "--name", "Removed", "--output", "removed", ...removed,
+      const result = spawnSync("dotnet", ["new", "rax-app", "--name", "Removed", "--output", "removed", ...removed,
         "--debug:custom-hive", join(directory, "hive")], { cwd: directory, encoding: "utf8" });
-      assert.notEqual(result.status, 0, `dotnet new runic-app ${removed.join(" ")} succeeded`);
+      assert.notEqual(result.status, 0, `dotnet new rax-app ${removed.join(" ")} succeeded`);
     }
   } finally {
     rmSync(directory, { recursive: true, force: true });
@@ -225,7 +225,7 @@ test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchange
 // #946 (D066.21): --angular-build vite builds the Angular frontend with Vite and the Analog plugin instead of the Angular
 // CLI, the default; the Angular sources are the same, and the other frontends ignore the option.
 test("--angular-build vite builds Angular with Vite and leaves the Angular CLI the default", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-template-angular-build-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-template-angular-build-"));
   try {
     const content = join(directory, "content");
     cpSync(templateContent, content, { recursive: true });
@@ -237,7 +237,7 @@ test("--angular-build vite builds Angular with Vite and leaves the Angular CLI t
     };
     dotnet("new", "install", content);
     const create = (output, ...options) => {
-      dotnet("new", "runic-app", "--name", "Built", "--output", output, ...options);
+      dotnet("new", "rax-app", "--name", "Built", "--output", output, ...options);
       return Object.fromEntries(readdirSync(join(directory, output), { recursive: true, withFileTypes: true })
         .filter(entry => entry.isFile())
         .map(entry => join(entry.parentPath, entry.name))
@@ -261,8 +261,8 @@ test("--angular-build vite builds Angular with Vite and leaves the Angular CLI t
     // The same Angular components and TypeScript configuration.
     for (const path of frontend(vite).filter(path => path.startsWith("Frontend/src/app/") || path.startsWith("Frontend/tsconfig")))
       assert.equal(vite[path], cli[path], path);
-    // Vite with the Analog plugin and runic(), which injects the development client; ngc checks the types.
-    assert.match(vite["Frontend/vite.config.ts"], /^    angular\(\{ liveReload: true \}\),\n    runic\(\),$/m);
+    // Vite with the Analog plugin and rax(), which injects the development client; ngc checks the types.
+    assert.match(vite["Frontend/vite.config.ts"], /^    angular\(\{ liveReload: true \}\),\n    rax\(\),$/m);
     const manifest = JSON.parse(vite["Frontend/package.json"]);
     assert.deepEqual(manifest.scripts, { build: "vite build && ngc --project tsconfig.app.json --noEmit", dev: "vite", test: "vitest run",
       typecheck: "ngc --project tsconfig.app.json --noEmit" });
@@ -276,9 +276,9 @@ test("--angular-build vite builds Angular with Vite and leaves the Angular CLI t
         assert.equal({ ...manifest.dependencies, ...manifest.devDependencies }[name], version, name);
     assert.equal(cliManifest.overrides, undefined);
     assert.equal(manifest.overrides, undefined);
-    assert.doesNotMatch(vite["Frontend/src/main.ts"], /vite-plugin-runic\/client|ngDevMode/);
+    assert.doesNotMatch(vite["Frontend/src/main.ts"], /vite-plugin-rax\/client|ngDevMode/);
     assert.match(vite["Frontend/index.html"], /<script type="module" src="\/src\/main\.ts"><\/script>/);
-    // dotnet runic dev serves a frontend without angular.json with Vite; the project file sets nothing for it.
+    // dotnet rax dev serves a frontend without angular.json with Vite; the project file sets nothing for it.
     assert.equal(vite["Built.csproj"], cli["Built.csproj"]);
     assert.match(vite["README.md"], /^## The Angular build$/m);
     assert.match(vite["README.md"], /--angular-build vite/);
@@ -293,7 +293,7 @@ test("--angular-build vite builds Angular with Vite and leaves the Angular CLI t
 // G10: --translations adds one Runic Translations catalog for the page and C#, the C# side of the language and each
 // frontend's overlay files, and leaves the projects without it unchanged.
 test("--translations scaffolds a translated application for every frontend", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-template-translations-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-template-translations-"));
   try {
     const content = join(directory, "content");
     cpSync(templateContent, content, { recursive: true });
@@ -305,7 +305,7 @@ test("--translations scaffolds a translated application for every frontend", () 
     };
     dotnet("new", "install", content);
     const create = (output, ...options) => {
-      dotnet("new", "runic-app", "--name", "Translated", "--output", output, "--tests", ...options);
+      dotnet("new", "rax-app", "--name", "Translated", "--output", output, "--tests", ...options);
       return Object.fromEntries(readdirSync(join(directory, output), { recursive: true, withFileTypes: true })
         .filter(entry => entry.isFile())
         .map(entry => join(entry.parentPath, entry.name))
@@ -327,11 +327,11 @@ test("--translations scaffolds a translated application for every frontend", () 
         const translated = create(`${frontend}-${viewModels}-translations`, ...frontendOptions(frontend), "--view-models", viewModels, "--translations");
         const label = `${frontend} ${viewModels}`;
         // The catalog and the overlays; the plain project has none of it.
-        for (const file of ["runic.json", "en.rmf2", "de.rmf2"]) {
+        for (const file of ["rax.json", "en.ramf2", "de.ramf2"]) {
           assert.ok(translated[`Frontend/translations/${file}`], `${label}: no Frontend/translations/${file}`);
           assert.ok(!plain[`Frontend/translations/${file}`], `${label}: the plain project has Frontend/translations/${file}`);
         }
-        assert.match(translated["Frontend/translations/runic.json"], /"namespace": "Translated"/);
+        assert.match(translated["Frontend/translations/rax.json"], /"namespace": "Translated"/);
         assert.ok(!plain[files[0]], `${label}: the plain project has ${files[0]}`);
         for (const file of files) {
           assert.ok(translated[`Frontend/${file}`], `${label}: no Frontend/${file}`);
@@ -344,39 +344,39 @@ test("--translations scaffolds a translated application for every frontend", () 
         for (const file of files.slice(1, -1)) assert.doesNotMatch(translated[`Frontend/${file}`], /"English"|>Counter<|Connecting to the/, `${label}: ${file}`);
         // The C# side: the packages, the catalog and the generated API.
         // The template pins the repository's own Translations (.config/dotnet-tools.json agrees with Directory.Packages.props).
-        assert.ok(translated["Translated.csproj"].includes(`<PackageReference Include="Runic.Translations" Version="${translationsVersion}" />`),
-          `${label}: Translated.csproj does not pin Runic.Translations ${translationsVersion}`);
-        assert.match(translated["Translated.csproj"], /<RunicTranslationProject Include="Frontend\/translations\/runic\.json" \/>/);
+        assert.ok(translated["Translated.csproj"].includes(`<PackageReference Include="RunicArtifex.Translations" Version="${translationsVersion}" />`),
+          `${label}: Translated.csproj does not pin RunicArtifex.Translations ${translationsVersion}`);
+        assert.match(translated["Translated.csproj"], /<RaxTranslationProject Include="Frontend\/translations\/rax\.json" \/>/);
         assert.doesNotMatch(plain["Translated.csproj"], /Translations/);
         assert.match(translated["WorkspaceViewModel.cs"], /AppText\.References\.welcome_greeting\(\)/);
         assert.match(translated["WorkspaceViewModel.cs"], viewModels === "reactiveui" ? /ChooseLanguageCommand = / : /ChooseLanguageAsync\(/);
         assert.doesNotMatch(plain["WorkspaceViewModel.cs"], /Translations|AppText/);
         assert.match(translated["WorkspaceServices.cs"], /StartLanguageAsync/);
-        assert.match(translated["Program.cs"], /RUNIC_LOCALE/);
-        assert.doesNotMatch(plain["Program.cs"] + plain["WorkspaceServices.cs"], /RUNIC_LOCALE|Translation/);
+        assert.match(translated["Program.cs"], /RAX_LOCALE/);
+        assert.doesNotMatch(plain["Program.cs"] + plain["WorkspaceServices.cs"], /RAX_LOCALE|Translation/);
         assert.match(translated["Translated.Tests/WorkspaceWindowTests.cs"], /Deine erste Runic View ist bereit\./);
         // The tool manifest stays JSON and gains the Translations tool.
         const tools = JSON.parse(translated[".config/dotnet-tools.json"]).tools;
-        assert.deepEqual(Object.keys(tools), ["dotnet-runic", "dotnet-runic-translations"]);
-        assert.equal(tools["dotnet-runic-translations"].version, translationsVersion);
-        assert.deepEqual(Object.keys(JSON.parse(plain[".config/dotnet-tools.json"]).tools), ["dotnet-runic"]);
-        assert.match(translated[".gitignore"], /Frontend\/\.runic\//);
+        assert.deepEqual(Object.keys(tools), ["RunicArtifex.Tool", "RunicArtifex.Translations.Tool"]);
+        assert.equal(tools["RunicArtifex.Translations.Tool"].version, translationsVersion);
+        assert.deepEqual(Object.keys(JSON.parse(plain[".config/dotnet-tools.json"]).tools), ["RunicArtifex.Tool"]);
+        assert.match(translated[".gitignore"], /Frontend\/\.rax\//);
         // #1452: Visual Studio's .vs/ folder, its per-user project settings and Rider's .idea/ stay out of the repository.
         for (const ignored of [/^\.vs\/$/m, /^\*\.user$/m, /^\.idea\/$/m]) assert.match(plain[".gitignore"], ignored, `${label}: .gitignore`);
         // #944: the Vite frontends compile the catalog with the Translations Vite plugin of the same release; the
-        // Angular CLI runs no Vite plugins, so Angular imports the ESM that the .NET build mirrors into Frontend/.runic.
+        // Angular CLI runs no Vite plugins, so Angular imports the ESM that the .NET build mirrors into Frontend/.rax.
         const page = Object.entries(translated).filter(([path]) => path.startsWith("Frontend/src/")).map(([, text]) => text).join("\n");
         if (frontend === "angular") {
-          assert.match(translated["Translated.csproj"], /<RunicTranslationsEmitEsm>true<\/RunicTranslationsEmitEsm>/);
-          assert.match(translated["Translated.csproj"], /<RunicApplicationFrontendTranslations>true<\/RunicApplicationFrontendTranslations>/);
-          assert.match(page, /from "\.\.\/\.runic\/translations\/messages\.js"/);
+          assert.match(translated["Translated.csproj"], /<RaxTranslationsEmitEsm>true<\/RaxTranslationsEmitEsm>/);
+          assert.match(translated["Translated.csproj"], /<RaxApplicationFrontendTranslations>true<\/RaxApplicationFrontendTranslations>/);
+          assert.match(page, /from "\.\.\/\.rax\/translations\/messages\.js"/);
           assert.equal(translated["Frontend/package.json"], plain["Frontend/package.json"]);
         } else {
-          assert.doesNotMatch(translated["Translated.csproj"], /RunicTranslationsEmitEsm|RunicApplicationFrontendTranslations/);
-          assert.doesNotMatch(page, /\.runic\/translations\/[a-z]+\.js/);
-          assert.match(page, /from "virtual:runic-translations\/app"/);
-          assert.match(page, /\/\/\/ <reference path="(\.\.\/)+\.runic\/translations\/virtual\.d\.ts" \/>/);
-          assert.match(translated["Frontend/vite.config.ts"], /^    runicTranslations\(\),$/m);
+          assert.doesNotMatch(translated["Translated.csproj"], /RaxTranslationsEmitEsm|RaxApplicationFrontendTranslations/);
+          assert.doesNotMatch(page, /\.rax\/translations\/[a-z]+\.js/);
+          assert.match(page, /from "virtual:rax-translations\/app"/);
+          assert.match(page, /\/\/\/ <reference path="(\.\.\/)+\.rax\/translations\/virtual\.d\.ts" \/>/);
+          assert.match(translated["Frontend/vite.config.ts"], /^    raxTranslations\(\),$/m);
           // The frontend's own package.json and lock with the plugin, pinned to the release of the .NET tool.
           const manifest = JSON.parse(translated["Frontend/package.json"]);
           assert.equal(manifest.devDependencies[translationsPlugin], translationsVersion);
@@ -396,11 +396,11 @@ test("--translations scaffolds a translated application for every frontend", () 
   }
 });
 
-// #944: --translations replaces a Vite frontend's package.json and lock files with runic-app/translations/<framework>'s,
+// #944: --translations replaces a Vite frontend's package.json and lock files with rax-app/translations/<framework>'s,
 // which add the Translations Vite plugin; eng/dependencies/update-template-locks.mjs regenerates both sets together.
 // Each is the frontend's own with the plugin added, so the two cannot drift apart.
 test("the translated Vite frontends' package.json and locks are the frontend's own with the Translations Vite plugin", () => {
-  const content = resolve(root, "tools/Runic.Application.Templates/content/runic-app");
+  const content = resolve(root, "tools/RunicArtifex.Application.Templates/content/rax-app");
   for (const framework of ["react", "vue", "svelte", "sveltekit", "angular-vite"]) {
     const read = (variant, file) => readFileSync(resolve(content, variant, framework, file), "utf8");
     const manifest = JSON.parse(read("translations", "package.json"));
@@ -410,7 +410,7 @@ test("the translated Vite frontends' package.json and locks are the frontend's o
     for (const file of ["package-lock.json", "pnpm-lock.yaml", "bun.lock"]) {
       const translated = read("translations", file).split("\n");
       assert.ok(translated.some(line => line.includes(`${translationsPlugin}@${translationsVersion}`) ||
-        line.includes(`vite-plugin-runic-translations-${translationsVersion}.tgz`)), `${framework}/${file}: no plugin ${translationsVersion}`);
+        line.includes(`vite-plugin-rax-translations-${translationsVersion}.tgz`)), `${framework}/${file}: no plugin ${translationsVersion}`);
       // Every line of the frontend's lock, in order: the translated lock only adds the plugin.
       let next = 0;
       for (const line of read("frontends", file).split("\n")) {
@@ -424,21 +424,21 @@ test("the translated Vite frontends' package.json and locks are the frontend's o
 
 // D081.5: --library <Name> creates a solution: the application in a folder of its own, a client library with a View and its
 // frontend package, and one JavaScript workspace at the root with the lock of the selected manager
-// (runic-app/library/workspaces/<framework>). The application's frontend is the starter's with the library's about panel,
+// (rax-app/library/workspaces/<framework>). The application's frontend is the starter's with the library's about panel,
 // and its package.json is the starter's with the dependency on the library's package, so the two cannot drift apart.
 test("the library variants' application frontends are the starters' with a dependency on the library's package", () => {
-  const content = resolve(root, "tools/Runic.Application.Templates/content/runic-app");
+  const content = resolve(root, "tools/RunicArtifex.Application.Templates/content/rax-app");
   for (const framework of ["react", "vue", "svelte", "sveltekit", "angular", "angular-vite"]) {
     const read = (variant, file) => readFileSync(resolve(content, variant, framework, file), "utf8");
     const manifest = JSON.parse(read("library/frontends", "package.json"));
-    assert.equal(manifest.dependencies["runic-library-starter"], "__LIBRARY_DEPENDENCY__", framework);
-    delete manifest.dependencies["runic-library-starter"];
+    assert.equal(manifest.dependencies["rax-library-starter"], "__LIBRARY_DEPENDENCY__", framework);
+    delete manifest.dependencies["rax-library-starter"];
     assert.deepEqual(manifest, JSON.parse(read("frontends", "package.json")), framework);
   }
 });
 
 test("--library scaffolds a solution of the application and a library for every frontend and package manager", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-template-library-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-template-library-"));
   try {
     const content = join(directory, "content");
     cpSync(templateContent, content, { recursive: true });
@@ -453,7 +453,7 @@ test("--library scaffolds a solution of the application and a library for every 
     // What dotnet new printed for the last project created: the post-actions' messages.
     let printed = "";
     const create = (output, ...options) => {
-      printed = dotnet("new", "runic-app", "--name", "Notes", "--output", output, ...options);
+      printed = dotnet("new", "rax-app", "--name", "Notes", "--output", output, ...options);
       return Object.fromEntries(readdirSync(join(directory, output), { recursive: true, withFileTypes: true })
         .filter(entry => entry.isFile())
         .map(entry => join(entry.parentPath, entry.name))
@@ -510,12 +510,12 @@ test("--library scaffolds a solution of the application and a library for every 
         assert.match(files[lock], manager === "npm" ? /"node_modules\/notes-core": \{\n\s+"resolved": "Notes\.Core\/Frontend",\n\s+"link": true/
           : manager === "pnpm" ? /^  Notes\/Frontend:$/m : /"notes-core": \["notes-core@workspace:Notes\.Core\/Frontend"\]/, `${label}: the lock links the library`);
         // The projects.
-        assert.match(files["Notes.Core/Notes.Core.csproj"], /<RunicApplicationFrontendClientLibrary>true<\/RunicApplicationFrontendClientLibrary>/);
-        assert.match(files["Notes.Core/Notes.Core.csproj"], viewModels === "reactiveui" ? /Include="Runic\.Application\.Views\.ReactiveUI" Version="9\.8\.7"/ : /Include="CommunityToolkit\.Mvvm"/);
+        assert.match(files["Notes.Core/Notes.Core.csproj"], /<RaxApplicationFrontendClientLibrary>true<\/RaxApplicationFrontendClientLibrary>/);
+        assert.match(files["Notes.Core/Notes.Core.csproj"], viewModels === "reactiveui" ? /Include="RunicArtifex\.Application\.Views\.ReactiveUI" Version="9\.8\.7"/ : /Include="CommunityToolkit\.Mvvm"/);
         assert.match(files["Notes.Core/AboutViewModel.cs"], /^namespace Notes\.Core;$/m);
         assert.match(files["Notes.Core/AboutViewModel.cs"], /public string Library => "Notes\.Core";/);
         assert.match(files["Notes/Notes.csproj"], /<ProjectReference Include="\.\.\/Notes\.Core\/Notes\.Core\.csproj" \/>/);
-        assert.match(files["Notes/Notes.csproj"], /<RunicApplicationFrontendClientModule Include="Notes\.Core" Specifier="notes-core\/generated" \/>/);
+        assert.match(files["Notes/Notes.csproj"], /<RaxApplicationFrontendClientModule Include="Notes\.Core" Specifier="notes-core\/generated" \/>/);
         assert.doesNotMatch(files["Notes/Notes.csproj"], /DefaultItemExcludes/);
         assert.match(files["Notes.Tests/Notes.Tests.csproj"], /<ProjectReference Include="\.\.\/Notes\/Notes\.csproj"/);
         assert.match(files["Notes/WorkspaceViewModel.cs"], /public AboutViewModel About \{ get; \}/);
@@ -524,12 +524,12 @@ test("--library scaffolds a solution of the application and a library for every 
         // VS Code opens the solution's folder (F10).
         assert.match(files[".vscode/launch.json"], /"program": "\$\{workspaceFolder\}\/Notes\/bin\/Debug\/net10\.0\/Notes"/);
         assert.doesNotMatch(files[".vscode/launch.json"], /"\$\{workspaceFolder\}\/(bin|obj|Frontend)\//);
-        assert.match(files[".vscode/tasks.json"], /"args": \["runic", "dev", "--project", "Notes\/Notes\.csproj"\]/);
+        assert.match(files[".vscode/tasks.json"], /"args": \["rax", "dev", "--project", "Notes\/Notes\.csproj"\]/);
         assert.match(files[".gitignore"], /^\*\*\/Frontend\/dist\/$/m);
         assert.match(files[".gitignore"], /^\.vs\/$/m);
         for (const [path, text] of Object.entries(files)) {
           if (/lock/.test(path) || path.endsWith(".png")) continue;
-          assert.doesNotMatch(text, /^\s*(#|\/\/#)(if|elif|else|endif)\b|<!--#|__[A-Z][A-Z_]+__|RunicCoreLibrary|RunicCoreNamespace|runic-library-starter|runic-app-starter/m, `${label}: ${path} keeps template syntax`);
+          assert.doesNotMatch(text, /^\s*(#|\/\/#)(if|elif|else|endif)\b|<!--#|__[A-Z][A-Z_]+__|RaxCoreLibrary|RaxCoreNamespace|rax-library-starter|rax-app-starter/m, `${label}: ${path} keeps template syntax`);
         }
         // The project without --library has none of it.
         assert.ok(!Object.keys(plain).some(path => /\.slnx$|^Notes\.Core\/|AboutPanel|about\.ts/.test(path)), `${label}: plain project`);
@@ -558,8 +558,8 @@ test("--library scaffolds a solution of the application and a library for every 
     }
     // Without --library, the options apply and nothing warns.
     const single = create("single", "--translations", "--nix");
-    assert.ok(single["flake.nix"] && single["Frontend/translations/en.rmf2"] !== undefined, "--translations --nix");
-    assert.match(single["Notes.csproj"], /Runic\.Translations/);
+    assert.ok(single["flake.nix"] && single["Frontend/translations/en.ramf2"] !== undefined, "--translations --nix");
+    assert.match(single["Notes.csproj"], /RunicArtifex\.Translations/);
     assert.doesNotMatch(printed, /Warning:/, "--translations --nix");
   } finally {
     rmSync(directory, { recursive: true, force: true });
@@ -567,10 +567,10 @@ test("--library scaffolds a solution of the application and a library for every 
 });
 
 // #954, D066.27 (9): every Vite starter registers the Vite DevTools dock while it serves, as one line that the
-// application deletes to turn it off, with the @vitejs/devtools version vite-plugin-runic is built and tested with (D038:
+// application deletes to turn it off, with the @vitejs/devtools version vite-plugin-rax is built and tested with (D038:
 // not one published the same day). The Angular CLI runs no Vite plugins and has no dock.
 test("the Vite starters register the Vite DevTools dock on a line of its own, and the Angular CLI starter has none", () => {
-  const pluginManifest = JSON.parse(readFileSync(resolve(root, "packages/web/vite-plugin-runic/package.json"), "utf8"));
+  const pluginManifest = JSON.parse(readFileSync(resolve(root, "packages/web/vite-plugin-rax/package.json"), "utf8"));
   const version = pluginManifest.devDependencies["@vitejs/devtools"];
   assert.match(version, /^\d+\.\d+\.\d+$/, "the plugin pins @vitejs/devtools exactly");
   for (const variant of ["frontends", "translations"]) {
@@ -599,17 +599,17 @@ test("the Vite starters register the Vite DevTools dock on a line of its own, an
 // tasks.json and launch.json are JSONC; the template's own comments are whole lines.
 const parseJsonc = text => JSON.parse(text.split("\n").filter(line => !/^\s*\/\//.test(line)).join("\n"));
 // VS Code's built-in $msCompile matcher (src/vs/workbench/contrib/tasks/common/problemMatcher.ts; also
-// tests/dotnet/Runic.Application.Tool.Tests/DevIdeContractTests.cs).
+// tests/dotnet/RunicArtifex.Application.Tool.Tests/DevIdeContractTests.cs).
 const msCompile = {
   regexp: /^\s*(?:\s*\d+>)?(\S.*?)(?:\((\d+|\d+,\d+|\d+,\d+,\d+,\d+)\))?\s*:\s+(?:(\S+)\s+)?((?:fatal +)?error|warning|info)\s+(\w+\d+)?\s*:\s*(.*)$/,
   owner: "msCompile", applyTo: "allDocuments", fileLocation: "absolute", fields: { file: 1, location: 2, severity: 4, code: 5, message: 6 },
 };
 
 // #961 (D066.25): every project has launch profiles for Visual Studio, Rider and dotnet run; --editor vscode adds
-// .vscode/ for the dotnet runic dev IDE contract (#959) and the IDE-run Window (#960); ide.host.json and an icon for
+// .vscode/ for the dotnet rax dev IDE contract (#959) and the IDE-run Window (#960); ide.host.json and an icon for
 // Visual Studio's New Project and Add New Item dialogs.
 test("--editor vscode adds VS Code tasks and launch configurations; every project has launch profiles", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-template-ide-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-template-ide-"));
   try {
     const content = join(directory, "content");
     cpSync(templateContent, content, { recursive: true });
@@ -621,16 +621,16 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     };
     dotnet("new", "install", content);
     const create = (output, ...options) => {
-      dotnet("new", "runic-app", "--name", "Ide.App", "--output", output, ...options);
+      dotnet("new", "rax-app", "--name", "Ide.App", "--output", output, ...options);
       return Object.fromEntries(readdirSync(join(directory, output), { recursive: true, withFileTypes: true })
         .filter(entry => entry.isFile())
         .map(entry => join(entry.parentPath, entry.name))
         .map(path => [path.slice(join(directory, output).length + 1).replaceAll("\\", "/"), readFileSync(path, "utf8")]));
     };
-    const framework = /<TargetFramework>([^<]+)<\/TargetFramework>/.exec(readFileSync(resolve(templateContent, "RunicWindowApp.csproj"), "utf8"))[1];
-    // The port pattern dotnet runic dev reads for the session file's debugEndpoints (tools/dotnet-runic/DevSession.cs).
+    const framework = /<TargetFramework>([^<]+)<\/TargetFramework>/.exec(readFileSync(resolve(templateContent, "RaxWindowApp.csproj"), "utf8"))[1];
+    // The port pattern dotnet rax dev reads for the session file's debugEndpoints (tools/RunicArtifex.Tool/DevSession.cs).
     const sessionPort = new RegExp(/GeneratedRegex\(@"(.+)"\)\]\s*\n\s*private static partial Regex RemoteDebuggingPort/
-      .exec(readFileSync(resolve(root, "tools/dotnet-runic/DevSession.cs"), "utf8"))?.[1].replace("(?<port>", "(") ?? "^$");
+      .exec(readFileSync(resolve(root, "tools/RunicArtifex.Tool/DevSession.cs"), "utf8"))?.[1].replace("(?<port>", "(") ?? "^$");
     const environment = { DOTNET_ENVIRONMENT: "Development" };
 
     const plain = create("plain");
@@ -662,19 +662,19 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     const tasks = parseJsonc(vscode[".vscode/tasks.json"]);
     assert.equal(tasks.version, "2.0.0");
     const task = Object.fromEntries(tasks.tasks.map(entry => [entry.label, entry]));
-    assert.deepEqual(Object.keys(task), ["dotnet: tool restore", "runic: dev", "runic: dev --no-window", "runic: dev --browser", "build",
-      "runic: window", "runic: doctor"]);
+    assert.deepEqual(Object.keys(task), ["dotnet: tool restore", "rax: dev", "rax: dev --no-window", "rax: dev --browser", "build",
+      "rax: window", "rax: doctor"]);
     for (const entry of tasks.tasks) {
       for (const dependency of [entry.dependsOn ?? []].flat()) assert.ok(task[dependency], `${entry.label} depends on ${dependency}`);
       if (entry.command) assert.deepEqual([entry.type, entry.command], ["process", "dotnet"], entry.label);
     }
-    assert.deepEqual(task["runic: dev"].args, ["runic", "dev"]);
-    assert.deepEqual(task["runic: dev --no-window"].args, ["runic", "dev", "--no-window"]);
-    assert.deepEqual(task["runic: dev --browser"].args, ["runic", "dev", "--browser"]);
+    assert.deepEqual(task["rax: dev"].args, ["rax", "dev"]);
+    assert.deepEqual(task["rax: dev --no-window"].args, ["rax", "dev", "--no-window"]);
+    assert.deepEqual(task["rax: dev --browser"].args, ["rax", "dev", "--browser"]);
     assert.deepEqual(task["build"].args.slice(0, 2), ["build", "${workspaceFolder}/Ide.App.csproj"]);
     assert.equal(task["build"].problemMatcher, "$msCompile");
-    assert.deepEqual(task["runic: window"].dependsOn, ["runic: dev --no-window", "build"]);
-    assert.equal(task["runic: window"].dependsOrder, "sequence");
+    assert.deepEqual(task["rax: window"].dependsOn, ["rax: dev --no-window", "build"]);
+    assert.equal(task["rax: window"].dependsOrder, "sequence");
 
     // dev prints a failure again as a sentence (the fault text after the diagnostic line). $msCompile files it under the
     // sentence, so the template's pattern keeps ": " out of the file and colons out of the subcategory before "error".
@@ -683,34 +683,34 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     const windowsDependencyFailure = dependencyFailure.replace("/src/Shared/Frontend/src/index.ts", "C:\\src\\Shared\\Frontend\\src\\index.ts");
     const sentences = [dependencyFailure, windowsDependencyFailure].flatMap(message => [message, `  ${message}`]);
     for (const line of sentences) assert.ok(msCompile.regexp.exec(line)?.[1].startsWith("A frontend package"), line);
-    // The background tasks: dev's RAPPDEV lines and the build's errors, ready at each [dev] Ready (#959). $msCompile's
+    // The background tasks: dev's RAXDEV lines and the build's errors, ready at each [dev] Ready (#959). $msCompile's
     // pattern after an optional label (#1161): dev prints a rebuild's errors after "[host] " (dotnet watch), "[app] "
-    // (dotnet run) or "[vite] ", and $msCompile itself takes the label for part of the file. The CS1002 and RAPPDEV1006
+    // (dotnet run) or "[vite] ", and $msCompile itself takes the label for part of the file. The CS1002 and RAXDEV1006
     // lines are as dev 0.22 printed them.
     const diagnostics = [
       // The first build, unlabeled.
       ["/src/Ide.App/WorkspaceViewModel.cs(19,24): error CS1002: ; expected [/src/Ide.App/Ide.App.csproj]",
         ["/src/Ide.App/WorkspaceViewModel.cs", "19,24", "error", "CS1002", "; expected [/src/Ide.App/Ide.App.csproj]"]],
-      ["/src/Ide.App/Ide.App.csproj : error RAPPDEV1006: The initial build failed: 'dotnet build' exited with code 1.",
-        ["/src/Ide.App/Ide.App.csproj", undefined, "error", "RAPPDEV1006", "The initial build failed: 'dotnet build' exited with code 1."]],
-      ["dotnet-runic : error RAPPDEV1014: --no-window cannot be combined with --no-dotnet-watch.",
-        ["dotnet-runic", undefined, "error", "RAPPDEV1014", "--no-window cannot be combined with --no-dotnet-watch."]],
+      ["/src/Ide.App/Ide.App.csproj : error RAXDEV1006: The initial build failed: 'dotnet build' exited with code 1.",
+        ["/src/Ide.App/Ide.App.csproj", undefined, "error", "RAXDEV1006", "The initial build failed: 'dotnet build' exited with code 1."]],
+      ["RunicArtifex.Tool : error RAXDEV1014: --no-window cannot be combined with --no-dotnet-watch.",
+        ["RunicArtifex.Tool", undefined, "error", "RAXDEV1014", "--no-window cannot be combined with --no-dotnet-watch."]],
       // A rebuild by dotnet watch after an edit, and one by dotnet run (--no-dotnet-watch).
       ["[host] /src/Ide.App/WorkspaceViewModel.cs(19,24): error CS1002: ; expected [/src/Ide.App/Ide.App.csproj]",
         ["/src/Ide.App/WorkspaceViewModel.cs", "19,24", "error", "CS1002", "; expected [/src/Ide.App/Ide.App.csproj]"]],
       ["[app] /src/Ide.App/WorkspaceViewModel.cs(7,1): warning CS0168: The variable 'x' is declared but never used",
         ["/src/Ide.App/WorkspaceViewModel.cs", "7,1", "warning", "CS0168", "The variable 'x' is declared but never used"]],
       // A frontend module that does not compile, from the Runic Vite plugin (#1160).
-      ["[vite] /src/Ide.App/Frontend/src/App.tsx(29,50): error RUNICP008: [vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'.",
-        ["/src/Ide.App/Frontend/src/App.tsx", "29,50", "error", "RUNICP008", "[vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'."]],
-      // A frontend package's failed build (D081.6): the RAPPDEV1018 line is the project's, not the embedded path's.
-      [`/src/Ide.App/Ide.App.csproj : error RAPPDEV1018: ${dependencyFailure}`,
-        ["/src/Ide.App/Ide.App.csproj", undefined, "error", "RAPPDEV1018", dependencyFailure]],
-      [`C:\\src\\Ide.App\\Ide.App.csproj : error RAPPDEV1018: ${windowsDependencyFailure}`,
-        ["C:\\src\\Ide.App\\Ide.App.csproj", undefined, "error", "RAPPDEV1018", windowsDependencyFailure]],
+      ["[vite] /src/Ide.App/Frontend/src/App.tsx(29,50): error RAXVITE008: [vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'.",
+        ["/src/Ide.App/Frontend/src/App.tsx", "29,50", "error", "RAXVITE008", "[vite:oxc] [PARSE_ERROR] Expected corresponding JSX closing tag for 'p'."]],
+      // A frontend package's failed build (D081.6): the RAXDEV1018 line is the project's, not the embedded path's.
+      [`/src/Ide.App/Ide.App.csproj : error RAXDEV1018: ${dependencyFailure}`,
+        ["/src/Ide.App/Ide.App.csproj", undefined, "error", "RAXDEV1018", dependencyFailure]],
+      [`C:\\src\\Ide.App\\Ide.App.csproj : error RAXDEV1018: ${windowsDependencyFailure}`,
+        ["C:\\src\\Ide.App\\Ide.App.csproj", undefined, "error", "RAXDEV1018", windowsDependencyFailure]],
     ];
     assert.equal(msCompile.regexp.exec(diagnostics[3][0])?.[1], "[host] /src/Ide.App/WorkspaceViewModel.cs");
-    for (const label of ["runic: dev", "runic: dev --no-window", "runic: dev --browser"]) {
+    for (const label of ["rax: dev", "rax: dev --no-window", "rax: dev --browser"]) {
       const { isBackground, problemMatcher: { base, owner, applyTo, fileLocation, pattern, background } } = task[label];
       assert.equal(isBackground, true, label);
       assert.equal(base, undefined, label);
@@ -735,35 +735,35 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
       for (const line of ["[dev] Ready to build", "[dev] Window started: process 4242", "[dev] Frontend: vite"])
         assert.doesNotMatch(line, ends, `${label}: ${line}`);
     }
-    assert.match("[dev] Window exited: process 4242", new RegExp(task["runic: dev"].problemMatcher.background.beginsPattern));
-    assert.match("[dev] Reloading the Runic Views Window application.", new RegExp(task["runic: dev"].problemMatcher.background.beginsPattern));
+    assert.match("[dev] Window exited: process 4242", new RegExp(task["rax: dev"].problemMatcher.background.beginsPattern));
+    assert.match("[dev] Reloading the Runic Views Window application.", new RegExp(task["rax: dev"].problemMatcher.background.beginsPattern));
     // --browser: after a restart the task is ready again once the new Window serves (dev's Ready follows its first page).
-    assert.match("[dev] Window exited: process 4242", new RegExp(task["runic: dev --browser"].problemMatcher.background.beginsPattern));
-    assert.doesNotMatch("[dev] Browser: Window serves at http://k3v9q2m8x4c7w1z5r6t0y2b8n4.localhost:9224/?code=Zm9v", new RegExp(task["runic: dev --browser"].problemMatcher.background.endsPattern));
+    assert.match("[dev] Window exited: process 4242", new RegExp(task["rax: dev --browser"].problemMatcher.background.beginsPattern));
+    assert.doesNotMatch("[dev] Browser: Window serves at http://k3v9q2m8x4c7w1z5r6t0y2b8n4.localhost:9224/?code=Zm9v", new RegExp(task["rax: dev --browser"].problemMatcher.background.endsPattern));
 
     const launch = parseJsonc(vscode[".vscode/launch.json"]);
     assert.equal(launch.version, "0.2.0");
     const configuration = Object.fromEntries(launch.configurations.map(entry => [entry.name, entry]));
-    assert.deepEqual(Object.keys(configuration), ["Window", "Attach to the Window (dotnet runic dev)", "Window in Chrome",
+    assert.deepEqual(Object.keys(configuration), ["Window", "Attach to the Window (dotnet rax dev)", "Window in Chrome",
       "Window with WebView2 debugging (Windows)", "Window with JavaScript debugging (Linux)", "Attach to the page (JavaScript)"]);
     for (const entry of [...launch.configurations, ...launch.compounds])
       if (entry.preLaunchTask) assert.ok(task[entry.preLaunchTask], `${entry.name}: ${entry.preLaunchTask}`);
     assert.ok(launch.configurations.every(entry => ["coreclr", "msedge", "chrome"].includes(entry.type)));
     const program = `\${workspaceFolder}/bin/Debug/${framework}/Ide.App`;
     assert.deepEqual(configuration["Window"], {
-      name: "Window", type: "coreclr", request: "launch", preLaunchTask: "runic: window", program,
+      name: "Window", type: "coreclr", request: "launch", preLaunchTask: "rax: window", program,
       windows: { program: `${program}.exe` }, cwd: "${workspaceFolder}", env: environment, console: "internalConsole",
     });
-    assert.equal(configuration["Attach to the Window (dotnet runic dev)"].request, "attach");
-    assert.equal(configuration["Attach to the Window (dotnet runic dev)"].preLaunchTask, "runic: dev");
+    assert.equal(configuration["Attach to the Window (dotnet rax dev)"].request, "attach");
+    assert.equal(configuration["Attach to the Window (dotnet rax dev)"].preLaunchTask, "rax: dev");
     // #1031, #1187: js-debug launches Chrome at the page dev --browser writes in the session directory
-    // (tools/dotnet-runic/BrowserEntry.cs), which opens its entry address with the one-time code; the same webRoot as the
+    // (tools/RunicArtifex.Tool/BrowserEntry.cs), which opens its entry address with the one-time code; the same webRoot as the
     // attach configuration.
     const codeFile = /internal const string CodeFileName = "([^"]+)";/
-      .exec(readFileSync(resolve(root, "tools/dotnet-runic/BrowserEntry.cs"), "utf8"))?.[1];
+      .exec(readFileSync(resolve(root, "tools/RunicArtifex.Tool/BrowserEntry.cs"), "utf8"))?.[1];
     assert.deepEqual(configuration["Window in Chrome"], {
-      name: "Window in Chrome", type: "chrome", request: "launch", preLaunchTask: "runic: dev --browser",
-      file: `\${workspaceFolder}/obj/runic/${codeFile}`, webRoot: "${workspaceFolder}/Frontend",
+      name: "Window in Chrome", type: "chrome", request: "launch", preLaunchTask: "rax: dev --browser",
+      file: `\${workspaceFolder}/obj/rax/${codeFile}`, webRoot: "${workspaceFolder}/Frontend",
     });
     // Windows: the Window with WebView2's DevTools Protocol for script debugging (D066.25 3), and js-debug on its port.
     // WebView2 appends the variable to Runic's own AdditionalBrowserArguments.
@@ -773,20 +773,20 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     assert.deepEqual(webView2Window.env, { ...environment, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: webView2Arguments });
     const port = Number(/--remote-debugging-port=(\d+)/.exec(webView2Arguments)?.[1]);
     assert.ok(port > 0, webView2Arguments);
-    assert.match(webView2Arguments, sessionPort, "dotnet runic dev would not list the port in debugEndpoints");
-    // One attach configuration on WebView2's port for both: on Linux dotnet runic dev's CDP adapter serves 9222 (#1029).
+    assert.match(webView2Arguments, sessionPort, "dotnet rax dev would not list the port in debugEndpoints");
+    // One attach configuration on WebView2's port for both: on Linux dotnet rax dev's CDP adapter serves 9222 (#1029).
     const webView2 = configuration["Attach to the page (JavaScript)"];
     assert.deepEqual([webView2.type, webView2.request, webView2.port, webView2.useWebView], ["msedge", "attach", port, true]);
-    // Linux: the Window with WebKit's inspector on the port dotnet runic dev --no-window's adapter attaches to.
+    // Linux: the Window with WebKit's inspector on the port dotnet rax dev --no-window's adapter attaches to.
     const webKitWindow = configuration["Window with JavaScript debugging (Linux)"];
     assert.equal(webKitWindow.program, program);
     assert.deepEqual(webKitWindow.env, { ...environment, WEBKIT_INSPECTOR_SERVER: "127.0.0.1:9223" });
     assert.deepEqual(launch.compounds, [{
       name: "Window + WebView2 (Windows)", configurations: ["Window with WebView2 debugging (Windows)", "Attach to the page (JavaScript)"],
-      preLaunchTask: "runic: window", stopAll: true,
+      preLaunchTask: "rax: window", stopAll: true,
     }, {
       name: "Window + WebKitGTK (Linux)", configurations: ["Window with JavaScript debugging (Linux)", "Attach to the page (JavaScript)"],
-      preLaunchTask: "runic: window", stopAll: true,
+      preLaunchTask: "rax: window", stopAll: true,
     }]);
     // The endpoint that tests/fixtures/application/dev-live-assets/webview2-debug-smoke.mjs proves against WebView2 on
     // Windows with the same rules, and that dev's session file lists: js-debug's attach reaches it and selects the page.
@@ -798,32 +798,32 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     assert.ok(!attachSelects(webView2, { type: "service_worker", url: "http://127.0.0.1:49152/sw.js" }));
 
     // CS-WebUI has no WebView2 of its own; its profile opens the DevTools Protocol of the Window's Chrome or Edge (D070.7)
-    // on the fixed port that dotnet runic dev --no-window lists, for Visual Studio's Attach to Process.
+    // on the fixed port that dotnet rax dev --no-window lists, for Visual Studio's Attach to Process.
     const cswebui = create("cswebui", "--editor", "vscode", "--host", "cswebui");
     const cswebuiProfiles = JSON.parse(cswebui["Properties/launchSettings.json"]).profiles;
     assert.deepEqual(Object.keys(cswebuiProfiles), ["Ide.App", "Ide.App (CS-WebUI script debugging)"]);
     assert.deepEqual(cswebuiProfiles["Ide.App"], profiles["Ide.App"]);
-    const noWindowPort = /internal const int NoWindowPort = (\d+);/.exec(readFileSync(resolve(root, "tools/dotnet-runic/CsWebUiDebugging.cs"), "utf8"))?.[1];
+    const noWindowPort = /internal const int NoWindowPort = (\d+);/.exec(readFileSync(resolve(root, "tools/RunicArtifex.Tool/CsWebUiDebugging.cs"), "utf8"))?.[1];
     assert.deepEqual(cswebuiProfiles["Ide.App (CS-WebUI script debugging)"],
-      { commandName: "Project", environmentVariables: { ...environment, RUNIC_WEBUI_REMOTE_DEBUGGING_PORT: noWindowPort } });
+      { commandName: "Project", environmentVariables: { ...environment, RAX_WEBUI_REMOTE_DEBUGGING_PORT: noWindowPort } });
     assert.match(cswebui["README.md"], /`Ide\.App \(CS-WebUI script debugging\)`.*http:\/\/127\.0\.0\.1:9225\//);
     assert.doesNotMatch(plain["README.md"], /CS-WebUI script debugging/);
     for (const readme of [plain["README.md"], cswebui["README.md"]]) assert.doesNotMatch(readme, /WebView2 script debugging|jsWebView2Debugging/);
     // Runic DevKit's Debug the Window debugs both hosts' pages (WebView2, and CS-WebUI's Chromium on port 9225).
     for (const readme of [plain["README.md"], cswebui["README.md"]])
       assert.match(readme, /\*\*Debug the\s+Window\*\* of \[Runic DevKit for Visual Studio\]/);
-    // Its page in Chrome or Edge (dotnet runic dev --browser) uses Visual Studio's JavaScript debugger too.
+    // Its page in Chrome or Edge (dotnet rax dev --browser) uses Visual Studio's JavaScript debugger too.
     assert.equal(cswebui[".vsconfig"], plain[".vsconfig"]);
     const cswebuiLaunch = parseJsonc(cswebui[".vscode/launch.json"]);
     // Serve-only is the same contract on CS-WebUI, so it gets the browser configuration too.
-    assert.deepEqual(cswebuiLaunch.configurations.map(entry => entry.name), ["Window", "Attach to the Window (dotnet runic dev)", "Window in Chrome"]);
+    assert.deepEqual(cswebuiLaunch.configurations.map(entry => entry.name), ["Window", "Attach to the Window (dotnet rax dev)", "Window in Chrome"]);
     assert.deepEqual(cswebuiLaunch.configurations[2], configuration["Window in Chrome"]);
     assert.ok(!("compounds" in cswebuiLaunch));
     assert.equal(cswebui[".vscode/tasks.json"], vscode[".vscode/tasks.json"]);
     for (const [path, text] of Object.entries(cswebui)) assert.doesNotMatch(text, /\/\/#(if|else|endif)/, path);
 
     // The Angular frontend built with Vite (--angular-build vite, D066.21) gets the same .vscode/ and launch profiles:
-    // the tasks run dotnet runic dev, which starts the Vite development server, and js-debug's webRoot is Frontend.
+    // the tasks run dotnet rax dev, which starts the Vite development server, and js-debug's webRoot is Frontend.
     const angularVite = create("angular-vite", "--editor", "vscode", "--frontend", "angular", "--angular-build", "vite");
     for (const [path, text] of Object.entries(angularVite)) assert.doesNotMatch(text, /\/\/#(if|else|endif)/, path);
     assert.ok(angularVite["Frontend/vite.config.ts"], "the Angular frontend builds with Vite");
@@ -832,7 +832,7 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
       assert.equal(angularVite[path], vscode[path], path);
     assert.match(angularVite["README.md"], /live from the\s+Vite\s+development server/);
 
-    // #954: every Vite starter registers the Vite DevTools dock, which leaves the tasks that start dotnet runic dev as
+    // #954: every Vite starter registers the Vite DevTools dock, which leaves the tasks that start dotnet rax dev as
     // they are: the same .vscode/ for each, and both README sections (the dock, and debugging in the IDE).
     const viteStarters = { react: vscode, "angular-vite": angularVite };
     for (const framework of ["vue", "svelte", "sveltekit"]) viteStarters[framework] = create(framework, "--editor", "vscode", "--frontend", framework);
@@ -850,8 +850,8 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
 });
 
 test("Visual Studio's host file shows the templates' parameters with an icon", () => {
-  for (const name of ["runic-app", "runic-view"]) {
-    const config = resolve(root, "tools/Runic.Application.Templates/content", name, ".template.config");
+  for (const name of ["rax-app", "rax-view"]) {
+    const config = resolve(root, "tools/RunicArtifex.Application.Templates/content", name, ".template.config");
     const host = JSON.parse(readFileSync(resolve(config, "ide.host.json"), "utf8"));
     const symbols = JSON.parse(readFileSync(resolve(config, "template.json"), "utf8")).symbols;
     const parameters = Object.keys(symbols).filter(key => symbols[key].type === "parameter");

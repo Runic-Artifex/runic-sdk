@@ -69,19 +69,19 @@ import {
   type ViewConnector,
   type ViewControllerOptions,
   type ViewSource,
-  type RunicInstance,
+  type RaxInstance,
 } from "@runic-artifex/views";
 import { missingViewMessage, reportMissingView, viewSourceIdentity } from "@runic-artifex/views/bindings";
 import { isDevelopment } from "./development.js";
 import { releaseWithScope } from "./scope.js";
-import { useRunicInstance } from "./instance.js";
-// Vue DevTools: only the development build (`__RUNIC_DEVELOPMENT__`) reaches this module.
+import { useRaxInstance } from "./instance.js";
+// Vue DevTools: only the development build (`__RAX_DEVELOPMENT__`) reaches this module.
 import { attachDevtools } from "./devtools.js";
 // `true` in the development build (`dist/development/`, the `development` export condition) and `false` in the
 // production build (`dist/`): scripts/build.mjs replaces it (eng/web/development-build.mjs). Declared in each module that
 // uses it, so a project that compiles this source through tsconfig `paths` sees it too; a bundler of this source defines
-// it, as the examples' build scripts do (`define: { __RUNIC_DEVELOPMENT__: "false" }`).
-declare const __RUNIC_DEVELOPMENT__: boolean;
+// it, as the examples' build scripts do (`define: { __RAX_DEVELOPMENT__: "false" }`).
+declare const __RAX_DEVELOPMENT__: boolean;
 
 
 export interface ViewHandle<TClient extends ViewClient> {
@@ -127,11 +127,11 @@ export function useView<TClient extends ViewClient>(source: MaybeRefOrGetter<Vie
   options: UseViewOptions<TClient> = {}): ViewHandle<TClient> {
   // The controller connects in the component's Runic instance, also when its source changes or it retries.
   // The development build adds the Runic inspector and timeline layer to Vue DevTools when it is on the page.
-  if (__RUNIC_DEVELOPMENT__) {
+  if (__RAX_DEVELOPMENT__) {
     const app = getCurrentInstance()?.appContext.app;
     if (app) attachDevtools(app);
   }
-  const controller = useRunicInstance().run(() => createViewController<TClient>(controllerOptions(options)));
+  const controller = useRaxInstance().run(() => createViewController<TClient>(controllerOptions(options)));
   const state = shallowRef<TClient["snapshot"] | undefined>();
   const client = shallowRef<TClient | undefined>();
   const error = shallowRef<unknown>();
@@ -191,7 +191,7 @@ export async function useSuspenseView<TClient extends ViewClient>(source: ViewCo
 /**
  * A build-known map checks each generated reference kind against its component's `page` prop. A nullable
  * reference, such as a region slot's `State["main"]`, checks its non-null kinds. A component whose `page` is a shared
- * page reference (`[RunicSharedClient]`), such as `ResultPagePageReference`, registers for each of its kinds.
+ * page reference (`[RaxSharedClient]`), such as `ResultPagePageReference`, registers for each of its kinds.
  */
 export type ViewRegistry<R extends PageReference | null | undefined> = {
   readonly [K in NonNullable<R>["kind"]]: PageComponent<ViewRegistryPage<R, K>>;
@@ -230,11 +230,11 @@ function referenceKey(reference: object): number {
  * ```
  */
 export const ViewOutlet = defineComponent(<R extends PageReference>(props: ViewOutletProps<R>, { slots }: SetupContext) => {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   return (): VNodeChild => outletContent(instance, props, slots);
 }, { name: "ViewOutlet", props: ["content", "registry"] });
 
-function outletContent<R extends PageReference>(instance: RunicInstance, props: ViewOutletProps<R>, slots: SetupContext["slots"]): VNodeChild {
+function outletContent<R extends PageReference>(instance: RaxInstance, props: ViewOutletProps<R>, slots: SetupContext["slots"]): VNodeChild {
   const content = props.content;
   if (!content) return slots.default?.();
   const component = props.registry[content.kind as R["kind"]] as Component<{ page: R }> | undefined;
@@ -332,7 +332,7 @@ export interface CommandHandle<TArgs extends readonly unknown[], TResult, TFailu
 export function useCommand<TArgs extends readonly unknown[], TReturn>(
   command: (...args: TArgs) => TReturn,
 ): CommandHandle<TArgs, Awaited<TReturn>> {
-  const controller = useRunicInstance().run(() => createCommandController(command));
+  const controller = useRaxInstance().run(() => createCommandController(command));
   const pending = shallowRef(controller.current.pending);
   const error = shallowRef<unknown>(controller.current.error);
   type Failure = BridgeOutcomeFailure<Awaited<TReturn>>;
@@ -442,7 +442,7 @@ export function useOperation<TArgs extends readonly unknown[], TResult, TFailure
   start: (...args: TArgs) => BridgeOperation<TResult, TFailure> | undefined | PromiseLike<BridgeOperation<TResult, TFailure> | undefined>,
   options: OperationControllerOptions<TResult, TFailure> = {},
 ): OperationHandle<TArgs, TResult, TFailure> {
-  const controller = useRunicInstance().run(() => createOperationController(start, options));
+  const controller = useRaxInstance().run(() => createOperationController(start, options));
   type State = OperationState<TResult, TFailure>;
   const refs = {} as { [K in keyof State]-?: Ref<State[K]> };
   const keys = Object.keys(controller.current) as (keyof State)[];
@@ -477,7 +477,7 @@ export type LatestOperationHandle<TResult, TFailure = never> = {
  * ```
  */
 export function useLatestOperation<TResult = void, TFailure = never>(): LatestOperationHandle<TResult, TFailure> {
-  const controller = useRunicInstance().run(() => createLatestOperationController<TResult, TFailure>());
+  const controller = useRaxInstance().run(() => createLatestOperationController<TResult, TFailure>());
   type State = LatestOperationState<TResult, TFailure>;
   const refs = {} as { [K in keyof State]-?: Ref<State[K]> };
   const keys = Object.keys(controller.current) as (keyof State)[];
@@ -548,7 +548,7 @@ export function useTextField<TClient extends ViewClient>(
   write: (client: TClient, value: string) => Promise<unknown>,
   options: UseTextFieldOptions = {},
 ): TextFieldHandle {
-  const controller = useRunicInstance().run(() => createTextFieldController<TClient["snapshot"], TClient>({ read, write, ...options }));
+  const controller = useRaxInstance().run(() => createTextFieldController<TClient["snapshot"], TClient>({ read, write, ...options }));
   const current = shallowRef(controller.current);
   controller.subscribe(() => { current.value = controller.current; });
   watch([view.state, view.client], ([state, client]) => {
@@ -635,7 +635,7 @@ export function useField<TClient extends ViewClient, TValue>(
   field: BridgeField<NoInfer<TClient>, NoInfer<TClient>["snapshot"], TValue> | FieldDefinition<NoInfer<TClient>, NoInfer<TClient>["snapshot"], TValue>,
   options: FieldOptions<TValue> = {},
 ): FieldHandle<TValue> {
-  const controller = useRunicInstance().run(() => createFieldController<TClient["snapshot"], TClient, TValue>(field, options));
+  const controller = useRaxInstance().run(() => createFieldController<TClient["snapshot"], TClient, TValue>(field, options));
   const current = shallowRef(controller.current);
   controller.subscribe(() => { current.value = controller.current; });
   watch([view.state, view.client], ([state, client]) => {
@@ -715,7 +715,7 @@ export function useInteraction<TClient extends ViewClient & { readonly interacti
 ): InteractionHandle<InteractionInput<TClient, TName>, InteractionOutput<TClient, TName>> {
   type TInput = InteractionInput<TClient, TName>;
   type TOutput = InteractionOutput<TClient, TName>;
-  const controller = useRunicInstance().run(() => createInteractionController<TInput, TOutput>());
+  const controller = useRaxInstance().run(() => createInteractionController<TInput, TOutput>());
   const request = shallowRef<InteractionRequest<TInput, TOutput> | undefined>(undefined);
   controller.subscribe(() => { request.value = controller.request; });
   watch(view.client, client => controller.setSurface(interactionSurface<TInput, TOutput>(client, name)), { immediate: true });
@@ -742,7 +742,7 @@ export interface BridgeConnectionHandle {
  */
 export function useBridgeConnection(options: BridgeConnectionOptions = {}): BridgeConnectionHandle {
   const state = shallowRef<BridgeConnectionState>("connecting");
-  const stop = useRunicInstance().run(() => onBridgeConnection(next => { state.value = next; }, options));
+  const stop = useRaxInstance().run(() => onBridgeConnection(next => { state.value = next; }, options));
   releaseWithScope("useBridgeConnection", stop);
   return { state };
 }
@@ -764,7 +764,7 @@ export function useText(
   source: MaybeRefOrGetter<TextReference | FieldError | string | null | undefined>,
   fallback?: MaybeRefOrGetter<string | undefined>,
 ): ComputedRef<string> {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const version = shallowRef(0);
   releaseWithScope("useText", instance.run(() => subscribeText(() => { version.value++; })));
   return computed(() => {
@@ -776,7 +776,7 @@ export function useText(
 
 /** The window's locale that the application set, or `null` while it sets none, as a ref, until the effect scope stops. */
 export function useWindowLocale(): Readonly<Ref<string | null>> {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const locale = shallowRef<string | null>(instance.run(windowLocale));
   releaseWithScope("useWindowLocale", instance.run(() => onWindowLocale(next => { locale.value = next; })));
   return locale;
@@ -795,7 +795,7 @@ export function useWindowLocale(): Readonly<Ref<string | null>> {
  * ```
  */
 export function useAppearance(): Readonly<Ref<Appearance>> {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const current = shallowRef<Appearance>(instance.run(appearance));
   releaseWithScope("useAppearance", instance.run(() => onAppearance(next => { current.value = next; })));
   current.value = instance.run(appearance);
@@ -803,7 +803,7 @@ export function useAppearance(): Readonly<Ref<Appearance>> {
 }
 
 // One text locale ref per Runic instance.
-const textLocales = new WeakMap<RunicInstance, Readonly<Ref<string | undefined>>>();
+const textLocales = new WeakMap<RaxInstance, Readonly<Ref<string | undefined>>>();
 
 /**
  * The locale that text is shown in (`textLocale`: the page's Translations locale, which follows the window's locale),
@@ -817,7 +817,7 @@ const textLocales = new WeakMap<RunicInstance, Readonly<Ref<string | undefined>>
  * ```
  */
 export function useTextLocale(): Readonly<Ref<string | undefined>> {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   let locale = textLocales.get(instance);
   if (!locale) textLocales.set(instance, locale = customRef<string | undefined>((track, trigger) => {
     let subscribed = false;
@@ -833,8 +833,8 @@ export function useTextLocale(): Readonly<Ref<string | undefined>> {
   return locale;
 }
 
-export { provideRunicInstance, runicInstanceKey, useRunicInstance } from "./instance.js";
-export { createRunicInstance, pageInstance, type RunicInstance, type RunicInstanceOptions } from "@runic-artifex/views";
+export { provideRaxInstance, raxInstanceKey, useRaxInstance } from "./instance.js";
+export { createRaxInstance, pageInstance, type RaxInstance, type RaxInstanceOptions } from "@runic-artifex/views";
 export { useCollectionViewport, type CollectionViewportHandle } from "./viewport.js";
 export { useForm, type FormFieldHandle, type FormHandle, type UseFormOptions } from "./form.js";
 export type { InteractionInput, InteractionName, InteractionOutput, InteractionRequest } from "@runic-artifex/views";
@@ -851,7 +851,7 @@ export {
 export { useQueryCollection, type QueryCollectionHandle } from "./query.js";
 export { onBridgeConnection, type BridgeConnectionOptions, type BridgeConnectionState } from "@runic-artifex/views";
 // blobs/1: uploads from the page and the blob values of state.
-export { upload, type BlobRef, type RunicBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
+export { upload, type BlobRef, type RaxBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
 export {
   regionEntries,
   selectedRegion,

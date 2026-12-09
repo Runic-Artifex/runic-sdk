@@ -15,7 +15,7 @@ test("a trailing source map comment is a file's own", () => {
 });
 
 test("a source map comment anywhere else is stray (#1050)", () => {
-  // The doc comment that vite-plugin-runic 0.21.0's candidate shipped.
+  // The doc comment that vite-plugin-rax 0.21.0's candidate shipped.
   assert.deepEqual(straySourceMapComments(`/** A module's map (\`${directive()}data:application/json;base64,…\`). */\nexport {};\n`), [1]);
   assert.deepEqual(straySourceMapComments(`const a = "${directive()}x";\n${directive()}a.js.map\n`), [1]);
   assert.deepEqual(straySourceMapComments(`export {};\n${directive("/*#")}a.js.map */\nexport const b = 1;\n`), [2]);
@@ -23,7 +23,7 @@ test("a source map comment anywhere else is stray (#1050)", () => {
 });
 
 test("a package's shipped JavaScript is scanned, not its other files", () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-source-map-comments-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-source-map-comments-"));
   try {
     mkdirSync(join(directory, "dist", "nested"), { recursive: true });
     writeFileSync(join(directory, "dist", "index.js"), `export {};\n${directive()}index.js.map\n`);

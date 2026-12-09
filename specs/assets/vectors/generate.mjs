@@ -123,12 +123,12 @@ const EMPTY = Buffer.alloc(0);
 const asset = (path, bytes, entryPoint, { cacheMode = "Revalidate", mediaType = "text/plain", ...extra } = {}) =>
   JSON.stringify({ path, mediaType, length: bytes.length, sha256: sha(bytes), entryPoint, cacheMode, ...extra });
 const manifest = (version, assets) => `{"version":${JSON.stringify(version)},"assets":[${assets.join(",")}]}`;
-const v1 = assets => manifest("runic.assets.archive/1", assets);
-const v2 = assets => manifest("runic.assets.archive/2", assets);
+const v1 = assets => manifest("rax.assets.archive/1", assets);
+const v2 = assets => manifest("rax.assets.archive/2", assets);
 const index = () => asset("index.html", INDEX, true, { mediaType: "text/html" });
 const a = asset("a.txt", A, false);
 // A schema-1 archive with index.html and a.txt and the manifest text `m`.
-const simple = m => new Zip().add("runic-assets.json", m).add("assets/index.html", INDEX).add("assets/a.txt", A);
+const simple = m => new Zip().add("rax-assets.json", m).add("assets/index.html", INDEX).add("assets/a.txt", A);
 const replaceOnce = (text, from, to) => {
   if (!text.includes(from)) throw new Error(`'${from}' is not in ${text}`);
   return text.replace(from, to);
@@ -152,11 +152,11 @@ add("valid-unsorted-manifest", "Readers sort the assets by path; the manifest's 
 add("valid-uppercase-digest", "A digest in upper case is read and reported in lower case.",
   simple(v1([index(), replaceOnce(a, sha(A), sha(A).toUpperCase())])), valid(baseline()));
 add("valid-backslash-path", "A backslash in a manifest path is read as a slash.",
-  new Zip().add("runic-assets.json", v1([index(), asset("sub\\a.txt", A, false)]))
+  new Zip().add("rax-assets.json", v1([index(), asset("sub\\a.txt", A, false)]))
     .add("assets/index.html", INDEX).add("assets/sub/a.txt", A),
   valid([described("index.html", INDEX, true, "text/html"), described("sub/a.txt", A, false)]));
 add("valid-directory-entry", "Directory entries (names ending in /) are skipped.",
-  new Zip().add("runic-assets.json", v1([index(), a])).add("assets/", "").add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), a])).add("assets/", "").add("assets/index.html", INDEX)
     .add("assets/a.txt", A),
   valid(baseline()));
 add("valid-zip-comment", "An archive comment is allowed.", (() => {
@@ -165,11 +165,11 @@ add("valid-zip-comment", "An archive comment is allowed.", (() => {
   return zip;
 })(), valid(baseline()));
 add("valid-schema-2", "Schema 2: b.txt shares the stored content of a.txt through contentPath.",
-  new Zip().add("runic-assets.json", v2([index(), a, asset("b.txt", A, false, { contentPath: "a.txt" })]))
+  new Zip().add("rax-assets.json", v2([index(), a, asset("b.txt", A, false, { contentPath: "a.txt" })]))
     .add("assets/index.html", INDEX).add("assets/a.txt", A),
   valid([...baseline(), described("b.txt", A, false)]));
 add("valid-cache-modes", "The three cache modes by name.",
-  new Zip().add("runic-assets.json", v1([
+  new Zip().add("rax-assets.json", v1([
     index(), asset("a.txt", A, false, { cacheMode: "NoStore" }), asset("c.txt", C, false, { cacheMode: "Immutable" }),
   ])).add("assets/index.html", INDEX).add("assets/a.txt", A).add("assets/c.txt", C),
   valid([
@@ -177,7 +177,7 @@ add("valid-cache-modes", "The three cache modes by name.",
     described("index.html", INDEX, true, "text/html"),
   ]));
 add("valid-manifest-bom", "One leading UTF-8 byte order mark before the manifest is ignored.",
-  new Zip().add("runic-assets.json", Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), utf8(v1([index(), a]))]))
+  new Zip().add("rax-assets.json", Buffer.concat([Buffer.from([0xef, 0xbb, 0xbf]), utf8(v1([index(), a]))]))
     .add("assets/index.html", INDEX).add("assets/a.txt", A),
   valid(baseline()));
 
@@ -200,35 +200,35 @@ add("valid-leading-data", "Bytes before the first entry, such as a self-extracti
     return zip;
   })(), valid(baseline()));
 add("valid-length-minus-zero", "A length of -0 has no fraction and no exponent part: it is 0.",
-  new Zip().add("runic-assets.json", v1([index(), replaceOnce(asset("empty.txt", EMPTY, false), '"length":0', '"length":-0')]))
+  new Zip().add("rax-assets.json", v1([index(), replaceOnce(asset("empty.txt", EMPTY, false), '"length":0', '"length":-0')]))
     .add("assets/index.html", INDEX).add("assets/empty.txt", EMPTY),
   valid([described("empty.txt", EMPTY, false), described("index.html", INDEX, true, "text/html")]));
 add("valid-path-not-white-space", "U+180E and U+200B are not white space (Unicode White_Space), so a path may start and end with them.",
-  new Zip().add("runic-assets.json", v1([index(), asset("\u180ea\u200b", A, false)]))
+  new Zip().add("rax-assets.json", v1([index(), asset("\u180ea\u200b", A, false)]))
     .add("assets/index.html", INDEX).add("assets/\u180ea\u200b", A),
   valid([described("index.html", INDEX, true, "text/html"), described("\u180ea\u200b", A, false)]));
 
-add("version-unknown", "An unsupported version.", simple(manifest("runic.assets.archive/3", [index(), a])),
+add("version-unknown", "An unsupported version.", simple(manifest("rax.assets.archive/3", [index(), a])),
   invalid("manifest-version"));
 add("version-missing", "No version member.", simple(`{"assets":[${index()},${a}]}`), invalid("manifest-version"));
 add("not-json", "The manifest is not JSON.", simple("{"), invalid("manifest-not-json"));
-add("manifest-missing", "No runic-assets.json.", new Zip().add("assets/index.html", INDEX), invalid("manifest-missing"));
-add("assets-empty", "No assets.", new Zip().add("runic-assets.json", v1([])), invalid("manifest-invalid"));
+add("manifest-missing", "No rax-assets.json.", new Zip().add("assets/index.html", INDEX), invalid("manifest-missing"));
+add("assets-empty", "No assets.", new Zip().add("rax-assets.json", v1([])), invalid("manifest-invalid"));
 add("content-path-in-schema-1", "contentPath in a schema-1 manifest.",
-  new Zip().add("runic-assets.json", v1([index(), a, asset("b.txt", A, false, { contentPath: "a.txt" })]))
+  new Zip().add("rax-assets.json", v1([index(), a, asset("b.txt", A, false, { contentPath: "a.txt" })]))
     .add("assets/index.html", INDEX).add("assets/a.txt", A),
   invalid("content-path-invalid"));
 add("content-path-chain", "contentPath names an asset that has a contentPath itself: the named asset must have its own entry.",
-  new Zip().add("runic-assets.json", v2([
+  new Zip().add("rax-assets.json", v2([
     index(), a, asset("b.txt", A, false, { contentPath: "a.txt" }), asset("c.txt", A, false, { contentPath: "b.txt" }),
   ])).add("assets/index.html", INDEX).add("assets/a.txt", A),
   invalid("content-path-invalid"));
 add("content-path-length-differs", "contentPath names an asset of another length.",
-  new Zip().add("runic-assets.json", v2([index(), a, asset("c.txt", C, false, { contentPath: "a.txt" })]))
+  new Zip().add("rax-assets.json", v2([index(), a, asset("c.txt", C, false, { contentPath: "a.txt" })]))
     .add("assets/index.html", INDEX).add("assets/a.txt", A),
   invalid("content-path-invalid"));
 add("content-path-with-own-entry", "An asset with contentPath also has an entry, which is left over.",
-  new Zip().add("runic-assets.json", v2([index(), a, asset("b.txt", A, false, { contentPath: "a.txt" })]))
+  new Zip().add("rax-assets.json", v2([index(), a, asset("b.txt", A, false, { contentPath: "a.txt" })]))
     .add("assets/index.html", INDEX).add("assets/a.txt", A).add("assets/b.txt", A),
   invalid("entry-undeclared"));
 add("duplicate-path", "Two assets with the same path.", simple(v1([index(), a, a])), invalid("manifest-invalid"));
@@ -236,7 +236,7 @@ add("two-entry-points", "Two entry points.", simple(v1([index(), asset("a.txt", 
 add("no-entry-point", "No entry point.",
   simple(v1([asset("index.html", INDEX, false, { mediaType: "text/html" }), a])), invalid("manifest-invalid"));
 add("missing-entry", "A declared asset has no entry.",
-  new Zip().add("runic-assets.json", v1([index(), a])).add("assets/index.html", INDEX), invalid("entry-missing"));
+  new Zip().add("rax-assets.json", v1([index(), a])).add("assets/index.html", INDEX), invalid("entry-missing"));
 add("undeclared-entry", "An entry under assets/ that the manifest does not declare.",
   simple(v1([index(), a])).add("assets/extra.txt", C), invalid("entry-undeclared"));
 add("undeclared-outside-assets", "An entry outside assets/.", simple(v1([index(), a])).add("README", C),
@@ -256,23 +256,23 @@ add("crc-mismatch", "The digest is right and the entry's CRC-32 is wrong: reject
 })(), invalid("crc-mismatch"));
 add("crc-mismatch-manifest", "The manifest entry's CRC-32 is wrong.", (() => {
   const zip = simple(v1([index(), a]));
-  zip.crcOverride = ["runic-assets.json", 0x12345678];
+  zip.crcOverride = ["rax-assets.json", 0x12345678];
   return zip;
 })(), invalid("crc-mismatch"));
 add("path-traversal", "A parent-directory segment.",
-  new Zip().add("runic-assets.json", v1([index(), asset("../a.txt", A, false)])).add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), asset("../a.txt", A, false)])).add("assets/index.html", INDEX)
     .add("assets/../a.txt", A),
   invalid("path-invalid"));
 add("path-absolute", "A rooted path.",
-  new Zip().add("runic-assets.json", v1([index(), asset("/a.txt", A, false)])).add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), asset("/a.txt", A, false)])).add("assets/index.html", INDEX)
     .add("assets//a.txt", A),
   invalid("path-invalid"));
 add("path-percent", "A percent-encoded octet.",
-  new Zip().add("runic-assets.json", v1([index(), asset("a%2etxt", A, false)])).add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), asset("a%2etxt", A, false)])).add("assets/index.html", INDEX)
     .add("assets/a%2etxt", A),
   invalid("path-invalid"));
 add("path-colon", "A colon.",
-  new Zip().add("runic-assets.json", v1([index(), asset("a:b.txt", A, false)])).add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), asset("a:b.txt", A, false)])).add("assets/index.html", INDEX)
     .add("assets/a:b.txt", A),
   invalid("path-invalid"));
 add("cache-mode-lowercase", "Cache modes are case-sensitive.",
@@ -296,13 +296,13 @@ add("sha256-short", "A digest of 63 characters.", simple(v1([index(), replaceOnc
 add("entry-point-string", "entryPoint in a string.", simple(v1([replaceOnce(index(), "true", '"true"'), a])),
   invalid("asset-invalid"));
 add("manifest-duplicate-member", "Two version members: duplicate member names are invalid, whichever comes last.",
-  simple(`{"version":"runic.assets.archive/3","version":"runic.assets.archive/1","assets":[${index()},${a}]}`),
+  simple(`{"version":"rax.assets.archive/3","version":"rax.assets.archive/1","assets":[${index()},${a}]}`),
   invalid("manifest-not-json"));
 add("manifest-duplicate-member-nested", "Two cacheMode members in one asset.",
   simple(v1([index(), replaceOnce(a, '"cacheMode":"Revalidate"', '"cacheMode":"Immutable","cacheMode":"Revalidate"')])),
   invalid("manifest-not-json"));
 add("manifest-invalid-utf8", "The manifest is not UTF-8: an unknown member's value has a lone continuation byte.",
-  new Zip().add("runic-assets.json", Buffer.concat([
+  new Zip().add("rax-assets.json", Buffer.concat([
     utf8(v1([index(), a]).slice(0, -1) + ',"note":"'), Buffer.from([0x80]), utf8('"}'),
   ])).add("assets/index.html", INDEX).add("assets/a.txt", A),
   invalid("manifest-not-json"));
@@ -326,7 +326,7 @@ add("leading-data-relative-offsets", "Bytes before the first entry, with offsets
     return zip;
   })(), invalid("zip-invalid"));
 // a.txt with the entry options `options`, in the baseline archive.
-const withA = options => new Zip().add("runic-assets.json", v1([index(), a])).add("assets/index.html", INDEX)
+const withA = options => new Zip().add("rax-assets.json", v1([index(), a])).add("assets/index.html", INDEX)
   .add("assets/a.txt", A, options);
 add("compression-bzip2", "a.txt has compression method 12 (BZip2): readers read methods 0 and 8 only.",
   withA({ method: 12 }), invalid("zip-invalid"));
@@ -337,13 +337,13 @@ add("deflate-invalid", "a.txt's deflate data has the reserved block type 3, so i
 add("deflate-truncated", "a.txt's deflate stream ends inside its stored block.",
   withA({ method: 8, payload: storedBlock(A).subarray(0, 10) }), invalid("zip-invalid"));
 add("deflate-short", "a.txt's complete deflate stream inflates to 12 bytes, whose CRC-32 and digest it records, not to its length 13.",
-  new Zip().add("runic-assets.json", v1([index(), replaceOnce(a, sha(A), sha(A.subarray(0, 12)))])).add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), replaceOnce(a, sha(A), sha(A.subarray(0, 12)))])).add("assets/index.html", INDEX)
     .add("assets/a.txt", A, { method: 8, payload: storedBlock(A.subarray(0, 12)), crc: crc32(A.subarray(0, 12)) }),
   invalid("length-mismatch"));
 add("deflate-long", "a.txt's complete deflate stream inflates to 14 bytes: its 13 bytes, which its CRC-32 and digest match, and one more.",
   withA({ method: 8, payload: storedBlock(Buffer.concat([A, utf8("!")])) }), invalid("length-mismatch"));
 add("stored-size-short", "a.txt is stored with 12 bytes of data, whose CRC-32 and digest it records, and an uncompressed size of 13, its length.",
-  new Zip().add("runic-assets.json", v1([index(), replaceOnce(a, sha(A), sha(A.subarray(0, 12)))])).add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), replaceOnce(a, sha(A), sha(A.subarray(0, 12)))])).add("assets/index.html", INDEX)
     .add("assets/a.txt", A, { payload: A.subarray(0, 12), crc: crc32(A.subarray(0, 12)) }),
   invalid("length-mismatch"));
 add("local-name-differs", "a.txt's local header names assets/b.txt, not the central record's assets/a.txt.",
@@ -352,13 +352,13 @@ add("local-method-differs", "a.txt is stored (method 0) in its central record, a
   withA({ localMethod: 8 }), invalid("zip-invalid"));
 add("entries-overlap", "c.txt's local header and data lie inside a.txt's data, which holds them: two entries' bytes overlap.", (() => {
   const inner = localRecord("assets/c.txt", C);
-  return new Zip().add("runic-assets.json", v1([index(), asset("a.txt", inner, false), asset("c.txt", C, false)]))
+  return new Zip().add("rax-assets.json", v1([index(), asset("a.txt", inner, false), asset("c.txt", C, false)]))
     .add("assets/index.html", INDEX).add("assets/a.txt", inner).add("assets/c.txt", C, { within: "assets/a.txt" });
 })(), invalid("zip-invalid"));
 add("length-negative", "A negative length.", simple(v1([index(), replaceOnce(a, '"length":13', '"length":-13')])),
   invalid("asset-invalid"));
 add("path-no-break-space", "A path that starts with U+00A0, which is white space.",
-  new Zip().add("runic-assets.json", v1([index(), asset("\u00a0a.txt", A, false)])).add("assets/index.html", INDEX)
+  new Zip().add("rax-assets.json", v1([index(), asset("\u00a0a.txt", A, false)])).add("assets/index.html", INDEX)
     .add("assets/\u00a0a.txt", A),
   invalid("path-invalid"));
 add("media-type-ideographic-space", "A media type that ends in U+3000, which is white space.",
@@ -398,7 +398,7 @@ const packerDescriptions = {
 const packer = Object.entries(packerDescriptions).map(([name, description]) => {
   const bytes = readFileSync(join(here, "packer", `${name}.zip`));
   const entries = unzip(bytes);
-  const { assets } = JSON.parse(entries.get("runic-assets.json").toString("utf8"));
+  const { assets } = JSON.parse(entries.get("rax-assets.json").toString("utf8"));
   return {
     name,
     description,
@@ -426,9 +426,9 @@ const write = (id, description, cases) => {
     return `    {\n${members.map(([key, value]) => `      ${JSON.stringify(key)}: ${JSON.stringify(value)}`).join(",\n")}\n    }`;
   });
   return `{
-  "format": "runic.assets.vector/1",
+  "format": "rax.assets.vector/1",
   "id": ${JSON.stringify(id)},
-  "contract": {"id":"runic.assets.archive","versions":[1,2]},
+  "contract": {"id":"rax.assets.archive","versions":[1,2]},
   "description": ${JSON.stringify(description)},
   "cases": [
 ${lines.join(",\n")}
@@ -441,7 +441,7 @@ const outputs = {
   "crafted.json": write("assets.crafted",
     "Archives built byte by byte by generate.mjs, with stored entries: valid ones, and invalid ones that each break one rule.",
     crafted),
-  "packer.json": write("assets.packer", "Archives that the .NET packer (runic-sdk de807a135) wrote: packer/*.zip.", packer),
+  "packer.json": write("assets.packer", "Archives that the .NET packer (rax-sdk de807a135) wrote: packer/*.zip.", packer),
 };
 
 const check = process.argv.includes("--check");

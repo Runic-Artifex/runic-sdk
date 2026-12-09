@@ -1,7 +1,7 @@
 {
-  "format": "runic.desktop.codec-vector/1",
+  "format": "rax.desktop.codec-vector/1",
   "id": "protocol.webui-compat-check-token.v1",
-  "contract": { "id": "runic.desktop.presentation", "version": 1 },
+  "contract": { "id": "rax.desktop.presentation", "version": 1 },
   "area": "protocol",
   "profile": "webui-compat/52f9e75",
   "operation": "decode",

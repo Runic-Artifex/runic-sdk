@@ -1,4 +1,4 @@
-// translation-text/1: injectText and the runicText pipe follow a language switch.
+// translation-text/1: injectText and the raxText pipe follow a language switch.
 import "@angular/compiler";
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, computed, signal } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
@@ -7,7 +7,7 @@ import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { configureFieldErrorText, textVersion } from "@runic-artifex/views";
 import { connectView } from "@runic-artifex/views/generated";
 import { createMockBridge, installMockBridge } from "@runic-artifex/views/mock";
-import { configureTranslatedText, injectText, injectWindowLocale, RunicTextPipe, textLocaleSignal } from "@runic-artifex/angular";
+import { configureTranslatedText, injectText, injectWindowLocale, RaxTextPipe, textLocaleSignal } from "@runic-artifex/angular";
 // The generated ESM of a real Runic Translations catalog (en, de), shared with @runic-artifex/views's tests.
 import { m } from "../../views/test/fixtures/translations/generated/notes.esm-v5/messages.js";
 import { configureLocaleResolver, createLocaleSource } from "../../views/test/fixtures/translations/generated/notes.esm-v5/runtime.js";
@@ -58,11 +58,11 @@ describe("injectText", () => {
   });
 });
 
-describe("RunicTextPipe", () => {
+describe("RaxTextPipe", () => {
   test("shows the text and marks the view for check when the language changes", () => {
     let marked = 0;
     TestBed.configureTestingModule({ providers: [{ provide: ChangeDetectorRef, useValue: { markForCheck: () => { marked++; } } }] });
-    const pipe = TestBed.runInInjectionContext(() => new RunicTextPipe());
+    const pipe = TestBed.runInInjectionContext(() => new RaxTextPipe());
     expect(pipe.transform(tooLong)).toBe("Title must be short.");
     expect(pipe.transform(undefined, "Invalid value.")).toBe("Invalid value.");
     const runtime = fakeTranslations();
@@ -131,7 +131,7 @@ describe("textLocaleSignal", () => {
 
 // The Runic Translations text-change channel as the Vite plugin's development client creates it (Translations 0.12.0):
 // an in-place update swaps the message's text, increments `revision` and calls every listener.
-const textChannelKey = Symbol.for("runic.translations.text");
+const textChannelKey = Symbol.for("rax.translations.text");
 function installTextChannel() {
   const channel = { version: 1, revision: 0, listeners: new Set<() => void>() };
   (globalThis as Record<symbol, unknown>)[textChannelKey] = channel;

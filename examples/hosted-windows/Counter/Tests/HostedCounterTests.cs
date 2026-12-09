@@ -1,32 +1,32 @@
 using System.Reflection;
-using Runic.Application.Testing;
-using Runic.Platform;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Platform;
 
 namespace CounterTool.Tests;
 
-// The counter in hosted mode, without a shell: RunicTestHost starts the built counter with its `hosted` parameter, plays
+// The counter in hosted mode, without a shell: RaxTestHost starts the built counter with its `hosted` parameter, plays
 // the host of the Runic host protocol and answers its menus, message boxes and links. No browser loads the page: the
 // counter does not wait for it (Program.cs), and the menu bar's items run the Window's commands without it.
 public sealed class HostedCounterTests
 {
     private static readonly TimeSpan Wait = TimeSpan.FromSeconds(30);
 
-    private static Task<RunicTestHost> StartAsync(RunicTestHostOptions? options = null)
+    private static Task<RaxTestHost> StartAsync(RaxTestHostOptions? options = null)
     {
         // The counter's own build (CounterTool.Tests.csproj), which the project reference builds first.
-        var start = RunicServeOnlyApplication.CreateStartInfo(typeof(HostedCounterTests).Assembly
+        var start = RaxServeOnlyApplication.CreateStartInfo(typeof(HostedCounterTests).Assembly
             .GetCustomAttributes<AssemblyMetadataAttribute>().Single(attribute => attribute.Key == "CounterTool").Value!);
         start.ArgumentList.Add("hosted");
-        return RunicTestHost.StartGuestAsync(start, options);
+        return RaxTestHost.StartGuestAsync(start, options);
     }
 
-    private static Task WaitForMenuAsync(RunicTestHostedWindow window, params string[] titles) =>
+    private static Task WaitForMenuAsync(RaxTestHostedWindow window, params string[] titles) =>
         window.WaitForMenuBarAsync(_ => window.FindMenuItem(titles) is not null, Wait);
 
     [Test]
     public async Task Shows_its_window_and_menu_bar_in_the_hosts_language()
     {
-        await using var host = await StartAsync(new RunicTestHostOptions { Locale = "de" });
+        await using var host = await StartAsync(new RaxTestHostOptions { Locale = "de" });
         var window = await host.WaitForWindowAsync(nameof(CounterWindow), Wait);
 
         await WaitForMenuAsync(window, "Zähler", "Zurücksetzen…");
@@ -37,7 +37,7 @@ public sealed class HostedCounterTests
     [Test]
     public async Task Follows_the_hosts_language_switch()
     {
-        await using var host = await StartAsync(new RunicTestHostOptions { Locale = "en" });
+        await using var host = await StartAsync(new RaxTestHostOptions { Locale = "en" });
         var window = await host.WaitForWindowAsync(nameof(CounterWindow), Wait);
         await WaitForMenuAsync(window, "Counter", "Increment");
 
@@ -49,10 +49,10 @@ public sealed class HostedCounterTests
     [Test]
     public async Task Reset_asks_through_the_hosts_message_box_in_its_language()
     {
-        await using var host = await StartAsync(new RunicTestHostOptions
+        await using var host = await StartAsync(new RaxTestHostOptions
         {
             Locale = "de",
-            MessageBox = (_, _) => Task.FromResult(RunicTestDialogAnswer.Choose("cancel")),
+            MessageBox = (_, _) => Task.FromResult(RaxTestDialogAnswer.Choose("cancel")),
         });
         var window = await host.WaitForWindowAsync(nameof(CounterWindow), Wait);
         await WaitForMenuAsync(window, "Zähler", "Zurücksetzen…");
@@ -62,7 +62,7 @@ public sealed class HostedCounterTests
         using var timeout = new CancellationTokenSource(Wait);
         while (window.DialogRequests.Count == 0) await Task.Delay(50, timeout.Token);
         var question = window.DialogRequests[0];
-        await Assert.That(question.Kind).IsEqualTo(RunicTestDialogKind.MessageBox);
+        await Assert.That(question.Kind).IsEqualTo(RaxTestDialogKind.MessageBox);
         await Assert.That(question.Text).IsEqualTo("Den Stand 0 auf 0 zurücksetzen?");
         await Assert.That(question.ButtonIds).IsEquivalentTo(["reset", "cancel"]);
     }
@@ -70,7 +70,7 @@ public sealed class HostedCounterTests
     [Test]
     public async Task Opens_the_documentation_with_the_hosts_launcher()
     {
-        await using var host = await StartAsync(new RunicTestHostOptions
+        await using var host = await StartAsync(new RaxTestHostOptions
         {
             Locale = "en",
             // A shell's policy may refuse the link; the counter then shows that on its page (CounterViewModel.Status).

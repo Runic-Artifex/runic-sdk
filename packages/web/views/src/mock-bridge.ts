@@ -1,5 +1,5 @@
 import type { BridgeErrorKind, BridgeErrorReason, BridgeFailureDetail } from "./errors.js";
-import type { RunicBridgeClient } from "./transport.js";
+import type { RaxBridgeClient } from "./transport.js";
 import { viewsVersion } from "./version.js";
 import { applySplice, producerSplices, textSpliceFeature } from "./text.js";
 import { insertRows } from "./collections.js";
@@ -151,7 +151,7 @@ export interface MockDomainFailure<TFailure = unknown> {
 /** A failure the mock answers instead of running a handler. */
 export type MockFailure = MockErrorFailure | MockDomainFailure;
 
-const domainFailureKey = Symbol.for("runic.views.mockFailure");
+const domainFailureKey = Symbol.for("rax.views.mockFailure");
 
 /**
  * An error that a mock command or operation handler throws to fail with its
@@ -364,7 +364,7 @@ export interface MockInteractionOptions {
   /** Cancels the request, as .NET does when its interaction is cancelled. */
   readonly signal?: AbortSignal;
   /**
-   * How long the page may take to answer, in milliseconds, as the .NET interaction's lifetime (`[RunicInteractionTimeout]`):
+   * How long the page may take to answer, in milliseconds, as the .NET interaction's lifetime (`[RaxInteractionTimeout]`):
    * by default two minutes, `Infinity` for none. The push carries it as `expiresAt`; a request without a deadline has none
    * (open-ended-interactions/1). The mock does not time the request out itself.
    */
@@ -429,13 +429,13 @@ export interface MockView {
    */
   readonly epoch: number;
   /**
-   * Begins a new epoch, as `RunicPresentation.Renew(viewModel)` does: the next publication is a `state` push at a new
+   * Begins a new epoch, as `RaxPresentation.Renew(viewModel)` does: the next publication is a `state` push at a new
    * revision with the new epoch, also when no member changed. Called from a command handler, it is published with the
    * command's changes; inside `batch`, when the batch ends; otherwise at once.
    */
   renew(): void;
   /**
-   * Asks the page to report that it painted this route (presented/1), as `RunicPresentation.WaitForPresentedAsync`
+   * Asks the page to report that it painted this route (presented/1), as `RaxPresentation.WaitForPresentedAsync`
    * does: pushes `present` with the route's revision to a connection that uses the feature and has an open
    * presentation of the route (or opens one while the wait is pending), and resolves `true` when the page reports
    * `presented` at that revision or later, `false` after `timeout` milliseconds (default 5000; virtual time with
@@ -461,8 +461,8 @@ export interface MockCall {
 export type MockInterceptor = (request: MockCall) =>
   Readonly<Record<string, unknown>> | undefined | Promise<Readonly<Record<string, unknown>> | undefined>;
 
-/** An in-memory `__runicBridge`: a Views protocol 4 producer for generated clients without .NET. */
-export interface MockBridge extends RunicBridgeClient {
+/** An in-memory `__raxBridge`: a Views protocol 4 producer for generated clients without .NET. */
+export interface MockBridge extends RaxBridgeClient {
   /** Every request in order, including `hello` and rejected ones. */
   readonly calls: readonly MockCall[];
   /** client-errors/1: the error reports the page sent with `installErrorReporting`, in order. */
@@ -491,7 +491,7 @@ export interface MockBridge extends RunicBridgeClient {
    * Closes the window as the application does (presented/1): pushes `closing` to the connection when it uses the
    * feature and resolves with whether the page answered `closing-reply` within `timeout` milliseconds (default 5000;
    * virtual time with `manual` scheduling). `false` also when the connection closes first; `true` at once when the
-   * connection does not use the feature, as `RunicWindowCloseResult.PagesAcknowledged`. A second call on the same
+   * connection does not use the feature, as `RaxWindowCloseResult.PagesAcknowledged`. A second call on the same
    * connection returns the first result. The connection stays open: call `disconnect()` to end it as a host does.
    * `{ draining: true }` closes it with a close drain (experimental, 0.19): the push says `draining: true`, and the
    * window keeps pushing its state until `disconnect()`.
@@ -510,7 +510,7 @@ export interface MockBridge extends RunicBridgeClient {
    */
   flushFields(timeout?: number): Promise<boolean>;
   /**
-   * Sets the window's locale as the application does with `IRunicWindowLocale` (translation-text/1): pushes `locale` to
+   * Sets the window's locale as the application does with `IRaxWindowLocale` (translation-text/1): pushes `locale` to
    * the connection when it uses the feature, and again after the `hello` of each later connection. `null` stops pushing
    * it; the page keeps the language it shows.
    */
@@ -531,7 +531,7 @@ export interface MockBridge extends RunicBridgeClient {
   readonly appearance: HostAppearance | null;
   /**
    * client-languages/1: the languages the page's last `hello` reported (its browser's `navigator.languages`), as a .NET
-   * producer reports them on `RunicConnection.Languages`: in BCP 47 case, each once. `[]` before a `hello` that uses
+   * producer reports them on `RaxConnection.Languages`: in BCP 47 case, each once. `[]` before a `hello` that uses
    * the feature.
    */
   readonly clientLanguages: readonly string[];
@@ -2239,7 +2239,7 @@ export function mockBridgeInternals(bridge: MockBridge): MockBridgeInternals {
 }
 
 /**
- * Installs a mock as `window.__runicBridge`, so generated clients connect to it
+ * Installs a mock as `window.__raxBridge`, so generated clients connect to it
  * instead of waiting for a .NET host. Call it before the first `connect*()`.
  *
  * The clients that framework bindings keep after their component went away (README, "Client lifetime") belong to
@@ -2247,7 +2247,7 @@ export function mockBridgeInternals(bridge: MockBridge): MockBridgeInternals {
  * new mock instead of taking over a client of the previous one.
  */
 export function installMockBridge(bridge: MockBridge = createMockBridge()): MockBridge {
-  (globalThis as unknown as { __runicBridge?: RunicBridgeClient }).__runicBridge = bridge;
+  (globalThis as unknown as { __raxBridge?: RaxBridgeClient }).__raxBridge = bridge;
   releaseKeptConnections(globalThis as unknown as Slots, true);
   return bridge;
 }
@@ -2255,7 +2255,7 @@ export function installMockBridge(bridge: MockBridge = createMockBridge()): Mock
 /**
  * Releases at once the clients that framework bindings (`useView`, `injectView`, `createViewController`,
  * `preloadView`) keep for their `keepAlive` period in the current instance (the page's, or that of the
- * `RunicInstance.run` it is called in), and returns how many it released. For a suite that keeps one Bridge across
+ * `RaxInstance.run` it is called in), and returns how many it released. For a suite that keeps one Bridge across
  * tests: call it after each test, so the next test's bindings connect again instead of taking over a client of the
  * previous one. A suite that installs a new mock Bridge per test does not need it.
  */

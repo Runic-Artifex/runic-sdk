@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <PackageId>RunicArtifex.Application.Templates</PackageId>
+    <PackageVersion Condition="'$(PackageVersion)' == ''">$(RaxSdkVersion)</PackageVersion>
+    <Title>Runic Application project template</Title>
+    <Description>The dotnet new rax-app template for Runic Views Window applications with a React, Vue, Svelte, SvelteKit, or Angular frontend, and the rax-view item template that adds a View to an existing project.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageType>Template</PackageType>
+    <IncludeContentInPack>true</IncludeContentInPack>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <ContentTargetFolders>content</ContentTargetFolders>
+    <NoDefaultExcludes>true</NoDefaultExcludes>
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <TemplatePackContentRoot>$(MSBuildProjectDirectory)/obj/template-pack-content/</TemplatePackContentRoot>
+    <RaxTemplateNpmDirectory Condition="'$(RaxTemplateNpmDirectory)' == ''">$(MSBuildProjectDirectory)/../../artifacts/packages/npm</RaxTemplateNpmDirectory>
+    <RaxNuGetTemplateVersion Condition="'$(RaxNuGetTemplateVersion)' == ''">$(RaxSdkVersion)</RaxNuGetTemplateVersion>
+    <!-- RunicArtifex.Application.Views.CsWebUi is the preview package: it ships with each release on a prerelease version
+         (eng/release/README.md, "Package tiers"), so the cswebui host references its own version. -->
+    <RaxCsWebUiNuGetTemplateVersion Condition="'$(RaxCsWebUiNuGetTemplateVersion)' == ''">$(RaxCsWebUiPackageVersion)</RaxCsWebUiNuGetTemplateVersion>
+    <RaxNpmTemplateVersion Condition="'$(RaxNpmTemplateVersion)' == ''">$(RaxSdkVersion)</RaxNpmTemplateVersion>
+    <BunTemplateVersion Condition="'$(BunTemplateVersion)' == ''">1.4.4</BunTemplateVersion>
+    <NpmTemplateVersion Condition="'$(NpmTemplateVersion)' == ''">12.2.0</NpmTemplateVersion>
+    <PnpmTemplateVersion Condition="'$(PnpmTemplateVersion)' == ''">12.9.1</PnpmTemplateVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="**/*" />
+    <Content Include="content/**/*"
+             Exclude="content/**/bin/**/*;content/**/obj/**/*;content/**/node_modules/**/*;content/**/dist/**/*;content/**/.angular/**/*;content/**/.svelte-kit/**/*" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <!-- The shipped template has no version parameters (W319-003 D19 tmpl-04): its version symbols are constants
+       whose values the pack stamps here, so a project references the packages this template was packed with. A
+       candidate template for other versions is packed with -p:RaxNuGetTemplateVersion=...,
+       -p:RaxCsWebUiNuGetTemplateVersion=... and -p:RaxNpmTemplateVersion=.... -->
+  <Target Name="StampTemplateJson">
+    <RemoveDir Directories="$(TemplatePackContentRoot)" />
+    <Copy SourceFiles="content/rax-app/.template.config/template.json"
+          DestinationFiles="$(TemplatePackContentRoot)rax-app/.template.config/template.json" />
+
+    <PropertyGroup>
+      <_TemplateJson>$([System.IO.File]::ReadAllText('$(TemplatePackContentRoot)rax-app/.template.config/template.json'))</_TemplateJson>
+      <_StampedTemplateJson>$([System.String]::Copy('$(_TemplateJson)').Replace('__RAX_NUGET_VERSION_DEFAULT__', '$(RaxNuGetTemplateVersion)').Replace('__RAX_CSWEBUI_NUGET_VERSION_DEFAULT__', '$(RaxCsWebUiNuGetTemplateVersion)').Replace('__RAX_NPM_VERSION_DEFAULT__', '$(RaxNpmTemplateVersion)').Replace('__BUN_PACKAGE_MANAGER_VERSION__', '$(BunTemplateVersion)').Replace('__NPM_PACKAGE_MANAGER_VERSION__', '$(NpmTemplateVersion)').Replace('__PNPM_PACKAGE_MANAGER_VERSION__', '$(PnpmTemplateVersion)'))</_StampedTemplateJson>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(TemplatePackContentRoot)rax-app/.template.config/template.json"
+                      Lines="$(_StampedTemplateJson)"
+                      Overwrite="true" />
+  </Target>
+
+  <Target Name="PrepareTemplatePackContent" BeforeTargets="_GetPackageFiles" DependsOnTargets="StampTemplateJson">
+    <Exec Command="bun &quot;$(MSBuildProjectDirectory)/../../eng/release/stage-template-locks.mjs&quot; &quot;$(MSBuildProjectDirectory)/content&quot; &quot;$(RaxTemplateNpmDirectory)&quot; &quot;$(TemplatePackContentRoot)&quot;" />
+
+    <ItemGroup>
+      <Content Remove="content/**/package-lock.json;content/**/pnpm-lock.yaml;content/**/bun.lock" />
+      <Content Remove="content/rax-app/.template.config/template.json" />
+      <Content Remove="$(TemplatePackContentRoot)**/*" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/.template.config/template.json" Pack="true" PackagePath="content/content/rax-app/.template.config/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/frontends/react/*" Pack="true" PackagePath="content/content/rax-app/frontends/react/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/frontends/vue/*" Pack="true" PackagePath="content/content/rax-app/frontends/vue/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/frontends/svelte/*" Pack="true" PackagePath="content/content/rax-app/frontends/svelte/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/frontends/sveltekit/*" Pack="true" PackagePath="content/content/rax-app/frontends/sveltekit/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/frontends/angular/*" Pack="true" PackagePath="content/content/rax-app/frontends/angular/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/frontends/angular-vite/*" Pack="true" PackagePath="content/content/rax-app/frontends/angular-vite/" />
+      <!-- The translated Vite frontends' locks (eng/release/template-locks.mjs templateLockDirectories). -->
+      <Content Include="$(TemplatePackContentRoot)rax-app/translations/react/*" Pack="true" PackagePath="content/content/rax-app/translations/react/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/translations/vue/*" Pack="true" PackagePath="content/content/rax-app/translations/vue/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/translations/svelte/*" Pack="true" PackagePath="content/content/rax-app/translations/svelte/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/translations/sveltekit/*" Pack="true" PackagePath="content/content/rax-app/translations/sveltekit/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/translations/angular-vite/*" Pack="true" PackagePath="content/content/rax-app/translations/angular-vite/" />
+      <!-- The workspace roots of the library variants (the library option). -->
+      <Content Include="$(TemplatePackContentRoot)rax-app/library/workspaces/react/*" Pack="true" PackagePath="content/content/rax-app/library/workspaces/react/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/library/workspaces/vue/*" Pack="true" PackagePath="content/content/rax-app/library/workspaces/vue/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/library/workspaces/svelte/*" Pack="true" PackagePath="content/content/rax-app/library/workspaces/svelte/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/library/workspaces/sveltekit/*" Pack="true" PackagePath="content/content/rax-app/library/workspaces/sveltekit/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/library/workspaces/angular/*" Pack="true" PackagePath="content/content/rax-app/library/workspaces/angular/" />
+      <Content Include="$(TemplatePackContentRoot)rax-app/library/workspaces/angular-vite/*" Pack="true" PackagePath="content/content/rax-app/library/workspaces/angular-vite/" />
+    </ItemGroup>
+  </Target>
+  <Import Project="../../eng/build/application.targets" />
+</Project>

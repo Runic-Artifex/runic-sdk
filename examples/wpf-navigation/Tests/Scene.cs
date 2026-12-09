@@ -3,12 +3,12 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Navigation.Wpf;
+using RunicArtifex.Navigation.Wpf;
 #if REACTIVEUI
 using ReactiveUI.Primitives.Signals;
 #endif
 
-namespace Runic.Navigation.Examples.Notes.Tests;
+namespace RunicArtifex.Navigation.Examples.Notes.Tests;
 
 // Shared by Tests/ and Tests.ReactiveUI/, which defines REACTIVEUI.
 // One app instance: the app's own container and MainWindow, shown off-screen, with the notes list current.

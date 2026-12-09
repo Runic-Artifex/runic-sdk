@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "RaxWindowApp": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+//#if (host == "cswebui")
+    },
+    "RaxWindowApp (CS-WebUI script debugging)": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development",
+        "RAX_WEBUI_REMOTE_DEBUGGING_PORT": "9225"
+      }
+//#endif
+    }
+  }
+}

@@ -1,5 +1,5 @@
 // The recorded single retry's report (eng/ci/README.md, "Recorded retries"; B1 of D077.25). A [RecordedRetry] test that
-// failed appends one JSON line to the file RUNIC_RETRIED_TESTS names (tests/support/RecordedRetry.cs) before its retry.
+// failed appends one JSON line to the file RAX_RETRIED_TESTS names (tests/support/RecordedRetry.cs) before its retry.
 // At the end of the job this prints a "Flaky test retried" warning for each line and lists them in the job summary;
 // .github/actions/flaky-tests then uploads the file, and eng/ci/flakes.mjs counts each line as a sighting. The job's
 // quarantine step (eng/ci/quarantine.mjs run) appends a line with `quarantined: true` and its outcome for each

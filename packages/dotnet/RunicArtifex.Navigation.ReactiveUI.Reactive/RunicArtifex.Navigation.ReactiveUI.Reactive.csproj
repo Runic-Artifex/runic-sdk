@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Navigation.ReactiveUI.Reactive</PackageId>
+    <Description>System.Reactive-flavor observables, commands and interaction leave confirmation for RunicArtifex.Navigation regions and entries.</Description>
+    <PackageTags>runic-artifex;navigation;reactiveui;system-reactive;mvvm;dotnet</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Packs buildTransitive/$(PackageId).props with the diagnostics help links (eng/build/release-links.targets). -->
+    <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
+    <!-- Selects the System.Reactive namespaces in the source shared with
+         RunicArtifex.Navigation.ReactiveUI. Only the scheduler adapter differs. -->
+    <DefineConstants>$(DefineConstants);SYSTEM_REACTIVE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ReactiveUI.Reactive" />
+    <!-- Direct references bound every package whose types the public API exposes (eng/release/README.md). -->
+    <PackageReference Include="ReactiveUI.Binding.Reactive" />
+    <PackageReference Include="ReactiveUI.Primitives.Reactive" />
+    <PackageReference Include="System.Reactive" />
+    <ProjectReference Include="../RunicArtifex.Navigation/RunicArtifex.Navigation.csproj" />
+    <Compile Include="../RunicArtifex.Navigation.ReactiveUI/ReactiveNavigationRegionExtensions.cs" Link="Shared/ReactiveNavigationRegionExtensions.cs" />
+    <Compile Include="../RunicArtifex.Navigation.ReactiveUI/ReactiveNavigationEntryExtensions.cs" Link="Shared/ReactiveNavigationEntryExtensions.cs" />
+    <Compile Include="../RunicArtifex.Navigation.ReactiveUI/ReactiveLeaveConfirmation.cs" Link="Shared/ReactiveLeaveConfirmation.cs" />
+    <Compile Include="../RunicArtifex.Navigation.ReactiveUI/ReactiveNavigationRegionGuard.cs" Link="Shared/ReactiveNavigationRegionGuard.cs" />
+    <Compile Include="../RunicArtifex.Navigation.ReactiveUI/ReactiveNavigationSelectionExtensions.cs" Link="Shared/ReactiveNavigationSelectionExtensions.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <!-- RAXNAV002: both navigation flavors in one application. -->
+    <None Include="../RunicArtifex.Navigation.ReactiveUI/buildTransitive/RunicArtifex.Navigation.ReactiveUI.targets" Pack="true" PackagePath="buildTransitive/RunicArtifex.Navigation.ReactiveUI.Reactive.targets" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

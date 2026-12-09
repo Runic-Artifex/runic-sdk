@@ -1,16 +1,16 @@
-# Volumes against a real UDisks2 and Polkit, in a VM with an empty second disk. It installs tests/native/Runic.Volumes.Smoke
-# (published with NativeAOT; its publish directory in RUNIC_VOLUMES_SMOKE), formats the second disk and, as ordinary
+# Volumes against a real UDisks2 and Polkit, in a VM with an empty second disk. It installs tests/native/RunicArtifex.Volumes.Smoke
+# (published with NativeAOT; its publish directory in RAX_VOLUMES_SMOKE), formats the second disk and, as ordinary
 # users, lists, mounts and unmounts it: alice through a Polkit rule that allows mounting, bob without one. A LUKS
 # container on a loop device is listed locked, refused to bob, refused with a wrong passphrase, unlocked by alice with
 # the right one and its filesystem mounted read-only. A watch started by alice reports a mount made by root, a loop
 # device that appears and disappears, and UDisks2 stopping. It needs KVM and runs outside the sandbox:
 #
 #   nix build .#volumes-udisks2.driver
-#   RUNIC_VOLUMES_SMOKE=/path/to/publish result/bin/nixos-test-driver --no-interactive -o out
+#   RAX_VOLUMES_SMOKE=/path/to/publish result/bin/nixos-test-driver --no-interactive -o out
 { pkgs }:
 {
   udisks2 = pkgs.testers.runNixOSTest {
-    name = "runic-volumes-udisks2";
+    name = "runic-artifex-volumes-udisks2";
     nodes.machine = {
       imports = [ (pkgs.path + "/nixos/tests/common/user-account.nix") ];
       services.udisks2.enable = true;
@@ -24,14 +24,14 @@
       '';
       virtualisation.emptyDiskImages = [ 64 ];
       environment.systemPackages = [ pkgs.e2fsprogs pkgs.dosfstools pkgs.util-linux pkgs.cryptsetup ];
-      systemd.tmpfiles.rules = [ "d /var/lib/runic-volumes 0755 root root -" ];
+      systemd.tmpfiles.rules = [ "d /var/lib/rax-volumes 0755 root root -" ];
     };
     testScript = ''
       import os
       import shlex
 
-      program = "/var/lib/runic-volumes/Runic.Volumes.Smoke"
-      publish = os.environ["RUNIC_VOLUMES_SMOKE"]
+      program = "/var/lib/rax-volumes/RunicArtifex.Volumes.Smoke"
+      publish = os.environ["RAX_VOLUMES_SMOKE"]
       disk = "/org/freedesktop/UDisks2/block_devices/vdb"
 
       def smoke(user, *arguments, stdin=None):
@@ -48,7 +48,7 @@
           return next(line for line in output.splitlines() if line.startswith(f"volume {id} "))
 
       machine.wait_for_unit("multi-user.target")
-      machine.copy_from_host(f"{publish}/Runic.Volumes.Smoke", program)
+      machine.copy_from_host(f"{publish}/RunicArtifex.Volumes.Smoke", program)
       machine.succeed(f"chown root:root {program} && chmod 755 {program}")
       machine.succeed("mkfs.ext4 -q -L RUNICDATA /dev/vdb && udevadm settle")
 
@@ -89,7 +89,7 @@
           passphrase = "runic test passphrase"
           machine.succeed("truncate -s 40M /tmp/luks.img")
           machine.succeed(f"printf '%s' {shlex.quote(passphrase)} | cryptsetup luksFormat --batch-mode --type luks2 --pbkdf pbkdf2 --pbkdf-force-iterations 1000 /tmp/luks.img -")
-          machine.succeed(f"printf '%s' {shlex.quote(passphrase)} | cryptsetup open --key-file - /tmp/luks.img runicluks && mkfs.ext4 -q -L RUNICLUKS /dev/mapper/runicluks && cryptsetup close runicluks")
+          machine.succeed(f"printf '%s' {shlex.quote(passphrase)} | cryptsetup open --key-file - /tmp/luks.img raxluks && mkfs.ext4 -q -L RUNICLUKS /dev/mapper/raxluks && cryptsetup close raxluks")
           luks = machine.succeed("udisksctl loop-setup --no-user-interaction -f /tmp/luks.img").split(" as ")[1].strip().rstrip(".")
           luks_id = "/org/freedesktop/UDisks2/block_devices/" + os.path.basename(luks)
           machine.succeed("udevadm settle")

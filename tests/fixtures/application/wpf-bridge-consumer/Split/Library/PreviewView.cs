@@ -1,6 +1,6 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 using SplitModel;
 
 namespace SplitLibrary;
 
-public sealed partial class PreviewView : RunicView<EditorViewModel>;
+public sealed partial class PreviewView : RaxView<EditorViewModel>;

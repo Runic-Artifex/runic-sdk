@@ -238,7 +238,7 @@
       "sizes": [1, 9],
       "limit": 0,
       "measured": [0, 0],
-      "note": "#901's metric: mstat type records that instantiate a Runic.Application.Views.Generated type over a fixture ViewModel (894 per ViewModel before #901). It stays 0: the Bridge runtime is not generic over the ViewModel"
+      "note": "#901's metric: mstat type records that instantiate a RunicArtifex.Application.Views.Generated type over a fixture ViewModel (894 per ViewModel before #901). It stays 0: the Bridge runtime is not generic over the ViewModel"
     },
     "aot/bridge/view-model-methods": {
       "class": "O(n)",
@@ -270,37 +270,37 @@
       "measured": [0, 0],
       "note": "mstat bytes owned by System.Net.Security (methods, types, frozen objects, RVA data) in the linux-x64 CS-WebUI fixture. 0 since the Unix loopback server replaced HttpListener (#1111, D072.2 S1); HttpListener's TLS chain brought it in (#1096 added 229 KB of it)"
     },
-    "aot/assembly/Runic.Application.Views": {
+    "aot/assembly/RunicArtifex.Application.Views": {
       "class": "total",
       "sizes": [0, 9],
       "limit": 549698,
       "measured": [520585, 523521],
       "margin": 0.05,
-      "note": "mstat bytes owned by Runic.Application.Views (the Views runtime and the generated Bridge support): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 544,645 B before #1193 left the blob store out of a publish without blob members"
+      "note": "mstat bytes owned by RunicArtifex.Application.Views (the Views runtime and the generated Bridge support): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 544,645 B before #1193 left the blob store out of a publish without blob members"
     },
-    "aot/assembly/Runic.Navigation": {
+    "aot/assembly/RunicArtifex.Navigation": {
       "class": "total",
       "sizes": [0, 9],
       "limit": 186035,
       "measured": [177176, 177176],
       "margin": 0.05,
-      "note": "mstat bytes owned by Runic.Navigation (routing, pages and the navigation host): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %"
+      "note": "mstat bytes owned by RunicArtifex.Navigation (routing, pages and the navigation host): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %"
     },
-    "aot/assembly/Runic.Application.Views.CsWebUi": {
+    "aot/assembly/RunicArtifex.Application.Views.CsWebUi": {
       "class": "total",
       "sizes": [0, 9],
       "limit": 88750,
       "measured": [84523, 84523],
       "margin": 0.05,
-      "note": "mstat bytes owned by Runic.Application.Views.CsWebUi (the CS-WebUI host adapter and, since #1111, its own loopback HTTP server: 103,608 B before): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 149,713 B before #1193 left the blob endpoint out of a publish without blob members"
+      "note": "mstat bytes owned by RunicArtifex.Application.Views.CsWebUi (the CS-WebUI host adapter and, since #1111, its own loopback HTTP server: 103,608 B before): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 149,713 B before #1193 left the blob endpoint out of a publish without blob members"
     },
-    "aot/assembly/Runic.Assets": {
+    "aot/assembly/RunicArtifex.Assets": {
       "class": "total",
       "sizes": [0, 9],
       "limit": 24578,
       "measured": [23407, 23407],
       "margin": 0.05,
-      "note": "mstat bytes owned by Runic.Assets (the frontend archive reader): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 16,234 B before the last reader rules (sdk#1373: local headers checked against the central directory, overlapping entries, methods 0 and 8 only, entries inflated from the archive's bytes to find data past `length`, lone surrogates in ignored members): +7,173 B in every app, while the executable shrinks by 12,304 B because Deflate64's managed inflater is no longer reachable. 14,910 B before the reader rules (sdk#1343: CRC-32 checked in eager and lazy reads, encrypted entries, cache modes by name only, duplicate manifest members and whole-manifest UTF-8 rejected): +1,324 B in every app. 13,742 B before content aliases in the archive (runic.assets.archive/2) — sdk#1122: ≈ −266 KB for an app whose entries share fonts/CSS, +1,168 B in every app"
+      "note": "mstat bytes owned by RunicArtifex.Assets (the frontend archive reader): methods, types, frozen objects and RVA data, without blobs or framework generics over its types; they do not move with section alignment. The limit is the larger plus 5 %. 16,234 B before the last reader rules (sdk#1373: local headers checked against the central directory, overlapping entries, methods 0 and 8 only, entries inflated from the archive's bytes to find data past `length`, lone surrogates in ignored members): +7,173 B in every app, while the executable shrinks by 12,304 B because Deflate64's managed inflater is no longer reachable. 14,910 B before the reader rules (sdk#1343: CRC-32 checked in eager and lazy reads, encrypted entries, cache modes by name only, duplicate manifest members and whole-manifest UTF-8 rejected): +1,324 B in every app. 13,742 B before content aliases in the archive (rax.assets.archive/2) — sdk#1122: ≈ −266 KB for an app whose entries share fonts/CSS, +1,168 B in every app"
     },
     "aot/desktop/executable-bytes": {
       "class": "total",
@@ -308,7 +308,7 @@
       "limit": 10743677,
       "measured": [10533016, 10533016],
       "margin": 0.02,
-      "note": "the whole linux-x64 executable of the Runic.Desktop host fixture (DesktopFixture, RunicDesktopServer=None, K = 0); the limit is the measurement plus 2 %. 14,559,552 B before the remote-debugging switch (#1112) and the manifest read without HttpClient (#1113). 10,624,552 B before #1193 left Bridge blobs out"
+      "note": "the whole linux-x64 executable of the RunicArtifex.Desktop host fixture (DesktopFixture, RaxDesktopServer=None, K = 0); the limit is the measurement plus 2 %. 14,559,552 B before the remote-debugging switch (#1112) and the manifest read without HttpClient (#1113). 10,624,552 B before #1193 left Bridge blobs out"
     },
     "aot/desktop-net11/executable-bytes": {
       "class": "total",
@@ -317,9 +317,9 @@
       "measured": [10262320, 10262320],
       "margin": 0.02,
       "issue": "sdk#1456",
-      "note": "the whole linux-x64 executable of the Runic.Desktop host fixture on net11.0 (Net11Fixture: DesktopFixture's application, ILC 11, D088.1), K = 0; the limit is the measurement plus 2 %. 10,695,584 B on the net10.0 package assets, before the net11.0 assets compiled with runtime async (sdk#1460)"
+      "note": "the whole linux-x64 executable of the RunicArtifex.Desktop host fixture on net11.0 (Net11Fixture: DesktopFixture's application, ILC 11, D088.1), K = 0; the limit is the measurement plus 2 %. 10,695,584 B on the net10.0 package assets, before the net11.0 assets compiled with runtime async (sdk#1460)"
     },
-    "aot/desktop-net11/runic-async-state-machines": {
+    "aot/desktop-net11/rax-async-state-machines": {
       "class": "total",
       "sizes": [0, 0],
       "limit": 4,
@@ -347,7 +347,7 @@
       "limit": 8368219,
       "measured": [8204136, 8204136],
       "margin": 0.02,
-      "note": "the whole linux-x64 executable of the CS-WebUI fixture with Runic.Translations.Hosting and Runic.Application.Views.Translations (TranslationsFixture, K = 0); the limit is the measurement plus 2 %. 8,898,760 B with Translations 0.13 (main CI run 44179860685); Translations 0.14's compressed catalogs and message table took it to 8,543,240 B (SDK-5). 8,502,408 B before #1193 left Bridge blobs out"
+      "note": "the whole linux-x64 executable of the CS-WebUI fixture with RunicArtifex.Translations.Hosting and RunicArtifex.Application.Views.Translations (TranslationsFixture, K = 0); the limit is the measurement plus 2 %. 8,898,760 B with Translations 0.13 (main CI run 44179860685); Translations 0.14's compressed catalogs and message table took it to 8,543,240 B (SDK-5). 8,502,408 B before #1193 left Bridge blobs out"
     },
     "fdd/folder-bytes": {
       "class": "total",
@@ -368,14 +368,14 @@
         "Microsoft.Extensions.DependencyInjection.Abstractions.dll": 65832,
         "Microsoft.Extensions.DependencyInjection.dll": 95528,
         "Microsoft.Extensions.Logging.Abstractions.dll": 66896,
-        "Runic.Application.Views.CsWebUi.dll": 342016,
-        "Runic.Application.Views.dll": 1277440,
-        "Runic.Assets.dll": 114688,
-        "Runic.Navigation.dll": 373760,
-        "Runic.Platform.Runtime.dll": 320000,
-        "Runic.Platform.dll": 310272,
+        "RunicArtifex.Application.Views.CsWebUi.dll": 342016,
+        "RunicArtifex.Application.Views.dll": 1277440,
+        "RunicArtifex.Assets.dll": 114688,
+        "RunicArtifex.Navigation.dll": 373760,
+        "RunicArtifex.Platform.Runtime.dll": 320000,
+        "RunicArtifex.Platform.dll": 310272,
         "libwebui-2.so": 341816,
-        "www/runic-views.js": 21964
+        "www/rax-views.js": 21964
       }
     },
     "fdd/other-os-bytes": {
@@ -383,7 +383,7 @@
       "sizes": [0, 0],
       "limit": 0,
       "measured": [0, 0],
-      "note": "bytes of the CS-WebUI fixture's linux-x64 framework-dependent publish that belong to another operating system (Runic.Platform.Windows or .MacOS, Mach-O or native PE libraries, runtimes/<other rid>/): none"
+      "note": "bytes of the CS-WebUI fixture's linux-x64 framework-dependent publish that belong to another operating system (RunicArtifex.Platform.Windows or .MacOS, Mach-O or native PE libraries, runtimes/<other rid>/): none"
     },
     "fdd/desktop/folder-bytes": {
       "class": "total",
@@ -391,7 +391,7 @@
       "limit": 7200371,
       "measured": [7059187, 7059187],
       "margin": 0.02,
-      "note": "the linux-x64 framework-dependent publish of the Runic.Desktop host fixture (DesktopFixture, RunicDesktopServer=None, K = 0), every file (FD5); the limit is the measurement plus 2 %. files: the bytes per file at the last --update",
+      "note": "the linux-x64 framework-dependent publish of the RunicArtifex.Desktop host fixture (DesktopFixture, RaxDesktopServer=None, K = 0), every file (FD5); the limit is the measurement plus 2 %. files: the bytes per file at the last --update",
       "files": {
         "AotSizeDesktop": 105904,
         "AotSizeDesktop.deps.json": 9816,
@@ -402,20 +402,20 @@
         "Microsoft.Extensions.DependencyInjection.Abstractions.dll": 65832,
         "Microsoft.Extensions.DependencyInjection.dll": 95528,
         "Microsoft.Extensions.Logging.Abstractions.dll": 66896,
-        "Runic.Application.Views.Desktop.dll": 956416,
-        "Runic.Application.Views.dll": 1277440,
-        "Runic.Assets.Desktop.dll": 26112,
-        "Runic.Assets.dll": 114688,
-        "Runic.Desktop.dll": 1596928,
-        "Runic.Navigation.dll": 373760,
-        "Runic.Platform.Linux.DBus.dll": 124928,
-        "Runic.Platform.Linux.Gtk4.dll": 79360,
-        "Runic.Platform.Linux.Portal.dll": 928256,
-        "Runic.Platform.Linux.dll": 111616,
-        "Runic.Platform.Runtime.dll": 320000,
-        "Runic.Platform.dll": 310272,
+        "RunicArtifex.Application.Views.Desktop.dll": 956416,
+        "RunicArtifex.Application.Views.dll": 1277440,
+        "RunicArtifex.Assets.Desktop.dll": 26112,
+        "RunicArtifex.Assets.dll": 114688,
+        "RunicArtifex.Desktop.dll": 1596928,
+        "RunicArtifex.Navigation.dll": 373760,
+        "RunicArtifex.Platform.Linux.DBus.dll": 124928,
+        "RunicArtifex.Platform.Linux.Gtk4.dll": 79360,
+        "RunicArtifex.Platform.Linux.Portal.dll": 928256,
+        "RunicArtifex.Platform.Linux.dll": 111616,
+        "RunicArtifex.Platform.Runtime.dll": 320000,
+        "RunicArtifex.Platform.dll": 310272,
         "Tmds.DBus.Protocol.dll": 233472,
-        "www/runic-views.js": 5158
+        "www/rax-views.js": 5158
       }
     },
     "fdd/desktop/other-os-bytes": {
@@ -423,7 +423,7 @@
       "sizes": [0, 0],
       "limit": 0,
       "measured": [0, 0],
-      "note": "bytes of the Desktop fixture's linux-x64 framework-dependent publish that belong to another operating system, as FD1 (D072.9) defines them: the Windows and macOS Runic.Platform providers, Mach-O or native PE libraries and runtimes/<other rid>/ (Runic.Desktop.Gtk4 is not counted, sdk#1150; it is Linux's anyway); FD1 covers the fixture's project references too (sdk#1151)"
+      "note": "bytes of the Desktop fixture's linux-x64 framework-dependent publish that belong to another operating system, as FD1 (D072.9) defines them: the Windows and macOS RunicArtifex.Platform providers, Mach-O or native PE libraries and runtimes/<other rid>/ (RunicArtifex.Desktop.Gtk4 is not counted, sdk#1150; it is Linux's anyway); FD1 covers the fixture's project references too (sdk#1151)"
     }
   }
 }

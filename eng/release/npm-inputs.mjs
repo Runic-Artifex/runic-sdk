@@ -41,8 +41,8 @@ export const sharedNpmInputs = [
 // Inputs outside a package's directory that only that package reads.
 export const extraNpmInputs = {
   // scripts/catalog.mjs copies the .NET package's catalog and generates its modules with the pinned
-  // runic-translations tool (.config/dotnet-tools.json, restored through NuGet.config).
-  '@runic-artifex/views-translations': ['NuGet.config', 'packages/dotnet/Runic.Application.Views.Translations/translations'],
+  // rax-translations tool (.config/dotnet-tools.json, restored through NuGet.config).
+  '@runic-artifex/views-translations': ['NuGet.config', 'packages/dotnet/RunicArtifex.Application.Views.Translations/translations'],
 };
 
 const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();

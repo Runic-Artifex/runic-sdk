@@ -3,7 +3,7 @@ using ReactiveUI.SourceGenerators;
 using ReactiveUI.Validation.Contexts;
 using ReactiveUI.Validation.Extensions;
 using ReactiveUI.Validation.Helpers;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace ReactiveUi25AotProof;
 
@@ -36,7 +36,7 @@ public sealed class AotRulesViewModel : ReactiveValidationObject
     public void Approve(bool approved) => _approved.Value = approved;
 }
 
-public sealed partial class AotRulesWindow : RunicWindow<AotRulesViewModel>;
+public sealed partial class AotRulesWindow : RaxWindow<AotRulesViewModel>;
 
 public sealed class AotValidatableOnlyViewModel : ReactiveObject, ReactiveUI.Validation.Abstractions.IValidatableViewModel
 {
@@ -59,7 +59,7 @@ public sealed class AotValidatableOnlyViewModel : ReactiveObject, ReactiveUI.Val
     } = "";
 }
 
-public sealed partial class AotValidatableOnlyWindow : RunicWindow<AotValidatableOnlyViewModel>;
+public sealed partial class AotValidatableOnlyWindow : RaxWindow<AotValidatableOnlyViewModel>;
 
 // A rule on a member that ReactiveUI.SourceGenerators generates. RunicArtifex.ReactiveUI.Validation 10's generator
 // predicts it from the producer cohort it supports, ReactiveUI.SourceGenerators 7.2.0 and ReactiveUI.Binding 12.2.0, and

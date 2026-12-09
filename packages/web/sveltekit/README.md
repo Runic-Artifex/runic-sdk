@@ -2,41 +2,41 @@
 
 SvelteKit adapter for Runic Desktop applications. Application Views use the
 `@runic-artifex/svelte` export.
-`dotnet new runic-app --frontend sveltekit` (Runic.Application.Templates) starts
+`dotnet new rax-app --frontend sveltekit` (RunicArtifex.Application.Templates) starts
 an application with this adapter, on Runic Desktop or CS-WebUI.
 
 ```ts
 // vite.config.ts
-import { runicAdapter } from "@runic-artifex/sveltekit";
+import { raxAdapter } from "@runic-artifex/sveltekit";
 import { sveltekit } from "@sveltejs/kit/vite";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  plugins: [sveltekit({ adapter: runicAdapter({ desktop: true }) })],
+  plugins: [sveltekit({ adapter: raxAdapter({ desktop: true }) })],
 });
 ```
 
 For Runic development diagnostics, add `runic({ html: false })` from
-`@runic-artifex/vite-plugin-runic` to the plugins and load its development
+`@runic-artifex/vite-plugin-rax` to the plugins and load its development
 client from `src/hooks.client.ts`, as the template does:
 
 ```ts
 // vite.config.ts
-plugins: [sveltekit({ adapter: runicAdapter() }), runic({ html: false })],
+plugins: [sveltekit({ adapter: raxAdapter() }), runic({ html: false })],
 ```
 
 ```ts
 // src/hooks.client.ts
-import "@runic-artifex/vite-plugin-runic/client";
+import "@runic-artifex/vite-plugin-rax/client";
 ```
 
 Under `vite dev` the client forwards Views failures and the connection state to
 the plugin's timeline (and its DevTools dock, with `DevTools()` registered) and
 warns about a text field that loses typed characters; the build replaces the
-import with an empty module. The plugin also lets `dotnet runic dev` confirm
+import with an empty module. The plugin also lets `dotnet rax dev` confirm
 that the development server on its port is the one it started.
 `html: false` drops `runic()`'s `transformIndexHtml` hook, which SvelteKit warns
-about. It replaces `runicDevSession()`, which answered only the dev session and
+about. It replaces `raxDevSession()`, which answered only the dev session and
 was removed in 0.15.
 
 The template does not register the DevTools dock, like the other Vite
@@ -47,7 +47,7 @@ register `DevTools()` next to `runic()`:
 // vite.config.ts
 import { DevTools } from "@vitejs/devtools";
 
-plugins: [sveltekit({ adapter: runicAdapter() }), runic({ html: false }), DevTools()],
+plugins: [sveltekit({ adapter: raxAdapter() }), runic({ html: false }), DevTools()],
 ```
 
 The package requires SvelteKit 3 and `@sveltejs/adapter-static` 4, which take
@@ -85,12 +85,12 @@ type-check:
 | `mode` | | `"prerendered"` | `"prerendered"`: every page is an HTML file. `"spa"`: one fallback file renders every route in the browser. |
 | `entrypoint` | prerendered | the page of `/`, or the only page | The output-relative HTML file the host opens, for a multi-page application. |
 | `fallback` | spa | `200.html` | The output-relative fallback file, which is also the entrypoint. |
-| `desktop` | both | `false` | Loads `runic-desktop.js` and makes the page relocatable under a Runic Desktop surface. |
+| `desktop` | both | `false` | Loads `rax-desktop.js` and makes the page relocatable under a Runic Desktop surface. |
 | `out` | both | `build` | The output directory. |
 | `precompress` | both | `false` | Writes `.br` and `.gz` copies. |
 | `strict` | both | `true` | Fails when a route is neither prerendered nor covered by a fallback. |
 
-`desktop: true` makes the page load `runic-desktop.js` and relocatable under a
+`desktop: true` makes the page load `rax-desktop.js` and relocatable under a
 Runic Desktop surface. It stays opt-in, because Views pages and CS-WebUI do not
 need it: without it the adapter is `adapter-static` with Runic's entry-point
 checks, for a frontend that another host serves, such as CS-WebUI, or a plain
@@ -103,12 +103,12 @@ not export them. Apply them in the root `+layout.ts`; a prerendered application 
 
 ```ts
 // src/routes/+layout.ts
-import { runicPrerenderedPageOptions } from "@runic-artifex/sveltekit/page-options";
+import { raxPrerenderedPageOptions } from "@runic-artifex/sveltekit/page-options";
 
-export const { prerender } = runicPrerenderedPageOptions;
+export const { prerender } = raxPrerenderedPageOptions;
 ```
 
-A SPA without `desktop` exports `ssr` and `prerender` from `runicSpaPageOptions`
+A SPA without `desktop` exports `ssr` and `prerender` from `raxSpaPageOptions`
 the same way. A Desktop SPA exports neither: SvelteKit rejects page options with
 the hash router.
 
@@ -120,7 +120,7 @@ container shows from a .NET query collection and renders nothing on the server.
 
 `useAppearance` from `@runic-artifex/svelte` follows the page's appearance, the
 desktop's text scale, accent colour and contrast included
-([Appearance](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/web/views/README.md#appearance)). On the server and in prerendered HTML every
+([Appearance](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#appearance)). On the server and in prerendered HTML every
 member is `null`; the page takes the desktop's values in the browser.
 
 ## Fields
@@ -173,7 +173,7 @@ returns, so the handler goes away with the page:
 ```
 
 The handler runs once the page painted the state the request was raised with,
-and a request is never replayed; see [View requests](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#view-requests).
+and a request is never replayed; see [View requests](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#view-requests).
 
 ## Connecting in `load`
 

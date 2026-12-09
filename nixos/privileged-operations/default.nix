@@ -1,47 +1,47 @@
-# Privileged actions against a real Polkit, in a VM. It installs tests/native/Runic.Privileged.Smoke (published
-# with NativeAOT; its publish directory in RUNIC_PRIVILEGED_SMOKE) and its generated policy, then runs each
+# Privileged actions against a real Polkit, in a VM. It installs tests/native/RunicArtifex.Privileged.Smoke (published
+# with NativeAOT; its publish directory in RAX_PRIVILEGED_SMOKE) and its generated policy, then runs each
 # action as an ordinary user: one a rule allows, one with commands, one a rule denies, one that needs a password with no
 # authentication agent, and with an agent that dismisses the request, and one while polkitd is stopped. It needs
 # KVM and runs outside the sandbox:
 #
 #   nix build .#privileged-operations-polkit.driver
-#   RUNIC_PRIVILEGED_SMOKE=/path/to/publish result/bin/nixos-test-driver --no-interactive -o out
+#   RAX_PRIVILEGED_SMOKE=/path/to/publish result/bin/nixos-test-driver --no-interactive -o out
 { pkgs }:
 let
   agentPython = pkgs.python3.withPackages (p: [ p.dbus-next ]);
 in
 {
   polkit = pkgs.testers.runNixOSTest {
-    name = "runic-privileged-operations-polkit";
+    name = "runic-artifex-privileged-operations-polkit";
     nodes.machine = {
       imports = [ (pkgs.path + "/nixos/tests/common/user-account.nix") ];
       security.polkit.enable = true;
       security.polkit.enablePkexecWrapper = true;
       security.polkit.extraConfig = ''
         polkit.addRule(function(action, subject) {
-          if ((action.id == "dev.runic.privileged-smoke.allowed" || action.id == "dev.runic.privileged-smoke.commands") && subject.user == "alice") return polkit.Result.YES;
-          if (action.id == "dev.runic.privileged-smoke.denied") return polkit.Result.NO;
+          if ((action.id == "dev.rax.privileged-smoke.allowed" || action.id == "dev.rax.privileged-smoke.commands") && subject.user == "alice") return polkit.Result.YES;
+          if (action.id == "dev.rax.privileged-smoke.denied") return polkit.Result.NO;
         });
       '';
       # The declared program path: a directory only root can change.
       systemd.tmpfiles.rules = [
-        "d /var/lib/runic-privileged 0755 root root -"
+        "d /var/lib/rax-privileged 0755 root root -"
         "d /etc/polkit-1/actions 0755 root root -"
-        "d /run/runic-privileged-smoke 0755 root root -"
+        "d /run/runic-artifex-privileged-smoke 0755 root root -"
       ];
     };
     testScript = ''
       import os
       import shlex
 
-      program = "/var/lib/runic-privileged/Runic.Privileged.Smoke"
-      policy = "/etc/polkit-1/actions/dev.runic.privileged-smoke.policy"
-      publish = os.environ["RUNIC_PRIVILEGED_SMOKE"]
+      program = "/var/lib/rax-privileged/RunicArtifex.Privileged.Smoke"
+      policy = "/etc/polkit-1/actions/dev.rax.privileged-smoke.policy"
+      publish = os.environ["RAX_PRIVILEGED_SMOKE"]
 
       def run(*arguments, prefix=""):
           command = " ".join(shlex.quote(a) for a in [program, "run", *arguments])
           # A SHELL that /etc/shells does not list, as in a development shell, made pkexec exit with 127.
-          output = machine.succeed(f"cd /tmp && runuser -u alice -- env RUNIC_CALLER_SECRET=1 SHELL=/nix/store/00000000000000000000000000000000-bash/bin/bash {prefix}{command} 2>&1")
+          output = machine.succeed(f"cd /tmp && runuser -u alice -- env RAX_CALLER_SECRET=1 SHELL=/nix/store/00000000000000000000000000000000-bash/bin/bash {prefix}{command} 2>&1")
           print(output)
           return output
 
@@ -49,27 +49,27 @@ in
           return [line for line in output.splitlines() if line.startswith("result: ")][-1]
 
       machine.wait_for_unit("multi-user.target")
-      machine.copy_from_host(f"{publish}/Runic.Privileged.Smoke", program)
-      machine.copy_from_host(f"{publish}/share/polkit-1/actions/dev.runic.privileged-smoke.policy", policy)
+      machine.copy_from_host(f"{publish}/RunicArtifex.Privileged.Smoke", program)
+      machine.copy_from_host(f"{publish}/share/polkit-1/actions/dev.rax.privileged-smoke.policy", policy)
       machine.succeed(f"chown root:root {program} {policy} && chmod 755 {program} && chmod 644 {policy}")
       machine.succeed("systemctl restart polkit.service")
-      machine.wait_until_succeeds("pkaction --action-id dev.runic.privileged-smoke.prompt --verbose | grep -q 'exec.argv1.*prompt'")
-      print(machine.succeed("pkaction --action-id dev.runic.privileged-smoke.prompt --verbose"))
+      machine.wait_until_succeeds("pkaction --action-id dev.rax.privileged-smoke.prompt --verbose | grep -q 'exec.argv1.*prompt'")
+      print(machine.succeed("pkaction --action-id dev.rax.privileged-smoke.prompt --verbose"))
 
       with subtest("An allowed action runs as root with only its argument vector"):
           output = run("allowed", "report", "3", "two words", "; touch /tmp/injected", "$(id)", "`id`", "a'b\"c")
           assert result(output) == "result: completed 3", output
-          assert "out: helper dev.runic.privileged-smoke.allowed caller=1000 cwd=/\n" in output + "\n", output
+          assert "out: helper dev.rax.privileged-smoke.allowed caller=1000 cwd=/\n" in output + "\n", output
           for argument in ["two words", "; touch /tmp/injected", "$(id)", "`id`", "a'b\"c"]:
               assert f"out: arg <{argument}>" in output, argument
           assert "err: helper stderr line" in output, output
-          assert "RUNIC_CALLER_SECRET" not in output, "pkexec passed the caller's environment"
+          assert "RAX_CALLER_SECRET" not in output, "pkexec passed the caller's environment"
           machine.fail("test -e /tmp/injected")
 
       with subtest("Commands share one action, and both sides check their arguments by position"):
           output = run("commands", "report", "4", "two words")
           assert result(output) == "result: completed 4", output
-          assert "out: helper dev.runic.privileged-smoke.commands caller=1000 cwd=/\n" in output + "\n", output
+          assert "out: helper dev.rax.privileged-smoke.commands caller=1000 cwd=/\n" in output + "\n", output
           assert "out: arg <two words>" in output, output
           assert result(run("commands", "report", "0")) == "result: completed 0", "a trailing argument may be left out"
           # The caller refuses arguments outside the command before pkexec runs; the helper refuses them too.
@@ -90,13 +90,13 @@ in
 
       with subtest("Dismissing the authentication request is distinct from denial"):
           output = run("prompt", "--wait-for-go", "report", "0", prefix="AGENT_MODE=dismiss ${agentPython}/bin/python3 ${./agent.py} ")
-          assert "agent: dismissing dev.runic.privileged-smoke.prompt: Authentication is required to run the <prompt> smoke step & check escaping." in output, output
+          assert "agent: dismissing dev.rax.privileged-smoke.prompt: Authentication is required to run the <prompt> smoke step & check escaping." in output, output
           assert result(output) == "result: dismissed", output
 
       with subtest("Cancelling while the authentication dialog is open stops pkexec before the program starts"):
           output = run("prompt", "--wait-for-go", "--cancel-on", "agent-ready", "report", "0",
                        prefix="AGENT_MODE=hold ${agentPython}/bin/python3 ${./agent.py} ")
-          assert "agent: holding dev.runic.privileged-smoke.prompt" in output, output
+          assert "agent: holding dev.rax.privileged-smoke.prompt" in output, output
           assert result(output) == "result: cancelled", output
           assert "out: helper" not in output, output
 
@@ -123,7 +123,7 @@ in
                           " && systemctl reset-failed polkit.service && systemctl start polkit.service")
           assert result(run("allowed", "report", "0")) == "result: completed 0"
 
-      smoke_log = "/run/runic-privileged-smoke/log"
+      smoke_log = "/run/runic-artifex-privileged-smoke/log"
 
       def logged(line):
           machine.wait_until_succeeds(f"grep -qF -- '{line}' {smoke_log}", timeout=30)

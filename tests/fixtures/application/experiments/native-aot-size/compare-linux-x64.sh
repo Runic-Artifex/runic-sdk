@@ -14,10 +14,10 @@ artifacts_root="$repository_root/artifacts/native-aot-size/linux-x64"
 mkdir -p "$artifacts_root"
 run_root="$(mktemp -d "$artifacts_root/run.XXXXXXXX")"
 cs_output="$run_root/cs-webui"
-runic_output="$run_root/runic-desktop"
+rax_output="$run_root/rax-desktop"
 aspnet_output="$run_root/aspnetcore-diagnostic"
 
-mkdir -p "$cs_output" "$runic_output" "$aspnet_output"
+mkdir -p "$cs_output" "$rax_output" "$aspnet_output"
 
 sdk_version="$(dotnet --version)"
 if [[ "$sdk_version" != 10.0.302 ]]; then
@@ -46,10 +46,10 @@ dotnet publish "$experiment_root/CsWebUiBaseline/CsWebUiBaseline.csproj" \
   --output "$cs_output" \
   2>&1 | tee "$run_root/cs-webui-publish.log"
 
-dotnet publish "$experiment_root/RunicDesktopBaseline/RunicDesktopBaseline.csproj" \
+dotnet publish "$experiment_root/RaxDesktopBaseline/RaxDesktopBaseline.csproj" \
   "${publish_arguments[@]}" \
-  --output "$runic_output" \
-  2>&1 | tee "$run_root/runic-desktop-publish.log"
+  --output "$rax_output" \
+  2>&1 | tee "$run_root/rax-desktop-publish.log"
 
 dotnet publish "$experiment_root/AspNetCoreDiagnostic/AspNetCoreDiagnostic.csproj" \
   "${publish_arguments[@]}" \
@@ -57,20 +57,20 @@ dotnet publish "$experiment_root/AspNetCoreDiagnostic/AspNetCoreDiagnostic.cspro
   2>&1 | tee "$run_root/aspnetcore-diagnostic-publish.log"
 
 cs_executable="$cs_output/DesktopSizeBaseline"
-runic_executable="$runic_output/DesktopSizeBaseline"
+rax_executable="$rax_output/DesktopSizeBaseline"
 aspnet_executable="$aspnet_output/AspNetCoreDiagnostic"
 cs_native_library="$cs_output/libwebui-2.so"
 
-for required_file in "$cs_executable" "$runic_executable" "$aspnet_executable" "$cs_native_library"; do
+for required_file in "$cs_executable" "$rax_executable" "$aspnet_executable" "$cs_native_library"; do
   if [[ ! -f "$required_file" ]]; then
     echo "Expected publish artifact is missing: $required_file" >&2
     exit 1
   fi
 done
 
-if [[ "${RUNIC_NATIVE_AOT_SKIP_SMOKE:-0}" != "1" ]]; then
+if [[ "${RAX_NATIVE_AOT_SKIP_SMOKE:-0}" != "1" ]]; then
   timeout 40s xvfb-run -a "$cs_executable" | tee "$run_root/cs-webui-smoke.log"
-  timeout 40s xvfb-run -a "$runic_executable" | tee "$run_root/runic-desktop-smoke.log"
+  timeout 40s xvfb-run -a "$rax_executable" | tee "$run_root/rax-desktop-smoke.log"
 fi
 
 directory_bytes() {
@@ -85,49 +85,49 @@ archive_directory() {
 }
 
 archive_directory "$cs_output" "$run_root/cs-webui.tar.gz"
-archive_directory "$runic_output" "$run_root/runic-desktop.tar.gz"
+archive_directory "$rax_output" "$run_root/rax-desktop.tar.gz"
 archive_directory "$aspnet_output" "$run_root/aspnetcore-diagnostic.tar.gz"
 tar --sort=name --mtime='UTC 1970-01-01' --owner=0 --group=0 --numeric-owner \
   -C "$cs_output" -cf - DesktopSizeBaseline libwebui-2.so \
   | gzip -9 -n > "$run_root/cs-webui-runtime.tar.gz"
-gzip -9 -n -c "$runic_executable" > "$run_root/runic-desktop-runtime.gz"
+gzip -9 -n -c "$rax_executable" > "$run_root/rax-desktop-runtime.gz"
 
 cs_total="$(directory_bytes "$cs_output")"
-runic_total="$(directory_bytes "$runic_output")"
+rax_total="$(directory_bytes "$rax_output")"
 cs_executable_size="$(stat --format='%s' "$cs_executable")"
-runic_executable_size="$(stat --format='%s' "$runic_executable")"
+rax_executable_size="$(stat --format='%s' "$rax_executable")"
 cs_native_size="$(stat --format='%s' "$cs_native_library")"
 cs_runtime_size="$((cs_executable_size + cs_native_size))"
-runic_runtime_size="$runic_executable_size"
+rax_runtime_size="$rax_executable_size"
 cs_compressed="$(stat --format='%s' "$run_root/cs-webui.tar.gz")"
-runic_compressed="$(stat --format='%s' "$run_root/runic-desktop.tar.gz")"
+rax_compressed="$(stat --format='%s' "$run_root/rax-desktop.tar.gz")"
 cs_runtime_compressed="$(stat --format='%s' "$run_root/cs-webui-runtime.tar.gz")"
-runic_runtime_compressed="$(stat --format='%s' "$run_root/runic-desktop-runtime.gz")"
-delta="$((runic_total - cs_total))"
-ratio="$(awk -v runic="$runic_total" -v cs="$cs_total" 'BEGIN { printf "%.2f", runic / cs }')"
-compressed_delta="$((runic_compressed - cs_compressed))"
-compressed_ratio="$(awk -v runic="$runic_compressed" -v cs="$cs_compressed" 'BEGIN { printf "%.2f", runic / cs }')"
+rax_runtime_compressed="$(stat --format='%s' "$run_root/rax-desktop-runtime.gz")"
+delta="$((rax_total - cs_total))"
+ratio="$(awk -v rax="$rax_total" -v cs="$cs_total" 'BEGIN { printf "%.2f", rax / cs }')"
+compressed_delta="$((rax_compressed - cs_compressed))"
+compressed_ratio="$(awk -v rax="$rax_compressed" -v cs="$cs_compressed" 'BEGIN { printf "%.2f", rax / cs }')"
 
 {
   printf 'metric\tcs-webui\trunic-desktop\tdelta\tratio\n'
-  printf 'published-bytes\t%s\t%s\t%s\t%s\n' "$cs_total" "$runic_total" "$delta" "$ratio"
+  printf 'published-bytes\t%s\t%s\t%s\t%s\n' "$cs_total" "$rax_total" "$delta" "$ratio"
   printf 'main-executable-bytes\t%s\t%s\t%s\t%s\n' \
     "$cs_executable_size" \
-    "$runic_executable_size" \
-    "$((runic_executable_size - cs_executable_size))" \
-    "$(awk -v runic="$runic_executable_size" -v cs="$cs_executable_size" 'BEGIN { printf "%.2f", runic / cs }')"
+    "$rax_executable_size" \
+    "$((rax_executable_size - cs_executable_size))" \
+    "$(awk -v rax="$rax_executable_size" -v cs="$cs_executable_size" 'BEGIN { printf "%.2f", rax / cs }')"
   printf 'compressed-bytes\t%s\t%s\t%s\t%s\n' \
-    "$cs_compressed" "$runic_compressed" "$compressed_delta" "$compressed_ratio"
+    "$cs_compressed" "$rax_compressed" "$compressed_delta" "$compressed_ratio"
   printf 'runtime-payload-bytes\t%s\t%s\t%s\t%s\n' \
     "$cs_runtime_size" \
-    "$runic_runtime_size" \
-    "$((runic_runtime_size - cs_runtime_size))" \
-    "$(awk -v runic="$runic_runtime_size" -v cs="$cs_runtime_size" 'BEGIN { printf "%.2f", runic / cs }')"
+    "$rax_runtime_size" \
+    "$((rax_runtime_size - cs_runtime_size))" \
+    "$(awk -v rax="$rax_runtime_size" -v cs="$cs_runtime_size" 'BEGIN { printf "%.2f", rax / cs }')"
   printf 'compressed-runtime-payload-bytes\t%s\t%s\t%s\t%s\n' \
     "$cs_runtime_compressed" \
-    "$runic_runtime_compressed" \
-    "$((runic_runtime_compressed - cs_runtime_compressed))" \
-    "$(awk -v runic="$runic_runtime_compressed" -v cs="$cs_runtime_compressed" 'BEGIN { printf "%.2f", runic / cs }')"
+    "$rax_runtime_compressed" \
+    "$((rax_runtime_compressed - cs_runtime_compressed))" \
+    "$(awk -v rax="$rax_runtime_compressed" -v cs="$cs_runtime_compressed" 'BEGIN { printf "%.2f", rax / cs }')"
   printf 'cs-webui-native-library-bytes\t%s\t0\t-%s\t0.00\n' "$cs_native_size" "$cs_native_size"
 } | tee "$run_root/measurements.tsv"
 
@@ -137,16 +137,16 @@ aspnet_compressed="$(stat --format='%s' "$run_root/aspnetcore-diagnostic.tar.gz"
   printf 'metric\tbytes\n'
   printf 'aspnetcore-diagnostic\t%s\n' "$aspnet_size"
   printf 'aspnetcore-diagnostic-compressed\t%s\n' "$aspnet_compressed"
-  printf 'runic-over-aspnetcore\t%s\n' "$((runic_executable_size - aspnet_size))"
-  printf 'runic-over-aspnetcore-percent\t%s\n' \
-    "$(awk -v runic="$runic_executable_size" -v aspnet="$aspnet_size" 'BEGIN { printf "%.2f", ((runic - aspnet) / aspnet) * 100 }')"
+  printf 'rax-over-aspnetcore\t%s\n' "$((rax_executable_size - aspnet_size))"
+  printf 'rax-over-aspnetcore-percent\t%s\n' \
+    "$(awk -v rax="$rax_executable_size" -v aspnet="$aspnet_size" 'BEGIN { printf "%.2f", ((rax - aspnet) / aspnet) * 100 }')"
 } | tee "$run_root/diagnostic.tsv"
 
 {
   printf 'cs-webui files\n'
   find "$cs_output" -type f -printf '%s\t%P\n' | sort -nr
-  printf '\nRunic Desktop files\n'
-  find "$runic_output" -type f -printf '%s\t%P\n' | sort -nr
+  printf '\nRax Desktop files\n'
+  find "$rax_output" -type f -printf '%s\t%P\n' | sort -nr
   printf '\nASP.NET Core diagnostic files\n'
   find "$aspnet_output" -type f -printf '%s\t%P\n' | sort -nr
 } | tee "$run_root/files.txt"
@@ -158,7 +158,7 @@ aspnet_compressed="$(stat --format='%s' "$run_root/aspnetcore-diagnostic.tar.gz"
   git -C "$repository_root" status --porcelain
   printf '\nCS-WebUI working status\n'
   git -C "$cs_repository" status --porcelain
-  printf '\nSmoke skipped\t%s\n' "${RUNIC_NATIVE_AOT_SKIP_SMOKE:-0}"
+  printf '\nSmoke skipped\t%s\n' "${RAX_NATIVE_AOT_SKIP_SMOKE:-0}"
   printf '\nrunic-sdk\t%s\n' "$(git -C "$repository_root" rev-parse HEAD)"
   printf 'cs-webui\t%s\n' "$(git -C "$cs_repository" rev-parse HEAD)"
 } > "$run_root/environment.txt"

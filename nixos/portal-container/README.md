@@ -40,8 +40,8 @@ portal and sandbox failures.
 
 WebKit and Flatpak keep their bubblewrap sandboxes enabled. Managed nspawn's
 masked proc initially prevented WebKit from mounting a nested PID namespace's
-proc. `runic-pristine-proc.service` creates an auxiliary proc for the **guest PID
-namespace** at `/run/runic-proc-private/proc`, beneath a root-owned `0700`
+proc. `rax-pristine-proc.service` creates an auxiliary proc for the **guest PID
+namespace** at `/run/rax-proc-private/proc`, beneath a root-owned `0700`
 directory, with `nosuid,nodev,noexec`. The test user cannot traverse it. This
 satisfies the kernel's proc visibility check without exposing host proc.
 `PrivateMounts=false` keeps this mount in the guest namespace for nested sandboxes.
@@ -81,7 +81,7 @@ failed SUID/PAM setup in the Nix build sandbox. The managed runner resolves thes
 constraints without disabling authentication or application sandboxes.
 
 Standalone Plasma/Xorg is also available as
-`nixosConfigurations.runic-headless-kde-xorg`. Select it with the runner's
+`nixosConfigurations.runic-artifex-headless-kde-xorg`. Select it with the runner's
 `--desktop kde --session xorg` options. It uses a private dummy Xorg display and
 XTEST input; `--scaling` checks desktop DPI through XSettings. See the
 [container automation guide](https://docs.runic-artifex.eu/guides/desktop/container-automation/#gtk-x11-backend)

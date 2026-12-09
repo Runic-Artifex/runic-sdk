@@ -22,12 +22,12 @@
       "import": "./index.js",
       "default": "./index.js"
     },
-    "./runic-translations": "./dist/translations/runic-views.esm-v5/web-module-manifest-v3.json",
+    "./rax-translations": "./dist/translations/rax-views.esm-v5/web-module-manifest-v3.json",
     "./package.json": "./package.json"
   },
-  "runicTranslations": {
-    "catalog": "runic-views",
-    "project": "./dist/catalog/runic.json"
+  "raxTranslations": {
+    "catalog": "rax-views",
+    "project": "./dist/catalog/rax.json"
   },
   "scripts": {
     "clean": "bun -e \"import('node:fs').then(({rmSync}) => rmSync('dist', { recursive: true, force: true }))\"",
@@ -51,16 +51,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Runic-Artifex/runic-sdk.git",
+    "url": "git+https://github.com/Runic-Artifex/sdk.git",
     "directory": "packages/web/views-translations"
   },
-  "homepage": "https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views-translations#readme",
+  "homepage": "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views-translations#readme",
   "bugs": {
-    "url": "https://github.com/Runic-Artifex/runic-sdk/issues"
+    "url": "https://github.com/Runic-Artifex/sdk/issues"
   },
   "keywords": [
     "runic-artifex",
-    "runic",
+    "rax",
     "views",
     "i18n",
     "translations",

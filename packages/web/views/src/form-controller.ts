@@ -10,7 +10,7 @@ import { currentSlots } from "./scope.js";
 export interface FormState {
   /**
    * The form has changes that are not saved: the `dirty` option reports them (such as the View's `isDirty`, which a
-   * .NET `RunicEditSession` computes), or a field has a draft that is not written to the View yet.
+   * .NET `RaxEditSession` computes), or a field has a draft that is not written to the View yet.
    */
   readonly dirty: boolean;
   /** A field has a draft: an input whose write is waiting, in flight, failed or does not parse. */

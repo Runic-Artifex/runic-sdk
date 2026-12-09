@@ -1,0 +1,22 @@
+<Project>
+  <!-- This repository's own Desktop executables (tests, examples, benchmarks) built with -p:RaxDesktopServer=Native
+       reference RunicArtifex.Desktop as a project, so they get the package's targets here and the library that
+       eng/native/build-rax-server.sh wrote under artifacts/native/runic-artifex-server/<rid>/ (or the directory a Nix build
+       passes as RaxDesktopNativeServerLibraryDirectory). Not packed. -->
+  <PropertyGroup>
+    <_RaxDesktopNativeServerReferenced>true</_RaxDesktopNativeServerReferenced>
+    <_RaxDesktopNativeServerRepositoryRuntime>$(RuntimeIdentifier)</_RaxDesktopNativeServerRepositoryRuntime>
+    <_RaxDesktopNativeServerRepositoryRuntime Condition="'$(_RaxDesktopNativeServerRepositoryRuntime)' == ''">$(NETCoreSdkRuntimeIdentifier)</_RaxDesktopNativeServerRepositoryRuntime>
+    <RaxDesktopNativeServerLibraryDirectory Condition="'$(RaxDesktopNativeServerLibraryDirectory)' == ''">$(MSBuildThisFileDirectory)../../../../artifacts/native/runic-artifex-server/$(_RaxDesktopNativeServerRepositoryRuntime)/</RaxDesktopNativeServerLibraryDirectory>
+  </PropertyGroup>
+  <Import Project="../buildTransitive/RunicArtifex.Desktop.NativeServer.targets" />
+  <ItemGroup>
+    <!-- The package's dependencies: the native server's service provider and logging. -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Condition="'@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Extensions.DependencyInjection'))' == ''" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Condition="'@(PackageReference->WithMetadataValue('Identity', 'Microsoft.Extensions.Logging'))' == ''" />
+  </ItemGroup>
+  <Target Name="_RaxDesktopRequireRepositoryNativeServer" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(_RaxDesktopNativeServerOverride)$(_RaxDesktopNativeServerSharedName)')"
+           Text="RaxDesktopServer=Native needs the native server for $(_RaxDesktopNativeServerRepositoryRuntime) in $(RaxDesktopNativeServerLibraryDirectory). Run eng/native/build-rax-server.sh $(_RaxDesktopNativeServerRepositoryRuntime) first." />
+  </Target>
+</Project>

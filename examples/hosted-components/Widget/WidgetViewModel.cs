@@ -1,6 +1,6 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 
 namespace WidgetTool;
 
@@ -12,7 +12,7 @@ public sealed class WidgetViewModel : ReactiveObject, IDisposable
     private int _seconds;
     private int _pings;
 
-    public WidgetViewModel(IRunicModelContext context, WidgetOptions options, TimeProvider time)
+    public WidgetViewModel(IRaxModelContext context, WidgetOptions options, TimeProvider time)
     {
         Name = options.Name;
         ProcessId = Environment.ProcessId;

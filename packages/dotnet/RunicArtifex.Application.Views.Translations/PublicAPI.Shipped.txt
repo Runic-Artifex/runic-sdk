@@ -1,0 +1,36 @@
+#nullable enable
+const RunicArtifex.Application.Views.Translations.RaxViewsTranslations.CatalogId = "rax-views" -> string!
+Microsoft.Extensions.DependencyInjection.RaxViewsTranslationsServiceCollectionExtensions
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.About.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Hide.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.HideOthers.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.ShowAll.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Quit.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.File.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Close.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.OpenRecent.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.ClearMenu.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Edit.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Undo.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Redo.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Cut.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Copy.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Paste.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.SelectAll.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.View.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.ActualSize.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.ZoomIn.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.ZoomOut.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Window.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Minimize.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.Zoom.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles.BringAllToFront.get -> string!
+RunicArtifex.Application.Views.Translations.RaxViewsTranslations
+static Microsoft.Extensions.DependencyInjection.RaxViewsTranslationsServiceCollectionExtensions.AddRaxViewsTranslations(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RunicArtifex.Application.Views.Translations.RaxViewsTranslations.CatalogRegistration.get -> RunicArtifex.Translations.TranslationCatalogRegistration!
+static RunicArtifex.Application.Views.Translations.RaxViewsTranslations.FollowPlatformTexts(RunicArtifex.Translations.ITranslationContext! context, System.Action<System.ArgumentException!>? onError = null) -> System.IDisposable!
+static RunicArtifex.Application.Views.Translations.RaxViewsTranslations.MenuTitles(RunicArtifex.Translations.ITranslationContext! context) -> RunicArtifex.Application.Views.Translations.RaxViewsMenuTitles!
+static RunicArtifex.Application.Views.Translations.RaxViewsTranslations.PlatformTexts(RunicArtifex.Translations.ITranslationContext! context) -> RunicArtifex.Platform.DesktopPlatformTexts!
+static RunicArtifex.Application.Views.Translations.RaxViewsTranslations.ValidationReference(System.ComponentModel.DataAnnotations.ValidationAttribute! attribute, RunicArtifex.Application.Views.RaxValidationMember! member) -> RunicArtifex.Translations.TranslationReference?
+static RunicArtifex.Application.Views.Translations.RaxViewsTranslations.ValidationText(System.ComponentModel.DataAnnotations.ValidationAttribute! attribute, RunicArtifex.Application.Views.RaxValidationMember! member) -> RunicArtifex.Application.Views.RaxTextReference?

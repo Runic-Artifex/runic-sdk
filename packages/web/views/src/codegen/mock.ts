@@ -140,7 +140,7 @@ export function emitMock(emitter: Emitter, view: View, graphs: Graphs): string {
   }
   const keyed = commands.filter(command => command.keyName !== null);
   if (keyed.length > 0) {
-    body.line("  /** Whether .NET finds an object for the key of a `[RunicCommandKey]` command; absent, every key resolves. */");
+    body.line("  /** Whether .NET finds an object for the key of a `[RaxCommandKey]` command; absent, every key resolves. */");
     body.line("  readonly resolveKey?: {");
     for (const command of keyed) body.line(`    readonly ${command.method}?: (state: ${state}, ${command.keyName}: ${command.inputType}) => boolean;`);
     body.line("  };");

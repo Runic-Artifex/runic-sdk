@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+    <!-- AppearanceSmoke.cs leaves out its Windows and macOS checks. -->
+    <DefineConstants>$(DefineConstants);RAX_GTK4_SMOKE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/AccessibilitySmoke.cs" Link="AccessibilitySmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/AppearanceSmoke.cs" Link="AppearanceSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/KeyboardSmoke.cs" Link="KeyboardSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/XTestPointer.cs" Link="XTestPointer.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/LinuxDragOutSmoke.cs" Link="LinuxDragOutSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/SurfaceScripts.cs" Link="SurfaceScripts.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/WebContentSmoke.cs" Link="WebContentSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/WindowBoundsSmoke.cs" Link="WindowBoundsSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/WindowPlacementSmoke.cs" Link="WindowPlacementSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/CloseDrainSmoke.cs" Link="CloseDrainSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/InspectorEnvironmentSmoke.cs" Link="InspectorEnvironmentSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/SidePanelSmoke.cs" Link="SidePanelSmoke.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/SidePanelSmoke.MacOS.cs" Link="SidePanelSmoke.MacOS.cs" />
+    <Compile Include="../RunicArtifex.Desktop.WebViewSmoke/SidePanelDropSmoke.cs" Link="SidePanelDropSmoke.cs" />
+    <!-- The clipboard format checks encode and decode small PNG files with the platform tests' helper. -->
+    <Compile Include="../../dotnet/RunicArtifex.Platform.Windows.Tests/ThumbnailImages.cs" Link="ThumbnailImages.cs" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Gtk4/RunicArtifex.Desktop.Gtk4.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Linux.Gtk4/RunicArtifex.Platform.Linux.Gtk4.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Linux.Portal/RunicArtifex.Platform.Linux.Portal.csproj" />
+  </ItemGroup>
+</Project>

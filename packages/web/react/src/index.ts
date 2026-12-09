@@ -66,7 +66,7 @@ import {
   type ViewController,
   type ViewControllerState,
   type ViewSource,
-  type RunicInstance,
+  type RaxInstance,
 } from "@runic-artifex/views";
 // `translationsTextRevision`: the revision of the Runic Translations text-change channel, which the Translations Vite
 // plugin increments during development when it updates an edited message in place; always 0 in the production build of
@@ -74,8 +74,8 @@ import {
 import {
   isViewClient, missingViewMessage, reportMissingView, translationsTextRevision, viewSourceIdentity, viewSourcePreview,
 } from "@runic-artifex/views/bindings";
-import { useRunicInstance } from "./instance.js";
-// React DevTools labels: only the development build (`__RUNIC_DEVELOPMENT__`) reaches this module.
+import { useRaxInstance } from "./instance.js";
+// React DevTools labels: only the development build (`__RAX_DEVELOPMENT__`) reaches this module.
 import { clientLabel, commandLabel, fieldLabel, operationLabel, viewLabel } from "./debug-labels.js";
 
 // React itself requires bundlers to define process.env.NODE_ENV.
@@ -83,8 +83,8 @@ declare const process: { readonly env: { readonly NODE_ENV?: string } };
 // `true` in the development build (`dist/development/`, the `development` export condition) and `false` in the
 // production build (`dist/`): scripts/build.mjs replaces it (eng/web/development-build.mjs). Declared in each module that
 // uses it, so a project that compiles this source through tsconfig `paths` sees it too; a bundler of this source defines
-// it, as the examples' build scripts do (`define: { __RUNIC_DEVELOPMENT__: "false" }`).
-declare const __RUNIC_DEVELOPMENT__: boolean;
+// it, as the examples' build scripts do (`define: { __RAX_DEVELOPMENT__: "false" }`).
+declare const __RAX_DEVELOPMENT__: boolean;
 
 // The labels of useViewState and useTextField (debug-labels.ts); only the development build calls them.
 const selectedLabel = (client: unknown) => client === undefined ? "no View" : clientLabel(client);
@@ -189,7 +189,7 @@ export interface UseViewOptions<TClient extends ViewClient> {
  * `connect` function recreated on every render logs a warning.
  */
 export function useView<TClient extends ViewClient>(source: ViewSource<TClient>, options: UseViewOptions<TClient> = {}): ViewHandle<TClient> {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const release = useRef(options.release);
   useInsertionEffect(() => { release.current = options.release; });
   // The controller connects in the component's Runic instance, also when it retries.
@@ -214,11 +214,11 @@ export function useView<TClient extends ViewClient>(source: ViewSource<TClient>,
 
   const handle = viewHandle(instance, source, identity, current, retry);
   // React DevTools shows the View: `EditorViewModel · editor · rev 12`, or its connection phase.
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(handle, viewLabel);
+  if (__RAX_DEVELOPMENT__) useDebugValue(handle, viewLabel);
   return handle;
 }
 
-function viewHandle<TClient extends ViewClient>(instance: RunicInstance, source: ViewSource<TClient>, identity: object | undefined,
+function viewHandle<TClient extends ViewClient>(instance: RaxInstance, source: ViewSource<TClient>, identity: object | undefined,
   current: ViewControllerState<TClient>, retry: () => void): ViewHandle<TClient> {
   const observed = source && isViewClient(source) ? source : undefined;
   // A connected client is readable before the effect observes it.
@@ -277,14 +277,14 @@ export function useViewState<TClient extends ViewClient, TSelected>(
   }, [client, fallback, selector, isEqual]);
   const value = useSyncExternalStore(subscribe, read, read);
   useEffect(() => { rendered.current = { value }; }, [value]);
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(client, selectedLabel);
+  if (__RAX_DEVELOPMENT__) useDebugValue(client, selectedLabel);
   return value;
 }
 
 /**
  * A build-known map checks each generated reference kind against its component's `page` prop. A nullable
  * reference, such as a region slot's `State["main"]`, checks its non-null kinds. A component whose `page` is a shared
- * page reference (`[RunicSharedClient]`), such as `ResultPagePageReference`, registers for each of its kinds.
+ * page reference (`[RaxSharedClient]`), such as `ResultPagePageReference`, registers for each of its kinds.
  */
 export type ViewRegistry<R extends PageReference | null | undefined> = {
   readonly [K in NonNullable<R>["kind"]]: PageComponent<ViewRegistryPage<R, K>>;
@@ -323,7 +323,7 @@ function referenceKey(reference: object): number {
  * nothing in production, where the kind is reported (`installErrorReporting`, `onBridgeDiagnostic`).
  */
 export function ViewOutlet<R extends PageReference>({ content, registry, fallback = null, missing }: ViewOutletProps<R>): ReactNode {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   if (!content) return fallback;
   const component = registry[content.kind as R["kind"]] as ComponentType<{ readonly page: R }> | undefined;
   if (!component) {
@@ -394,7 +394,7 @@ const disposedControllers = new WeakSet<object>();
 
 // It is created in the component's Runic instance.
 function useMountedController<T extends { dispose(): void }>(createIn: () => T): T {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const create = () => instance.run(createIn);
   const controller = useRef<T | null>(null);
   if (controller.current === null) controller.current = create();
@@ -453,7 +453,7 @@ export function useCommand<TArgs extends readonly unknown[], TReturn>(
   const controller = useMountedController(() => createCommandController((...args: TArgs) => latest.current(...args)));
   const read = useCallback(() => controller.current, [controller]);
   const { pending, error, failure } = useSyncExternalStore(controller.subscribe, read, read);
-  if (__RUNIC_DEVELOPMENT__) useDebugValue({ pending, error, failure }, commandLabel);
+  if (__RAX_DEVELOPMENT__) useDebugValue({ pending, error, failure }, commandLabel);
   return { run: controller.run, pending, error, failure, reset: controller.reset };
 }
 
@@ -533,7 +533,7 @@ export function useOperation<TArgs extends readonly unknown[], TResult, TFailure
   }));
   const read = useCallback(() => controller.current, [controller]);
   const current = useSyncExternalStore(controller.subscribe, read, read);
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(current, operationLabel);
+  if (__RAX_DEVELOPMENT__) useDebugValue(current, operationLabel);
   return { ...current, run: controller.run, cancel: controller.cancel, reset: controller.reset };
 }
 
@@ -559,7 +559,7 @@ export function useLatestOperation<TResult = void, TFailure = never>(): LatestOp
   const controller = useMountedController(() => createLatestOperationController<TResult, TFailure>());
   const read = useCallback(() => controller.current, [controller]);
   const current = useSyncExternalStore(controller.subscribe, read, read);
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(current, operationLabel);
+  if (__RAX_DEVELOPMENT__) useDebugValue(current, operationLabel);
   return { ...current, run: controller.run, clear: controller.clear };
 }
 
@@ -651,7 +651,7 @@ export function useTextField<TClient extends ViewClient>(
   // Without a draft the field shows the state being rendered, which the effect passes to the controller after the render.
   const value = current.editing ? current.value : state === undefined ? "" : read(state);
   const handle = { value, editing: current.editing, error: current.error, ...handlers };
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(handle, textFieldLabel);
+  if (__RAX_DEVELOPMENT__) useDebugValue(handle, textFieldLabel);
   return handle;
 }
 
@@ -840,7 +840,7 @@ export function useField<TClient extends ViewClient, TValue>(
     input: actions.input, commit: actions.commit, retry: actions.retry, reset: actions.reset,
   };
   // React DevTools shows the field's state: `title = "Draft" · editing · 1 error`.
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(handle, fieldHandle => fieldLabel(latest.current.name ?? "field", fieldHandle));
+  if (__RAX_DEVELOPMENT__) useDebugValue(handle, fieldHandle => fieldLabel(latest.current.name ?? "field", fieldHandle));
   return handle;
 }
 
@@ -899,7 +899,7 @@ export interface BridgeConnectionHandle {
 }
 
 // The state before the component subscribes: a subscription reports it at once.
-function currentBridgeConnection(instance: RunicInstance, options: BridgeConnectionOptions): BridgeConnectionState {
+function currentBridgeConnection(instance: RaxInstance, options: BridgeConnectionOptions): BridgeConnectionState {
   let current: BridgeConnectionState = "connecting";
   instance.run(() => onBridgeConnection(state => { current = state; }, options))();
   return current;
@@ -917,7 +917,7 @@ function currentBridgeConnection(instance: RunicInstance, options: BridgeConnect
  */
 export function useBridgeConnection(options: BridgeConnectionOptions = {}): BridgeConnectionHandle {
   const { lostAfter } = options;
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const [store] = useState(() => ({ state: undefined as BridgeConnectionState | undefined }));
   const subscribe = useCallback((onChange: () => void) => instance.run(() => onBridgeConnection(state => {
     store.state = state;
@@ -926,7 +926,7 @@ export function useBridgeConnection(options: BridgeConnectionOptions = {}): Brid
   const read = useCallback(() => store.state ??= currentBridgeConnection(instance, lostAfter === undefined ? {} : { lostAfter }),
     [instance, store, lostAfter]);
   const state = useSyncExternalStore(subscribe, read, serverConnectionState);
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(state);
+  if (__RAX_DEVELOPMENT__) useDebugValue(state);
   return { state };
 }
 
@@ -947,7 +947,7 @@ const serverConnectionState = (): BridgeConnectionState => "connecting";
  * ```
  */
 export function useText(value: TextReference | FieldError | string | null | undefined, fallback?: string): string {
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const text = instanceText(instance);
   const version = useSyncExternalStore(text.subscribe, text.version, text.version);
   // version is the language the text resolves in.
@@ -967,10 +967,10 @@ interface InstanceText {
   readonly subscribeAppearance: (onChange: () => void) => () => void;
   readonly appearance: () => Appearance;
 }
-const instanceTexts = new WeakMap<RunicInstance, InstanceText>();
+const instanceTexts = new WeakMap<RaxInstance, InstanceText>();
 
 
-function instanceText(instance: RunicInstance): InstanceText {
+function instanceText(instance: RaxInstance): InstanceText {
   let text = instanceTexts.get(instance);
   if (!text) {
     const run = instance.run;
@@ -989,11 +989,11 @@ function instanceText(instance: RunicInstance): InstanceText {
 }
 
 /**
- * Renders the window's locale that the application set (`IRunicWindowLocale` in .NET), or `null` while it sets none,
+ * Renders the window's locale that the application set (`IRaxWindowLocale` in .NET), or `null` while it sets none,
  * for example to set `lang` on an element. The server snapshot is `null`.
  */
 export function useWindowLocale(): string | null {
-  const text = instanceText(useRunicInstance());
+  const text = instanceText(useRaxInstance());
   return useSyncExternalStore(text.subscribeWindowLocale, text.windowLocale, serverWindowLocale);
 }
 
@@ -1010,7 +1010,7 @@ const serverWindowLocale = (): string | null => null;
  * ```
  */
 export function useAppearance(): Appearance {
-  const text = instanceText(useRunicInstance());
+  const text = instanceText(useRaxInstance());
   return useSyncExternalStore(text.subscribeAppearance, text.appearance, serverAppearance);
 }
 
@@ -1032,13 +1032,13 @@ const serverAppearance = (): Appearance => unknownAppearance;
  * ```
  */
 export function useTextLocale(): string | undefined {
-  const text = instanceText(useRunicInstance());
+  const text = instanceText(useRaxInstance());
   useSyncExternalStore(text.subscribe, text.localeSnapshot, text.localeSnapshot);
   return text.locale();
 }
 
-export { RunicInstanceProvider, useRunicInstance, type RunicInstanceProviderProps } from "./instance.js";
-export { createRunicInstance, pageInstance, type RunicInstance, type RunicInstanceOptions } from "@runic-artifex/views";
+export { RaxInstanceProvider, useRaxInstance, type RaxInstanceProviderProps } from "./instance.js";
+export { createRaxInstance, pageInstance, type RaxInstance, type RaxInstanceOptions } from "@runic-artifex/views";
 export { retrySuspenseView, useSuspenseView, type SuspenseViewHandle, type SuspenseViewOptions } from "./suspense.js";
 export { useCollectionViewport, type CollectionViewportHandle } from "./viewport.js";
 export { useForm, type FormFieldHandle, type FormHandle, type UseFormOptions } from "./form.js";
@@ -1047,7 +1047,7 @@ export { commitAllFields, type FormState, type FormSubmitOptions, type FormSubmi
 export { useQueryCollection, type QueryCollectionHandle } from "./query.js";
 export { onBridgeConnection, type BridgeConnectionOptions, type BridgeConnectionState } from "@runic-artifex/views";
 // blobs/1: uploads from the page and the blob values of state.
-export { upload, type BlobRef, type RunicBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
+export { upload, type BlobRef, type RaxBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
 export {
   regionEntries,
   selectedRegion,

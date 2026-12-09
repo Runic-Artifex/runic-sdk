@@ -1,5 +1,5 @@
 <Project>
-  <!-- A consumer of buildRunicApplication, independent of the SDK's build (nix/tests/file-types.nix). -->
+  <!-- A consumer of buildRunicArtifexApplication, independent of the SDK's build (nix/tests/file-types.nix). -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>

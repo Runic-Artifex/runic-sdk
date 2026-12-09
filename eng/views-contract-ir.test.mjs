@@ -3,9 +3,9 @@
 //   owners, shared clients, keys, sources);
 // - that the corpus covers every example that commits generated clients, and that the contract of each View is the
 //   one its example's committed clients carry, so a contract change that leaves the corpus behind fails;
-// - each View's fingerprint against runic.views.fingerprint/1 (contract-ir.md, "Fingerprint"), computed here from the
+// - each View's fingerprint against rax.views.fingerprint/1 (contract-ir.md, "Fingerprint"), computed here from the
 //   IR alone, and the contracts derived from it.
-// RUNIC_UPDATE_CONTRACT_IR_CORPUS=1 first copies each example's contract.ir.json from its obj directory into the corpus,
+// RAX_UPDATE_CONTRACT_IR_CORPUS=1 first copies each example's contract.ir.json from its obj directory into the corpus,
 // with its sources relative to the corpus; build the examples before.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -21,13 +21,13 @@ const readJson = path => JSON.parse(readFileSync(path, "utf8"));
 const schema = readJson(join(specs, "contract-ir.schema.json"));
 const index = readJson(join(corpus, "index.json"));
 
-if (process.env.RUNIC_UPDATE_CONTRACT_IR_CORPUS === "1") {
+if (process.env.RAX_UPDATE_CONTRACT_IR_CORPUS === "1") {
   const directories = path => existsSync(path)
     ? readdirSync(path, { withFileTypes: true }).filter(item => item.isDirectory()).map(item => join(path, item.name)) : [];
   for (const entry of index.entries) {
-    // obj/<configuration>/<framework>/runic-bridge/contract.ir.json
+    // obj/<configuration>/<framework>/rax-bridge/contract.ir.json
     const found = directories(join(root, dirname(entry.project), "obj")).flatMap(directories)
-      .map(path => join(path, "runic-bridge", "contract.ir.json")).filter(path => existsSync(path));
+      .map(path => join(path, "rax-bridge", "contract.ir.json")).filter(path => existsSync(path));
     if (found.length !== 1)
       throw new Error(`${entry.project}: ${found.length === 0 ? "no contract.ir.json; build the project first" : `${found.length} contract.ir.json files; remove all but one build`}`);
     const ir = readJson(found[0]);
@@ -83,7 +83,7 @@ test("the schema rejects malformed documents", () => {
     "a list without its element": ir => { ir.views[0].members[0].value.type = { kind: "list" }; },
     "an unknown member": ir => { ir.views[0].unknown = true; },
     "a parameter without an input": ir => { ir.views[0].commands[0].parameter = "value"; },
-    "another format": ir => { ir.format = "runic.views.contract-ir/0"; },
+    "another format": ir => { ir.format = "rax.views.contract-ir/0"; },
     "a checked member that is not settable": ir => {
       const member = ir.views[0].members.find(item => item.checked);
       delete member.settable;
@@ -181,7 +181,7 @@ test("the corpus sources point into their examples", () => {
   }
 });
 
-// runic.views.fingerprint/1 (specs/application/contract-ir.md, "Fingerprint"), written from the specification alone.
+// rax.views.fingerprint/1 (specs/application/contract-ir.md, "Fingerprint"), written from the specification alone.
 const omit = (object, names) => Object.fromEntries(Object.entries(object).filter(([name]) => !names.includes(name)));
 function projectType(types, type) {
   if (type.kind === "named") return { ...omit(type, ["ref"]), definition: projectDefinition(types, type.ref) };
@@ -212,7 +212,7 @@ function projection(types, view) {
   result.commands = view.commands.map(command => positions(types, omit(command, ["doc", "parameter"])));
   for (const section of ["interactions", "requests"])
     if (view[section]) result[section] = view[section].map(item => positions(types, omit(item, ["doc", "contract"])));
-  return { format: "runic.views.fingerprint/1", view: result };
+  return { format: "rax.views.fingerprint/1", view: result };
 }
 // RFC 8785 for values without numbers: members sorted by UTF-16 code units, JSON.stringify's strings, no whitespace.
 function canonical(value) {
@@ -224,7 +224,7 @@ function canonical(value) {
 }
 const fingerprint = (ir, view) => createHash("sha256").update(canonical(projection(ir.types, view)), "utf8").digest("hex").toUpperCase();
 
-test("each corpus View's fingerprint is runic.views.fingerprint/1 of its IR", () => {
+test("each corpus View's fingerprint is rax.views.fingerprint/1 of its IR", () => {
   for (const { entry, ir } of documents)
     for (const view of ir.views) {
       assert.equal(view.fingerprint, fingerprint(ir, view), `${entry.ir}: ${view.id}`);
@@ -311,10 +311,10 @@ test("a fingerprint names a presented View by its kind alone", () => {
 });
 
 // The contract IR of the conformance test Views (specs/application/conformance/README.md, "Test Views"), which the
-// .NET adapter derives its contract ids from. RUNIC_UPDATE_CONFORMANCE_VIEWS_IR=1 first writes each View's fingerprint
+// .NET adapter derives its contract ids from. RAX_UPDATE_CONFORMANCE_VIEWS_IR=1 first writes each View's fingerprint
 // and its interaction and view request contracts into the document, after an edit of its Views or types.
 const conformanceIrPath = resolve(root, "specs/application/conformance/views.ir.json");
-if (process.env.RUNIC_UPDATE_CONFORMANCE_VIEWS_IR === "1") {
+if (process.env.RAX_UPDATE_CONFORMANCE_VIEWS_IR === "1") {
   const ir = readJson(conformanceIrPath);
   for (const view of ir.views) {
     for (const item of [...(view.interactions ?? []), ...(view.requests ?? [])]) item.contract = "";
@@ -330,7 +330,7 @@ test("the conformance test Views' IR matches the schema, resolves, and carries i
   assert.deepEqual(validate(schema, conformanceIr).slice(0, 20), []);
   checkReferences("conformance/views.ir.json", conformanceIr, dirname(conformanceIrPath));
   for (const view of conformanceIr.views) {
-    assert.equal(view.fingerprint, fingerprint(conformanceIr, view), `${view.id}: run with RUNIC_UPDATE_CONFORMANCE_VIEWS_IR=1`);
+    assert.equal(view.fingerprint, fingerprint(conformanceIr, view), `${view.id}: run with RAX_UPDATE_CONFORMANCE_VIEWS_IR=1`);
     for (const [section, kind] of [["interactions", "interaction"], ["requests", "request"]])
       for (const item of view[section] ?? [])
         assert.equal(item.contract, `${view.fingerprint}:${kind}:${item.name}`, `${view.id} ${kind} ${item.name}`);
@@ -377,11 +377,11 @@ test("producer ids enter no fingerprint: the conformance Views keep theirs under
 });
 
 // contract-ir.md, "Values": the direction of each value position, as the .NET writer decides it
-// (tools/Runic.Application.Views.Codegen/Program.cs, the value graphs of the state properties). It is part of the
+// (tools/RunicArtifex.Application.Views.Codegen/Program.cs, the value graphs of the state properties). It is part of the
 // fingerprint, so a producer that decides another direction has other fingerprints. Checked on the conformance test
-// Views, the corpus, and the .NET writer's own output for the fixtures of Runic.Application.Testing.Tests (the
+// Views, the corpus, and the .NET writer's own output for the fixtures of RunicArtifex.Application.Testing.Tests (the
 // ContractIrGoldenTests goldens, which that test keeps equal to the writer's output).
-const goldens = resolve(root, "tests/dotnet/Runic.Application.Testing.Tests/golden");
+const goldens = resolve(root, "tests/dotnet/RunicArtifex.Application.Testing.Tests/golden");
 const goldenDocuments = readdirSync(goldens, { withFileTypes: true }).filter(item => item.isDirectory())
   .map(item => join(goldens, item.name, "contract.ir.json.golden")).filter(path => existsSync(path))
   .map(path => ({ label: relative(root, path).replaceAll("\\", "/"), ir: readJson(path) }));
@@ -470,7 +470,7 @@ test("every nullable object member is optional, in every IR document", () => {
   assert.deepEqual(wrong, [], "nullable members without optional");
   assert.ok(writerBlob, "no .NET writer golden has a nullable blob member");
   const ir = structuredClone(conformanceIr);
-  const cover = ir.types["Runic.Application.Testing.Tests.Conformance.FilesCover"].members.find(member => member.wire === "image");
+  const cover = ir.types["RunicArtifex.Application.Testing.Tests.Conformance.FilesCover"].members.find(member => member.wire === "image");
   delete cover.optional;
   const files = ir.views.find(view => view.route === "files");
   assert.notEqual(fingerprint(ir, files), files.fingerprint, "optional left the fingerprint as it was");

@@ -1,11 +1,11 @@
 # The status icon on real status areas, in VMs: Plasma 6, and Waybar's tray on
-# Hyprland. Each boots a desktop, runs tests/native/Runic.StatusIcon.Smoke
-# (published with NativeAOT; its path in RUNIC_STATUS_ICON_SMOKE), clicks the
+# Hyprland. Each boots a desktop, runs tests/native/RunicArtifex.StatusIcon.Smoke
+# (published with NativeAOT; its path in RAX_STATUS_ICON_SMOKE), clicks the
 # icon and its menu through the status area, and restarts the watcher. They need
 # KVM and run outside the sandbox:
 #
 #   nix build .#status-icon-plasma.driver
-#   RUNIC_STATUS_ICON_SMOKE=/path/to/Runic.StatusIcon.Smoke result/bin/nixos-test-driver --no-interactive -o out
+#   RAX_STATUS_ICON_SMOKE=/path/to/RunicArtifex.StatusIcon.Smoke result/bin/nixos-test-driver --no-interactive -o out
 { pkgs }:
 let
   userAccount = pkgs.path + "/nixos/tests/common/user-account.nix";
@@ -27,7 +27,7 @@ let
     import subprocess
     from datetime import timedelta
 
-    smoke = os.environ["RUNIC_STATUS_ICON_SMOKE"]
+    smoke = os.environ["RAX_STATUS_ICON_SMOKE"]
 
     def user(command):
         return machine.succeed(
@@ -82,7 +82,7 @@ let
 in
 {
   plasma = pkgs.testers.runNixOSTest {
-    name = "runic-status-icon-plasma";
+    name = "runic-artifex-status-icon-plasma";
     nodes.machine = {
       imports = [ common ];
       # X11, as nixpkgs' own Plasma test, so xdotool can click the panel.
@@ -176,7 +176,7 @@ in
   # render without a GPU render node, which these VMs lack, so Waybar runs on
   # Sway with its software renderer; the status icon only talks to Waybar.
   waybar = pkgs.testers.runNixOSTest {
-    name = "runic-status-icon-waybar";
+    name = "runic-artifex-status-icon-waybar";
     nodes.machine = {
       imports = [ common ];
       programs.sway.enable = true;

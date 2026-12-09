@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "presentations.presentation-owned-by-another-connection.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "presentations",
   "roles": ["producer"],
   "description": "Opening a presentation id that another connection owns answers ignored, with the state.",

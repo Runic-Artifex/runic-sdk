@@ -16,11 +16,11 @@ const execFile = (command, args, options) => {
 };
 const workspaceRoot = resolve(import.meta.dirname, "../../..");
 const readFileSyncText = path => readFileSync(path, "utf8");
-const root = await mkdtemp(join(tmpdir(), "runic-svelte-package-"));
+const root = await mkdtemp(join(tmpdir(), "rax-svelte-package-"));
 try {
   // The experimental entries (docs/experimental.md) are checked here for @runic-artifex/views, react, vue and svelte;
   // the Angular package consumer builds its own.
-  const workspaces = ["@runic-artifex/svelte", "@runic-artifex/sveltekit", "@runic-artifex/vite-plugin-runic",
+  const workspaces = ["@runic-artifex/svelte", "@runic-artifex/sveltekit", "@runic-artifex/vite-plugin-rax",
     "@runic-artifex/views", "@runic-artifex/react", "@runic-artifex/vue"];
   for (const workspace of workspaces) {
     await execFile("npm", ["run", "build", "--workspace", workspace]);
@@ -38,8 +38,8 @@ try {
   const svelteManifest = JSON.parse((await execFile("tar", ["-xOf", svelte, "package/package.json"])).stdout);
   assert.equal(svelteManifest.name, "@runic-artifex/svelte");
   assert.deepEqual(Object.keys(svelteManifest.exports), [".", "./experimental", "./package.json"]);
-  for (const file of ["package/dist/experimental.js", "package/dist/experimental.d.ts", "package/dist/views/RunicHostedRegion.svelte",
-    "package/dist/views/RunicHostedRegion.svelte.d.ts"]) assert.ok(viewFiles.includes(file), `${file} is not packed`);
+  for (const file of ["package/dist/experimental.js", "package/dist/experimental.d.ts", "package/dist/views/RaxHostedRegion.svelte",
+    "package/dist/views/RaxHostedRegion.svelte.d.ts"]) assert.ok(viewFiles.includes(file), `${file} is not packed`);
   // @runic-artifex/views, react and vue have a development build (the `development` export condition, views README
   // "Development build"; the bindings since 0.21, for their DevTools integration).
   const experimentalConditions = {
@@ -62,21 +62,21 @@ try {
     ...frameworks(),
   ], { cwd: root });
   await writeFile(join(root, "consumer.mjs"), [
-    'import { runicSpaPageOptions } from "@runic-artifex/sveltekit/page-options";',
+    'import { raxSpaPageOptions } from "@runic-artifex/sveltekit/page-options";',
     'import { createRequire } from "node:module";',
     'const require = createRequire(import.meta.url);',
-    'for (const name of ["@runic-artifex/svelte", "@runic-artifex/sveltekit", "@runic-artifex/vite-plugin-runic"]) require.resolve(name + "/package.json");',
-    'if (runicSpaPageOptions.ssr !== false) throw new Error("package boundary failed");',
+    'for (const name of ["@runic-artifex/svelte", "@runic-artifex/sveltekit", "@runic-artifex/vite-plugin-rax"]) require.resolve(name + "/package.json");',
+    'if (raxSpaPageOptions.ssr !== false) throw new Error("package boundary failed");',
   ].join("\n"), "utf8");
   await execFile(process.execPath, ["consumer.mjs"], { cwd: root });
 
   // Each ./experimental entry imports in Node, where there is no DOM, and its types check in a TypeScript consumer.
   await writeFile(join(root, "experimental.mjs"), [
     'import { defineHostedRegion, hostedRegionTag } from "@runic-artifex/views/experimental";',
-    'import { RunicHostedRegion as ReactRegion } from "@runic-artifex/react/experimental";',
-    'import { RunicHostedRegion as VueRegion } from "@runic-artifex/vue/experimental";',
+    'import { RaxHostedRegion as ReactRegion } from "@runic-artifex/react/experimental";',
+    'import { RaxHostedRegion as VueRegion } from "@runic-artifex/vue/experimental";',
     'defineHostedRegion();',
-    'if (hostedRegionTag !== "runic-hosted-region" || typeof ReactRegion !== "function" || typeof VueRegion !== "object") throw new Error("experimental entries failed");',
+    'if (hostedRegionTag !== "rax-hosted-region" || typeof ReactRegion !== "function" || typeof VueRegion !== "object") throw new Error("experimental entries failed");',
     'import.meta.resolve("@runic-artifex/svelte/experimental");',
   ].join("\n"), "utf8");
   await execFile(process.execPath, ["experimental.mjs"], { cwd: root });
@@ -94,15 +94,15 @@ try {
   await execFile(process.execPath, ["builds.mjs"], { cwd: root });
   await execFile(process.execPath, ["--conditions=development", "builds.mjs"], { cwd: root });
   await writeFile(join(root, "experimental.ts"), [
-    'import { defineHostedRegion, type HostedRegionState, type RunicHostedRegionElement } from "@runic-artifex/views/experimental";',
-    'import { RunicHostedRegion as ReactRegion, type HostedRegionStatus as ReactStatus, type RunicHostedRegionProps } from "@runic-artifex/react/experimental";',
-    'import { RunicHostedRegion as VueRegion, type HostedRegionStatus as VueStatus } from "@runic-artifex/vue/experimental";',
-    'import { RunicHostedRegion as SvelteRegion, type HostedRegionStateChangeDetail, type HostedRegionStatus as SvelteStatus } from "@runic-artifex/svelte/experimental";',
+    'import { defineHostedRegion, type HostedRegionState, type RaxHostedRegionElement } from "@runic-artifex/views/experimental";',
+    'import { RaxHostedRegion as ReactRegion, type HostedRegionStatus as ReactStatus, type RaxHostedRegionProps } from "@runic-artifex/react/experimental";',
+    'import { RaxHostedRegion as VueRegion, type HostedRegionStatus as VueStatus } from "@runic-artifex/vue/experimental";',
+    'import { RaxHostedRegion as SvelteRegion, type HostedRegionStateChangeDetail, type HostedRegionStatus as SvelteStatus } from "@runic-artifex/svelte/experimental";',
     'defineHostedRegion();',
     'const state: HostedRegionState = "attached";',
-    'const props: RunicHostedRegionProps = { name: "check", sizing: "content-height", fallback: (current: HostedRegionState) => current,',
+    'const props: RaxHostedRegionProps = { name: "check", sizing: "content-height", fallback: (current: HostedRegionState) => current,',
     '  stalled: "stalled", failed: ({ failureReason, retry }: ReactStatus) => (retry(), failureReason) };',
-    'declare const element: RunicHostedRegionElement;',
+    'declare const element: RaxHostedRegionElement;',
     'declare const statuses: [VueStatus, SvelteStatus];',
     'declare const detail: HostedRegionStateChangeDetail;',
     'export const checked = [state, props, element.state, element.retry(), statuses[0].stalled, statuses[1].failureReason, detail.reason, ReactRegion, VueRegion, SvelteRegion] as const;',

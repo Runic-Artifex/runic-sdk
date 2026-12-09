@@ -1,11 +1,11 @@
 using System.Runtime.CompilerServices;
 using Microsoft.Extensions.DependencyInjection;
 using MultiWindow;
-using Runic.Application.Testing;
-using Runic.Application.Views;
-using Runic.Navigation;
-using Runic.Platform;
-using Runic.Translations;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
+using RunicArtifex.Translations;
 
 namespace MultiWindow.Tests;
 
@@ -13,26 +13,26 @@ namespace MultiWindow.Tests;
 // settings file and the desktop preferences are replaced with test doubles registered after AddProject().
 public sealed class ProjectWindowTests : IAsyncDisposable
 {
-    private readonly string _settingsPath = Path.Combine(Path.GetTempPath(), $"runic-multi-window-{Guid.NewGuid():N}", "settings.json");
+    private readonly string _settingsPath = Path.Combine(Path.GetTempPath(), $"rax-multi-window-{Guid.NewGuid():N}", "settings.json");
     private readonly RecordingWindowService _windows = new();
     private readonly ServiceProvider _services;
     private readonly AsyncServiceScope _firstScope;
     private readonly AsyncServiceScope _secondScope;
-    private readonly RunicWindowTestHost<ProjectViewModel> _first;
-    private readonly RunicWindowTestHost<ProjectViewModel> _second;
+    private readonly RaxWindowTestHost<ProjectViewModel> _first;
+    private readonly RaxWindowTestHost<ProjectViewModel> _second;
 
     public ProjectWindowTests()
     {
         _services = new ServiceCollection()
             .AddProject()
-            .AddSingleton<IRunicWindowService>(_windows)
+            .AddSingleton<IRaxWindowService>(_windows)
             .AddSingleton(new SettingsStore(_settingsPath))
             .AddSingleton<IDesktopSettings>(new FixedDesktopSettings(DesktopColorScheme.Dark))
             .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
         _firstScope = _services.CreateAsyncScope();
         _secondScope = _services.CreateAsyncScope();
-        _first = RunicWindowTestHost.Create<ProjectViewModel>(_firstScope.ServiceProvider);
-        _second = RunicWindowTestHost.Create<ProjectViewModel>(_secondScope.ServiceProvider);
+        _first = RaxWindowTestHost.Create<ProjectViewModel>(_firstScope.ServiceProvider);
+        _second = RaxWindowTestHost.Create<ProjectViewModel>(_secondScope.ServiceProvider);
     }
 
     [Test]
@@ -41,7 +41,7 @@ public sealed class ProjectWindowTests : IAsyncDisposable
         (await _first.Root.ExecuteAsync(vm => vm.RenameCommand, "\"Atlas\"")).ThrowIfFailed();
 
         // The rename posted a turn to the second Window's model context; a turn after it sees the new title.
-        await _secondScope.ServiceProvider.GetRequiredService<IRunicModelContext>().InvokeAsync(static () => { });
+        await _secondScope.ServiceProvider.GetRequiredService<IRaxModelContext>().InvokeAsync(static () => { });
         await Assert.That(_second.Root.Snapshot().Read(vm => vm.Title)).IsEqualTo("Atlas");
         await Assert.That(_first.Root.Snapshot().Read(vm => vm.Title)).IsEqualTo("Atlas");
     }
@@ -97,7 +97,7 @@ public sealed class ProjectWindowTests : IAsyncDisposable
         await Assert.That(_services.GetRequiredService<TranslationContext>().RequestedLocale).IsEqualTo("de");
         await Assert.That(_first.Content.Locale).IsEqualTo("de");
         await Assert.That(_second.Content.Locale).IsEqualTo("de");
-        await _secondScope.ServiceProvider.GetRequiredService<IRunicModelContext>().InvokeAsync(static () => { });
+        await _secondScope.ServiceProvider.GetRequiredService<IRaxModelContext>().InvokeAsync(static () => { });
         await Assert.That(_second.Root.Snapshot().Read(vm => vm.Language)).IsEqualTo("de");
         await Assert.That(new SettingsStore(_settingsPath).Load().Language).IsEqualTo("de");
         // The menu bar's Language items run the same command.
@@ -105,12 +105,12 @@ public sealed class ProjectWindowTests : IAsyncDisposable
     }
 
     [Test]
-    public async Task The_saved_language_wins_over_the_system_and_RUNIC_LOCALE_over_both()
+    public async Task The_saved_language_wins_over_the_system_and_RAX_LOCALE_over_both()
     {
         new SettingsStore(_settingsPath).Save(new AppSettings(Language: "ar"));
         await _services.StartLanguageAsync(requested: null);
         await Assert.That(_first.Content.Locale).IsEqualTo("ar");
-        await _services.GetRequiredService<IRunicApplicationLocale>().SetLocaleAsync(null);
+        await _services.GetRequiredService<IRaxApplicationLocale>().SetLocaleAsync(null);
         await _services.StartLanguageAsync(requested: " de ");
         await Assert.That(_first.Content.Locale).IsEqualTo("de");
     }
@@ -119,7 +119,7 @@ public sealed class ProjectWindowTests : IAsyncDisposable
     public async Task A_regional_or_unknown_language_starts_in_one_of_the_catalogs_and_only_those_are_saved()
     {
         var translations = _services.GetRequiredService<TranslationContext>();
-        // RUNIC_LOCALE=de-CH: the catalog's German, which the page's language list and the menu bar show. Starting again
+        // RAX_LOCALE=de-CH: the catalog's German, which the page's language list and the menu bar show. Starting again
         // registers no second follower: the catalog follows from its creation.
         await _services.StartLanguageAsync("de-CH");
         await _services.StartLanguageAsync("de-CH");
@@ -127,13 +127,13 @@ public sealed class ProjectWindowTests : IAsyncDisposable
         await Assert.That(translations.RequestedLocale).IsEqualTo("de");
         await Assert.That(_first.Root.Snapshot().Read(vm => vm.Language)).IsEqualTo("de");
 
-        // An invalid RUNIC_LOCALE and an invalid saved language are skipped; the start goes on.
+        // An invalid RAX_LOCALE and an invalid saved language are skipped; the start goes on.
         new SettingsStore(_settingsPath).Save(new AppSettings(Language: "xx_1"));
         await _services.StartLanguageAsync("not a tag");
         await Assert.That(translations.SupportedLocales).Contains(_first.Content.Locale!);
 
         // The page asks for a language the catalog does not have: nothing switches, nothing is saved.
-        await _services.GetRequiredService<IRunicApplicationLocale>().SetLocaleAsync("de");
+        await _services.GetRequiredService<IRaxApplicationLocale>().SetLocaleAsync("de");
         (await _first.Root.ExecuteAsync(vm => vm.ChooseLanguageCommand, "\"xx_1\"")).ThrowIfFailed();
         await Assert.That(_first.Content.Locale).IsEqualTo("de");
         await Assert.That(new SettingsStore(_settingsPath).Load().Language).IsEqualTo("xx_1");
@@ -158,7 +158,7 @@ public sealed class ProjectWindowTests : IAsyncDisposable
         await Assert.That(translations.Resolve(error).Text).IsEqualTo("Der Titel darf höchstens 40 Zeichen lang sein.");
 
         // Arabic: the catalog declares a right-to-left locale, so placeholders are isolated with invisible characters.
-        await _services.GetRequiredService<IRunicApplicationLocale>().SetLocaleAsync("ar");
+        await _services.GetRequiredService<IRaxApplicationLocale>().SetLocaleAsync("ar");
         var arabic = translations.Resolve(status).Text!;
         await Assert.That(arabic).IsNotEqualTo(BidiText.RemoveIsolates(arabic));
         await Assert.That(BidiText.RemoveIsolates(arabic)).IsEqualTo("تمت إعادة التسمية إلى Atlas.");
@@ -200,12 +200,12 @@ public sealed class ProjectWindowTests : IAsyncDisposable
     }
 
     // The window service's test double: it records the requested Window and opens nothing.
-    private sealed class RecordingWindowService : IRunicWindowService
+    private sealed class RecordingWindowService : IRaxWindowService
     {
         public List<Type> Opened { get; } = [];
 
-        public ValueTask<TWindow> OpenWindowAsync<TWindow>(RunicWindowOptions? options = null, CancellationToken cancellationToken = default)
-            where TWindow : class, IRunicWindow, new()
+        public ValueTask<TWindow> OpenWindowAsync<TWindow>(RaxWindowOptions? options = null, CancellationToken cancellationToken = default)
+            where TWindow : class, IRaxWindow, new()
         {
             Opened.Add(typeof(TWindow));
             return ValueTask.FromResult(new TWindow());

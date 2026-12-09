@@ -86,7 +86,7 @@ exit 0
 };
 
 const run = (setup, env, args = ['pkg']) => {
-  const directory = mkdtempSync(resolve(tmpdir(), 'runic-apt-test-'));
+  const directory = mkdtempSync(resolve(tmpdir(), 'rax-apt-test-'));
   try {
     const bin = resolve(directory, 'bin');
     const etc = resolve(directory, 'etc/apt');

@@ -2,7 +2,7 @@ using System.Runtime.ExceptionServices;
 using System.Windows;
 using TUnit.Core.Interfaces;
 
-namespace Runic.Navigation.Examples.Notes.Tests;
+namespace RunicArtifex.Navigation.Examples.Notes.Tests;
 
 /// <summary>
 /// Runs the scenarios as async code on the WPF dispatcher of one Application, like the app itself: one STA

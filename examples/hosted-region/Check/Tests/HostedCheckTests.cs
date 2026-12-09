@@ -1,10 +1,10 @@
 using System.Reflection;
-using Runic.Application.Testing;
-using Runic.Platform;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Platform;
 
 namespace CheckTool.Tests;
 
-// The check in a region, without an installer: RunicTestHost starts the built check with its `hosted` parameter, shows
+// The check in a region, without an installer: RaxTestHost starts the built check with its `hosted` parameter, shows
 // its Window in a region (region/1) and plays the installer's departures and message boxes. No browser loads the page:
 // a region window's open does not wait for it.
 public sealed class HostedCheckTests
@@ -14,14 +14,14 @@ public sealed class HostedCheckTests
     // The origin of the host page that would frame the check. The check lets no other origin frame its page.
     private const string Embedder = "http://127.0.0.1:47310";
 
-    private static Task<RunicTestHost> StartAsync(Func<RunicTestDialogRequest, int, RunicTestDialogAnswer>? messageBox = null,
-        Func<RunicTestHostedWindow, DesktopAppearance?>? regionAppearance = null)
+    private static Task<RaxTestHost> StartAsync(Func<RaxTestDialogRequest, int, RaxTestDialogAnswer>? messageBox = null,
+        Func<RaxTestHostedWindow, DesktopAppearance?>? regionAppearance = null)
     {
-        var start = RunicServeOnlyApplication.CreateStartInfo(typeof(HostedCheckTests).Assembly
+        var start = RaxServeOnlyApplication.CreateStartInfo(typeof(HostedCheckTests).Assembly
             .GetCustomAttributes<AssemblyMetadataAttribute>().Single(attribute => attribute.Key == "CheckTool").Value!);
         start.ArgumentList.Add("hosted");
         var asked = 0;
-        return RunicTestHost.StartGuestAsync(start, new RunicTestHostOptions
+        return RaxTestHost.StartGuestAsync(start, new RaxTestHostOptions
         {
             Features = ["menus/1", "dialogs/1", "window-services/1", "region/1", "region-appearance/1"],
             // The installer's policy: every window of the check shows in its step page.
@@ -43,7 +43,7 @@ public sealed class HostedCheckTests
 
         // The one-time frame launch address: a host page on 127.0.0.1 frames the check from [::1], so none of the host
         // page's cookies reach it. Without IPv6 the check falls back to the same site, which only an embedded host allows.
-        await Assert.That(frame.AbsolutePath).Contains("/_runic_frame/");
+        await Assert.That(frame.AbsolutePath).Contains("/_rax_frame/");
         await Assert.That(frame.IsLoopback).IsTrue();
         await Assert.That(window.IsAttached).IsTrue();
         await Assert.That(host.Guest.Name).IsEqualTo("System check");
@@ -53,14 +53,14 @@ public sealed class HostedCheckTests
     public async Task Asks_before_a_departure_while_the_check_runs()
     {
         // The installer's Back or Next asks the check's close guard. The first answer keeps the check, the second stops it.
-        await using var host = await StartAsync((_, asked) => RunicTestDialogAnswer.Choose(asked == 0 ? "continue" : "stop"));
+        await using var host = await StartAsync((_, asked) => RaxTestDialogAnswer.Choose(asked == 0 ? "continue" : "stop"));
         var window = await host.WaitForWindowAsync(nameof(CheckWindow), Wait);
         await window.AttachRegionAsync(Embedder);
 
         // The checks run for about two seconds after the Window opened.
         await Assert.That(await window.RequestCloseAsync()).IsFalse();
         var question = window.DialogRequests[0];
-        await Assert.That(question.Kind).IsEqualTo(RunicTestDialogKind.MessageBox);
+        await Assert.That(question.Kind).IsEqualTo(RaxTestDialogKind.MessageBox);
         await Assert.That(question.Text).IsEqualTo("The system check is still running. Stop it?");
         await Assert.That(question.ButtonIds).IsEquivalentTo(["stop", "continue"]);
 

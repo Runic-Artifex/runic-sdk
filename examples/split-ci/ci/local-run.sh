@@ -2,14 +2,14 @@
 # Runs both halves of the split CI on one Linux machine, in two fresh copies of the repository, as the workflow runs
 # them on two runners:
 #
-#   1. The Linux job, in linux/: dotnet test, then dotnet runic bundle, which builds the frontend with Node.js and
+#   1. The Linux job, in linux/: dotnet test, then dotnet rax bundle, which builds the frontend with Node.js and
 #      writes the web bundle, the job's artifact.
 #   2. The Windows job, in windows/, with neither Node.js nor Bun on PATH: the bundle's web-bundle check (doctor), then
 #      a framework-dependent win-x64 publish that takes its page from the bundle. Its www/ must be the bundle's page.
 #      NativeAOT and the MSIX need a Windows runner; the publish runs the same contract check.
-#   3. With --package deb, also without Node.js: dotnet runic package deb --frontend-bundle, NativeAOT on this machine.
+#   3. With --package deb, also without Node.js: dotnet rax package deb --frontend-bundle, NativeAOT on this machine.
 #   4. The negative case: a ViewModel that changed after the bundle was written. The publish must stop with
-#      RUNICBRIDGE094, naming the View and both fingerprints.
+#      RAXBRIDGE094, naming the View and both fingerprints.
 #
 # Usage: ci/local-run.sh [--source <dir>] [--work <dir>] [--package deb] [--keep]
 #   --source   the repository to copy, the folder above ci/ by default
@@ -122,9 +122,9 @@ checkout "$linux"
 cd "$linux"
 step tool-restore-linux dotnet tool restore
 step test dotnet test --project tests/Acme.App.Tests/Acme.App.Tests.csproj -c Release
-step bundle dotnet runic bundle --project src/Acme.App --output-directory "$bundle"
+step bundle dotnet rax bundle --project src/Acme.App --output-directory "$bundle"
 grep -E '^ *Acme\.App' "$work/logs/bundle.log" || true
-[[ -f "$bundle/web-bundle.json" ]] || { echo "dotnet runic bundle wrote no web-bundle.json." >&2; exit 1; }
+[[ -f "$bundle/web-bundle.json" ]] || { echo "dotnet rax bundle wrote no web-bundle.json." >&2; exit 1; }
 bundled="$(grep -oE '"fingerprint": *"[0-9A-F]{64}"' "$bundle/web-bundle.json" | grep -oE '[0-9A-F]{64}')"
 [[ "$(wc -l <<< "$bundled")" == 1 ]] || { echo "Expected one View in the bundle, found: $bundled" >&2; exit 1; }
 
@@ -136,7 +136,7 @@ without_node() { env PATH="$no_node_path" "$@"; }
 echo "== without_node: PATH without $(command -v node || echo node), $(command -v bun || echo bun) and their package managers"
 step tool-restore-windows without_node dotnet tool restore
 # Only doctor's web-bundle check counts here: its javascript-runtime and package-manager checks fail without Node.js.
-without_node dotnet runic doctor --project src/Acme.App --bundle "$bundle" --format json > "$work/logs/doctor.json" 2> "$work/logs/doctor.log" || true
+without_node dotnet rax doctor --project src/Acme.App --bundle "$bundle" --format json > "$work/logs/doctor.json" 2> "$work/logs/doctor.log" || true
 if ! tr -d '\n' < "$work/logs/doctor.json" | grep -qE '"id": *"web-bundle", *"status": *"pass"'; then
   cat "$work/logs/doctor.json" "$work/logs/doctor.log" >&2
   echo "doctor's web-bundle check did not pass." >&2
@@ -144,22 +144,22 @@ if ! tr -d '\n' < "$work/logs/doctor.json" | grep -qE '"id": *"web-bundle", *"st
 fi
 echo "== doctor --bundle: the web-bundle check passes"
 step publish-win-x64 without_node dotnet publish "$project" -c Release -r win-x64 --self-contained false \
-  "-p:RunicApplicationFrontendPrebuiltDirectory=$bundle" -o "$work/out-win"
+  "-p:RaxApplicationFrontendPrebuiltDirectory=$bundle" -o "$work/out-win"
 grep -E 'Web bundle: ' "$work/logs/publish-win-x64.log" || { echo "The publish did not take the page from the bundle." >&2; exit 1; }
-if grep -E 'RUNICBRIDGE084|warning RUNICBRIDGE' "$work/logs/publish-win-x64.log"; then
+if grep -E 'RAXBRIDGE084|warning RAXBRIDGE' "$work/logs/publish-win-x64.log"; then
   echo "The publish needed Node.js or warned." >&2
   exit 1
 fi
 [[ -f "$work/out-win/Acme.App.exe" ]] || { echo "The publish wrote no Acme.App.exe." >&2; exit 1; }
-diff -r --exclude=runic-views.js "$bundle/projects/Acme.App/www" "$work/out-win/www"
-[[ -f "$work/out-win/www/runic-views.js" ]]
+diff -r --exclude=rax-views.js "$bundle/projects/Acme.App/www" "$work/out-win/www"
+[[ -f "$work/out-win/www/rax-views.js" ]]
 # No install and no client emission ran.
 [[ ! -e "$page/node_modules" && ! -e "$page/src/generated" ]] || { echo "The publish installed the frontend or emitted clients." >&2; exit 1; }
-echo "== www/ is the bundle's page, plus the host's runic-views.js"
+echo "== www/ is the bundle's page, plus the host's rax-views.js"
 
 # 3. Optional: a Linux package from the same bundle, through the tool.
 if [[ "$package_target" == deb ]]; then
-  step package-deb without_node dotnet runic package deb --project src/Acme.App --frontend-bundle "$bundle" \
+  step package-deb without_node dotnet rax package deb --project src/Acme.App --frontend-bundle "$bundle" \
     --output-directory "$work/deb"
   ls "$work"/deb/*.deb
 fi
@@ -171,22 +171,22 @@ grep -q 'public string Note' "$model"
 echo "== negative case: CounterViewModel gains a Note property after the bundle was written"
 set +e
 without_node dotnet publish "$project" -c Release -r win-x64 --self-contained false \
-  "-p:RunicApplicationFrontendPrebuiltDirectory=$bundle" -o "$work/out-changed" > "$work/logs/publish-changed.log" 2>&1
+  "-p:RaxApplicationFrontendPrebuiltDirectory=$bundle" -o "$work/out-changed" > "$work/logs/publish-changed.log" 2>&1
 status=$?
 set -e
 cp "$work/CounterViewModel.cs.orig" "$model"
-error="$(grep -m1 'error RUNICBRIDGE094:' "$work/logs/publish-changed.log" || true)"
+error="$(grep -m1 'error RAXBRIDGE094:' "$work/logs/publish-changed.log" || true)"
 if [[ "$status" == 0 || -z "$error" ]]; then
   tail -n 60 "$work/logs/publish-changed.log" >&2
-  echo "The publish of a changed ViewModel did not stop with RUNICBRIDGE094 (exit code $status)." >&2
+  echo "The publish of a changed ViewModel did not stop with RAXBRIDGE094 (exit code $status)." >&2
   exit 1
 fi
 if ! grep -qE "Acme\.App\.CounterViewModel is [0-9A-F]{64} in this build and $bundled in the bundle" <<< "$error"; then
-  echo "RUNICBRIDGE094 does not name the View and both fingerprints: $error" >&2
+  echo "RAXBRIDGE094 does not name the View and both fingerprints: $error" >&2
   exit 1
 fi
 [[ ! -e "$work/out-changed/www" ]] || { echo "The failed publish wrote www/." >&2; exit 1; }
 echo "== the publish stops as expected (exit code $status):"
 echo "${error#"${error%%[![:space:]]*}"}"
 
-echo "SPLIT_CI_LOCAL_RUN_OK|test|bundle|doctor|publish-win-x64${package_target:+|package-$package_target}|RUNICBRIDGE094"
+echo "SPLIT_CI_LOCAL_RUN_OK|test|bundle|doctor|publish-win-x64${package_target:+|package-$package_target}|RAXBRIDGE094"

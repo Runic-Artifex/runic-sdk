@@ -27,7 +27,7 @@ describe("SPA reference application", () => {
 
     expect(fallback).toContain("kit.start(app, element)");
     expect(fallback).toContain('href="./_app/immutable/');
-    expect(fallback).toContain('<script src="./runic-desktop.js"></script>');
+    expect(fallback).toContain('<script src="./rax-desktop.js"></script>');
     expect(fallback).not.toMatch(/(?:href|src)="\/_app\//);
     expect(fallback).not.toContain('import("/_app/');
     expect(emitted.filter((name) => name.endsWith(".json"))).toEqual([]);
@@ -36,25 +36,25 @@ describe("SPA reference application", () => {
 });
 
 describe("Browser SPA reference application", () => {
-  // Its +layout.ts applies runicSpaPageOptions with `export const { ssr, prerender } = …`. SvelteKit rejects
+  // Its +layout.ts applies raxSpaPageOptions with `export const { ssr, prerender } = …`. SvelteKit rejects
   // page options with the hash router, so only a SPA without `desktop` can use them.
   test("applies the SPA page options and leaves the entrypoint unchanged without desktop", async () => {
     await execute(process.execPath, [vite, "build"], { cwd: browserFixture });
     const fallback = await readFile(resolve(browserFixture, "build/200.html"), "utf8");
 
     expect(await readdir(resolve(browserFixture, "build"))).not.toContain("index.html");
-    expect(fallback).not.toContain("runic-desktop.js");
+    expect(fallback).not.toContain("rax-desktop.js");
   }, 30_000);
 });
 
 describe("Prerendered reference application", () => {
-  // The strict adapter fails unless +layout.ts, `export const { prerender } = runicPrerenderedPageOptions`,
+  // The strict adapter fails unless +layout.ts, `export const { prerender } = raxPrerenderedPageOptions`,
   // makes the route prerenderable.
-  test("prerenders the routes that apply runicPrerenderedPageOptions", async () => {
+  test("prerenders the routes that apply raxPrerenderedPageOptions", async () => {
     await execute(process.execPath, [vite, "build"], { cwd: prerenderedFixture });
     const page = await readFile(resolve(prerenderedOutput, "index.html"), "utf8");
 
     expect(page).toContain("<h1>Runic prerendered fixture</h1>");
-    expect(page).toContain('<script src="./runic-desktop.js"></script>');
+    expect(page).toContain('<script src="./rax-desktop.js"></script>');
   }, 30_000);
 });

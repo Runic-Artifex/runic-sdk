@@ -1,0 +1,3 @@
+#nullable enable
+RunicArtifex.Assets.Desktop.DesktopAssetExtensions
+static RunicArtifex.Assets.Desktop.DesktopAssetExtensions.ToDesktopContentHandler(this RunicArtifex.Assets.IAssetSource! source, RunicArtifex.Assets.AssetRoutingOptions? routing = null) -> RunicArtifex.Desktop.ContentHandler!

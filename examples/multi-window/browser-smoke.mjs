@@ -6,17 +6,17 @@ import { fileURLToPath } from "node:url";
 import { assertProductionViews, launchChromium, pause, tail, viewsDevelopmentGlobals, waitFor } from "../shared/smoke.mjs";
 
 // The translated example end to end: the .NET build generated the catalog's C# API and the page's ESM from one
-// runic.json. RUNIC_LOCALE=de-CH starts the application in the catalog's German; a switch on the page moves it to Arabic, right to left.
-const dll = process.env.RUNIC_MULTI_WINDOW_DLL
+// rax.json. RAX_LOCALE=de-CH starts the application in the catalog's German; a switch on the page moves it to Arabic, right to left.
+const dll = process.env.RAX_MULTI_WINDOW_DLL
   ?? fileURLToPath(new URL("./bin/Release/net10.0/MultiWindow.dll", import.meta.url));
 // A Release build bundles the production build of @runic-artifex/views with Bun (#975): no development tools.
 const release = /[\\/]Release[\\/]/.test(dll);
 if (release) await assertProductionViews(join(dirname(dll), "www"));
 // The settings file goes to a fresh folder, so a saved language of an earlier run does not apply.
-const settings = mkdtempSync(join(tmpdir(), "runic-multi-window-smoke-"));
+const settings = mkdtempSync(join(tmpdir(), "rax-multi-window-smoke-"));
 const host = spawn("dotnet", [dll], {
   stdio: ["pipe", "pipe", "pipe"],
-  env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1", RUNIC_LOCALE: "de-CH", XDG_CONFIG_HOME: settings, APPDATA: settings },
+  env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1", RAX_LOCALE: "de-CH", XDG_CONFIG_HOME: settings, APPDATA: settings },
 });
 let output = "", errors = "", browser;
 host.stdout.on("data", chunk => { output += chunk; });
@@ -29,9 +29,9 @@ const isolates = /[\u2066-\u2069]/g;
 try {
   const url = await retry(() => {
     if (host.exitCode !== null) throw new Error(`Host exited: ${errors}`);
-    return output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    return output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
   }, "serve-only URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-multi-window-" });
+  browser = await launchChromium(url, { profilePrefix: "rax-multi-window-" });
   const { evaluate } = browser;
   const page = () => evaluate(`JSON.stringify({
     lang: document.documentElement.lang, dir: document.documentElement.dir,
@@ -41,10 +41,10 @@ try {
     language: document.querySelector("#language")?.value })`).then(JSON.parse);
   const until = (predicate, label) => retry(async () => { const state = await page(); return predicate(state) ? state : undefined; }, label);
 
-  // RUNIC_LOCALE=de-CH, matched to the catalog's de: the ViewModel's status reference and the page's own text, in German.
+  // RAX_LOCALE=de-CH, matched to the catalog's de: the ViewModel's status reference and the page's own text, in German.
   // The language list is the catalog's, and shows the application's language.
   await until(state => state.lang === "de" && state.dir === "ltr" && state.status === "Bereit." && state.label === "Projekttitel"
-    && state.languages === "ar,de,en" && state.language === "de", "German from RUNIC_LOCALE");
+    && state.languages === "ar,de,en" && state.language === "de", "German from RAX_LOCALE");
   // A validation message as a text reference, in the window's language.
   await evaluate(`(() => { const input = document.querySelector("#new-title"); input.value = "${"x".repeat(41)}";
     input.dispatchEvent(new Event("input", { bubbles: true })); })()`);
@@ -64,7 +64,7 @@ try {
   host.stdin.end("\n");
   await retry(() => host.exitCode !== null, "host exit after a standard input line");
   if (host.exitCode !== 0) throw new Error(`Host exited with ${host.exitCode}: ${errors}`);
-  console.log("MULTI_WINDOW_TRANSLATED_OK|runic-locale|references|validation|page-text|switch|rtl");
+  console.log("MULTI_WINDOW_TRANSLATED_OK|rax-locale|references|validation|page-text|switch|rtl");
 } finally {
   try { await browser?.close(); }
   finally {

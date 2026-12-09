@@ -44,7 +44,7 @@ function main() {
   const artifact=found[0];
   const mainRevision=historical?undefined:api('git/ref/heads/main').object.sha;
   assertAuthority(run,artifact,revision,mainRevision,historical);
-  const temporary=mkdtempSync(join(tmpdir(),'runic-footprint-ci-'));
+  const temporary=mkdtempSync(join(tmpdir(),'rax-footprint-ci-'));
   try {
     // Name+run identifies the download. Check exact immutable artifact identity both
     // before and after download so replacement during preparation cannot be accepted.

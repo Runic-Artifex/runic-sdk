@@ -1,16 +1,16 @@
 # Network status against a real NetworkManager where no desktop portal runs (B17, D039.3). The machine reaches a router
 # on a private network; NetworkManager's connectivity check asks the router's web server, whose answer the test changes.
-# It installs tests/native/Runic.Volumes.Smoke (published with NativeAOT; its publish directory in
-# RUNIC_VOLUMES_SMOKE) and reads and watches the status as an ordinary user without a session bus: the expected answer
+# It installs tests/native/RunicArtifex.Volumes.Smoke (published with NativeAOT; its publish directory in
+# RAX_VOLUMES_SMOKE) and reads and watches the status as an ordinary user without a session bus: the expected answer
 # is the internet, a wrong answer a captive portal, a metered connection profile metered, and the connection taken
 # down no network. It needs KVM and runs outside the sandbox:
 #
 #   nix build .#network-status-networkmanager.driver
-#   RUNIC_VOLUMES_SMOKE=/path/to/publish result/bin/nixos-test-driver --no-interactive -o out
+#   RAX_VOLUMES_SMOKE=/path/to/publish result/bin/nixos-test-driver --no-interactive -o out
 { pkgs }:
 {
   networkmanager = pkgs.testers.runNixOSTest {
-    name = "runic-network-status-networkmanager";
+    name = "runic-artifex-network-status-networkmanager";
     nodes.router = {
       networking.firewall.allowedTCPPorts = [ 80 ];
       services.nginx.enable = true;
@@ -46,14 +46,14 @@
           ipv6.method = "disabled";
         };
       };
-      systemd.tmpfiles.rules = [ "d /var/lib/runic-network 0755 root root -" ];
+      systemd.tmpfiles.rules = [ "d /var/lib/rax-network 0755 root root -" ];
     };
     testScript = ''
       import os
       import shlex
 
-      program = "/var/lib/runic-network/Runic.Volumes.Smoke"
-      publish = os.environ["RUNIC_VOLUMES_SMOKE"]
+      program = "/var/lib/rax-network/RunicArtifex.Volumes.Smoke"
+      publish = os.environ["RAX_VOLUMES_SMOKE"]
 
       def smoke(*arguments):
           command = " ".join(shlex.quote(a) for a in [program, *arguments])
@@ -71,7 +71,7 @@
       router.wait_for_unit("nginx.service")
       router.wait_for_open_port(80)
       machine.wait_for_unit("NetworkManager.service")
-      machine.copy_from_host(f"{publish}/Runic.Volumes.Smoke", program)
+      machine.copy_from_host(f"{publish}/RunicArtifex.Volumes.Smoke", program)
       machine.succeed(f"chown root:root {program} && chmod 755 {program}")
       machine.succeed("nmcli connection up lan")
       connectivity("full")

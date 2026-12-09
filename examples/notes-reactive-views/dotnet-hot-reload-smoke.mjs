@@ -6,7 +6,7 @@ import { launchChromium, pause, waitFor, viewsProbe } from "../shared/smoke.mjs"
 
 const project = fileURLToPath(new URL("./NotesReactiveViews.csproj", import.meta.url));
 const source = fileURLToPath(new URL("./ViewModels.cs", import.meta.url));
-const getter = process.env.RUNIC_HOT_RELOAD_SCENARIO === "getter";
+const getter = process.env.RAX_HOT_RELOAD_SCENARIO === "getter";
 const before = getter ? 'public string Greeting => "Reactive Notes";' : 'SavedMessage = $"Saved {title}";';
 const after = getter ? 'public string Greeting => "Updated Reactive Notes";' : 'SavedMessage = $"Hot {title}";';
 let browser;
@@ -37,7 +37,7 @@ try {
     if (watch.exitCode !== null) throw new Error(`dotnet watch exited:\n${output}\n${errors}`);
     return output.includes(`:${port}`) && output.includes("Main:");
   }, 90_000);
-  browser = await launchChromium(url, { profilePrefix: "runic-dotnet-hot-reload-", timeout: 30_000 });
+  browser = await launchChromium(url, { profilePrefix: "rax-dotnet-hot-reload-", timeout: 30_000 });
   const { evaluate } = browser;
   const query = expression => evaluate(expression);
   const { snapshot } = viewsProbe(evaluate);

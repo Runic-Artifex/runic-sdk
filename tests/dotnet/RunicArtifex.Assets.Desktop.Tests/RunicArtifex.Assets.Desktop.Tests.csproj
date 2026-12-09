@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/assets.props" />
+  <PropertyGroup>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(RaxAssetsDefaultTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Assets.Desktop.Tests</AssemblyName>
+    <RootNamespace>RunicArtifex.Assets.Desktop.Tests</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Assets.Desktop/RunicArtifex.Assets.Desktop.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Assets.AspNetCore/RunicArtifex.Assets.AspNetCore.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/assets.targets" />
+</Project>

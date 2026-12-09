@@ -1,8 +1,8 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "presentations.flush-skips-a-connection-without-the-feature.v2",
   "contract": {
-    "id": "runic.views",
+    "id": "rax.views",
     "version": 4
   },
   "set": "presentations",

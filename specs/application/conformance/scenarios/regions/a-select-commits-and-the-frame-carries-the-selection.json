@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "regions.a-select-commits-and-the-frame-carries-the-selection.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "regions",
   "roles": ["producer","client"],
   "description": "A select of another region asks the departure guard of the region left, which agrees. The frame sets the whole collection with the new selected index, and the reply, which follows it, carries the Committed outcome.",

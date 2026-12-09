@@ -3,17 +3,17 @@ using System.Text;
 using System.Text.Json;
 using DynamicData.Reactive;
 using DynamicDataReactiveProof;
-using Runic.Application.Views;
-using Runic.Application.Views.Generated.Bridges;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Generated.Bridges;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Navigation;
 
-// The System.Reactive flavor: DynamicData.Reactive, ReactiveUI.Reactive and Runic.Application.Views.ReactiveUI.Reactive.
-await using var context = new RunicModelContext();
+// The System.Reactive flavor: DynamicData.Reactive, ReactiveUI.Reactive and RunicArtifex.Application.Views.ReactiveUI.Reactive.
+await using var context = new RaxModelContext();
 using var source = new SourceCache<ReactiveRow, int>(row => row.Id);
 source.AddOrUpdate(Enumerable.Range(0, 1000).Select(id => new ReactiveRow(id, $"Row {id}", 0)));
 using var model = new ReactiveRowsViewModel(source, ReactiveSchedulers.For(context), 30);
-using var lease = RunicModelContextRegistry.Shared.Bind(context, model);
+using var lease = RaxModelContextRegistry.Shared.Bind(context, model);
 await context.InvokeAsync(() => { });
 var transport = new ProofTransport();
 using var bridge = new ReactiveRowsBridge(transport, model, "rows");
@@ -57,7 +57,7 @@ if (movedRows.GetArrayLength() != 20 || movedRows[0].GetProperty("id").GetInt32(
     || moved.RootElement.GetProperty("revision").GetInt64() == before
     || transport.Frames.Any(push => push.Contains("\"kind\":\"state\"", StringComparison.Ordinal)))
     throw new InvalidOperationException("The System.Reactive viewport move was not published as frames.");
-Console.WriteLine("DYNAMICDATA_REACTIVE_RUNIC_OK: System.Reactive DynamicData, ReactiveUI.Reactive scheduling, BatchBridgeSnapshots and generated collection frames.");
+Console.WriteLine("DYNAMICDATA_REACTIVE_RAX_OK: System.Reactive DynamicData, ReactiveUI.Reactive scheduling, BatchBridgeSnapshots and generated collection frames.");
 
 static string Snapshot(string route) => $"{{\"kind\":\"snapshot\",\"route\":\"{route}\"}}";
 

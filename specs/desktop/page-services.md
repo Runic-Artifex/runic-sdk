@@ -1,6 +1,6 @@
 # Desktop page services
 
-Besides the transport (`__runicBridge`, the [host bridge](../application/README.md#host-bridge-page)), an embedded
+Besides the transport (`__raxBridge`, the [host bridge](../application/README.md#host-bridge-page)), an embedded
 Desktop window gives its page a few services. This section states what a page and its user observe. How a host provides
 each one, in its bootstrap script, natively or both, is up to the host: the wire Runic Desktop uses for them is private
 ([wire profile](wire-profile.md)). The "in .NET" notes say where Runic Desktop implements each service; they are not
@@ -26,9 +26,9 @@ On macOS, a window with a hidden or transparent title bar, and a frameless windo
 the application's process, double-click zoom or minimize, and regions only in the top-level page.
 
 In .NET: `--webui-app-region` and the move request in the bootstrap script, for embedded `Frameless` windows
-(`packages/dotnet/Runic.Desktop/Internal/WebUiBridge.js:519-549`, `packages/dotnet/Runic.Desktop/WebUiWindow.cs:3586-3592`),
-then `BeginEmbeddedWindowMoveAsync` (`packages/dotnet/Runic.Desktop/Internal/WebUiSession.cs:639-640`). The macOS
-`app-region` rules are in the [Runic.Desktop README](../../packages/dotnet/Runic.Desktop/README.md#title-bar-and-drag-regions-on-macos).
+(`packages/dotnet/RunicArtifex.Desktop/Internal/WebUiBridge.js:519-549`, `packages/dotnet/RunicArtifex.Desktop/WebUiWindow.cs:3586-3592`),
+then `BeginEmbeddedWindowMoveAsync` (`packages/dotnet/RunicArtifex.Desktop/Internal/WebUiSession.cs:639-640`). The macOS
+`app-region` rules are in the [RunicArtifex.Desktop README](../../packages/dotnet/RunicArtifex.Desktop/README.md#title-bar-and-drag-regions-on-macos).
 
 ## Navigation, new windows and external links
 
@@ -50,10 +50,10 @@ An application can choose instead to cancel every navigation and new-window requ
 other origins in the window; then a new-window request for an `http` or `https` URL loads in the same window. A page
 that the host navigates (a reload, a development reload) is not an external navigation.
 
-In .NET: `DesktopWebContentPolicy` and `DesktopExternalNavigation` (`packages/dotnet/Runic.Desktop/DesktopOptions.cs:532-597`),
-documented in the [Runic.Desktop README](../../packages/dotnet/Runic.Desktop/README.md#links-new-windows-downloads-and-developer-tools).
+In .NET: `DesktopWebContentPolicy` and `DesktopExternalNavigation` (`packages/dotnet/RunicArtifex.Desktop/DesktopOptions.cs:532-597`),
+documented in the [RunicArtifex.Desktop README](../../packages/dotnet/RunicArtifex.Desktop/README.md#links-new-windows-downloads-and-developer-tools).
 The page-side `webui.allowNavigation` and click forwarding of `webui.js`
-(`packages/dotnet/Runic.Desktop/Internal/WebUiBridge.js:506-516,561,595-605`) serve WebUI applications that bind all
+(`packages/dotnet/RunicArtifex.Desktop/Internal/WebUiBridge.js:506-516,561,595-605`) serve WebUI applications that bind all
 events; a Views page does not rely on them, so they are not page services.
 
 ## Announcements
@@ -72,23 +72,23 @@ through a live region:
 
 In .NET the live region is used only on WebView2, while the focus is in the page or on the window itself, because NVDA
 speaks a UI Automation notification only from the focused object's process
-(`packages/dotnet/Runic.Desktop/WebUiWindow.cs:1195-1226`; the page side in
-`packages/dotnet/Runic.Desktop/Internal/WebUiBridge.js:269-311`; per-engine results in the
-[Runic.Desktop README](../../packages/dotnet/Runic.Desktop/README.md#accessibility)).
+(`packages/dotnet/RunicArtifex.Desktop/WebUiWindow.cs:1195-1226`; the page side in
+`packages/dotnet/RunicArtifex.Desktop/Internal/WebUiBridge.js:269-311`; per-engine results in the
+[RunicArtifex.Desktop README](../../packages/dotnet/RunicArtifex.Desktop/README.md#accessibility)).
 
 ## High contrast
 
 The page can ask whether the desktop uses a high-contrast theme. The answer is the window's own setting when the
 application set one, else the desktop's. A page should prefer the CSS media queries `prefers-contrast` and
 `forced-colors`, which each engine answers itself; what each engine reports is in the
-[Runic.Desktop README](../../packages/dotnet/Runic.Desktop/README.md#contrast-forced-colors-and-reduced-motion).
+[RunicArtifex.Desktop README](../../packages/dotnet/RunicArtifex.Desktop/README.md#contrast-forced-colors-and-reduced-motion).
 
 In .NET: `webui.isHighContrast()`, answered by the core call `high_contrast`
-(`packages/dotnet/Runic.Desktop/Internal/WebUiBridge.js:562`, `packages/dotnet/Runic.Desktop/WebUiWindow.cs:1965-1971`).
+(`packages/dotnet/RunicArtifex.Desktop/Internal/WebUiBridge.js:562`, `packages/dotnet/RunicArtifex.Desktop/WebUiWindow.cs:1965-1971`).
 
 ## Region install
 
-A page that a host page shows in a frame (`runic-host/1` region mode, [host protocol](host-protocol.md)) behaves as a
+A page that a host page shows in a frame (`rax-host/1` region mode, [host protocol](host-protocol.md)) behaves as a
 region:
 
 - Scrolling at the frame's end does not scroll the host page (`overscroll-behavior: contain`).
@@ -100,7 +100,7 @@ region:
 - A region connects only with its frame token, through its region's page transport
   ([host-conformance page transport](host-conformance/README.md#page-transport)).
 
-In .NET: `installRegion` and `focusRegion` (`packages/dotnet/Runic.Desktop/Internal/WebUiBridge.js:442-504`).
+In .NET: `installRegion` and `focusRegion` (`packages/dotnet/RunicArtifex.Desktop/Internal/WebUiBridge.js:442-504`).
 
 ## The page channel of an embedded host
 
@@ -155,5 +155,5 @@ single-client admission.
 In .NET the Views transport uses the surface's WebSocket, whose messages the page receives outside a user gesture. The
 webview message channels carry only native services: on WebKitGTK and WKWebView in an isolated script world, which page
 scripts cannot reach; on WebView2 with a token captured before page scripts run, heard from the top-level document and
-frames of the presented origin (`packages/dotnet/Runic.Desktop/Internal/FileDropSupport.cs:42-101`,
-`packages/dotnet/Runic.Desktop/Internal/WindowsWebView2Interop.cs:726-751`).
+frames of the presented origin (`packages/dotnet/RunicArtifex.Desktop/Internal/FileDropSupport.cs:42-101`,
+`packages/dotnet/RunicArtifex.Desktop/Internal/WindowsWebView2Interop.cs:726-751`).

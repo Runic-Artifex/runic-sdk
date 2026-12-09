@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run, or bun run scaling. -->
+    <OutputType>Exe</OutputType>
+    <OutputType Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">Library</OutputType>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <!-- Dynamic PGO moves allocations between runs; the allocation budgets compare runs (tests/scaling/README.md). -->
+    <TieredPGO>false</TieredPGO>
+    <RaxApplicationFrontendGenerationEnabled>true</RaxApplicationFrontendGenerationEnabled>
+    <RaxApplicationFrontendBuildCommand>dotnet --version</RaxApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/obj/bridge-frontend</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendGeneratedDirectory>$(RaxApplicationFrontendDirectory)/generated</RaxApplicationFrontendGeneratedDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The cases read the Bridge's cost counters (BridgeCostCounters) through the generated-code support types. -->
+    <Using Include="RunicArtifex.Application.Views.Generated" />
+    <Using Include="RunicArtifex.Application.Views.Generated.Bridges" Condition="'$(RaxApplicationFrontendBootstrap)' != 'true'" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Protocol requests on an InMemoryBridgeTransport (snapshots, pushes), shared with RunicArtifex.Application.Testing.Tests. -->
+    <Compile Include="../RunicArtifex.Application.Testing.Tests/BridgeRequests.cs" Link="Shared/BridgeRequests.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
+    <Compile Remove="*Tests.cs" />
+  </ItemGroup>
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

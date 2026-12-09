@@ -1,9 +1,0 @@
-<Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="../../../../eng/build/desktop.props" />
-  <PropertyGroup>
-    <_RunicNativeServerRuntime>linux-x64</_RunicNativeServerRuntime>
-    <IsAotCompatible>true</IsAotCompatible>
-    <IsTrimmable>true</IsTrimmable>
-  </PropertyGroup>
-  <Import Project="../../Runic.Desktop.NativeServer/build/Runic.Desktop.NativeServer.Static.props" />
-</Project>

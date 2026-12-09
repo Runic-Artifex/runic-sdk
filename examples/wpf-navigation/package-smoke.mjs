@@ -1,7 +1,7 @@
 // Builds and tests the WPF navigation example against the packed packages, as a WPF team would consume
 // them (W240-007). It copies NotesNavigation/ and Tests/ to a temporary directory, restores
-// Runic.Navigation.Wpf from the packed feed with package source mapping, asserts that the restored graph
-// holds Runic.Navigation and Runic.Navigation.Wpf as its only Runic packages, builds, and on Windows runs
+// RunicArtifex.Navigation.Wpf from the packed feed with package source mapping, asserts that the restored graph
+// holds RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf as its only Runic packages, builds, and on Windows runs
 // the headless scenario tests. Other platforms stop after the build, because WPF runs only on Windows.
 // Usage: bun examples/wpf-navigation/package-smoke.mjs [nuget-feed] [--keep]
 import assert from "node:assert/strict";
@@ -27,7 +27,7 @@ function onPath(command) {
 }
 const dotnet = onPath(process.platform === "win32" ? "dotnet.exe" : "dotnet");
 assert.ok(dotnet, "dotnet is not on PATH.");
-for (const id of ["Runic.Navigation", "Runic.Navigation.Wpf"])
+for (const id of ["RunicArtifex.Navigation", "RunicArtifex.Navigation.Wpf"])
   assert.ok(existsSync(join(feed, `${id}.${version}.nupkg`)), `Pack ${id} ${version} into ${feed} first.`);
 
 // The example's other packages keep the repository's pinned versions.
@@ -40,12 +40,12 @@ const pinned = id => {
 const versions = {
   "CommunityToolkit.Mvvm": pinned("CommunityToolkit.Mvvm"),
   "Microsoft.Extensions.DependencyInjection": pinned("Microsoft.Extensions.DependencyInjection"),
-  "Runic.Navigation.Wpf": version,
+  "RunicArtifex.Navigation.Wpf": version,
   TUnit: pinned("TUnit"),
 };
 
-const directory = mkdtempSync(join(tmpdir(), "runic-wpf-navigation-example-"));
-const properties = [`-p:RunicPackageVersion=${version}`];
+const directory = mkdtempSync(join(tmpdir(), "rax-wpf-navigation-example-"));
+const properties = [`-p:RaxPackageVersion=${version}`];
 const env = {
   ...process.env,
   NUGET_PACKAGES: join(directory, "nuget-cache"),
@@ -78,18 +78,18 @@ ${Object.entries(versions).map(([id, v]) => `    <PackageVersion Include="${id}"
 `);
   writeFileSync(join(directory, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
 <configuration><packageSources><clear/><add key="candidate" value="${feed}"/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources>
-<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="Runic.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
+<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="RunicArtifex.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
 </configuration>`);
   const tests = join("Tests", "NotesNavigation.Tests.csproj");
   run(["restore", tests, ...properties]);
 
-  // Only Runic.Navigation and Runic.Navigation.Wpf are Runic libraries, for the app and its tests.
+  // Only RunicArtifex.Navigation and RunicArtifex.Navigation.Wpf are Runic libraries, for the app and its tests.
   for (const project of ["NotesNavigation", "Tests"]) {
     const assets = JSON.parse(readFileSync(join(directory, project, "obj/project.assets.json"), "utf8"));
-    const runic = Object.keys(assets.libraries)
+    const rax = Object.keys(assets.libraries)
       .filter(library => /^runic\./i.test(library) && assets.libraries[library].type === "package").sort();
-    assert.deepEqual(runic, [`Runic.Navigation/${version}`, `Runic.Navigation.Wpf/${version}`].sort(),
-      `${project} restored unexpected Runic packages: ${runic.join(", ")}`);
+    assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`, `RunicArtifex.Navigation.Wpf/${version}`].sort(),
+      `${project} restored unexpected Runic packages: ${rax.join(", ")}`);
   }
 
   run(["build", "--no-restore", tests, "-c", "Release", ...properties]);

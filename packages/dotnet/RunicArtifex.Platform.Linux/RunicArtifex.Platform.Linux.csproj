@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Platform.Linux</PackageId>
+    <Description>The GTK 3 window services (portal parent, GTK dialogs and clipboard) that RunicArtifex.Application.Views.Desktop selects on Linux.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Platform.Linux.Portal/RunicArtifex.Platform.Linux.Portal.csproj" />
+    <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

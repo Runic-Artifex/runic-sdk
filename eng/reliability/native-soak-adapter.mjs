@@ -16,9 +16,9 @@ export async function start(config) {
   const interval=setInterval(()=>{try{collect();}catch(error){collectionError=error;}},process.platform==='win32'?1000:100);
   return {
     async cycle(){
-      await read('RUNIC_SOAK_READY'); peak=0;
+      await read('RAX_SOAK_READY'); peak=0;
       child.stdin.write('cycle\n');
-      const result=JSON.parse(await read('RUNIC_SOAK_CYCLE '));
+      const result=JSON.parse(await read('RAX_SOAK_CYCLE '));
       // The retained host may retain a stable native helper pool. Growth is a failure.
       const current=collect(); if(collectionError)throw collectionError;
       baselineCount??=current.length;

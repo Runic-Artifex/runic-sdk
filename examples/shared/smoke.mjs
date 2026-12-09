@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { reportIfSlow, scaled, startWait, timeoutScale } from "../../tests/support/timeouts.mjs";
 
 /**
- * Every smoke timeout is a condition wait scaled by RUNIC_TEST_TIMEOUT_SCALE (tests/support/timeouts.mjs; CI sets
+ * Every smoke timeout is a condition wait scaled by RAX_TEST_TIMEOUT_SCALE (tests/support/timeouts.mjs; CI sets
  * it per runner). A wait that passes only after its unscaled time is reported as a warning.
  */
 export { reportIfSlow, scaled, startWait, timeoutScale };
@@ -19,7 +19,7 @@ export const pause = milliseconds => new Promise(resolve => setTimeout(resolve, 
 // What only the development build of @runic-artifex/views contains (views README, "Development build", #975): the
 // Bridge-call channel with its async stack tagging and the Runic Translations text channel, which are globals on the
 // page, and the development tools' Views protocol features (#958).
-const viewsDevelopmentGlobalKeys = ["runic.views.calls", "runic.translations.text"];
+const viewsDevelopmentGlobalKeys = ["rax.views.calls", "rax.translations.text"];
 const viewsDevelopmentMarkers = [...viewsDevelopmentGlobalKeys, "trace-context/1", "handler-timing/1"];
 
 /**
@@ -174,7 +174,7 @@ export function killTree(child) {
  * time since the connection; the Network domain is enabled before `url`
  * opens, so the first WebSocket is seen.
  */
-export async function launchChromium(url, { profilePrefix = "runic-smoke-", timeout = 12_000, relaunches = 1, webSocketEvents = false } = {}) {
+export async function launchChromium(url, { profilePrefix = "rax-smoke-", timeout = 12_000, relaunches = 1, webSocketEvents = false } = {}) {
   const failures = [];
   for (let launch = 1; ; launch++) {
     const started = performance.now();
@@ -365,12 +365,12 @@ function droppedQuery(requested, opened) {
 /**
  * Views protocol 4 probes that a smoke runs in a page beside the page's own runtime
  * (specs/application/README.md, "Host bridge" and "Shared globals"). `request` sends one request on the page's
- * `__runicBridge` connection and resolves with the parsed reply. The page's runtime sends the connection's
+ * `__raxBridge` connection and resolves with the parsed reply. The page's runtime sends the connection's
  * `hello`, so probe only after a View rendered; until then a request answers `no-hello`.
  */
 export function viewsProbe(evaluate) {
   const request = (message, options) => evaluate(
-    `(async () => JSON.parse(await window.__runicBridge.request(${JSON.stringify(JSON.stringify(message))})))()`, options);
+    `(async () => JSON.parse(await window.__raxBridge.request(${JSON.stringify(JSON.stringify(message))})))()`, options);
   return {
     request,
     /** The route's full state: `{ ok: true, revision, state }`, or `{ ok: false, error }` for a released route. */
@@ -379,12 +379,12 @@ export function viewsProbe(evaluate) {
     command: (route, member) => request({ kind: "command", route, member }),
     /** Whether the page's runtime has `route` open: a View of the page shows it. */
     isOpen: route => evaluate(
-      `globalThis[Symbol.for("runic.views.generated-client-runtime")]?.routes.has(${JSON.stringify(route)}) === true`),
+      `globalThis[Symbol.for("rax.views.generated-client-runtime")]?.routes.has(${JSON.stringify(route)}) === true`),
   };
 }
 
 /**
- * Calls the published `upload` of `@runic-artifex/views` in the page (blobs/1, runic-sdk#1193) and resolves with
+ * Calls the published `upload` of `@runic-artifex/views` in the page (blobs/1, sdk#1193) and resolves with
  * `{ uploaded }` or the BridgeError's `{ kind, message }`. The built package (dist/, as published, which the examples'
  * frontends also need) is bundled with esbuild and evaluated
  * beside the page's own bundle: every copy of the package shares the page instance (specs/application/README.md,
@@ -397,7 +397,7 @@ export async function pageUpload(evaluate) {
   const bundle = await build({
     stdin: {
       contents: `import { upload } from "./dist/index.js";
-        globalThis.__runicSmokeUpload = async () => {
+        globalThis.__raxSmokeUpload = async () => {
           try { return { uploaded: await upload(new Blob(["probe"], { type: "text/plain" }), { name: "probe.txt" }) }; }
           catch (error) { return { kind: error?.kind ?? null, name: error?.name ?? null, message: String(error?.message ?? error) }; }
         };`,
@@ -406,11 +406,11 @@ export async function pageUpload(evaluate) {
     bundle: true, format: "iife", platform: "browser", target: "es2022", write: false, logLevel: "silent",
   });
   await evaluate(bundle.outputFiles[0].text);
-  return evaluate("globalThis.__runicSmokeUpload()");
+  return evaluate("globalThis.__raxSmokeUpload()");
 }
 
 /**
- * The checks of an application without Bridge blobs in a trimmed or NativeAOT publish (runic-sdk#1193): the publish
+ * The checks of an application without Bridge blobs in a trimmed or NativeAOT publish (sdk#1193): the publish
  * turned blobs/1 off, so `upload` rejects with `unavailable` and says why, and the page logged no error.
  */
 export async function assertBlobsOff(browser) {

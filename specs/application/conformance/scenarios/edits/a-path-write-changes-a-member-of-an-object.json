@@ -1,8 +1,8 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.a-path-write-changes-a-member-of-an-object.v1",
   "contract": {
-    "id": "runic.views",
+    "id": "rax.views",
     "version": 4
   },
   "set": "edits",

@@ -1,5 +1,5 @@
 import { onBridgeConnection, type BridgeConnectionOptions, type BridgeConnectionState } from "@runic-artifex/views";
-import { getRunicInstance } from "./instance.js";
+import { getRaxInstance } from "./instance.js";
 
 export interface BridgeConnectionHandle {
   /** The connection to the .NET host, as `onBridgeConnection` reports it. A reactive property. */
@@ -19,7 +19,7 @@ export interface BridgeConnectionHandle {
  */
 export function useBridgeConnection(options: BridgeConnectionOptions = {}): BridgeConnectionHandle {
   // The subscription reports the current state at once; reading it validates `lostAfter` too.
-  const instance = getRunicInstance();
+  const instance = getRaxInstance();
   let initial: BridgeConnectionState = "connecting";
   instance.run(() => onBridgeConnection(next => { initial = next; }, options))();
   let state = $state<BridgeConnectionState>(initial);

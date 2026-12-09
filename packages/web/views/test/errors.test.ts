@@ -11,7 +11,7 @@ import { BridgeError, BridgeOperationUncertainError, onBridgeDiagnostic, waitFor
 import { createMockBridge, installMockBridge, type MockBridge } from "../dist/mock.js";
 
 type CounterState = { readonly count: number; readonly label: string };
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const contract = "Tests.CounterViewModel:fingerprint";
 const members = { count: (value: unknown) => bridgeWire.integer(value, 0, 1000), label: bridgeWire.string };
@@ -42,10 +42,10 @@ const failureOf = (promise: Promise<unknown>) => promise.then(() => undefined, (
 test("waitForBridge tells a missing Bridge from one that does not connect", async () => {
   const { diagnostics, restore } = observe();
   try {
-    delete host["__runicBridge"];
+    delete host["__raxBridge"];
     await assert.rejects(waitForBridge({ timeout: 0 }), (error: unknown) =>
       error instanceof BridgeError && error.kind === "unavailable"
-      && /window\.__runicBridge/.test(error.message) && /dotnet runic dev/.test(error.message) && /installMockBridge/.test(error.message));
+      && /window\.__raxBridge/.test(error.message) && /dotnet rax dev/.test(error.message) && /installMockBridge/.test(error.message));
     assert.equal(diagnostics.at(-1)?.code, "unavailable");
     const reportedBefore = diagnostics.length;
     await assert.rejects(waitForBridge({ timeout: 0 }), (error: unknown) => error instanceof BridgeError && error.kind === "unavailable");
@@ -212,7 +212,7 @@ test("a failed open after a reconnect is reported instead of dropped", async () 
 });
 
 test("an error is reported once across copies of the package", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "runic-views-once-"));
+  const directory = await mkdtemp(join(tmpdir(), "rax-views-once-"));
   const { diagnostics, restore } = observe();
   try {
     const dist = fileURLToPath(new URL("../dist/", import.meta.url));

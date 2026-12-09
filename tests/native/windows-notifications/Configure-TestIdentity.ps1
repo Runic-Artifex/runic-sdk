@@ -1,17 +1,17 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)][ValidateSet('Install', 'Remove')][string]$Action,
-    [Parameter(Mandatory)][ValidatePattern('^Runic\.Tests\.Notifications\.[A-Za-z0-9.]+$')][string]$AppId,
+    [Parameter(Mandatory)][ValidatePattern('^RunicArtifex\.Tests\.Notifications\.[A-Za-z0-9.]+$')][string]$AppId,
     [string]$Executable,
     [string]$ProtocolReceipt
 )
 $ErrorActionPreference = 'Stop'
 $shortcutPath = Join-Path ([Environment]::GetFolderPath('StartMenu')) "Programs\$AppId.lnk"
 $identityKey = "HKCU:\Software\Classes\AppUserModelId\$AppId"
-$protocolKey = 'HKCU:\Software\Classes\runic-p1-test'
+$protocolKey = 'HKCU:\Software\Classes\rax-p1-test'
 if ($Action -eq 'Remove') {
     if (Test-Path $protocolKey) {
-        if ((Get-ItemProperty $protocolKey).RunicTestAppId -eq $AppId) { Remove-Item $protocolKey -Recurse }
+        if ((Get-ItemProperty $protocolKey).RaxTestAppId -eq $AppId) { Remove-Item $protocolKey -Recurse }
     }
     foreach ($path in @($shortcutPath, $identityKey)) { if (Test-Path $path) { Remove-Item $path -Recurse } }
     return
@@ -29,7 +29,7 @@ if ($ProtocolReceipt) {
 Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
-public static class RunicNotificationTestShortcut {
+public static class RaxNotificationTestShortcut {
     [StructLayout(LayoutKind.Sequential)] public struct Key { public Guid Format; public uint Id; }
     [StructLayout(LayoutKind.Explicit, Size=24)] public struct Value { [FieldOffset(0)] public ushort Type; [FieldOffset(8)] public IntPtr Text; }
     [ComImport, Guid("886D8EEB-8CF2-4446-8D02-CDBA1DBDCF99"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)] interface Store {
@@ -53,14 +53,14 @@ try {
     $shortcut.TargetPath = $executablePath
     $shortcut.WorkingDirectory = Split-Path $executablePath
     $shortcut.Save()
-    [RunicNotificationTestShortcut]::Set($shortcutPath, $AppId)
+    [RaxNotificationTestShortcut]::Set($shortcutPath, $AppId)
     New-Item $identityKey -Force | Out-Null
     New-ItemProperty $identityKey -Name DisplayName -Value 'Runic notification test' -PropertyType ExpandString | Out-Null
     if ($ProtocolReceipt) {
         New-Item "$protocolKey\shell\open\command" -Force | Out-Null
         Set-Item $protocolKey -Value 'URL:Runic notification test'
         New-ItemProperty $protocolKey -Name 'URL Protocol' -Value '' | Out-Null
-        New-ItemProperty $protocolKey -Name RunicTestAppId -Value $AppId | Out-Null
+        New-ItemProperty $protocolKey -Name RaxTestAppId -Value $AppId | Out-Null
         Set-Item "$protocolKey\shell\open\command" -Value ('"{0}" --notification-activation "%1" "{1}"' -f $executablePath, $ProtocolReceipt)
     }
     Write-Output "Installed fresh notification test identity: $AppId"

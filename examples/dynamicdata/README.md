@@ -19,7 +19,7 @@ dotnet run --project examples/dynamicdata -c Release \
 
 On NixOS use `direnv exec <sdk-root> <command>` when the SDK shell is not loaded.
 The build fails when the checkout is not at the pinned revision; pass
-`-p:RunicCheckDynamicDataForkRevision=false` to try another revision.
+`-p:RaxCheckDynamicDataForkRevision=false` to try another revision.
 The source dependency is explicit; it is not an SDK shipping dependency. To
 copy the example outside this repository, replace the SDK source imports and
 project references with the corresponding Runic packages, and the fork source
@@ -29,7 +29,7 @@ flavor). The Primitives flavor keeps upstream's namespaces (`DynamicData`,
 `DynamicData.Binding`, …); the System.Reactive flavor's are `DynamicData.Reactive`
 and its children (`DynamicData.Reactive.Binding`, …), so a file imports the ones of
 its flavor. Use the System.Reactive flavor with `ReactiveUI.Reactive` and
-`Runic.Application.Views.ReactiveUI.Reactive`;
+`RunicArtifex.Application.Views.ReactiveUI.Reactive`;
 [`tests/fixtures/application/dynamicdata-reactive`](../../tests/fixtures/application/dynamicdata-reactive)
 is the same viewport on that flavor.
 
@@ -82,7 +82,7 @@ The fork reviews upstream DynamicData monthly
 and publishes tested commits as `v{version}` releases, pushed to nuget.org as
 `RunicArtifex.DynamicData` and `RunicArtifex.DynamicData.Reactive`. Runic pins the
 stable [`10.0.0`](https://github.com/Runic-Artifex/DynamicData/releases/tag/v10.0.0);
-the fork's `main` publishes `10.1.0-runic.N` prereleases after it.
+the fork's `main` publishes `10.1.0-rax.N` prereleases after it.
 Its [fork differences](https://github.com/Runic-Artifex/DynamicData/blob/main/docs/fork-differences.md)
 list the behaviour changes to review. To adopt a new revision:
 

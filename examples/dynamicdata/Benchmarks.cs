@@ -4,9 +4,9 @@ using System.Diagnostics;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
-using Runic.Application.Views.Generated;
-using Runic.Application.Views.Generated.Bridges;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Generated;
+using RunicArtifex.Application.Views.Generated.Bridges;
 
 namespace DynamicDataExample;
 

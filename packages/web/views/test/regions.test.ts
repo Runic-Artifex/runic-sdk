@@ -2,11 +2,11 @@
 // reconnect's hello is on its way waits for that hello instead of reading the features of a connection that has none.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { RunicBridgeClient } from "../dist/index.js";
+import type { RaxBridgeClient } from "../dist/index.js";
 import { connectView } from "../dist/generated.js";
 import * as bridgeWire from "../dist/wire.js";
 
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const tick = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 const features = ["text-splice/1", "presentation-epoch/1", "presented/1", "region-collections/1"];
@@ -19,7 +19,7 @@ function installBridge() {
   const held: (() => void)[] = [];
   const regions: Record<string, unknown>[] = [];
   let hello: string | undefined;
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => connected,
     onConnectionChange(report) { connection.add(report); report(connected); return () => { connection.delete(report); }; },
     onMessage() { return () => {}; },
@@ -47,7 +47,7 @@ function installBridge() {
   };
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   return {
     regions,
     get heldHellos() { return held.length; },

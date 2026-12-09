@@ -1,5 +1,5 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace Attachments;
 
-public sealed partial class ProfileWindow : RunicWindow<ProfileViewModel>;
+public sealed partial class ProfileWindow : RaxWindow<ProfileViewModel>;

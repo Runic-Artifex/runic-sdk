@@ -5,7 +5,7 @@ The parts of the conformance driver that every corpus and every repository share
 ([`results.ts`](results.ts)), the format names ([`names.ts`](names.ts)) and the command itself
 ([`driver.ts`](driver.ts)). [`index.ts`](index.ts) lists what a repository may use.
 
-runic-sdk owns this directory. runic-cli-sdk and runic-translations-sdk vendor it unchanged at a pinned runic-sdk
+rax-sdk owns this directory. rax-cli-sdk and rax-translations-sdk vendor it unchanged at a pinned rax-sdk
 commit, with a stamp of each file's hash and a freshness check (R7 G11, T1-15). So the core keeps to these rules, which
 `eng/conformance.test.mjs` checks:
 

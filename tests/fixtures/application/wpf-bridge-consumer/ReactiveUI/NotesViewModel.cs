@@ -1,6 +1,6 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace WpfReactive;
 
@@ -21,4 +21,4 @@ public sealed class NotesViewModel : ReactiveObject
     public ReactiveCommand<RxVoid, RxVoid> SaveCommand { get; }
 }
 
-public sealed partial class NotesWebView : RunicView<NotesViewModel>;
+public sealed partial class NotesWebView : RaxView<NotesViewModel>;

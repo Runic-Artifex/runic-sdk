@@ -3,7 +3,7 @@
 //   bun check-template-page.mjs --host desktop|cswebui [--policy-from <Program.cs>] [--meta-policy] -- <command>...
 //   bun check-template-page.mjs --self-check
 //
-// The command starts the application with RUNIC_APPLICATION_SERVE_ONLY=1 and without DOTNET_ENVIRONMENT, as a
+// The command starts the application with RAX_APPLICATION_SERVE_ONLY=1 and without DOTNET_ENVIRONMENT, as a
 // production build runs, so the host serves the page with the policy the generated Program.cs sets. With
 // --policy-from one of the served document's Content-Security-Policy headers must be exactly that policy; without it
 // the document must have none (CS-WebUI sends no headers). --meta-policy requires a <meta> policy, which SvelteKit's
@@ -62,7 +62,7 @@ export async function selfCheck() {
 }
 
 function startApplication(command, noDisplay) {
-  const env = { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" };
+  const env = { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" };
   delete env.DOTNET_ENVIRONMENT;
   delete env.ASPNETCORE_ENVIRONMENT;
   if (noDisplay) { delete env.DISPLAY; delete env.WAYLAND_DISPLAY; }
@@ -81,12 +81,12 @@ function startApplication(command, noDisplay) {
 
 async function applicationUrl(application) {
   for (let waited = 0; waited < timeout; waited += 100) {
-    const url = application.output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    const url = application.output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
     if (url) return url;
     if (application.exited) break;
     await new Promise(resolve => setTimeout(resolve, 100));
   }
-  throw new Error("The application did not report RUNIC_APPLICATION_URL.");
+  throw new Error("The application did not report RAX_APPLICATION_URL.");
 }
 
 async function stopApplication(application) {
@@ -163,10 +163,10 @@ async function exercisePage(page, csp, url, expectedHeader, metaPolicy, failed) 
   // Its connection uses neither development feature of the Views protocol (#958): the .NET host lists trace-context/1
   // always, so the production client's hello must not.
   const development = await page.evaluate(() => {
-    const features = globalThis[Symbol.for("runic.views.generated-client-runtime")]?.features;
+    const features = globalThis[Symbol.for("rax.views.generated-client-runtime")]?.features;
     return {
-      calls: Symbol.for("runic.views.calls") in globalThis,
-      text: Symbol.for("runic.translations.text") in globalThis,
+      calls: Symbol.for("rax.views.calls") in globalThis,
+      text: Symbol.for("rax.translations.text") in globalThis,
       features: ["trace-context/1", "handler-timing/1"].filter(feature => features?.has?.(feature) === true),
     };
   });

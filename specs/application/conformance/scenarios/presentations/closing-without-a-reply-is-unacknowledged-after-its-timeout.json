@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "presentations.closing-without-a-reply-is-unacknowledged-after-its-timeout.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "presentations",
   "roles": ["producer"],
   "description": "A close whose page never replies to closing completes unacknowledged when its timeout passes.",

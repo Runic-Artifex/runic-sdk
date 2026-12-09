@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace SidePanelSample;
 
@@ -23,10 +23,10 @@ public sealed partial class MainViewModel : ObservableObject
     public const string PanelPath = "#/debug";
 
     private const int MaximumLogLength = 50;
-    private readonly IRunicWindowPresentation _window;
-    private IRunicSidePanel? _panel;
+    private readonly IRaxWindowPresentation _window;
+    private IRaxSidePanel? _panel;
 
-    public MainViewModel(IRunicWindowPresentation window) => _window = window;
+    public MainViewModel(IRaxWindowPresentation window) => _window = window;
 
     /// <summary>How many of the item the order has.</summary>
     [ObservableProperty]
@@ -76,22 +76,22 @@ public sealed partial class MainViewModel : ObservableObject
             await CloseDebugAsync(cancellationToken);
             return;
         }
-        var edge = IsDebugPanelOnLeft ? RunicSidePanelEdge.Left : RunicSidePanelEdge.Right;
-        var result = await _window.OpenSidePanelAsync(new RunicSidePanelOptions { Edge = edge, Width = PanelWidth, Path = PanelPath },
+        var edge = IsDebugPanelOnLeft ? RaxSidePanelEdge.Left : RaxSidePanelEdge.Right;
+        var result = await _window.OpenSidePanelAsync(new RaxSidePanelOptions { Edge = edge, Width = PanelWidth, Path = PanelPath },
             cancellationToken);
         switch (result)
         {
-            case RunicSidePanelResult.Opened opened:
+            case RaxSidePanelResult.Opened opened:
                 Adopt(opened.Panel);
                 break;
-            case RunicSidePanelResult.Refused { Reason: RunicSidePanelRefusal.AlreadyOpen } when _window.SidePanel is { } open:
+            case RaxSidePanelResult.Refused { Reason: RaxSidePanelRefusal.AlreadyOpen } when _window.SidePanel is { } open:
                 // Opened elsewhere, for example by another ViewModel of this Window.
                 Adopt(open);
                 break;
-            case RunicSidePanelResult.Refused { Reason: RunicSidePanelRefusal.Closed }:
+            case RaxSidePanelResult.Refused { Reason: RaxSidePanelRefusal.Closed }:
                 // The Window is closing.
                 break;
-            case RunicSidePanelResult.Refused { Reason: var reason }:
+            case RaxSidePanelResult.Refused { Reason: var reason }:
                 // Unsupported, Maximized, FullScreen, Snapped, Minimized, NoRoom, PositionUnavailable (the left edge on
                 // Wayland), LoadFailed, or a reason added later: the page shows the panel over its own content instead.
                 Refusal = reason.ToString();
@@ -113,7 +113,7 @@ public sealed partial class MainViewModel : ObservableObject
         }
         // Refused while the Window is maximized, full-screen or snapped, without room on the other side, or for the left
         // edge on Wayland; the panel then stays where it is.
-        if (await panel.MoveToEdgeAsync(left ? RunicSidePanelEdge.Left : RunicSidePanelEdge.Right, cancellationToken) is { } refusal)
+        if (await panel.MoveToEdgeAsync(left ? RaxSidePanelEdge.Left : RaxSidePanelEdge.Right, cancellationToken) is { } refusal)
         {
             Refusal = refusal.ToString();
             Record($"Debug panel stays on the {(IsDebugPanelOnLeft ? "left" : "right")}: the Window refused to move it ({refusal})");
@@ -138,11 +138,11 @@ public sealed partial class MainViewModel : ObservableObject
         if (_panel is { } panel) await panel.CloseAsync(cancellationToken);
     }
 
-    private void Adopt(IRunicSidePanel panel)
+    private void Adopt(IRaxSidePanel panel)
     {
         _panel = panel;
         panel.Closed += PanelClosed;
-        IsDebugPanelOnLeft = panel.Edge == RunicSidePanelEdge.Left;
+        IsDebugPanelOnLeft = panel.Edge == RaxSidePanelEdge.Left;
         IsDebugPanelOpen = true;
         Refusal = "";
         Record($"Debug panel opened on the {(IsDebugPanelOnLeft ? "left" : "right")}, {panel.Width} wide");
@@ -150,9 +150,9 @@ public sealed partial class MainViewModel : ObservableObject
 
     // In a turn of the Window's model context, whoever closed the panel: this ViewModel, the panel's page (window.close()),
     // a crash or the Window's close.
-    private void PanelClosed(object? sender, RunicSidePanelClosedEventArgs e)
+    private void PanelClosed(object? sender, RaxSidePanelClosedEventArgs e)
     {
-        if (sender is IRunicSidePanel panel) panel.Closed -= PanelClosed;
+        if (sender is IRaxSidePanel panel) panel.Closed -= PanelClosed;
         if (!ReferenceEquals(sender, _panel)) return;
         _panel = null;
         IsDebugPanelOpen = false;
@@ -168,7 +168,7 @@ public sealed partial class MainViewModel : ObservableObject
 
 public static class SidePanelSampleServiceCollectionExtensions
 {
-    /// <summary>The example's ViewModel and the Window's presentation (<see cref="IRunicWindowPresentation"/>) it takes.</summary>
+    /// <summary>The example's ViewModel and the Window's presentation (<see cref="IRaxWindowPresentation"/>) it takes.</summary>
     public static IServiceCollection AddSidePanelSample(this IServiceCollection services) =>
-        services.AddScoped<MainViewModel>().AddRunicWindowService();
+        services.AddScoped<MainViewModel>().AddRaxWindowService();
 }

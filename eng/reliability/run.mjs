@@ -64,7 +64,7 @@ async function main() {
   assert.deepEqual(artifacts,provenance.artifacts,'Artifact bytes differ from build provenance');
   const environment={machine:hash(hostname()),platform:process.platform,architecture:process.arch,os:release(),cpu:cpus()[0]?.model,node:process.version,memoryMetric,
     display:process.env.WAYLAND_DISPLAY?'wayland':process.env.DISPLAY?'x11':'none',configuration:config.environment??{}};
-  const receipt={schema:'runic.reliability/1',sourceRevision:provenance.sourceRevision,artifacts,provenanceSha256:hash(readFileSync(config.provenance)),environment,profile:config.profile,workload:'customer-serve-http-10-requests-v2',startedAt:new Date().toISOString(),samples:[]};
+  const receipt={schema:'rax.reliability/1',sourceRevision:provenance.sourceRevision,artifacts,provenanceSha256:hash(readFileSync(config.provenance)),environment,profile:config.profile,workload:'customer-serve-http-10-requests-v2',startedAt:new Date().toISOString(),samples:[]};
   const persist=()=>writeFileSync(output,JSON.stringify(receipt,null,2)+'\n');
   try{
     if(mode==='measure'){
@@ -74,7 +74,7 @@ async function main() {
     }else{
       assert.ok(config.adapter,'Soak needs an instrumented application adapter');
       const adapterPath=resolve(config.adapter), adapter=await import(pathToFileURL(adapterPath));
-      receipt.adapterSha256=hash(readFileSync(adapterPath));receipt.schema='runic.reliability-soak/1';receipt.workload='window-reconnect-cancellation-v1';
+      receipt.adapterSha256=hash(readFileSync(adapterPath));receipt.schema='rax.reliability-soak/1';receipt.workload='window-reconnect-cancellation-v1';
       const start=performance.now();const duration=config.durationMs??minimumSoakDurationMs;
       assert.ok(Number.isFinite(duration)&&duration>=minimumSoakDurationMs,'Soak duration must be at least thirty minutes');
       receipt.requestedDurationMs=duration;

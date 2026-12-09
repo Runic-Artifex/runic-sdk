@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RaxDesktopPackageVersion Condition="'$(RaxDesktopPackageVersion)' == ''">$(RaxSdkVersion)</RaxDesktopPackageVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- This project deliberately names no WebView2 package. It verifies that
+         the RunicArtifex.Desktop package carries the native loader (JIT DLL or AOT
+         static library) without exposing the WebView2 API. -->
+    <PackageReference Include="RunicArtifex.Desktop" Version="$(RaxDesktopPackageVersion)" />
+    <!-- The presentation server (since 0.15). -->
+    <PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="$(RaxDesktopPackageVersion)" />
+  </ItemGroup>
+</Project>

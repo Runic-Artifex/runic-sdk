@@ -4,7 +4,7 @@
 2026-11-16T18:16:41.1935498Z   
 2026-11-16T18:16:41.1936070Z     × installing dependencies
 2026-11-16T18:16:41.1936636Z     ╰─▶ Failed to verify the integrity of http://127.0.0.1:40111/@runic-artifex/
-2026-11-16T18:16:41.1937251Z         vite-plugin-runic-translations/-/vite-plugin-runic-translations-
+2026-11-16T18:16:41.1937251Z         vite-plugin-rax-translations/-/vite-plugin-rax-translations-
 2026-11-16T18:16:41.1937725Z         0.13.0.tgz: Integrity check failed.
 2026-11-16T18:16:41.1938161Z         	Wanted: sha512-LJIxzQwwq7lSUZY8TfKibLaG9+8Qy13A4OQYnoV/
 2026-11-16T18:16:41.1938606Z         Rykqx2IzYIdt7pyx9rlmYWJyqsXc/7wh2AT4Ery5Wwim6Q==
@@ -17,11 +17,11 @@
 2026-11-16T18:16:41.1942422Z           Otherwise treat this as a potential supply-chain issue and verify the
 2026-11-16T18:16:41.1942853Z           new content first.
 2026-11-16T18:16:41.1943645Z   
-2026-11-16T18:16:41.6904954Z /tmp/runic-views-templates.JiqGMuuoLu/react-pnpm-desktop-toolkit-translations/AcceptanceReactPnpmDesktopToolkitTranslations.csproj : error RUNICBRIDGE016: The frontend install 'pnpm install --frozen-lockfile --ignore-scripts' in /tmp/runic-views-templates.JiqGMuuoLu/reac
+2026-11-16T18:16:41.6904954Z /tmp/rax-views-templates.JiqGMuuoLu/react-pnpm-desktop-toolkit-translations/AcceptanceReactPnpmDesktopToolkitTranslations.csproj : error RAXBRIDGE016: The frontend install 'pnpm install --frozen-lockfile --ignore-scripts' in /tmp/rax-views-templates.JiqGMuuoLu/reac
 2026-11-16T18:16:41.7054362Z 
 2026-11-16T18:16:41.7062741Z Build FAILED.
 2026-11-16T18:16:41.7062904Z 
-2026-11-16T18:16:41.7065615Z /tmp/runic-views-templates.JiqGMuuoLu/react-pnpm-desktop-toolkit-translations/AcceptanceReactPnpmDesktopToolkitTranslations.csproj : error RUNICBRIDGE016: The frontend install 'pnpm install --frozen-lockfile --ignore-scripts' in /tmp/runic-views-templates.JiqGMuuoLu/reac
+2026-11-16T18:16:41.7065615Z /tmp/rax-views-templates.JiqGMuuoLu/react-pnpm-desktop-toolkit-translations/AcceptanceReactPnpmDesktopToolkitTranslations.csproj : error RAXBRIDGE016: The frontend install 'pnpm install --frozen-lockfile --ignore-scripts' in /tmp/rax-views-templates.JiqGMuuoLu/reac
 2026-11-16T18:16:41.7066912Z     0 Warning(s)
 2026-11-16T18:16:41.7067107Z     1 Error(s)
 2026-11-16T18:16:41.7067218Z 
@@ -35,12 +35,12 @@
 2026-11-16T18:16:42.2230617Z 35 |     throw new Error(`${command} exited with ${result.status ?? result.signal}`);
 2026-11-16T18:16:42.2230961Z                    ^
 2026-11-16T18:16:42.2231422Z error: bash exited with 1
-2026-11-16T18:16:42.2231783Z       at run (/home/runner/work/runic-sdk/runic-sdk/eng/run.mjs:35:15)
-2026-11-16T18:16:42.2232205Z       at /home/runner/work/runic-sdk/runic-sdk/eng/verify-templates.mjs:13:1
+2026-11-16T18:16:42.2231783Z       at run (/home/runner/work/sdk/sdk/eng/run.mjs:35:15)
+2026-11-16T18:16:42.2232205Z       at /home/runner/work/sdk/sdk/eng/verify-templates.mjs:13:1
 2026-11-16T18:16:42.2232440Z 
 2026-11-16T18:16:42.2238408Z ##[error]
-      at run (/home/runner/work/runic-sdk/runic-sdk/eng/run.mjs:35:15)
-      at /home/runner/work/runic-sdk/runic-sdk/eng/verify-templates.mjs:13:1
+      at run (/home/runner/work/sdk/sdk/eng/run.mjs:35:15)
+      at /home/runner/work/sdk/sdk/eng/verify-templates.mjs:13:1
 2026-11-16T18:16:42.2239342Z 
 2026-11-16T18:16:42.2239466Z Bun v1.4.4 (Linux x64)
 2026-11-16T18:16:42.2249196Z error: script "verify:templates" exited with code 1

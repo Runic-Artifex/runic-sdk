@@ -10,7 +10,7 @@ import * as bridgeWire from "../dist/wire.js";
 import { createMockBridge, installMockBridge, type MockBridge, type MockCall } from "../dist/mock.js";
 
 type CounterState = { readonly count: number; readonly label: string };
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const contract = "Tests.CounterViewModel:fingerprint";
 const members = { count: (value: unknown) => bridgeWire.integer(value, 0, 1000), label: bridgeWire.string };
@@ -268,7 +268,7 @@ test("a runtime of another protocol or Bridge at the shared key is replaced", as
 });
 
 test("copies of the package share one page runtime and one BridgeError identity", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "runic-views-copies-"));
+  const directory = await mkdtemp(join(tmpdir(), "rax-views-copies-"));
   try {
     const dist = fileURLToPath(new URL("../dist/", import.meta.url));
     await cp(dist, join(directory, "a"), { recursive: true });

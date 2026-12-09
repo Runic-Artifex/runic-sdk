@@ -1,8 +1,8 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "view-requests.client-ignores-requests-it-does-not-handle.v1",
   "contract": {
-    "id": "runic.views",
+    "id": "rax.views",
     "version": 4
   },
   "set": "view-requests",

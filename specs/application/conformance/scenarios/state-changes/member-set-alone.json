@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.member-set-alone.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "A change of one member is a frame with one set change, not a full state.",

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.client-languages-that-are-not-an-array-are-invalid.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer"],
   "description": "With client-languages/1, a hello whose languages are not an array of at most 16 strings is rejected with invalid-request.",

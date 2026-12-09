@@ -4,7 +4,7 @@ import { deflateRawSync } from 'node:zlib';
 import { coveringPush, coveringRun, github, pendingRun, PLAN_ARTIFACT, unionPlan } from './covered.mjs';
 import { planFor, affected, planRecord, reusedPlan, coveredPlan, validPlan, skippableJobs } from './plan.mjs';
 
-const repository = 'Runic-Artifex/runic-sdk', sha = 'a'.repeat(40);
+const repository = 'Runic-Artifex/sdk', sha = 'a'.repeat(40);
 const url = id => `https://github.com/${repository}/actions/runs/${id}`;
 const run = (id, extra = {}) => ({ id, event: 'merge_group', head_sha: sha, head_branch: `gh-readonly-queue/main/pr-7-${'b'.repeat(40)}`,
   path: '.github/workflows/ci.yml', repository: { full_name: repository }, head_repository: { full_name: repository }, html_url: url(id),
@@ -45,7 +45,7 @@ test('only a ci.yml merge queue run of this repository and commit whose verify p
     ['a pull request run', fake({ runs: [run(9, { event: 'pull_request' })] })],
     ['another commit', fake({ runs: [run(9, { head_sha: 'c'.repeat(40) })] })],
     ['another workflow', fake({ runs: [run(9, { path: '.github/workflows/nix.yml' })] })],
-    ['another repository', fake({ runs: [run(9, { head_repository: { full_name: 'fork/runic-sdk' } })] })],
+    ['another repository', fake({ runs: [run(9, { head_repository: { full_name: 'fork/sdk' } })] })],
     ['no plan record (a run before plan records)', fake({ plans: {} })],
     ['a record of another schema', fake({ plans: { 9: { ...planRecord(tested), schema: 2 } } })],
     ['an invalid plan', fake({ plans: { 9: planRecord({ ...tested, skip: ['everything'] }) } })],
@@ -60,7 +60,7 @@ test('an entry that reused a pull request run is covered by that run\'s plan', a
     extra: { 5: { ...pull, ...extra } }, jobs: more.jobs });
   assert.deepEqual(await coveringRun(reused()), { url: `${url(9)} (which reused ${url(5)})`, plan: tested });
   for (const [why, lookup] of [
-    ['a fork', reused({ head_repository: { full_name: 'fork/runic-sdk' } })],
+    ['a fork', reused({ head_repository: { full_name: 'fork/sdk' } })],
     ['a push run', reused({ event: 'push' })],
     ['its verify failed', reused({}, { jobs: { 5: verify('failure') } })],
     ['no record', reused({}, { plans: { 5: null } })],
@@ -86,9 +86,9 @@ const coalesced = ({ commits = [first, second], runs = { [first]: [queue(1, firs
   return { repository, sha: commits.at(-1), before, api, planOf: async item => plans[item.id] ?? null, paths };
 };
 
-const managedOnly = planFor(affected(['packages/dotnet/Runic.Application/Runic.Application.csproj']));
+const managedOnly = planFor(affected(['packages/dotnet/RunicArtifex.Application/RunicArtifex.Application.csproj']));
 const svelteOnly = planFor(affected(['packages/web/svelte/src/index.ts']));
-const pushPlan = planFor(affected(['packages/dotnet/Runic.Application/Runic.Application.csproj', 'packages/web/svelte/src/index.ts']));
+const pushPlan = planFor(affected(['packages/dotnet/RunicArtifex.Application/RunicArtifex.Application.csproj', 'packages/web/svelte/src/index.ts']));
 
 test('a coalesced push is covered by the union of the plans of every commit\'s queue run', async () => {
   const plans = { 1: planRecord(managedOnly), 2: planRecord(svelteOnly) };

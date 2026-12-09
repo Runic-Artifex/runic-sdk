@@ -6,7 +6,7 @@
 # NativeAOT). It installs as root, then runs the tests as the checkout owner on a private session bus. Locally:
 #
 #   podman run --rm --init --userns=keep-id --user root -v "$PWD:$PWD" -w "$PWD" \
-#     <FEDORA_IMAGE from ci.yml> bash eng/ci/real-portal.sh artifacts/portal-jit/Runic.Platform.Linux.Portal.Tests
+#     <FEDORA_IMAGE from ci.yml> bash eng/ci/real-portal.sh artifacts/portal-jit/RunicArtifex.Platform.Linux.Portal.Tests
 #
 # Add -v <directory>:/var/cache/libdnf5 to reuse downloaded packages (eng/ci/README.md, "Fedora packages").
 #
@@ -79,12 +79,12 @@ if [ "${1:-}" != --checks ]; then
   install_packages
   # Podman's keep-id adds a passwd entry for the uid; a docker run does not.
   user=$(awk -F: -v uid="$owner" '$3 == uid { print $1; exit }' /etc/passwd)
-  if [ -z "$user" ]; then user=runic; useradd -M -u "$owner" "$user"; fi
+  if [ -z "$user" ]; then user=rax; useradd -M -u "$owner" "$user"; fi
   echo "::endgroup::"
   exec runuser -u "$user" -- bash "$0" --checks "$@"
 fi
 shift
-export HOME XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP=GNOME RUNIC_TEST_REAL_PORTAL=gnome
+export HOME XDG_RUNTIME_DIR XDG_CURRENT_DESKTOP=GNOME RAX_TEST_REAL_PORTAL=gnome
 HOME=$(mktemp -d); XDG_RUNTIME_DIR=$(mktemp -d)
 mkdir -p "$HOME/.config/xdg-desktop-portal"
 # GNOME Keyring implements the Secret portal's backend; the GNOME backend does not.
@@ -112,7 +112,7 @@ done
 for tests in "$@"; do
   echo "::group::RealPortalSecret with $tests"
   # shellcheck disable=SC2016 # $0, $1 and $2 expand in the inner shell.
-  XDG_RUNTIME_DIR=$(mktemp -d) dbus-run-session -- sh -c 'printf runic | gnome-keyring-daemon --unlock --components=secrets >/dev/null &&
+  XDG_RUNTIME_DIR=$(mktemp -d) dbus-run-session -- sh -c 'printf rax | gnome-keyring-daemon --unlock --components=secrets >/dev/null &&
     exports() {
       for _ in $(seq 100); do
         gdbus introspect --session --dest "$1" --object-path /org/freedesktop/portal/desktop 2>/dev/null | grep -q "interface $2 " && return

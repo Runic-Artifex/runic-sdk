@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "interactions.closing-the-presentation-ends-its-request.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "interactions",
   "roles": ["producer"],
   "description": "Closing the presentation that a request belongs to ends the request: the waiting interaction ends cancelled, so confirmClear ends cancelled without clearing, and a later reply is stale.",

@@ -162,8 +162,8 @@ apply_order() {
       tags=$(tr -s ' \t' '\n' <<<"${entry#"$uri"}" | grep -v -e '^$' -e '^priority:' | paste -sd'\t' - || true)
       i=$((i + 1))
       printf '%s\tpriority:%d%s\n' "$uri" "$i" "${tags:+$tab$tags}"
-    done | sudo tee "$mirror_list.runic" >/dev/null
-    sudo mv "$mirror_list.runic" "$mirror_list"
+    done | sudo tee "$mirror_list.rax" >/dev/null
+    sudo mv "$mirror_list.rax" "$mirror_list"
   elif [ "$mode" = plain ]; then
     while IFS= read -r file; do
       sed "s#://${original//./\\.}/#://${order[0]}/#g" "$file" | sudo tee "${file#"$originals/files"}" >/dev/null

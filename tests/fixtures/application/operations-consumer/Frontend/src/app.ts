@@ -39,7 +39,7 @@ async function journeys(): Promise<string[]> {
     "JsonIgnore opt-in changed DTO/root contract boundaries.");
   pass("shared-dto");
 
-  // #472: a [RunicCommandKey] command takes the key, and .NET resolves the entry inside the call.
+  // #472: a [RaxCommandKey] command takes the key, and .NET resolves the entry inside the call.
   require(await client.canArchiveEntry(1n) && !(await client.canArchiveEntry(2n)), "can… did not follow key resolution.");
   require((await client.archiveEntry(1n)).archived === "entry-1", "The keyed command did not run with its entry.");
   const unresolved = await client.archiveEntry(2n).then(() => undefined, error => error);

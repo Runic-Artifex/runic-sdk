@@ -6,7 +6,7 @@
       "initial": { "revision": 0, "rows": [], "title": "rows" },
       "steps": [{ "batch": [{ "op": "appendRows", "start": 0, "count": 4096 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 4096, "changes": [{ "$adds": [0, 4096] }] }
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 4096, "changes": [{ "$adds": [0, 4096] }] }
       ],
       "expected": { "revision": 4096, "rows": [{ "$rows": [0, 4096] }], "title": "rows" }
     },

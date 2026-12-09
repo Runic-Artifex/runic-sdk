@@ -1,4 +1,4 @@
-// Measures the CS-WebUI page bridge (packages/dotnet/Runic.Application.Views.CsWebUi/www/runic-cswebui.js)
+// Measures the CS-WebUI page bridge (packages/dotnet/RunicArtifex.Application.Views.CsWebUi/www/rax-cswebui.js)
 // against fakes of WebUI's browser client, as tests/engineering/host-client-scripts.test.mjs drives it:
 //
 // - connection: the time from WebUI's connection (token accepted) to the hello that a connection listener sends,
@@ -18,7 +18,7 @@ import { runInNewContext } from "node:vm";
 
 const root = resolve(import.meta.dir, "../../..");
 const { values } = parseArgs({ options: { script: { type: "string" }, rounds: { type: "string", default: "20" } } });
-const source = readFileSync(resolve(root, values.script ?? "packages/dotnet/Runic.Application.Views.CsWebUi/www/runic-cswebui.js"), "utf8");
+const source = readFileSync(resolve(root, values.script ?? "packages/dotnet/RunicArtifex.Application.Views.CsWebUi/www/rax-cswebui.js"), "utf8");
 const rounds = Number(values.rounds);
 
 const counts = { parse: 0, stringify: 0 };
@@ -78,7 +78,7 @@ const summary = samples => {
 
 async function connection(events) {
   const context = page({ events });
-  const { webui, __runicBridge: bridge } = context;
+  const { webui, __raxBridge: bridge } = context;
   bridge.onConnectionChange(connected => { if (connected) void bridge.request('{"kind":"hello"}').catch(() => {}); });
   const toHello = [];
   const toRejection = [];
@@ -109,7 +109,7 @@ const interaction = index => ({
 
 async function mailbox(layout, message, perReply, replies) {
   const context = page({ events: false });
-  const { webui, __runicBridge: bridge } = context;
+  const { webui, __raxBridge: bridge } = context;
   webui.online = true;
   let delivered = 0;
   bridge.onMessage(text => { JSON.parse(text); delivered++; });
@@ -140,13 +140,13 @@ async function mailbox(layout, message, perReply, replies) {
   };
 }
 
-console.log(`runic-cswebui.js connection (${rounds} rounds)`);
+console.log(`rax-cswebui.js connection (${rounds} rounds)`);
 for (const events of [true, false]) {
   const { toHello, toRejection } = await connection(events);
   console.log(`  ${events ? "events" : "poll  "} connect -> hello: ${summary(toHello)}`);
   console.log(`  ${events ? "events" : "poll  "} close -> call rejected: ${summary(toRejection)}`);
 }
-console.log("runic-cswebui.js mailbox (parses include the listener's; time includes it)");
+console.log("rax-cswebui.js mailbox (parses include the listener's; time includes it)");
 for (const [name, message, perReply] of [["operation", operation, 32], ["interaction", interaction, 8]]) {
   for (const layout of ["sliced", "parsed"]) {
     const result = await mailbox(layout, message, perReply, 400);

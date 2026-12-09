@@ -35,15 +35,15 @@ not create a dependency cycle.
 These source locations are evidence for the ownership assignment, not
 normative contract sources:
 
-- `packages/dotnet/Runic.Application.Views` owns explicit Window and View contracts;
-  `Runic.Application.Views.CsWebUi` owns the current host
+- `packages/dotnet/RunicArtifex.Application.Views` owns explicit Window and View contracts;
+  `RunicArtifex.Application.Views.CsWebUi` owns the current host
   composition and scoped Window lifetime.
-- `packages/dotnet/Runic.Desktop/DesktopSurface.cs` and `DesktopHost.cs` own
+- `packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs` and `DesktopHost.cs` own
   standalone Desktop presentation and native dispatch.
-- `packages/dotnet/Runic.Assets/AssetContracts.cs` and `AssetArchive.cs` own
-  asset identity and archives. `Runic.Assets.Desktop` owns its delivery adapter.
+- `packages/dotnet/RunicArtifex.Assets/AssetContracts.cs` and `AssetArchive.cs` own
+  asset identity and archives. `RunicArtifex.Assets.Desktop` owns its delivery adapter.
 - Runic Translations owns runtime locale state in its independent repository.
-- `packages/web/vite-plugin-runic` owns the Views development integration.
+- `packages/web/vite-plugin-rax` owns the Views development integration.
 - `packages/web/svelte` and `packages/web/angular` own frontend
   content outlets and View lifecycle projection.
 - The external `CsWebUi` dependency supplies the browser/native window boundary

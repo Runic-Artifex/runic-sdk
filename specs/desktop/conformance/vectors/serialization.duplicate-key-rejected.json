@@ -1,7 +1,7 @@
 {
-  "format": "runic.desktop.codec-vector/1",
+  "format": "rax.desktop.codec-vector/1",
   "id": "serialization.duplicate-key-rejected.v1",
-  "contract": { "id": "runic.desktop.presentation", "version": 1 },
+  "contract": { "id": "rax.desktop.presentation", "version": 1 },
   "area": "serialization",
   "profile": "structured-json/1",
   "operation": "decode",

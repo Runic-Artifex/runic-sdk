@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Installs the probe's rpm from dotnet runic package rpm (built on Ubuntu) in the digest-pinned Fedora container that
+# Installs the probe's rpm from dotnet rax package rpm (built on Ubuntu) in the digest-pinned Fedora container that
 # .github/workflows/ci.yml starts, and opens it with its URL scheme. dnf resolves the package's only requirement,
 # WebKitGTK (AutoReqProv is off, because the NativeAOT binary loads GTK with dlopen), from Fedora's repositories. The
 # download is time-limited and cached as in eng/ci/real-portal.sh (eng/ci/README.md, "Fedora packages"). Locally:
 #
 #   podman run --rm --init -v "$PWD:$PWD" -w "$PWD" <FEDORA_IMAGE from ci.yml> \
-#     bash eng/ci/packaging-rpm.sh artifacts/package/rpm/runic.packaging.probe-1.2.3-1.x86_64.rpm \
-#     "runic-packaging-probe://receipt?path=$(node -p 'encodeURIComponent(process.argv[1])' "$PWD/receipt.json")"
+#     bash eng/ci/packaging-rpm.sh artifacts/package/rpm/rax.packaging.probe-1.2.3-1.x86_64.rpm \
+#     "rax-packaging-probe://receipt?path=$(node -p 'encodeURIComponent(process.argv[1])' "$PWD/receipt.json")"
 #
 # Usage: packaging-rpm.sh <rpm> <URL to open>
 set -euo pipefail
@@ -44,11 +44,11 @@ echo "::endgroup::"
 rpm -q webkit2gtk4.1 gtk3
 name=$(rpm -qp --qf '%{NAME}' "$rpm")
 # The application, its link on PATH and its desktop integration.
-rpm -ql "$name" | grep -qx /usr/lib/org.runic.tests.PackagingProbe/Runic.Packaging.Probe
-test -L /usr/bin/Runic.Packaging.Probe
-entry=/usr/share/applications/org.runic.tests.PackagingProbe.desktop
-grep -qx 'MimeType=x-scheme-handler/runic-packaging-probe;application/x-packagingprobe-runicprobe;' "$entry"
-grep -qx 'Exec=/usr/bin/Runic.Packaging.Probe' /usr/share/dbus-1/services/org.runic.tests.PackagingProbe.service
-grep -q 'glob pattern="\*.runicprobe"' /usr/share/mime/packages/org.runic.tests.PackagingProbe.xml
+rpm -ql "$name" | grep -qx /usr/lib/org.rax.tests.PackagingProbe/RunicArtifex.Packaging.Probe
+test -L /usr/bin/RunicArtifex.Packaging.Probe
+entry=/usr/share/applications/org.rax.tests.PackagingProbe.desktop
+grep -qx 'MimeType=x-scheme-handler/rax-packaging-probe;application/x-packagingprobe-raxprobe;' "$entry"
+grep -qx 'Exec=/usr/bin/RunicArtifex.Packaging.Probe' /usr/share/dbus-1/services/org.rax.tests.PackagingProbe.service
+grep -q 'glob pattern="\*.raxprobe"' /usr/share/mime/packages/org.rax.tests.PackagingProbe.xml
 # Opened through its URL scheme as the desktop does: the entry's Exec with the URL for %U.
-Runic.Packaging.Probe "$url"
+RunicArtifex.Packaging.Probe "$url"

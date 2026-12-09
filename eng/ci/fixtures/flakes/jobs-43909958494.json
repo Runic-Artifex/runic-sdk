@@ -6,7 +6,7 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-16T16:46:42Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43909958494/job/133449112160",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43909958494/job/133449112160",
    "steps": [
     {
      "name": "Check what screen readers read in the embedded window",
@@ -20,7 +20,7 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-16T17:14:47Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43909958494/job/133471314255",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43909958494/job/133471314255",
    "steps": [
     {
      "name": "Require every planned verification job to pass",

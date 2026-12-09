@@ -1,5 +1,5 @@
 // Region collections (specs/application/README.md, "Region collections", feature `region-collections/1`): a .NET
-// `[RunicRegionCollection]` NavigationSelection, such as document tabs that each keep their own back stack. The state
+// `[RaxRegionCollection]` NavigationSelection, such as document tabs that each keep their own back stack. The state
 // member lists every region with a stable key and its current content, and the selected index; the page selects and
 // closes regions by key with the generated `select{Name}(key)` and `close{Name}(key)`.
 import * as wire from "./wire.js";

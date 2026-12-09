@@ -1,5 +1,5 @@
-# buildRunicApplication's dotnetTools: a build step runs a local tool from a manifest below the source's root, as
-# the Translations Vite plugin runs dotnet-runic-translations, from tests/fixtures/nix/dotnet-tools.
+# buildRunicArtifexApplication's dotnetTools: a build step runs a local tool from a manifest below the source's root, as
+# the Translations Vite plugin runs RunicArtifex.Translations.Tool, from tests/fixtures/nix/dotnet-tools.
 #
 # - default: src is a path in the flake's source, which has only the files Git tracks, without build output.
 # - filtered-source: src is lib.fileset.toSource, and the manifest is found beside the project.
@@ -9,16 +9,16 @@
 # A filtered source's store path exists only once a writable evaluation has added it, so the last two evaluate
 # only when the builder reads the manifest from elsewhere: nix flake check --no-build --all-systems, which the Nix
 # workflow runs first on an empty store, evaluates read-only.
-{ pkgs, runic }:
+{ pkgs, runic-artifex }:
 let
   inherit (pkgs) lib;
   fixture = ../../tests/fixtures/nix/dotnet-tools;
-  hashes.dotnet-runic-translations = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
+  hashes.dotnet-rax-translations = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
   application =
     args:
-    runic.buildRunicApplication pkgs (
+    runic-artifex.buildRunicArtifexApplication pkgs (
       {
-        pname = "runic-dotnet-tools-fixture";
+        pname = "runic-artifex-dotnet-tools-fixture";
         version = "0.0.0";
         src = fixture;
         projectFile = "App/App.csproj";
@@ -27,7 +27,7 @@ let
         host = null;
         executables = [ "App" ];
         postBuild = ''
-          grep -qx 'runic-translations 0.2' App/bin/Release/net10.0/linux-x64/tool-version.txt
+          grep -qx 'rax-translations 0.2' App/bin/Release/net10.0/linux-x64/tool-version.txt
         '';
       }
       // args
@@ -39,7 +39,7 @@ in
   # needs the Nix daemon and nuget.org to run, outside the sandbox: nix run .#checks.x86_64-linux.builder-dotnet-tools.fixedOutputHashes
   fixed-output-hashes = (application { }).fixedOutputHashes;
   filtered-source = application {
-    pname = "runic-dotnet-tools-filtered-source-fixture";
+    pname = "runic-artifex-dotnet-tools-filtered-source-fixture";
     src = lib.fileset.toSource {
       root = fixture;
       fileset = lib.fileset.unions [
@@ -51,9 +51,9 @@ in
     };
   };
   manifest-path = application {
-    pname = "runic-dotnet-tools-manifest-path-fixture";
+    pname = "runic-artifex-dotnet-tools-manifest-path-fixture";
     src = builtins.path {
-      name = "runic-dotnet-tools-manifest-path-source";
+      name = "runic-artifex-dotnet-tools-manifest-path-source";
       path = fixture;
       filter = path: type: !(lib.elem (baseNameOf path) [ "bin" "obj" ]);
     };

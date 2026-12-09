@@ -71,4 +71,4 @@ population, visible edits, off-screen edits, filtering/sorting, viewport
 scrolling, mutable row refreshes and presentation teardown. Measure input to
 paint latency, p95 frame time, allocations and retained memory in Release and
 NativeAOT where supported. Keep row count, keys, update frequency and DPI equal.
-This remaining comparison is tracked in [SDK issue #36](https://github.com/Runic-Artifex/runic-sdk/issues/36).
+This remaining comparison is tracked in [SDK issue #36](https://github.com/Runic-Artifex/sdk/issues/36).

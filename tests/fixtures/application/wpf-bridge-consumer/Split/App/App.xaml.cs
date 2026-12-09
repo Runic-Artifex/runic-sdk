@@ -7,5 +7,5 @@ namespace SplitApp;
 public partial class App : Application
 {
     // The model project generated this composition.
-    public static IServiceCollection AddServices(IServiceCollection services) => services.AddRunicViews();
+    public static IServiceCollection AddServices(IServiceCollection services) => services.AddRaxViews();
 }

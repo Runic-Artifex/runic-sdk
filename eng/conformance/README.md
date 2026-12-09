@@ -9,9 +9,9 @@ spike).
 | --- | --- | --- |
 | Views protocol 4 (`views/4`) | [`specs/application/conformance`](../../specs/application/conformance/README.md) | `dotnet-views` (the .NET producer), `ts-client` (the TypeScript client) |
 | Assets archives (`assets/2`) | [`specs/assets/vectors`](../../specs/assets/vectors/README.md) | `dotnet-assets` (the .NET reader) |
-| Desktop server (`desktop-server/1`) | [`specs/desktop/server`](../../specs/desktop/server/README.md) | `rax-server` (runic-server) |
+| Desktop server (`desktop-server/1`) | [`specs/desktop/server`](../../specs/desktop/server/README.md) | `rax-server` (runic-artifex-server) |
 | Runic host protocol and desktop applications (`host/1`) | [`specs/desktop/host-conformance`](../../specs/desktop/host-conformance/README.md) | `dotnet-desktop` (the .NET guest and host, and Runic Desktop's application host) |
-| Desktop presentation (`desktop.presentation/1`) | [`specs/desktop/conformance`](../../specs/desktop/conformance/README.md) | `dotnet-desktop-presentation` (Runic.Desktop) |
+| Desktop presentation (`desktop.presentation/1`) | [`specs/desktop/conformance`](../../specs/desktop/conformance/README.md) | `dotnet-desktop-presentation` (RunicArtifex.Desktop) |
 
 ## Run it
 
@@ -64,13 +64,13 @@ Each corpus directory holds:
 
 An issue is `#<n>`, `<owner>/<repo>#<n>` or an issue URL. A stable implementation has no `known-failure` (R7 T1-13).
 
-**A corpus the implementation does not implement** at all (a host without runic-host/1, for example) has one
+**A corpus the implementation does not implement** at all (a host without rax-host/1, for example) has one
 corpus-level status instead of a row per case (D089.13):
 
 ```json
 {
   "format": "rax.conformance-status/1",
-  "corpus": {"id":"host/1","unsupported":"the C++ host implements no runic-host/1"},
+  "corpus": {"id":"host/1","unsupported":"the C++ host implements no rax-host/1"},
   "implementation": {"id":"cpp-desktop","roles":["guest","host"],"maturity":"development"},
   "cases": {}
 }
@@ -108,8 +108,8 @@ example `known-failure` with the issue of the follow-up pull request, or `unsupp
 
 | Path | Content |
 | --- | --- |
-| [`cli.ts`](cli.ts) | the command's entry point, which registers runic-sdk's corpus modules |
-| [`core/`](core/README.md) | the parts every corpus and repository shares: the command (runs, receipts, the status check, `cases`, `lint`), the adapter process client, cases, outcomes, status files and their comparison, the format names. runic-cli-sdk and runic-translations-sdk vendor it unchanged |
+| [`cli.ts`](cli.ts) | the command's entry point, which registers rax-sdk's corpus modules |
+| [`core/`](core/README.md) | the parts every corpus and repository shares: the command (runs, receipts, the status check, `cases`, `lint`), the adapter process client, cases, outcomes, status files and their comparison, the format names. rax-cli-sdk and rax-translations-sdk vendor it unchanged |
 | [`views/`](views) | the Views protocol 4 module: corpus loading, message writing and matching, producer steps, client steps, vectors |
 | [`assets/`](assets) | the Assets archive module: corpus loading and the `assets.read` comparison |
 | [`server/`](server) | the Desktop server module: corpus loading, and the client that runs a case's steps over sockets and checks the server's responses and frames |
@@ -117,11 +117,11 @@ example `known-failure` with the issue of the follow-up pull request, or `unsupp
 | [`presentation/`](presentation) | the Desktop presentation module: corpus loading, and the comparison of a scenario's events, states and outcomes |
 | [`implementations.json`](implementations.json) | each implementation: corpus, roles, adapter build and command, status file |
 | [`packages/web/views/test/conformance-adapter.ts`](../../packages/web/views/test/conformance-adapter.ts) | the TypeScript client's adapter, on the package's production build, with the test Views and scripted host of [`test/support/conformance-client.ts`](../../packages/web/views/test/support/conformance-client.ts) |
-| [`tests/dotnet/Runic.Application.Views.Conformance`](../../tests/dotnet/Runic.Application.Views.Conformance) | the .NET producer's adapter, which compiles the in-repository test Views and scenario transport |
-| [`tests/dotnet/Runic.Assets.Conformance`](../../tests/dotnet/Runic.Assets.Conformance) | the .NET Assets reader's adapter, on `Runic.Assets`' public API |
-| [`tests/dotnet/Runic.Application.Views.Desktop.Tests`](../../tests/dotnet/Runic.Application.Views.Desktop.Tests/HostConformanceAdapter.cs) | the .NET guest's, host's and application's adapter: the test executable with `--conformance-adapter`, which runs the guest in process with the suite's test application, the host on a headless Desktop host with the suite's fakes ([`HostRoleConformanceAdapter.cs`](../../tests/dotnet/Runic.Application.Views.Desktop.Tests/HostRoleConformanceAdapter.cs)), and the application as a process of its own ([`ApplicationConformanceAdapter.cs`](../../tests/dotnet/Runic.Application.Views.Desktop.Tests/ApplicationConformanceAdapter.cs), [`ApplicationConformanceProgram.cs`](../../tests/dotnet/Runic.Application.Views.Desktop.Tests/ApplicationConformanceProgram.cs)) |
-| [`tests/dotnet/Runic.Desktop.Tests`](../../tests/dotnet/Runic.Desktop.Tests/PresentationConformanceAdapter.cs) | Runic.Desktop's presentation adapter: the test executable with `--conformance-adapter`, which runs each operation against a real `DesktopHost` on loopback |
-| [`native/crates/server-conformance`](../../native/crates/server-conformance) | runic-server's adapter, on its Rust API, with the corpus's test application |
+| [`tests/dotnet/RunicArtifex.Application.Views.Conformance`](../../tests/dotnet/RunicArtifex.Application.Views.Conformance) | the .NET producer's adapter, which compiles the in-repository test Views and scenario transport |
+| [`tests/dotnet/RunicArtifex.Assets.Conformance`](../../tests/dotnet/RunicArtifex.Assets.Conformance) | the .NET Assets reader's adapter, on `RunicArtifex.Assets`' public API |
+| [`tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests`](../../tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/HostConformanceAdapter.cs) | the .NET guest's, host's and application's adapter: the test executable with `--conformance-adapter`, which runs the guest in process with the suite's test application, the host on a headless Desktop host with the suite's fakes ([`HostRoleConformanceAdapter.cs`](../../tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/HostRoleConformanceAdapter.cs)), and the application as a process of its own ([`ApplicationConformanceAdapter.cs`](../../tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/ApplicationConformanceAdapter.cs), [`ApplicationConformanceProgram.cs`](../../tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/ApplicationConformanceProgram.cs)) |
+| [`tests/dotnet/RunicArtifex.Desktop.Tests`](../../tests/dotnet/RunicArtifex.Desktop.Tests/PresentationConformanceAdapter.cs) | RunicArtifex.Desktop's presentation adapter: the test executable with `--conformance-adapter`, which runs each operation against a real `DesktopHost` on loopback |
+| [`native/crates/server-conformance`](../../native/crates/server-conformance) | runic-artifex-server's adapter, on its Rust API, with the corpus's test application |
 | [`demo-gate.ts`](demo-gate.ts) | the status rules on a temporary copy of the corpus with three edits |
 
 **Adding an implementation:**

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <!-- RunicArtifex.Desktop is referenced for DesktopStandardMenuTitles only; a Desktop executable references a server. -->
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <OutputType Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">Library</OutputType>
+    <TargetFrameworks>$(RaxNet11TestTargetFrameworks)</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <!-- The window's Bridge is generated as in an application; the page is not built. -->
+    <RaxApplicationFrontendGenerationEnabled>true</RaxApplicationFrontendGenerationEnabled>
+    <RaxApplicationFrontendBuildCommand>dotnet --version</RaxApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/obj/bridge-frontend</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendGeneratedDirectory>$(RaxApplicationFrontendDirectory)/generated</RaxApplicationFrontendGeneratedDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="RunicArtifex.Application.Views.Generated.Bridges" Condition="'$(RaxApplicationFrontendBootstrap)' != 'true'" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <!-- Compiles translations/: an application catalog with French, which rax-views lacks (ServiceCollectionTests). -->
+    <PackageReference Include="RunicArtifex.Translations.Build" PrivateAssets="all" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Translations/RunicArtifex.Application.Views.Translations.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <!-- Only to check that the catalog has a title for every DesktopStandardMenuTitles member (StandardMenuTitlesTests). -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop/RunicArtifex.Desktop.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
+    <Compile Remove="*Tests.cs" />
+  </ItemGroup>
+  <!-- Imported in each framework's build only, as NuGet imports a package's build targets: the suite also runs on
+       net11.0 (eng/build/target-frameworks.props), and its outer build has no TargetFramework. -->
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" Condition="'$(TargetFramework)' != ''" />
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

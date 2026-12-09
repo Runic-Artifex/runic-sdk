@@ -1,0 +1,19 @@
+#nullable enable
+RunicArtifex.Platform.Windows.WindowsPlatformProvider
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateInhibition() -> RunicArtifex.Platform.IDesktopInhibition!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateNotifications(string! applicationId) -> RunicArtifex.Platform.IDesktopNotifications!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateSettings() -> RunicArtifex.Platform.IDesktopSettings!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateLoginStartup(string! applicationId) -> RunicArtifex.Platform.IDesktopLoginStartup!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateSecretStore() -> RunicArtifex.Platform.IDesktopSecretStore!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateTrash() -> RunicArtifex.Platform.IDesktopTrash!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateThumbnails() -> RunicArtifex.Platform.IDesktopThumbnails!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateVolumes() -> RunicArtifex.Platform.IDesktopVolumes!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateApplications() -> RunicArtifex.Platform.IDesktopApplications!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateStatusIcon() -> RunicArtifex.Platform.IDesktopStatusIcon!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateOpenRegistration(string! applicationId) -> RunicArtifex.Platform.IDesktopOpenRegistration!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.GetLaunch(System.Collections.Generic.IEnumerable<string!>! arguments) -> RunicArtifex.Platform.ApplicationLaunch!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateNetworkStatus() -> RunicArtifex.Platform.IDesktopNetworkStatus!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateGlobalShortcuts() -> RunicArtifex.Platform.IDesktopGlobalShortcuts!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateSecretStore(RunicArtifex.Platform.DesktopSecretStoreOptions! options) -> RunicArtifex.Platform.IDesktopSecretStore!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreatePowerEvents() -> RunicArtifex.Platform.IDesktopPowerEvents!
+static RunicArtifex.Platform.Windows.WindowsPlatformProvider.CreateUnownedFileDialogs() -> RunicArtifex.Platform.Runtime.IPickerBackend!

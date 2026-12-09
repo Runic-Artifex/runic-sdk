@@ -1,5 +1,5 @@
 {
-  "description": "The in-page menu bar state (specs/desktop/menu-bar-page.md) shared by Runic.Application.Views.Desktop (MenuBarPageChecks) and @runic-artifex/views (createMenuBarController). 'bar' declares DesktopHostOptions.MenuBar; 'cannotExecute' lists the command ids whose CanExecute is false; 'menus' is the state's menus on Linux, in the platform's order.",
+  "description": "The in-page menu bar state (specs/desktop/menu-bar-page.md) shared by RunicArtifex.Application.Views.Desktop (MenuBarPageChecks) and @runic-artifex/views (createMenuBarController). 'bar' declares DesktopHostOptions.MenuBar; 'cannotExecute' lists the command ids whose CanExecute is false; 'menus' is the state's menus on Linux, in the platform's order.",
   "platform": "linux",
   "bar": [
     { "menu": "Edit", "accessKey": "E", "items": [

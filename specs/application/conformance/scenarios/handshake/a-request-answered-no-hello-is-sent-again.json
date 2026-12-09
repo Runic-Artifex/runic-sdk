@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.a-request-answered-no-hello-is-sent-again.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["client"],
   "description": "A producer that does not hold requests behind the hello, such as one of 0.13, answers the open sent with the hello no-hello. Nothing ran, so the client sends it again once the hello succeeded.",

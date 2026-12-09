@@ -6,7 +6,7 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-16T11:43:13Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43859727850/job/133274284448",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43859727850/job/133274284448",
    "steps": [
     {
      "name": "Test file watching on Windows and macOS",
@@ -20,7 +20,7 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-16T12:43:57Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43859727850/job/133304240323",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43859727850/job/133304240323",
    "steps": [
     {
      "name": "Require every planned verification job to pass",
@@ -34,7 +34,7 @@
    "run_attempt": 2,
    "conclusion": "success",
    "started_at": "2026-11-16T12:44:59Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43859727850/job/133305853317",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43859727850/job/133305853317",
    "steps": []
   },
   {
@@ -43,7 +43,7 @@
    "run_attempt": 2,
    "conclusion": "success",
    "started_at": "2026-11-16T13:11:44Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43859727850/job/133319483444",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43859727850/job/133319483444",
    "steps": []
   }
  ]

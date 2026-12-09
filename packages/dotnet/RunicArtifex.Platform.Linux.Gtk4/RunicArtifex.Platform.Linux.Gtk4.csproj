@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RunicArtifex.Platform.Linux.Gtk4</AssemblyName>
+    <RootNamespace>RunicArtifex.Platform.Linux.Gtk4</RootNamespace>
+    <PackageId>RunicArtifex.Platform.Linux.Gtk4</PackageId>
+    <Description>The GTK 4 window services (clipboard and XDG portal parent) that RunicArtifex.Application.Views.Desktop selects on Linux.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <!-- The package has no public API: RunicArtifex.Application.Views.Desktop selects its GTK 4 window services. -->
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Desktop" />
+    <InternalsVisibleTo Include="RunicArtifex.Desktop.Gtk4.Smoke" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

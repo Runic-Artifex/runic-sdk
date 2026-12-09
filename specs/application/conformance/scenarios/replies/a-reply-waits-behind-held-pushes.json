@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "replies.a-reply-waits-behind-held-pushes.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "replies",
   "roles": ["producer"],
   "description": "A reply waits for the pushes its request produced also while the transport takes no pushes: delivery held before anything was being delivered holds the setter's frame, and the reply follows it once delivery resumes.",

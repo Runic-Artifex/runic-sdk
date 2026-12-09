@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <DefineConstants>$(DefineConstants);DEFAULT_FLAVOR</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="ReactiveUI" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj" />
+    <!-- Browser interactions asked by a navigation leave confirmation (W250-035). -->
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Navigation.ReactiveUI/RunicArtifex.Navigation.ReactiveUI.csproj" />
+  </ItemGroup>
+</Project>

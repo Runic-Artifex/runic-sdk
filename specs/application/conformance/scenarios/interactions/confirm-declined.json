@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "interactions.confirm-declined.v2",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "interactions",
   "roles": ["producer"],
   "description": "confirmClear whose confirm interaction is answered with accepted false changes no row and replies ok with the revision of the frame of its end. The reply to the answer, a request admitted after the command, is not ordered with the frame or the command's reply (reply order).",

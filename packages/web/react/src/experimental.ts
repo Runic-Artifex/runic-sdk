@@ -1,5 +1,5 @@
 // The experimental entry (docs/experimental.md, "npm packages"): importing it is the opt-in. Hosted regions (0.18): the
-// .NET side is the experimental family RUNICDESK103.
+// .NET side is the experimental family RAXDESK103.
 import { createElement, useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import {
   defineHostedRegion,
@@ -8,11 +8,11 @@ import {
   type HostedRegionState,
   type HostedRegionStateChangeDetail,
   type HostedRegionTitleChangeDetail,
-  type RunicHostedRegionElement,
+  type RaxHostedRegionElement,
 } from "@runic-artifex/views/experimental";
 
 export type {
-  HostedRegionSizing, HostedRegionState, HostedRegionStateChangeDetail, RunicHostedRegionElement,
+  HostedRegionSizing, HostedRegionState, HostedRegionStateChangeDetail, RaxHostedRegionElement,
 } from "@runic-artifex/views/experimental";
 
 /** How a region's loading goes, for its fallback and failure content. */
@@ -28,8 +28,8 @@ export interface HostedRegionStatus {
   readonly retry: () => boolean;
 }
 
-/** Props of {@link RunicHostedRegion}. Other HTML attributes, such as `className`, `style` and `id`, go to the element. */
-export interface RunicHostedRegionProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "title"> {
+/** Props of {@link RaxHostedRegion}. Other HTML attributes, such as `className`, `style` and `id`, go to the element. */
+export interface RaxHostedRegionProps extends Omit<HTMLAttributes<HTMLElement>, "children" | "title"> {
   /** The region's name, which the host application's policy embeds a guest's Window in. */
   readonly name: string;
   /** `fill` (the default): the page's layout sets the height. `content-height`: the guest's page does. */
@@ -55,11 +55,11 @@ export interface RunicHostedRegionProps extends Omit<HTMLAttributes<HTMLElement>
 }
 
 /**
- * A region where the host application shows a hosted guest's Window (`<runic-hosted-region>`), in a frame the page never
+ * A region where the host application shows a hosted guest's Window (`<rax-hosted-region>`), in a frame the page never
  * gets a reference to:
  *
  * ```tsx
- * <RunicHostedRegion name="check" style={{ height: 420 }}
+ * <RaxHostedRegion name="check" style={{ height: 420 }}
  *   fallback={state => state === "ended" ? <RunAgain /> : <p>Starting the check…</p>}
  *   stalled={<p>The check is taking longer than usual…</p>}
  *   failed={({ failureReason, retry }) => <p>The check could not start ({failureReason}). <button onClick={retry}>Try again</button></p>} />
@@ -68,11 +68,11 @@ export interface RunicHostedRegionProps extends Omit<HTMLAttributes<HTMLElement>
  * Like the element, a stalled region without `stalled` content shows its fallback for `loading`, and a failed one
  * without `failed` content its fallback for `failed`.
  */
-export function RunicHostedRegion({
+export function RaxHostedRegion({
   name, sizing, label, fallback, stalled, failed, onStateChange, onTitleChange, className, ...attributes
-}: RunicHostedRegionProps): ReactNode {
+}: RaxHostedRegionProps): ReactNode {
   defineHostedRegion();
-  const element = useRef<RunicHostedRegionElement | null>(null);
+  const element = useRef<RaxHostedRegionElement | null>(null);
   const [region, setRegion] = useState<Omit<HostedRegionStateChangeDetail, "previous">>({ state: "waiting", stalled: false, reason: null });
   const retry = useCallback(() => element.current?.retry() ?? false, []);
   const handlers = useRef({ onStateChange, onTitleChange });
@@ -87,11 +87,11 @@ export function RunicHostedRegion({
       handlers.current.onStateChange?.(state, previous, event.detail);
     };
     const titleChanged = (event: CustomEvent<HostedRegionTitleChangeDetail>) => handlers.current.onTitleChange?.(event.detail.title);
-    host.addEventListener("runicregionstatechange", stateChanged);
-    host.addEventListener("runicregiontitlechange", titleChanged);
+    host.addEventListener("raxregionstatechange", stateChanged);
+    host.addEventListener("raxregiontitlechange", titleChanged);
     return () => {
-      host.removeEventListener("runicregionstatechange", stateChanged);
-      host.removeEventListener("runicregiontitlechange", titleChanged);
+      host.removeEventListener("raxregionstatechange", stateChanged);
+      host.removeEventListener("raxregiontitlechange", titleChanged);
     };
   }, []);
   const status: HostedRegionStatus = { stalled: region.stalled, failureReason: region.reason, retry };

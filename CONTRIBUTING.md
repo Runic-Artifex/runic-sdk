@@ -11,7 +11,7 @@ bun run build
 bun run test application
 ```
 
-Use `RunicSdk.Core.slnx` for libraries, tools and managed tests, or `RunicSdk.slnx`
+Use `RunicArtifexSdk.Core.slnx` for libraries, tools and managed tests, or `RunicArtifexSdk.slnx`
 when working on the editor. `CONFIGURATION=Release` selects release builds; CI
 always uses Release.
 The compiler tests require a C++20-capable `clang++`.
@@ -30,14 +30,14 @@ The compiler tests require a C++20-capable `clang++`.
 | Required consumer inputs and invalid-data fixtures | `tests/fixtures` |
 | Shared contracts, schemas and conformance data | `specs/<component>` |
 | Package guidance and product specifications | Package READMEs, `specs` |
-| Shared portal and portal guides | [runic-site/docs](https://github.com/Runic-Artifex/runic-site/tree/main/docs) |
+| Shared portal and portal guides | [rax-site/docs](https://github.com/Runic-Artifex/site/tree/main/docs) |
 | Build, CI and release tooling | `eng` |
 
 Update `eng/workspace.json` when adding an artifact or changing ownership.
 
 Shared features have one behavior implementation and idiomatic integrations.
 For navigation, keep guards, history, results, cancellation and ownership in
-`Runic.Navigation`. ReactiveUI can expose observable/command/scheduler APIs;
+`RunicArtifex.Navigation`. ReactiveUI can expose observable/command/scheduler APIs;
 Toolkit can compose the async core with native commands and source generators.
 WPF/web presentation is a separate integration choice from MVVM framework.
 Verify behavioral conformance through real consumers rather than requiring
@@ -49,7 +49,7 @@ general-purpose projects (Views and Navigation cores, Platform, Desktop, Assets
 and tools) depend on neither. Core code understands `ICommand`,
 `INotifyPropertyChanged`, `INotifyDataErrorInfo` and the Runic attributes; a
 library's types are known only to its convention module
-(`Runic.Application.Views/Conventions`, `Runic.Application.Views.Codegen/Conventions`),
+(`RunicArtifex.Application.Views/Conventions`, `RunicArtifex.Application.Views.Codegen/Conventions`),
 its generator plug-in and its adapter package. `eng/mvvm-layering.test.mjs` fails
 when a project outside its allow-list references ReactiveUI, System.Reactive or
 CommunityToolkit.Mvvm, directly, through a project reference, in its packed
@@ -104,7 +104,7 @@ bun run test --list
 bun run test application
 bun run test web/svelte
 bun run test eng/release/contracts.test.mjs
-bun run test tests/dotnet/Runic.Desktop.Tests/Runic.Desktop.Tests.csproj
+bun run test tests/dotnet/RunicArtifex.Desktop.Tests/RunicArtifex.Desktop.Tests.csproj
 ```
 
 `bun run verify <scope>` is an alias for the same focused checks. Calling either
@@ -134,13 +134,13 @@ repository's `global.json` does not opt in to the MTP mode of `dotnet test`.
 
 - **Project.** Keep `OutputType` `Exe`. Reference `TUnit.Core`, `TUnit.Engine`,
   `Microsoft.Testing.Extensions.TrxReport` and `Microsoft.Testing.Extensions.CodeCoverage`,
-  pinned in `Directory.Packages.props`. The `TUnit` metapackage, which the `runic-app`
+  pinned in `Directory.Packages.props`. The `TUnit` metapackage, which the `rax-app`
   template and the examples use, also adds TUnit's assertion library and MTP telemetry;
-  the suites keep their own assertion helpers, and `Runic.Desktop.Tests` keeps
+  the suites keep their own assertion helpers, and `RunicArtifex.Desktop.Tests` keeps
   `xunit.assert`. Set `TUnitImplicitUsings` to `false`, write `using TUnit.Core;`, and
   delete `Program.cs`: TUnit generates the entry point. A suite that also starts its own
   executable as a child process or helper, or must run inside a native event loop
-  (`Runic.Platform.Runtime.Tests` on macOS), sets `GenerateTestingPlatformEntryPoint` to
+  (`RunicArtifex.Platform.Runtime.Tests` on macOS), sets `GenerateTestingPlatformEntryPoint` to
   `false`, and its `Program.cs` runs that helper or loop before it builds the test application
   the way the generated entry point does. Commit the suite's `packages.lock.json`
   (`bun run lock:nuget`).
@@ -160,7 +160,7 @@ repository's `global.json` does not opt in to the MTP mode of `dotnet test`.
   arguments after the scope to every suite they run. `--list-tests` lists the cases and
   `--treenode-filter "/<assembly>/<namespace>/<class>/<method>"` selects them, with `*` as a
   wildcard, for example
-  `dotnet run --project tests/dotnet/Runic.Navigation.Tests -- --treenode-filter "/*/*/NavigationTests/ResultRaceAsync"`.
+  `dotnet run --project tests/dotnet/RunicArtifex.Navigation.Tests -- --treenode-filter "/*/*/NavigationTests/ResultRaceAsync"`.
   `--filter` is not supported. The exit code is 0 when all selected cases pass, 2 when one
   fails and 8 when none ran.
 - **Reports.** `bun run test` and the managed CI job pass `--report-trx --coverage` and
@@ -174,15 +174,15 @@ repository's `global.json` does not opt in to the MTP mode of `dotnet test`.
   <group>...`); each project's output is printed when it ends. A project's `[NotInParallel]`
   constraints still apply inside it, but a suite runs beside other suites' processes, so it
   must not depend on the machine being otherwise idle.
-  The native job writes `Runic.Desktop.Tests`'s TRX report and MTP diagnostics to
+  The native job writes `RunicArtifex.Desktop.Tests`'s TRX report and MTP diagnostics to
   `artifacts/native-tests`.
 - **Parallelism.** TUnit runs cases in parallel unless told otherwise. Allow it only when no
   case shares static state, `Trace.Listeners`, the current directory, environment
   variables, ports or files with another. The Navigation cases share
-  `RunicModelContextRegistry.Shared`, `Trace.Listeners` and static race switches, and
+  `RaxModelContextRegistry.Shared`, `Trace.Listeners` and static race switches, and
   several are timing-sensitive, so its `AssemblyInfo.cs` runs the suite `[NotInParallel]`.
   Most other suites came from sequential runners and run `[NotInParallel]` too; each
-  `AssemblyInfo.cs` names the shared state. `Runic.Create.Tests`, `Runic.Assets.Desktop.Tests`
+  `AssemblyInfo.cs` names the shared state. `RunicArtifex.Create.Tests`, `RunicArtifex.Assets.Desktop.Tests`
   and the `notes-view-first`, `wpf-hybrid-editor` and `side-panel` example tests share no
   such state and run in parallel.
 - **WPF.** The Windows WPF suites run their cases on one STA thread with a WPF `Application`, through
@@ -204,7 +204,7 @@ New API follows the conventions that keep it compatible under the
   optional), not a separate timeout. Platform, Desktop and Views runtime paths
   return `ValueTask`/`ValueTask<T>`; administration and test APIs may return
   `Task`. No `Begin…`/`End…` pairs.
-- **Failures.** A host capability (the Runic.Platform services) returns its
+- **Failures.** A host capability (the RunicArtifex.Platform services) returns its
   outcome as a `PlatformResult<T>` (or `PickerResult<T>`, `FileCommitResult`)
   and throws only for caller mistakes, cancellation and use after disposal.
   Administration APIs and the Desktop window host throw exceptions that keep
@@ -232,8 +232,8 @@ bun run regen
 
 It runs these steps in order:
 
-1. `bun tools/dotnet-runic/metadata/generate.mjs --write` rewrites
-   `tools/dotnet-runic/metadata/runic.compatibility-set.json` from
+1. `bun tools/RunicArtifex.Tool/metadata/generate.mjs --write` rewrites
+   `tools/RunicArtifex.Tool/metadata/rax.compatibility-set.json` from
    `eng/workspace.json`, `eng/support.json` and the toolchain pins, and the
    support table in `README.md` from `eng/support.json`. CI checks both with
    `--check`.
@@ -241,19 +241,19 @@ It runs these steps in order:
    `eng/build/shipping-projects.props` from `eng/workspace.json`. CI checks it
    with `--check`.
 3. `bun eng/run.mjs build` (the same as `bun run build`) builds the Views runtime,
-   `RunicSdk.Core.slnx` and the web packages. The build rewrites the committed
+   `RunicArtifexSdk.Core.slnx` and the web packages. The build rewrites the committed
    generated clients in `examples/{first-window,first-window-desktop,multi-window,notes-view-first,notes-reactive-views}/Frontend/src/generated`.
    CI's build job runs the same build and then fails on any changed tracked file.
 
 Commit the resulting changes. `regen` does not change lockfiles or anything outside
 the solution:
 
-- Run `dotnet run --project tools/Runic.Application.Views.Codegen -- --list-diagnostics docs/runicbridge-diagnostics.json`
-  after changing a `RUNICBRIDGE` code, severity or title in `BridgeDiagnosticCodes.All`.
+- Run `dotnet run --project tools/RunicArtifex.Application.Views.Codegen -- --list-diagnostics docs/raxbridge-diagnostics.json`
+  after changing a `RAXBRIDGE` code, severity or title in `BridgeDiagnosticCodes.All`.
 - Run `bun install` for `bun.lock`.
 - Run `bun run lock:nuget` for the NuGet `packages.lock.json` files after changing
   a project or package reference, `Directory.Packages.props`, the .NET SDK pin or
-  the projects in `RunicSdk.Core.slnx`. CI restores with `--locked-mode`. When a
+  the projects in `RunicArtifexSdk.Core.slnx`. CI restores with `--locked-mode`. When a
   rebase conflicts on lock files, take either side and rerun the command.
 - Run `bun eng/dependencies/update-template-locks.mjs` for the starter locks
   (see [dependency review](eng/dependencies/README.md)).
@@ -269,17 +269,17 @@ the solution:
 bun run version:bump 0.7.0-preview.1
 ```
 
-The command rewrites `RunicSdkVersion` in `eng/Versions.props`, every npm
+The command rewrites `RaxSdkVersion` in `eng/Versions.props`, every npm
 manifest, the native server's Cargo workspace version (`native/Cargo.toml` and
 its `native/Cargo.lock` entry) and the CLI compatibility metadata. It leaves
-`RunicPackageValidationBaselineVersion` at the last published release and the
-independently released `Runic.CommandLine` pin in `Directory.Packages.props`.
+`RaxPackageValidationBaselineVersion` at the last published release and the
+independently released `RunicArtifex.CommandLine` pin in `Directory.Packages.props`.
 Template locks are stamped from the packed archives. The engineering tests fail
 when a copy differs.
 
-`Runic.Application.Views.CsWebUi` and `Runic.Spelling`, the preview packages, can
+`RunicArtifex.Application.Views.CsWebUi` and `RunicArtifex.Spelling`, the preview packages, can
 ship on a version of their own: the `"version"` on their `eng/workspace.json`
-entry, copied to `RunicCsWebUiPackageVersion` and `RunicSpellingPackageVersion`
+entry, copied to `RaxCsWebUiPackageVersion` and `RaxSpellingPackageVersion`
 in `eng/Versions.props`. Every other package uses the release-train version. `version:bump` moves the CsWebUi version with the
 train while the two are equal and keeps it otherwise; set it explicitly with
 `bun run version:bump 1.0.0 --cswebui 1.0.0-preview.1`. Packing, the CLI
@@ -297,7 +297,7 @@ SDK in `nix/toolchain` against them; update those copies in the same change.
 
 The DynamicData example and fixture fail to build when `DynamicDataForkRoot` is
 not at `dynamicData.forkRevision` from `eng/workspace.json`. Pass
-`-p:RunicCheckDynamicDataForkRevision=false` to try a candidate revision.
+`-p:RaxCheckDynamicDataForkRevision=false` to try a candidate revision.
 
 Tracked Markdown files must not contain broken relative links; the engineering
 tests (`bun run test engineering`) check them. Link to files in other repositories
@@ -314,7 +314,7 @@ of each host and RID.
 
 The optional Vite DevTools dock supports Bun and is also exercised by an
 installed npm/Node consumer. See the
-[Vite plugin guide](packages/web/vite-plugin-runic/README.md).
+[Vite plugin guide](packages/web/vite-plugin-rax/README.md).
 
 Vue template type checking remains an explicit npm/Node compatibility check
 because the pinned `vue-tsc` relies on Node behavior; the template's build is also

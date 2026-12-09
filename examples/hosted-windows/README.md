@@ -1,23 +1,23 @@
 # Hosted windows
 
 A shell application shows another Runic application's windows as its own
-([hosted applications](../../packages/dotnet/Runic.Application.Views.Desktop/README.md#hosted-applications)).
+([hosted applications](../../packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#hosted-applications)).
 The counter is a separate executable with its own process, ViewModels and
 translations. The shell starts it and opens a native window for each of its
 Windows. That window shows the counter's page, its menu bar and its dialogs. The
 counter's windows follow the shell's language and theme, and the shell's policy
 decides what the counter may do. Hosted applications are experimental: both
 projects suppress
-[`RUNICDESK103`](../../docs/experimental.md#RUNICDESK103).
+[`RAXDESK103`](../../docs/experimental.md#RAXDESK103).
 
 | File | What it does |
 | --- | --- |
-| [`Counter/Program.cs`](Counter/Program.cs) | The guest. It opts in to hosted mode only with its own `hosted` parameter (`RunicDesktopHostOptions.Guest`). Without the parameter it opens its own window. |
-| [`Counter/CounterServices.cs`](Counter/CounterServices.cs) | The menu bar, set again in the application's language after each switch. The message boxes and file launcher come from `AddRunicPlatformServices`, and `AddRunicWindowService` provides the language that follows the host's. |
+| [`Counter/Program.cs`](Counter/Program.cs) | The guest. It opts in to hosted mode only with its own `hosted` parameter (`RaxDesktopHostOptions.Guest`). Without the parameter it opens its own window. |
+| [`Counter/CounterServices.cs`](Counter/CounterServices.cs) | The menu bar, set again in the application's language after each switch. The message boxes and file launcher come from `AddRaxPlatformServices`, and `AddRaxWindowService` provides the language that follows the host's. |
 | [`Counter/CounterViewModel.cs`](Counter/CounterViewModel.cs) | Count, Reset… with a message box, and a link to the documentation. It does not know whether it is hosted. |
-| [`Counter/Tests`](Counter/Tests/HostedCounterTests.cs) | The counter in hosted mode without a shell: `RunicTestHost` plays the host and checks the menu bar, the language, the message box and the link. |
-| [`Shell/ShellViewModel.cs`](Shell/ShellViewModel.cs) | Starts the counter with `IRunicHostedApplications.StartAsync(new RunicGuestStartInfo(path, ["hosted"]), …)` and watches it exit. It also switches the language (`IRunicApplicationLocale`) and the theme. |
-| [`Shell/CounterPolicy.cs`](Shell/CounterPolicy.cs) | The shell's `IRunicHostedWindowPolicy`. It puts the counter's name in front of each dialog title and opens only links to the Runic documentation. |
+| [`Counter/Tests`](Counter/Tests/HostedCounterTests.cs) | The counter in hosted mode without a shell: `RaxTestHost` plays the host and checks the menu bar, the language, the message box and the link. |
+| [`Shell/ShellViewModel.cs`](Shell/ShellViewModel.cs) | Starts the counter with `IRaxHostedApplications.StartAsync(new RaxGuestStartInfo(path, ["hosted"]), …)` and watches it exit. It also switches the language (`IRaxApplicationLocale`) and the theme. |
+| [`Shell/CounterPolicy.cs`](Shell/CounterPolicy.cs) | The shell's `IRaxHostedWindowPolicy`. It puts the counter's name in front of each dialog title and opens only links to the Runic documentation. |
 | [`Shell/Program.cs`](Shell/Program.cs) | Selects an embedded web view on Linux, because hosted windows have no browser fallback. It applies the theme to every window of the shell, including the counter's. |
 
 Run the shell. It builds the counter first:
@@ -38,11 +38,11 @@ shell's window ends both.
 ## What each side does
 
 - **Opt-in.** The counter decides whether it can be hosted. Only its `hosted`
-  parameter reaches `RunicGuestOptions.FromStandardInput()`, which reads the
+  parameter reaches `RaxGuestOptions.FromStandardInput()`, which reads the
   host's offer from standard input. Runic defines no flag or environment
   variable, so an application without such a code path cannot be hosted, and
   the processes it starts do not inherit the mode. Started with `hosted` from a
-  terminal, the counter fails with `RunicHostedApplicationException` and exits.
+  terminal, the counter fails with `RaxHostedApplicationException` and exits.
 - **Windows.** In hosted mode the counter opens no window and runs no toolkit
   loop. Each `OpenWindowAsync` asks the shell, which opens a native window that
   loads the counter's page from the counter's own loopback address. That window
@@ -50,7 +50,7 @@ shell's window ends both.
 - **Menus and dialogs.** The counter's menu bar shows in its windows, and an
   item chosen there runs the counter's command. The counter's message box and
   file launcher go to the shell, which shows them owned by the counter's window.
-- **Language and theme.** The counter's `IRunicApplicationLocale` follows the
+- **Language and theme.** The counter's `IRaxApplicationLocale` follows the
   shell's. Its catalog (`Counter/Frontend/translations`), its menu bar and its
   pages follow too. A language the catalog lacks falls back to English. The
   shell's `DesktopHost.SetColorSchemeAsync` applies to the counter's windows as
@@ -61,7 +61,7 @@ shell's window ends both.
   web and mail links and files the user gave the guest are opened. `CounterPolicy` marks the dialogs
   and narrows the launcher further.
 - **End.** When the counter exits or crashes, the shell closes its windows and
-  `RunicHostedApplication.Exited` completes. When the shell exits, the counter
+  `RaxHostedApplication.Exited` completes. When the shell exits, the counter
   sees its standard input end and exits too.
 
 ## Checks
@@ -71,7 +71,7 @@ dotnet run --project examples/hosted-windows/Counter/Tests -c Release
 xvfb-run -a dotnet run --project examples/hosted-windows/Shell -c Release -- --probe
 ```
 
-The counter's tests start the built counter with `RunicTestHost` and need no
+The counter's tests start the built counter with `RaxTestHost` and need no
 display. `--probe` is CI's check on a real desktop. The shell starts the
 counter, waits for its window and menu bar, switches to German and stops it.
 CI runs the tests in the Window and View journeys job and the probe in the native

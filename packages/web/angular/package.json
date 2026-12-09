@@ -35,12 +35,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Runic-Artifex/runic-sdk.git",
+    "url": "git+https://github.com/Runic-Artifex/sdk.git",
     "directory": "packages/web/angular"
   },
-  "homepage": "https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/angular#readme",
+  "homepage": "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/angular#readme",
   "bugs": {
-    "url": "https://github.com/Runic-Artifex/runic-sdk/issues"
+    "url": "https://github.com/Runic-Artifex/sdk/issues"
   },
   "publishConfig": {
     "access": "public",

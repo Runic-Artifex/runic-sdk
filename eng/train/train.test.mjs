@@ -7,7 +7,7 @@ import { nugetConfig, parseNuspec, repoOf } from './nuget.mjs';
 import { FULL_RUN_ARTIFACT, followsMain, isNamedCiRun, parseSpec, selectRunAtOrAfter, successfulMainRuns, upstreamMovement, versionForRelease } from './sources.mjs';
 import { refuseFollowingMain } from './gate.mjs';
 import { repos as allRepos } from './nuget.mjs';
-import { keyCoverage, keysFromJson, keysFromMarkdown, lintLockstep, lintRanges, lintTemplatePins, lintToolPins, rmf2MessageNames } from './checks.mjs';
+import { keyCoverage, keysFromJson, keysFromMarkdown, lintLockstep, lintRanges, lintTemplatePins, lintToolPins, ramf2MessageNames } from './checks.mjs';
 import { activeEntries, classify, loadExpected } from './expected.mjs';
 import { bindingError, errorLines, scenarios } from './scenarios.mjs';
 import { engineeringOnly } from '../run.mjs';
@@ -31,17 +31,17 @@ test('versions compare by NuGet SemVer 2.0 and lines end at the next minor befor
 });
 
 test('package ids map to their repository by the longest source-mapping pattern', () => {
-  expect(repoOf('Runic.CommandLine.Spectre')).toBe('cli');
-  expect(repoOf('Runic.Translations.Wpf')).toBe('translations');
-  expect(repoOf('dotnet-runic-translations')).toBe('translations');
-  expect(repoOf('dotnet-runic')).toBe('sdk');
-  expect(repoOf('Runic.Application.Views.Translations')).toBe('sdk');
+  expect(repoOf('RunicArtifex.CommandLine.Spectre')).toBe('cli');
+  expect(repoOf('RunicArtifex.Translations.Wpf')).toBe('translations');
+  expect(repoOf('RunicArtifex.Translations.Tool')).toBe('translations');
+  expect(repoOf('RunicArtifex.Tool')).toBe('sdk');
+  expect(repoOf('RunicArtifex.Application.Views.Translations')).toBe('sdk');
   expect(repoOf('CsWebUi')).toBe(null);
   const config = nugetConfig({ cli: '/feeds/cli', translations: null, sdk: '/feeds/sdk' });
   expect(config).toContain('<add key="train-cli" value="/feeds/cli" />');
   expect(config).not.toContain('train-translations');
   // Translations is published: its patterns map to nuget.org explicitly, so the SDK feed's Runic.* cannot claim them.
-  expect(config).toMatch(/<packageSource key="nuget.org">\s*<package pattern="\*" \/>\s*<package pattern="Runic.Translations" \/>/);
+  expect(config).toMatch(/<packageSource key="nuget.org">\s*<package pattern="\*" \/>\s*<package pattern="RunicArtifex.Translations" \/>/);
   expect(config).toMatch(/<packageSource key="train-sdk">\s*<package pattern="Runic.\*" \/>/);
 });
 
@@ -57,97 +57,97 @@ test('inputs are published[:version], run[:id] or local:<dir>, and a release inc
 });
 
 test('nuspec dependencies keep their framework group and range', () => {
-  const nuspec = parseNuspec(`<?xml version="1.0"?><package><metadata><id>Runic.Translations.CommandLine</id><version>0.9.1</version>
-    <dependencies><group targetFramework="net10.0"><dependency id="Runic.CommandLine" version="[0.9.1, 0.10.0)" exclude="Build" />
-    <dependency id="Runic.Translations" version="[0.9.1, 0.10.0-0.0)" /></group></dependencies></metadata></package>`);
-  expect(nuspec).toEqual({ id: 'Runic.Translations.CommandLine', version: '0.9.1', dependencies: [
-    { id: 'Runic.CommandLine', range: '[0.9.1, 0.10.0)', framework: 'net10.0' },
-    { id: 'Runic.Translations', range: '[0.9.1, 0.10.0-0.0)', framework: 'net10.0' }] });
+  const nuspec = parseNuspec(`<?xml version="1.0"?><package><metadata><id>RunicArtifex.Translations.CommandLine</id><version>0.9.1</version>
+    <dependencies><group targetFramework="net10.0"><dependency id="RunicArtifex.CommandLine" version="[0.9.1, 0.10.0)" exclude="Build" />
+    <dependency id="RunicArtifex.Translations" version="[0.9.1, 0.10.0-0.0)" /></group></dependencies></metadata></package>`);
+  expect(nuspec).toEqual({ id: 'RunicArtifex.Translations.CommandLine', version: '0.9.1', dependencies: [
+    { id: 'RunicArtifex.CommandLine', range: '[0.9.1, 0.10.0)', framework: 'net10.0' },
+    { id: 'RunicArtifex.Translations', range: '[0.9.1, 0.10.0-0.0)', framework: 'net10.0' }] });
 });
 
 test('key coverage reads text-keys.json or the Markdown table and the packed German catalog', () => {
-  const messages = rmf2MessageNames('help {\n  usage = Aufruf\n  options = Optionen\n}\nhints {\n  more = Mehr\n}\ndiagnostics {\n  promptRequired = Pflicht\n}\nfaults {\n  RCLI4001 = x\n}\n');
-  expect([...messages].sort()).toEqual(['diagnostics.promptRequired', 'faults.RCLI4001', 'help.options', 'help.usage', 'hints.more']);
-  const markdown = keysFromMarkdown('| Key | Arguments |\n| --- | --- |\n| `help.usage` | |\n| `help.options` | |\n| `hints.usage` | name |\n| `diagnostics.prompt-required` | |\n| `faults.RCLI4001` | |\n');
+  const messages = ramf2MessageNames('help {\n  usage = Aufruf\n  options = Optionen\n}\nhints {\n  more = Mehr\n}\ndiagnostics {\n  promptRequired = Pflicht\n}\nfaults {\n  RAXCLI4001 = x\n}\n');
+  expect([...messages].sort()).toEqual(['diagnostics.promptRequired', 'faults.RAXCLI4001', 'help.options', 'help.usage', 'hints.more']);
+  const markdown = keysFromMarkdown('| Key | Arguments |\n| --- | --- |\n| `help.usage` | |\n| `help.options` | |\n| `hints.usage` | name |\n| `diagnostics.prompt-required` | |\n| `faults.RAXCLI4001` | |\n');
   expect(keyCoverage(markdown, messages)).toEqual({ missing: ['hints.usage'], stale: [], unknown: ['hints.more'] });
   const json = keysFromJson(JSON.stringify({ keys: [{ key: 'help.usage' }, 'help.options', { key: 'hints.more', removedIn: '0.12.0' }, { key: 'diagnostics.prompt-required', arguments: [] }] }));
   expect(keyCoverage(json, messages)).toEqual({ missing: [], stale: ['hints.more'], unknown: [] });
   // Command Line 0.12's writer: `arguments` and `message`, with `message: null` for a key without a catalog message.
   const written = keysFromJson(JSON.stringify({ keys: [
     { key: 'help.usage', arguments: [], message: 'help.usage' },
-    { key: 'faults.RCLI4001', arguments: [], message: null },
+    { key: 'faults.RAXCLI4001', arguments: [], message: null },
   ] }));
   expect([...written.required]).toEqual(['help.usage']);
-  expect([...written.withoutMessage]).toEqual(['faults.RCLI4001']);
+  expect([...written.withoutMessage]).toEqual(['faults.RAXCLI4001']);
   expect(() => keysFromJson('{"keys":[{}]}')).toThrow();
 });
 
 const pkg = (id, version, dependencies = []) => ({ id, version, nuspec: { id, version, dependencies: dependencies.map(([dep, range]) => ({ id: dep, range, framework: 'net10.0' })) } });
 const published = {
-  cli: { repo: 'cli', repository: 'Runic-Artifex/command-line', version: '0.11.0', packages: [pkg('Runic.CommandLine', '0.11.0'), pkg('Runic.CommandLine.Spectre', '0.11.0', [['Runic.CommandLine', '[0.11.0]']])] },
+  cli: { repo: 'cli', repository: 'Runic-Artifex/command-line', version: '0.11.0', packages: [pkg('RunicArtifex.CommandLine', '0.11.0'), pkg('RunicArtifex.CommandLine.Spectre', '0.11.0', [['RunicArtifex.CommandLine', '[0.11.0]']])] },
   translations: { repo: 'translations', repository: 'Runic-Artifex/translations', version: '0.9.1', packages: [
-    pkg('Runic.Translations', '0.9.1'),
-    pkg('Runic.Translations.CommandLine', '0.9.1', [['Runic.CommandLine', '[0.9.1, 0.10.0)'], ['Runic.Translations', '[0.9.1, 0.10.0-0.0)']]),
-    pkg('Runic.Translations.Hosting', '0.9.1', [['Runic.Translations', '0.9.1']]),
-    pkg('Runic.Translations.Build', '0.9.1', [['Runic.Translations', '0.9.1']])] },
+    pkg('RunicArtifex.Translations', '0.9.1'),
+    pkg('RunicArtifex.Translations.CommandLine', '0.9.1', [['RunicArtifex.CommandLine', '[0.9.1, 0.10.0)'], ['RunicArtifex.Translations', '[0.9.1, 0.10.0-0.0)']]),
+    pkg('RunicArtifex.Translations.Hosting', '0.9.1', [['RunicArtifex.Translations', '0.9.1']]),
+    pkg('RunicArtifex.Translations.Build', '0.9.1', [['RunicArtifex.Translations', '0.9.1']])] },
   sdk: { repo: 'sdk', repository: 'Runic-Artifex/sdk', version: '0.17.1', packages: [
-    pkg('Runic.Application.Views', '0.17.1'), pkg('Runic.Application.Views.CsWebUi', '0.17.1-preview.1', [['CsWebUi', '[2.5.0-beta.4.9, 3.0.0)']]),
-    pkg('Runic.Application.Views.Translations', '0.17.1', [['Runic.Translations', '[0.9.1, 0.10.0-0.0)'], ['Runic.Translations.Hosting', '0.9.1'], ['Runic.Application.Views', '[0.17.1]']])] },
+    pkg('RunicArtifex.Application.Views', '0.17.1'), pkg('RunicArtifex.Application.Views.CsWebUi', '0.17.1-preview.1', [['CsWebUi', '[2.5.0-beta.4.9, 3.0.0)']]),
+    pkg('RunicArtifex.Application.Views.Translations', '0.17.1', [['RunicArtifex.Translations', '[0.9.1, 0.10.0-0.0)'], ['RunicArtifex.Translations.Hosting', '0.9.1'], ['RunicArtifex.Application.Views', '[0.17.1]']])] },
 };
 
 test('range lint reproduces I1 and I4 on the published packages and passes the fixed train', () => {
   expect(lintLockstep(published)).toEqual([]);
   expect(lintRanges(published).map(item => `${item.check} ${item.message.split(':')[0]}`)).toEqual([
-    'range-form Runic.Translations.CommandLine 0.9.1 -> Runic.CommandLine [0.9.1, 0.10.0)',
-    'range Runic.Translations.CommandLine 0.9.1 -> Runic.CommandLine [0.9.1, 0.10.0)',
-    'range-form Runic.Translations.Hosting 0.9.1 -> Runic.Translations 0.9.1']);
+    'range-form RunicArtifex.Translations.CommandLine 0.9.1 -> RunicArtifex.CommandLine [0.9.1, 0.10.0)',
+    'range RunicArtifex.Translations.CommandLine 0.9.1 -> RunicArtifex.CommandLine [0.9.1, 0.10.0)',
+    'range-form RunicArtifex.Translations.Hosting 0.9.1 -> RunicArtifex.Translations 0.9.1']);
   const train = structuredClone(published);
   train.cli.version = '0.12.0';
-  train.cli.packages = [pkg('Runic.CommandLine', '0.12.0')];
+  train.cli.packages = [pkg('RunicArtifex.CommandLine', '0.12.0')];
   train.translations.version = '0.10.0';
-  train.translations.packages = [pkg('Runic.Translations', '0.10.0'),
-    pkg('Runic.Translations.CommandLine', '0.10.0', [['Runic.CommandLine', '[0.12.0, 0.13.0-0.0)'], ['Runic.Translations', '[0.10.0, 0.11.0-0.0)']]),
-    pkg('Runic.Translations.Hosting', '0.10.0', [['Runic.Translations', '[0.10.0, 0.11.0-0.0)']])];
-  train.sdk.packages[2] = pkg('Runic.Application.Views.Translations', '0.17.1', [['Runic.Translations', '[0.10.0, 0.11.0-0.0)'], ['Runic.Translations.Hosting', '0.10.0']]);
+  train.translations.packages = [pkg('RunicArtifex.Translations', '0.10.0'),
+    pkg('RunicArtifex.Translations.CommandLine', '0.10.0', [['RunicArtifex.CommandLine', '[0.12.0, 0.13.0-0.0)'], ['RunicArtifex.Translations', '[0.10.0, 0.11.0-0.0)']]),
+    pkg('RunicArtifex.Translations.Hosting', '0.10.0', [['RunicArtifex.Translations', '[0.10.0, 0.11.0-0.0)']])];
+  train.sdk.packages[2] = pkg('RunicArtifex.Application.Views.Translations', '0.17.1', [['RunicArtifex.Translations', '[0.10.0, 0.11.0-0.0)'], ['RunicArtifex.Translations.Hosting', '0.10.0']]);
   expect(lintRanges(train)).toEqual([]);
   // A later Command Line patch stays on the line; -0 is refused (nuget.org rejects it).
   train.cli.version = '0.12.1';
-  train.cli.packages = [pkg('Runic.CommandLine', '0.12.1')];
+  train.cli.packages = [pkg('RunicArtifex.CommandLine', '0.12.1')];
   expect(lintRanges(train)).toEqual([]);
-  train.translations.packages[1] = pkg('Runic.Translations.CommandLine', '0.10.0', [['Runic.CommandLine', '[0.12.0, 0.13.0-0)']]);
+  train.translations.packages[1] = pkg('RunicArtifex.Translations.CommandLine', '0.10.0', [['RunicArtifex.CommandLine', '[0.12.0, 0.13.0-0)']]);
   expect(lintRanges(train).map(item => item.message)).toEqual([expect.stringContaining('uses -0')]);
-  train.cli.packages.push(pkg('Runic.CommandLine.Spectre', '0.11.0'));
-  expect(lintLockstep(train).map(item => item.message)).toEqual([expect.stringContaining('Runic.CommandLine.Spectre 0.11.0 is not part of')]);
+  train.cli.packages.push(pkg('RunicArtifex.CommandLine.Spectre', '0.11.0'));
+  expect(lintLockstep(train).map(item => item.message)).toEqual([expect.stringContaining('RunicArtifex.CommandLine.Spectre 0.11.0 is not part of')]);
 });
 
 test('template and tool pins must equal the train versions', () => {
-  const files = [{ name: 'content/runic-app/App.csproj', text: '<PackageReference Include="Runic.Translations" Version="0.9.1" />\n<PackageReference Include="Runic.Translations.Build" Version="0.9.1" PrivateAssets="all" />' },
-    { name: 'content/runic-app/.config/dotnet-tools.json', text: '"dotnet-runic-translations": {\n  "version": "0.9.1",' }];
-  expect(lintTemplatePins(files, '0.9.1')).toMatchObject({ failures: [], pins: [{ id: 'Runic.Translations' }, { id: 'Runic.Translations.Build' }, { id: 'dotnet-runic-translations' }] });
+  const files = [{ name: 'content/rax-app/App.csproj', text: '<PackageReference Include="RunicArtifex.Translations" Version="0.9.1" />\n<PackageReference Include="RunicArtifex.Translations.Build" Version="0.9.1" PrivateAssets="all" />' },
+    { name: 'content/rax-app/.config/dotnet-tools.json', text: '"RunicArtifex.Translations.Tool": {\n  "version": "0.9.1",' }];
+  expect(lintTemplatePins(files, '0.9.1')).toMatchObject({ failures: [], pins: [{ id: 'RunicArtifex.Translations' }, { id: 'RunicArtifex.Translations.Build' }, { id: 'RunicArtifex.Translations.Tool' }] });
   expect(lintTemplatePins(files, '0.10.0').failures).toHaveLength(3);
-  expect(lintToolPins([{ id: 'dotnet-runic', version: '0.18.0', bundled: ['0.12.0'] }, { id: 'Runic.Translations', version: '0.10.0', bundled: [] }], '0.12.0')).toEqual([]);
-  expect(lintToolPins([{ id: 'dotnet-runic-translations', version: '0.9.1', bundled: ['0.9.1'] }], '0.11.0')[0].message)
-    .toBe("dotnet-runic-translations 0.9.1 bundles Runic.CommandLine 0.9.1, but this train's Command Line is 0.11.0");
+  expect(lintToolPins([{ id: 'RunicArtifex.Tool', version: '0.18.0', bundled: ['0.12.0'] }, { id: 'RunicArtifex.Translations', version: '0.10.0', bundled: [] }], '0.12.0')).toEqual([]);
+  expect(lintToolPins([{ id: 'RunicArtifex.Translations.Tool', version: '0.9.1', bundled: ['0.9.1'] }], '0.11.0')[0].message)
+    .toBe("RunicArtifex.Translations.Tool 0.9.1 bundles RunicArtifex.CommandLine 0.9.1, but this train's Command Line is 0.11.0");
 });
 
 test('expected failures apply only below the fixing release and report entries that no longer reproduce', () => {
   // Translations 0.10.0 fixed the 0.18 train's entries; these are four of them as they were.
   expect(loadExpected()).toEqual([]);
-  const directory = mkdtempSync(join(tmpdir(), 'runic-expected-'));
-  const below = { 'Runic.Translations.CommandLine': '0.10.0', 'Runic.Translations': '0.10.0' };
+  const directory = mkdtempSync(join(tmpdir(), 'rax-expected-'));
+  const below = { 'RunicArtifex.Translations.CommandLine': '0.10.0', 'RunicArtifex.Translations': '0.10.0' };
   const entry = (id, applies, failures) => ({ id, title: id, remove: 'After Translations 0.10.0.', applies: { package: applies, below: below[applies] }, failures });
   writeFileSync(join(directory, 'expected-failures.json'), JSON.stringify({ entries: [
-    { ...entry('I1', 'Runic.Translations.CommandLine', [{ scenario: 'S1', match: 'NU1608: .*Runic\\.Translations\\.CommandLine \\S+ requires Runic\\.CommandLine' }]), waive: ['NU1608'] },
-    entry('I2', 'Runic.Translations.CommandLine', [{ scenario: 'S1', check: 'german', match: '^English framework text in German output: Run "' }]),
-    entry('I4', 'Runic.Translations', [{ scenario: 'S6', check: 'range-form', match: '^Runic\\.Translations\\.(Hosting|Wpf) ' }]),
-    entry('I3', 'Runic.Translations', [{ scenario: 'S8', match: 'NU1(605|109): .*CsWebUi' }])] }));
+    { ...entry('I1', 'RunicArtifex.Translations.CommandLine', [{ scenario: 'S1', match: 'NU1608: .*RunicArtifex\\.Translations\\.CommandLine \\S+ requires RunicArtifex\\.CommandLine' }]), waive: ['NU1608'] },
+    entry('I2', 'RunicArtifex.Translations.CommandLine', [{ scenario: 'S1', check: 'german', match: '^English framework text in German output: Run "' }]),
+    entry('I4', 'RunicArtifex.Translations', [{ scenario: 'S6', check: 'range-form', match: '^RunicArtifex\\.Translations\\.(Hosting|Wpf) ' }]),
+    entry('I3', 'RunicArtifex.Translations', [{ scenario: 'S8', match: 'NU1(605|109): .*CsWebUi' }])] }));
   let entries;
   try { entries = loadExpected(join(directory, 'expected-failures.json')); } finally { rmSync(directory, { recursive: true, force: true }); }
-  const versions = { 'Runic.Translations.CommandLine': '0.9.1', 'Runic.Translations': '0.9.1' };
+  const versions = { 'RunicArtifex.Translations.CommandLine': '0.9.1', 'RunicArtifex.Translations': '0.9.1' };
   const active = activeEntries(entries, id => versions[id] ?? null);
   expect(active).toHaveLength(4);
   expect(activeEntries(entries, () => '0.10.0')).toEqual([]);
-  const nu1608 = 'error NU1608: Warning As Error: Detected package version outside of dependency constraint: Runic.Translations.CommandLine 0.9.1 requires Runic.CommandLine (>= 0.9.1 && < 0.10.0) but version Runic.CommandLine 0.11.0 was resolved.';
+  const nu1608 = 'error NU1608: Warning As Error: Detected package version outside of dependency constraint: RunicArtifex.Translations.CommandLine 0.9.1 requires RunicArtifex.CommandLine (>= 0.9.1 && < 0.10.0) but version RunicArtifex.CommandLine 0.11.0 was resolved.';
   const { failures, stale } = classify([
     { scenario: 'S1', check: 'build', message: nu1608 },
     { scenario: 'S1', check: 'german', message: 'English framework text in German output: Run "clide greet --help" for more information.' },
@@ -180,7 +180,7 @@ test('the gate runs on dispatch, from publish workflows, nightly and for its own
   expect(job.strategy.matrix.include).toContain('"row":"N-pub","cli":"published","translations":"published","sdk":"published","informational":false');
   expect(job.strategy.matrix.include).toContain('"row":"N-main","cli":"run","translations":"run","sdk":"run","informational":true');
   const gate = job.steps.find(step => step.id === 'gate');
-  expect(gate.env.GH_TOKEN).toBe('${{ secrets.RUNIC_TRAIN_TOKEN || github.token }}');
+  expect(gate.env.GH_TOKEN).toBe('${{ secrets.RAX_TRAIN_TOKEN || github.token }}');
   expect(gate.run).toContain('bun eng/train/gate.mjs --row "$ROW" --cli "$CLI" --translations "$TRANSLATIONS" --sdk "$SDK"');
   expect(gate.run).toContain('if [[ "$INFORMATIONAL" == true && "$code" == 1 ]]; then');
   expect(job.steps.find(step => step.uses?.startsWith('actions/upload-artifact@')).with.name).toBe('train-result-${{ github.run_id }}-${{ matrix.row }}');
@@ -202,8 +202,8 @@ test('the newest successful main run is chosen from the unfiltered listing', () 
 });
 
 test('a failed binding reports the script\'s error, not Bun\'s banner', () => {
-  const output = 'error: x/package-lock.json: @runic-artifex/vite-plugin-runic-translations 0.12.0 is locked, but the train candidate is 0.13.0\n      at main (bind.mjs:12:5)\n\nBun v1.4.4 (Linux x64)\n';
-  expect(bindingError(output)).toBe('error: x/package-lock.json: @runic-artifex/vite-plugin-runic-translations 0.12.0 is locked, but the train candidate is 0.13.0');
+  const output = 'error: x/package-lock.json: @runic-artifex/vite-plugin-rax-translations 0.12.0 is locked, but the train candidate is 0.13.0\n      at main (bind.mjs:12:5)\n\nBun v1.4.4 (Linux x64)\n';
+  expect(bindingError(output)).toBe('error: x/package-lock.json: @runic-artifex/vite-plugin-rax-translations 0.12.0 is locked, but the train candidate is 0.13.0');
   expect(bindingError('Bun v1.4.4 (Linux x64)\n')).toBe('(no output)');
 });
 
@@ -297,13 +297,13 @@ test('without a run at or after the commit the error names the commit and every 
   const error = await selectRunAtOrAfter(repo, pinned, { fetchImpl }).catch(caught => caught);
   expect(error.message).toContain(`Runic-Artifex/sdk has no successful ci.yml run on main (or merge queue run of a commit on main) at or after ${pinned}`);
   expect(error.message).toContain('60 (b20000000, push, queued): not a success');
-  expect(error.message).toContain('50 (b20000000, push, completed/success): no unexpired runic-sdk-50 artifact');
+  expect(error.message).toContain('50 (b20000000, push, completed/success): no unexpired rax-sdk-50 artifact');
   expect(error.message).toContain('10 (c30000000, push, completed/success): behind a10000000, not at or after it');
   expect(error.message).toContain('dispatch ci.yml on main once');
   // A rejection by the caller (the train feed's version check) is reported with the others.
   const rejected = fakeGitHub({ runs: [{ id: 20, head_sha: pinned, status: 'completed', conclusion: 'success' }], ahead: {} });
-  await expect(selectRunAtOrAfter(rejected.repo, pinned, { fetchImpl: rejected.fetchImpl }, async () => ({ reason: 'Runic.Translations 0.13.0, not 0.14.0' })))
-    .rejects.toThrow('20 (a10000000, push, completed/success): Runic.Translations 0.13.0, not 0.14.0');
+  await expect(selectRunAtOrAfter(rejected.repo, pinned, { fetchImpl: rejected.fetchImpl }, async () => ({ reason: 'RunicArtifex.Translations 0.13.0, not 0.14.0' })))
+    .rejects.toThrow('20 (a10000000, push, completed/success): RunicArtifex.Translations 0.13.0, not 0.14.0');
   // A commit GitHub does not know.
   const unknown = fakeGitHub({ runs: [{ id: 20, head_sha: later, status: 'completed', conclusion: 'success' }] });
   await expect(selectRunAtOrAfter(unknown.repo, pinned, { fetchImpl: unknown.fetchImpl })).rejects.toThrow(`has no commit ${pinned}`);
@@ -332,7 +332,7 @@ test('a Command Line or Translations input takes only a full run: marked, or eve
   expect(error.message).toContain('30 (a10000000, push, completed/success): not a full run (no ci-full-run artifact; managed-macos skipped, native-aot-macos skipped)');
   expect(error.message).toContain('Only a full run counts for Command Line');
   expect(error.message).toContain('gh workflow run ci.yml -R Runic-Artifex/command-line --ref main');
-  // runic-sdk's own runs are not checked.
+  // rax-sdk's own runs are not checked.
   const sdk = fakeGitHub({ ahead: {}, runs: [{ id: 20, head_sha: pinned, status: 'completed', conclusion: 'success' }] });
   expect((await selectRunAtOrAfter(sdk.repo, pinned, { fetchImpl: sdk.fetchImpl })).id).toBe(20);
   expect(sdk.requests.some(url => url.includes('/jobs') || url.includes(FULL_RUN_ARTIFACT))).toBe(false);
@@ -366,20 +366,20 @@ test('a passed merge queue run of a commit on main counts as its main run', asyn
   expect(isNamedCiRun(named({ path: '.github/workflows/nix.yml' }), repo)).toBe(false);
 });
 
-test('an upstream candidate must be the commit, or the same bytes, that runic-sdk\'s train feed served', () => {
+test('an upstream candidate must be the commit, or the same bytes, that rax-sdk\'s train feed served', () => {
   const feed = { upstreams: { translations: { repository: 'Runic-Artifex/translations', version: '0.14.0', run: { id: 7, headSha: sha('a1') },
-    packages: [{ id: 'Runic.Translations', version: '0.14.0', sha256: 'n1' }],
-    npm: [{ name: '@runic-artifex/vite-plugin-runic-translations', version: '0.14.0', sha256: 'p1' }] } } };
+    packages: [{ id: 'RunicArtifex.Translations', version: '0.14.0', sha256: 'n1' }],
+    npm: [{ name: '@runic-artifex/vite-plugin-rax-translations', version: '0.14.0', sha256: 'p1' }] } } };
   const candidate = (headSha, nuget = 'n1', npm = 'p1') => ({ translations: { repository: 'Runic-Artifex/translations', version: '0.14.0', run: { id: 9, headSha },
-    packages: [{ id: 'Runic.Translations', version: '0.14.0', sha256: nuget }],
-    npm: [{ name: '@runic-artifex/vite-plugin-runic-translations', version: '0.14.0', sha256: npm }] } });
+    packages: [{ id: 'RunicArtifex.Translations', version: '0.14.0', sha256: nuget }],
+    npm: [{ name: '@runic-artifex/vite-plugin-rax-translations', version: '0.14.0', sha256: npm }] } });
   expect(upstreamMovement(feed, candidate(sha('a1')))).toMatchObject({ problems: [] });
   expect(upstreamMovement(feed, candidate(sha('a1'))).checked[0]).toContain('the same commit as this candidate');
   // Main moved by a commit that changed no package (reproducible archives, H1).
   expect(upstreamMovement(feed, candidate(sha('b2'))).checked[0]).toContain('every package is byte-identical');
   const moved = upstreamMovement(feed, candidate(sha('b2'), 'n1', 'p2'));
-  expect(moved.problems[0]).toContain('Runic-Artifex/translations main moved since runic-sdk\'s train candidate used it');
-  expect(moved.problems[0]).toContain('npm:@runic-artifex/vite-plugin-runic-translations@0.14.0');
+  expect(moved.problems[0]).toContain('Runic-Artifex/translations main moved since rax-sdk\'s train candidate used it');
+  expect(moved.problems[0]).toContain('npm:@runic-artifex/vite-plugin-rax-translations@0.14.0');
   // No train feed, another version, or a published input: nothing to compare.
   expect(upstreamMovement(null, candidate(sha('b2')))).toEqual({ checked: [], problems: [] });
   expect(upstreamMovement(feed, { translations: { ...candidate(sha('b2')).translations, version: '0.15.0' } })).toEqual({ checked: [], problems: [] });

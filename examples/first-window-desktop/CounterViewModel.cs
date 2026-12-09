@@ -1,8 +1,8 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
 
 namespace FirstWindowDesktop;
 
@@ -13,7 +13,7 @@ public sealed class CounterViewModel : ReactiveObject, IDisposable
 
     public static int Disposals => Volatile.Read(ref _disposals);
 
-    // No scheduler argument: AddRunicReactiveModelContext makes ReactiveUI deliver the
+    // No scheduler argument: AddRaxReactiveModelContext makes ReactiveUI deliver the
     // command's notifications on the window's model context.
     public CounterViewModel() => IncrementCommand = ReactiveCommand.Create(() => { Count++; });
 

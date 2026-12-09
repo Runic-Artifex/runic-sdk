@@ -1,4 +1,4 @@
-// D066.25 3: the runic-app template's WebView2 script debugging, against a real Runic Desktop Window in WebView2. On
+// D066.25 3: the rax-app template's WebView2 script debugging, against a real Runic Desktop Window in WebView2. On
 // every OS it first checks that the template's VS Code configurations agree and that the template has no WebView2
 // launch profile (D070.18; webview2-debugging.mjs); off Windows it then skips. On Windows:
 //   1. `dotnet run --launch-profile` with a profile of the VS Code configuration's variables (its
@@ -7,13 +7,13 @@
 //      --js-flags=--expose-gc): /json/version and /json/list answer on the configuration's port, the page target that
 //      js-debug's attach selects is the Window's page, Runtime.evaluate and Debugger.enable work in it over a flattened
 //      Target.attachToTarget session as js-debug's are, and the application's own argument is still in effect.
-//   2. `dotnet runic dev -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=…`: the session file lists the endpoint under
+//   2. `dotnet rax dev -e WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=…`: the session file lists the endpoint under
 //      debugEndpoints (#959), and the endpoint is the Window's page.
 // WebView2 ignores its WEBVIEW2_* variables and HKCU overrides in an elevated process (Runtime 150 and later; "Develop
 // secure WebView2 apps"), and GitHub's Windows runners run every step elevated. An elevated script therefore starts both
-// runs as the standard user RUNIC_TEST_UNELEVATED_USER (HostedWindows.Smoke --run-unelevated), as a developer's IDE
+// runs as the standard user RAX_TEST_UNELEVATED_USER (HostedWindows.Smoke --run-unelevated), as a developer's IDE
 // starts them.
-// Run from the SDK root after Release builds of tools/dotnet-runic and, when elevated, HostedWindows.Smoke:
+// Run from the SDK root after Release builds of tools/RunicArtifex.Tool and, when elevated, HostedWindows.Smoke:
 //   node tests/fixtures/application/dev-live-assets/webview2-debug-smoke.mjs
 import { spawn, spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -25,7 +25,7 @@ import { attachSelects, cdpEndpoint, parseTemplateJson, variable, webView2Debugg
 
 const fixture = fileURLToPath(new URL(".", import.meta.url));
 const root = join(fixture, "../../../..");
-const template = join(root, "tools/Runic.Application.Templates/content/runic-app");
+const template = join(root, "tools/RunicArtifex.Application.Templates/content/rax-app");
 const debugging = webView2Debugging(parseTemplateJson(await readFile(join(template, ".vscode/launch.json"), "utf8")),
   parseTemplateJson(await readFile(join(template, "Properties/launchSettings.json"), "utf8"), { host: "desktop" }));
 const { endpoint, port, attach } = debugging;
@@ -36,8 +36,8 @@ if (process.platform !== "win32") {
 }
 
 const project = join(fixture, "DevLiveAssets.csproj");
-const tool = process.env.RUNIC_DEV_TOOL_DLL ?? join(root, "tools/dotnet-runic/bin/Release/net10.0/dotnet-runic.dll");
-if (!existsSync(tool)) throw new Error(`Build tools/dotnet-runic in Release first; ${tool} does not exist.`);
+const tool = process.env.RAX_DEV_TOOL_DLL ?? join(root, "tools/RunicArtifex.Tool/bin/Release/net10.0/RunicArtifex.Tool.dll");
+if (!existsSync(tool)) throw new Error(`Build tools/RunicArtifex.Tool in Release first; ${tool} does not exist.`);
 // A profile with the VS Code configuration's variables; dotnet run reads it from Properties/launchSettings.json.
 const properties = join(fixture, "Properties");
 const profileName = "DevLiveAssets (WebView2 debugging check)";
@@ -91,42 +91,42 @@ async function describeTree(root) {
 // standard user that the CI step creates, which may write the fixture's obj/ and Frontend/dist (dev --no-build builds
 // nothing). Its processes do not run below this one (CreateProcessWithLogonW).
 const elevated = spawnSync("net.exe", ["session"], { stdio: "ignore" }).status === 0;
-const standardUser = process.env.RUNIC_TEST_UNELEVATED_USER;
-const unelevated = join(root, "tests/native/Runic.Application.HostedWindows.Smoke/bin/Release/net10.0/Runic.Application.HostedWindows.Smoke.dll");
+const standardUser = process.env.RAX_TEST_UNELEVATED_USER;
+const unelevated = join(root, "tests/native/RunicArtifex.Application.HostedWindows.Smoke/bin/Release/net10.0/RunicArtifex.Application.HostedWindows.Smoke.dll");
 if (elevated) {
-  if (!standardUser || !process.env.RUNIC_TEST_UNELEVATED_PASSWORD || !existsSync(unelevated))
+  if (!standardUser || !process.env.RAX_TEST_UNELEVATED_PASSWORD || !existsSync(unelevated))
     throw new Error("This process is elevated, and WebView2 ignores WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS in an elevated Window. " +
-      "Run the check unelevated, or set RUNIC_TEST_UNELEVATED_USER and RUNIC_TEST_UNELEVATED_PASSWORD to a standard user and " +
-      "build tests/native/Runic.Application.HostedWindows.Smoke in Release.");
+      "Run the check unelevated, or set RAX_TEST_UNELEVATED_USER and RAX_TEST_UNELEVATED_PASSWORD to a standard user and " +
+      "build tests/native/RunicArtifex.Application.HostedWindows.Smoke in Release.");
   const granted = spawnSync("icacls.exe", [fixture, "/grant", `${standardUser}:(OI)(CI)M`, "/T", "/C", "/Q"], { encoding: "utf8" });
   if (granted.status !== 0) throw new Error(`icacls ${fixture} failed: ${granted.stdout}${granted.stderr}`);
   // dev's frontend watcher runs Bun, which setup-bun installs in the runner user's profile, where the standard user may
   // not read: a copy in the fixture, first on the standard user's PATH.
   const bun = spawnSync("where.exe", ["bun"], { encoding: "utf8" }).stdout?.split(/\r?\n/).find(line => line.trim());
-  if (!bun) throw new Error("bun is not on PATH; dotnet runic dev's frontend watcher needs it.");
+  if (!bun) throw new Error("bun is not on PATH; dotnet rax dev's frontend watcher needs it.");
   const tools = join(fixture, "obj", "standard-user-tools");
   await mkdir(tools, { recursive: true });
   await copyFile(bun.trim(), join(tools, "bun.exe"));
   const pathKey = Object.keys(environment).find(name => name.toUpperCase() === "PATH") ?? "PATH";
   environment[pathKey] = `${tools};${environment[pathKey] ?? ""}`;
-  // What run 2 needs as the standard user: Bun, and writing obj/runic (dev's session file and pages) and Frontend/dist.
-  await mkdir(join(fixture, "obj/runic"), { recursive: true });
+  // What run 2 needs as the standard user: Bun, and writing obj/rax (dev's session file and pages) and Frontend/dist.
+  await mkdir(join(fixture, "obj/rax"), { recursive: true });
   for (const [label, command] of [
     ["bun --version", ["bun", "--version"]],
-    ["writing obj/runic and Frontend", ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
-      `Set-Content -LiteralPath '${join(fixture, "obj/runic/standard-user-probe")}' -Value ok; ` +
-      `Remove-Item -LiteralPath '${join(fixture, "obj/runic/standard-user-probe")}'; ` +
+    ["writing obj/rax and Frontend", ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command",
+      `Set-Content -LiteralPath '${join(fixture, "obj/rax/standard-user-probe")}' -Value ok; ` +
+      `Remove-Item -LiteralPath '${join(fixture, "obj/rax/standard-user-probe")}'; ` +
       `Set-Content -LiteralPath '${join(fixture, "Frontend/standard-user-probe")}' -Value ok; ` +
       `Remove-Item -LiteralPath '${join(fixture, "Frontend/standard-user-probe")}'`]],
   ]) {
     const result = spawnSync("dotnet", [unelevated, "--run-unelevated", ...command], { cwd: root, env: environment, encoding: "utf8", timeout: 120_000 });
     if (result.status !== 0)
-      throw new Error(`The standard user ${standardUser} cannot run ${label}, which dotnet runic dev needs (exit ${result.status}):\n` +
+      throw new Error(`The standard user ${standardUser} cannot run ${label}, which dotnet rax dev needs (exit ${result.status}):\n` +
         tail(`${result.stdout ?? ""}${result.stderr ?? ""}`, 2000));
   }
 }
 // Stops what a run started, including the standard user's processes, which do not run below this one: the process trees
-// of the fixture's Window and of every process whose command line names the fixture's project (dotnet run, dotnet runic
+// of the fixture's Window and of every process whose command line names the fixture's project (dotnet run, dotnet rax
 // dev and the launcher), then whatever else still runs as the standard user (only this step runs as that user). Returns
 // what survived.
 function stopFixtureProcesses() {
@@ -301,16 +301,16 @@ try {
     label: `${endpoint} to close after the Window stopped`, timeout: 30_000, detail: () => describeTree("DevLiveAssets.exe"),
   });
 
-  // 2. dotnet runic dev with the configuration's variable: the session file names the endpoint.
-  dev = start("dotnet runic dev", [tool, "dev", "--project", project, "-c", "Release", "--no-build", "--no-restore", "--no-dotnet-watch",
+  // 2. dotnet rax dev with the configuration's variable: the session file names the endpoint.
+  dev = start("dotnet rax dev", [tool, "dev", "--project", project, "-c", "Release", "--no-build", "--no-restore", "--no-dotnet-watch",
     "-e", `${variable}=${debugging.environment[variable]}`]);
-  const sessionFile = join(fixture, "obj/runic/dev-session.json");
+  const sessionFile = join(fixture, "obj/rax/dev-session.json");
   const devDetail = async () => `${await detailOf(dev)()}\n${await describeTree("DevLiveAssets.exe")}\n` +
     `dev-session.json: ${await readFile(sessionFile, "utf8").catch(error => `(unreadable: ${error.code})`)}`;
   await waitFor(() => {
-    if (dev.child.exitCode !== null) throw new Error(`dotnet runic dev exited ${dev.child.exitCode}`);
+    if (dev.child.exitCode !== null) throw new Error(`dotnet rax dev exited ${dev.child.exitCode}`);
     return /^\[dev\] Ready\r?$/m.test(dev.output);
-  }, { label: "[dev] Ready from dotnet runic dev as the standard user", timeout: 60_000, detail: devDetail });
+  }, { label: "[dev] Ready from dotnet rax dev as the standard user", timeout: 60_000, detail: devDetail });
   const session = JSON.parse(await readFile(sessionFile, "utf8"));
   const expected = [{ engine: "webview2", protocol: "cdp", url: endpoint }];
   if (session.state !== "ready" || JSON.stringify(session.debugEndpoints) !== JSON.stringify(expected))
@@ -338,12 +338,12 @@ try {
     await stop(dev);
     dev = undefined;
     await rm(sessionFile, { force: true });
-    dev = start("dotnet runic dev (elevated)", [tool, "dev", "--project", project, "-c", "Release", "--no-build", "--no-restore",
+    dev = start("dotnet rax dev (elevated)", [tool, "dev", "--project", project, "-c", "Release", "--no-build", "--no-restore",
       "--no-dotnet-watch", "-e", `${variable}=${debugging.environment[variable]}`], { standardUser: false });
     const elevatedDetail = async () => `${await detailOf(dev)()}\ndev-session.json: ` +
       `${await readFile(sessionFile, "utf8").catch(error => `(unreadable: ${error.code})`)}`;
     const elevatedSession = await waitFor(async () => {
-      if (dev.child.exitCode !== null) throw new Error(`dotnet runic dev exited ${dev.child.exitCode}`);
+      if (dev.child.exitCode !== null) throw new Error(`dotnet rax dev exited ${dev.child.exitCode}`);
       const text = await readFile(sessionFile, "utf8").catch(() => null);
       return text && /\[dev\] Debugging: WebView2 ignores/.test(dev.output) ? JSON.parse(text) : undefined;
     }, { label: "the elevated dev's session file and hint", timeout: 60_000, detail: elevatedDetail });
@@ -352,7 +352,7 @@ try {
       throw new Error(`The elevated dev's session file: debugEndpoints ${JSON.stringify(elevatedSession.debugEndpoints)}, ` +
         `unavailableDebugEndpoints ${JSON.stringify(elevatedSession.unavailableDebugEndpoints)}; expected ${JSON.stringify(unavailable)}`);
     const hint = /^\[dev\] Debugging: .*$/m.exec(dev.output)[0].trim();
-    if (!hint.includes(endpoint) || !hint.includes("tools/dotnet-runic/README.md#session-file")) throw new Error(`The hint: ${hint}`);
+    if (!hint.includes(endpoint) || !hint.includes("tools/RunicArtifex.Tool/README.md#session-file")) throw new Error(`The hint: ${hint}`);
     console.log(`WEBVIEW2_DEBUG_ELEVATED_DEV_OK|${hint}`);
   }
   console.log("WEBVIEW2_DEBUG_OK|launch-profile|json-version|json-list|page-target|runtime-evaluate|debugger|own-arguments|dev-session" +

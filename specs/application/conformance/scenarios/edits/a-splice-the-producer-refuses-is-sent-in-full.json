@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.a-splice-the-producer-refuses-is-sent-in-full.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["client"],
   "description": "When the producer answers a splice with splice-base, the client sends the same value in full as a new edit, and the setter's call settles with that edit.",

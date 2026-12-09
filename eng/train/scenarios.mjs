@@ -1,23 +1,23 @@
 // The consumer scenarios of the train gate (eng/train/README.md). Each one builds or inspects real consumers of
-// one combination of Command Line, Translations and runic-sdk packages, with warnings as errors, outside the
-// repository (no Directory.Build.props, central package management or global.json of runic-sdk applies).
+// one combination of Command Line, Translations and rax-sdk packages, with warnings as errors, outside the
+// repository (no Directory.Build.props, central package management or global.json of rax-sdk applies).
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { bundledVersions, nupkgTexts, writeNugetConfig } from './nuget.mjs';
-import { keyCoverage, keysFromJson, keysFromMarkdown, lintLockstep, lintRanges, lintTemplatePins, lintToolPins, rmf2MessageNames } from './checks.mjs';
+import { keyCoverage, keysFromJson, keysFromMarkdown, lintLockstep, lintRanges, lintTemplatePins, lintToolPins, ramf2MessageNames } from './checks.mjs';
 import { compareVersions } from './versions.mjs';
 import { bindTemplateApplication, describeBinding, integritySource, patchBinding } from './patch.mjs';
 
 export const scenarios = [
   { id: 'S1', title: 'Command Line app in German through Translations.CommandLine, NativeAOT', required: true, run: commandLineInGerman },
   { id: 'S2', title: 'Framework key coverage of the German Command Line catalog', required: true, run: keyCoverageScenario },
-  { id: 'S3', title: 'runic-app --translations --tests with Hosting, Views.Translations and a German Command Line front end', required: true, run: desktopTemplate },
-  { id: 'S4', title: 'runic-app --host cswebui --frontend svelte --translations --tests', required: true, run: csWebUiTemplate },
-  { id: 'S5', title: "Tools of the template's manifest: dotnet-runic and dotnet-runic-translations", required: true, run: tools },
+  { id: 'S3', title: 'rax-app --translations --tests with Hosting, Views.Translations and a German Command Line front end', required: true, run: desktopTemplate },
+  { id: 'S4', title: 'rax-app --host cswebui --frontend svelte --translations --tests', required: true, run: csWebUiTemplate },
+  { id: 'S5', title: "Tools of the template's manifest: RunicArtifex.Tool and RunicArtifex.Translations.Tool", required: true, run: tools },
   { id: 'S6', title: 'Version ranges and pins of every candidate package', required: true, run: ranges },
   { id: 'S7', title: 'WPF consumer restore and build (EnableWindowsTargeting, Linux)', required: true, run: wpf },
-  { id: 'S8', title: 'Translations editor built against the runic-sdk candidate (informational)', required: false, run: editor },
+  { id: 'S8', title: 'Translations editor built against the rax-sdk candidate (informational)', required: false, run: editor },
 ];
 
 // ---- running commands ---------------------------------------------------------------------------------------------
@@ -55,7 +55,7 @@ export function createRunner(context) {
 // of the scenario still checks something.
 function dotnet(context, scenario, check, args, options = {}) {
   const waived = context.waived[scenario] ??= new Set();
-  const withWaivers = () => waived.size ? [...args, `-p:RunicTrainWaive=${[...waived].join('%3B')}`] : args;
+  const withWaivers = () => waived.size ? [...args, `-p:RaxTrainWaive=${[...waived].join('%3B')}`] : args;
   let result = context.run(scenario, 'dotnet', withWaivers(), options);
   if (result.code === 0) return result;
   let errors = errorLines(result.output);
@@ -91,10 +91,10 @@ const write = (path, text) => { mkdirSync(join(path, '..'), { recursive: true })
 async function commandLineInGerman(context) {
   const { cli, translations } = context.versions;
   const directory = join(context.work, 'cli-de');
-  write(join(directory, 'translations/runic.json'), JSON.stringify({ schemaVersion: 1, catalog: 'cli-de',
+  write(join(directory, 'translations/rax.json'), JSON.stringify({ schemaVersion: 1, catalog: 'cli-de',
     code: { namespace: 'CliDe.Translations', className: 'CliText', visibility: 'internal' }, baseLocale: 'en', locales: ['en', 'de'] }, null, 2));
-  write(join(directory, 'translations/en.rmf2'), 'commands {\n  greet = Greets a person\n}\napp {\n  greeting =\n    .input {$name :string}\n    {{Hello {$name}}}\n}\n');
-  write(join(directory, 'translations/de.rmf2'), 'commands {\n  greet = Grüßt eine Person\n}\napp {\n  greeting =\n    .input {$name :string}\n    {{Hallo {$name}}}\n}\n');
+  write(join(directory, 'translations/en.ramf2'), 'commands {\n  greet = Greets a person\n}\napp {\n  greeting =\n    .input {$name :string}\n    {{Hello {$name}}}\n}\n');
+  write(join(directory, 'translations/de.ramf2'), 'commands {\n  greet = Grüßt eine Person\n}\napp {\n  greeting =\n    .input {$name :string}\n    {{Hallo {$name}}}\n}\n');
   write(join(directory, 'CliDe.csproj'), `<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -103,20 +103,20 @@ async function commandLineInGerman(context) {
     <IlcTreatWarningsAsErrors>true</IlcTreatWarningsAsErrors>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Runic.CommandLine" Version="${cli}" />
-    <PackageReference Include="Runic.Translations" Version="${translations}" />
-    <PackageReference Include="Runic.Translations.Build" Version="${translations}" PrivateAssets="all" />
-    <PackageReference Include="Runic.Translations.CommandLine" Version="${translations}" />
-    <RunicTranslationProject Include="translations/runic.json" />
+    <PackageReference Include="RunicArtifex.CommandLine" Version="${cli}" />
+    <PackageReference Include="RunicArtifex.Translations" Version="${translations}" />
+    <PackageReference Include="RunicArtifex.Translations.Build" Version="${translations}" PrivateAssets="all" />
+    <PackageReference Include="RunicArtifex.Translations.CommandLine" Version="${translations}" />
+    <RaxTranslationProject Include="translations/rax.json" />
   </ItemGroup>
 </Project>
 `);
   write(join(directory, 'Program.cs'), `using System.Globalization;
 using CliDe.Translations;
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
-using Runic.Translations;
-using Runic.Translations.CommandLine;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
+using RunicArtifex.Translations;
+using RunicArtifex.Translations.CommandLine;
 
 CultureInfo culture = CultureInfo.GetCultureInfo(Environment.GetEnvironmentVariable("CLI_CULTURE") ?? "en");
 ITranslationManager manager = await CliTextCatalog.CreateManagerAsync(culture.Name);
@@ -150,34 +150,34 @@ internal static class Commands
   const help = context.run('S1', app, ['greet', '--help'], german);
   if (help.code !== 0) context.fail('S1', 'exit-code', `greet --help exited ${help.code}; expected 0`);
   checkGerman(context, 'S1', help.output);
-  context.note('S1', `NativeAOT publish and German output checked; the --format json envelope and per-outcome exit codes join once Command Line 0.12.0 defines them (runic-cli-sdk#88, #89).`);
+  context.note('S1', `NativeAOT publish and German output checked; the --format json envelope and per-outcome exit codes join once Command Line 0.12.0 defines them (command-line#88, #89).`);
 }
 
 // ---- S2 -------------------------------------------------------------------------------------------------------
 
 async function keyCoverageScenario(context) {
   const { cli } = context.versions;
-  const commandLine = await context.packageFile('cli', 'Runic.CommandLine');
+  const commandLine = await context.packageFile('cli', 'RunicArtifex.CommandLine');
   const json = commandLine && nupkgTexts(commandLine, /(^|\/)text-keys\.json$/)[0];
   let keys;
   if (json) {
     keys = keysFromJson(json.text);
-    context.note('S2', `Key list: ${json.name} in Runic.CommandLine ${cli} (${keys.required.size} keys, ${keys.removed.size} removed).`);
+    context.note('S2', `Key list: ${json.name} in RunicArtifex.CommandLine ${cli} (${keys.required.size} keys, ${keys.removed.size} removed).`);
   } else {
-    if (compareVersions(cli, '0.12.0') >= 0) context.fail('S2', 'key-list', `Runic.CommandLine ${cli} ships no text-keys.json (D061.19)`);
+    if (compareVersions(cli, '0.12.0') >= 0) context.fail('S2', 'key-list', `RunicArtifex.CommandLine ${cli} ships no text-keys.json (D061.19)`);
     const source = context.sources.cli;
     const ref = source.kind === 'run' ? source.run.headSha : `v${cli}`;
     const url = `https://raw.githubusercontent.com/${source.repository}/${ref}/docs/guides/command-line/text-keys.md`;
     const response = await fetch(url);
-    if (!response.ok) { context.fail('S2', 'key-list', `No key list: Runic.CommandLine ${cli} has no text-keys.json and ${url} returned ${response.status}`); return; }
+    if (!response.ok) { context.fail('S2', 'key-list', `No key list: RunicArtifex.CommandLine ${cli} has no text-keys.json and ${url} returned ${response.status}`); return; }
     keys = keysFromMarkdown(await response.text());
-    context.note('S2', `Runic.CommandLine ${cli} ships no text-keys.json (D061.19 adds it in 0.12.0; runic-cli-sdk train/cli-catalog). `
+    context.note('S2', `RunicArtifex.CommandLine ${cli} ships no text-keys.json (D061.19 adds it in 0.12.0; rax-cli-sdk train/cli-catalog). `
       + `Using the key table of docs/guides/command-line/text-keys.md at ${ref} instead (${keys.required.size} keys).`);
   }
-  const adapter = await context.packageFile('translations', 'Runic.Translations.CommandLine');
-  const catalog = adapter && nupkgTexts(adapter, /(^|\/)runic-command-line\/de\.rmf2$/)[0];
-  if (!catalog) { context.fail('S2', 'catalog', `Runic.Translations.CommandLine ${context.versions.translations} packs no runic-command-line/de.rmf2`); return; }
-  const coverage = keyCoverage(keys, rmf2MessageNames(catalog.text));
+  const adapter = await context.packageFile('translations', 'RunicArtifex.Translations.CommandLine');
+  const catalog = adapter && nupkgTexts(adapter, /(^|\/)rax-command-line\/de\.ramf2$/)[0];
+  if (!catalog) { context.fail('S2', 'catalog', `RunicArtifex.Translations.CommandLine ${context.versions.translations} packs no rax-command-line/de.ramf2`); return; }
+  const coverage = keyCoverage(keys, ramf2MessageNames(catalog.text));
   for (const key of coverage.missing) context.fail('S2', 'missing', `No German message for ${key}`);
   for (const key of coverage.stale) context.fail('S2', 'removed', `German message for the removed key ${key}`);
   for (const name of coverage.unknown) context.fail('S2', 'unknown', `German message ${name} matches no Command Line key`);
@@ -187,20 +187,20 @@ async function keyCoverageScenario(context) {
 
 async function templates(context) {
   if (context.templateHive) return context.templateHive;
-  const file = await context.packageFile('sdk', 'Runic.Application.Templates');
+  const file = await context.packageFile('sdk', 'RunicArtifex.Application.Templates');
   const hive = join(context.work, 'template-hive');
   const result = context.run('templates', 'dotnet', ['new', 'install', file, '--debug:custom-hive', hive]);
-  if (result.code !== 0) throw new Error(`dotnet new install Runic.Application.Templates ${context.versions.sdk} failed; see ${result.log}`);
+  if (result.code !== 0) throw new Error(`dotnet new install RunicArtifex.Application.Templates ${context.versions.sdk} failed; see ${result.log}`);
   return (context.templateHive = hive);
 }
 
 async function templateApp(context, scenario, name, extra) {
   const hive = await templates(context);
   const output = join(context.work, name);
-  const created = context.run(scenario, 'dotnet', ['new', 'runic-app', '-n', name, '-o', output, '--debug:custom-hive', hive, ...extra]);
-  if (created.code !== 0) { context.fail(scenario, 'create', `dotnet new runic-app ${extra.join(' ')} failed: ${errorLines(created.output)[0] ?? created.log}`); return null; }
+  const created = context.run(scenario, 'dotnet', ['new', 'rax-app', '-n', name, '-o', output, '--debug:custom-hive', hive, ...extra]);
+  if (created.code !== 0) { context.fail(scenario, 'create', `dotnet new rax-app ${extra.join(' ')} failed: ${errorLines(created.output)[0] ?? created.log}`); return null; }
   // The patch path (D077.23): an upstream Translations patch is bound into this scratch application, so every scenario
-  // builds, tests and runs the candidate although runic-sdk's template still pins an earlier patch of its line.
+  // builds, tests and runs the candidate although rax-sdk's template still pins an earlier patch of its line.
   const binding = context.binding?.translations;
   if (binding) {
     try {
@@ -208,15 +208,15 @@ async function templateApp(context, scenario, name, extra) {
       context.note(scenario, `Patch path (D077.23): Translations ${binding.from.join(', ')} -> ${binding.to} in ${changed.length} files of the generated application.`);
     } catch (error) { context.fail(scenario, 'patch-binding', error.message); return null; }
   }
-  // A runic-sdk CI candidate's npm packages come from a local registry; the template's npm lock is bound to their
-  // integrities exactly as runic-sdk's template tests do (tests/templates).
+  // A rax-sdk CI candidate's npm packages come from a local registry; the template's npm lock is bound to their
+  // integrities exactly as rax-sdk's template tests do (tests/templates).
   if (context.npmRegistry && existsSync(join(output, 'Frontend/package.json'))) {
     const frontend = join(output, 'Frontend');
     context.run(scenario, 'npm', ['config', 'set', '--location=project', '@runic-artifex:registry', context.npmRegistry.url], { cwd: frontend });
     context.run(scenario, 'npm', ['config', 'set', '--location=project', 'fetch-timeout', '60000'], { cwd: frontend });
     const bound = context.run(scenario, 'bun', [join(context.root, 'tests/templates/bind-template-candidate-integrities.mjs'), join(frontend, 'package-lock.json'), ...context.npmRegistry.archives],
-      { env: { RUNIC_TEMPLATE_NPM_REGISTRY: context.npmRegistry.url } });
-    if (bound.code !== 0) { context.fail(scenario, 'npm', `The template's npm lock does not match the runic-sdk npm candidates: ${bindingError(bound.output)}`); return null; }
+      { env: { RAX_TEMPLATE_NPM_REGISTRY: context.npmRegistry.url } });
+    if (bound.code !== 0) { context.fail(scenario, 'npm', `The template's npm lock does not match the rax-sdk npm candidates: ${bindingError(bound.output)}`); return null; }
   }
   return output;
 }
@@ -234,33 +234,33 @@ function replaceOnce(text, search, replacement, file) {
 // The README patterns of Views.Translations and Translations.Hosting, plus a `cli` front end in German.
 function addHostingAndCommandLine(output, name, versions) {
   const project = join(output, `${name}.csproj`);
-  const anchor = '<PackageReference Include="Runic.Translations.Build"';
-  writeFileSync(project, replaceOnce(readFileSync(project, 'utf8'), anchor, `<PackageReference Include="Runic.Translations.Hosting" Version="${versions.translations}" />
-    <PackageReference Include="Runic.Translations.CommandLine" Version="${versions.translations}" />
-    <PackageReference Include="Runic.Application.Views.Translations" Version="${versions.sdk}" />
-    <PackageReference Include="Runic.CommandLine" Version="${versions.cli}" />
+  const anchor = '<PackageReference Include="RunicArtifex.Translations.Build"';
+  writeFileSync(project, replaceOnce(readFileSync(project, 'utf8'), anchor, `<PackageReference Include="RunicArtifex.Translations.Hosting" Version="${versions.translations}" />
+    <PackageReference Include="RunicArtifex.Translations.CommandLine" Version="${versions.translations}" />
+    <PackageReference Include="RunicArtifex.Application.Views.Translations" Version="${versions.sdk}" />
+    <PackageReference Include="RunicArtifex.CommandLine" Version="${versions.cli}" />
     ${anchor}`, `${name}.csproj`));
   const servicesPath = join(output, 'WorkspaceServices.cs');
   let services = readFileSync(servicesPath, 'utf8');
-  services = replaceOnce(services, 'using Runic.Translations;', 'using Runic.Translations;\nusing Runic.Translations.Hosting;\nusing Runic.Application.Views.Translations;', 'WorkspaceServices.cs');
+  services = replaceOnce(services, 'using RunicArtifex.Translations;', 'using RunicArtifex.Translations;\nusing RunicArtifex.Translations.Hosting;\nusing RunicArtifex.Application.Views.Translations;', 'WorkspaceServices.cs');
   const start = services.indexOf('        services.AddSingleton(provider =>'), end = services.indexOf('        return services;');
   if (start < 0 || end < start) throw new Error("The template's WorkspaceServices.cs changed: no translation registration to replace. Update eng/train/scenarios.mjs.");
-  services = `${services.slice(0, start)}        services.AddRunicTranslations().AddCatalog(AppTextCatalog.Registration, context => new AppText(context));
-        services.AddRunicViewsTranslations();
+  services = `${services.slice(0, start)}        services.AddRaxTranslations().AddCatalog(AppTextCatalog.Registration, context => new AppText(context));
+        services.AddRaxViewsTranslations();
 ${services.slice(end)}`;
   services = services.replaceAll('GetRequiredService<TranslationContext>()', 'GetRequiredService<ITranslationContext>()')
     .replaceAll('SupportedLanguage(TranslationContext translations', 'SupportedLanguage(ITranslationContext translations');
-  services = replaceOnce(services, 'await services.GetRequiredService<IRunicApplicationLocale>().SetLocaleAsync',
-    'var locale = services.GetRequiredService<IRunicApplicationLocale>();\n        locale.Follow(translations.SetLocaleAsync);\n        await locale.SetLocaleAsync', 'WorkspaceServices.cs');
+  services = replaceOnce(services, 'await services.GetRequiredService<IRaxApplicationLocale>().SetLocaleAsync',
+    'var locale = services.GetRequiredService<IRaxApplicationLocale>();\n        locale.Follow(translations.SetLocaleAsync);\n        await locale.SetLocaleAsync', 'WorkspaceServices.cs');
   writeFileSync(servicesPath, services);
   const programPath = join(output, 'Program.cs');
   writeFileSync(programPath, replaceOnce(readFileSync(programPath, 'utf8'), `using ${name};\n`,
     `using ${name};\n\nif (args is ["cli", ..]) return await ${name}.Cli.RunAsync(args[1..]);\n`, 'Program.cs'));
   writeFileSync(join(output, 'Cli.cs'), `using System.Globalization;
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
-using Runic.Translations;
-using Runic.Translations.CommandLine;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
+using RunicArtifex.Translations;
+using RunicArtifex.Translations.CommandLine;
 
 namespace ${name};
 
@@ -268,7 +268,7 @@ public static class Cli
 {
     public static async Task<int> RunAsync(string[] args)
     {
-        var culture = CultureInfo.GetCultureInfo(Environment.GetEnvironmentVariable("RUNIC_LOCALE") ?? "en");
+        var culture = CultureInfo.GetCultureInfo(Environment.GetEnvironmentVariable("RAX_LOCALE") ?? "en");
         ITranslationSnapshot snapshot = await AppTextCatalog.CreateProvider().GetSnapshotAsync(culture.Name);
         return await new CommandApp(GeneratedCommandCatalog.Create())
         {
@@ -294,9 +294,9 @@ async function desktopTemplate(context) {
   const built = buildAndTest(context, 'S3', output, name);
   const app = join(output, `bin/Debug/net10.0/${name}.dll`);
   if (!built && !existsSync(app)) return;
-  const missing = context.run('S3', 'dotnet', [app, 'cli', 'hello'], { env: { RUNIC_LOCALE: 'de' } });
+  const missing = context.run('S3', 'dotnet', [app, 'cli', 'hello'], { env: { RAX_LOCALE: 'de' } });
   // Translations 0.9.1's adapter said "Ein erforderliches Argument fehlt"; Command Line 0.12's catalog says "Das Argument name fehlt.",
-  // and 0.13 names the argument by its placeholder, "Das Argument <name> fehlt." (runic-cli-sdk#98).
+  // and 0.13 names the argument by its placeholder, "Das Argument <name> fehlt." (command-line#98).
   if (missing.code !== 2 || !/Ein erforderliches Argument fehlt|Das Argument \S+ fehlt/.test(missing.output))
     context.fail('S3', 'german', `cli hello without its argument: exit code ${missing.code} and '${missing.output.trim().split('\n')[0]}'; expected 2 and the German missing-argument diagnostic`);
   checkGerman(context, 'S3', missing.output);
@@ -316,12 +316,12 @@ async function tools(context) {
   const output = await templateApp(context, 'S5', 'ToolsApp', ['--translations', 'true']);
   if (!output) return;
   const manifest = JSON.parse(readFileSync(join(output, '.config/dotnet-tools.json'), 'utf8').replace(/^\s*\/\/.*$/gm, ''));
-  for (const [tool, expected] of [['dotnet-runic', sdk], ['dotnet-runic-translations', translations]])
+  for (const [tool, expected] of [['RunicArtifex.Tool', sdk], ['RunicArtifex.Translations.Tool', translations]])
     if (manifest.tools?.[tool]?.version !== expected)
       context.fail('S5', 'manifest', `The template's tool manifest pins ${tool} ${manifest.tools?.[tool]?.version ?? '(none)'}; this train's is ${expected} (R5)`);
   const restored = context.run('S5', 'dotnet', ['tool', 'restore'], { cwd: output });
   if (restored.code !== 0) { context.fail('S5', 'restore', `dotnet tool restore failed: ${errorLines(restored.output)[0] ?? restored.log}`); return; }
-  for (const [command, expected] of [['dotnet-runic', sdk], ['runic-translations', translations]]) {
+  for (const [command, expected] of [['RunicArtifex.Tool', sdk], ['rax-translations', translations]]) {
     const result = context.run('S5', 'dotnet', ['tool', 'run', command, '--version'], { cwd: output });
     if (result.code !== 0 || !result.output.split(/\s+/).includes(expected))
       context.fail('S5', 'run', `dotnet tool run ${command} --version: exit code ${result.code}, '${result.output.trim().split('\n')[0]}'; expected ${expected}`);
@@ -329,13 +329,13 @@ async function tools(context) {
   // doctor checks the restored Runic package set (compatibility-set); what the runner lacks, such as WebKitGTK for
   // desktop-runtime, is the machine's business, not the train's.
   if (!dotnet(context, 'S5', 'restore', ['restore'], { cwd: output })) return;
-  const doctor = context.run('S5', 'dotnet', ['tool', 'run', 'dotnet-runic', 'doctor'], { cwd: output });
+  const doctor = context.run('S5', 'dotnet', ['tool', 'run', 'RunicArtifex.Tool', 'doctor'], { cwd: output });
   const failed = [...doctor.output.matchAll(/^FAIL ([\w-]+): (.*)$/gm)];
   for (const [, check, message] of failed)
     if (machineChecks.has(check)) context.note('S5', `doctor ${check} (this machine, not the train): ${message}`);
-    else context.fail('S5', 'doctor', `dotnet runic doctor ${check}: ${message}`);
-  if (doctor.code !== 0 && !failed.length) context.fail('S5', 'doctor', `dotnet runic doctor exited ${doctor.code}: ${doctor.output.trim().split('\n').slice(-2).join(' | ')}`);
-  if (!/^PASS compatibility-set/m.test(doctor.output)) context.fail('S5', 'doctor', `dotnet runic doctor did not pass compatibility-set: ${(/^\w+ compatibility-set.*$/m.exec(doctor.output) ?? ['no result'])[0]}`);
+    else context.fail('S5', 'doctor', `dotnet rax doctor ${check}: ${message}`);
+  if (doctor.code !== 0 && !failed.length) context.fail('S5', 'doctor', `dotnet rax doctor exited ${doctor.code}: ${doctor.output.trim().split('\n').slice(-2).join(' | ')}`);
+  if (!/^PASS compatibility-set/m.test(doctor.output)) context.fail('S5', 'doctor', `dotnet rax doctor did not pass compatibility-set: ${(/^\w+ compatibility-set.*$/m.exec(doctor.output) ?? ['no result'])[0]}`);
 }
 
 // doctor checks that describe the machine rather than the packages.
@@ -346,26 +346,26 @@ const machineChecks = new Set(['javascript-runtime', 'package-manager', 'desktop
 async function ranges(context) {
   const { cli, translations } = context.versions;
   const failures = [...lintLockstep(context.sources), ...lintRanges(context.sources)];
-  const template = await context.packageFile('sdk', 'Runic.Application.Templates');
+  const template = await context.packageFile('sdk', 'RunicArtifex.Application.Templates');
   if (template) {
     const pins = lintTemplatePins(nupkgTexts(template, /\.csproj$|dotnet-tools\.json$/), translations, { bound: context.binding?.translations?.from ?? [] });
     failures.push(...pins.failures);
-    if (!pins.pins.length) failures.push({ check: 'template-pin', message: 'Runic.Application.Templates pins no Runic.Translations version; update lintTemplatePins' });
+    if (!pins.pins.length) failures.push({ check: 'template-pin', message: 'RunicArtifex.Application.Templates pins no RunicArtifex.Translations version; update lintTemplatePins' });
   }
   const tools = await bundlingTools(context);
   failures.push(...lintToolPins(tools, cli, { bound: context.binding?.cli?.from ?? [] }));
   for (const line of describeBinding(context.binding ?? {})) context.note('S6', `Patch path (D077.23): ${line} (R5 and R1 for patches).`);
   for (const failure of failures) context.fail('S6', failure.check, failure.message);
   const count = Object.values(context.sources).reduce((sum, source) => sum + source.packages.length, 0);
-  context.note('S6', `Checked ${count} packages; tools bundling Runic.CommandLine: ${tools.map(tool => `${tool.id} ${tool.bundled.join('/') || '-'}`).join(', ')}.`);
+  context.note('S6', `Checked ${count} packages; tools bundling RunicArtifex.CommandLine: ${tools.map(tool => `${tool.id} ${tool.bundled.join('/') || '-'}`).join(', ')}.`);
 }
 
-// The tools that may bundle Runic.CommandLine privately, with the versions they bundle.
+// The tools that may bundle RunicArtifex.CommandLine privately, with the versions they bundle.
 async function bundlingTools(context) {
   const tools = [];
-  for (const [repo, id] of [['sdk', 'dotnet-runic'], ['sdk', 'Runic.Create'], ['sdk', 'Runic.Assets'], ['translations', 'dotnet-runic-translations']]) {
+  for (const [repo, id] of [['sdk', 'RunicArtifex.Tool'], ['sdk', 'RunicArtifex.Create'], ['sdk', 'RunicArtifex.Assets'], ['translations', 'RunicArtifex.Translations.Tool']]) {
     const file = await context.packageFile(repo, id);
-    if (file) tools.push({ id, version: context.sources[repo].packages.find(item => item.id === id).version, bundled: bundledVersions(file, 'Runic.CommandLine') });
+    if (file) tools.push({ id, version: context.sources[repo].packages.find(item => item.id === id).version, bundled: bundledVersions(file, 'RunicArtifex.CommandLine') });
   }
   return tools;
 }
@@ -373,7 +373,7 @@ async function bundlingTools(context) {
 // The patch path's binding for this gate run (eng/train/patch.mjs): from the packed template's Translations pins and
 // the Command Line versions the tools bundle.
 export async function bindingFor(context, row) {
-  const template = await context.packageFile('sdk', 'Runic.Application.Templates');
+  const template = await context.packageFile('sdk', 'RunicArtifex.Application.Templates');
   const templatePins = template ? lintTemplatePins(nupkgTexts(template, /\.csproj$|dotnet-tools\.json$/), context.versions.translations).pins : [];
   const bundled = (await bundlingTools(context)).flatMap(tool => tool.bundled);
   return patchBinding({ row, versions: context.versions, templatePins, bundled });
@@ -392,18 +392,18 @@ async function wpf(context) {
     <OutputType>Library</OutputType>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Runic.Application.Views.Wpf" Version="${sdk}" />
-    <PackageReference Include="Runic.Application.Views.Translations" Version="${sdk}" />
-    <PackageReference Include="Runic.Translations" Version="${translations}" />
-    <PackageReference Include="Runic.Translations.Hosting" Version="${translations}" />
-    <PackageReference Include="Runic.Translations.Wpf" Version="${translations}" />
-    <PackageReference Include="Runic.CommandLine" Version="${cli}" />
+    <PackageReference Include="RunicArtifex.Application.Views.Wpf" Version="${sdk}" />
+    <PackageReference Include="RunicArtifex.Application.Views.Translations" Version="${sdk}" />
+    <PackageReference Include="RunicArtifex.Translations" Version="${translations}" />
+    <PackageReference Include="RunicArtifex.Translations.Hosting" Version="${translations}" />
+    <PackageReference Include="RunicArtifex.Translations.Wpf" Version="${translations}" />
+    <PackageReference Include="RunicArtifex.CommandLine" Version="${cli}" />
   </ItemGroup>
 </Project>
 `);
   write(join(directory, 'Wiring.cs'), `using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views.Translations;
-using Runic.Translations.Hosting;
+using RunicArtifex.Application.Views.Translations;
+using RunicArtifex.Translations.Hosting;
 
 namespace WpfConsumer;
 
@@ -411,8 +411,8 @@ public static class Wiring
 {
     public static IServiceCollection AddTranslations(IServiceCollection services)
     {
-        services.AddRunicTranslations();
-        services.AddRunicViewsTranslations();
+        services.AddRaxTranslations();
+        services.AddRaxViewsTranslations();
         return services;
     }
 }
@@ -425,19 +425,19 @@ public static class Wiring
 async function editor(context) {
   const source = context.sources.translations;
   const ref = source.kind === 'run' ? source.run.headSha : `v${context.versions.translations}`;
-  const checkout = join(context.work, 'runic-translations-sdk');
+  const checkout = join(context.work, 'translations');
   mkdirSync(checkout, { recursive: true });
   for (const args of [['init', '-q'], ['fetch', '-q', '--depth', '1', `https://github.com/${source.repository}.git`, ref], ['checkout', '-q', 'FETCH_HEAD']]) {
     const result = context.run('S8', 'git', args, { cwd: checkout });
     if (result.code !== 0) { context.fail('S8', 'checkout', `git ${args[0]} ${ref} failed: ${result.output.trim().split('\n').at(-1)}`); return; }
   }
-  const cswebui = context.sources.sdk.packages.find(item => item.id === 'Runic.Application.Views.CsWebUi')?.version;
+  const cswebui = context.sources.sdk.packages.find(item => item.id === 'RunicArtifex.Application.Views.CsWebUi')?.version;
   // Only the SDK comes from the candidate; the editor keeps its own Command Line pin, and builds Translations from source.
   const config = join(context.work, 'nuget.editor.config');
   writeNugetConfig(config, { cli: null, translations: null, sdk: context.feeds.sdk });
-  dotnet(context, 'S8', 'build', ['build', 'apps/translations-editor/Runic.Translations.Editor.csproj', '-c', 'Release',
-    `-p:RunicSdkDependencyVersion=${context.versions.sdk}`, `-p:RunicSdkCsWebUiDependencyVersion=${cswebui}`,
-    '-p:RunicApplicationFrontendInstallEnabled=false', '-p:RunicApplicationFrontendBuildEnabled=false',
+  dotnet(context, 'S8', 'build', ['build', 'apps/translations-editor/RunicArtifex.Translations.Editor.csproj', '-c', 'Release',
+    `-p:RaxSdkDependencyVersion=${context.versions.sdk}`, `-p:RaxSdkCsWebUiDependencyVersion=${cswebui}`,
+    '-p:RaxApplicationFrontendInstallEnabled=false', '-p:RaxApplicationFrontendBuildEnabled=false',
     `-p:RestoreConfigFile=${config}`, '-p:RestoreLockedMode=false'], { cwd: checkout });
-  context.note('S8', `Translations editor at ${ref} with runic-sdk ${context.versions.sdk} (Views.CsWebUi ${cswebui}); informational, never fails the gate.`);
+  context.note('S8', `Translations editor at ${ref} with rax-sdk ${context.versions.sdk} (Views.CsWebUi ${cswebui}); informational, never fails the gate.`);
 }

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/assets.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxAssetsShippingProject>true</RaxAssetsShippingProject>
+    <AssemblyName>RunicArtifex.Assets.AspNetCore</AssemblyName>
+    <RootNamespace>RunicArtifex.Assets.AspNetCore</RootNamespace>
+    <PackageId>RunicArtifex.Assets.AspNetCore</PackageId>
+    <Description>ASP.NET Core endpoint integration for Runic Assets.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Assets/RunicArtifex.Assets.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/assets.targets" />
+</Project>

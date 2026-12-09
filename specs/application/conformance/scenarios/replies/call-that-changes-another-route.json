@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "replies.call-that-changes-another-route.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "replies",
   "roles": ["producer","client"],
   "description": "A command on one route that changes another: the other route's frame comes before the reply, whose revision is its own route's.",

@@ -1,8 +1,8 @@
 { lib, pkgs, ... }:
 {
   imports = [ ./common.nix ];
-  networking.hostName = "runic-headless-gnome";
-  system.name = "runic-headless-gnome";
+  networking.hostName = "runic-artifex-headless-gnome";
+  system.name = "runic-artifex-headless-gnome";
   services.desktopManager.gnome.enable = true;
   services.displayManager.gdm.enable = false;
   i18n.inputMethod = {
@@ -10,13 +10,13 @@
     type = "ibus";
     ibus.engines = [ pkgs.ibus-engines.libpinyin ];
   };
-  systemd.user.services.runic-headless-desktop = {
+  systemd.user.services.rax-headless-desktop = {
     description = "Independent headless GNOME test session";
     wantedBy = [ "default.target" ];
     environment = {
       XDG_SESSION_TYPE = "wayland";
       XDG_CURRENT_DESKTOP = "GNOME";
-      WAYLAND_DISPLAY = "runic-wayland";
+      WAYLAND_DISPLAY = "rax-wayland";
       LIBGL_ALWAYS_SOFTWARE = "1";
     };
     serviceConfig = {
@@ -27,7 +27,7 @@
   systemd.user.services."org.gnome.Shell@".overrideStrategy = "asDropin";
   systemd.user.services."org.gnome.Shell@".serviceConfig.ExecStart = [
     ""
-    "${pkgs.gnome-shell}/bin/gnome-shell --wayland --no-x11 --headless --virtual-monitor 2880x1800 --wayland-display runic-wayland"
+    "${pkgs.gnome-shell}/bin/gnome-shell --wayland --no-x11 --headless --virtual-monitor 2880x1800 --wayland-display rax-wayland"
   ];
   # Keep the ordinary session manager/portal dependencies. Only the compositor
   # backend changes; starting Shell alone omits graphical-session startup.
@@ -45,6 +45,6 @@
     };
   } ];
   systemd.user.settings.Manager.DefaultEnvironment = [
-    "XDG_CURRENT_DESKTOP=GNOME" "XDG_SESSION_TYPE=wayland" "WAYLAND_DISPLAY=runic-wayland"
+    "XDG_CURRENT_DESKTOP=GNOME" "XDG_SESSION_TYPE=wayland" "WAYLAND_DISPLAY=rax-wayland"
   ];
 }

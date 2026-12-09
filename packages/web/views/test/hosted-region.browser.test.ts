@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { chromium, type Browser, type BrowserContext, type Frame, type Page } from "playwright-core";
-import type { RunicHostedRegionElement } from "../dist/experimental.js";
+import type { RaxHostedRegionElement } from "../dist/experimental.js";
 
-// <runic-hosted-region> in Chromium (hosted-regions/1): a host page on http://localhost with a fake producer behind
+// <rax-hosted-region> in Chromium (hosted-regions/1): a host page on http://localhost with a fake producer behind
 // its Bridge, and a guest page on another origin (http://127.0.0.1), so the frame is cross-origin as in a real host.
 // The producer records the page's requests; the test pushes what the host decides.
 const dist = new URL("../dist/", import.meta.url);
@@ -13,18 +13,18 @@ const guestOrigin = "http://127.0.0.1";
 
 const hostPage = (features: string, slots: string) => `<!doctype html><html><body style="margin:0">
 <button id="before">Before</button>
-<runic-hosted-region id="region" name="check" style="height:200px">
+<rax-hosted-region id="region" name="check" style="height:200px">
   <p slot="fallback" id="fallback">The check is not running.</p>
   <p slot="ended" id="ended">The check ended.</p>
   ${slots}
-</runic-hosted-region>
+</rax-hosted-region>
 <button id="after">After</button>
 <div style="height:3000px"></div>
 <script type="module">
 import { defineHostedRegion } from "/dist/experimental.js";
 const listeners = new Set();
 const requests = [];
-globalThis.__runicBridge = {
+globalThis.__raxBridge = {
   isConnected: () => true,
   async request(text) {
     const message = JSON.parse(text);
@@ -39,8 +39,8 @@ globalThis.__runicBridge = {
 const events = [];
 const details = [];
 const region = document.getElementById("region");
-region.addEventListener("runicregionstatechange", event => { events.push(event.detail.state); details.push(event.detail); });
-region.addEventListener("runicregiontitlechange", event => events.push("title:" + event.detail.title));
+region.addEventListener("raxregionstatechange", event => { events.push(event.detail.state); details.push(event.detail); });
+region.addEventListener("raxregiontitlechange", event => events.push("title:" + event.detail.title));
 defineHostedRegion();
 globalThis.regionTest = {
   requests, events, details,
@@ -128,7 +128,7 @@ async function guestFrame(tab: Page): Promise<Frame> {
   return assert.fail("The guest's frame did not load.");
 }
 
-async function attach(tab: Page, src = `${guestOrigin}/_runic_frame/code-1`, title: string | null = "System check"): Promise<Frame> {
+async function attach(tab: Page, src = `${guestOrigin}/_rax_frame/code-1`, title: string | null = "System check"): Promise<Frame> {
   await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src, title, allow: "" });
   const frame = await guestFrame(tab);
   await tab.waitForFunction(() => document.getElementById("region")!.getAttribute("state") === "attached");
@@ -158,7 +158,7 @@ test("Chromium: the region declares itself, reports its size and place, and show
 
     // Created by script, as frameworks create it, with its attributes set as properties.
     assert.deepEqual(await tab.evaluate(() => {
-      const created = document.createElement("runic-hosted-region");
+      const created = document.createElement("rax-hosted-region");
       const before = created.getAttribute("state");
       created.name = "other";
       created.sizing = "content-height";
@@ -203,10 +203,10 @@ test("Chromium: a frame push shows the guest's page in a sandboxed cross-origin 
     const moved = (await requests(tab)).slice(before).map(request => request["kind"]);
     assert.deepEqual(moved.filter(kind => kind !== "hosted-region-state"), ["hosted-region-remove", "hosted-region-declare"]);
     assert.equal(await state(tab), "waiting");
-    assert.deepEqual(guestLoads, ["/_runic_frame/code-1"], "The frame's address loaded more than once.");
+    assert.deepEqual(guestLoads, ["/_rax_frame/code-1"], "The frame's address loaded more than once.");
 
     // ended shows the slot of that state, and the frame is gone.
-    await attach(tab, `${guestOrigin}/_runic_frame/code-2`);
+    await attach(tab, `${guestOrigin}/_rax_frame/code-2`);
     await push(tab, { kind: "hosted-region-empty", name: "check", reason: "ended" });
     assert.equal(await state(tab), "ended");
     assert.equal(tab.frames().length, 1, "The frame stayed after the region was emptied.");
@@ -242,7 +242,7 @@ test("Chromium: the frame's color-scheme follows the region's colorScheme, also 
   const { context, tab, errors } = await open(undefined, true,
     "default-src 'self'; script-src 'self' 'unsafe-inline'; frame-src http:; object-src 'none'; base-uri 'self'");
   try {
-    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_runic_frame/code-1`, title: null,
+    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_rax_frame/code-1`, title: null,
       allow: "", colorScheme: "dark" });
     const frame = await guestFrame(tab);
     const element = (await frame.frameElement()) as import("playwright-core").ElementHandle<HTMLIFrameElement>;
@@ -262,7 +262,7 @@ test("Chromium: the frame's color-scheme follows the region's colorScheme, also 
     assert.deepEqual(await scheme(), ["", "normal"]);
     // New content without the member does not keep the earlier content's scheme.
     await push(tab, { kind: "hosted-region-update", name: "check", colorScheme: "dark" });
-    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_runic_frame/code-2`, title: null, allow: "" });
+    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_rax_frame/code-2`, title: null, allow: "" });
     await tab.waitForFunction(() => document.getElementById("region")!.getAttribute("state") === "attached");
     const next = (await (await guestFrame(tab)).frameElement()) as import("playwright-core").ElementHandle<HTMLIFrameElement>;
     assert.deepEqual(await next.evaluate(frame => [frame.src.endsWith("code-2"), frame.style.colorScheme]), [true, ""]);
@@ -333,7 +333,7 @@ test("Chromium: the region reports how the focus entered it", { timeout: 60_000,
 test("Chromium: focus that the guest's script takes counts as script", { timeout: 60_000, skip }, async () => {
   const { context, tab } = await open();
   try {
-    await attach(tab, `${guestOrigin}/_runic_frame/code-1?steal=5500`);
+    await attach(tab, `${guestOrigin}/_rax_frame/code-1?steal=5500`);
     await tab.evaluate(() => (document.getElementById("before") as HTMLElement).focus());
     await tab.waitForTimeout(6_000);
     const taken = await tab.evaluate(() => document.activeElement?.id);
@@ -374,12 +374,12 @@ test("Chromium: with hosted-region-loading/1, a failed frame load keeps the regi
     await tab.waitForFunction(() => document.getElementById("region")!.hasAttribute("stalled"));
     assert.equal(await state(tab), "loading");
     assert.deepEqual([await shown(tab, "stalled"), await shown(tab, "loading")], [true, false]);
-    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RunicHostedRegionElement).stalled), true);
+    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RaxHostedRegionElement).stalled), true);
     const stalled = (await tab.evaluate(() => (globalThis as unknown as Test).regionTest.details)).at(-1);
     assert.deepEqual(stalled, { state: "loading", previous: "loading", stalled: true, reason: null });
 
     // New content loads the guest's page, which loads; without the host's word, the region still loads.
-    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_runic_frame/code-1`, title: null, allow: "" });
+    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_rax_frame/code-1`, title: null, allow: "" });
     assert.equal(await tab.evaluate(() => document.getElementById("region")!.hasAttribute("stalled")), false, "New content kept the region stalled.");
     await guestFrame(tab);
     await tab.waitForFunction(() => (globalThis as unknown as Test).regionTest.requests.filter(request => request.kind === "hosted-region-loaded").length === 2);
@@ -406,13 +406,13 @@ test("Chromium: a failure the host declares shows the failed slot with its reaso
   const { context, tab, errors } = await open(loadingFeatures, true, undefined, loadingSlots);
   try {
     const region = () => tab.evaluate(() => {
-      const element = document.getElementById("region") as unknown as RunicHostedRegionElement;
+      const element = document.getElementById("region") as unknown as RaxHostedRegionElement;
       return { state: element.state, stalled: element.stalled, reason: element.failureReason };
     });
     // retry asks only for a failed region.
-    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RunicHostedRegionElement).retry()), false);
+    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RaxHostedRegionElement).retry()), false);
     await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: refused, title: null, allow: "" });
-    await tab.waitForFunction(() => (document.getElementById("region") as unknown as RunicHostedRegionElement).state === "loading");
+    await tab.waitForFunction(() => (document.getElementById("region") as unknown as RaxHostedRegionElement).state === "loading");
     await push(tab, { kind: "hosted-region-empty", name: "check", reason: "failed", failure: "unreachable" });
     assert.deepEqual(await region(), { state: "failed", stalled: false, reason: "unreachable" });
     assert.equal(tab.frames().length, 1, "The failed frame stayed.");
@@ -421,17 +421,17 @@ test("Chromium: a failure the host declares shows the failed slot with its reaso
       { state: "failed", previous: "loading", stalled: false, reason: "unreachable" });
 
     // The page asks again; the host decides, and its new content loads the region again.
-    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RunicHostedRegionElement).retry()), true);
+    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RaxHostedRegionElement).retry()), true);
     await tab.waitForFunction(() => (globalThis as unknown as Test).regionTest.requests.some(request => request.kind === "hosted-region-retry"));
     const retry = (await requests(tab)).find(request => request["kind"] === "hosted-region-retry")!;
     assert.deepEqual(retry, { kind: "hosted-region-retry", name: "check", session: retry["session"] });
     // Still failed until the host answers with content: the page never picks an address.
     assert.equal((await region()).state, "failed");
-    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_runic_frame/code-2`, title: null, allow: "" });
+    await push(tab, { kind: "hosted-region-content", name: "check", embedding: "frame", src: `${guestOrigin}/_rax_frame/code-2`, title: null, allow: "" });
     assert.deepEqual(await region(), { state: "loading", stalled: false, reason: null });
     await push(tab, { kind: "hosted-region-update", name: "check", connected: true });
     assert.equal(await state(tab), "attached");
-    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RunicHostedRegionElement).retry()), false, "An attached region asked again.");
+    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RaxHostedRegionElement).retry()), false, "An attached region asked again.");
     // A failure without a reason.
     await push(tab, { kind: "hosted-region-empty", name: "check", reason: "failed" });
     assert.deepEqual(await region(), { state: "failed", stalled: false, reason: null });
@@ -465,7 +465,7 @@ test("Chromium: a host without hosted-region-loading/1 attaches the region on it
     // Its failure reaches the page as detached; and a page cannot ask such a host again.
     await push(tab, { kind: "hosted-region-empty", name: "check", reason: "detached" });
     assert.equal(await state(tab), "detached");
-    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RunicHostedRegionElement).retry()), false);
+    assert.equal(await tab.evaluate(() => (document.getElementById("region") as unknown as RaxHostedRegionElement).retry()), false);
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
 });

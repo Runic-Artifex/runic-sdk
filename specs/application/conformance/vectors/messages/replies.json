@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "messages.replies",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "messages",
   "description": "Replies as a client reads them, given the kind of the request they answer. invalid means the call rejects with failed (an invalid response).",
   "roles": ["client"],
@@ -12,7 +12,7 @@
       "request": "hello",
       "input": {
         "encoding": "json",
-        "value": {"ok":true,"protocol":4,"implementation":{"name":"Runic.Application.Views","version":"0.13.0"}}
+        "value": {"ok":true,"protocol":4,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.13.0"}}
       },
       "expect": {"result":"valid"}
     },

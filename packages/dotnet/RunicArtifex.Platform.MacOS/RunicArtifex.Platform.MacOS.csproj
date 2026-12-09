@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <PackageId>RunicArtifex.Platform.MacOS</PackageId>
+    <Description>AppKit owned file dialogs, scoped file access, text clipboard, desktop services and privileged actions for Runic on macOS.</Description>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The privileged-action targets report RAXPA diagnostics with links to docs/diagnostics.md at the release tag. -->
+    <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+    <!-- The argument checks of IDesktopApplications, shared with RunicArtifex.Platform so every platform rejects the same calls. -->
+    <Compile Include="../RunicArtifex.Platform/DesktopApplicationNames.cs" Link="Shared/DesktopApplicationNames.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="buildTransitive/RunicArtifex.Platform.MacOS.targets" Pack="true" PackagePath="buildTransitive/" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

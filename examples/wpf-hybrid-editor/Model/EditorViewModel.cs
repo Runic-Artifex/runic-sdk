@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Runic.Application.Views;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
 
 namespace HybridNotes;
 
@@ -12,7 +12,7 @@ public sealed partial class EditorViewModel : ObservableObject, INavigationIniti
     private readonly INoteStore _store;
     private readonly LeaveConfirmation _leave;
     // The edited values against the last saved note: IsDirty, Accept after a save, Revert on discard.
-    private readonly RunicEditSession<(string Title, string Body)> _session;
+    private readonly RaxEditSession<(string Title, string Body)> _session;
     private Note _saved = new(0, "", "");
     private bool _disposed;
 
@@ -107,4 +107,4 @@ public sealed partial class EditorViewModel : ObservableObject, INavigationIniti
 }
 
 // This is a logical web View, not a Runic Window or a second model owner.
-public sealed partial class EditorWebView : RunicView<EditorViewModel>;
+public sealed partial class EditorWebView : RaxView<EditorViewModel>;

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "errors.capacity-of-presentations.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "errors",
   "roles": ["producer"],
   "description": "A connection holds at most 64 presentations per route; the 65th open is rejected with capacity.",

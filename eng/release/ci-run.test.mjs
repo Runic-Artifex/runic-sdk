@@ -1,7 +1,7 @@
 import { test, expect } from 'bun:test';
 import { successfulCiRuns, selectCiRun, missingReleaseJobs, selectArtifact, findCiPackages, refuseTrainFeed, QUEUE_BRANCH } from './ci-run.mjs';
 import { releaseJobs } from '../ci/platforms.mjs';
-const repository = 'Runic-Artifex/runic-sdk', sha = 'a'.repeat(40);
+const repository = 'Runic-Artifex/sdk', sha = 'a'.repeat(40);
 const run = (id, extra = {}) => ({id, head_sha: sha, event: 'push', head_branch: 'main', path: '.github/workflows/ci.yml',
   repository: {full_name: repository}, head_repository: {full_name: repository}, status: 'completed', conclusion: 'success',
   html_url: `https://github.com/${repository}/actions/runs/${id}`, ...extra});
@@ -22,7 +22,7 @@ test('selects the newest successful push, scheduled, manual or merge queue run o
     expect((await selectCiRun([run(4, {event})], {repository, sha}, jobs({}))).id).toBe(4);
   for (const other of [{head_sha: 'b'.repeat(40)}, {event: 'pull_request'}, {head_branch: 'feature'},
     {event: 'merge_group'}, {event: 'merge_group', head_branch: 'gh-readonly-queue/release/pr-7-' + 'c'.repeat(40)},
-    {path: '.github/workflows/publish-preview.yml'}, {head_repository: {full_name: 'fork/runic-sdk'}}])
+    {path: '.github/workflows/publish-preview.yml'}, {head_repository: {full_name: 'fork/sdk'}}])
     expect(() => successfulCiRuns([run(9, other)], {repository, sha})).toThrow('No run of .github/workflows/ci.yml on main or in its merge queue');
 });
 // D077.22: the queue moves main to exactly the commit its run tested.
@@ -59,9 +59,9 @@ test('a run that skipped or lacks a Windows or macOS leg is rejected, and an old
   await expect(selectCiRun([run(7)], {repository, sha}, partial)).rejects.toThrow('Dispatch SDK CI on main');
 });
 test('requires the single unexpired package artifact of that run', () => {
-  const artifact = {id: 70, name: 'runic-sdk-7', expired: false, workflow_run: {id: 7, head_sha: sha}};
+  const artifact = {id: 70, name: 'rax-sdk-7', expired: false, workflow_run: {id: 7, head_sha: sha}};
   expect(selectArtifact([artifact, {...artifact, name: 'sdk-build-7'}], run(7))).toBe(artifact);
-  expect(() => selectArtifact([], run(7))).toThrow('no single runic-sdk-7');
+  expect(() => selectArtifact([], run(7))).toThrow('no single rax-sdk-7');
   expect(() => selectArtifact([{...artifact, expired: true}], run(7))).toThrow('expired');
   expect(() => selectArtifact([{...artifact, workflow_run: {id: 7, head_sha: 'c'.repeat(40)}}], run(7))).toThrow();
   expect(() => selectArtifact([{...artifact, id: undefined}], run(7))).toThrow('no id');
@@ -70,11 +70,11 @@ test('queries GitHub for runs of the commit, their jobs, and reports the run and
   const requests = [];
   const fetchImpl = async (url, init) => {
     requests.push({url: new URL(url), auth: init.headers.authorization});
-    const artifacts = [{id: 80, name: 'runic-sdk-8', expired: false, workflow_run: {id: 8, head_sha: sha}}];
+    const artifacts = [{id: 80, name: 'rax-sdk-8', expired: false, workflow_run: {id: 8, head_sha: sha}}];
     return Response.json(url.includes('/artifacts') ? {artifacts: artifacts.filter(a => a.name === new URL(url).searchParams.get('name'))}
       : url.includes('/jobs') ? {jobs: complete()} : {workflow_runs: new URL(url).searchParams.has('event') ? [] : [run(8)]});
   };
-  expect(await findCiPackages({repository, sha, token: 't', fetchImpl})).toEqual({runId: '8', runUrl: run(8).html_url, artifact: 'runic-sdk-8', artifactId: '80'});
+  expect(await findCiPackages({repository, sha, token: 't', fetchImpl})).toEqual({runId: '8', runUrl: run(8).html_url, artifact: 'rax-sdk-8', artifactId: '80'});
   expect(requests[0].url.pathname).toBe(`/repos/${repository}/actions/workflows/ci.yml/runs`);
   expect(Object.fromEntries(requests[0].url.searchParams)).toMatchObject({head_sha: sha, branch: 'main'});
   expect(requests[0].url.searchParams.has('event')).toBe(false);
@@ -93,19 +93,19 @@ test('finds a merge queue run of a commit on main through the compare API', asyn
     const {pathname, searchParams} = new URL(url);
     requests.push(pathname);
     if (pathname.endsWith(`/compare/${sha}...main`)) return status ? Response.json({status}) : new Response('', {status: 404});
-    if (pathname.endsWith('/artifacts')) return Response.json({artifacts: searchParams.get('name') === 'runic-sdk-5'
-      ? [{id: 50, name: 'runic-sdk-5', expired: false, workflow_run: {id: 5, head_sha: sha}}] : []});
+    if (pathname.endsWith('/artifacts')) return Response.json({artifacts: searchParams.get('name') === 'rax-sdk-5'
+      ? [{id: 50, name: 'rax-sdk-5', expired: false, workflow_run: {id: 5, head_sha: sha}}] : []});
     if (pathname.endsWith('/jobs')) return Response.json({jobs: pathname.includes('/runs/8/') ? complete().map(job => ({...job, conclusion: 'skipped'})) : complete()});
     return Response.json({workflow_runs: searchParams.get('event') === 'merge_group' ? [queued(5)] : [run(8)]});
   };
   for (const status of ['identical', 'ahead'])
-    expect(await findCiPackages({repository, sha, token: 't', fetchImpl: fetchFor(status)})).toEqual({runId: '5', runUrl: queued(5).html_url, artifact: 'runic-sdk-5', artifactId: '50'});
+    expect(await findCiPackages({repository, sha, token: 't', fetchImpl: fetchFor(status)})).toEqual({runId: '5', runUrl: queued(5).html_url, artifact: 'rax-sdk-5', artifactId: '50'});
   expect(requests).toContain(`/repos/${repository}/compare/${sha}...main`);
   for (const status of ['behind', 'diverged', null])
     await expect(findCiPackages({repository, sha, token: 't', fetchImpl: fetchFor(status)})).rejects.toThrow('is not on main');
 });
 test('refuses a CI run built against the train feed', async () => {
-  expect(() => refuseTrainFeed([{name: 'runic-sdk-8'}], run(8))).not.toThrow();
+  expect(() => refuseTrainFeed([{name: 'rax-sdk-8'}], run(8))).not.toThrow();
   expect(() => refuseTrainFeed([{name: 'train-feed'}], run(8))).toThrow('cannot be published');
   const fetchImpl = async url => Response.json(url.includes('/artifacts') ? {artifacts: [{id: 81, name: 'train-feed'}]}
     : url.includes('/jobs') ? {jobs: complete()} : {workflow_runs: [run(8)]});

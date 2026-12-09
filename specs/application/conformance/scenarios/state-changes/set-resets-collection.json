@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.set-resets-collection.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "A reset of a keyed collection is a set of the field, with the derived members, instead of a full state.",

@@ -1,8 +1,8 @@
 name: Flaky tests
 description: >-
   The recorded single retry and the quarantine (eng/ci/README.md, "Recorded retries" and "Quarantine"). With mode
-  start, before the tests: names the record file in RUNIC_RETRIED_TESTS, without which no [RecordedRetry] test is
-  retried, and the quarantine list in RUNIC_QUARANTINE, so the tests it lists are skipped. With mode report, as the
+  start, before the tests: names the record file in RAX_RETRIED_TESTS, without which no [RecordedRetry] test is
+  retried, and the quarantine list in RAX_QUARANTINE, so the tests it lists are skipped. With mode report, as the
   job's last step (if: always()): runs this job and leg's quarantined tests without failing the job, then a warning
   and a job summary line for each retry and each quarantined test that failed, and the record as the artifact
   flaky-tests-<job>-<leg>-<attempt>, which eng/ci/flakes.mjs counts as a sighting of each test.
@@ -22,9 +22,9 @@ runs:
       env:
         LEG: ${{ inputs.leg }}
       run: |
-        echo "RUNIC_RETRIED_TESTS=$RUNNER_TEMP/retried-tests.jsonl" >> "$GITHUB_ENV"
-        echo "RUNIC_RETRIED_TESTS_LEG=$LEG" >> "$GITHUB_ENV"
-        echo "RUNIC_QUARANTINE=$GITHUB_WORKSPACE/eng/ci/flakes.json" >> "$GITHUB_ENV"
+        echo "RAX_RETRIED_TESTS=$RUNNER_TEMP/retried-tests.jsonl" >> "$GITHUB_ENV"
+        echo "RAX_RETRIED_TESTS_LEG=$LEG" >> "$GITHUB_ENV"
+        echo "RAX_QUARANTINE=$GITHUB_WORKSPACE/eng/ci/flakes.json" >> "$GITHUB_ENV"
     # The quarantined tests run here, after the job's own steps, on the same leg; their failure is recorded, not fatal.
     - name: Run the quarantined tests
       if: inputs.mode == 'report' && !cancelled()
@@ -37,12 +37,12 @@ runs:
       id: report
       if: inputs.mode == 'report'
       shell: bash
-      run: node eng/ci/retried-tests.mjs report "$RUNIC_RETRIED_TESTS"
+      run: node eng/ci/retried-tests.mjs report "$RAX_RETRIED_TESTS"
     # A diagnostic upload (continue-on-error): the warnings above already name every retry in the run's annotations.
     - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       if: inputs.mode == 'report' && steps.report.outputs.retried == 'true'
       continue-on-error: true
       with:
         name: flaky-tests-${{ github.job }}-${{ inputs.leg }}-${{ github.run_attempt }}
-        path: ${{ env.RUNIC_RETRIED_TESTS }}
+        path: ${{ env.RAX_RETRIED_TESTS }}
         retention-days: 30

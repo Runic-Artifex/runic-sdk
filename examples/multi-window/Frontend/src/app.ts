@@ -1,11 +1,11 @@
 import { configureTranslatedText, resolveText, subscribeText, syncDocumentLocale, textLocale } from "@runic-artifex/views";
 import { connectProject } from "./generated/project";
 // The catalog's ESM, which the .NET build generates from Frontend/translations (MultiWindow.csproj).
-import { m } from "../.runic/translations/messages.js";
-import { configureSharedLocaleResolver, createLocaleSource, localeDirection, locales } from "../.runic/translations/runtime.js";
-import { resolveTextReference } from "../.runic/translations/transport.js";
+import { m } from "../.rax/translations/messages.js";
+import { configureSharedLocaleResolver, createLocaleSource, localeDirection, locales } from "../.rax/translations/runtime.js";
+import { resolveTextReference } from "../.rax/translations/transport.js";
 
-// The Window's language comes from the application (IRunicApplicationLocale); until it arrives, the page uses the
+// The Window's language comes from the application (IRaxApplicationLocale); until it arrives, the page uses the
 // browser's. The page's own m.*() text and the ViewModel's text references both follow it.
 const locale = createLocaleSource({ initialLocale: navigator.language });
 configureSharedLocaleResolver(() => textLocale() ?? locale.getRequestedLocale());
@@ -30,7 +30,7 @@ const language = document.querySelector<HTMLSelectElement>("#language")!;
 const titleLabel = document.querySelector<HTMLSpanElement>("#title-label")!;
 const renameButton = document.querySelector<HTMLButtonElement>("#rename-button")!;
 const languageLabel = document.querySelector<HTMLSpanElement>("#language-label")!;
-// The catalog's languages (runic.json "locales"), each named in its own language.
+// The catalog's languages (rax.json "locales"), each named in its own language.
 language.replaceChildren(...locales.map(tag =>
   new Option(new Intl.DisplayNames([tag], { type: "language" }).of(tag) ?? tag, tag)));
 

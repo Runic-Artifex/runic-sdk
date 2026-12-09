@@ -57,7 +57,7 @@ Effect internals, browser process identifiers, or physical packet boundaries.
 The language-neutral [conformance driver](../../../eng/conformance/README.md) runs the scenarios and vectors as the
 corpus `desktop.presentation/1`, through an adapter in the implementation's language
 ([`rax.conformance-adapter/1`](../../../eng/conformance/PROTOCOL.md#desktop-presentation-desktoppresentation1)).
-`bun run conformance dotnet-desktop-presentation` runs Runic.Desktop; [`cases.json`](cases.json) is the case list and
+`bun run conformance dotnet-desktop-presentation` runs RunicArtifex.Desktop; [`cases.json`](cases.json) is the case list and
 [`status/dotnet-desktop-presentation.json`](status/dotnet-desktop-presentation.json) the expected outcomes. The driver
 hands each operation to the adapter in order and compares what the adapter observed of the host:
 
@@ -121,7 +121,7 @@ outside this directory as implementation evidence:
 - CS-WebUI differential classifications; and
 - performance and accessibility measurements.
 
-Runic.Desktop's conformance is the driver's run with its status file ([running the cases](#running-the-cases)).
+RunicArtifex.Desktop's conformance is the driver's run with its status file ([running the cases](#running-the-cases)).
 CS-WebUI comparisons are classified in
 [`cs-webui-classification.md`](cs-webui-classification.md), and the native
 runner definition and current local evidence are recorded in

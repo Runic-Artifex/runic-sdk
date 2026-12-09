@@ -1,6 +1,6 @@
 /// <reference lib="esnext.disposable" preserve="true" />
 // DOM wiring of a field controller for applications without a framework binding: the plain TypeScript counterpart
-// of React's `inputProps`, Vue's `v-model`, Svelte's `{@attach}` and Angular's `[runicField]`.
+// of React's `inputProps`, Vue's `v-model`, Svelte's `{@attach}` and Angular's `[raxField]`.
 import type { ViewClient } from "./connection.js";
 import { createFieldController, type FieldController, type FieldDefinition, type FieldOptions } from "./field-controller.js";
 import type { BridgeField } from "./field.js";

@@ -37,7 +37,7 @@ function acceptsConnections(url) {
 
 async function verify(framework, stopWithSignal = false) {
   const host = spawn("dotnet", [assembly, "--serve-only"], {
-    env: { ...process.env, RUNIC_DEV_FRONTEND: framework },
+    env: { ...process.env, RAX_DEV_FRONTEND: framework },
     detached: true,
     stdio: ["pipe", "pipe", "pipe"],
   });
@@ -48,17 +48,17 @@ async function verify(framework, stopWithSignal = false) {
     let frontend, backend, angularOrigin;
     await retry(() => {
       if (host.exitCode !== null || host.signalCode !== null) throw new Error(`Host exited:\n${output}`);
-      const ready = output.match(/RUNIC_IDE_READY\|(http:\/\/127\.0\.0\.1:\d+\/)\|backend=(http:\/\/[^|\r\n]+)\|framework=/);
+      const ready = output.match(/RAX_IDE_READY\|(http:\/\/127\.0\.0\.1:\d+\/)\|backend=(http:\/\/[^|\r\n]+)\|framework=/);
       frontend = ready?.[1];
       backend = ready?.[2];
       // A start that lost a port race is repeated; the last report is the live one.
-      const angularPort = [...output.matchAll(/RUNIC_IDE_ANGULAR_MAP_PROXY\|visible=\d+\|angular=(\d+)/g)].at(-1)?.[1];
+      const angularPort = [...output.matchAll(/RAX_IDE_ANGULAR_MAP_PROXY\|visible=\d+\|angular=(\d+)/g)].at(-1)?.[1];
       if (angularPort) angularOrigin = `http://127.0.0.1:${angularPort}/`;
       return frontend && backend;
     }, 90_000).catch(error => {
       throw new Error(`${error.message}\nHost output:\n${output.slice(-16_384)}`, { cause: error });
     });
-    for (const url of [frontend, new URL("/runic-views.js", frontend)]) {
+    for (const url of [frontend, new URL("/rax-views.js", frontend)]) {
       const ready = await respondsWithin(url);
       if (!ready.ok) throw new Error(`Frontend did not become ready at ${url}: ${JSON.stringify(ready)}\nHost output:\n${output.slice(-16_384)}`);
     }

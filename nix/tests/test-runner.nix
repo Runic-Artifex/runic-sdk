@@ -1,12 +1,12 @@
-# buildRunicApplication's doCheck with testRunner = "Microsoft.Testing.Platform": a TUnit test project, which
+# buildRunicArtifexApplication's doCheck with testRunner = "Microsoft.Testing.Platform": a TUnit test project, which
 # rejects dotnet test's VSTest options, from tests/fixtures/nix/test-runner. The test writes a marker, so a check
 # that ran no test fails too.
-{ pkgs, runic }:
+{ pkgs, runic-artifex }:
 let
   fixture = ../../tests/fixtures/nix/test-runner;
 in
-runic.buildRunicApplication pkgs {
-  pname = "runic-test-runner-fixture";
+runic-artifex.buildRunicArtifexApplication pkgs {
+  pname = "runic-artifex-test-runner-fixture";
   version = "0.0.0";
   # The flake's source has only the files Git tracks, without build output.
   src = fixture;

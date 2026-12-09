@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "navigation.without-the-feature-a-navigation-request-is-invalid.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "navigation",
   "roles": ["producer"],
   "description": "On a connection that does not use navigation-path/1, the producer pushes no path and a navigation request is invalid-request.",

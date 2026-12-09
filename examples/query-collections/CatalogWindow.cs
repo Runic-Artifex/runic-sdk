@@ -1,5 +1,5 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace QueryCollectionsExample;
 
-public sealed partial class CatalogWindow : RunicWindow<CatalogViewModel>;
+public sealed partial class CatalogWindow : RaxWindow<CatalogViewModel>;

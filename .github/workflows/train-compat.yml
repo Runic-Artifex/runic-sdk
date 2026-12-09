@@ -1,6 +1,6 @@
 name: Train compatibility
 # The cross-repository compatibility gate of a release train (eng/train/README.md, D061.11-D061.20): restores,
-# builds and runs consumers of one combination of Command Line, Translations and runic-sdk packages with warnings
+# builds and runs consumers of one combination of Command Line, Translations and rax-sdk packages with warnings
 # as errors. Each input is published, published:<version>, run@<commit> (the newest successful ci.yml run on main at
 # or after that commit), run:<ci run id>, or run (the newest successful main run; the nightly N-main row only: the
 # rows T, P-tr and P-sdk refuse it).
@@ -8,15 +8,15 @@ on:
   workflow_dispatch:
     inputs:
       cli:
-        description: 'runic-cli-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
+        description: 'rax-cli-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
         type: string
         default: published
       translations:
-        description: 'runic-translations-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
+        description: 'rax-translations-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
         type: string
         default: published
       sdk:
-        description: 'runic-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
+        description: 'rax-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
         type: string
         default: published
       row:
@@ -39,11 +39,11 @@ on:
         type: string
         default: custom
       gate-ref:
-        description: The runic-sdk commit whose gate runs; pass the SHA of the uses line (and sdk run@<the same SHA>). Defaults to the caller's commit in runic-sdk and to main elsewhere.
+        description: The rax-sdk commit whose gate runs; pass the SHA of the uses line (and sdk run@<the same SHA>). Defaults to the caller's commit in rax-sdk and to main elsewhere.
         type: string
         default: ''
     secrets:
-      RUNIC_TRAIN_TOKEN:
+      RAX_TRAIN_TOKEN:
         description: Read-only token for other repositories' CI artifacts, only if GITHUB_TOKEN is refused (D061.12)
         required: false
     outputs:
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Runic-Artifex/sdk
-          # Called from another repository: the gate-ref commit (main without one); in runic-sdk: the event's commit.
+          # Called from another repository: the gate-ref commit (main without one); in rax-sdk: the event's commit.
           ref: ${{ inputs.gate-ref || (github.repository != 'Runic-Artifex/sdk' && 'main' || '') }}
           persist-credentials: false
       # The gate's scripts use only built-in modules; the consumers bring their own dependencies.
@@ -97,8 +97,8 @@ jobs:
       - name: Run the train gate
         id: gate
         env:
-          GH_TOKEN: ${{ secrets.RUNIC_TRAIN_TOKEN || github.token }}
-          RUNIC_TRAIN_TOKEN_SOURCE: ${{ secrets.RUNIC_TRAIN_TOKEN && 'RUNIC_TRAIN_TOKEN' || 'GITHUB_TOKEN' }}
+          GH_TOKEN: ${{ secrets.RAX_TRAIN_TOKEN || github.token }}
+          RAX_TRAIN_TOKEN_SOURCE: ${{ secrets.RAX_TRAIN_TOKEN && 'RAX_TRAIN_TOKEN' || 'GITHUB_TOKEN' }}
           INFORMATIONAL: ${{ matrix.informational }}
           ROW: ${{ matrix.row }}
           CLI: ${{ matrix.cli }}

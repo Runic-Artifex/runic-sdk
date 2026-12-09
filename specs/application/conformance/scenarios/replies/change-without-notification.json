@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "replies.change-without-notification.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "replies",
   "roles": ["producer","client"],
   "description": "A command that changes a member without announcing it: the producer compares members before replying, so the change is a frame before the reply.",

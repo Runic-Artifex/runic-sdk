@@ -1,5 +1,5 @@
-using Runic.CommandLine;
-using Runic.CommandLine.Generated;
+using RunicArtifex.CommandLine;
+using RunicArtifex.CommandLine.Generated;
 
 // --format selects the output, as in the Runic tools; --output stays a hidden alias that completions do not list.
 return await new CommandApp(GeneratedCommandCatalog.Create(builder => builder.OutputSelector("--format", "--output")))

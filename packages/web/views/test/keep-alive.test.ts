@@ -238,7 +238,7 @@ test("a kept client reads its route's state again when a controller takes it ove
   const { connectView } = await import("../dist/generated.js");
   const wire = await import("../dist/wire.js");
   const host = globalThis as unknown as Record<symbol, { dispose?: () => void } | undefined>;
-  const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+  const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
   host[runtimeKey]?.dispose?.();
   delete host[runtimeKey];
   const bridge = installMockBridge(createMockBridge());
@@ -263,5 +263,5 @@ test("a kept client reads its route's state again when a controller takes it ove
   assert.deepEqual(second.current.state, { body: "Line two" });
   assert.ok(bridge.calls.some(call => call.kind === "snapshot" && call.route === "content1"));
   second.dispose();
-  delete (globalThis as { __runicBridge?: unknown }).__runicBridge;
+  delete (globalThis as { __raxBridge?: unknown }).__raxBridge;
 });

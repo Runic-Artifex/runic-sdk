@@ -1,5 +1,5 @@
 <Project>
-  <Import Project="eng/Versions.props" Condition="'$(RunicSdkVersion)' == ''" />
+  <Import Project="eng/Versions.props" Condition="'$(RaxSdkVersion)' == ''" />
   <PropertyGroup>
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
@@ -12,7 +12,7 @@
     <PackageVersion Include="GirCore.Gtk-4.0" Version="0.8.1" />
     <PackageVersion Include="GirCore.WebKit-6.0" Version="0.8.1" />
     <PackageVersion Include="Spectre.Console" Version="0.57.2" />
-    <!-- Runic.Spelling's checker: Hunspell in managed code (MPL 1.1/GPL 2.0/LGPL 2.1, used unchanged under the MPL 1.1).
+    <!-- RunicArtifex.Spelling's checker: Hunspell in managed code (MPL 1.1/GPL 2.0/LGPL 2.1, used unchanged under the MPL 1.1).
          No public API exposes its types, so it is not bounded to a major. -->
     <PackageVersion Include="WeCantSpell.Hunspell" Version="7.0.1" />
     <!-- Exposed third-party packages are bounded to the tested major (eng/release/README.md,
@@ -39,7 +39,7 @@
     <PackageVersion Include="ReactiveUI.Core" Version="[28.1.0, 29)" />
     <PackageVersion Include="ReactiveUI.Reactive" Version="[28.1.0, 29)" />
     <!-- The WPF platform package: the ReactiveUI variant of examples/wpf-navigation, and the dispatcher case of
-         Runic.Application.Views.Wpf.Windows.Tests. -->
+         RunicArtifex.Application.Views.Wpf.Windows.Tests. -->
     <PackageVersion Include="ReactiveUI.WPF" Version="28.1.0" />
     <!-- Binding matches the 12.2.0 dependency of ReactiveUI 28.1.0. -->
     <PackageVersion Include="ReactiveUI.Binding" Version="[12.2.0, 13)" />
@@ -56,61 +56,61 @@
          reports RUVG009 for other resolved versions (the ReactiveUI 25 AOT fixture's AotGeneratedRulesViewModel). -->
     <PackageVersion Include="RunicArtifex.ReactiveUI.Validation" Version="10.0.0" />
     <PackageVersion Include="RunicArtifex.ReactiveUI.Validation.Reactive" Version="10.0.0" />
-    <!-- Runic.Application.Views.Translations, the optional en/de catalog of Runic's own text (D055.3), is the only
+    <!-- RunicArtifex.Application.Views.Translations, the optional en/de catalog of Runic's own text (D055.3), is the only
          shipped package that references Runic Translations; the core packages recognize TranslationReference by name.
-         Plain versions: packing it, Runic.Translations.Build stamps the Runic.Translations dependency to the minor it is
+         Plain versions: packing it, RunicArtifex.Translations.Build stamps the RunicArtifex.Translations dependency to the minor it is
          built with, [0.16.0, 0.17.0-0.0) (before 1.0 a Translations minor may break). That happens after NuGet's pack
          checks, so no NU5104; a range written here would fail them. Hosting keeps an open range: a Hosting of the next
-         minor needs a Runic.Translations outside the stamped range, which NuGet reports (NU1608). eng/workspace.test.mjs checks that the three
-         versions and .config/dotnet-tools.json agree. Tests also use Runic.Translations for TranslationReference members,
+         minor needs a RunicArtifex.Translations outside the stamped range, which NuGet reports (NU1608). eng/workspace.test.mjs checks that the three
+         versions and .config/dotnet-tools.json agree. Tests also use RunicArtifex.Translations for TranslationReference members,
          results and validation texts. -->
-    <PackageVersion Include="Runic.Translations" Version="0.16.0" />
-    <PackageVersion Include="Runic.Translations.Hosting" Version="0.16.0" />
+    <PackageVersion Include="RunicArtifex.Translations" Version="0.16.0" />
+    <PackageVersion Include="RunicArtifex.Translations.Hosting" Version="0.16.0" />
     <!-- A development dependency: it compiles the catalog and packs its sources; packing removes it from dependencies. -->
-    <PackageVersion Include="Runic.Translations.Build" Version="0.16.0" />
+    <PackageVersion Include="RunicArtifex.Translations.Build" Version="0.16.0" />
     <PackageVersion Include="ReactiveUI.SourceGenerators" Version="7.2.0" />
     <PackageVersion Include="Splat" Version="22.1.1" />
     <!-- Used only by compiler contract tests to validate emitted instances against draft 2020-12 schemas. -->
     <PackageVersion Include="JsonSchema.Net" Version="9.7.1" />
-    <!-- Used only by tests/dotnet/Runic.Application.Logging.Tests, an application that logs through Serilog.
+    <!-- Used only by tests/dotnet/RunicArtifex.Application.Logging.Tests, an application that logs through Serilog.
          No shipped package depends on Serilog. -->
     <PackageVersion Include="Serilog" Version="4.4.2" />
     <PackageVersion Include="Serilog.Extensions.Logging" Version="10.0.0" />
     <!-- Used only by tests/benchmarks, which CI builds but never runs. -->
     <PackageVersion Include="BenchmarkDotNet" Version="0.15.8" />
-    <PackageVersion Include="Runic.Platform" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Runtime" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Administration.Windows" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Windows" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.MacOS" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Application.Views" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Application.Views.ReactiveUI" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Application.Views.ReactiveUI.Reactive" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Application.Views.CsWebUi" Version="$(RunicCsWebUiPackageVersion)" />
-    <PackageVersion Include="Runic.Application.Views.Desktop" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Spelling" Version="$(RunicSpellingPackageVersion)" />
-    <PackageVersion Include="Runic.Assets" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Assets.AspNetCore" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Assets.Desktop" Version="$(RunicSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Runtime" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Administration.Windows" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Windows" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Linux" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.MacOS" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Views" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Views.ReactiveUI" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Views.ReactiveUI.Reactive" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Views.CsWebUi" Version="$(RaxCsWebUiPackageVersion)" />
+    <PackageVersion Include="RunicArtifex.Application.Views.Desktop" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Spelling" Version="$(RaxSpellingPackageVersion)" />
+    <PackageVersion Include="RunicArtifex.Assets" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Assets.AspNetCore" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Assets.Desktop" Version="$(RaxSdkVersion)" />
     <!-- Command Line is released independently from this SDK. -->
-    <PackageVersion Include="Runic.CommandLine" Version="0.15.0" />
-    <PackageVersion Include="Runic.CommandLine.Spectre" Version="0.15.0" />
-    <PackageVersion Include="Runic.Desktop.Gtk4" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux.Gtk4" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux.Portal" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux.Polkit" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Linux.DBus" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Platform.Windows.Elevation" Version="$(RunicSdkVersion)" />
-    <PackageVersion Include="Runic.Desktop" Version="$(RunicSdkVersion)" />
-    <!-- The runic-app template test project pins the same TUnit version. The
+    <PackageVersion Include="RunicArtifex.CommandLine" Version="0.15.0" />
+    <PackageVersion Include="RunicArtifex.CommandLine.Spectre" Version="0.15.0" />
+    <PackageVersion Include="RunicArtifex.Desktop.Gtk4" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Linux.Gtk4" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Linux.Portal" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Linux.Polkit" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Linux.DBus" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Platform.Windows.Elevation" Version="$(RaxSdkVersion)" />
+    <PackageVersion Include="RunicArtifex.Desktop" Version="$(RaxSdkVersion)" />
+    <!-- The rax-app template test project pins the same TUnit version. The
          TUnit suites (see CONTRIBUTING.md) keep TUnit.Core and TUnit.Engine on it too. -->
     <PackageVersion Include="TUnit" Version="1.90.6" />
     <PackageVersion Include="TUnit.Core" Version="1.90.6" />
     <PackageVersion Include="TUnit.Engine" Version="1.90.6" />
     <PackageVersion Include="Microsoft.Testing.Extensions.TrxReport" Version="2.5.3" />
     <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
-    <!-- Runic.Desktop.Tests runs on TUnit and keeps xUnit's assertion library for its cases. -->
+    <!-- RunicArtifex.Desktop.Tests runs on TUnit and keeps xUnit's assertion library for its cases. -->
     <PackageVersion Include="xunit.assert" Version="2.9.3" />
   </ItemGroup>
 </Project>

@@ -1,10 +1,10 @@
 using CsWebUi;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
 
 namespace NotesWindowViews;
 
-public sealed partial class NotesWindow : RunicWindow<ShellViewModel>
+public sealed partial class NotesWindow : RaxWindow<ShellViewModel>
 {
     // This example runs on CS-WebUI only: its server and development modes use the native window.
     public WebUiWindow NativeWindow => ((CsWebUiBridgeWindow<ShellViewModel>)Host).Window;

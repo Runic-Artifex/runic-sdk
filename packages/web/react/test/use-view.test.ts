@@ -6,7 +6,7 @@ import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, expectTypeOf, test, vi } from "vitest";
 import {
   BridgeError, bridgeFailure, bridgeSuccess, type BridgeConnectionState, type BridgeOperation, type BridgeOperationStatus, type BridgeOutcome,
-  type MenuBarMenu, type MenuBarRequest, type MenuBarState, type RunicBridgeClient,
+  type MenuBarMenu, type MenuBarRequest, type MenuBarState, type RaxBridgeClient,
 } from "@runic-artifex/views";
 import { connectView } from "@runic-artifex/views/generated";
 import { createMockBridge, installMockBridge, installMockMenuBar } from "@runic-artifex/views/mock";
@@ -251,14 +251,14 @@ describe("useView options", () => {
       expect(typeof (root_ as Record<string, unknown>)[name]).toBe("function");
   });
 
-  test("the root entry keeps every earlier export and adds useBridgeConnection and useMenuBar (0.11), useField, FieldError and useViewState (0.14), upload (0.16), useTextLocale, syncDocumentLocale and useAppearance (0.17), RunicInstanceProvider, useRunicInstance, createRunicInstance and pageInstance (0.18), fieldDefinition and fieldMembers (0.24)", () => {
+  test("the root entry keeps every earlier export and adds useBridgeConnection and useMenuBar (0.11), useField, FieldError and useViewState (0.14), upload (0.16), useTextLocale, syncDocumentLocale and useAppearance (0.17), RaxInstanceProvider, useRaxInstance, createRaxInstance and pageInstance (0.18), fieldDefinition and fieldMembers (0.24)", () => {
     expect(Object.keys(root_).sort()).toEqual([
-      "FieldError", "RegionOutlets", "RunicInstanceProvider", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
-      "configureTranslatedText", "createRunicInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
+      "FieldError", "RegionOutlets", "RaxInstanceProvider", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
+      "configureTranslatedText", "createRaxInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
       "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "regionEntries", "resolveText", "retrySuspenseView",
       "selectedRegion", "syncDocumentLocale", "textDirection", "upload", "useAppearance", "useBridgeConnection",
       "useCollectionViewport", "useCommand", "useCommands", "useField", "useForm", "useInteraction", "useLatestOperation", "useMenuBar", "useOperation",
-      "useQueryCollection", "useRunicInstance", "useSuspenseView", "useText", "useTextField", "useTextLocale", "useView", "useViewState",
+      "useQueryCollection", "useRaxInstance", "useSuspenseView", "useText", "useTextField", "useTextLocale", "useView", "useViewState",
       "useWindowLocale", "windowLocale",
     ]);
     // The region helpers a tab bar uses are re-exported (0.16).
@@ -997,7 +997,7 @@ describe("useLatestOperation", () => {
 function hostBridge(initial: boolean) {
   let connected = initial;
   const listeners = new Set<(connected: boolean) => void>();
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => connected,
     request: () => Promise.reject(new Error("not used")),
     onMessage: () => () => {},
@@ -1015,12 +1015,12 @@ function hostBridge(initial: boolean) {
 }
 
 describe("useBridgeConnection", () => {
-  const host = globalThis as typeof globalThis & { __runicBridge?: RunicBridgeClient };
-  afterEach(() => { delete host.__runicBridge; });
+  const host = globalThis as typeof globalThis & { __raxBridge?: RaxBridgeClient };
+  afterEach(() => { delete host.__raxBridge; });
 
   test("renders the connection state in StrictMode and unsubscribes on unmount", async () => {
     const fake = hostBridge(true);
-    host.__runicBridge = fake.bridge;
+    host.__raxBridge = fake.bridge;
     const rendered: BridgeConnectionState[] = [];
     function Status(): ReactNode {
       const connection = useBridgeConnection({ lostAfter: 0 });
@@ -1055,7 +1055,7 @@ describe("useBridgeConnection", () => {
       });
       expect(text()).toBe("connecting");
       const fake = hostBridge(true);
-      host.__runicBridge = fake.bridge;
+      host.__raxBridge = fake.bridge;
       // The subscription polls every 50 ms until a host script installs the Bridge.
       await act(async () => { await vi.advanceTimersByTimeAsync(49); });
       expect(text()).toBe("connecting");
@@ -1107,13 +1107,13 @@ function keyDown(init: KeyboardEventInit) {
 }
 
 describe("useMenuBar", () => {
-  const host = globalThis as typeof globalThis & { __runicBridge?: RunicBridgeClient };
+  const host = globalThis as typeof globalThis & { __raxBridge?: RaxBridgeClient };
   // The mock host answers at once; the controller's own waits (the Bridge poll, retry backoff) run on fake
   // timers, so a wait below is a number of event-loop turns, not a share of the runner's speed.
   beforeEach(() => { vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] }); });
   afterEach(() => {
     vi.useRealTimers();
-    delete host.__runicBridge;
+    delete host.__raxBridge;
   });
   let bar: MenuBarHandle | undefined;
   const rendered: MenuBarState[] = [];
@@ -1189,7 +1189,7 @@ describe("useMenuBar", () => {
     expect(bar!.handleKeyDown(event)).toBe(true);
     expect(event.defaultPrevented).toBe(true);
     await until(() => mock.invocations.length === 1);
-    await mount({ shortcuts: "runic" }, false);
+    await mount({ shortcuts: "rax" }, false);
     await until(() => bar?.state.status === "ready" && !mock.leased);
     expect(bar!.state.shortcuts).toBe("page");
     await mount({ shortcuts: "app" }, false);

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.write-splice-retry-gets-the-original-receipt.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer"],
   "description": "A retry of a checked write with a splice, with the same requestId, expectedVersion and splice, gets the original receipt and writes nothing again; the same requestId with another splice, or with expectedValue and value, is a conflict.",

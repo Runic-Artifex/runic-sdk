@@ -12,4 +12,4 @@ body { font-family: system-ui, sans-serif; margin: 1.25rem; background: Canvas; 
 .widgets small { font-weight: normal; opacity: .7; }
 
 /* A component takes part in the page's layout: its height is its content's. */
-runic-hosted-region { display: block; min-height: 4rem; }
+rax-hosted-region { display: block; min-height: 4rem; }

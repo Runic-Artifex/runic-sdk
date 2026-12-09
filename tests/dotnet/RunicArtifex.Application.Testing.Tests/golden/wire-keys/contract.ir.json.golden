@@ -1,0 +1,242 @@
+{
+  "format": "rax.views.contract-ir/1",
+  "producer": {
+    "language": "csharp",
+    "tool": "RunicArtifex.Application.Views.Codegen",
+    "unit": "RunicArtifex.Application.Testing.Tests"
+  },
+  "views": [
+    {
+      "id": "RunicArtifex.Application.Testing.Tests.KeyedPlainViewModel",
+      "name": "KeyedPlain",
+      "route": "keyedPlain",
+      "fingerprint": "<fingerprint>",
+      "kinds": [
+        "keyedPlain"
+      ],
+      "members": [
+        {
+          "name": "Picked",
+          "wire": "picked",
+          "kind": "value",
+          "value": {
+            "direction": "to-page",
+            "type": {
+              "kind": "int32"
+            }
+          }
+        }
+      ],
+      "commands": [
+        {
+          "name": "Pick",
+          "wire": "pick",
+          "parameter": "slot",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "int32"
+            }
+          },
+          "keyed": true
+        }
+      ]
+    },
+    {
+      "id": "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel",
+      "name": "KeyedReactive",
+      "route": "keyedReactive",
+      "fingerprint": "<fingerprint>",
+      "kinds": [
+        "keyedReactive"
+      ],
+      "members": [
+        {
+          "name": "Enabled",
+          "wire": "enabled",
+          "kind": "value",
+          "value": {
+            "direction": "both",
+            "type": {
+              "kind": "boolean"
+            }
+          },
+          "settable": true,
+          "declaringType": "KeyedReactiveViewModel",
+          "checked": true
+        },
+        {
+          "name": "Last",
+          "wire": "last",
+          "kind": "value",
+          "value": {
+            "direction": "to-page",
+            "type": {
+              "kind": "string"
+            }
+          },
+          "text": true
+        }
+      ],
+      "commands": [
+        {
+          "name": "Delete",
+          "wire": "delete",
+          "doc": "Deletes an item.",
+          "parameter": "itemId",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "uint64"
+            }
+          },
+          "async": true,
+          "executionState": true,
+          "keyed": true
+        },
+        {
+          "name": "Archive",
+          "wire": "archive",
+          "parameter": "itemId",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "uint64"
+            }
+          },
+          "async": true,
+          "executionState": true,
+          "keyed": true
+        },
+        {
+          "name": "Rename",
+          "wire": "rename",
+          "parameter": "itemId",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "uint64"
+            }
+          },
+          "result": {
+            "direction": "to-page",
+            "type": {
+              "kind": "string"
+            }
+          },
+          "async": true,
+          "executionState": true,
+          "keyed": true
+        },
+        {
+          "name": "Export",
+          "wire": "export",
+          "parameter": "itemId",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "uint64"
+            }
+          },
+          "result": {
+            "direction": "to-page",
+            "type": {
+              "kind": "string"
+            }
+          },
+          "async": true,
+          "stream": true,
+          "executionState": true,
+          "keyed": true
+        }
+      ]
+    },
+    {
+      "id": "RunicArtifex.Application.Testing.Tests.KeyedToolkitViewModel",
+      "name": "KeyedToolkit",
+      "route": "keyedToolkit",
+      "fingerprint": "<fingerprint>",
+      "kinds": [
+        "keyedToolkit"
+      ],
+      "members": [
+        {
+          "name": "Last",
+          "wire": "last",
+          "kind": "value",
+          "value": {
+            "direction": "to-page",
+            "type": {
+              "kind": "string"
+            }
+          },
+          "text": true
+        }
+      ],
+      "commands": [
+        {
+          "name": "Lock",
+          "wire": "lock",
+          "parameter": "id",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "uint64"
+            }
+          },
+          "keyed": true
+        },
+        {
+          "name": "Open",
+          "wire": "open",
+          "parameter": "id",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "uint64"
+            }
+          },
+          "async": true,
+          "executionState": true,
+          "keyed": true
+        },
+        {
+          "name": "Select",
+          "wire": "select",
+          "parameter": "name",
+          "input": {
+            "direction": "from-page",
+            "type": {
+              "kind": "string"
+            }
+          },
+          "keyed": true
+        }
+      ]
+    }
+  ],
+  "types": {},
+  "sourceFiles": {
+    "RunicArtifex.Application.Testing.Tests.KeyedPlainViewModel": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedToolkitViewModel": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedPlainViewModel/state/picked": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedPlainViewModel/command/pick": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/state/enabled": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/state/last": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/setter/enabled": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/command/archive": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/command/delete": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/command/export": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/command/rename": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/commandState/isArchiveExecuting": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/commandState/isDeleteExecuting": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/commandState/isExportExecuting": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedReactiveViewModel/commandState/isRenameExecuting": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedToolkitViewModel/state/last": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedToolkitViewModel/command/lock": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedToolkitViewModel/command/open": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedToolkitViewModel/command/select": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.KeyedToolkitViewModel/commandState/isOpenExecuting": "tests/dotnet/RunicArtifex.Application.Testing.Tests/WireKeyFixture.cs"
+  }
+}

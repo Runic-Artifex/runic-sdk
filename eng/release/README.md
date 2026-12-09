@@ -38,7 +38,7 @@ releases and their evidence remain historical records.
    **dry-run** checked. It performs every check below and writes nothing.
 4. Run **Publish preview** on `main`, entering that version.
 5. The workflow finds the successful CI run of the dispatched commit, downloads
-   its `runic-sdk-<run id>` package artifact, verifies the inventory against the
+   its `rax-sdk-<run id>` package artifact, verifies the inventory against the
    requested version and commit, attests their build provenance and SBOM, publishes
    those exact packages, creates the GitHub release with generated change notes, a
    package bundle, a CycloneDX SBOM and one checksum file, and moves npm `latest`
@@ -50,31 +50,31 @@ releases and their evidence remain historical records.
    the new version fails with NU1102, so push the post-release commit after it. Then
    move each library's `PublicAPI.Unshipped.txt` entries into
    `PublicAPI.Shipped.txt`. A `*REMOVED*` entry is not moved: delete it together
-   with the Shipped line it names. Then set `RunicPackageValidationBaselineVersion`
+   with the Shipped line it names. Then set `RaxPackageValidationBaselineVersion`
    in `eng/Versions.props` to the published version (from 1.0 only to a stable
    version: after `1.0.0-rc.N` it stays at the last stable release, see
    [Release candidates and 1.0.0](#release-candidates-and-100)), and
-   `RunicCsWebUiPackageValidationBaselineVersion` to the version
-   `Runic.Application.Views.CsWebUi` was published as, then delete the
+   `RaxCsWebUiPackageValidationBaselineVersion` to the version
+   `RunicArtifex.Application.Views.CsWebUi` was published as, then delete the
    `CompatibilitySuppressions.xml` files, which describe breaks from the old baseline.
-   Remove `<RunicPackageValidationBaselineMissing>` and `<RunicPackageFirstReleaseVersion>`
-   from each package published for the first time (for example `Runic.Navigation` after
+   Remove `<RaxPackageValidationBaselineMissing>` and `<RaxPackageFirstReleaseVersion>`
+   from each package published for the first time (for example `RunicArtifex.Navigation` after
    0.7.0-preview.4), so its next release is validated against this one; the engineering
    tests fail until you do. A preview package on a version of its own validates against
-   its own last release instead: after `Runic.Spelling`'s first release (0.23.0) add a
-   `RunicSpellingPackageValidationBaselineVersion` with its published version and set
+   its own last release instead: after `RunicArtifex.Spelling`'s first release (0.23.0) add a
+   `RaxSpellingPackageValidationBaselineVersion` with its published version and set
    it as the project's `PackageValidationBaselineVersion`, as
-   `Runic.Application.Views.CsWebUi` does. Likewise remove `<PackageValidationBaselineName>` from a
-   package published for the first time under a new ID (the `Runic.Application.Views*`
+   `RunicArtifex.Application.Views.CsWebUi` does. Likewise remove `<PackageValidationBaselineName>` from a
+   package published for the first time under a new ID (the `RunicArtifex.Application.Views*`
    packages after 0.7.0-preview.7), which until then validates against its old ID.
    Also remove each RS0026 `SuppressMessage` attribute whose overload's line is now in
    `PublicAPI.Shipped.txt`: the analyzer accepts shipped overloads. In 0.15 that is
    `WindowsDomainClient.DiscoverControllerAsync` with a `DomainControllerNameFormat`
-   (`Runic.Platform.Administration.Windows`). `git grep -n RS0026 -- '*.cs'` lists the
+   (`RunicArtifex.Platform.Administration.Windows`). `git grep -n RS0026 -- '*.cs'` lists the
    attributes that remain.
    In the same post-release work, move `main` to the next candidate: after `0.y.z`
    it is the next minor, `bun run version:bump 0.(y+1).0`, which advances
-   `Runic.Application.Views.CsWebUi` to `0.(y+1).0-preview.1`, as Command Line and
+   `RunicArtifex.Application.Views.CsWebUi` to `0.(y+1).0-preview.1`, as Command Line and
    Translations do after their releases (D063.6, D066.13). Add
    `eng/release/notes/0.(y+1).0/_intro.md` with its title and install lines; changes
    add their notes beside it as fragments (see [Release notes](#release-notes)).
@@ -104,7 +104,7 @@ their changes, and a push whose merge queue run covered it runs none of them
 (eng/ci/README.md), so `ci-run.mjs` accepts a push, scheduled, manual or merge queue run
 of the exact commit and takes the newest successful one that ran them all. A merge queue
 run counts only when the commit is on `main` (GitHub's compare API: `main` is the commit
-or a descendant), and its `runic-sdk-<run id>` artifact is kept 30 days like a push
+or a descendant), and its `rax-sdk-<run id>` artifact is kept 30 days like a push
 run's. The error names the legs a run skipped and asks for a manual run on `main`. There is no separate acceptance workflow,
 receipt upload, candidate approval dossier, mandatory soak, or independent pilot
 prerequisite. Manual checks are appropriate when a change affects native/UI
@@ -117,9 +117,9 @@ nonblocking limitations as issues rather than introducing custom waiver formats.
 
 ### The editors checklist on the candidate
 
-runic-editors releases last in a train, and its Windows checklist (Visual Studio and VS Code,
-runic-editors `eng/release/README.md`, "Checklist on the runic-sdk candidate") needs this
-release's template, `dotnet-runic` and npm packages. It runs against the release candidate,
+rax-editors releases last in a train, and its Windows checklist (Visual Studio and VS Code,
+rax-editors `eng/release/README.md`, "Checklist on the rax-sdk candidate") needs this
+release's template, `RunicArtifex.Tool` and npm packages. It runs against the release candidate,
 not after the publish (D077.24): the package artifact of the release commit's passed CI run,
 which is exactly what step 5 publishes. `eng/ci/candidate-feed.mjs` serves it to the Windows
 machine over SSH; the coordinator runs it, CI never does.
@@ -137,12 +137,12 @@ bun eng/ci/candidate-feed.mjs clean      # after the checklist
   exactly when the publish would. `--run <id>` takes a given successful run instead and says
   whether the publish would take it (for trying the procedure on an ordinary `main` run).
   `--editors-run`/`--editors-commit` add the `vscode-vsix` and `visualstudio-vsix` files of a
-  runic-editors CI run. Everything lands in `artifacts/candidate-feed` with `candidate.json`
+  rax-editors CI run. Everything lands in `artifacts/candidate-feed` with `candidate.json`
   (runs, artifact ids, SHA-256 and npm integrity of each file).
 - **push** copies the NuGet packages, VSIX files and the scripts of `eng/ci/candidate-feed/`
-  to `runic-candidate` in the SSH user's home (`--remote`), replacing an earlier push and
+  to `rax-candidate` in the SSH user's home (`--remote`), replacing an earlier push and
   refusing any other existing folder. It writes `NuGet.config` there (the candidate folder
-  and nuget.org for runic-sdk's ids, nuget.org for everything else, and its own
+  and nuget.org for rax-sdk's ids, nuget.org for everything else, and its own
   `globalPackagesFolder`), `candidate.npmrc` (the `@runic-artifex` scope from
   `http://127.0.0.1:<port>/`, default 48731, npm's cache in the folder) and `bunfig.toml`
   (Bun's cache in the folder). Nothing global on the machine changes: a candidate never lands
@@ -152,7 +152,7 @@ bun eng/ci/candidate-feed.mjs clean      # after the checklist
   (`tests/templates/template-npm-registry.mjs`; Translations' packages pass through to npm)
   on the host and forwards the machine's `127.0.0.1:<port>` to it with `ssh -R`, reconnecting
   after a dropped connection. NuGet needs no server: it reads the copied folder.
-- **On the machine**, `runic-candidate\Use-Candidate.ps1 -New <name> -TemplateArguments
+- **On the machine**, `rax-candidate\Use-Candidate.ps1 -New <name> -TemplateArguments
   '--frontend','react','--package-manager','bun'` creates `apps\<name>` from the candidate's
   template (in a template hive of the folder) and points it at the candidate;
   `-Path <project>` does that for an existing project (NuGet.config, the `.npmrc` lines,
@@ -176,8 +176,8 @@ accepts, only when the check says so.
 | --- | --- | --- | --- |
 | Angular component mode replaces Angular's private `ɵSHARED_STYLES_HOST` | `packages/web/angular/src/component.ts` | For the Angular versions the `@runic-artifex/angular` peer range admits, and for a new major before widening it: the token is still exported with the same interface; Angular's bundles still have no `adoptedStyleSheets` support; the status of angular/angular#59429 and #68691; the component-mode browser test passes. | If Angular gains a public way, move to it. If the token changes, adapt it or use the public-API `RendererFactory2` fallback in local-planning's `design/dx-0.21/ANGULAR-SHADOW-STYLES.md`. Component mode stays experimental while it uses the token. |
 | Bits UI 2.20 runs a menu's open auto-focus again when its props change after it opened, which moves focus from an item reached with the arrow keys back to the first item (#581, I-199) | `keepFocus` in `examples/notes-view-first/Svelte/src/MenuBar.svelte`; `bits-ui` pinned in `examples/notes-view-first/Svelte/package.json` (2.24.0 since 0.25; the mock-host run of `menu-bar-smoke.mjs` passes on 2.20.0 without `keepFocus` as well, so it cannot decide this check) | Whether a Bits UI release after 2.20.0 still mounts the menu content's `FocusScope` again (and so re-runs `onOpenAutoFocus`) when the content's props change during its open transition; the status of the upstream report, which the maintainer files. Run `examples/notes-view-first/menu-bar-smoke.mjs` without `keepFocus` against the newer release. | When a release fixes it, remove `keepFocus` and its `onOpenAutoFocus` handlers, move the pin to that release (`eng/dependencies/README.md`), and remove this row. |
-| The .NET 11 SDK's native `dotnet` entry point does not forward SIGTERM to a local tool such as `dotnet runic dev` on Linux (dotnet/sdk#57091; #1175) | the known issue in `tools/dotnet-runic/README.md` ("Stopping `dev`"), `docs/debugging.md` (IDE contract) and `eng/release/notes/<version>/known-issues/sdk-11-sigterm.md` | Whether dotnet/sdk#57091 is fixed and in which SDK release (dotnet/sdk#56332 may fix it), and whether the SDK that `dotnet runic doctor` certifies has it: with that SDK on Linux, start a local tool that logs SIGTERM as `setsid dotnet <tool>` and send SIGTERM to the `dotnet` process only; the tool must log it and exit. | Once the certified SDK forwards it, name the first fixed SDK in the docs' known issue, drop the `DOTNET_CLI_ENABLEAOT=0` advice for it, and remove this row with the last uncertified affected SDK. |
-| WebKitGTK's HTTP inspector accepts any origin (WebKit bug 330602) | the version gate in `tools/dotnet-runic/WebKit/WebKitDebugging.cs` | Which WebKitGTK release contains the fix. The gate assumes 2.54.3. | Correct the gate and the docs' version; the HTTP inspector then opens by default where WebKit allows it (D066.38). |
+| The .NET 11 SDK's native `dotnet` entry point does not forward SIGTERM to a local tool such as `dotnet rax dev` on Linux (dotnet/sdk#57091; #1175) | the known issue in `tools/RunicArtifex.Tool/README.md` ("Stopping `dev`"), `docs/debugging.md` (IDE contract) and `eng/release/notes/<version>/known-issues/sdk-11-sigterm.md` | Whether dotnet/sdk#57091 is fixed and in which SDK release (dotnet/sdk#56332 may fix it), and whether the SDK that `dotnet rax doctor` certifies has it: with that SDK on Linux, start a local tool that logs SIGTERM as `setsid dotnet <tool>` and send SIGTERM to the `dotnet` process only; the tool must log it and exit. | Once the certified SDK forwards it, name the first fixed SDK in the docs' known issue, drop the `DOTNET_CLI_ENABLEAOT=0` advice for it, and remove this row with the last uncertified affected SDK. |
+| WebKitGTK's HTTP inspector accepts any origin (WebKit bug 330602) | the version gate in `tools/RunicArtifex.Tool/WebKit/WebKitDebugging.cs` | Which WebKitGTK release contains the fix. The gate assumes 2.54.3. | Correct the gate and the docs' version; the HTTP inspector then opens by default where WebKit allows it (D066.38). |
 
 Add a row when new code starts relying on internals or on a pending upstream fix, and
 remove it when the dependency is gone. The tracking issue of such a check closes once
@@ -287,7 +287,7 @@ package artifact of a CI run.
 2. After Command Line is published, Translations refreshes its lock files and runs
    row **P-tr** (`cli=published:<version>`, `translations=run:<id>`, `sdk=run`)
    before it publishes.
-3. After Translations is published, refresh runic-sdk's lock files against nuget.org
+3. After Translations is published, refresh rax-sdk's lock files against nuget.org
    (eng/train/README.md, "Train feed") and merge that. Publish preview then runs row
    **P-sdk** (`cli=published:<version>`, `translations=published:<version>`,
    `sdk=run:<the CI run it publishes>`) in its `train` job, and publishes only after
@@ -367,7 +367,7 @@ locks and the Translations train candidates' hashes valid across unrelated commi
 - its directory, and the directories of the first-party packages it depends on,
   transitively (their versions and declaration files reach its archive);
 - its extra inputs: for `@runic-artifex/views-translations`, the catalog of
-  `Runic.Application.Views.Translations` and `NuGet.config`;
+  `RunicArtifex.Application.Views.Translations` and `NuGet.config`;
 - the shared build inputs: the workspace `package.json` and `bun.lock`, the
   toolchain (`flake.nix`, `flake.lock`, `nix/toolchain`, `.node-version`,
   `global.json`, `.config/dotnet-tools.json`), `eng/typescript`, `eng/web`,
@@ -387,8 +387,8 @@ The release check (`artifacts.mjs` `scan`, run by `cli.mjs prepare`, `verify` an
 `publish` and after packing) accepts an npm archive whose `gitHead` is the release
 commit or an ancestor of it with the same inputs (`git diff` between the two is empty
 for them); it refuses any other commit. NuGet packages still name the release commit
-itself. In the SBOM, an npm component's `runic:source-commit` is this `gitHead`; the
-document's own `runic:source-commit` and npm's provenance attestation name the
+itself. In the SBOM, an npm component's `rax:source-commit` is this `gitHead`; the
+document's own `rax:source-commit` and npm's provenance attestation name the
 release commit.
 
 ## Verifying a release
@@ -399,20 +399,20 @@ attestation. Verify with the GitHub CLI (`gh auth login` first):
 
 ```sh
 version=0.7.0-preview.1
-gh release download "v$version" -R Runic-Artifex/runic-sdk
-gh attestation verify "runic-sdk-$version-packages.tar.gz" -R Runic-Artifex/runic-sdk \
-  --signer-workflow Runic-Artifex/runic-sdk/.github/workflows/publish-preview.yml
-tar -xzf "runic-sdk-$version-packages.tar.gz"
-gh attestation verify "nuget/Runic.Application.$version.nupkg" -R Runic-Artifex/runic-sdk \
-  --signer-workflow Runic-Artifex/runic-sdk/.github/workflows/publish-preview.yml
-# The SBOM attestation (CycloneDX); the release asset runic-sdk-<version>.cdx.json is the same document.
-gh attestation verify "nuget/Runic.Application.$version.nupkg" -R Runic-Artifex/runic-sdk \
-  --signer-workflow Runic-Artifex/runic-sdk/.github/workflows/publish-preview.yml \
+gh release download "v$version" -R Runic-Artifex/sdk
+gh attestation verify "rax-sdk-$version-packages.tar.gz" -R Runic-Artifex/sdk \
+  --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml
+tar -xzf "rax-sdk-$version-packages.tar.gz"
+gh attestation verify "nuget/RunicArtifex.Application.$version.nupkg" -R Runic-Artifex/sdk \
+  --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml
+# The SBOM attestation (CycloneDX); the release asset rax-sdk-<version>.cdx.json is the same document.
+gh attestation verify "nuget/RunicArtifex.Application.$version.nupkg" -R Runic-Artifex/sdk \
+  --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml \
   --predicate-type https://cyclonedx.org/bom
 # npm serves the published bytes unchanged, so a registry tarball verifies directly.
 npm pack "@runic-artifex/views@$version"
-gh attestation verify "runic-artifex-views-$version.tgz" -R Runic-Artifex/runic-sdk \
-  --signer-workflow Runic-Artifex/runic-sdk/.github/workflows/publish-preview.yml
+gh attestation verify "runic-artifex-views-$version.tgz" -R Runic-Artifex/sdk \
+  --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml
 ```
 
 Pass `--signer-workflow` for every file. The provenance names `publish-preview.yml`,
@@ -440,7 +440,7 @@ Commit the next preview version first; a dry run is meaningful from then on.
 ## Publishing setup and retries
 
 Keep the existing `preview` environment and trusted publishers for
-`Runic-Artifex/runic-sdk`, workflow `publish-preview.yml`, environment `preview`.
+`Runic-Artifex/sdk`, workflow `publish-preview.yml`, environment `preview`.
 NuGet uses `NuGet/login` and `vars.NUGET_USER` (the profile username); npm publishes
 through OIDC with the `preview` tag, and after the GitHub release the workflow may move
 npm `latest` (see [npm and GitHub release channels](#npm-and-github-release-channels)).
@@ -498,7 +498,7 @@ nuget.org trusted-publishing policy of the `runic-artifex` account. The key can 
 only IDs that match one of the policy's package globs, a new ID only if the policy
 may push new packages, and an existing ID only if `runic-artifex` owns it. Otherwise
 nuget.org answers 403 during `dotnet nuget push`, after earlier packages of the
-release may already be published (runic-translations-sdk 0.6.0-preview.6 stopped
+release may already be published (rax-translations-sdk 0.6.0-preview.6 stopped
 that way).
 
 [`nuget-policy.json`](nuget-policy.json) mirrors the policy: the owner, its package
@@ -517,9 +517,9 @@ Before releasing a new NuGet package ID:
 
 1. Sign in to nuget.org as an administrator of `runic-artifex`, open
    **Trusted Publishing**, and edit the policy `Runic-Artifex-SDK` for
-   `Runic-Artifex/runic-sdk`, `publish-preview.yml` and the `preview` environment:
+   `Runic-Artifex/sdk`, `publish-preview.yml` and the `preview` environment:
    allow pushing new packages and make a package glob match the new ID. Since
-   2026-10-12 the globs are `Runic.*` and `dotnet-runic*`, which cover every ID in
+   2026-10-12 the globs are `RunicArtifex.*` and `RunicArtifex.Tool*`, which cover every ID in
    `eng/workspace.json`; an ID outside them needs a new glob.
 2. Update `nuget-policy.json` in the same pull request that adds the package, so it
    stays an exact copy of the policy.
@@ -557,14 +557,14 @@ release with these differences:
 
 1. `bun run version:bump 1.0.0-rc.N` (then `1.0.0`): the pull request that schedules
    rc.1 replaces the `0.(y+1).0` candidate on `main`, and the release pull request
-   of each later rc, and of 1.0.0, sets its version. `Runic.Application.Views.CsWebUi`
+   of each later rc, and of 1.0.0, sets its version. `RunicArtifex.Application.Views.CsWebUi`
    stays a prerelease with its own counter (D043.6): `1.0.0-preview.N` would sort
    below `1.0.0-rc.N`, so it keeps the `preview` label throughout. Its version is
    always `<train major.minor.patch>-preview.N` (`bun eng/version.mjs check` enforces
    it), and `version:bump` advances it to the next `-preview.N` of the new train
    version, starting at `-preview.1` on a new major.minor.patch:
 
-   | Release train | `Runic.Application.Views.CsWebUi` |
+   | Release train | `RunicArtifex.Application.Views.CsWebUi` |
    | --- | --- |
    | 0.11.0 | 0.11.0-preview.1 |
    | 1.0.0-rc.1 | 1.0.0-preview.1 |
@@ -580,14 +580,14 @@ release with these differences:
    `Would create the prerelease`; for 1.0.0 they report
    `Would move <package> latest from <the last 0.y.z> to 1.0.0` and `Would create the release`.
 3. After each rc, move any `PublicAPI.Unshipped.txt` entries to Shipped as in step 6
-   (only rc.1 may have some), but leave `RunicPackageValidationBaselineVersion` at the
+   (only rc.1 may have some), but leave `RaxPackageValidationBaselineVersion` at the
    last `0.y.z` release: from 1.0 the baseline is never a prerelease, and
    `bun eng/version.mjs check` fails once the train is 1.0 or later and the baseline
-   has a prerelease suffix. `RunicCsWebUiPackageValidationBaselineVersion` moves to
+   has a prerelease suffix. `RaxCsWebUiPackageValidationBaselineVersion` moves to
    the published CsWebUi version as before.
 4. After 1.0.0 (the train Command Line → Translations → Runic SDK has finished):
-   - set `RunicPackageValidationBaselineVersion` to `1.0.0` and
-     `RunicCsWebUiPackageValidationBaselineVersion` to the published CsWebUi version;
+   - set `RaxPackageValidationBaselineVersion` to `1.0.0` and
+     `RaxCsWebUiPackageValidationBaselineVersion` to the published CsWebUi version;
    - every `PublicAPI.Unshipped.txt` is empty, its entries in `PublicAPI.Shipped.txt`;
    - delete every `CompatibilitySuppressions.xml`: from now on one is allowed only as
      [Enforcement](#enforcement) describes;
@@ -602,10 +602,10 @@ release with these differences:
 ## After publication: docs catalog
 
 The release workflow does not push to other repositories. After publication,
-refresh the public portal from the `runic-site` repository with
+refresh the public portal from the `site` repository with
 `bun run docs:release <version>` (the publish run's summary repeats this).
 This records the released tag's package catalog in one file. Commit it with any
-API guide changes and deploy the docs; see [portal maintenance](https://github.com/Runic-Artifex/runic-site/blob/main/docs/README.md).
+API guide changes and deploy the docs; see [portal maintenance](https://github.com/Runic-Artifex/site/blob/main/docs/README.md).
 The marketing site links to the docs and needs no routine version edits.
 
 ## Versioning and support from 1.0
@@ -614,11 +614,11 @@ This policy takes effect with 1.0.0. Until then every release is a preview with
 a plain `0.y.z` version: a new minor (`0.9.0` to `0.10.0`) may change or remove
 APIs, a patch (`0.9.1`) only fixes or adds, and only the latest minor gets fixes.
 Releases from 0.9.0 on carry no `-preview.N` suffix; GitHub still marks them as
-prereleases. `Runic.Application.Views.CsWebUi` keeps a prerelease version of its
+prereleases. `RunicArtifex.Application.Views.CsWebUi` keeps a prerelease version of its
 own while the CS-WebUI release it depends on is a prerelease.
 It covers the three SDKs, Runic SDK (this repository),
-[Runic Command Line](https://github.com/Runic-Artifex/runic-cli-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)
-and [Runic Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10),
+[Runic Command Line](https://github.com/Runic-Artifex/command-line/blob/main/eng/release/README.md#versioning-and-support-from-10)
+and [Runic Translations](https://github.com/Runic-Artifex/translations/blob/main/eng/release/README.md#versioning-and-support-from-10),
 whose release guides add only their own rules. The
 [documentation portal](https://docs.runic-artifex.eu/support/policy/) states the
 same policy.
@@ -675,34 +675,34 @@ of the same major without changes by its author. That includes:
 
   | Prefix | Reported by |
   | --- | --- |
-  | `RUNICBRIDGE` | The Runic.Application.Views generator, its analyzers (since 0.20) and build targets; its runtime reports `RUNICBRIDGE038` (since 0.19) |
-  | `RUNICPA` | Privileged actions: the build targets of Runic.Platform and its platform packages |
-  | `RUNICEL` | The Runic.Platform.Windows.Elevation build targets |
-  | `RUNICDBUS` | The Runic.Platform.Linux.DBus source generator; experimental D-Bus APIs |
-  | `RUNICDESK` | The Runic.Desktop build targets; experimental Desktop APIs |
-  | `RUNICICON` | The application icon: the build targets of Runic.Platform and Runic.Platform.MacOS (since 0.23) |
-  | `RUNICPLAT` | The Runic.Platform analyzers (since 0.14) |
-  | `RUNICASSETS` | Experimental APIs of Runic.Assets |
-  | `RUNICNAV` | The Runic.Navigation.ReactiveUI build targets (since 0.11); `RUNICNAV001`, the graduated experimental Navigation ID, is retired |
-  | `RUNICWPF` | Retired: graduated experimental family of Runic.Application.Views.Wpf |
-  | `RUNICP` | `@runic-artifex/vite-plugin-runic` |
-  | `RAPPBUNDLE`, `RAPPCLI`, `RAPPDEV`, `RAPPPKG`, `RAPPSIZE` | `dotnet runic` (`RAPPPKG` since 0.11, `RAPPBUNDLE` since 0.24) |
-  | `RCLI` | The Runic.CommandLine codes the tools report, and `dotnet runic doctor` checks (`RCLI81xx`) |
-  | `RCREATE` | `runic-create` |
-  | `RAS` | The asset packer and the Runic.Assets build targets |
+  | `RAXBRIDGE` | The RunicArtifex.Application.Views generator, its analyzers (since 0.20) and build targets; its runtime reports `RAXBRIDGE038` (since 0.19) |
+  | `RAXPA` | Privileged actions: the build targets of RunicArtifex.Platform and its platform packages |
+  | `RAXEL` | The RunicArtifex.Platform.Windows.Elevation build targets |
+  | `RAXDBUS` | The RunicArtifex.Platform.Linux.DBus source generator; experimental D-Bus APIs |
+  | `RAXDESK` | The RunicArtifex.Desktop build targets; experimental Desktop APIs |
+  | `RAXICON` | The application icon: the build targets of RunicArtifex.Platform and RunicArtifex.Platform.MacOS (since 0.23) |
+  | `RAXPLAT` | The RunicArtifex.Platform analyzers (since 0.14) |
+  | `RAXASSETS` | Experimental APIs of RunicArtifex.Assets |
+  | `RAXNAV` | The RunicArtifex.Navigation.ReactiveUI build targets (since 0.11); `RAXNAV001`, the graduated experimental Navigation ID, is retired |
+  | `RAXWPF` | Retired: graduated experimental family of RunicArtifex.Application.Views.Wpf |
+  | `RAXVITE` | `@runic-artifex/vite-plugin-rax` |
+  | `RAXBUNDLE`, `RAXTOOL`, `RAXDEV`, `RAXPKG`, `RAXSIZE` | `dotnet rax` (`RAXPKG` since 0.11, `RAXBUNDLE` since 0.24) |
+  | `RAXCLI` | The RunicArtifex.CommandLine codes the tools report, and `dotnet rax doctor` checks (`RCLI81xx`) |
+  | `RAXCREATE` | `rax-create` |
+  | `RAS` | The asset packer and the RunicArtifex.Assets build targets |
 - **MSBuild properties, items and targets** that the documentation names:
   removing or renaming one, or changing a default so that a passing build fails
   or produces a different application. A renamed property keeps the old name
-  working with a warning, as `RUNICBRIDGE017` does.
-- **Command-line tools** (`dotnet runic`, `runic-create`): removing or renaming a
+  working with a warning, as `RAXBRIDGE017` does.
+- **Command-line tools** (`dotnet rax`, `rax-create`): removing or renaming a
   command or option (a hidden alias stays), changing exit codes or a JSON
   contract. Human-readable output is not a contract.
-- **Versioned JSON contracts** (`runic.create/2`, `runic.application.tool.dev/1`,
-  `runic.application.tool.size/1`, `runic.application.tool.doctor/1`,
-  `runic.application.tool.package/1`,
-  `runic.size/2`, `runic.assets/1`, `runic.assets.archive/1` and `/2`,
-  `runic.assets.pack-result/1`; support envelopes belong to
-  [Runic Translations](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/eng/release/README.md#versioning-and-support-from-10)):
+- **Versioned JSON contracts** (`rax.create/2`, `rax.application.tool.dev/1`,
+  `rax.application.tool.size/1`, `rax.application.tool.doctor/1`,
+  `rax.application.tool.package/1`,
+  `rax.size/2`, `rax.assets/1`, `rax.assets.archive/1` and `/2`,
+  `rax.assets.pack-result/1`; support envelopes belong to
+  [Runic Translations](https://github.com/Runic-Artifex/translations/blob/main/eng/release/README.md#versioning-and-support-from-10)):
   removing, renaming or retyping a field, changing property casing, or changing
   the meaning of a value. Such a change gets a new identifier (`/2`), and the old
   one stays available until the next major. New optional fields are not breaking;
@@ -710,10 +710,10 @@ of the same major without changes by its author. That includes:
 - **Bridge protocol and generated clients:** a change that .NET and npm packages
   of the same release cannot negotiate. Mixing .NET and npm packages of different
   releases is unsupported; the exact `@runic-artifex/views` peer versions enforce it.
-  The registered `Symbol.for` keys, the `__runicBridge` global and the diagnostics
+  The registered `Symbol.for` keys, the `__raxBridge` global and the diagnostics
   channel, which copies of the npm packages on one page share, are part of the
   protocol ([specification](../../specs/application/README.md#shared-globals)).
-- **Templates** (`dotnet new runic-app` and the `runic-create` choices that
+- **Templates** (`dotnet new rax-app` and the `rax-create` choices that
   select it): the template identity and short name, parameter names, choice
   values and defaults. Removing a parameter or choice, or changing a default, is
   breaking. The content a template generates is not a contract: a later release
@@ -724,7 +724,7 @@ of the same major without changes by its author. That includes:
   stable within a major. Log message text is not a contract.
 - **npm packages:** removing or renaming an export, `exports` entry or TypeScript
   type; narrowing a peer dependency range; changing the generated client shape or
-  `runic-views.js` behaviour. Widening a peer range is not breaking. The
+  `rax-views.js` behaviour. Widening a peer range is not breaking. The
   `./experimental` subpaths, and the `./generated*` and `./bindings` entries of
   `@runic-artifex/views` (see Package tiers), are excepted.
 - **Platforms:** dropping a supported RID, host or OS version before .NET drops it.
@@ -734,7 +734,7 @@ of the same major without changes by its author. That includes:
 ### Enforcement
 
 - Every shipping library tracks its API with `Microsoft.CodeAnalysis.PublicApiAnalyzers`
-  and enables package validation against `RunicPackageValidationBaselineVersion`
+  and enables package validation against `RaxPackageValidationBaselineVersion`
   in `eng/Versions.props` (`eng/build/public-api.targets`). After each release the
   Unshipped entries move to Shipped and the baseline moves to the published
   version ([Routine preview release](#routine-preview-release), step 6).
@@ -749,9 +749,9 @@ of the same major without changes by its author. That includes:
 
 ### How the three SDKs version
 
-Runic Translations depends on Runic Command Line (`Runic.Translations.CommandLine`
-and `Runic.Translations.Tooling` reference `Runic.CommandLine`). Runic SDK
-libraries depend on neither; its `dotnet-runic` and `Runic.Create` tools bundle
+Runic Translations depends on Runic Command Line (`RunicArtifex.Translations.CommandLine`
+and `RunicArtifex.Translations.Tooling` reference `RunicArtifex.CommandLine`). Runic SDK
+libraries depend on neither; its `RunicArtifex.Tool` and `RunicArtifex.Create` tools bundle
 Command Line, from 1.0 a stable release of it.
 
 - 1.0.0 ships as one release train in dependency order: Command Line, then
@@ -787,30 +787,30 @@ Third-party packages:
   | `ReactiveUI.Binding`, `ReactiveUI.Binding.Reactive` | `[12.2.0, 13)` | The `*.ReactiveUI*` packages |
   | `ReactiveUI.Primitives`, `ReactiveUI.Primitives.Reactive`, `ReactiveUI.Disposables` | `[10.4.1, 11)` | The `*.ReactiveUI*` packages |
   | `System.Reactive` | `[7.0.0, 8)` | The `*.ReactiveUI.Reactive` packages |
-  | `CsWebUi` (`WebUiWindow`) | `[2.5.0-beta.4.11, 3)` | `Runic.Application.Views.CsWebUi` (preview) |
-  | `Microsoft.Extensions.TimeProvider.Testing` (`FakeTimeProvider`) | `[10.11.1, 11)` | `Runic.Application.Testing` |
+  | `CsWebUi` (`WebUiWindow`) | `[2.5.0-beta.4.11, 3)` | `RunicArtifex.Application.Views.CsWebUi` (preview) |
+  | `Microsoft.Extensions.TimeProvider.Testing` (`FakeTimeProvider`) | `[10.11.1, 11)` | `RunicArtifex.Application.Testing` |
   | `effect` (npm) | `^4.0.1` | `@runic-artifex/views-effect` |
-  | `Runic.Translations`, `Runic.Translations.Hosting` | `[0.16.0, 0.17.0-0.0)` | `Runic.Application.Views.Translations` |
+  | `RunicArtifex.Translations`, `RunicArtifex.Translations.Hosting` | `[0.16.0, 0.17.0-0.0)` | `RunicArtifex.Application.Views.Translations` |
 
 - Runic Translations releases on its own timeline. Before its 1.0 a minor release
-  may break, so `Runic.Application.Views.Translations` is bounded to the
-  Translations minor it is built with, the range `Runic.Translations.Build` gives
+  may break, so `RunicArtifex.Application.Views.Translations` is bounded to the
+  Translations minor it is built with, the range `RunicArtifex.Translations.Build` gives
   any library; the `-0.0` bound keeps the next minor's previews out as well.
 - Moving to a new major of one of them needs a major Runic release, with one
-  exception: the ReactiveUI adapters (`Runic.Application.Views.ReactiveUI*` and
-  `Runic.Navigation.ReactiveUI*`, both flavors together) may move to a new
+  exception: the ReactiveUI adapters (`RunicArtifex.Application.Views.ReactiveUI*` and
+  `RunicArtifex.Navigation.ReactiveUI*`, both flavors together) may move to a new
   ReactiveUI major in a minor release, with a migration entry in its release notes.
 - The `Microsoft.Extensions.*` abstractions, such as dependency injection and
   logging, follow .NET's own compatibility and are not bounded.
 - A dependency that no API exposes may move to any version in any release. An
-  example is `Tmds.DBus.Protocol` (0.x), which Runic.Platform.Linux.DBus uses
+  example is `Tmds.DBus.Protocol` (0.x), which RunicArtifex.Platform.Linux.DBus uses
   internally.
 
 ### Supported platforms
 
 [`eng/support.json`](../support.json) is the source of the current status; the
 [README table](../../README.md#supported-platforms) and
-`dotnet runic doctor --rid <rid>` are generated from it. From 1.0 a host and RID
+`dotnet rax doctor --rid <rid>` are generated from it. From 1.0 a host and RID
 pair is supported only when Runic CI builds and runs that host's native layer on
 it. "Packaged, not CI-verified" ships and is best effort, outside the promise;
 "unsupported" means Runic ships no native assets for it.
@@ -834,19 +834,19 @@ assets. The 1.0 status:
   side panel's frame capture and Tab between its views are not CI-verified,
   because the hosted Arm runner delivers no input to WebView2 and captures no
   frames. The rest runs in CI. An accepted 1.0 limitation (D077.3).
-- ² Runic Desktop on musl: `Runic.Desktop.Gtk4` is not CI-verified there; CI runs
+- ² Runic Desktop on musl: `RunicArtifex.Desktop.Gtk4` is not CI-verified there; CI runs
   Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. An accepted 1.0
   limitation (D077.3).
 - Intel Macs (`osx-x64`) are not a Runic target since 0.12: CI runs only the
-  latest macOS on Apple silicon, and `dotnet runic package macos` makes no
-  universal bundle. `dotnet runic doctor --runtime osx-x64` fails `target-rid`.
+  latest macOS on Apple silicon, and `dotnet rax package macos` makes no
+  universal bundle. `dotnet rax doctor --runtime osx-x64` fails `target-rid`.
 - CS-WebUI ships no native library for musl or `win-arm64`. Publish for a glibc
   RID or `win-x64` (which runs under emulation on Windows on Arm), or use Runic
   Desktop.
-- `Runic.Platform.Administration.Windows` supports Windows x64 only, by policy;
+- `RunicArtifex.Platform.Administration.Windows` supports Windows x64 only, by policy;
   no arm64 or x86 support is planned. On Windows on Arm, publish it for `win-x64`.
-- Packages without native assets, such as `Runic.Navigation` and
-  `Runic.Application.Testing`, are supported wherever .NET 10 is.
+- Packages without native assets, such as `RunicArtifex.Navigation` and
+  `RunicArtifex.Application.Testing`, are supported wherever .NET 10 is.
 
 Minimum operating systems and components, from `eng/support.json`:
 
@@ -854,9 +854,9 @@ Minimum operating systems and components, from `eng/support.json`:
 | --- | --- | --- |
 | Windows | Runic Desktop, CS-WebUI, WPF | Windows 11, or a Windows 10 release that .NET 10 supports; Microsoft Edge WebView2 Evergreen Runtime (CS-WebUI needs it only without a Chromium-family browser) |
 | macOS | Runic Desktop, CS-WebUI | macOS 15 |
-| Linux (glibc) | Runic Desktop | GTK 3 and WebKitGTK 4.1, or GTK 4.12 and WebKitGTK 6.0 with `Runic.Desktop.Gtk4` |
+| Linux (glibc) | Runic Desktop | GTK 3 and WebKitGTK 4.1, or GTK 4.12 and WebKitGTK 6.0 with `RunicArtifex.Desktop.Gtk4` |
 | Linux (glibc) | CS-WebUI | glibc 2.34; GTK 3 and WebKitGTK 4.1 when no Chromium-family browser is installed |
-| Linux (musl) | Runic Desktop | The Alpine releases .NET 10 supports, with GTK 3 and WebKitGTK 4.1 (`Runic.Desktop.Gtk4` is not CI-verified on musl) |
+| Linux (musl) | Runic Desktop | The Alpine releases .NET 10 supports, with GTK 3 and WebKitGTK 4.1 (`RunicArtifex.Desktop.Gtk4` is not CI-verified on musl) |
 
 Runic supports the Linux distributions that .NET 10 supports and that provide
 these libraries.
@@ -875,20 +875,20 @@ are certified with the .NET 10 SDK of `bun eng/toolchain.mjs dotnetSdk`.
 
 - **Stable:** every shipped package from 1.0.0, under the rules above.
 - **Generated-code support API:** the types that generated code calls, in the
-  `Runic.Application.Views.Generated` namespace and the `.Generated` namespaces of
+  `RunicArtifex.Application.Views.Generated` namespace and the `.Generated` namespaces of
   the ReactiveUI adapters, all `[EditorBrowsable(Never)]`. A minor or patch
   release keeps them binary compatible for code that an earlier release of the
   same major generated (a model library compiled against 1.0 runs on 1.1), but
   their source shape is not for hand-written code and may change. The same rule
-  covers the code that the `RUNICDBUS` source generator of
-  Runic.Platform.Linux.DBus emits and calls. The generated output itself (file
+  covers the code that the `RAXDBUS` source generator of
+  RunicArtifex.Platform.Linux.DBus emits and calls. The generated output itself (file
   names, private members, formatting) is not a contract; the generated public API
-  (the composition class and its `AddRunicViews()`/`AddRunicBridges()`, and the
+  (the composition class and its `AddRaxViews()`/`AddRaxBridges()`, and the
   generated TypeScript client shape) is. On npm, the `./generated`,
   `./generated/wire` and `./generated/mock` entries of `@runic-artifex/views`
   follow the same rule for generated modules, and its `./bindings` entry is
   versioned with the framework adapters, which depend on the exact same release.
-  `@runic-artifex/views` reports a .NET `Runic.Application.Views` of another
+  `@runic-artifex/views` reports a .NET `RunicArtifex.Application.Views` of another
   release as a diagnostic (`code: "version"`).
 - **Experimental APIs in stable packages:** an unfinished API is marked
   `[Experimental]` with one diagnostic ID per API family, listed with its status
@@ -897,32 +897,32 @@ are certified with the .NET 10 SDK of `bun eng/toolchain.mjs dotnetSdk`.
   in a minor release. An experimental type does not appear in a stable API's
   signature. Graduation removes the attribute and retires the ID, which is
   never reused. IDs follow the numbering in `docs/experimental.md` (from `100`
-  where the prefix already names diagnostics, such as `RUNICDBUS100`).
-  Experimental now: `RUNICDESK103` (hosted application windows and the Runic
+  where the prefix already names diagnostics, such as `RAXDBUS100`).
+  Experimental now: `RAXDESK103` (hosted application windows and the Runic
   host protocol, through 1.0).
-  Retired: `RUNICNAV001` (Navigation, graduated in 0.7.0-preview.7),
-  `RUNICWPF001` (WPF child web presentation, graduated in 0.9.0),
-  `RUNICDESK100` (custom Desktop window hosts, graduated in 0.10.0),
-  `RUNICDESK101` (the Desktop presentation transport, partly graduated and the
-  rest internal in 0.10.0) and `RUNICASSETS001` (the development-directory asset
-  source, graduated in 0.10.0), `RUNICDESK104` (the side panel) and
-  `RUNICDESK105` (the close drain), both graduated in 0.22.0. An npm package exports its
+  Retired: `RAXNAV001` (Navigation, graduated in 0.7.0-preview.7),
+  `RAXWPF001` (WPF child web presentation, graduated in 0.9.0),
+  `RAXDESK100` (custom Desktop window hosts, graduated in 0.10.0),
+  `RAXDESK101` (the Desktop presentation transport, partly graduated and the
+  rest internal in 0.10.0) and `RAXASSETS001` (the development-directory asset
+  source, graduated in 0.10.0), `RAXDESK104` (the side panel) and
+  `RAXDESK105` (the close drain), both graduated in 0.22.0. An npm package exports its
   experimental APIs only from its `./experimental` subpath, which may change in
   a minor release; graduation moves an export to the root entry. 0.10.0 removed
   every `./experimental` entry; 0.18 added new ones for hosted regions, 0.19
   `onBridgeDraining` for the close drain (in the root entry since 0.22, and
-  only there since 0.23), and 0.20 `runicComponentMount` in
+  only there since 0.23), and 0.20 `raxComponentMount` in
   `@runic-artifex/angular` for Angular guests in trusted component mode; 0.21
   moved trusted component mode of `@runic-artifex/views` and the `component`
-  build target of `@runic-artifex/vite-plugin-runic` there.
-- **Preview:** `Runic.Application.Views.CsWebUi` and `Runic.Spelling` (an
+  build target of `@runic-artifex/vite-plugin-rax` there.
+- **Preview:** `RunicArtifex.Application.Views.CsWebUi` and `RunicArtifex.Spelling` (an
   application's own spell checker, since 0.23, D074.10) are the preview packages.
   CsWebUi depends on the prerelease `CsWebUi`. Each ships with each release on a
   prerelease version, `<release major.minor.patch>-preview.N` with a counter of its
-  own, and may change in any release. `RunicSpellingPackageVersion` in
-  `eng/Versions.props` sets Runic.Spelling's version, and `version:bump` advances it
-  as CsWebUi's. `RunicCsWebUiPackageVersion` in
-  `eng/Versions.props` sets that version; the `runic-app` template's
+  own, and may change in any release. `RaxSpellingPackageVersion` in
+  `eng/Versions.props` sets RunicArtifex.Spelling's version, and `version:bump` advances it
+  as CsWebUi's. `RaxCsWebUiPackageVersion` in
+  `eng/Versions.props` sets that version; the `rax-app` template's
   `--host cswebui` references it. `bun run version:bump <version>` advances it, and
   `--cswebui <cswebui-version>` sets it explicitly (see
   [Release candidates and 1.0.0](#release-candidates-and-100)).

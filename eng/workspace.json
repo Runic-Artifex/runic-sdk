@@ -12,8 +12,8 @@
       "path": "packages/web/angular"
     },
     {
-      "name": "@runic-artifex/vite-plugin-runic",
-      "path": "packages/web/vite-plugin-runic"
+      "name": "@runic-artifex/vite-plugin-rax",
+      "path": "packages/web/vite-plugin-rax"
     },
     {
       "name": "@runic-artifex/svelte",
@@ -46,189 +46,189 @@
   ],
   "nuget": [
     {
-      "name": "Runic.Platform.Administration.Windows",
-      "project": "packages/dotnet/Runic.Platform.Administration.Windows/Runic.Platform.Administration.Windows.csproj"
+      "name": "RunicArtifex.Platform.Administration.Windows",
+      "project": "packages/dotnet/RunicArtifex.Platform.Administration.Windows/RunicArtifex.Platform.Administration.Windows.csproj"
     },
     {
-      "name": "Runic.Assets",
-      "project": "packages/dotnet/Runic.Assets/Runic.Assets.csproj"
+      "name": "RunicArtifex.Assets",
+      "project": "packages/dotnet/RunicArtifex.Assets/RunicArtifex.Assets.csproj"
     },
     {
-      "name": "Runic.Assets.AspNetCore",
-      "project": "packages/dotnet/Runic.Assets.AspNetCore/Runic.Assets.AspNetCore.csproj"
+      "name": "RunicArtifex.Assets.AspNetCore",
+      "project": "packages/dotnet/RunicArtifex.Assets.AspNetCore/RunicArtifex.Assets.AspNetCore.csproj"
     },
     {
-      "name": "Runic.Assets.Desktop",
-      "project": "packages/dotnet/Runic.Assets.Desktop/Runic.Assets.Desktop.csproj"
+      "name": "RunicArtifex.Assets.Desktop",
+      "project": "packages/dotnet/RunicArtifex.Assets.Desktop/RunicArtifex.Assets.Desktop.csproj"
     },
     {
-      "name": "Runic.Desktop",
-      "project": "packages/dotnet/Runic.Desktop/Runic.Desktop.csproj"
+      "name": "RunicArtifex.Desktop",
+      "project": "packages/dotnet/RunicArtifex.Desktop/RunicArtifex.Desktop.csproj"
     },
     {
-      "name": "Runic.Navigation",
-      "project": "packages/dotnet/Runic.Navigation/Runic.Navigation.csproj"
+      "name": "RunicArtifex.Navigation",
+      "project": "packages/dotnet/RunicArtifex.Navigation/RunicArtifex.Navigation.csproj"
     },
     {
-      "name": "Runic.Navigation.ReactiveUI",
-      "project": "packages/dotnet/Runic.Navigation.ReactiveUI/Runic.Navigation.ReactiveUI.csproj"
+      "name": "RunicArtifex.Navigation.ReactiveUI",
+      "project": "packages/dotnet/RunicArtifex.Navigation.ReactiveUI/RunicArtifex.Navigation.ReactiveUI.csproj"
     },
     {
-      "name": "Runic.Navigation.ReactiveUI.Reactive",
-      "project": "packages/dotnet/Runic.Navigation.ReactiveUI.Reactive/Runic.Navigation.ReactiveUI.Reactive.csproj"
+      "name": "RunicArtifex.Navigation.ReactiveUI.Reactive",
+      "project": "packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive/RunicArtifex.Navigation.ReactiveUI.Reactive.csproj"
     },
     {
-      "name": "Runic.Navigation.Wpf",
-      "project": "packages/dotnet/Runic.Navigation.Wpf/Runic.Navigation.Wpf.csproj"
+      "name": "RunicArtifex.Navigation.Wpf",
+      "project": "packages/dotnet/RunicArtifex.Navigation.Wpf/RunicArtifex.Navigation.Wpf.csproj"
     },
     {
-      "name": "Runic.Application.Views",
-      "project": "packages/dotnet/Runic.Application.Views/Runic.Application.Views.csproj"
+      "name": "RunicArtifex.Application.Views",
+      "project": "packages/dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj"
     },
     {
-      "name": "Runic.Application.Testing",
-      "project": "packages/dotnet/Runic.Application.Testing/Runic.Application.Testing.csproj"
+      "name": "RunicArtifex.Application.Testing",
+      "project": "packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj"
     },
     {
-      "name": "Runic.Application.Views.ReactiveUI",
-      "project": "packages/dotnet/Runic.Application.Views.ReactiveUI/Runic.Application.Views.ReactiveUI.csproj"
+      "name": "RunicArtifex.Application.Views.ReactiveUI",
+      "project": "packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj"
     },
     {
-      "name": "Runic.Application.Views.ReactiveUI.Reactive",
-      "project": "packages/dotnet/Runic.Application.Views.ReactiveUI.Reactive/Runic.Application.Views.ReactiveUI.Reactive.csproj"
+      "name": "RunicArtifex.Application.Views.ReactiveUI.Reactive",
+      "project": "packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive/RunicArtifex.Application.Views.ReactiveUI.Reactive.csproj"
     },
     {
-      "name": "Runic.Application.Views.CsWebUi",
+      "name": "RunicArtifex.Application.Views.CsWebUi",
       "version": "0.25.0-preview.1",
-      "project": "packages/dotnet/Runic.Application.Views.CsWebUi/Runic.Application.Views.CsWebUi.csproj"
+      "project": "packages/dotnet/RunicArtifex.Application.Views.CsWebUi/RunicArtifex.Application.Views.CsWebUi.csproj"
     },
     {
-      "name": "Runic.Application.Views.Desktop",
-      "project": "packages/dotnet/Runic.Application.Views.Desktop/Runic.Application.Views.Desktop.csproj"
+      "name": "RunicArtifex.Application.Views.Desktop",
+      "project": "packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj"
     },
     {
-      "name": "Runic.Application.Views.Wpf",
-      "project": "packages/dotnet/Runic.Application.Views.Wpf/Runic.Application.Views.Wpf.csproj"
+      "name": "RunicArtifex.Application.Views.Wpf",
+      "project": "packages/dotnet/RunicArtifex.Application.Views.Wpf/RunicArtifex.Application.Views.Wpf.csproj"
     },
     {
-      "name": "Runic.Application.Views.Translations",
-      "project": "packages/dotnet/Runic.Application.Views.Translations/Runic.Application.Views.Translations.csproj"
+      "name": "RunicArtifex.Application.Views.Translations",
+      "project": "packages/dotnet/RunicArtifex.Application.Views.Translations/RunicArtifex.Application.Views.Translations.csproj"
     },
     {
-      "name": "Runic.Spelling",
+      "name": "RunicArtifex.Spelling",
       "version": "0.25.0-preview.1",
-      "project": "packages/dotnet/Runic.Spelling/Runic.Spelling.csproj"
+      "project": "packages/dotnet/RunicArtifex.Spelling/RunicArtifex.Spelling.csproj"
     },
     {
-      "name": "Runic.Application.Templates",
-      "project": "tools/Runic.Application.Templates/Runic.Application.Templates.csproj"
+      "name": "RunicArtifex.Application.Templates",
+      "project": "tools/RunicArtifex.Application.Templates/RunicArtifex.Application.Templates.csproj"
     },
     {
-      "name": "dotnet-runic",
-      "project": "tools/dotnet-runic/Runic.Application.Tool.csproj"
+      "name": "RunicArtifex.Tool",
+      "project": "tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj"
     },
     {
-      "name": "Runic.Create",
-      "project": "tools/Runic.Create/Runic.Create.csproj"
+      "name": "RunicArtifex.Create",
+      "project": "tools/RunicArtifex.Create/RunicArtifex.Create.csproj"
     },
     {
-      "name": "Runic.Platform",
-      "project": "packages/dotnet/Runic.Platform/Runic.Platform.csproj"
+      "name": "RunicArtifex.Platform",
+      "project": "packages/dotnet/RunicArtifex.Platform/RunicArtifex.Platform.csproj"
     },
     {
-      "name": "Runic.Platform.Runtime",
-      "project": "packages/dotnet/Runic.Platform.Runtime/Runic.Platform.Runtime.csproj"
+      "name": "RunicArtifex.Platform.Runtime",
+      "project": "packages/dotnet/RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj"
     },
     {
-      "name": "Runic.Platform.Windows",
-      "project": "packages/dotnet/Runic.Platform.Windows/Runic.Platform.Windows.csproj"
+      "name": "RunicArtifex.Platform.Windows",
+      "project": "packages/dotnet/RunicArtifex.Platform.Windows/RunicArtifex.Platform.Windows.csproj"
     },
     {
-      "name": "Runic.Platform.Linux",
-      "project": "packages/dotnet/Runic.Platform.Linux/Runic.Platform.Linux.csproj"
+      "name": "RunicArtifex.Platform.Linux",
+      "project": "packages/dotnet/RunicArtifex.Platform.Linux/RunicArtifex.Platform.Linux.csproj"
     },
     {
-      "name": "Runic.Platform.MacOS",
-      "project": "packages/dotnet/Runic.Platform.MacOS/Runic.Platform.MacOS.csproj"
+      "name": "RunicArtifex.Platform.MacOS",
+      "project": "packages/dotnet/RunicArtifex.Platform.MacOS/RunicArtifex.Platform.MacOS.csproj"
     },
     {
-      "name": "Runic.Desktop.Gtk4",
-      "project": "packages/dotnet/Runic.Desktop.Gtk4/Runic.Desktop.Gtk4.csproj"
+      "name": "RunicArtifex.Desktop.Gtk4",
+      "project": "packages/dotnet/RunicArtifex.Desktop.Gtk4/RunicArtifex.Desktop.Gtk4.csproj"
     },
     {
-      "name": "Runic.Desktop.Kestrel",
-      "project": "packages/dotnet/Runic.Desktop.Kestrel/Runic.Desktop.Kestrel.csproj"
+      "name": "RunicArtifex.Desktop.Kestrel",
+      "project": "packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer/Runic.Desktop.NativeServer.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer/RunicArtifex.Desktop.NativeServer.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer.Static.linux-x64",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer.Static/linux-x64/Runic.Desktop.NativeServer.Static.linux-x64.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer.Static.linux-x64",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/linux-x64/RunicArtifex.Desktop.NativeServer.Static.linux-x64.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer.Static.linux-arm64",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer.Static/linux-arm64/Runic.Desktop.NativeServer.Static.linux-arm64.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer.Static.linux-arm64",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/linux-arm64/RunicArtifex.Desktop.NativeServer.Static.linux-arm64.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer.Static.linux-musl-x64",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer.Static/linux-musl-x64/Runic.Desktop.NativeServer.Static.linux-musl-x64.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-x64",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/linux-musl-x64/RunicArtifex.Desktop.NativeServer.Static.linux-musl-x64.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer.Static.linux-musl-arm64",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer.Static/linux-musl-arm64/Runic.Desktop.NativeServer.Static.linux-musl-arm64.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-arm64",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/linux-musl-arm64/RunicArtifex.Desktop.NativeServer.Static.linux-musl-arm64.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer.Static.win-x64",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer.Static/win-x64/Runic.Desktop.NativeServer.Static.win-x64.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer.Static.win-x64",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/win-x64/RunicArtifex.Desktop.NativeServer.Static.win-x64.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer.Static.win-arm64",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer.Static/win-arm64/Runic.Desktop.NativeServer.Static.win-arm64.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer.Static.win-arm64",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/win-arm64/RunicArtifex.Desktop.NativeServer.Static.win-arm64.csproj"
     },
     {
-      "name": "Runic.Desktop.NativeServer.Static.osx-arm64",
-      "project": "packages/dotnet/Runic.Desktop.NativeServer.Static/osx-arm64/Runic.Desktop.NativeServer.Static.osx-arm64.csproj"
+      "name": "RunicArtifex.Desktop.NativeServer.Static.osx-arm64",
+      "project": "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/osx-arm64/RunicArtifex.Desktop.NativeServer.Static.osx-arm64.csproj"
     },
     {
-      "name": "Runic.Platform.Linux.Portal",
-      "project": "packages/dotnet/Runic.Platform.Linux.Portal/Runic.Platform.Linux.Portal.csproj"
+      "name": "RunicArtifex.Platform.Linux.Portal",
+      "project": "packages/dotnet/RunicArtifex.Platform.Linux.Portal/RunicArtifex.Platform.Linux.Portal.csproj"
     },
     {
-      "name": "Runic.Platform.Linux.Gtk4",
-      "project": "packages/dotnet/Runic.Platform.Linux.Gtk4/Runic.Platform.Linux.Gtk4.csproj"
+      "name": "RunicArtifex.Platform.Linux.Gtk4",
+      "project": "packages/dotnet/RunicArtifex.Platform.Linux.Gtk4/RunicArtifex.Platform.Linux.Gtk4.csproj"
     },
     {
-      "name": "Runic.Platform.Linux.Polkit",
-      "project": "packages/dotnet/Runic.Platform.Linux.Polkit/Runic.Platform.Linux.Polkit.csproj"
+      "name": "RunicArtifex.Platform.Linux.Polkit",
+      "project": "packages/dotnet/RunicArtifex.Platform.Linux.Polkit/RunicArtifex.Platform.Linux.Polkit.csproj"
     },
     {
-      "name": "Runic.Platform.Linux.DBus",
-      "project": "packages/dotnet/Runic.Platform.Linux.DBus/Runic.Platform.Linux.DBus.csproj"
+      "name": "RunicArtifex.Platform.Linux.DBus",
+      "project": "packages/dotnet/RunicArtifex.Platform.Linux.DBus/RunicArtifex.Platform.Linux.DBus.csproj"
     },
     {
-      "name": "Runic.Platform.Windows.Elevation",
-      "project": "packages/dotnet/Runic.Platform.Windows.Elevation/Runic.Platform.Windows.Elevation.csproj"
+      "name": "RunicArtifex.Platform.Windows.Elevation",
+      "project": "packages/dotnet/RunicArtifex.Platform.Windows.Elevation/RunicArtifex.Platform.Windows.Elevation.csproj"
     }
   ],
   "components": {
     "administration-windows": {
       "dependsOn": [],
       "paths": [
-        "packages/dotnet/Runic.Platform.Administration.Windows",
-        "tests/dotnet/Runic.Platform.Administration.Windows.Tests",
-        "examples/dotnet/Runic.Administration.Console",
-        "tools/Runic.Administration.Verify"
+        "packages/dotnet/RunicArtifex.Platform.Administration.Windows",
+        "tests/dotnet/RunicArtifex.Platform.Administration.Windows.Tests",
+        "examples/dotnet/RunicArtifex.Administration.Console",
+        "tools/RunicArtifex.Administration.Verify"
       ]
     },
     "platform-contracts": {
       "dependsOn": [],
       "paths": [
-        "packages/dotnet/Runic.Platform",
-        "packages/dotnet/Runic.Platform.Analyzers",
-        "packages/dotnet/Runic.Platform.Analyzers.CodeFixes",
-        "tests/dotnet/Runic.Platform.Analyzers.Tests"
+        "packages/dotnet/RunicArtifex.Platform",
+        "packages/dotnet/RunicArtifex.Platform.Analyzers",
+        "packages/dotnet/RunicArtifex.Platform.Analyzers.CodeFixes",
+        "tests/dotnet/RunicArtifex.Platform.Analyzers.Tests"
       ]
     },
     "linux-dbus": {
@@ -236,10 +236,10 @@
         "platform-contracts"
       ],
       "paths": [
-        "packages/dotnet/Runic.Platform.Linux.DBus",
-        "packages/dotnet/Runic.Platform.Linux.DBus.Generator",
-        "tests/dotnet/Runic.Platform.Linux.DBus.Tests",
-        "tests/dotnet/Runic.Platform.Linux.DBus.Generator.Tests"
+        "packages/dotnet/RunicArtifex.Platform.Linux.DBus",
+        "packages/dotnet/RunicArtifex.Platform.Linux.DBus.Generator",
+        "tests/dotnet/RunicArtifex.Platform.Linux.DBus.Tests",
+        "tests/dotnet/RunicArtifex.Platform.Linux.DBus.Generator.Tests"
       ]
     },
     "desktop": {
@@ -248,11 +248,11 @@
         "linux-dbus"
       ],
       "paths": [
-        "packages/dotnet/Runic.Desktop",
-        "tests/native/Runic.Desktop.ComparativeStressAdapter",
-        "tests/fixtures/desktop/Runic.Desktop.PackageConsumer",
-        "tests/fixtures/desktop/Runic.Desktop.PackageConsumer.Windows",
-        "tests/dotnet/Runic.Desktop.Tests",
+        "packages/dotnet/RunicArtifex.Desktop",
+        "tests/native/RunicArtifex.Desktop.ComparativeStressAdapter",
+        "tests/fixtures/desktop/RunicArtifex.Desktop.PackageConsumer",
+        "tests/fixtures/desktop/RunicArtifex.Desktop.PackageConsumer.Windows",
+        "tests/dotnet/RunicArtifex.Desktop.Tests",
         "eng/build/desktop.props",
         "eng/branding/desktop",
         "specs/desktop",
@@ -261,22 +261,22 @@
         "tests/fixtures/desktop-contract",
         "tests/fixtures/desktop/evidence",
         "tests/fixtures/desktop/samples",
-        "packages/dotnet/Runic.Desktop.Gtk4",
-        "packages/dotnet/Runic.Desktop.Kestrel",
-        "packages/dotnet/Runic.Desktop.NativeServer",
-        "packages/dotnet/Runic.Desktop.NativeServer.Static",
-        "native/runic-server",
+        "packages/dotnet/RunicArtifex.Desktop.Gtk4",
+        "packages/dotnet/RunicArtifex.Desktop.Kestrel",
+        "packages/dotnet/RunicArtifex.Desktop.NativeServer",
+        "packages/dotnet/RunicArtifex.Desktop.NativeServer.Static",
+        "native/runic-artifex-server",
         "native/Cargo.toml",
         "native/rust-toolchain.toml",
         "native/rustfmt.toml",
         "eng/native/README.md",
         "eng/native/at-spi2-core-release-embedded-message.patch",
-        "eng/native/build-runic-server.sh",
+        "eng/native/build-rax-server.sh",
         "eng/native/symbols.mjs",
         "eng/native/collect-libraries.mjs",
         "eng/native/plan-library-jobs.mjs",
         "eng/native/verify-native-server-package.mjs",
-        "nix/runic-server.nix",
+        "nix/runic-artifex-server.nix",
         "eng/ci/windows-dismiss-oobe.ps1",
         "eng/ci/native-musl.sh"
       ]
@@ -286,13 +286,13 @@
         "desktop"
       ],
       "paths": [
-        "packages/dotnet/Runic.Assets",
-        "packages/dotnet/Runic.Assets.AspNetCore",
-        "packages/dotnet/Runic.Assets.Desktop",
-        "tools/Runic.Assets.Packer",
-        "tests/dotnet/Runic.Assets.Desktop.Tests",
-        "tests/fixtures/assets/Runic.Assets.PackageConsumer",
-        "tests/dotnet/Runic.Assets.Tests",
+        "packages/dotnet/RunicArtifex.Assets",
+        "packages/dotnet/RunicArtifex.Assets.AspNetCore",
+        "packages/dotnet/RunicArtifex.Assets.Desktop",
+        "tools/RunicArtifex.Assets.Packer",
+        "tests/dotnet/RunicArtifex.Assets.Desktop.Tests",
+        "tests/fixtures/assets/RunicArtifex.Assets.PackageConsumer",
+        "tests/dotnet/RunicArtifex.Assets.Tests",
         "tests/benchmarks/asset-archive",
         "eng/build/assets.props",
         "eng/build/assets.targets",
@@ -303,12 +303,12 @@
     "navigation": {
       "dependsOn": [],
       "paths": [
-        "packages/dotnet/Runic.Navigation",
-        "packages/dotnet/Runic.Navigation.ReactiveUI",
-        "packages/dotnet/Runic.Navigation.ReactiveUI.Reactive",
-        "packages/dotnet/Runic.Navigation.Wpf",
-        "tests/dotnet/Runic.Navigation.Tests",
-        "tests/dotnet/Runic.Navigation.Wpf.Tests",
+        "packages/dotnet/RunicArtifex.Navigation",
+        "packages/dotnet/RunicArtifex.Navigation.ReactiveUI",
+        "packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive",
+        "packages/dotnet/RunicArtifex.Navigation.Wpf",
+        "tests/dotnet/RunicArtifex.Navigation.Tests",
+        "tests/dotnet/RunicArtifex.Navigation.Wpf.Tests",
         "tests/fixtures/navigation",
         "examples/wpf-navigation"
       ]
@@ -321,29 +321,29 @@
         "assets"
       ],
       "paths": [
-        "packages/dotnet/Runic.Application.Views",
-        "packages/dotnet/Runic.Application.Views.Analyzers",
-        "packages/dotnet/Runic.Application.Views.Analyzers.CodeFixes",
-        "packages/dotnet/Runic.Application.Testing",
-        "packages/dotnet/Runic.Application.Views.ReactiveUI",
-        "packages/dotnet/Runic.Application.Views.ReactiveUI.Reactive",
-        "packages/dotnet/Runic.Application.Views.CsWebUi",
-        "packages/dotnet/Runic.Application.Views.Desktop",
-        "tools/Runic.Application.Views.Codegen",
-        "tools/Runic.Application.Views.Codegen.Toolkit",
-        "tools/Runic.Application.Views.Codegen.ReactiveUI",
-        "tools/Runic.Application.Views.Dev",
-        "tools/dotnet-runic",
-        "tools/Runic.Application.Templates/content/runic-app/packaging",
-        "tests/dotnet/Runic.Application.Tool.Tests",
-        "tests/dotnet/Runic.Application.Testing.Tests",
-        "tests/dotnet/Runic.Application.Logging.Tests",
-        "tests/dotnet/Runic.Application.Views.Desktop.Tests",
-        "tests/dotnet/Runic.Application.Views.Analyzers.Tests",
-        "tests/native/Runic.Application.HostedWindows.Smoke",
-        "tests/benchmarks/Runic.Application.Views.Benchmarks",
+        "packages/dotnet/RunicArtifex.Application.Views",
+        "packages/dotnet/RunicArtifex.Application.Views.Analyzers",
+        "packages/dotnet/RunicArtifex.Application.Views.Analyzers.CodeFixes",
+        "packages/dotnet/RunicArtifex.Application.Testing",
+        "packages/dotnet/RunicArtifex.Application.Views.ReactiveUI",
+        "packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive",
+        "packages/dotnet/RunicArtifex.Application.Views.CsWebUi",
+        "packages/dotnet/RunicArtifex.Application.Views.Desktop",
+        "tools/RunicArtifex.Application.Views.Codegen",
+        "tools/RunicArtifex.Application.Views.Codegen.Toolkit",
+        "tools/RunicArtifex.Application.Views.Codegen.ReactiveUI",
+        "tools/RunicArtifex.Application.Views.Dev",
+        "tools/RunicArtifex.Tool",
+        "tools/RunicArtifex.Application.Templates/content/rax-app/packaging",
+        "tests/dotnet/RunicArtifex.Application.Tool.Tests",
+        "tests/dotnet/RunicArtifex.Application.Testing.Tests",
+        "tests/dotnet/RunicArtifex.Application.Logging.Tests",
+        "tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests",
+        "tests/dotnet/RunicArtifex.Application.Views.Analyzers.Tests",
+        "tests/native/RunicArtifex.Application.HostedWindows.Smoke",
+        "tests/benchmarks/RunicArtifex.Application.Views.Benchmarks",
         "tests/benchmarks/host-scripts",
-        "tests/benchmarks/Runic.Desktop.ServerBenchmarks",
+        "tests/benchmarks/RunicArtifex.Desktop.ServerBenchmarks",
         "tests/benchmarks/native-server",
         "eng/branding/application",
         "specs/application",
@@ -360,7 +360,7 @@
         "tests/fixtures/application/reactiveui-reactive-flavor",
         "eng/ci/windows-httpsys-agent.ps1",
         "eng/ci/windows-httpsys-isolation.ps1",
-        "docs/runicbridge-diagnostics.json",
+        "docs/raxbridge-diagnostics.json",
         "tests/benchmarks/views-client",
         "tests/web/angular-package-consumer",
         "tests/web/lowest-peers"
@@ -372,7 +372,7 @@
         "views-translations"
       ],
       "paths": [
-        "tests/dotnet/Runic.Application.Scaling.Tests",
+        "tests/dotnet/RunicArtifex.Application.Scaling.Tests",
         "tests/scaling"
       ]
     },
@@ -382,9 +382,9 @@
         "navigation"
       ],
       "paths": [
-        "packages/dotnet/Runic.Application.Views.Wpf",
-        "tests/dotnet/Runic.Application.Views.Wpf.Tests",
-        "tests/dotnet/Runic.Application.Views.Wpf.Windows.Tests",
+        "packages/dotnet/RunicArtifex.Application.Views.Wpf",
+        "tests/dotnet/RunicArtifex.Application.Views.Wpf.Tests",
+        "tests/dotnet/RunicArtifex.Application.Views.Wpf.Windows.Tests",
         "examples/wpf-hybrid-editor",
         "tests/fixtures/application/wpf-bridge-consumer",
         "tests/native/wpf-ui-automation"
@@ -403,9 +403,9 @@
         "application"
       ],
       "paths": [
-        "packages/dotnet/Runic.Application.Views.Translations",
+        "packages/dotnet/RunicArtifex.Application.Views.Translations",
         "packages/web/views-translations",
-        "tests/dotnet/Runic.Application.Views.Translations.Tests",
+        "tests/dotnet/RunicArtifex.Application.Views.Translations.Tests",
         "tests/fixtures/application/views-translations-consumer",
         "tests/fixtures/application/views-translations-vite"
       ]
@@ -415,8 +415,8 @@
         "desktop"
       ],
       "paths": [
-        "packages/dotnet/Runic.Spelling",
-        "tests/dotnet/Runic.Spelling.Tests",
+        "packages/dotnet/RunicArtifex.Spelling",
+        "tests/dotnet/RunicArtifex.Spelling.Tests",
         "eng/spelling"
       ]
     },
@@ -425,7 +425,7 @@
         "application"
       ],
       "paths": [
-        "packages/web/vite-plugin-runic"
+        "packages/web/vite-plugin-rax"
       ]
     },
     "svelte": {
@@ -447,10 +447,10 @@
         "application"
       ],
       "paths": [
-        "tools/Runic.Application.Templates/content/runic-app/ApplicationIdentity.cs",
-        "tools/Runic.Application.Templates/content/runic-app/icons",
-        "tests/native/Runic.Packaging.Probe",
-        "tests/native/Runic.Sandbox.Probe",
+        "tools/RunicArtifex.Application.Templates/content/rax-app/ApplicationIdentity.cs",
+        "tools/RunicArtifex.Application.Templates/content/rax-app/icons",
+        "tests/native/RunicArtifex.Packaging.Probe",
+        "tests/native/RunicArtifex.Sandbox.Probe",
         "tests/fixtures/flathub",
         "eng/ci/hdiutil.sh",
         "eng/ci/packaging-probe-check.mjs",
@@ -465,11 +465,11 @@
         "svelte"
       ],
       "paths": [
-        "tools/Runic.Application.Templates",
+        "tools/RunicArtifex.Application.Templates",
         "tests/templates",
         "tests/fixtures/nix",
-        "tools/Runic.Create",
-        "tests/dotnet/Runic.Create.Tests",
+        "tools/RunicArtifex.Create",
+        "tests/dotnet/RunicArtifex.Create.Tests",
         "tests/webkit-cdp"
       ]
     },
@@ -508,8 +508,8 @@
         "tests/fixtures/application/dynamicdata",
         "tests/fixtures/application/dynamicdata-reactive",
         "tests/fixtures/application/dev-live-assets",
-        "tools/Runic.Application.Templates/content/runic-app/Properties/launchSettings.json",
-        "tools/Runic.Application.Templates/content/runic-app/.vscode/launch.json"
+        "tools/RunicArtifex.Application.Templates/content/rax-app/Properties/launchSettings.json",
+        "tools/RunicArtifex.Application.Templates/content/rax-app/.vscode/launch.json"
       ]
     },
     "platform": {
@@ -518,33 +518,33 @@
         "desktop"
       ],
       "paths": [
-        "packages/dotnet/Runic.Platform.Runtime",
-        "packages/dotnet/Runic.Platform.Windows",
-        "packages/dotnet/Runic.Platform.Linux",
-        "packages/dotnet/Runic.Platform.MacOS",
-        "tests/dotnet/Runic.Platform.Windows.Tests",
-        "tests/dotnet/Runic.Platform.Linux.Tests",
-        "tests/dotnet/Runic.Platform.MacOS.Tests",
+        "packages/dotnet/RunicArtifex.Platform.Runtime",
+        "packages/dotnet/RunicArtifex.Platform.Windows",
+        "packages/dotnet/RunicArtifex.Platform.Linux",
+        "packages/dotnet/RunicArtifex.Platform.MacOS",
+        "tests/dotnet/RunicArtifex.Platform.Windows.Tests",
+        "tests/dotnet/RunicArtifex.Platform.Linux.Tests",
+        "tests/dotnet/RunicArtifex.Platform.MacOS.Tests",
         "tests/native/platform-sandbox",
         "tests/native/windows-notifications",
         "eng/portals",
-        "packages/dotnet/Runic.Platform.Linux.Portal",
-        "packages/dotnet/Runic.Platform.Linux.Gtk4",
-        "tests/dotnet/Runic.Platform.Linux.Portal.Tests",
-        "tests/dotnet/Runic.Platform.Runtime.Tests",
-        "tests/native/Runic.Desktop.WebViewSmoke",
-        "tests/native/Runic.Desktop.Gtk4.Smoke",
-        "tests/native/Runic.Desktop.GlobalMenuCheck",
-        "tests/native/Runic.Desktop.AccessibilityProbe",
-        "tests/native/Runic.StatusIcon.Smoke",
-        "tests/native/Runic.Lifetime.Smoke",
-        "packages/dotnet/Runic.Platform.Linux.Polkit",
-        "tests/dotnet/Runic.Platform.Linux.Polkit.Tests",
-        "tests/native/Runic.Privileged.Smoke",
-        "tests/native/Runic.Volumes.Smoke",
-        "packages/dotnet/Runic.Platform.Windows.Elevation",
-        "tests/dotnet/Runic.Platform.Windows.Elevation.Tests",
-        "tests/native/Runic.Elevation.Smoke",
+        "packages/dotnet/RunicArtifex.Platform.Linux.Portal",
+        "packages/dotnet/RunicArtifex.Platform.Linux.Gtk4",
+        "tests/dotnet/RunicArtifex.Platform.Linux.Portal.Tests",
+        "tests/dotnet/RunicArtifex.Platform.Runtime.Tests",
+        "tests/native/RunicArtifex.Desktop.WebViewSmoke",
+        "tests/native/RunicArtifex.Desktop.Gtk4.Smoke",
+        "tests/native/RunicArtifex.Desktop.GlobalMenuCheck",
+        "tests/native/RunicArtifex.Desktop.AccessibilityProbe",
+        "tests/native/RunicArtifex.StatusIcon.Smoke",
+        "tests/native/RunicArtifex.Lifetime.Smoke",
+        "packages/dotnet/RunicArtifex.Platform.Linux.Polkit",
+        "tests/dotnet/RunicArtifex.Platform.Linux.Polkit.Tests",
+        "tests/native/RunicArtifex.Privileged.Smoke",
+        "tests/native/RunicArtifex.Volumes.Smoke",
+        "packages/dotnet/RunicArtifex.Platform.Windows.Elevation",
+        "tests/dotnet/RunicArtifex.Platform.Windows.Elevation.Tests",
+        "tests/native/RunicArtifex.Elevation.Smoke",
         "docs/design/platform",
         "eng/ci/macos-voiceover.sh",
         "eng/ci/macos-appearance.sh",
@@ -579,8 +579,8 @@
         "specs/application/conformance",
         "specs/desktop/conformance",
         "eng/conformance",
-        "tests/dotnet/Runic.Application.Views.Conformance",
-        "tests/dotnet/Runic.Assets.Conformance"
+        "tests/dotnet/RunicArtifex.Application.Views.Conformance",
+        "tests/dotnet/RunicArtifex.Assets.Conformance"
       ]
     },
     "tool-aot": {

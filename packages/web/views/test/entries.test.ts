@@ -24,14 +24,14 @@ test("every entry resolves for types, the development build, import and require-
 });
 
 // The JavaScript workspace resolver is a Node.js and Bun script, not a page module: one file, which the
-// Runic.Application.Views NuGet package ships beside its targets (buildTransitive/runic-frontend-graph.mjs).
+// RunicArtifex.Application.Views NuGet package ships beside its targets (buildTransitive/rax-frontend-graph.mjs).
 test("./frontend-graph is the workspace resolver that the Views targets run", async () => {
-  assert.equal(manifest.exports["./frontend-graph"], "./frontend-graph/runic-frontend-graph.mjs");
+  assert.equal(manifest.exports["./frontend-graph"], "./frontend-graph/rax-frontend-graph.mjs");
   const graph = await import("@runic-artifex/views/frontend-graph") as { SCHEMA: string; resolveFrontendGraph: unknown };
   assert.equal(graph.SCHEMA, "rax.frontend-graph/1");
   assert.equal(typeof graph.resolveFrontendGraph, "function");
-  const project = readFileSync(new URL("../../../dotnet/Runic.Application.Views/Runic.Application.Views.csproj", import.meta.url), "utf8");
-  assert.match(project, /Include="\.\.\/\.\.\/web\/views\/frontend-graph\/runic-frontend-graph\.mjs" Pack="true" PackagePath="buildTransitive\/runic-frontend-graph\.mjs"/);
+  const project = readFileSync(new URL("../../../dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj", import.meta.url), "utf8");
+  assert.match(project, /Include="\.\.\/\.\.\/web\/views\/frontend-graph\/rax-frontend-graph\.mjs" Pack="true" PackagePath="buildTransitive\/rax-frontend-graph\.mjs"/);
 });
 
 test("binding and generator APIs are not in the application entries; graduated APIs are", async () => {
@@ -39,14 +39,14 @@ test("binding and generator APIs are not in the application entries; graduated A
   for (const name of ["viewSourceIdentity", "isViewClient"])
     assert.equal(name in root, false, `${name} must not be exported from the root entry`);
   // Graduated from ./experimental in 0.10 (docs/experimental.md).
-  // The close drain's flag graduated in 0.22 (RUNICDESK105).
+  // The close drain's flag graduated in 0.22 (RAXDESK105).
   for (const name of ["collectionViewport", "createCollectionViewportController", "createLatestOperationController", "onBridgeDraining"])
     assert.equal(typeof (root as Record<string, unknown>)[name], "function", `${name} is a root export`);
   // Hosted regions (0.18) and trusted component mode (0.18, moved from ./component in 0.21) are experimental: only
   // ./experimental exports them. onBridgeDraining graduated in 0.22, and 0.23 removed its deprecated re-export there.
   const experimental = await import("@runic-artifex/views/experimental");
   assert.deepEqual(Object.keys(experimental).sort(),
-    ["connectComponentBridge", "defineHostedRegion", "defineRunicComponent", "hostedRegionTag"]);
+    ["connectComponentBridge", "defineHostedRegion", "defineRaxComponent", "hostedRegionTag"]);
   for (const name of Object.keys(experimental)) assert.equal(name in root, false, `${name} must not be exported from the root entry`);
   const bindings = await import("@runic-artifex/views/bindings");
   assert.deepEqual(Object.keys(bindings).sort(), [
@@ -75,7 +75,7 @@ test("the declarations of ./mock do not expose the mock's internal state", () =>
 });
 
 test("no example or test script bundles the source of this package, which only scripts/build.mjs can build", () => {
-  // The source references __RUNIC_DEVELOPMENT__ (src/development.d.ts), which an esbuild or Bun bundle of src/ leaves
+  // The source references __RAX_DEVELOPMENT__ (src/development.d.ts), which an esbuild or Bun bundle of src/ leaves
   // undefined, so such a page throws a ReferenceError (#958). Scripts bundle dist/, the package's own build.
   const repository = new URL("../../../../", import.meta.url);
   const scripts = ["examples", "tests"].flatMap(folder =>

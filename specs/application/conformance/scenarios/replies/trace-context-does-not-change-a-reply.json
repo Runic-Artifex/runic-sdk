@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "replies.trace-context-does-not-change-a-reply.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "replies",
   "roles": ["producer"],
   "requires": ["trace-context/1"],

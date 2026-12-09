@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../../../packages/dotnet/RunicArtifex.Desktop/RunicArtifex.Desktop.csproj" />
+  </ItemGroup>
+</Project>

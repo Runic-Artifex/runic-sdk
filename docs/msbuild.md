@@ -11,32 +11,32 @@ Not on this page, and not settings: names that start with `_Runic`, the
 targets of the Runic packages, the Bridge generator's command line and the files
 it writes under `obj/`. A target's name and order are internal, so run your own
 targets around MSBuild's (`AfterTargets="Build"`), except for the three extension
-points that Runic.Application.Views documents, `RunicViewsGenerateBridge`,
-`RunicViewsBuildFrontend` and `RunicViewsCopyFrontend`
-([Build properties](../packages/dotnet/Runic.Application.Views/README.md#build-properties)).
+points that RunicArtifex.Application.Views documents, `RaxViewsGenerateBridge`,
+`RaxViewsBuildFrontend` and `RaxViewsCopyFrontend`
+([Build properties](../packages/dotnet/RunicArtifex.Application.Views/README.md#build-properties)).
 Internal properties and items start with `_Runic`. Two exceptions predate that rule:
-Runic.Desktop still reads `RunicDesktopKestrelReferenced` and `RunicDesktopNativeServerReferenced`, the markers
-that the server packages of 0.20 and earlier set (since 0.21 they set `_RunicDesktopKestrelReferenced` and
-`_RunicDesktopNativeServerReferenced`); they are internal, not settings. The `RunicTranslationsGeneratedFile` item is
+RunicArtifex.Desktop still reads `RaxDesktopKestrelReferenced` and `RaxDesktopNativeServerReferenced`, the markers
+that the server packages of 0.20 and earlier set (since 0.21 they set `_RaxDesktopKestrelReferenced` and
+`_RaxDesktopNativeServerReferenced`); they are internal, not settings. The `RaxTranslationsGeneratedFile` item is
 the handshake between Runic Translations' build, which adds the files it
-generates, and Runic.Application.Views, which mirrors them into the frontend
-(`RunicApplicationFrontendTranslations`); it is not a setting either, and the
-two packages change it together. Likewise `RunicPrivilegedActionsDependsOn`, to which each platform package appends its
-own target (which depends on `RunicValidatePrivilegedActions`) so that it runs before the `PrivilegedActions` class is
-written, and the read-only `RunicPrivilegedActionsReservedNames` (`All`, `MacOSDaemon`, `WindowsElevation`, the names
-an action cannot have): they are the protocol between Runic.Platform and the platform packages, not application
+generates, and RunicArtifex.Application.Views, which mirrors them into the frontend
+(`RaxApplicationFrontendTranslations`); it is not a setting either, and the
+two packages change it together. Likewise `RaxPrivilegedActionsDependsOn`, to which each platform package appends its
+own target (which depends on `RaxValidatePrivilegedActions`) so that it runs before the `PrivilegedActions` class is
+written, and the read-only `RaxPrivilegedActionsReservedNames` (`All`, `MacOSDaemon`, `WindowsElevation`, the names
+an action cannot have): they are the protocol between RunicArtifex.Platform and the platform packages, not application
 settings.
 
-Runtime feature-switch names are not settings either: the `Runic.*` `RuntimeHostConfigurationOption` items that the
-Runic targets add, such as `Runic.Application.Views.Blobs`, `Runic.Application.Views.DevelopmentOnlyViews` or
-`Runic.Desktop.WebUiRemoteDebugging`. Set the MSBuild property on this page instead (`RunicBridgeBlobs`,
-`RunicDevelopmentOnlyViews`, `RunicDesktopRegionHost`, `RunicDesktopServer`); a name, value or meaning of a
-feature switch can change in any release. `RunicDevelopmentOnly.FeatureSwitch` is public, for `AppContext` checks
+Runtime feature-switch names are not settings either: the `RunicArtifex.*` `RuntimeHostConfigurationOption` items that the
+Runic targets add, such as `RunicArtifex.Application.Views.Blobs`, `RunicArtifex.Application.Views.DevelopmentOnlyViews` or
+`RunicArtifex.Desktop.WebUiRemoteDebugging`. Set the MSBuild property on this page instead (`RaxBridgeBlobs`,
+`RaxDevelopmentOnlyViews`, `RaxDesktopRegionHost`, `RaxDesktopServer`); a name, value or meaning of a
+feature switch can change in any release. `RaxDevelopmentOnly.FeatureSwitch` is public, for `AppContext` checks
 in application code ([Development-only views and members](packaging.md#development-only-views-and-members)).
 
 A renamed setting keeps its old name working with a warning; the former
 names are listed in
-[Moved and renamed since 0.7.0-preview.6](../packages/dotnet/Runic.Application.Views/README.md#moved-and-renamed-since-070-preview6)
+[Moved and renamed since 0.7.0-preview.6](../packages/dotnet/RunicArtifex.Application.Views/README.md#moved-and-renamed-since-070-preview6)
 and the [migration guide](migration-1.0.md).
 
 The .NET SDK's own `EnableWindowsTargeting` is not on this page, but a Windows
@@ -45,190 +45,190 @@ Linux and macOS. Set it in the application's `Directory.Build.props`, since no
 package can set it before the restore; see
 [Building a Windows application on Linux or macOS](packaging.md#building-a-windows-application-on-linux-or-macos).
 
-## Runic.Application.Views
+## RunicArtifex.Application.Views
 
-See [Build properties](../packages/dotnet/Runic.Application.Views/README.md#build-properties).
+See [Build properties](../packages/dotnet/RunicArtifex.Application.Views/README.md#build-properties).
 The host adapters (Desktop, CS-WebUI, WPF) bring these targets in.
 
 | Name | Kind | Default | Purpose |
 | --- | --- | --- | --- |
-| `RunicApplicationFrontendDirectory` | property | `Frontend` | The frontend's `package.json` directory. |
-| `RunicApplicationFrontendGeneratedDirectory` | property | `<frontend>/src/generated` | Where the generated TypeScript clients go. |
-| `RunicApplicationFrontendPackageManager` | property | from `package.json` or the lock file, else `npm` | `npm`, `pnpm` or `bun`. |
-| `RunicApplicationFrontendCodegenRuntime` | property | the first of `node` and `bun` on `PATH` (`bun` first with the `bun` package manager) | The Node.js or Bun command that runs the TypeScript emitter, which writes the generated clients (since 0.24; [RUNICBRIDGE084](diagnostics.md#runicbridge084)). |
-| `RunicApplicationFrontendBuildCommand` | property | the package manager's `run build` | The production frontend build. An optimized build (`Optimize=true`: Release, `dotnet publish`) runs it with `NODE_ENV=production` unless the environment sets `NODE_ENV`, so Bun's bundler resolves the production build of `@runic-artifex/views`; a Debug build leaves `NODE_ENV` unset. |
-| `RunicApplicationFrontendInstallCommand` | property | the package manager's locked install | The install before the build. |
-| `RunicApplicationFrontendAllowUnlockedInstall` | property | `false` | Install without a lock file. |
-| `RunicApplicationFrontendInstallEnabled` | property | `true` | `false` when something else installs the packages, the same as `RunicApplicationFrontendInstallMode=Never`. A member of a JavaScript workspace installs once at the workspace root (0.24). |
-| `RunicApplicationFrontendInstallMode` | property | `Auto` | `Auto` installs the frontend packages when the lock file, a `package.json` or the package manager changed, or `node_modules` is incomplete; `Always` on every build; `Never` leaves it to you (0.24). |
-| `RunicApplicationFrontendWorkspaceRoot` | property | the nearest folder above the frontend with `workspaces` in its `package.json` or a `pnpm-workspace.yaml` | The JavaScript workspace root where a frontend without its own lock file installs (0.24); `none` installs the frontend on its own. |
-| `RunicApplicationFrontendNodeModulesDirectory` | property | none | A `node_modules` installed elsewhere, such as by the Nix builder. |
-| `RunicApplicationFrontendBuildEnabled` | property | `true`, `auto` in a client library | `false` when another tool builds the frontend; `auto` builds it when its `package.json` has a `build` script (0.24). |
-| `RunicApplicationFrontendBundleDirectory` | property | none | A folder where every project that declares Views writes its built page, generated clients and its entry of `web-bundle.json` (`rax.web-bundle/1`) after its build, for a publish on another machine (0.24, D082). A relative path is relative to the directory the build starts in. |
-| `RunicApplicationFrontendPrebuiltDirectory` | property | none | A web bundle that a build with `RunicApplicationFrontendBundleDirectory` wrote: every project that declares Views takes its page from its entry, after checking the entry's View fingerprints and host against this build, and runs no install, frontend build or client emission, so no Node.js or Bun (0.24, D082). Also read from the environment. |
-| `RunicApplicationFrontendPrebuiltCheck` | property | `error` | `warning` publishes a prebuilt frontend whose Views or host differ from the build's, with a warning (`RUNICBRIDGE094`, `RUNICBRIDGE095`). |
-| `RunicApplicationFrontendCopyEnabled` | property | `true`, `false` in a client library | Mirror the frontend output to the web root. |
-| `RunicApplicationFrontendDevSessionEnabled` | property | `true` | `false` makes a build ignore a running `dotnet runic dev` session, which otherwise skips the frontend build and keeps dev's development pages in the web root (since 0.20). |
-| `RunicApplicationFrontendOutputDirectory` | property | `dist` | The frontend build's output, relative to the frontend directory. |
-| `RunicApplicationFrontendWebRoot` | property | `www` | The web root below the build and publish output. |
-| `RunicApplicationFrontendTranslations` | property | `false` | `true` mirrors the Runic Translations ESM of the project's catalog into the frontend before it builds, for a page that imports it without the Translations Vite plugin. Needs `RunicTranslationsEmitEsm=true`. |
-| `RunicApplicationFrontendTranslationsDirectory` | property | `<frontend>/.runic/translations` | Where `RunicApplicationFrontendTranslations` mirrors the ESM. |
-| `RunicApplicationToolRestoreEnabled` | property | `true` | `false` keeps the build from running `dotnet tool restore` for a project that declares a `RunicTranslationProject` and whose tool manifest lists `dotnet-runic-translations` (since 0.25). A failed restore is [`RUNICBRIDGE097`](diagnostics.md#runicbridge097). |
-| `RunicApplicationFrontendDelivery` | property | `Files` | `Files` or `Embedded`. |
-| `RunicApplicationHost` | property | the only host adapter referenced | `desktop` or `cswebui`, when a project references both. |
-| `RunicApplicationFrontendCompositionType` | property | `<RootNamespace>.RunicViewsComposition` | The generated composition class. |
-| `RunicApplicationFrontendModelAssembly` | property | the project itself | A separately built ViewModel assembly. |
-| `RunicApplicationFrontendClientLibrary` | property | `false` | `true` generates the project's Views' TypeScript as a module that other frontends import: `runic-clients.ts` (clients, named types and `runicClientContracts`) and `runic-mocks.ts` in the generated directory. Its Views are required, it builds and copies no frontend by default, and applications that reference it do not copy its frontend (since 0.24). |
-| `RunicApplicationFrontendGenerationEnabled` | property | inferred | `true` requires Bridge generation, `false` turns it off. |
-| `RunicApplicationFrontendDocumentationEnabled` | property | `true` | XML documentation for comments in the generated TypeScript. |
-| `RunicApplicationFrontendWindowProject` | property | `false` | Marks the Window project that `dotnet runic dev` and `doctor` run. |
-| `RunicApplicationFrontendBootstrap` | property (read-only) | set by the targets | `true` only in the bootstrap pass. |
-| `RunicDevelopmentOnlyViews` | property | `auto` | `auto` leaves [development-only views and members](packaging.md#development-only-views-and-members) (`[RunicDevelopmentOnly]`) out of optimized trimmed and NativeAOT publishes (`Optimize` `true`, as in Release; since 0.25, before every trimmed or NativeAOT publish); `true` keeps them in every publish (since 0.22). Builds, `dotnet run`, untrimmed publishes and unoptimized publishes, such as Debug ones, always keep them. Another value, such as `false`, is warning [`RUNICBRIDGE075`](diagnostics.md#runicbridge075) and builds as `auto` (since 0.23). |
-| `RunicBridgeBlobs` | property | `auto` | `auto` turns Bridge blobs and uploads (`blobs/1`) off in a trimmed or NativeAOT publish when no assembly's generated Bridges hold a `RunicBlob` or take a `RunicUpload` and no referenced assembly names either type, so the executable leaves the blob store and the hosts' blob endpoints out (since 0.23); `true` keeps them in every publish. Builds, `dotnet run` and untrimmed publishes always keep them. Another value, such as `false`, is warning [`RUNICBRIDGE075`](diagnostics.md#runicbridge075) and builds as `auto` (since 0.23). |
-| `RunicApplicationFrontendInput` | item | none | An input outside the frontend directory that rebuilds it. |
-| `RunicApplicationFrontendBuildEnvironment` | item | none | An environment variable that changes the built frontend. |
-| `RunicApplicationFrontendClientModule` | item | none | On an application: `Include` is the simple name of a referenced assembly built with `RunicApplicationFrontendClientLibrary=true`, and `Specifier` (required) the module specifier of its generated `runic-clients.ts`, such as `@acme/shared-ui/generated`. The application generates the Bridges of the library's Views and imports their clients from the specifier instead of generating copies, and `runic-client-modules.ts` makes a package generated from another build of the library a TypeScript error (since 0.24). A malformed item is [`RUNICBRIDGE082`](diagnostics.md#runicbridge082). |
+| `RaxApplicationFrontendDirectory` | property | `Frontend` | The frontend's `package.json` directory. |
+| `RaxApplicationFrontendGeneratedDirectory` | property | `<frontend>/src/generated` | Where the generated TypeScript clients go. |
+| `RaxApplicationFrontendPackageManager` | property | from `package.json` or the lock file, else `npm` | `npm`, `pnpm` or `bun`. |
+| `RaxApplicationFrontendCodegenRuntime` | property | the first of `node` and `bun` on `PATH` (`bun` first with the `bun` package manager) | The Node.js or Bun command that runs the TypeScript emitter, which writes the generated clients (since 0.24; [RAXBRIDGE084](diagnostics.md#raxbridge084)). |
+| `RaxApplicationFrontendBuildCommand` | property | the package manager's `run build` | The production frontend build. An optimized build (`Optimize=true`: Release, `dotnet publish`) runs it with `NODE_ENV=production` unless the environment sets `NODE_ENV`, so Bun's bundler resolves the production build of `@runic-artifex/views`; a Debug build leaves `NODE_ENV` unset. |
+| `RaxApplicationFrontendInstallCommand` | property | the package manager's locked install | The install before the build. |
+| `RaxApplicationFrontendAllowUnlockedInstall` | property | `false` | Install without a lock file. |
+| `RaxApplicationFrontendInstallEnabled` | property | `true` | `false` when something else installs the packages, the same as `RaxApplicationFrontendInstallMode=Never`. A member of a JavaScript workspace installs once at the workspace root (0.24). |
+| `RaxApplicationFrontendInstallMode` | property | `Auto` | `Auto` installs the frontend packages when the lock file, a `package.json` or the package manager changed, or `node_modules` is incomplete; `Always` on every build; `Never` leaves it to you (0.24). |
+| `RaxApplicationFrontendWorkspaceRoot` | property | the nearest folder above the frontend with `workspaces` in its `package.json` or a `pnpm-workspace.yaml` | The JavaScript workspace root where a frontend without its own lock file installs (0.24); `none` installs the frontend on its own. |
+| `RaxApplicationFrontendNodeModulesDirectory` | property | none | A `node_modules` installed elsewhere, such as by the Nix builder. |
+| `RaxApplicationFrontendBuildEnabled` | property | `true`, `auto` in a client library | `false` when another tool builds the frontend; `auto` builds it when its `package.json` has a `build` script (0.24). |
+| `RaxApplicationFrontendBundleDirectory` | property | none | A folder where every project that declares Views writes its built page, generated clients and its entry of `web-bundle.json` (`rax.web-bundle/1`) after its build, for a publish on another machine (0.24, D082). A relative path is relative to the directory the build starts in. |
+| `RaxApplicationFrontendPrebuiltDirectory` | property | none | A web bundle that a build with `RaxApplicationFrontendBundleDirectory` wrote: every project that declares Views takes its page from its entry, after checking the entry's View fingerprints and host against this build, and runs no install, frontend build or client emission, so no Node.js or Bun (0.24, D082). Also read from the environment. |
+| `RaxApplicationFrontendPrebuiltCheck` | property | `error` | `warning` publishes a prebuilt frontend whose Views or host differ from the build's, with a warning (`RAXBRIDGE094`, `RAXBRIDGE095`). |
+| `RaxApplicationFrontendCopyEnabled` | property | `true`, `false` in a client library | Mirror the frontend output to the web root. |
+| `RaxApplicationFrontendDevSessionEnabled` | property | `true` | `false` makes a build ignore a running `dotnet rax dev` session, which otherwise skips the frontend build and keeps dev's development pages in the web root (since 0.20). |
+| `RaxApplicationFrontendOutputDirectory` | property | `dist` | The frontend build's output, relative to the frontend directory. |
+| `RaxApplicationFrontendWebRoot` | property | `www` | The web root below the build and publish output. |
+| `RaxApplicationFrontendTranslations` | property | `false` | `true` mirrors the Runic Translations ESM of the project's catalog into the frontend before it builds, for a page that imports it without the Translations Vite plugin. Needs `RaxTranslationsEmitEsm=true`. |
+| `RaxApplicationFrontendTranslationsDirectory` | property | `<frontend>/.rax/translations` | Where `RaxApplicationFrontendTranslations` mirrors the ESM. |
+| `RaxApplicationToolRestoreEnabled` | property | `true` | `false` keeps the build from running `dotnet tool restore` for a project that declares a `RaxTranslationProject` and whose tool manifest lists `RunicArtifex.Translations.Tool` (since 0.25). A failed restore is [`RAXBRIDGE097`](diagnostics.md#raxbridge097). |
+| `RaxApplicationFrontendDelivery` | property | `Files` | `Files` or `Embedded`. |
+| `RaxApplicationHost` | property | the only host adapter referenced | `desktop` or `cswebui`, when a project references both. |
+| `RaxApplicationFrontendCompositionType` | property | `<RootNamespace>.RaxViewsComposition` | The generated composition class. |
+| `RaxApplicationFrontendModelAssembly` | property | the project itself | A separately built ViewModel assembly. |
+| `RaxApplicationFrontendClientLibrary` | property | `false` | `true` generates the project's Views' TypeScript as a module that other frontends import: `rax-clients.ts` (clients, named types and `raxClientContracts`) and `rax-mocks.ts` in the generated directory. Its Views are required, it builds and copies no frontend by default, and applications that reference it do not copy its frontend (since 0.24). |
+| `RaxApplicationFrontendGenerationEnabled` | property | inferred | `true` requires Bridge generation, `false` turns it off. |
+| `RaxApplicationFrontendDocumentationEnabled` | property | `true` | XML documentation for comments in the generated TypeScript. |
+| `RaxApplicationFrontendWindowProject` | property | `false` | Marks the Window project that `dotnet rax dev` and `doctor` run. |
+| `RaxApplicationFrontendBootstrap` | property (read-only) | set by the targets | `true` only in the bootstrap pass. |
+| `RaxDevelopmentOnlyViews` | property | `auto` | `auto` leaves [development-only views and members](packaging.md#development-only-views-and-members) (`[RaxDevelopmentOnly]`) out of optimized trimmed and NativeAOT publishes (`Optimize` `true`, as in Release; since 0.25, before every trimmed or NativeAOT publish); `true` keeps them in every publish (since 0.22). Builds, `dotnet run`, untrimmed publishes and unoptimized publishes, such as Debug ones, always keep them. Another value, such as `false`, is warning [`RAXBRIDGE075`](diagnostics.md#raxbridge075) and builds as `auto` (since 0.23). |
+| `RaxBridgeBlobs` | property | `auto` | `auto` turns Bridge blobs and uploads (`blobs/1`) off in a trimmed or NativeAOT publish when no assembly's generated Bridges hold a `RaxBlob` or take a `RaxUpload` and no referenced assembly names either type, so the executable leaves the blob store and the hosts' blob endpoints out (since 0.23); `true` keeps them in every publish. Builds, `dotnet run` and untrimmed publishes always keep them. Another value, such as `false`, is warning [`RAXBRIDGE075`](diagnostics.md#raxbridge075) and builds as `auto` (since 0.23). |
+| `RaxApplicationFrontendInput` | item | none | An input outside the frontend directory that rebuilds it. |
+| `RaxApplicationFrontendBuildEnvironment` | item | none | An environment variable that changes the built frontend. |
+| `RaxApplicationFrontendClientModule` | item | none | On an application: `Include` is the simple name of a referenced assembly built with `RaxApplicationFrontendClientLibrary=true`, and `Specifier` (required) the module specifier of its generated `rax-clients.ts`, such as `@acme/shared-ui/generated`. The application generates the Bridges of the library's Views and imports their clients from the specifier instead of generating copies, and `rax-client-modules.ts` makes a package generated from another build of the library a TypeScript error (since 0.24). A malformed item is [`RAXBRIDGE082`](diagnostics.md#raxbridge082). |
 
-## dotnet runic
+## dotnet rax
 
-[`dotnet runic dev`](../tools/dotnet-runic/README.md#project-properties) also reads
-`RunicApplicationFrontendDirectory`, `RunicApplicationFrontendOutputDirectory` and
-`RunicApplicationFrontendWebRoot`, and:
+[`dotnet rax dev`](../tools/RunicArtifex.Tool/README.md#project-properties) also reads
+`RaxApplicationFrontendDirectory`, `RaxApplicationFrontendOutputDirectory` and
+`RaxApplicationFrontendWebRoot`, and:
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicApplicationFrontendDevServerKind` | `angular` or `vite` from the frontend's files | The development server to start. |
-| `RunicApplicationFrontendViteDevServerEntry` | the first `src/main.*`, or the SvelteKit root route, below Vite's root | The module that confirms the Vite server, as its path below Vite's root (`/main.ts` for `<root>/main.ts`). |
-| `RunicApplicationFrontendViteConfiguration` | the frontend's `vite.config.*` | The Vite configuration. |
-| `RunicApplicationFrontendViteRoot` | the frontend directory | Vite's `root`, relative to the frontend directory, against which `doctor` checks the entry module; set it when `vite.config.*` sets `root`. |
-| `RunicApplicationFrontendDevServerDocument` | per development server | The HTML documents the server renders, separated by `;`. |
-| `RunicApplicationFrontendDevWatchTarget` | none | An MSBuild target that watches the frontend without a development server. |
-| `RunicApplicationFrontendDevSessionProject` | none (set by `dev`) | The project whose frontend `dev`'s development server serves, a global property that `dev` passes to its builds (0.24). Only that project skips its production frontend build and copy; referenced projects, such as a client library, build their frontend packages. |
+| `RaxApplicationFrontendDevServerKind` | `angular` or `vite` from the frontend's files | The development server to start. |
+| `RaxApplicationFrontendViteDevServerEntry` | the first `src/main.*`, or the SvelteKit root route, below Vite's root | The module that confirms the Vite server, as its path below Vite's root (`/main.ts` for `<root>/main.ts`). |
+| `RaxApplicationFrontendViteConfiguration` | the frontend's `vite.config.*` | The Vite configuration. |
+| `RaxApplicationFrontendViteRoot` | the frontend directory | Vite's `root`, relative to the frontend directory, against which `doctor` checks the entry module; set it when `vite.config.*` sets `root`. |
+| `RaxApplicationFrontendDevServerDocument` | per development server | The HTML documents the server renders, separated by `;`. |
+| `RaxApplicationFrontendDevWatchTarget` | none | An MSBuild target that watches the frontend without a development server. |
+| `RaxApplicationFrontendDevSessionProject` | none (set by `dev`) | The project whose frontend `dev`'s development server serves, a global property that `dev` passes to its builds (0.24). Only that project skips its production frontend build and copy; referenced projects, such as a client library, build their frontend packages. |
 
-[`dotnet runic package`](../tools/dotnet-runic/README.md#package-the-application)
+[`dotnet rax package`](../tools/RunicArtifex.Tool/README.md#package-the-application)
 reads the SDK's `ApplicationId`, `ApplicationTitle`, `Version`, `Description`,
 `PackageProjectUrl` and `PackageLicenseExpression`, and (see also the
 [packaging guide](packaging.md#the-manifests)):
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicApplicationPublisher` | none | The MSIX `Publisher`; `--publisher` overrides it. |
-| `RunicApplicationUrlSchemes` | none | The URL schemes the packages declare. |
-| `RunicApplicationFileTypes` | none | The file types the packages declare. |
-| `RunicApplicationWebLinkHosts` | none | The web link hosts the packages declare. |
-| `RunicApplicationDBusActivatable` | none | D-Bus activation of the Linux packages. |
-| `RunicPackageIcon` | `icons/icon.png` | The 512 px PNG icon, the application's only icon: the build derives the Windows `.ico` and the macOS development bundle's icon from it too ([the application icon](packaging.md#the-application-icon)). |
-| `RunicPackageName` | the lower-cased assembly name | The deb and rpm package name. |
-| `RunicPackagingDirectory` | `packaging/` | Manifest overrides. |
-| `RunicMacSandbox` | `false` | Sign the macOS bundle for the App Sandbox. |
-| `RunicMacApplicationCategory` | none | The macOS `LSApplicationCategoryType`. |
-| `RunicMacFileTypeIdentifiers` | none | Uniform type identifiers of file types the application does not own. |
-| `RunicMacFileTypeHandlerRank` | `Alternate` | The macOS handler rank of those types: `Alternate` or `Default`. |
-| `RunicMacCameraUsageDescription` | none | `NSCameraUsageDescription` and the camera entitlement. |
-| `RunicMacMicrophoneUsageDescription` | none | `NSMicrophoneUsageDescription` and the audio-input entitlement. |
-| `RunicApplicationLocales` | none | The languages the packages declare, the first being the development language: `en;de;pt-BR`. See [Languages](packaging.md#languages). |
+| `RaxApplicationPublisher` | none | The MSIX `Publisher`; `--publisher` overrides it. |
+| `RaxApplicationUrlSchemes` | none | The URL schemes the packages declare. |
+| `RaxApplicationFileTypes` | none | The file types the packages declare. |
+| `RaxApplicationWebLinkHosts` | none | The web link hosts the packages declare. |
+| `RaxApplicationDBusActivatable` | none | D-Bus activation of the Linux packages. |
+| `RaxPackageIcon` | `icons/icon.png` | The 512 px PNG icon, the application's only icon: the build derives the Windows `.ico` and the macOS development bundle's icon from it too ([the application icon](packaging.md#the-application-icon)). |
+| `RaxPackageName` | the lower-cased assembly name | The deb and rpm package name. |
+| `RaxPackagingDirectory` | `packaging/` | Manifest overrides. |
+| `RaxMacSandbox` | `false` | Sign the macOS bundle for the App Sandbox. |
+| `RaxMacApplicationCategory` | none | The macOS `LSApplicationCategoryType`. |
+| `RaxMacFileTypeIdentifiers` | none | Uniform type identifiers of file types the application does not own. |
+| `RaxMacFileTypeHandlerRank` | `Alternate` | The macOS handler rank of those types: `Alternate` or `Default`. |
+| `RaxMacCameraUsageDescription` | none | `NSCameraUsageDescription` and the camera entitlement. |
+| `RaxMacMicrophoneUsageDescription` | none | `NSMicrophoneUsageDescription` and the audio-input entitlement. |
+| `RaxApplicationLocales` | none | The languages the packages declare, the first being the development language: `en;de;pt-BR`. See [Languages](packaging.md#languages). |
 
-The `RunicApplicationLocale` item adds a language too, with the application's
-name and description in it: `<RunicApplicationLocale Include="de" Name="Notizen" Description="Notizen für alle" />`.
+The `RaxApplicationLocale` item adds a language too, with the application's
+name and description in it: `<RaxApplicationLocale Include="de" Name="Notizen" Description="Notizen für alle" />`.
 
-## Runic.Assets
+## RunicArtifex.Assets
 
-See [Embed a Vite build](../packages/dotnet/Runic.Assets/README.md#embed-a-vite-build).
-
-| Property | Default | Purpose |
-| --- | --- | --- |
-| `RunicAssetsDist` | none | The directory to pack and embed. |
-| `RunicAssetsEmbeddedArchive` | none | An existing canonical archive to embed instead. |
-| `RunicAssetsEntryPoint` | `index.html` | The archive's entry file. |
-| `RunicAssetsDistExclude` | `runic-assets.zip` | Files to leave out; the value replaces the default. |
-| `RunicAssetsDefaultExcludes` | `true` | `false` packs `.git` directories and `.env*` files too. |
-| `RunicAssetsEmbeddedResourceName` | `Runic.Assets.StaticFiles` | The manifest resource name. |
-| `RunicAssetsPackerPath` | the packer in the package | The asset packer the build runs ([`RAS2003`](diagnostics.md#ras2003)). |
-
-## Runic.Application.Views.Desktop
+See [Embed a Vite build](../packages/dotnet/RunicArtifex.Assets/README.md#embed-a-vite-build).
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicDesktopRegionHost` | `true` | `false` for an application whose pages declare no [hosted regions](hosted-regions.md): the host no longer follows its pages' regions, and a trimmed or NativeAOT build leaves the region host out. Guests can still show their windows in native windows. Applies to every build. |
+| `RaxAssetsDist` | none | The directory to pack and embed. |
+| `RaxAssetsEmbeddedArchive` | none | An existing canonical archive to embed instead. |
+| `RaxAssetsEntryPoint` | `index.html` | The archive's entry file. |
+| `RaxAssetsDistExclude` | `rax-assets.zip` | Files to leave out; the value replaces the default. |
+| `RaxAssetsDefaultExcludes` | `true` | `false` packs `.git` directories and `.env*` files too. |
+| `RaxAssetsEmbeddedResourceName` | `RunicArtifex.Assets.StaticFiles` | The manifest resource name. |
+| `RaxAssetsPackerPath` | the packer in the package | The asset packer the build runs ([`RAXAS2003`](diagnostics.md#raxas2003)). |
 
-## Runic.Desktop
-
-See [MSBuild properties](../packages/dotnet/Runic.Desktop/README.md#msbuild-properties).
-
-| Property | Default | Purpose |
-| --- | --- | --- |
-| `RunicDesktopServer` | the referenced server package: `Native` with `Runic.Desktop.NativeServer` (also when both are referenced), else `Kestrel` with `Runic.Desktop.Kestrel` | The presentation server: `Native`, `Kestrel`, or `None` for an executable that opens no Runic Desktop window. A trimmed or NativeAOT build keeps only the selected server, and none for `None`. Diagnostics [`RUNICDESK003`](diagnostics.md#runicdesk003), [`RUNICDESK004`](diagnostics.md#runicdesk004) and [`RUNICDESK007`](diagnostics.md#runicdesk007) report a wrong value or a missing or unused server package. |
-| `RunicDesktopMinimalHost` | `false` | Build each surface's listener from an empty ASP.NET Core builder. |
-
-## Runic.Desktop.NativeServer
-
-See [NativeAOT and an application's own Rust library](../packages/dotnet/Runic.Desktop.NativeServer/README.md#nativeaot-and-an-applications-own-rust-library).
+## RunicArtifex.Application.Views.Desktop
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicDesktopNativeServerLinkage` | `Static` | How a NativeAOT publish gets the server: `Static` links the static library of `Runic.Desktop.NativeServer.Static.<rid>` into the executable, `Shared` puts the shared library beside it, and `Application` leaves the server to the application's own Rust library, which links the `runic-artifex-server` crate. Other builds always use the shared library. |
-| `RunicDesktopNativeServerLibraryDirectory` | none | A directory whose `librax_server.so`, `.dylib` or `.a`, or `rax_server.dll` or `.lib`, replaces the package's, such as a library built from source ([Nix builder](../nix/README.md)). |
+| `RaxDesktopRegionHost` | `true` | `false` for an application whose pages declare no [hosted regions](hosted-regions.md): the host no longer follows its pages' regions, and a trimmed or NativeAOT build leaves the region host out. Guests can still show their windows in native windows. Applies to every build. |
 
-## Runic.Spelling
+## RunicArtifex.Desktop
 
-See [Build](../packages/dotnet/Runic.Spelling/README.md#build). Runic.Spelling is a preview package, outside the 1.0
+See [MSBuild properties](../packages/dotnet/RunicArtifex.Desktop/README.md#msbuild-properties).
+
+| Property | Default | Purpose |
+| --- | --- | --- |
+| `RaxDesktopServer` | the referenced server package: `Native` with `RunicArtifex.Desktop.NativeServer` (also when both are referenced), else `Kestrel` with `RunicArtifex.Desktop.Kestrel` | The presentation server: `Native`, `Kestrel`, or `None` for an executable that opens no Runic Desktop window. A trimmed or NativeAOT build keeps only the selected server, and none for `None`. Diagnostics [`RAXDESK003`](diagnostics.md#raxdesk003), [`RAXDESK004`](diagnostics.md#raxdesk004) and [`RAXDESK007`](diagnostics.md#raxdesk007) report a wrong value or a missing or unused server package. |
+| `RaxDesktopMinimalHost` | `false` | Build each surface's listener from an empty ASP.NET Core builder. |
+
+## RunicArtifex.Desktop.NativeServer
+
+See [NativeAOT and an application's own Rust library](../packages/dotnet/RunicArtifex.Desktop.NativeServer/README.md#nativeaot-and-an-applications-own-rust-library).
+
+| Property | Default | Purpose |
+| --- | --- | --- |
+| `RaxDesktopNativeServerLinkage` | `Static` | How a NativeAOT publish gets the server: `Static` links the static library of `RunicArtifex.Desktop.NativeServer.Static.<rid>` into the executable, `Shared` puts the shared library beside it, and `Application` leaves the server to the application's own Rust library, which links the `runic-artifex-server` crate. Other builds always use the shared library. |
+| `RaxDesktopNativeServerLibraryDirectory` | none | A directory whose `librax_server.so`, `.dylib` or `.a`, or `rax_server.dll` or `.lib`, replaces the package's, such as a library built from source ([Nix builder](../nix/README.md)). |
+
+## RunicArtifex.Spelling
+
+See [Build](../packages/dotnet/RunicArtifex.Spelling/README.md#build). RunicArtifex.Spelling is a preview package, outside the 1.0
 promise.
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicSpellingBundledDictionaries` | `true` | `false` leaves the bundled English dictionaries out of the build and publish output (`dictionaries/`). |
+| `RaxSpellingBundledDictionaries` | `true` | `false` leaves the bundled English dictionaries out of the build and publish output (`dictionaries/`). |
 
-## Runic.Platform and the privileged-action packages
+## RunicArtifex.Platform and the privileged-action packages
 
-See [Declare privileged actions](../packages/dotnet/Runic.Platform/README.md#declare-privileged-actions).
+See [Declare privileged actions](../packages/dotnet/RunicArtifex.Platform/README.md#declare-privileged-actions).
 
 | Name | Kind | Default | Purpose |
 | --- | --- | --- | --- |
-| `RunicPrivilegedAction` | item | none | A privileged action. |
-| `RunicPrivilegedCommand` | item | none | A command under one action. |
-| `RunicPrivilegedActionsClassName` | property | `PrivilegedActions` | The generated class. |
-| `RunicPrivilegedActionsNamespace` | property | `$(RootNamespace)` | Its namespace. |
-| `RunicApplicationIconGenerationEnabled` | property | `true` | `false` turns off the icons the build derives from `RunicPackageIcon` (since 0.23): the `.ico` it uses as `ApplicationIcon` when the project sets none, the PNG beside the executable that a Runic Desktop window shows on macOS outside a bundle, and the macOS development bundle's `icon.icns`. A project with its own `ApplicationIcon` (or `Win32Resource`) keeps it either way. See [the application icon](packaging.md#the-application-icon). |
-| `RunicPublishAllPlatformAssemblies` | property | `false` | `true` keeps every operating system's `Runic.Platform` providers and Linux-only libraries in a `dotnet publish -r` for a Windows, macOS or Linux RuntimeIdentifier. By default (since 0.22) such a publish, framework-dependent or self-contained without trimming, with or without ReadyToRun or single-file, ships only its own operating system's (`Runic.Desktop.Gtk4`, whose `WithGtk4()` runs on every operating system, stays; its GirCore bindings ship only for Linux), and code that calls another operating system's provider from a method that also runs on this one gets `FileNotFoundException`. Builds, `dotnet run`, publishes without `-r`, trimmed and NativeAOT publishes, and so every `dotnet runic package` output (NativeAOT), are not affected. |
+| `RaxPrivilegedAction` | item | none | A privileged action. |
+| `RaxPrivilegedCommand` | item | none | A command under one action. |
+| `RaxPrivilegedActionsClassName` | property | `PrivilegedActions` | The generated class. |
+| `RaxPrivilegedActionsNamespace` | property | `$(RootNamespace)` | Its namespace. |
+| `RaxApplicationIconGenerationEnabled` | property | `true` | `false` turns off the icons the build derives from `RaxPackageIcon` (since 0.23): the `.ico` it uses as `ApplicationIcon` when the project sets none, the PNG beside the executable that a Runic Desktop window shows on macOS outside a bundle, and the macOS development bundle's `icon.icns`. A project with its own `ApplicationIcon` (or `Win32Resource`) keeps it either way. See [the application icon](packaging.md#the-application-icon). |
+| `RaxPublishAllPlatformAssemblies` | property | `false` | `true` keeps every operating system's `RunicArtifex.Platform` providers and Linux-only libraries in a `dotnet publish -r` for a Windows, macOS or Linux RuntimeIdentifier. By default (since 0.22) such a publish, framework-dependent or self-contained without trimming, with or without ReadyToRun or single-file, ships only its own operating system's (`RunicArtifex.Desktop.Gtk4`, whose `WithGtk4()` runs on every operating system, stays; its GirCore bindings ship only for Linux), and code that calls another operating system's provider from a method that also runs on this one gets `FileNotFoundException`. Builds, `dotnet run`, publishes without `-r`, trimmed and NativeAOT publishes, and so every `dotnet rax package` output (NativeAOT), are not affected. |
 
-[Runic.Platform.Linux.Polkit](../packages/dotnet/Runic.Platform.Linux.Polkit/README.md#declare-actions):
-
-| Property | Default | Purpose |
-| --- | --- | --- |
-| `RunicPolkitPolicyName` | `$(ApplicationId)`, else `$(AssemblyName)` | The policy file's name. |
-| `RunicPolkitPolicyOutputPath` | `share/polkit-1/actions/` | Where the policy goes in the output. |
-| `RunicPolkitPolicyCopyEnabled` | `true`, except for `win-*` and `osx-*` | Copy the policy to the output and publish directories. |
-| `RunicApplicationInstallPrefix` | `/usr` | The install prefix an action's `Program` can name; the [Nix builder](../nix/README.md) sets it to `$out`. |
-
-[Runic.Platform.MacOS](../packages/dotnet/Runic.Platform.MacOS/README.md#build):
+[RunicArtifex.Platform.Linux.Polkit](../packages/dotnet/RunicArtifex.Platform.Linux.Polkit/README.md#declare-actions):
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicMacPrivilegedDaemonLabel` | none | The launchd label and XPC Mach service name. |
-| `RunicMacBundleIdentifier` | `$(ApplicationId)` | The application's bundle and code-signing identifier. |
-| `RunicMacTeamIdentifier` | none | The signing Team ID. |
-| `RunicMacPrivilegedDaemonProgram` | none | The daemon executable's path in the bundle. |
-| `RunicMacPrivilegedDaemonIdentifier` | the label | The daemon's code-signing identifier. |
-| `RunicMacLaunchDaemonOutputPath` | `Library/LaunchDaemons/` | Where the property list goes in the output. |
-| `RunicMacLaunchDaemonPlistCopyEnabled` | `true` | Copy the property list to the output and publish directories. |
-| `RunicMacPrivilegedDaemon` | `false` | `true` in the daemon's project. |
-| `RunicMacPrivilegedDevelopmentSigning` | `false` | Accept development-signed code; local development only. |
-| `RunicMacDevelopmentBundle` | `true` | On macOS, `dotnet run` starts the application from a development bundle ([details](../packages/dotnet/Runic.Platform.MacOS/README.md#development-bundle)). |
+| `RaxPolkitPolicyName` | `$(ApplicationId)`, else `$(AssemblyName)` | The policy file's name. |
+| `RaxPolkitPolicyOutputPath` | `share/polkit-1/actions/` | Where the policy goes in the output. |
+| `RaxPolkitPolicyCopyEnabled` | `true`, except for `win-*` and `osx-*` | Copy the policy to the output and publish directories. |
+| `RaxApplicationInstallPrefix` | `/usr` | The install prefix an action's `Program` can name; the [Nix builder](../nix/README.md) sets it to `$out`. |
 
-[Runic.Platform.Windows.Elevation](../packages/dotnet/Runic.Platform.Windows.Elevation/README.md#write-the-helper):
+[RunicArtifex.Platform.MacOS](../packages/dotnet/RunicArtifex.Platform.MacOS/README.md#build):
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicWindowsElevatedHelper` | `false` | `true` in the elevated helper's project. |
+| `RaxMacPrivilegedDaemonLabel` | none | The launchd label and XPC Mach service name. |
+| `RaxMacBundleIdentifier` | `$(ApplicationId)` | The application's bundle and code-signing identifier. |
+| `RaxMacTeamIdentifier` | none | The signing Team ID. |
+| `RaxMacPrivilegedDaemonProgram` | none | The daemon executable's path in the bundle. |
+| `RaxMacPrivilegedDaemonIdentifier` | the label | The daemon's code-signing identifier. |
+| `RaxMacLaunchDaemonOutputPath` | `Library/LaunchDaemons/` | Where the property list goes in the output. |
+| `RaxMacLaunchDaemonPlistCopyEnabled` | `true` | Copy the property list to the output and publish directories. |
+| `RaxMacPrivilegedDaemon` | `false` | `true` in the daemon's project. |
+| `RaxMacPrivilegedDevelopmentSigning` | `false` | Accept development-signed code; local development only. |
+| `RaxMacDevelopmentBundle` | `true` | On macOS, `dotnet run` starts the application from a development bundle ([details](../packages/dotnet/RunicArtifex.Platform.MacOS/README.md#development-bundle)). |
 
-## Runic.Platform.Linux.DBus
+[RunicArtifex.Platform.Windows.Elevation](../packages/dotnet/RunicArtifex.Platform.Windows.Elevation/README.md#write-the-helper):
 
-See [Generate proxies and services](../packages/dotnet/Runic.Platform.Linux.DBus/README.md#generate-proxies-and-services).
+| Property | Default | Purpose |
+| --- | --- | --- |
+| `RaxWindowsElevatedHelper` | `false` | `true` in the elevated helper's project. |
+
+## RunicArtifex.Platform.Linux.DBus
+
+See [Generate proxies and services](../packages/dotnet/RunicArtifex.Platform.Linux.DBus/README.md#generate-proxies-and-services).
 These are metadata of an `AdditionalFiles` item, not properties.
 
 | Metadata | Default | Purpose |
 | --- | --- | --- |
-| `RunicDBusMode` | required | `Proxy`, `Service` or `Proxy,Service`. |
-| `RunicDBusNamespace` | required | The generated types' namespace. |
-| `RunicDBusVisibility` | `internal` | `internal` or `public`. |
-| `RunicDBusClassName` | derived from the interface | The generated class's name. |
+| `RaxDBusMode` | required | `Proxy`, `Service` or `Proxy,Service`. |
+| `RaxDBusNamespace` | required | The generated types' namespace. |
+| `RaxDBusVisibility` | `internal` | `internal` or `public`. |
+| `RaxDBusClassName` | derived from the interface | The generated class's name. |

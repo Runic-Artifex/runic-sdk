@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://runic-artifex.org/schemas/runic-desktop/conformance-scenario-1.schema.json",
+  "$id": "https://runic-artifex.org/schemas/rax-desktop/conformance-scenario-1.schema.json",
   "title": "Runic Desktop portable conformance scenario",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "id", "contract", "area", "ids", "arrange", "steps", "expect"],
   "properties": {
-    "format": { "const": "runic.desktop.conformance-scenario/1" },
+    "format": { "const": "rax.desktop.conformance-scenario/1" },
     "id": { "$ref": "#/$defs/dottedId" },
     "contract": { "$ref": "#/$defs/contract" },
     "area": {
@@ -60,7 +60,7 @@
       "additionalProperties": false,
       "required": ["id", "version"],
       "properties": {
-        "id": { "const": "runic.desktop.presentation" },
+        "id": { "const": "rax.desktop.presentation" },
         "version": { "const": 1 }
       }
     },

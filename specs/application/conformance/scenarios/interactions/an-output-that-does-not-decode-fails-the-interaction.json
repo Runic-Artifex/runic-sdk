@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "interactions.an-output-that-does-not-decode-fails-the-interaction.v2",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "interactions",
   "roles": ["producer"],
   "description": "An interaction-reply whose output does not decode as the output type answers invalid-output and fails the waiting interaction: confirmClear fails without clearing, and a repeat of the reply is already-completed. The reply to the answer, a request admitted after the command, is not ordered with the frame or the command's reply (reply order).",

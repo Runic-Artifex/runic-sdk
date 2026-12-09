@@ -1,19 +1,19 @@
 # The native hosts' bridge wire
 
 The wire between a page and a native desktop host (the Rust host `runic-artifex-desktop` and the C++ host
-`runic_artifex::desktop`) when the host carries the page's transport (`__runicBridge`, the
+`runic_artifex::desktop`) when the host carries the page's transport (`__raxBridge`, the
 [host bridge](../application/README.md#host-bridge-page)) over a WebSocket of its surface. Like Runic Desktop's
 `webui-compat` profile, it is private wire ([wire profile](wire-profile.md)): no application, page or frontend SDK
 speaks it except through the host's own script. It is written down because the native hosts share it, so that they
 stay alike, and because the development tooling (the Vite plugin, `rax dev --browser`) names its bootstrap route. Its
 security rules are [page services](page-services.md#on-the-surfaces-websocket); this note adds the encoding.
 
-**Routes in the 0.25 rename.** The routes below are spelled `/_runic/…`. The 0.25 rename moves them to `/_rax/…`
-(`/_rax/bridge`, `/_rax/bridge.js`), with no alias, together with the other `/_runic/` routes.
+**Routes in the 0.25 rename.** The routes below are spelled `/_rax/…`. The 0.25 rename moves them to `/_rax/…`
+(`/_rax/bridge`, `/_rax/bridge.js`), with no alias, together with the other `/_rax/` routes.
 
 ## The socket
 
-- **Route.** `GET /_runic/bridge` with a WebSocket upgrade and no query. Any other request for the route is 404.
+- **Route.** `GET /_rax/bridge` with a WebSocket upgrade and no query. Any other request for the route is 404.
 - **Subprotocols.** The page offers `rax-bridge.1` and `rax-secret.<secret>`, where `<secret>` is the window's secret:
   16 bytes from the operating system's random generator, written as 32 lower-case hexadecimal digits. An upgrade
   without `rax-bridge.1` is refused; one without `rax-secret.` offers an empty secret. The host selects `rax-bridge.1`,
@@ -64,11 +64,11 @@ connection starts with `hello`.
 
 ## The bootstrap
 
-`GET /_runic/bridge.js` answers a script with `Cache-Control: no-store`.
+`GET /_rax/bridge.js` answers a script with `Cache-Control: no-store`.
 
 - **In a window.** While a webview presents the surface, the window's own document-start script installs the bridge
   with the window's secret, and the bootstrap is a comment without credentials. A page that names
-  `<script src="/_runic/bridge.js">` works in a window and in a browser: in a window the script returns at once, since
+  `<script src="/_rax/bridge.js">` works in a window and in a browser: in a window the script returns at once, since
   the bridge is installed.
 - **In serve-only** it is the credential-bearing bootstrap of a browser page. It lists the surface origin and the serve
   origin, and each serving window's secret under its page path; `/dir/` and `/dir/index.html` name one path, and the
@@ -83,7 +83,7 @@ connection starts with `hello`.
 
 ## The page's script
 
-The host's script installs `__runicBridge` in the top-level document only, at
+The host's script installs `__raxBridge` in the top-level document only, at
 document start: it returns at once unless `window.top === window`, the document's origin is an admitted origin, and no
 bridge is installed yet. It defines the global as neither writable nor configurable and keeps the socket and the secret
 in its closure.

@@ -1,6 +1,6 @@
 # Views contract IR
 
-The contract IR (`runic.views.contract-ir/1`) describes what one **producer unit** — a .NET model assembly, a Rust
+The contract IR (`rax.views.contract-ir/1`) describes what one **producer unit** — a .NET model assembly, a Rust
 crate or a C++ target — exposes to pages through the [Views protocol](README.md): its Views, their state members,
 commands, interactions and view requests, and the value types they carry. It is language-neutral, so that one client
 emitter generates the TypeScript clients of every producer language from it, and a producer in another language is
@@ -8,16 +8,16 @@ checked against the same descriptions.
 
 The IR is a **build intermediate**. A producer writes one document per unit and build; it is never committed or
 published, and nothing reads it at run time. The .NET generator writes `contract.ir.json` beside the generated C# in
-`obj/<configuration>/<framework>/runic-bridge/`, after a generation without errors. Since 0.24 the build writes the
+`obj/<configuration>/<framework>/rax-bridge/`, after a generation without errors. Since 0.24 the build writes the
 generated clients from it with the TypeScript emitter, `generate` of `@runic-artifex/views/codegen`, which Node.js or
-Bun runs: the frontend's copy, or without a frontend the one bundled with `Runic.Application.Views`
-([Incremental generation](../../packages/dotnet/Runic.Application.Views/README.md#incremental-generation)). The .NET
+Bun runs: the frontend's copy, or without a frontend the one bundled with `RunicArtifex.Application.Views`
+([Incremental generation](../../packages/dotnet/RunicArtifex.Application.Views/README.md#incremental-generation)). The .NET
 generator writes no TypeScript. The [corpus](#corpus) and the generator tests' goldens pin the emitter's output.
 
 | File | Content |
 | --- | --- |
 | This document | The document and its parts |
-| [`contract-ir/contract-ir.schema.json`](contract-ir/contract-ir.schema.json) | The JSON Schema (draft 2020-12) of format `runic.views.contract-ir/1` |
+| [`contract-ir/contract-ir.schema.json`](contract-ir/contract-ir.schema.json) | The JSON Schema (draft 2020-12) of format `rax.views.contract-ir/1` |
 | [`contract-ir/corpus/`](contract-ir/corpus/index.json) | The IR of every example that commits its generated clients |
 | [`contract-ir/fingerprint-example.json`](contract-ir/fingerprint-example.json) | A worked example of the [fingerprint](#fingerprint) |
 
@@ -29,7 +29,7 @@ A document is one JSON object of the [JSON profile](values.md#json-profile):
 
 | Member | Content |
 | --- | --- |
-| `format` | `runic.views.contract-ir/1` |
+| `format` | `rax.views.contract-ir/1` |
 | `producer` | `language` (`csharp`, `rust` or `cpp`), `tool` (the program that wrote it), `unit` (the assembly, crate or target name), and `clientLibrary: true` in [library mode](#library-and-application-mode) |
 | `clientModules` | In application mode, the client libraries whose clients the unit imports, each owning at least one View: `{unit, specifier}` |
 | `views` | The [Views](#views), in the order the producer generates them |
@@ -69,7 +69,7 @@ Three kinds of names appear in the IR:
 | `id` | The View id |
 | `name` | The public name, such as `Counter` for `CounterViewModel`: letters and digits, starting with a letter, unique in the unit. It prefixes the client's TypeScript names (`CounterState`, `CounterClient`). The producer chooses it ([below](#public-names)). |
 | `route` | The route prefix and module name: `name` with a lowercase first letter (`counter`, `counter.ts`) |
-| `fingerprint` | The View's [fingerprint](#fingerprint) (`runic.views.fingerprint/1`), a hash of the View's own contract. The emitter writes it into the client's contract string unread. |
+| `fingerprint` | The View's [fingerprint](#fingerprint) (`rax.views.fingerprint/1`), a hash of the View's own contract. The emitter writes it into the client's contract string unread. |
 | `kinds` | The presentation kinds, one per View contract (`notes`, `notesCompact`); the first is the default |
 | `doc` | The View's documentation |
 | `developmentOnly` | A View that a trimmed or NativeAOT publish leaves out. Its client is the same in every configuration. |
@@ -95,7 +95,7 @@ trailing suffix that the language's convention gives a View type. Each language 
 | C++ | the class's name, converted from `snake_case` | `ViewModel`, else `View` | `notes_view` is `Notes`, `counter_view_model` is `Counter` | `name(…)` in its description |
 
 Only one suffix is removed, the first of the list that the name ends with. The C# writer takes the name so
-(`PublicName` in `Runic.Application.Views.Codegen`'s `Program.cs`).
+(`PublicName` in `RunicArtifex.Application.Views.Codegen`'s `Program.cs`).
 
 `route` is `name` with a lowercase first letter, and the [fingerprint](#fingerprint) covers it. Two producers that
 mean to describe the same View, such as the [conformance test Views](conformance/README.md#test-views), give it the same
@@ -137,7 +137,7 @@ A `value` or `selection` member may also have:
 | --- | --- |
 | `name`, `wire`, `doc` | As for members. The protocol's `can{Name}` and `is{Name}Executing` state members use `name`. |
 | `parameter` | The parameter name of the client's command method; present exactly when the command takes an argument |
-| `input` | The argument's value position. A keyed command's input is its key, typed as the key the producer resolves: the type its resolver takes (the .NET `RunicCommandKey` method's parameter), which need not be the type of a collection's key member. The conformance `notes` View's `removeRow` takes the string `"1"`, so its input is `string`. `untyped: true` marks a legacy string argument without a typed input graph. |
+| `input` | The argument's value position. A keyed command's input is its key, typed as the key the producer resolves: the type its resolver takes (the .NET `RaxCommandKey` method's parameter), which need not be the type of a collection's key member. The conformance `notes` View's `removeRow` takes the string `"1"`, so its input is `string`. `untyped: true` marks a legacy string argument without a typed input graph. |
 | `result`, `failure` | The result and the declared failure ([protocol](README.md#commands-and-availability)) |
 | `async` | Also an operation: the client has `start{Name}` and `recover{Name}` |
 | `stream` | An operation that streams its result values |
@@ -174,7 +174,7 @@ producer decides it by this rule:
 
 The conformance test Views show each `value` rule: `invoice.address` (settable) and `invoice.lines` (a row editor) are
 `both`; `files.avatar` (a nullable `blob`) and `files.attachments` (a row editor whose rows hold a `blob`) are `to-page`.
-The .NET writer decides it in `tools/Runic.Application.Views.Codegen/Program.cs` (the value graphs of the state
+The .NET writer decides it in `tools/RunicArtifex.Application.Views.Codegen/Program.cs` (the value graphs of the state
 properties), and `eng/views-contract-ir.test.mjs` checks the rule on every IR document of the repository.
 
 A type is an object with a `kind` and `nullable: true` when `null` is a value:
@@ -235,7 +235,7 @@ A field is a member of the object that the producer can change in a copy of the 
 - below a row, the row's key member (`collectionKey`), which a row editor never changes;
 - `absent` members;
 - members the producer cannot set in a copy (in .NET, members without a setter that a copy can use, and the members
-  of a class it cannot copy exactly), and members the source marks as no field (`[RunicNoField]`);
+  of a class it cannot copy exactly), and members the source marks as no field (`[RaxNoField]`);
 - members whose value can hold a `blob`, which only goes to the page ([blobs](README.md#blobs)), and every member in
   or below an object or row that holds a `blob` when the producer copies it only from its wire form (in .NET, a sealed
   class without a copy constructor or `Clone()`). The other members of an object that holds a `blob` are fields.
@@ -248,7 +248,7 @@ the member under their wire names, so a field named `name` or `read` is a field 
 
 ## Shared clients
 
-A shared client is one client type for the Views that implement a common interface (`[RunicSharedClient]` in .NET), so
+A shared client is one client type for the Views that implement a common interface (`[RaxSharedClient]` in .NET), so
 that one component renders all of them:
 
 | Member | Content |
@@ -282,13 +282,13 @@ directory of the document. A location the producer does not know is left out.
 
 ## Fingerprint
 
-A View's `fingerprint`, format `runic.views.fingerprint/1`, is the **uppercase hexadecimal SHA-256** of the UTF-8 bytes of
+A View's `fingerprint`, format `rax.views.fingerprint/1`, is the **uppercase hexadecimal SHA-256** of the UTF-8 bytes of
 the [RFC 8785](https://www.rfc-editor.org/rfc/rfc8785) canonical form of the View's [projection](#projection). It
 identifies what the View exposes on the wire. A producer derives the View's contracts from it
 ([below](#derived-contracts)). It computes the fingerprint from the descriptions it writes the IR from: at build time
 for the IR, and at run time for its own contracts if it does not embed the values. Every Runic producer writes this
 format since 0.24. Before that, the .NET producer wrote one hash over every View of the assembly
-(`runic-bridge-contract-v6`).
+(`rax-bridge-contract-v6`).
 
 The fingerprint depends only on the View's wire contract. Producer names (type ids, source names) and documentation do
 not change it, so:
@@ -305,7 +305,7 @@ from this section alone, without .NET.
 
 ### Projection
 
-The projection is the object `{"format": "runic.views.fingerprint/1", "view": V}`. V is the View object of the IR with
+The projection is the object `{"format": "rax.views.fingerprint/1", "view": V}`. V is the View object of the IR with
 these changes; everything else stays as the IR has it, including the order of every array and the optional flags,
 which are present only when true:
 
@@ -383,7 +383,7 @@ A producer derives these contracts from the View's `id`, the fingerprint and the
 The .NET generator writes them into the generated Bridge. A Rust or C++ producer can compute them when it starts,
 from the same registry that writes its IR, with a JCS writer and SHA-256.
 
-A change to the projection is a new format version, `runic.views.fingerprint/2`. It changes every fingerprint once,
+A change to the projection is a new format version, `rax.views.fingerprint/2`. It changes every fingerprint once,
 and a page that recovers an operation started before the change gets `unknown`
 ([start](README.md#start): the other requests find no operation under that contract).
 
@@ -399,5 +399,5 @@ engineering job) checks every corpus document against the schema, and that the c
 one the example's committed clients carry, so a change to an example's contract that leaves the corpus behind fails.
 `packages/web/views/test/codegen.test.ts` checks that the emitter writes, from each corpus document, the example's
 committed clients byte for byte.
-To update the corpus, build the examples (`bun run build` builds those of `RunicSdk.Core.slnx`), then run the test with
-`RUNIC_UPDATE_CONTRACT_IR_CORPUS=1`, which copies each example's `contract.ir.json` from its `obj` directory.
+To update the corpus, build the examples (`bun run build` builds those of `RunicArtifexSdk.Core.slnx`), then run the test with
+`RAX_UPDATE_CONTRACT_IR_CORPUS=1`, which copies each example's `contract.ir.json` from its `obj` directory.

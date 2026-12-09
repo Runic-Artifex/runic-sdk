@@ -1,10 +1,10 @@
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Desktop;
-using Runic.Platform;
-using Runic.Translations;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Desktop;
+using RunicArtifex.Platform;
+using RunicArtifex.Translations;
 
 namespace CounterTool;
 
@@ -17,19 +17,19 @@ public static class CounterServices
     // Program.cs runs the counter with these services, on its own or hosted; the tests build the same graph.
     public static IServiceCollection AddCounter(this IServiceCollection services)
     {
-        services.AddRunicReactiveModelContext();
+        services.AddRaxReactiveModelContext();
         services.AddScoped<CounterViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         // The Window's message boxes and file launcher. Hosted, they are the host's (dialogs/1, window-services/1).
-        services.AddRunicPlatformServices();
-        // IRunicApplicationLocale, the application's language. Hosted, it follows the host's.
-        services.AddRunicWindowService();
+        services.AddRaxPlatformServices();
+        // IRaxApplicationLocale, the application's language. Hosted, it follows the host's.
+        services.AddRaxWindowService();
         // The C# side of the catalog: the menu bar and the message box. It follows the application's language, matched
         // to the catalog's: a host in French shows the counter in English.
         services.AddSingleton(provider =>
         {
             var translations = TranslationContext.CreateBuilder().AddCatalog(CounterTextCatalog.Registration).Build();
-            provider.GetRequiredService<IRunicApplicationLocale>().Follow((locale, token) => translations.SetLocaleAsync(
+            provider.GetRequiredService<IRaxApplicationLocale>().Follow((locale, token) => translations.SetLocaleAsync(
                 LocaleNegotiation.Match(locale, translations.SupportedLocales) ?? CounterTextCatalog.DefaultLocale, token));
             return translations;
         });
@@ -48,7 +48,7 @@ public static class CounterServices
             ]) { Role = DesktopMenuRole.File },
             new DesktopMenu(text.menu_help, [new DesktopMenuItem(text.menu_documentation, DocumentationId)]) { Role = DesktopMenuRole.Help },
         ]);
-        services.GetRequiredService<IRunicApplicationLocale>().LocaleChanged += (_, _) => Set();
+        services.GetRequiredService<IRaxApplicationLocale>().LocaleChanged += (_, _) => Set();
         Set();
     }
 }

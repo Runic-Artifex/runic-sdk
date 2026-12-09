@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { root } from '../run.mjs';
 import { collect, failingTests, firstError, format, messageHead, normalizeError, platforms, report, sinceDate, stepLog, withSmallerPages } from './flakes.mjs';
 
-// Recorded, trimmed gh api responses of runic-sdk's ci.yml runs on 2026-11-16 and 17:
+// Recorded, trimmed gh api responses of rax-sdk's ci.yml runs on 2026-11-16 and 17:
 // - the VoiceOver return (#1093, closed) and PathWatcher (#1008, reopened) flakes twice each, both passing on a rerun;
 // - a Windows test session that hit its --timeout;
 // - a merge queue entry whose two jobs failed the same bun test;
@@ -48,13 +48,13 @@ test('failure lines name the failing tests of TUnit, bun, node:test and the prob
   const log = [
     '2026-11-17T12:43:33.7829665Z failed DirectoryReplacedWithoutAReadIsWatchedAgain(False) (793ms)',
     '  TUnit.Engine.Exceptions.TestFailedException: [Test Failure] InvalidOperationException: The watcher polls. events=5',
-    '    at Runic.Application.Testing.Tests.PathWatcherTests.Require(Boolean condition) in /_/tests/PathWatcherTests.cs:722',
+    '    at RunicArtifex.Application.Testing.Tests.PathWatcherTests.Require(Boolean condition) in /_/tests/PathWatcherTests.cs:722',
     '2026-11-17T12:43:33.8Z failed DirectoryReplacedWithoutAReadIsWatchedAgain(True) (1s 2ms)',
     '  TUnit.Engine.Exceptions.TestFailedException: [Test Failure] InvalidOperationException: The watcher polls. events=7',
     '(pass) Runic Inspect on a React page in chromium [1521.99ms]',
     '37 |     if (Date.now() > deadline) throw new Error(`No editor was launched`);',
-    'error: No editor was launched: /tmp/runic-inspect-browser-5jnA3t/editor-arguments.txt holds no arguments.',
-    '      at readRecord (/home/runner/work/runic-sdk/runic-sdk/tests/support/recording-editor.mjs:37:42)',
+    'error: No editor was launched: /tmp/rax-inspect-browser-5jnA3t/editor-arguments.txt holds no arguments.',
+    '      at readRecord (/home/runner/work/sdk/sdk/tests/support/recording-editor.mjs:37:42)',
     '##[error]',
     '\x1b[31m(fail) Runic Inspect on a React page in webkit [41181.91ms]\x1b[0m',
     '✖ writes a lock file (12.5ms)',
@@ -94,10 +94,10 @@ test('a step whose log names no test takes its first meaningful ##[error] line, 
   assert.equal(firstError('  33 |   throw new Error(`${command} exited`);\nerror: bash exited with 1\n##[error]'), 'error: bash exited with 1');
   assert.equal(firstError('##[error]Process completed with exit code 2.'), 'Process completed with exit code 2.');
   // The template lane's lock failure (sdk#1128's train): the build error, not verify-templates.mjs's "bash exited with 1".
-  assert.equal(firstError(read('log-133503092706.txt')).slice(0, 62), 'error RUNICBRIDGE016: The frontend install \'pnpm install --fro');
+  assert.equal(firstError(read('log-133503092706.txt')).slice(0, 62), 'error RAXBRIDGE016: The frontend install \'pnpm install --fro');
 });
 
-// Failure texts from runic-sdk ci.yml job logs of 2026-10-22 to 2026-11-18 (M2's 31 days), trimmed.
+// Failure texts from rax-sdk ci.yml job logs of 2026-10-22 to 2026-11-18 (M2's 31 days), trimmed.
 test('a step error is the cause the log printed, not an echo, a wrapper or a follow-up error', () => {
   const at = text => text.split('\n').map((line, index) => `2026-11-12T10:00:${String(index).padStart(2, '0')}.1234567Z ${line}`).join('\n');
   // Windows message boxes (job 128362699302): a passing case's captured stderr is echoed; the step then exited 127.
@@ -108,11 +108,11 @@ test('a step error is the cause the log printed, not an echo, a wrapper or a fol
   // NativeAOT publishes (job 124016375177): ILC's warning-as-error is the cause, MSB3077 follows from it.
   assert.equal(normalizeError(firstError(at([
     '  Generating native code',
-    "ILC : error IL2037: Runic.Desktop.Internal.PresentationServers.CreateKestrel(Action`1<IServiceCollection>): No members were resolved for 'NonPublicConstructors' on type 'Runic.Desktop.Kestrel.KestrelPresentationServerFactory'. [C:\\a\\runic-sdk\\Runic.Platform.Runtime.Tests.csproj]",
-    'C:\\a\\runic-sdk\\.cache\\nuget\\microsoft.dotnet.ilcompiler\\10.0.14\\build\\Microsoft.NETCore.Native.targets(330,5): error MSB3077: The command "ilc" exited with return value 0, but errors were detected during execution.',
-    '##[error]Process completed with exit code 1.'].join('\n')))).slice(0, 51), 'error IL2037: Runic.Desktop.Internal.PresentationSe');
+    "ILC : error IL2037: RunicArtifex.Desktop.Internal.PresentationServers.CreateKestrel(Action`1<IServiceCollection>): No members were resolved for 'NonPublicConstructors' on type 'RunicArtifex.Desktop.Kestrel.KestrelPresentationServerFactory'. [C:\\a\\rax-sdk\\RunicArtifex.Platform.Runtime.Tests.csproj]",
+    'C:\\a\\rax-sdk\\.cache\\nuget\\microsoft.dotnet.ilcompiler\\10.0.14\\build\\Microsoft.NETCore.Native.targets(330,5): error MSB3077: The command "ilc" exited with return value 0, but errors were detected during execution.',
+    '##[error]Process completed with exit code 1.'].join('\n')))).slice(0, 51), 'error IL2037: RunicArtifex.Desktop.Internal.PresentationSe');
   // A NuGet error keeps its code: NU1403 is a content hash, not a network failure.
-  assert.equal(normalizeError(firstError(at(['/home/runner/work/runic-sdk/tools/dotnet-runic/Runic.Application.Tool.csproj : error NU1403: Package content hash validation failed for Runic.CommandLine.0.12.0. The package is different than the last restore.',
+  assert.equal(normalizeError(firstError(at(['/home/runner/work/sdk/tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj : error NU1403: Package content hash validation failed for RunicArtifex.CommandLine.0.12.0. The package is different than the last restore.',
     '    1 Error(s)', '##[error]Process completed with exit code 1.'].join('\n')))).slice(0, 60), 'error NU1403: Package content hash validation failed for Run');
   // The macOS disk image (job 121203034793, #1018): hdiutil's line; an issue quotes its words after the tool's name.
   const hdiutil = firstError(at(['artifacts/package/macos/Runic Packaging Probe.app/Contents/Info.plist: OK',
@@ -123,12 +123,12 @@ test('a step error is the cause the log printed, not an echo, a wrapper or a fol
   assert.equal(firstError(at(['PASS A frameless window that cannot be resized becomes the key window.', 'WINDOW CHROME DONE',
     'Native window smoke exceeded its 90-second deadline; see the last logged phase.', '##[error]Process completed with exit code 1.'].join('\n'))),
   'Native window smoke exceeded its 90-second deadline; see the last logged phase.');
-  assert.equal(normalizeError(firstError(at(['Unhandled exception. System.ComponentModel.Win32Exception (1326): The user runic-hosted could not log on.',
-    '   at Unelevated.UserEnvironment(String user, String password) in /_/tests/native/Runic.Application.HostedWindows.Smoke/Unelevated.cs:line 50',
-    '##[error]Process completed with exit code 127.'].join('\n')))), 'Unhandled exception. System.ComponentModel.Win32Exception (N): The user runic-hosted could not log on.');
+  assert.equal(normalizeError(firstError(at(['Unhandled exception. System.ComponentModel.Win32Exception (1326): The user rax-hosted could not log on.',
+    '   at Unelevated.UserEnvironment(String user, String password) in /_/tests/native/RunicArtifex.Application.HostedWindows.Smoke/Unelevated.cs:line 50',
+    '##[error]Process completed with exit code 127.'].join('\n')))), 'Unhandled exception. System.ComponentModel.Win32Exception (N): The user rax-hosted could not log on.');
   // PowerShell's thrown message (job 121373708633, the WPF UI Automation check).
   assert.equal(firstError(at(["PASS shell window - WPF/Window 'Hybrid notes' class=Window", 'UI Automation element was not available: the web editor document',
-    'At D:\\a\\runic-sdk\\runic-sdk\\tests\\native\\wpf-ui-automation\\wpf-ui-automation.ps1:92 char:5', '+     throw "UI Automation element was not available: $What"',
+    'At D:\\a\\rax-sdk\\rax-sdk\\tests\\native\\wpf-ui-automation\\wpf-ui-automation.ps1:92 char:5', '+     throw "UI Automation element was not available: $What"',
     '    + FullyQualifiedErrorId : UI Automation element was not available: the web editor document', '##[error]Process completed with exit code 1.'].join('\n'))),
   'UI Automation element was not available: the web editor document');
   // apt-install.sh out of attempts (job 119981188076): the last attempt names the command.
@@ -203,7 +203,7 @@ test('the report groups recorded failures by signature across runs, jobs and leg
     [['push', 1, false], ['pull_request', 1, true]]);
   // The template jobs' logs name no test: each step is an entry with its error, one run each.
   const react = entry(result, 'step: Verify generated react template applications');
-  assert.deepEqual([react.test, react.error.slice(0, 42), react.runs, react.jobs.length], [false, 'error RUNICBRIDGE016: The frontend install', 1, 2]);
+  assert.deepEqual([react.test, react.error.slice(0, 42), react.runs, react.jobs.length], [false, 'error RAXBRIDGE016: The frontend install', 1, 2]);
   // The first queue entry failed in the VoiceOver flake while #1093 was still open: re-queue. The second failed in a test
   // that no issue names and that failed for no other pull request: it may be the change.
   assert.deepEqual(result.queue.map(entry => [entry.run, entry.verdict]), [[43909958494, 're-queue'], [43878333721, 'investigate']]);
@@ -281,7 +281,7 @@ test('queue verdicts: infrastructure and recently closed issues re-queue, unfile
 });
 
 test('a recorded retry is a sighting: a test that passed on its retry is reported, one that failed twice still fails its entry', async () => {
-  const record = (test, exception, at) => JSON.stringify({ test, method: test, class: 'C', assembly: 'Runic.Desktop.Tests', reason: 'BrowserConnect',
+  const record = (test, exception, at) => JSON.stringify({ test, method: test, class: 'C', assembly: 'RunicArtifex.Desktop.Tests', reason: 'BrowserConnect',
     leg: 'win-x64', exception, attempt: 1, at });
   const flaky = 'OwnsChromiumProcessProfileRestartAndNaturalExit';
   const chromium = 'InvalidOperationException: The Chromium profile was recreated before the browser connected.';
@@ -333,17 +333,17 @@ test('a recorded retry is a sighting: a test that passed on its retry is reporte
 test('an issue covers an entry by citing its run, quoting its error or naming its test on its platform; the test name alone is weak', () => {
   const failure = (run, { name, error, test = true, job = 'Native / linux-x64' }) => ({ name, error: normalizeError(error), raw: error, test, job,
     step: 'Run the tests', run, attempt: 1, passedOnRerun: false, event: 'merge_group', branch: `gh-readonly-queue/main/pr-${run}-abc`,
-    pullRequests: [], url: `https://github.com/Runic-Artifex/runic-sdk/actions/runs/${run}/job/${run}1`, at: '2026-11-20T10:00:00Z' });
+    pullRequests: [], url: `https://github.com/Runic-Artifex/sdk/actions/runs/${run}/job/${run}1`, at: '2026-11-20T10:00:00Z' });
   // 2026-11-20: #35, a Windows connection timeout, named the Chromium host test; the linux-x64 failure was another one (#1273).
   const chromium = { name: 'OwnsChromiumProcessProfileRestartAndNaturalExit',
-    error: 'InvalidOperationException: Generated profile remains at /tmp/runic-chromium-x1; the directory may have been recreated.' };
+    error: 'InvalidOperationException: Generated profile remains at /tmp/rax-chromium-x1; the directory may have been recreated.' };
   // The GTK 4 step's InspectorEnvironmentSmoke port collisions, which #1257 cites by run and #1258 fixed; the log names no test.
   const gtk = { name: 'step: Exercise GTK4 native window and platform services', test: false, error: 'Process completed with exit code 1.' };
   const issues = [
     { number: 35, state: 'closed', closedAt: '2026-10-30T00:00:00Z', title: 'Flaky: OwnsChromiumProcessProfileRestartAndNaturalExit',
       text: 'OwnsChromiumProcessProfileRestartAndNaturalExit timed out connecting on win-x64 (Windows).', url: 'u35' },
     { number: 1257, state: 'closed', closedAt: '2026-11-20T12:00:00Z', title: 'InspectorEnvironmentSmoke: port in use',
-      text: 'The GTK 4 step failed in https://github.com/Runic-Artifex/runic-sdk/actions/runs/44712377949/job/1 and runs/4471237794 (another).', url: 'u1257' },
+      text: 'The GTK 4 step failed in https://github.com/Runic-Artifex/sdk/actions/runs/44712377949/job/1 and runs/4471237794 (another).', url: 'u1257' },
   ];
   const result = report({ repository: 'r', since: '2026-11-19T00:00:00Z', runs: 3, issues,
     failures: [failure(44712377949, gtk), failure(44700000001, chromium), failure(44700000002, chromium)] });
@@ -380,12 +380,12 @@ test('a quarantined test that failed is a sighting that fails no queue entry, an
   };
   const result = report(await collect(source, { since: new Date('2026-11-21T00:00:00Z') }), { quarantine: [
     { issue: 1273, class: 'BrowserHostTests', method: 'OwnsChromiumProcessProfileRestartAndNaturalExit' },
-    { issue: 988, class: 'ScreenReaderChecks', method: 'AccessibilityFixtureInARunicWebView' },
+    { issue: 988, class: 'ScreenReaderChecks', method: 'AccessibilityFixtureInARaxWebView' },
     { class: 'X', method: 'Y' }] });
   const group = entry(result, 'OwnsChromiumProcessProfileRestartAndNaturalExit');
   assert.deepEqual([group.runs, group.status, group.sightings.map(item => item.quarantined)], [1, 'known', [true]]);
   assert.deepEqual(result.queue, [], 'the passing queue run has no verdict');
   const text = format(result);
   assert.match(text, /merge_group pr-70 native-linux-x64 \(quarantined\) \(quarantined, failed\)/);
-  assert.match(text, /Quarantined \(eng\/ci\/flakes\.json; a release waits until the list is empty\):\n {2}BrowserHostTests\.OwnsChromiumProcessProfileRestartAndNaturalExit — #1273 \(open\)\n {2}ScreenReaderChecks\.AccessibilityFixtureInARunicWebView — #988 \(closed\): the issue is closed; remove the entry\n {2}X\.Y — #\? \(none\): names no issue/);
+  assert.match(text, /Quarantined \(eng\/ci\/flakes\.json; a release waits until the list is empty\):\n {2}BrowserHostTests\.OwnsChromiumProcessProfileRestartAndNaturalExit — #1273 \(open\)\n {2}ScreenReaderChecks\.AccessibilityFixtureInARaxWebView — #988 \(closed\): the issue is closed; remove the entry\n {2}X\.Y — #\? \(none\): names no issue/);
 });

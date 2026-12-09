@@ -1,4 +1,4 @@
-// Sets RUNIC_TEST_TIMEOUT_SCALE for the rest of a GitHub Actions job (.github/actions/test-timeout-scale): the
+// Sets RAX_TEST_TIMEOUT_SCALE for the rest of a GitHub Actions job (.github/actions/test-timeout-scale): the
 // runner's value from testTimeoutScales in eng/ci/platforms.mjs, or the job's own value when it sets one. Runs with
 // the runner's Node before any setup, so it imports only plain data. eng/ci/README.md, "Test timeouts".
 import { appendFileSync } from "node:fs";
@@ -10,7 +10,7 @@ import { testTimeoutScales } from "./platforms.mjs";
 export function testTimeoutScale(os, arch, configured) {
   if (configured !== undefined && configured !== "") {
     const value = Number(configured);
-    if (!Number.isFinite(value) || value <= 0) throw new Error(`RUNIC_TEST_TIMEOUT_SCALE must be a positive number, got ${configured}.`);
+    if (!Number.isFinite(value) || value <= 0) throw new Error(`RAX_TEST_TIMEOUT_SCALE must be a positive number, got ${configured}.`);
     return configured;
   }
   const scale = testTimeoutScales[`${os}-${arch}`];
@@ -19,8 +19,8 @@ export function testTimeoutScale(os, arch, configured) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { RUNNER_OS: os, RUNNER_ARCH: arch, RUNIC_TEST_TIMEOUT_SCALE: configured, GITHUB_ENV: environment } = process.env;
+  const { RUNNER_OS: os, RUNNER_ARCH: arch, RAX_TEST_TIMEOUT_SCALE: configured, GITHUB_ENV: environment } = process.env;
   const scale = testTimeoutScale(os, arch, configured);
-  if (environment) appendFileSync(environment, `RUNIC_TEST_TIMEOUT_SCALE=${scale}\n`);
-  console.log(`RUNIC_TEST_TIMEOUT_SCALE=${scale} (${configured ? "set by the job" : `${os} ${arch} runner`})`);
+  if (environment) appendFileSync(environment, `RAX_TEST_TIMEOUT_SCALE=${scale}\n`);
+  console.log(`RAX_TEST_TIMEOUT_SCALE=${scale} (${configured ? "set by the job" : `${os} ${arch} runner`})`);
 }

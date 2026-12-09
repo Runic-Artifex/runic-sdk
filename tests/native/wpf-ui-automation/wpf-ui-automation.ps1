@@ -25,7 +25,7 @@ using System.Collections.Concurrent;
 using System.Runtime.InteropServices;
 using System.Windows.Automation;
 
-public static class RunicWpfInput {
+public static class RaxWpfInput {
     [StructLayout(LayoutKind.Sequential)] struct KeyboardInput { public ushort Key; public ushort Scan; public uint Flags; public uint Time; public IntPtr Extra; }
     // MOUSEINPUT is the union's largest member and sets INPUT's size.
     [StructLayout(LayoutKind.Sequential)] struct MouseInput { public int X; public int Y; public uint Data; public uint Flags; public uint Time; public IntPtr Extra; }
@@ -54,7 +54,7 @@ public static class RunicWpfInput {
 }
 
 // Records UI Automation focus-changed events, the events Narrator follows, from the client's own thread.
-public static class RunicFocusEvents {
+public static class RaxFocusEvents {
     static readonly ConcurrentQueue<string> events = new ConcurrentQueue<string>();
     static AutomationFocusChangedEventHandler handler;
     public static void Start() {
@@ -128,7 +128,7 @@ function Wait-Focus([string]$Step, [string]$Name, $ControlType, [string]$Framewo
     $eventDeadline = [DateTime]::UtcNow.AddSeconds(5)
     $seen = @()
     do {
-        $seen += [RunicFocusEvents]::Drain()
+        $seen += [RaxFocusEvents]::Drain()
         if ($seen -contains $expected) { break }
         Start-Sleep -Milliseconds 50
     } while ([DateTime]::UtcNow -lt $eventDeadline)
@@ -137,13 +137,13 @@ function Wait-Focus([string]$Step, [string]$Name, $ControlType, [string]$Framewo
 }
 
 function Send-Keys([string]$Step, [uint16[]]$Keys) {
-    if ([RunicWpfInput]::GetForegroundWindow() -ne $mainHandle) {
-        [RunicWpfInput]::SetForegroundWindow($mainHandle) | Out-Null
+    if ([RaxWpfInput]::GetForegroundWindow() -ne $mainHandle) {
+        [RaxWpfInput]::SetForegroundWindow($mainHandle) | Out-Null
         Start-Sleep -Milliseconds 200
     }
-    Assert-Check ([RunicWpfInput]::GetForegroundWindow() -eq $mainHandle) "$Step foreground" 'the app window receives the keys'
-    [RunicFocusEvents]::Drain() | Out-Null
-    [RunicWpfInput]::Chord($Keys)
+    Assert-Check ([RaxWpfInput]::GetForegroundWindow() -eq $mainHandle) "$Step foreground" 'the app window receives the keys'
+    [RaxFocusEvents]::Drain() | Out-Null
+    [RaxWpfInput]::Chord($Keys)
 }
 
 # The UI Automation ancestors of an element up to the main window, nearest first.
@@ -176,11 +176,11 @@ function Save-Tree($Root, [string]$Path) {
 # key: Insert). Ctrl first stops speech still queued from the focus change or an earlier copy confirmation.
 function Get-NarratorSpeech([string]$Step) {
     Start-Sleep -Seconds 2
-    [RunicWpfInput]::Chord($VkControl)
-    [RunicWpfInput]::Chord($VkInsert, $VkTab)
+    [RaxWpfInput]::Chord($VkControl)
+    [RaxWpfInput]::Chord($VkInsert, $VkTab)
     Start-Sleep -Seconds 5
     [System.Windows.Forms.Clipboard]::Clear()
-    [RunicWpfInput]::Chord($VkInsert, $VkControl, [uint16]0x58)
+    [RaxWpfInput]::Chord($VkInsert, $VkControl, [uint16]0x58)
     $deadline = [DateTime]::UtcNow.AddSeconds(5); $spoken = ''
     do { $spoken = [System.Windows.Forms.Clipboard]::GetText(); if ($spoken) { break }; Start-Sleep -Milliseconds 100 } while ([DateTime]::UtcNow -lt $deadline)
     $spoken | Set-Content -LiteralPath "$ReceiptPath.narrator-$Step.txt" -Encoding utf8
@@ -198,7 +198,7 @@ try {
     $process = Start-Process -FilePath $Executable -PassThru -WorkingDirectory (Split-Path -Parent $Executable) `
         -RedirectStandardOutput "$ReceiptPath.stdout" -RedirectStandardError "$ReceiptPath.stderr"
     [ordered]@{ processId = $process.Id; sessionId = $sessionId; executable = $Executable } | ConvertTo-Json | Set-Content -LiteralPath $runningPath -Encoding utf8
-    [RunicFocusEvents]::Start()
+    [RaxFocusEvents]::Start()
 
     # The WPF shell: the note list, then the editor page with its native editor.
     $mainWindow = Find-Element $AE::RootElement (And @((Condition $AE::ProcessIdProperty $process.Id), (Condition $AE::ControlTypeProperty $CT::Window))) 60 'the app window'
@@ -237,7 +237,7 @@ try {
     # Keyboard: WPF -> web content -> WPF, both directions. The WPF window's traversal cycles, so after the
     # document's last stop comes the window's first control, Back to notes.
     $reload = Find-Element $mainWindow (And @((Condition $AE::NameProperty 'Reload web editor'), (Condition $AE::ControlTypeProperty $CT::Button)))
-    [RunicWpfInput]::SetForegroundWindow($mainHandle) | Out-Null
+    [RaxWpfInput]::SetForegroundWindow($mainHandle) | Out-Null
     $reload.SetFocus()
     Wait-Focus 'start on Reload' 'Reload web editor' $CT::Button 'WPF' | Out-Null
     function Test-TabRound([string]$Round) {
@@ -293,7 +293,7 @@ try {
             try { $narratorHome.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).SetWindowVisualState('Minimized') }
             catch { Write-Warning "Could not minimize Narrator Home: $_" }
         }
-        [RunicWpfInput]::SetForegroundWindow($mainHandle) | Out-Null
+        [RaxWpfInput]::SetForegroundWindow($mainHandle) | Out-Null
         Start-Sleep -Seconds 2
         $reload.SetFocus()
         Wait-Focus 'Narrator start on Reload' 'Reload web editor' $CT::Button 'WPF' | Out-Null
@@ -334,10 +334,10 @@ catch {
     throw
 }
 finally {
-    [RunicFocusEvents]::Stop()
+    [RaxFocusEvents]::Stop()
     try {
         if ($narratorProcess -and -not $narratorProcess.HasExited) {
-            [RunicWpfInput]::Chord($VkInsert, [uint16]0x1B) # Narrator+Escape exits Narrator.
+            [RaxWpfInput]::Chord($VkInsert, [uint16]0x1B) # Narrator+Escape exits Narrator.
             if (-not $narratorProcess.WaitForExit(5000)) { Stop-Process -Id $narratorProcess.Id -Force }
         }
         Remove-Item -LiteralPath "$ReceiptPath.narrator-running" -ErrorAction SilentlyContinue

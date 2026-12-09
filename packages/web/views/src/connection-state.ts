@@ -1,4 +1,4 @@
-import { reportBridgeError, type RunicBridgeClient } from "./transport.js";
+import { reportBridgeError, type RaxBridgeClient } from "./transport.js";
 import { bridgeOf, currentSlots, onInstanceDisposed, type Slots } from "./scope.js";
 
 /**
@@ -28,7 +28,7 @@ const defaultLostAfter = 5_000;
 const pollInterval = 50;
 
 /**
- * Observes the current instance's connection to its .NET host (the page's, outside `RunicInstance.run`). Calls
+ * Observes the current instance's connection to its .NET host (the page's, outside `RaxInstance.run`). Calls
  * `listener` with the current state at once,
  * then after each change, until the returned function is called.
  *
@@ -54,7 +54,7 @@ function onBridgeConnectionIn(slots: Slots, listener: (state: BridgeConnectionSt
   let everConnected = false;
   let lostTimer: ReturnType<typeof setTimeout> | undefined;
   let pollTimer: ReturnType<typeof setTimeout> | undefined;
-  let bridge: RunicBridgeClient | undefined;
+  let bridge: RaxBridgeClient | undefined;
   // What the host last reported, for when the window's `closed` state ends.
   let connectedNow = false;
   const subscriptions: (() => void)[] = [];
@@ -105,7 +105,7 @@ function onBridgeConnectionIn(slots: Slots, listener: (state: BridgeConnectionSt
     if (bridge?.isConnected()) connectedChanged(true);
     else pollTimer = setTimeout(poll, pollInterval);
   }
-  function attach(installed: RunicBridgeClient): void {
+  function attach(installed: RaxBridgeClient): void {
     bridge = installed;
     // `onConnectionChange` delivers the current state at once.
     // A host script of protocol 3 or earlier may lack it; the poll then reports the first connection.
@@ -147,10 +147,10 @@ function onBridgeConnectionIn(slots: Slots, listener: (state: BridgeConnectionSt
 }
 
 // The page's connection state on a registered channel, which copies of this package and
-// `@runic-artifex/vite-plugin-runic/client` share without a dependency (specs/application,
+// `@runic-artifex/vite-plugin-rax/client` share without a dependency (specs/application,
 // "Shared globals"). The first View that connects starts it, or, from page load, the Vite
 // development client: it sets `requested` and calls `start`. It then follows the host for the page.
-const connectionChannelKey = Symbol.for("runic.views.connection");
+const connectionChannelKey = Symbol.for("rax.views.connection");
 
 interface ConnectionChannel {
   readonly listeners: Set<(state: BridgeConnectionState) => void>;
@@ -206,7 +206,7 @@ export function endWindowDraining(slots: Slots): void {
 
 /**
  * The close drain (0.19, stable since 0.22): observes whether the application closed the current
- * instance's window (the page's, outside `RunicInstance.run`) with a close drain. Calls `listener` with the current value
+ * instance's window (the page's, outside `RaxInstance.run`) with a close drain. Calls `listener` with the current value
  * at once, then after each change, until the returned function is called. `true` from the `closing` push with
  * `draining: true` until the window's connection ends, when `onBridgeConnection` reports `closed`, or a new connection
  * opens. Meanwhile the window stays visible, the connection stays `connected` and the page keeps receiving the window's

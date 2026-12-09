@@ -1,0 +1,27 @@
+<Project>
+  <!-- Shared by RunicArtifex.Navigation.ReactiveUI and RunicArtifex.Navigation.ReactiveUI.Reactive, which packs this file as
+       buildTransitive/RunicArtifex.Navigation.ReactiveUI.Reactive.targets. When both packages arrive, both import it and the
+       later definition of the target replaces the earlier one, so the warning is reported once.
+
+       An application uses one ReactiveUI flavor. The resolved references show the navigation adapters that arrive
+       directly, through packages or through other projects. With a RunicArtifex.Application.Views ReactiveUI adapter in the
+       references, RAXBRIDGE023 of the RunicArtifex.Application.Views targets reports any mix as an error instead. -->
+  <Target Name="RaxNavigationWarnMixedReactiveUiFlavors" AfterTargets="ResolveAssemblyReferences"
+          Condition="'$(DesignTimeBuild)' != 'true' and '$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true'">
+    <ItemGroup>
+      <_RaxNavigationFlavorReference Include="@(ReferencePath->'%(Filename)')" />
+      <_RaxNavigationFlavorPrimitives Include="@(_RaxNavigationFlavorReference)" Condition="'%(Identity)' == 'RunicArtifex.Navigation.ReactiveUI'" />
+      <_RaxNavigationFlavorReactive Include="@(_RaxNavigationFlavorReference)" Condition="'%(Identity)' == 'RunicArtifex.Navigation.ReactiveUI.Reactive'" />
+      <_RaxNavigationFlavorViews Include="@(_RaxNavigationFlavorReference)" Condition="'%(Identity)' == 'RunicArtifex.Application.Views.ReactiveUI' or '%(Identity)' == 'RunicArtifex.Application.Views.ReactiveUI.Reactive'" />
+    </ItemGroup>
+    <Warning Code="RAXNAV002" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxnav002"
+             Condition="'@(_RaxNavigationFlavorPrimitives)' != '' and '@(_RaxNavigationFlavorReactive)' != '' and '@(_RaxNavigationFlavorViews)' == ''"
+             Text="$(MSBuildProjectName) references both RunicArtifex.Navigation.ReactiveUI, which uses ReactiveUI.Primitives, and RunicArtifex.Navigation.ReactiveUI.Reactive, which uses ReactiveUI's System.Reactive flavor, directly or through another package or project. Select one ReactiveUI flavor for the application." />
+    <ItemGroup>
+      <_RaxNavigationFlavorReference Remove="@(_RaxNavigationFlavorReference)" />
+      <_RaxNavigationFlavorPrimitives Remove="@(_RaxNavigationFlavorPrimitives)" />
+      <_RaxNavigationFlavorReactive Remove="@(_RaxNavigationFlavorReactive)" />
+      <_RaxNavigationFlavorViews Remove="@(_RaxNavigationFlavorViews)" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "blobs.a-blob-crosses-as-a-url.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "blobs",
   "roles": ["producer","client"],
   "description": "A blob member crosses as {url, type, size, name}: a URL the host serves, never its bytes. A change to null is a set of the member.",
@@ -35,7 +35,7 @@
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["blobs/1"]},
         "blobs": {
-          "upload": {"$any":"string","default":"http://conformance.test/_runic/upload"},
+          "upload": {"$any":"string","default":"http://conformance.test/_rax/upload"},
           "token": {"$any":"string","default":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},
           "maximumBytes": 268435456
         }
@@ -49,7 +49,7 @@
         "ok": true,
         "revision": 0,
         "state": {
-          "avatar": {"url":{"$any":"string","default":"http://conformance.test/_runic/blobs/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"},"type":"image/png","size":3,"name":"a.png"},
+          "avatar": {"url":{"$any":"string","default":"http://conformance.test/_rax/blobs/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB"},"type":"image/png","size":3,"name":"a.png"},
           "lastUpload": null,
           "attachments": []
         },
@@ -57,7 +57,7 @@
       },
       "replyTo": "open-files-request"
     },
-    {"expect":{"state":{"route":"files","value":{"avatar":{"url":"http://conformance.test/_runic/blobs/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB","type":"image/png","size":3,"name":"a.png"},"lastUpload":null,"attachments":[]}}}},
+    {"expect":{"state":{"route":"files","value":{"avatar":{"url":"http://conformance.test/_rax/blobs/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB","type":"image/png","size":3,"name":"a.png"},"lastUpload":null,"attachments":[]}}}},
     {"mutate":[{"op":"assign","member":"avatar","value":null}]},
     {"receive":{"kind":"frame","route":"files","baseRevision":0,"revision":1,"changes":[{"field":"avatar","kind":"set","value":null}]}},
     {"expect":{"state":{"route":"files","value":{"avatar":null,"lastUpload":null,"attachments":[]}}}}

@@ -3,10 +3,10 @@
   "corpus": {"id":"desktop.presentation/1"},
   "implementation": {"id":"dotnet-desktop-presentation","roles":["host"],"maturity":"development"},
   "cases": {
-    "cancellation.request-disconnect-stops-stream.v1": {"status":"known-failure","issue":"TODO","reason":"Runic.Desktop sends the response head with the stream's first chunk, so response.committed follows stream.chunkAccepted, and it reports no outcome for a request its requester left (no requester-disconnected)"},
+    "cancellation.request-disconnect-stops-stream.v1": {"status":"known-failure","issue":"TODO","reason":"RunicArtifex.Desktop sends the response head with the stream's first chunk, so response.committed follows stream.chunkAccepted, and it reports no outcome for a request its requester left (no requester-disconnected)"},
     "errors.handler-failure-redaction.v1": {"status":"pass"},
     "lifecycle.shared-listener-surface-close.v1": {"status":"pass"},
-    "protocol.reconnect-new-session.v1": {"status":"known-failure","issue":"TODO","reason":"the events match; Runic.Desktop reports no outcome for an invocation whose session closed (no session-transport-closed diagnostic)"},
+    "protocol.reconnect-new-session.v1": {"status":"known-failure","issue":"TODO","reason":"the events match; RunicArtifex.Desktop reports no outcome for an invocation whose session closed (no session-transport-closed diagnostic)"},
     "requests.head-stream-metadata.v1": {"status":"pass"},
     "security.credential-own-surface.v1": {"status":"pass"},
     "security.default-admission.v2": {"status":"pass"},

@@ -1,4 +1,4 @@
-# passthru.fixedOutputHashes of buildRunicApplication: a program that prints the hashes of every fixed-output download
+# passthru.fixedOutputHashes of buildRunicArtifexApplication: a program that prints the hashes of every fixed-output download
 # the build makes from an argument (frontend.hash, dotnetTools.hashes), ready to paste:
 #
 #   nix run .#default.fixedOutputHashes

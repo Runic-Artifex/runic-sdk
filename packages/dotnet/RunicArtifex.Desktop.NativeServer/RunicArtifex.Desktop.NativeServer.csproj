@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/desktop.props" />
+  <!-- The native Desktop server (X1), the server of new applications since 0.15 (D053.24, D053.26): the native libraries
+       of native/runic-artifex-server and the build targets that select them. The managed binding lives in RunicArtifex.Desktop
+       (Internal/NativeServer), behind the RunicArtifex.Desktop.NativeServer feature switch, so this package carries no
+       assembly of its own. Released with the SDK (eng/workspace.json), with RunicArtifex.Desktop.NativeServer.Static.<rid>. -->
+  <PropertyGroup>
+    <PackageId>RunicArtifex.Desktop.NativeServer</PackageId>
+    <Title>Runic Desktop native server</Title>
+    <Description>Serves Runic Desktop surfaces from a native Rust (axum) HTTP and WebSocket server instead of ASP.NET Core Kestrel.</Description>
+    <PackageTags>runic-artifex;desktop;webview;rust;axum</PackageTags>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <!-- The shipping policy of eng/build/desktop.props; the package has no assembly. -->
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IncludeSymbols>false</IncludeSymbols>
+    <!-- NU5128: no lib/ folder by design; the native assets and buildTransitive targets are the package. -->
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
+    <!-- Packs the diagnostics help links (eng/build/release-links.targets) as
+         buildTransitive/RunicArtifex.Desktop.NativeServer.HelpLinks.props, which buildTransitive/RunicArtifex.Desktop.NativeServer.props imports. -->
+    <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
+    <RaxDiagnosticsHelpLinksPropsName>RunicArtifex.Desktop.NativeServer.HelpLinks.props</RaxDiagnosticsHelpLinksPropsName>
+    <!-- eng/native/build-rax-server.sh writes one directory per runtime identifier here. -->
+    <_RaxNativeServerArtifacts Condition="'$(_RaxNativeServerArtifacts)' == ''">$(MSBuildThisFileDirectory)../../../artifacts/native/runic-artifex-server/</_RaxNativeServerArtifacts>
+    <!-- The supported runtime identifiers: one shared library each here, and one static package each. -->
+    <RaxNativeServerRuntimes>linux-x64;linux-arm64;linux-musl-x64;linux-musl-arm64;win-x64;win-arm64;osx-arm64</RaxNativeServerRuntimes>
+    <!-- A release pack must carry every supported runtime identifier. -->
+    <RaxNativeServerRequireAllRuntimes Condition="'$(RaxNativeServerRequireAllRuntimes)' == '' and '$(RAX_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES)' == 'true'">true</RaxNativeServerRequireAllRuntimes>
+    <RaxNativeServerRequireAllRuntimes Condition="'$(RaxNativeServerRequireAllRuntimes)' == ''">false</RaxNativeServerRequireAllRuntimes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Desktop/RunicArtifex.Desktop.csproj" />
+    <!-- The native server's service provider and logging (RunicArtifex.Desktop compiles against them privately). -->
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <None Include="buildTransitive/RunicArtifex.Desktop.NativeServer.props;buildTransitive/RunicArtifex.Desktop.NativeServer.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="../../../native/runic-artifex-server/THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <!-- The shared libraries of every runtime identifier; the static libraries, ≈19 MiB each, are in one
+       RunicArtifex.Desktop.NativeServer.Static.<rid> package per runtime identifier, which runtime.json makes NuGet restore
+       only for a runtime-specific restore of that identifier (NativeAOT always is one). -->
+  <Target Name="RaxNativeServerPackNativeAssets" BeforeTargets="_GetPackageFiles">
+    <ItemGroup>
+      <_RaxNativeServerRuntime Include="$(RaxNativeServerRuntimes)" />
+      <_RaxNativeServerShared Include="$(_RaxNativeServerArtifacts)%(_RaxNativeServerRuntime.Identity)/librax_server.so;$(_RaxNativeServerArtifacts)%(_RaxNativeServerRuntime.Identity)/librax_server.dylib;$(_RaxNativeServerArtifacts)%(_RaxNativeServerRuntime.Identity)/rax_server.dll"
+          Runtime="%(_RaxNativeServerRuntime.Identity)" />
+      <_RaxNativeServerShared Remove="@(_RaxNativeServerShared)" Condition="!Exists('%(Identity)')" />
+      <None Include="@(_RaxNativeServerShared)" Pack="true" PackagePath="runtimes/%(_RaxNativeServerShared.Runtime)/native/" />
+      <_RaxNativeServerPacked Include="@(_RaxNativeServerShared->'%(Runtime)')" />
+      <_RaxNativeServerMissing Include="@(_RaxNativeServerRuntime)" Exclude="@(_RaxNativeServerPacked)" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_RaxNativeServerRuntimeGraph>$(IntermediateOutputPath)rax-native-server/runtime.json</_RaxNativeServerRuntimeGraph>
+      <_RaxNativeServerRuntimeGraphText>{
+  "runtimes": {
+@(_RaxNativeServerRuntime->'    "%(Identity)": { "$(PackageId)": { "$(PackageId).Static.%(Identity)": "$(PackageVersion)" } }', ',%0A')
+  }
+}</_RaxNativeServerRuntimeGraphText>
+    </PropertyGroup>
+    <Error Condition="'@(_RaxNativeServerShared)' == ''"
+           Text="No native server library was built under $(_RaxNativeServerArtifacts). Run eng/native/build-rax-server.sh first." />
+    <Error Condition="'$(RaxNativeServerRequireAllRuntimes)' == 'true' and '@(_RaxNativeServerMissing)' != ''"
+           Text="The native server library is missing for @(_RaxNativeServerMissing)." />
+    <MakeDir Directories="$(IntermediateOutputPath)rax-native-server" />
+    <WriteLinesToFile File="$(_RaxNativeServerRuntimeGraph)" Lines="$(_RaxNativeServerRuntimeGraphText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <None Include="$(_RaxNativeServerRuntimeGraph)" Pack="true" PackagePath="" />
+      <FileWrites Include="$(_RaxNativeServerRuntimeGraph)" />
+    </ItemGroup>
+    <Message Importance="high" Text="RunicArtifex.Desktop.NativeServer packs the native server for @(_RaxNativeServerPacked->Distinct())." />
+  </Target>
+</Project>

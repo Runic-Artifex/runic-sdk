@@ -2,9 +2,9 @@
 
 An application copies and moves files and directories as a file manager does:
 with progress, cancellation and a decision for each conflict (planning item
-W310-003). `IDesktopFileTransfers` in Runic.Platform is the contract;
-`LocalFileTransfers.Create()` in Runic.Platform.Runtime is the engine every
-operating system uses, and `AddRunicPlatformServices()` registers it.
+W310-003). `IDesktopFileTransfers` in RunicArtifex.Platform is the contract;
+`LocalFileTransfers.Create()` in RunicArtifex.Platform.Runtime is the engine every
+operating system uses, and `AddRaxPlatformServices()` registers it.
 
 .NET has `File.Copy`, `File.Move` and `Directory.Move`, but no progress, no
 cancellation within a file, no directory copy and no conflict decisions, and
@@ -18,7 +18,7 @@ cancellation within a file, no directory copy and no conflict decisions, and
 | Windows | Implemented: the managed engine with `MoveFileExW`. | The same tests, CI-verified on the windows-latest runner (JIT). Cases that need Unix permissions, named pipes or a second file system do not apply. |
 | macOS | Implemented: the managed engine with `renamex_np(RENAME_EXCL)` and `lstat`. | The same tests, CI-verified on the macos-26 runner (JIT). A move across volumes is unverified. |
 
-Directory watching is `RunicPathWatcher` in Runic.Application.Views
+Directory watching is `RaxPathWatcher` in RunicArtifex.Application.Views
 (W300-012): inotify on Linux, `ReadDirectoryChangesW` on Windows and FSEvents on
 macOS through `FileSystemWatcher`, with polling for network file systems. A
 test watches a directory while a transfer copies into it.
@@ -57,7 +57,7 @@ public delegate ValueTask<FileConflictResolution> FileConflictHandler(FileTransf
 ### Copying
 
 - A file is read and written in 1 MiB blocks under a hidden name in the
-  destination, `.<name>.runic-<random>.partial`, created with mode 0600 on
+  destination, `.<name>.rax-<random>.partial`, created with mode 0600 on
   Linux and macOS. Once complete it gets the source's last write time and
   permissions (or Windows attributes) and is renamed to its real name with an
   exclusive rename, which never replaces an entry. A listing or a watcher
@@ -156,5 +156,5 @@ Undoing is best effort: an entry that cannot be removed or moved back stays.
   stopping; the transfer stops at the first error.
 - Native operations with their own UI: `IFileOperation` dialogs on Windows,
   GIO and KIO jobs on Linux, Finder on macOS.
-- Per-entry change details from `RunicPathWatcher` (which names were added or
+- Per-entry change details from `RaxPathWatcher` (which names were added or
   removed); a watcher reports that a directory changed.

@@ -2,13 +2,13 @@
   <Import Project="shipping-projects.props" />
   <!-- NuGet captures _GetProjectVersion's return before its AfterTargets run.
        Adjust the collected parent items instead, before PackTask reads them. -->
-  <Target Name="RunicPinShippingProjectDependencies" AfterTargets="_GetProjectReferenceVersions">
+  <Target Name="RaxPinShippingProjectDependencies" AfterTargets="_GetProjectReferenceVersions">
     <PropertyGroup>
-      <_RunicShippingProjectPaths>;@(RunicShippingProject->'%(FullPath)');</_RunicShippingProjectPaths>
+      <_RaxShippingProjectPaths>;@(RaxShippingProject->'%(FullPath)');</_RaxShippingProjectPaths>
     </PropertyGroup>
     <ItemGroup>
       <_ProjectReferencesWithVersions Update="@(_ProjectReferencesWithVersions)"
-          Condition="$([System.String]::Copy('$(_RunicShippingProjectPaths)').Contains(';%(_ProjectReferencesWithVersions.Identity);'))">
+          Condition="$([System.String]::Copy('$(_RaxShippingProjectPaths)').Contains(';%(_ProjectReferencesWithVersions.Identity);'))">
         <ProjectVersion>[%(_ProjectReferencesWithVersions.ProjectVersion)]</ProjectVersion>
       </_ProjectReferencesWithVersions>
     </ItemGroup>

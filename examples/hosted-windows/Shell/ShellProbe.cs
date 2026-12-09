@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Platform;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Platform;
 
 namespace HostedShell;
 
@@ -14,7 +14,7 @@ internal static class ShellProbe
 {
     private static readonly TimeSpan Wait = TimeSpan.FromSeconds(60);
 
-    public static async Task<int> RunAsync(RunicDesktopHost host, HostedWindowFailures failures)
+    public static async Task<int> RunAsync(RaxDesktopHost host, HostedWindowFailures failures)
     {
         try
         {
@@ -29,20 +29,20 @@ internal static class ShellProbe
         }
     }
 
-    private static async Task RunCoreAsync(RunicDesktopHost host, HostedWindowFailures failures)
+    private static async Task RunCoreAsync(RaxDesktopHost host, HostedWindowFailures failures)
     {
         using var timeout = new CancellationTokenSource(Wait);
         var step = "set the shell's language";
         try
         {
-            var locale = host.Services.GetRequiredService<IRunicApplicationLocale>();
+            var locale = host.Services.GetRequiredService<IRaxApplicationLocale>();
             await locale.SetLocaleAsync("en", timeout.Token);
             var applications = host.HostedApplications;
-            var opened = new TaskCompletionSource<RunicHostedWindow>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var opened = new TaskCompletionSource<RaxHostedWindow>(TaskCreationOptions.RunContinuationsAsynchronously);
             applications.WindowOpened += (_, e) => opened.TrySetResult(e.Window);
 
             step = "start the counter";
-            await using var counter = await applications.StartAsync(Guests.Counter, new RunicHostedApplicationOptions { Policy = new CounterPolicy() },
+            await using var counter = await applications.StartAsync(Guests.Counter, new RaxHostedApplicationOptions { Policy = new CounterPolicy() },
                 timeout.Token);
 
             // The window opens, the shell fails to open it (event 2019, with the reason), or the counter exits first.
@@ -75,7 +75,7 @@ internal static class ShellProbe
         }
     }
 
-    private static async Task WaitForMenuAsync(RunicHostedWindow window, string title, CancellationToken cancellationToken)
+    private static async Task WaitForMenuAsync(RaxHostedWindow window, string title, CancellationToken cancellationToken)
     {
         while (window.MenuBar is not [{ Title: var first }, ..] || first != title) await Task.Delay(50, cancellationToken);
     }

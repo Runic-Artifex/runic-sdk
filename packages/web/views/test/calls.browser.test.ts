@@ -6,7 +6,7 @@ import { chromium, type Browser, type Page } from "playwright-core";
 // The development Bridge-call channel in Chromium, of the development build: while a reader listens, a click's command is reported, and a
 // breakpoint in the state subscriber the reply notifies has a "Runic command …" segment that leads to the click
 // (console.createTask). Without a reader there is neither. Drawing the Performance track is the reader's
-// (vite-plugin-runic's test/calls.browser.test.mjs): views makes no Performance entries. The Bridge answers over a
+// (vite-plugin-rax's test/calls.browser.test.mjs): views makes no Performance entries. The Bridge answers over a
 // MessageChannel, as a host transport does. The production build reports nothing, also while a reader listens.
 const dist = new URL("../dist/", import.meta.url);
 
@@ -20,7 +20,7 @@ const { connectView } = await import(build + "generated.js");
 const bridgeWire = await import(build + "wire.js");
 const listen = query.has("listen");
 const calls = [];
-if (listen) globalThis[Symbol.for("runic.views.calls")] = { listeners: new Set([event => calls.push(event)]), requested: true };
+if (listen) globalThis[Symbol.for("rax.views.calls")] = { listeners: new Set([event => calls.push(event)]), requested: true };
 const tasks = [];
 const createTask = console.createTask;
 if (typeof createTask === "function") console.createTask = name => { tasks.push(name); return createTask.call(console, name); };
@@ -37,7 +37,7 @@ channel.port2.onmessage = ({ data }) => {
   if (data.frame) for (const listener of [...listeners]) listener(data.frame);
   pending.shift()(data.reply);
 };
-globalThis.__runicBridge = {
+globalThis.__raxBridge = {
   isConnected: () => true,
   onConnectionChange(report) { report(true); return () => {}; },
   onMessage(next) { listeners.add(next); return () => { listeners.delete(next); }; },
@@ -160,7 +160,7 @@ test("Chromium: the production build reports nothing and makes no task while a r
     const recorded = await state(tab);
     assert.deepEqual(recorded.calls, []);
     assert.deepEqual(recorded.tasks, []);
-    assert.equal(await tab.evaluate(() => (globalThis as Record<symbol, { sequence?: number }>)[Symbol.for("runic.views.calls")]?.sequence), undefined);
+    assert.equal(await tab.evaluate(() => (globalThis as Record<symbol, { sequence?: number }>)[Symbol.for("rax.views.calls")]?.sequence), undefined);
     assert.deepEqual(errors, []);
   } finally {
     await browser?.close();

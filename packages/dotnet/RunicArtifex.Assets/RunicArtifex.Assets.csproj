@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/assets.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxAssetsShippingProject>true</RaxAssetsShippingProject>
+    <AssemblyName>RunicArtifex.Assets</AssemblyName>
+    <RootNamespace>RunicArtifex.Assets</RootNamespace>
+    <PackageId>RunicArtifex.Assets</PackageId>
+    <Description>Framework-neutral deterministic asset manifests, sources, and archives, with a live development-directory source.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <!-- Packs the diagnostics help links (eng/build/release-links.targets) as buildTransitive/RunicArtifex.Assets.HelpLinks.props,
+         which buildTransitive/RunicArtifex.Assets.props imports. -->
+    <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
+    <RaxDiagnosticsHelpLinksPropsName>RunicArtifex.Assets.HelpLinks.props</RaxDiagnosticsHelpLinksPropsName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="buildTransitive/RunicArtifex.Assets.props" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="buildTransitive/RunicArtifex.Assets.targets" Pack="true" PackagePath="buildTransitive/" />
+    <None Include="../../../tools/RunicArtifex.Assets.Packer/bin/$(Configuration)/net10.0/RunicArtifex.Assets.Packer.dll"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+    <None Include="bin/$(Configuration)/net10.0/RunicArtifex.Assets.dll"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+    <None Include="../../../tools/RunicArtifex.Assets.Packer/bin/$(Configuration)/net10.0/RunicArtifex.CommandLine.dll"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+    <None Include="../../../tools/RunicArtifex.Assets.Packer/bin/$(Configuration)/net10.0/RunicArtifex.CommandLine.Spectre.dll"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+    <None Include="../../../tools/RunicArtifex.Assets.Packer/bin/$(Configuration)/net10.0/Spectre.Console.dll"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+    <None Include="../../../tools/RunicArtifex.Assets.Packer/bin/$(Configuration)/net10.0/Spectre.Console.Ansi.dll"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+    <None Include="../../../tools/RunicArtifex.Assets.Packer/bin/$(Configuration)/net10.0/RunicArtifex.Assets.Packer.deps.json"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+    <None Include="../../../tools/RunicArtifex.Assets.Packer/bin/$(Configuration)/net10.0/RunicArtifex.Assets.Packer.runtimeconfig.json"
+          Pack="true"
+          PackagePath="tools/net10.0/" />
+  </ItemGroup>
+
+  <Target Name="BuildRaxAssetsPackerForPackage" BeforeTargets="GenerateNuspec" Condition="'$(NoBuild)' != 'true'">
+    <MSBuild Projects="../../../tools/RunicArtifex.Assets.Packer/RunicArtifex.Assets.Packer.csproj"
+             Targets="Build"
+             Properties="Configuration=$(Configuration);RaxAssetsBuildMode=$(RaxAssetsBuildMode)" />
+  </Target>
+  <Import Project="../../../eng/build/assets.targets" />
+</Project>

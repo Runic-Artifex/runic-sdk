@@ -1,0 +1,30 @@
+<Project>
+  <!-- The static library of native/runic-artifex-server for one runtime identifier, which a NativeAOT publish links into the
+       executable. Each packages/dotnet/RunicArtifex.Desktop.NativeServer.Static/<rid>/*.csproj sets _RaxNativeServerRuntime and imports
+       this file. RunicArtifex.Desktop.NativeServer's runtime.json makes NuGet restore the package for a runtime-specific
+       restore of <rid>; its targets take the library from here and keep it out of the output. -->
+  <PropertyGroup>
+    <PackageId>RunicArtifex.Desktop.NativeServer.Static.$(_RaxNativeServerRuntime)</PackageId>
+    <Title>Runic Desktop native server, static library for $(_RaxNativeServerRuntime)</Title>
+    <Description>The static library of the native Runic Desktop server for NativeAOT on $(_RaxNativeServerRuntime). Referenced by RunicArtifex.Desktop.NativeServer; do not reference it directly.</Description>
+    <PackageTags>runic-artifex;desktop;rust;axum;nativeaot</PackageTags>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IncludeSymbols>false</IncludeSymbols>
+    <!-- NU5128: no lib/ folder by design. NU5127: the native asset is for one runtime identifier only. -->
+    <NoWarn>$(NoWarn);NU5128;NU5127</NoWarn>
+    <_RaxNativeServerArtifacts Condition="'$(_RaxNativeServerArtifacts)' == ''">$(MSBuildThisFileDirectory)../../../../artifacts/native/runic-artifex-server/</_RaxNativeServerArtifacts>
+    <_RaxNativeServerStaticName Condition="$(_RaxNativeServerRuntime.StartsWith('win-'))">rax_server.lib</_RaxNativeServerStaticName>
+    <_RaxNativeServerStaticName Condition="'$(_RaxNativeServerStaticName)' == ''">librax_server.a</_RaxNativeServerStaticName>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)static/README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)../../../../native/runic-artifex-server/THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="/" />
+    <None Include="$(_RaxNativeServerArtifacts)$(_RaxNativeServerRuntime)/$(_RaxNativeServerStaticName)"
+          Pack="true" PackagePath="runtimes/$(_RaxNativeServerRuntime)/native/" Condition="Exists('$(_RaxNativeServerArtifacts)$(_RaxNativeServerRuntime)/$(_RaxNativeServerStaticName)')" />
+  </ItemGroup>
+  <Target Name="_RaxNativeServerRequireStaticLibrary" BeforeTargets="_GetPackageFiles">
+    <Error Condition="!Exists('$(_RaxNativeServerArtifacts)$(_RaxNativeServerRuntime)/$(_RaxNativeServerStaticName)')"
+           Text="No static native server library for $(_RaxNativeServerRuntime) under $(_RaxNativeServerArtifacts). Run eng/native/build-rax-server.sh $(_RaxNativeServerRuntime) first." />
+  </Target>
+</Project>

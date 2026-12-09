@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://runic-artifex.org/schemas/runic-views/contract-ir-1.schema.json",
+  "$id": "https://runic-artifex.org/schemas/rax-views/contract-ir-1.schema.json",
   "title": "Runic Views contract IR",
   "description": "What one producer unit (a .NET model assembly, a Rust crate, a C++ target) exposes to pages through the Views protocol, in a language-neutral form that a client emitter reads. A build intermediate. See ../contract-ir.md.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "producer", "views", "types", "sources"],
   "properties": {
-    "format": {"const": "runic.views.contract-ir/1"},
+    "format": {"const": "rax.views.contract-ir/1"},
     "producer": {
       "type": "object",
       "additionalProperties": false,
@@ -26,7 +26,7 @@
         },
         "clientLibrary": {
           "const": true,
-          "description": "Library mode: the unit's clients are a module that other frontends import (runic-clients and runic-mocks barrels)."
+          "description": "Library mode: the unit's clients are a module that other frontends import (rax-clients and rax-mocks barrels)."
         }
       }
     },

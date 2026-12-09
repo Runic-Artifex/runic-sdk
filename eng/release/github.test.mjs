@@ -24,10 +24,10 @@ if(args[0]==='api'){
   console.log('commit '+(mode.startsWith('wrong')?'f'.repeat(40):source));
 }
 `;
-const assets = [`runic-sdk-${VERSION}-packages.tar.gz`, `runic-sdk-${VERSION}.cdx.json`, 'SHA256SUMS'];
+const assets = [`rax-sdk-${VERSION}-packages.tar.gz`, `rax-sdk-${VERSION}.cdx.json`, 'SHA256SUMS'];
 // Runs github.mjs release over a release directory that holds the described assets.
 function fixture(mode, check, extra = [], {described = true, fragments = false} = {}) {
-  const directory = mkdtempSync(join(tmpdir(), 'runic-release-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-release-test-'));
   try {
     const bin = join(directory, 'bin'), output = join(directory, 'output');
     mkdirSync(bin); mkdirSync(output);
@@ -39,7 +39,7 @@ function fixture(mode, check, extra = [], {described = true, fragments = false} 
     writeFileSync(calls, '');
     writeFileSync(join(bin, 'gh'), `#!${process.execPath}\n${ghScript}`, {mode: 0o755});
     const result = spawnSync(process.execPath, [join(root, 'eng/release/github.mjs'), 'release', output, ...extra], {
-      cwd: root, encoding: 'utf8', env: {...process.env, RUNIC_RELEASE_NOTES: notes, PATH: `${bin}${delimiter}${process.env.PATH}`, TEST_MODE: mode, TEST_SOURCE: source, TEST_CALLS: calls},
+      cwd: root, encoding: 'utf8', env: {...process.env, RAX_RELEASE_NOTES: notes, PATH: `${bin}${delimiter}${process.env.PATH}`, TEST_MODE: mode, TEST_SOURCE: source, TEST_CALLS: calls},
     });
     check(result, output, readFileSync(calls, 'utf8').trim().split('\n').filter(Boolean).map(line => JSON.parse(line)));
   } finally { rmSync(directory, {recursive: true, force: true}); }

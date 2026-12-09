@@ -6,7 +6,7 @@ focus events, so the script checks those. It drives the
 [hybrid editor example](../../../examples/wpf-hybrid-editor/README.md) with UI
 Automation and real key presses (`SendInput`):
 
-- The shell window, the `RunicViewHost`'s web View pane (named by
+- The shell window, the `RaxViewHost`'s web View pane (named by
   `AutomationProperties.Name` on the host) and the WebView2 document are in one
   UI Automation tree, with their names and control types. The document sits
   under the pane.
@@ -52,12 +52,12 @@ From a desktop session (Windows PowerShell 5.1):
 ```
 
 SSH runs in Session 0, which has no desktop. When the test user is signed in,
-[`run-windows-ui-automation.ps1`](../Runic.Desktop.WebViewSmoke/run-windows-ui-automation.ps1)
+[`run-windows-ui-automation.ps1`](../RunicArtifex.Desktop.WebViewSmoke/run-windows-ui-automation.ps1)
 starts the script in that user's session through a temporary Scheduled Task, and
 stops a Narrator it started if the run is interrupted:
 
 ```powershell
-..\Runic.Desktop.WebViewSmoke\run-windows-ui-automation.ps1 `
+..\RunicArtifex.Desktop.WebViewSmoke\run-windows-ui-automation.ps1 `
   -Executable <dir>\HybridNotes.Wpf.exe `
   -AutomationScript .\wpf-ui-automation.ps1 `
   -ReceiptPath C:\temp\wpf-uia\receipt.json -Narrator

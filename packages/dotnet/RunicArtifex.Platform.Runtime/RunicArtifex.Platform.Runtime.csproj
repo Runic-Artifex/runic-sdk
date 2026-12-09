@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>RunicArtifex.Platform.Runtime</AssemblyName>
+    <RootNamespace>RunicArtifex.Platform.Runtime</RootNamespace>
+    <PackageId>RunicArtifex.Platform.Runtime</PackageId>
+    <Description>Single instance, requests to open files and URLs, and file transfers for Runic applications, and the contract for native platform providers.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Platform/RunicArtifex.Platform.csproj" />
+    <!-- The URI launch policy of RunicArtifex.Platform; the Windows and macOS providers use this copy. -->
+    <Compile Include="../RunicArtifex.Platform/DesktopUriPolicy.cs" Link="Shared/DesktopUriPolicy.cs" />
+    <Compile Include="../RunicArtifex.Platform/DesktopMenuRules.cs" Link="Shared/DesktopMenuRules.cs" />
+    <Compile Include="../RunicArtifex.Platform/DesktopMessageBoxRules.cs" Link="Shared/DesktopMessageBoxRules.cs" />
+    <!-- The key tables and the global shortcut rules; RunicArtifex.Desktop uses RunicArtifex.Platform's copies. -->
+    <Compile Include="../RunicArtifex.Platform/DesktopShortcutKeys.cs" Link="Shared/DesktopShortcutKeys.cs" />
+    <Compile Include="../RunicArtifex.Platform/DesktopGlobalShortcutRules.cs" Link="Shared/DesktopGlobalShortcutRules.cs" />
+    <Compile Include="../RunicArtifex.Platform/DesktopClipboardRules.cs" Link="Shared/DesktopClipboardRules.cs" />
+    <Compile Include="../RunicArtifex.Platform/DesktopTaskbarRules.cs" Link="Shared/DesktopTaskbarRules.cs" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

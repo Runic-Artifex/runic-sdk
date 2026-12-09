@@ -60,16 +60,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Runic-Artifex/runic-sdk.git",
+    "url": "git+https://github.com/Runic-Artifex/sdk.git",
     "directory": "packages/web/views-effect"
   },
-  "homepage": "https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views-effect#readme",
+  "homepage": "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views-effect#readme",
   "bugs": {
-    "url": "https://github.com/Runic-Artifex/runic-sdk/issues"
+    "url": "https://github.com/Runic-Artifex/sdk/issues"
   },
   "keywords": [
     "runic-artifex",
-    "runic",
+    "rax",
     "views",
     "effect",
     "headless",

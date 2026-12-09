@@ -2,9 +2,9 @@
   "version": 1,
   "isRoot": true,
   "tools": {
-    "dotnet-runic-translations": {
+    "RunicArtifex.Translations.Tool": {
       "version": "0.7.0-preview.2",
-      "commands": ["runic-translations"],
+      "commands": ["rax-translations"],
       "rollForward": false
     }
   }

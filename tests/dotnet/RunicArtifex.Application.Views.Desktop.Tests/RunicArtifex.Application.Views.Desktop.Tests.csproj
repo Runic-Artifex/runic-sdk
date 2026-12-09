@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>$(RaxNet11TestTargetFrameworks)</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <!-- The hosted-mode checks use the experimental rax-host/1 API. -->
+    <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
+    <!-- Program.cs is hand-written: the hosted application cases start this executable as their guest. -->
+    <GenerateTestingPlatformEntryPoint>false</GenerateTestingPlatformEntryPoint>
+    <!-- InheritedHandles' LibraryImport declarations. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The tests construct generated-code support types directly. -->
+    <Using Include="RunicArtifex.Application.Views.Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <!-- CS-WebUI compiles the shared menu bar sources (MenuBarPageRoutes, MenuCommandBinding) itself: an alias keeps its
+         internal copies apart from RunicArtifex.Application.Views.Desktop's. -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.CsWebUi/RunicArtifex.Application.Views.CsWebUi.csproj" Aliases="cswebui" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- GenericHostChecks reads it from the application directory, the Generic Host content root it sets. -->
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

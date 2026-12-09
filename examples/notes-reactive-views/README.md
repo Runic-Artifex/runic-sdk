@@ -1,13 +1,13 @@
 # Reactive Notes with navigated Views
 
 A notes application built with ReactiveUI commands and interactions on
-`RunicNavigator` regions, through the `Runic.Navigation.ReactiveUI` adapter. Its
+`RaxNavigator` regions, through the `RunicArtifex.Navigation.ReactiveUI` adapter. Its
 explicit [Window](NotesWindow.cs) and [Views](Views.cs) select the generated
 client contracts; [ViewModels](ViewModels.cs) hold the navigation, and no
 ViewModel takes a scheduler.
 
-The window binds its ViewModels to its `IRunicModelContext` (namespace
-`Runic.Navigation`) as it presents them. `AddRunicReactiveModelContext()` makes
+The window binds its ViewModels to its `IRaxModelContext` (namespace
+`RunicArtifex.Navigation`) as it presents them. `AddRaxReactiveModelContext()` makes
 ReactiveUI deliver command notifications on that context, so commands are
 created without a scheduler argument. The bridge starts each command in a turn
 of that context, and the async commands resume there after `await`, so they set
@@ -48,7 +48,7 @@ The editor's **Discard changes** command is a typed
 `Interaction<DiscardNoteRequest, bool>`: a mounted browser confirms or
 declines it, while the regular .NET fallback declines when no browser endpoint
 is available. The browser smoke check covers both answers.
-**Save** declares `[RunicFailure(typeof(SaveFailure))]` on `SaveCommand`, and
+**Save** declares `[RaxFailure(typeof(SaveFailure))]` on `SaveCommand`, and
 **Save and close** declares it on `SaveAndCloseCommand`: a missing or overlong
 title is a `SaveFailure` that every frontend shows with `matchCase`
 ([save-failure.ts](Frontend/src/save-failure.ts)) instead of a rejected call.
@@ -73,8 +73,8 @@ variants, all using the same generated modules and the shared
 `useView` and `injectView()`.
 
 ```csharp
-[RunicViewContract("compact")]
-public sealed partial class CompactEditorView : ReactiveRunicView<EditorViewModel>;
+[RaxViewContract("compact")]
+public sealed partial class CompactEditorView : ReactiveRaxView<EditorViewModel>;
 ```
 
 This example uses a fixed map of View types known at generation time. It covers
@@ -90,29 +90,29 @@ Nix):
 ```sh
 dotnet build examples/notes-reactive-views/NotesReactiveViews.csproj -c Release
 node examples/notes-reactive-views/browser-smoke.mjs
-RUNIC_VERIFY_PENDING_MOUNT=1 node examples/notes-reactive-views/browser-smoke.mjs
-RUNIC_VERIFY_CLIENT_DISCONNECT=1 node examples/notes-reactive-views/browser-smoke.mjs
+RAX_VERIFY_PENDING_MOUNT=1 node examples/notes-reactive-views/browser-smoke.mjs
+RAX_VERIFY_CLIENT_DISCONNECT=1 node examples/notes-reactive-views/browser-smoke.mjs
 ```
 
 The default check also reads 300 large (over ~2 KB) Bridge replies and requires
-each one to parse exactly. `RUNIC_VERIFY_CALL_BURST=1` also sends 2,000
+each one to parse exactly. `RAX_VERIFY_CALL_BURST=1` also sends 2,000
 concurrent Bridge calls and requires every reply. It takes about 80 seconds.
 
-Build `Svelte` or `Angular` in this folder and set `RUNIC_WEB_ROOT` to the
+Build `Svelte` or `Angular` in this folder and set `RAX_WEB_ROOT` to the
 resulting output directory to run the same browser check. Development server
-HMR can be checked with `RUNIC_HMR_FRONTEND=svelte` or `angular` and
-[hmr-smoke.mjs](hmr-smoke.mjs). `RUNIC_HMR_VIA_RUNIC_DEV=1` runs that check
-through `runic-dev.mjs`, the SDK's internal runner for these multi-frontend
-examples; applications use `dotnet runic dev` instead. The
+HMR can be checked with `RAX_HMR_FRONTEND=svelte` or `angular` and
+[hmr-smoke.mjs](hmr-smoke.mjs). `RAX_HMR_VIA_RAX_DEV=1` runs that check
+through `rax-dev.mjs`, the SDK's internal runner for these multi-frontend
+examples; applications use `dotnet rax dev` instead. The
 [IDE host check](ide-host-smoke.mjs) covers development host startup and
 shutdown. [dotnet-hot-reload-smoke.mjs](dotnet-hot-reload-smoke.mjs) runs the
 host under `dotnet watch` and edits `ViewModels.cs`: Save's message by default,
-or the Home greeting with `RUNIC_HOT_RELOAD_SCENARIO=getter`. The edit must apply
+or the Home greeting with `RAX_HOT_RELOAD_SCENARIO=getter`. The edit must apply
 without restarting the View's activation. The check fails before it starts when
 the line it edits is missing. The dev server proxies `/webui.js` from the native host.
 
 This example builds the Runic packages from source. To copy it out, replace the
 `ProjectReference` and `Import` lines in `NotesReactiveViews.csproj` with
-`Runic.Application.Views.CsWebUi`, `Runic.Application.Views.ReactiveUI` and
-`Runic.Navigation.ReactiveUI` package references, as described in the
+`RunicArtifex.Application.Views.CsWebUi`, `RunicArtifex.Application.Views.ReactiveUI` and
+`RunicArtifex.Navigation.ReactiveUI` package references, as described in the
 [First Window README](../first-window/README.md#copy-it-into-your-own-project).

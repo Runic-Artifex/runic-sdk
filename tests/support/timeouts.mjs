@@ -1,9 +1,9 @@
-// Condition-wait timeouts for the Bun and Node tests and smokes, scaled by RUNIC_TEST_TIMEOUT_SCALE (a positive
+// Condition-wait timeouts for the Bun and Node tests and smokes, scaled by RAX_TEST_TIMEOUT_SCALE (a positive
 // number, default 1). The .NET tests use tests/support/TestTimeouts.cs; the rules are in eng/ci/README.md,
 // "Test timeouts". Scale only waits for a condition, never product timing or performance budgets. No dependencies.
 import { fileURLToPath } from "node:url";
 
-export const variable = "RUNIC_TEST_TIMEOUT_SCALE";
+export const variable = "RAX_TEST_TIMEOUT_SCALE";
 
 /** Reads a scale; an empty value is 1, anything but a positive number throws. */
 export function readScale(value) {

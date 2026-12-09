@@ -1,7 +1,7 @@
 /// <reference lib="esnext.disposable" preserve="true" />
 // The in-page menu bar (Runic Desktop's DesktopMenuBarPresentation.Page): the declared menu bar as headless state for
 // the application's own menubar component, and `invoke` through the native bar's command path. The wire is menu bar
-// page protocol 2 (specs/desktop/menu-bar-page.md): requests to the reserved route `runic.menu-bar` on the Views
+// page protocol 2 (specs/desktop/menu-bar-page.md): requests to the reserved route `rax.menu-bar` on the Views
 // channel and targeted `menu-bar` pushes. A host without it leaves the controller `unavailable`.
 import { delay } from "./clock.js";
 import { BridgeError } from "./errors.js";
@@ -20,12 +20,12 @@ const formerDefaultShortcuts = "runic";  // rax-rename: keep
 export interface MenuBarControllerOptions {
   /**
    * Who matches the items' shortcuts. This set is closed.
-   * - `"runic"`, the default: the host matches them on its own key path, or this controller in the page where the
+   * - `"rax"`, the default: the host matches them on its own key path, or this controller in the page where the
    *   host has none, after the page saw the key and did not call `preventDefault()`.
    * - `"app"`: the page matches them itself, for example with {@link MenuBarController.handleKeyDown}. While the bar
    *   is in the page (`placement` `"page"`), the host stops matching them for this page until the controller is disposed.
    */
-  readonly shortcuts?: "runic" | "app";
+  readonly shortcuts?: "rax" | "app";
   /**
    * Emits `focus` and `open` requests for Alt, F10 and Alt plus a menu's access key on Windows and Linux while the bar
    * is in the page, and sets `accessKeyHints`. Defaults to `true`.
@@ -162,7 +162,7 @@ export function splitAccessKey(entry: MenuBarMenu | MenuBarItem): readonly [befo
   return [label.slice(0, index), label.slice(index, end), label.slice(end)];
 }
 
-const menuBarRoute = "runic.menu-bar";
+const menuBarRoute = "rax.menu-bar";
 const placements: readonly string[] = ["page", "window", "global", "none"];
 const owners: readonly string[] = ["host", "page", "app"];
 const roles: readonly string[] = ["none", "application", "file", "help"];
@@ -309,7 +309,7 @@ export function createMenuBarController(options: MenuBarControllerOptions = {}):
           if (watched.error?.reason === "invalid-request")
             stop("failed", new BridgeError("failed", "The host rejected the menu bar request.", { route: menuBarRoute }));
           else stop("unavailable", unavailable(watched.error?.kind === "released" && runtime.connected
-            ? "This host serves no in-page menu bar, or the window of this menu bar was released: it needs Runic Desktop with Runic.Application.Views.Desktop 0.13 or later."
+            ? "This host serves no in-page menu bar, or the window of this menu bar was released: it needs Runic Desktop with RunicArtifex.Application.Views.Desktop 0.13 or later."
             : "The menu bar is not available."));
           return;
         }

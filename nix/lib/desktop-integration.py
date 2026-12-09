@@ -1,16 +1,16 @@
-"""The file types and URL schemes of a Runic application, as `dotnet runic package` installs them on Linux.
+"""The file types and URL schemes of a Runic application, as `dotnet rax package` installs them on Linux.
 
 usage: desktop-integration.py <properties.json> <project file> <prefix>
 
 <properties.json> is the output of `dotnet msbuild <project> -getProperty:ApplicationId,ApplicationTitle,AssemblyName,
-RunicApplicationFileTypes,RunicApplicationUrlSchemes`. With file types, writes their shared-mime-info definitions to
+RaxApplicationFileTypes,RaxApplicationUrlSchemes`. With file types, writes their shared-mime-info definitions to
 <prefix>/share/mime/packages/<ApplicationId>.xml, unless the package already installs that file (in postInstall): a
-definition of the application's own, with magic or sub-class-of, stays as it is, and a type of RunicApplicationFileTypes
+definition of the application's own, with magic or sub-class-of, stays as it is, and a type of RaxApplicationFileTypes
 that it does not define is reported. With file types or URL schemes, adds their MIME types to MimeType=
 of the desktop entry <prefix>/share/applications/<ApplicationId>.desktop (or, without it, of every desktop entry
 there), and %U to its Exec= when it has no field code for files or URLs.
 
-The parsing and the output follow tools/dotnet-runic/Packaging (PackageIdentity.ParseFileTypes, ParseUrlSchemes,
+The parsing and the output follow tools/RunicArtifex.Tool/Packaging (PackageIdentity.ParseFileTypes, ParseUrlSchemes,
 LinuxMimeType and PackageManifests.MimeInfo and AddLinuxFields), so a Nix package and the deb, rpm, AppImage and
 Flatpak of the same project agree. Keep the two in step.
 """
@@ -32,7 +32,7 @@ FIELD_CODE = re.compile(r"%[fFuU]")
 
 
 def fail(message):
-    print(f"error: buildRunicApplication: {message}", file=sys.stderr)
+    print(f"error: buildRunicArtifexApplication: {message}", file=sys.stderr)
     sys.exit(1)
 
 
@@ -44,7 +44,7 @@ def url_schemes(value):
     schemes = [scheme.lower() for scheme in split(value)]
     for scheme in schemes:
         if not URL_SCHEME.match(scheme) or scheme in ("http", "https", "file"):
-            fail(f"RunicApplicationUrlSchemes has '{scheme}', which is not a URL scheme an application can register.")
+            fail(f"RaxApplicationUrlSchemes has '{scheme}', which is not a URL scheme an application can register.")
     return schemes
 
 
@@ -54,13 +54,13 @@ def file_types(value):
         parts = entry.split("=")
         extension = parts[0].lower()
         if len(parts) > 2 or len(extension) > 64 or not EXTENSION.match(extension):
-            fail(f"RunicApplicationFileTypes has '{entry}', which is not an extension with its dot, such as .notes or "
+            fail(f"RaxApplicationFileTypes has '{entry}', which is not an extension with its dot, such as .notes or "
                  ".notes=application/x-example-notes.")
         mime_type = parts[1] if len(parts) == 2 else None
         if mime_type is not None and not MIME_TYPE.match(mime_type):
-            fail(f"RunicApplicationFileTypes has '{entry}', whose MIME type is not type/subtype.")
+            fail(f"RaxApplicationFileTypes has '{entry}', whose MIME type is not type/subtype.")
         if any(existing == extension for existing, _ in types):
-            fail(f"RunicApplicationFileTypes has {extension} twice.")
+            fail(f"RaxApplicationFileTypes has {extension} twice.")
         types.append((extension, mime_type.lower() if mime_type is not None else None))
     return types
 
@@ -152,8 +152,8 @@ def main(arguments):
     def get(name):
         return (properties.get(name) or "").strip()
 
-    schemes = url_schemes(get("RunicApplicationUrlSchemes"))
-    types = file_types(get("RunicApplicationFileTypes"))
+    schemes = url_schemes(get("RaxApplicationUrlSchemes"))
+    types = file_types(get("RaxApplicationFileTypes"))
     if not schemes and not types:
         return
     application_id = get("ApplicationId")
@@ -174,7 +174,7 @@ def main(arguments):
             missing = [linux_mime_type(application_id, extension, mime_type) for extension, mime_type in types
                        if linux_mime_type(application_id, extension, mime_type) not in defined]
             if missing:
-                fail(f"{path} does not define {', '.join(missing)}, which RunicApplicationFileTypes of {project} "
+                fail(f"{path} does not define {', '.join(missing)}, which RaxApplicationFileTypes of {project} "
                      "declares. Define each in it, with <mime-type type=\"...\">, or remove the file to have the build "
                      "write it.")
             print(f"Kept the file types that the package installs in {path}")

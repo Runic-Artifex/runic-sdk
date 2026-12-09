@@ -1,9 +1,9 @@
 using DynamicDataExample;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Desktop;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Desktop;
 
 if (args.Contains("--benchmark", StringComparer.Ordinal))
 {
@@ -12,10 +12,10 @@ if (args.Contains("--benchmark", StringComparer.Ordinal))
 }
 
 var services = new ServiceCollection();
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 services.AddSingleton<RowStore>();
 services.AddScoped<RowsViewModel>();
-services.AddRunicBridges();
+services.AddRaxBridges();
 await using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
 var serveOnly = args.Contains("--serve-only", StringComparer.Ordinal);
 var hostOptions = new DesktopHostOptions
@@ -37,9 +37,9 @@ if (serveOnly)
     await Console.In.ReadLineAsync();
     return 0;
 }
-return RunicDesktopHost.Run(provider, hostOptions, async host =>
+return RaxDesktopHost.Run(provider, hostOptions, async host =>
 {
-    await using var window = await host.OpenWindowAsync<RowsWindow>(new RunicWindowOptions { Width = 900, Height = 760 });
+    await using var window = await host.OpenWindowAsync<RowsWindow>(new RaxWindowOptions { Width = 900, Height = 760 });
     await window.WaitForCloseAsync();
     return 0;
 });

@@ -3,9 +3,9 @@ using System.Collections;
 using System.ComponentModel;
 using System.Text.Json;
 using ReactiveUI;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
 
 namespace ReactiveUi25AotProof;
 
@@ -16,17 +16,17 @@ public sealed record AotStateItem(string? Label, long ExactId, DateOnly Day, Tim
 public sealed class AotValidationItem : INotifyDataErrorInfo
 {
     public string Text { get; set; } = string.Empty;
-    [RunicIgnore]
+    [RaxIgnore]
     public bool HasErrors => true;
     public event EventHandler<DataErrorsChangedEventArgs>? ErrorsChanged { add { } remove { } }
     public IEnumerable GetErrors(string? propertyName) => propertyName == nameof(Text)
-        ? new[] { new RunicValidationMessage("Required", "required", "error", [nameof(Text)]) }
-        : Array.Empty<RunicValidationMessage>();
+        ? new[] { new RaxValidationMessage("Required", "required", "error", [nameof(Text)]) }
+        : Array.Empty<RaxValidationMessage>();
 }
 
 public sealed class AotProofViewModel : ReactiveObject
 {
-    public AotProofViewModel(IRunicModelContext context)
+    public AotProofViewModel(IRaxModelContext context)
     {
         SaveCommand = ReactiveCommand.CreateFromTask<AotSaveRequest, AotSaveResult>(request => Task.FromResult(
             new AotSaveResult(request.DocumentId, request.ExpectedVersion + 1, request.Amount, request.When)),
@@ -42,7 +42,7 @@ public sealed class AotProofViewModel : ReactiveObject
     public IReactiveCommand<AotSaveRequest, AotSaveResult> SaveCommand { get; }
 }
 
-public sealed partial class AotProofWindow : RunicWindow<AotProofViewModel>;
+public sealed partial class AotProofWindow : RaxWindow<AotProofViewModel>;
 
 // The window's transport without a page: the proof sends Views protocol 4 requests to the window's request handler
 // on one connection, as a page does.

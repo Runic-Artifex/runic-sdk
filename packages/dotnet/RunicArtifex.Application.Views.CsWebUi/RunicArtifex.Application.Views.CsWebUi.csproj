@@ -1,0 +1,55 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Application.Views.CsWebUi</PackageId>
+    <!-- The preview package's own version (eng/Versions.props). -->
+    <PackageVersion>$(RaxCsWebUiPackageVersion)</PackageVersion>
+    <!-- Validated against its own last release, not the train's (eng/build/public-api.targets). -->
+    <PackageValidationBaselineVersion>$(RaxCsWebUiPackageValidationBaselineVersion)</PackageValidationBaselineVersion>
+    <Description>CS-WebUI host adapter for Runic Window and View applications.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The macOS main run loop's wake source (CsWebUiMacMainQueue): a CoreFoundation callback and source context. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The CS-WebUI probes check CsWebUiWindowPresentation through its seams, without a browser window. -->
+    <InternalsVisibleTo Include="CsWebUiWindowProbes" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="CsWebUi" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <ProjectReference Include="../RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <ProjectReference Include="../RunicArtifex.Platform/RunicArtifex.Platform.csproj" />
+    <!-- Unowned file dialogs (IPickerBackend) for the window services; PresentationFiles through InternalsVisibleTo, which
+         packing pins to the exact version (eng/build/README.md). -->
+    <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+    <!-- RaxCsWebUiHostOptions.Assets, and the build's embedded frontend (RaxApplicationFrontendDelivery=Embedded),
+         which RunicArtifex.Assets' build targets pack. -->
+    <ProjectReference Include="../RunicArtifex.Assets/RunicArtifex.Assets.csproj" />
+    <!-- The in-page menu bar (D036.14) shares Runic Desktop's routes, command binding, planner and shortcut modifier names
+         as source, without a reference to RunicArtifex.Desktop; the menu rules and shortcut keys are RunicArtifex.Platform.Runtime's
+         (InternalsVisibleTo). -->
+    <Compile Include="../RunicArtifex.Application.Views.Desktop/MenuBarPageRoutes.cs" Link="Shared/MenuBarPageRoutes.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.Desktop/MenuCommandBinding.cs" Link="Shared/MenuCommandBinding.cs" />
+    <Compile Include="../RunicArtifex.Desktop/Internal/DesktopMenuPlanner.cs" Link="Shared/DesktopMenuPlanner.cs" />
+    <Compile Include="../RunicArtifex.Desktop/Internal/ShortcutModifierNames.cs" Link="Shared/ShortcutModifierNames.cs" />
+    <!-- sdk#1221: a browser window's Development DevTools Protocol endpoint, by Runic Desktop's rules and checks
+         (CsWebUiRemoteDebugging; WebContentRules.IsDevelopment is CsWebUiDevelopment.cs's). -->
+    <Compile Include="../RunicArtifex.Desktop/Internal/WebUiRemoteDebugging.cs" Link="Shared/WebUiRemoteDebugging.cs" />
+    <!-- sdk#1490: the owner file a run holds in its per-run profile (CsWebUiRemoteDebugging.Session). -->
+    <Compile Include="../RunicArtifex.Desktop/Internal/HeldFiles.cs" Link="Shared/HeldFiles.cs" />
+    <Compile Include="../RunicArtifex.Desktop/Internal/LoopbackPeerOwner.cs" Link="Shared/LoopbackPeerOwner.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.Desktop/FrontendArchive.Build.cs" Link="Shared/FrontendArchive.Build.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.Desktop/DevelopmentServerForwarding.cs" Link="Shared/DevelopmentServerForwarding.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="build/RunicArtifex.Application.Views.CsWebUi.targets" Pack="true" PackagePath="buildTransitive/RunicArtifex.Application.Views.CsWebUi.targets" />
+    <None Include="build/RunicArtifex.Application.Views.CsWebUi.props" Pack="true" PackagePath="buildTransitive/RunicArtifex.Application.Views.CsWebUi.props" />
+    <None Include="www/rax-cswebui.js" Pack="true" PackagePath="www/rax-cswebui.js" />
+    <!-- The in-page menu bar's identity checks (MenuBarPageIdentityChecks) build a CS-WebUI window's menu routes. -->
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Desktop.Tests" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

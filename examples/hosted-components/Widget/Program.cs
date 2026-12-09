@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Desktop;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Desktop;
 using WidgetTool;
 
 // `WidgetTool [name]` runs on its own; `WidgetTool hosted <name>` waits for a Runic host (examples/hosted-windows explains
@@ -11,21 +11,21 @@ var hosted = args is ["hosted", ..];
 var name = (hosted ? args.Skip(1) : args).FirstOrDefault() ?? "Service";
 
 var services = new ServiceCollection();
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 services.AddSingleton(TimeProvider.System);
 services.AddSingleton(new WidgetOptions(name));
 services.AddScoped<WidgetViewModel>();
-services.AddRunicViews();
+services.AddRaxViews();
 await using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
 
 if (hosted)
 {
     try
     {
-        return RunicDesktopHost.Run(provider, new DesktopHostOptions(),
-            new RunicDesktopHostOptions
+        return RaxDesktopHost.Run(provider, new DesktopHostOptions(),
+            new RaxDesktopHostOptions
             {
-                Guest = RunicGuestOptions.FromStandardInput() with
+                Guest = RaxGuestOptions.FromStandardInput() with
                 {
                     ApplicationName = $"{name} widget",
                     // Trusted component mode: the widget's code runs in the dashboard's page, and the dashboard's page holds
@@ -38,18 +38,18 @@ if (hosted)
             },
             RunWindowAsync);
     }
-    catch (RunicHostedApplicationException error)
+    catch (RaxHostedApplicationException error)
     {
         Console.Error.WriteLine($"The widget runs hosted only when a Runic application starts it ({error.Code}): {error.Message}");
         return 1;
     }
 }
 
-return RunicDesktopHost.Run(provider, RunWindowAsync);
+return RaxDesktopHost.Run(provider, RunWindowAsync);
 
-static async Task<int> RunWindowAsync(RunicDesktopHost host)
+static async Task<int> RunWindowAsync(RaxDesktopHost host)
 {
-    await using var window = await host.OpenWindowAsync<WidgetWindow>(new RunicWindowOptions { Width = 320, Height = 200 });
+    await using var window = await host.OpenWindowAsync<WidgetWindow>(new RaxWindowOptions { Width = 320, Height = 200 });
     await window.WaitForCloseAsync();
     return 0;
 }

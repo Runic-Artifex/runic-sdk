@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "interactions.a-request-times-out.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "interactions",
   "roles": ["producer"],
   "description": "When an interaction's lifetime (two minutes for confirm) passes, the producer pushes interaction-cancelled and the waiting interaction fails with a timeout; a late reply is stale.",

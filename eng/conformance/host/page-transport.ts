@@ -30,7 +30,7 @@ function tokenCheck(token: number): Uint8Array {
   return packet;
 }
 
-// webui-compat/52f9e75, Runic.Desktop's private profile (specs/desktop/wire-profile.md).
+// webui-compat/52f9e75, RunicArtifex.Desktop's private profile (specs/desktop/wire-profile.md).
 const webuiCompat: PageTransport = {
   bootstrap: "webui.js",
   carriesCredential: (text) => text.includes('const SESSION_CREDENTIAL="'),

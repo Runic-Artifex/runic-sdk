@@ -26,7 +26,7 @@ WPF runs on Windows. The projects also compile on Linux and macOS, because
 [Directory.Build.props](Directory.Build.props) sets `EnableWindowsTargeting`
 there; without it the restore stops with `NETSDK1100`. Copy that line into your
 own application's `Directory.Build.props`: it must be set before the restore,
-so no package can set it for you. `dotnet runic doctor` reports a missing one as
+so no package can set it for you. `dotnet rax doctor` reports a missing one as
 its `windows-targeting` check. See
 [Building a Windows application on Linux or macOS](../../docs/packaging.md#building-a-windows-application-on-linux-or-macos).
 
@@ -36,7 +36,7 @@ Keep application behavior in your existing Toolkit model. In
 [EditorViewModel.cs](Model/EditorViewModel.cs), both native bindings and generated
 web clients use `Title`, `Body`, `SaveCommand` and the save cancellation command.
 The model owns title validation, error messages and storage. A
-`RunicEditSession` (from `Runic.Navigation`) keeps the saved baseline and the
+`RaxEditSession` (from `RunicArtifex.Navigation`) keeps the saved baseline and the
 dirty comparison: `IsDirty` follows the edited values, a save `Accept`s what it
 wrote, and the leave confirmation's discard `Revert`s. A save captures a draft before awaiting storage; changes
 made during that wait remain dirty. Cancelled or failed saves keep the draft.
@@ -45,20 +45,20 @@ Both presentations receive the same status and error properties.
 Declare a logical View for the model:
 
 ```csharp
-public sealed partial class EditorWebView : RunicView<EditorViewModel>;
+public sealed partial class EditorWebView : RaxView<EditorViewModel>;
 ```
 
 This is enough to generate the client and bridge registrations. The application
 keeps its WPF `Window`; it does not need a Runic `Window`. Register the generated
-`AddRunicViews()` with your application services and build the frontend with the
+`AddRaxViews()` with your application services and build the frontend with the
 Views targets, as [HybridNotes.Model.csproj](Model/HybridNotes.Model.csproj) does.
-The WPF application sets `RunicApplicationFrontendGenerationEnabled` to `false` and needs no copy
+The WPF application sets `RaxApplicationFrontendGenerationEnabled` to `false` and needs no copy
 target of its own: the Views targets copy the model project's built frontend to
 its `www/` folder.
 The logical View describes the web presentation contract; WPF's
 `MapView<EditorViewModel, EditorView>()` independently selects its native page.
 
-[EditorView.xaml.cs](App/EditorView.xaml.cs) places a `RunicViewHost` in the
+[EditorView.xaml.cs](App/EditorView.xaml.cs) places a `RaxViewHost` in the
 existing WPF page when the web editor is selected. It binds the host's `Model`
 to the page's `DataContext` and passes the application services and the
 dispatcher model context. The host opens the embedded presentation once it is
@@ -117,7 +117,7 @@ tracker for the browser.
 ## Verify it
 
 [EditorTests.cs](Tests/EditorTests.cs) drives the real generated bridge with
-`RunicWindowTestHost` and the real navigator. It checks native/web field parity,
+`RaxWindowTestHost` and the real navigator. It checks native/web field parity,
 validation, saving, edits during save, cancellation, retry after a storage error,
 session recreation, and accepted, rejected and cancelled departures.
 
@@ -129,7 +129,7 @@ dotnet run --project examples/wpf-hybrid-editor/WindowsSmoke/HybridNotes.Windows
 
 On Linux with Nix, prefix these commands with `direnv exec .`. The first check
 runs without WPF or a browser. Embedded HWND/WebView2 behavior runs in the
-[WPF host tests](../../tests/dotnet/Runic.Application.Views.Wpf.Windows.Tests/NativeChecks.cs) on
+[WPF host tests](../../tests/dotnet/RunicArtifex.Application.Views.Wpf.Windows.Tests/NativeChecks.cs) on
 Windows. On a Windows desktop, open a note, switch both ways with unsaved text,
 reload the web editor, cancel a pending save, and answer **Keep editing** then
 **Discard** to exercise the visible migration flow.

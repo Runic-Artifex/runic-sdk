@@ -1,0 +1,60 @@
+<Project>
+  <!-- CS-WebUI serves a page that loads webui.js and its Views client. The
+       client is copied as rax-views.js, the host-neutral name a page loads on
+       every host, when RaxApplicationHost is cswebui. RaxViewsResolveHost in
+       RunicArtifex.Application.Views sets RaxApplicationHost to the only host
+       referenced before the build. The package keeps the source as
+       www/rax-cswebui.js; 0.23 no longer copies it under that name (D072.11). -->
+  <PropertyGroup>
+    <_RaxApplicationHostNames>$(_RaxApplicationHostNames);cswebui</_RaxApplicationHostNames>
+    <!-- The Views www/ mirror runs these first and records rax-views.js, so
+         it deletes a copy that no host makes any more. -->
+    <_RaxApplicationHostCopyTargets>$(_RaxApplicationHostCopyTargets);RaxViewsCopyCsWebUiClient</_RaxApplicationHostCopyTargets>
+    <_RaxApplicationHostPublishCopyTargets>$(_RaxApplicationHostPublishCopyTargets);RaxViewsCopyCsWebUiClientForPublish</_RaxApplicationHostPublishCopyTargets>
+    <!-- RaxApplicationFrontendDelivery=Embedded stages the client with the frontend instead of copying it. -->
+    <_RaxApplicationHostStageTargets>$(_RaxApplicationHostStageTargets);RaxViewsStageCsWebUiClient</_RaxApplicationHostStageTargets>
+  </PropertyGroup>
+  <!-- sdk#1221: a browser window's Development DevTools Protocol endpoint (CsWebUiRemoteDebugging, D070.7) is for untrimmed
+       development builds such as dotnet rax dev's, as in RunicArtifex.Desktop.targets: a trimmed or NativeAOT publish turns it
+       off, so the trimmer removes it and its HTTP client. Only the publish, before PrepareForILLink or
+       _PrepareTrimConfiguration (ILLink and ILC 11, #1456), and once when both hosts add the switch. -->
+  <Target Name="_RaxCsWebUiPublishFeatureSwitches" BeforeTargets="PrepareForILLink;_PrepareTrimConfiguration">
+    <ItemGroup Condition="'@(RuntimeHostConfigurationOption->WithMetadataValue('Identity', 'RunicArtifex.Desktop.WebUiRemoteDebugging'))' == ''">
+      <RuntimeHostConfigurationOption Include="RunicArtifex.Desktop.WebUiRemoteDebugging" Value="false" Trim="true" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RaxViewsStageCsWebUiClient" Condition="'$(RaxApplicationFrontendBootstrap)' != 'true'">
+    <ItemGroup>
+      <_RaxViewsEmbeddedHostFile Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../www/rax-cswebui.js'))" RaxFrontendPath="rax-views.js"
+          Condition="'$(RaxApplicationHost)' == 'cswebui'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RaxViewsCopyCsWebUiClient" AfterTargets="Build"
+          Condition="'$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxApplicationFrontendEmbedded)' != 'true'">
+    <!-- The web root of RunicArtifex.Application.Views (RaxApplicationFrontendWebRoot, normalized), final when the target runs. -->
+    <PropertyGroup>
+      <_RaxViewsHostWebRoot>$([MSBuild]::ValueOrDefault('$(_RaxApplicationFrontendWebRoot)', 'www'))</_RaxViewsHostWebRoot>
+    </PropertyGroup>
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)../www/rax-cswebui.js"
+          DestinationFiles="$(TargetDir)$(_RaxViewsHostWebRoot)/rax-views.js"
+          SkipUnchangedFiles="true"
+          Condition="'$(RaxApplicationHost)' == 'cswebui'" />
+    <ItemGroup Condition="'$(RaxApplicationHost)' == 'cswebui'">
+      <_RaxBridgeWwwFile Include="$(TargetDir)$(_RaxViewsHostWebRoot)/rax-views.js" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RaxViewsCopyCsWebUiClientForPublish" AfterTargets="Publish"
+          Condition="'$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxApplicationFrontendEmbedded)' != 'true'">
+    <!-- The web root of RunicArtifex.Application.Views (RaxApplicationFrontendWebRoot, normalized), final when the target runs. -->
+    <PropertyGroup>
+      <_RaxViewsHostWebRoot>$([MSBuild]::ValueOrDefault('$(_RaxApplicationFrontendWebRoot)', 'www'))</_RaxViewsHostWebRoot>
+    </PropertyGroup>
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)../www/rax-cswebui.js"
+          DestinationFiles="$(PublishDir)$(_RaxViewsHostWebRoot)/rax-views.js"
+          SkipUnchangedFiles="true"
+          Condition="'$(RaxApplicationHost)' == 'cswebui'" />
+    <ItemGroup Condition="'$(RaxApplicationHost)' == 'cswebui'">
+      <_RaxBridgePublishedWwwFile Include="$(PublishDir)$(_RaxViewsHostWebRoot)/rax-views.js" />
+    </ItemGroup>
+  </Target>
+</Project>

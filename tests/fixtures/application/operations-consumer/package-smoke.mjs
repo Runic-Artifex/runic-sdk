@@ -19,19 +19,19 @@ const dependencyInjection = (await readFile(join(sdk, "Directory.Packages.props"
   .match(/<PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="([^"]+)"/)?.[1];
 assert.ok(dependencyInjection, "Dependency injection version was not found.");
 const archives = ["views", "svelte"].map(name => join(npmFeed, `runic-artifex-${name}-${version}.tgz`));
-for (const file of [join(nugetFeed, `Runic.Application.Views.Desktop.${version}.nupkg`),
-  join(nugetFeed, `Runic.Application.Views.ReactiveUI.${version}.nupkg`), ...archives])
+for (const file of [join(nugetFeed, `RunicArtifex.Application.Views.Desktop.${version}.nupkg`),
+  join(nugetFeed, `RunicArtifex.Application.Views.ReactiveUI.${version}.nupkg`), ...archives])
   await readFile(file); // There is deliberately no workspace-package fallback.
 
-const directory = await mkdtemp(join(tmpdir(), "runic-operations-consumer-"));
+const directory = await mkdtemp(join(tmpdir(), "rax-operations-consumer-"));
 // Reuse third-party caches across retries, but refresh task-owned Runic entries:
 // a local candidate can have the same version as a previous packed build.
-const cache = resolve(process.env.RUNIC_OPERATIONS_CONSUMER_CACHE ?? join(homedir(), ".cache/runic-package-consumers/operations"));
+const cache = resolve(process.env.RAX_OPERATIONS_CONSUMER_CACHE ?? join(homedir(), ".cache/rax-package-consumers/operations"));
 assert.ok(!isInside(sdk, cache) && !isInside(sdk, directory), "Consumer sources and cache must be outside the SDK.");
 const env = { ...process.env, NUGET_PACKAGES: join(cache, "nuget"), DOTNET_CLI_HOME: join(cache, "dotnet") };
 const candidateEntries = (await readdir(nugetFeed)).filter(name => name.endsWith(`.${version}.nupkg`))
   .map(name => join(env.NUGET_PACKAGES, name.slice(0, -(`.${version}.nupkg`.length)).toLowerCase(), version.toLowerCase()));
-const properties = [`-p:RunicPackageVersion=${version}`, `-p:DependencyInjectionVersion=${dependencyInjection}`];
+const properties = [`-p:RaxPackageVersion=${version}`, `-p:DependencyInjectionVersion=${dependencyInjection}`];
 let host, browser, stdout = "", stderr = "";
 
 function run(command, commandArgs, cwd = directory, allowFailure = false) {
@@ -60,7 +60,7 @@ try {
   await cp(join(sdk, "global.json"), join(directory, "global.json"));
   await writeFile(join(directory, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
 <configuration><packageSources><clear/><add key="candidate" value="${xml(nugetFeed)}"/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources>
-<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="Runic.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
+<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="RunicArtifex.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
 </configuration>`);
   const frontend = join(directory, "Frontend");
   const manifest = JSON.parse(await readFile(join(frontend, "package.json"), "utf8"));
@@ -69,14 +69,14 @@ try {
 
   await run("dotnet", ["build", "SharedContracts/SharedContracts.csproj", "-c", "Release", "-o", "contracts"]);
   const contractsAssets = JSON.parse(await readFile(join(directory, "SharedContracts/obj/project.assets.json"), "utf8"));
-  assert.equal(Object.keys(contractsAssets.libraries).some(name => name.startsWith("Runic.")), false,
+  assert.equal(Object.keys(contractsAssets.libraries).some(name => name.startsWith("RunicArtifex.")), false,
     "The shared DTO library acquired a Runic dependency.");
-  // [assembly: RunicIncludeJsonIgnored] keeps [JsonIgnore] properties in the
+  // [assembly: RaxIncludeJsonIgnored] keeps [JsonIgnore] properties in the
   // contract, so the computed DTO property the page sends is rejected again.
   const baseline = await run("dotnet", ["build", "OperationsConsumer.csproj", "-c", "Release", ...properties,
-    "-p:EnableJsonIgnoreOptOut=true", "-p:RunicApplicationFrontendBuildEnabled=false"], directory, true);
+    "-p:EnableJsonIgnoreOptOut=true", "-p:RaxApplicationFrontendBuildEnabled=false"], directory, true);
   assert.notEqual(baseline.code, 0, "Generation unexpectedly accepted the computed DTO under the opt-out.");
-  assert.match(baseline.output, /RUNICBRIDGE003/);
+  assert.match(baseline.output, /RAXBRIDGE003/);
   await run("npm", ["install", "--ignore-scripts", "--no-audit", "--no-fund", "--package-lock=false", ...npmReleaseAgeArguments()],
     frontend);
   for (const name of ["views", "svelte"]) {
@@ -88,8 +88,8 @@ try {
     assert.ok(!Object.values(packed.dependencies ?? {}).some(value => String(value).startsWith("workspace:")));
   }
   // The npm install above owns node_modules (from the packed archives, without a lock file), so the build does not
-  // install again (RUNICBRIDGE026 would refuse an unlocked install).
-  await run("dotnet", ["build", "OperationsConsumer.csproj", "-c", "Release", ...properties, "-p:RunicApplicationFrontendInstallEnabled=false"]);
+  // install again (RAXBRIDGE026 would refuse an unlocked install).
+  await run("dotnet", ["build", "OperationsConsumer.csproj", "-c", "Release", ...properties, "-p:RaxApplicationFrontendInstallEnabled=false"]);
   await run("bun", ["run", "--bun", "check"], frontend);
   // The client's types are in operations.contract.d.ts (#952), its code (the shared DTO's codec) in operations.ts.
   const contract = await readFile(join(frontend, "src/generated/operations.contract.d.ts"), "utf8");
@@ -126,7 +126,7 @@ try {
       console.log(`Open ${url}; await window.runJourneys(); then send close and release on stdin.`);
       await new Promise((done, reject) => host.once("close", code => code === 0 ? done() : reject(new Error(`Host exited ${code}: ${stderr}`))));
     } else {
-      browser = await launchChromium(url, { profilePrefix: "runic-operations-consumer-" });
+      browser = await launchChromium(url, { profilePrefix: "rax-operations-consumer-" });
       await wait(() => browser.evaluate("window.operationsReady === true"), "generated client connection");
       const journeys = await browser.evaluate("window.runJourneys()", { timeout: 120_000 });
       assert.equal(journeys.length, 9, "Not every browser journey completed.");

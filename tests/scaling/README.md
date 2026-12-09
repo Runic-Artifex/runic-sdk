@@ -1,11 +1,11 @@
 # Scaling suite
 
 The scaling suite finds per-event, per-member and per-item costs that grow with the data, such as
-[#887](https://github.com/Runic-Artifex/runic-sdk/issues/887), and fails CI when one gets worse. It gates on
+[#887](https://github.com/Runic-Artifex/sdk/issues/887), and fails CI when one gets worse. It gates on
 deterministic counts, not on time: getter calls, `Observe` accessor calls, members and bytes serialized, rows scanned for
 keys, row indexes rebuilt, pending changes visited, data graph walks, frame bytes and allocated bytes.
 
-- Cases: [`tests/dotnet/Runic.Application.Scaling.Tests`](../dotnet/Runic.Application.Scaling.Tests), a TUnit suite
+- Cases: [`tests/dotnet/RunicArtifex.Application.Scaling.Tests`](../dotnet/RunicArtifex.Application.Scaling.Tests), a TUnit suite
   over generated bridges and an `InMemoryBridgeTransport`.
 - Budgets: [`budgets.json`](budgets.json), one entry per metric.
 - Scripts: [`run.mjs`](run.mjs) (`bun run scaling`), [`report.mjs`](report.mjs) (the report and the job summary) and
@@ -69,7 +69,7 @@ improvements and every budget that differs from the base branch's `budgets.json`
 
 Each bridged ViewModel adds NativeAOT executable size. Until 0.19 the Bridge runtime was generic over the ViewModel, and
 each ViewModel brought its own copy of the runtime's type descriptors, about 118 KiB
-([#901](https://github.com/Runic-Artifex/runic-sdk/issues/901)). The runtime now holds the ViewModel as `object`, so a
+([#901](https://github.com/Runic-Artifex/sdk/issues/901)). The runtime now holds the ViewModel as `object`, so a
 ViewModel adds only its generated Bridge and codecs. The `aot/` budgets gate it on linux-x64 (D064.5, D064.24):
 
 ```sh
@@ -83,7 +83,7 @@ bun tests/scaling/aot-size/measure.mjs --keep     # also keep the executables, m
   kind of the Bridge's descriptor table (D072.15): six settable members (checked properties: a number, a text, a flag,
   a fraction, an enum and a record with field paths), a read-only number and text member, a keyed collection, an
   observed sub-object, a view request, a view question and three commands (synchronous, asynchronous, and asynchronous
-  with an input and a result). Since [#1458](https://github.com/Runic-Artifex/runic-sdk/issues/1458) each also has a content
+  with an input and a result). Since [#1458](https://github.com/Runic-Artifex/sdk/issues/1458) each also has a content
   slot typed by an interface that every fixture ViewModel implements, with a View contract that each one's page View
   has: K + 1 slots that each admit every other ViewModel, so a slot whose generated code grew with the ViewModels it
   admits would grow as K² and fail the O(n) entries. A shell of the same shape is the one window the application opens, so the Bridge runtime
@@ -102,14 +102,14 @@ bun tests/scaling/aot-size/measure.mjs --keep     # also keep the executables, m
   without margin, since method counts are exact: a generator change that adds methods per ViewModel must justify
   raising it.
 - `aot/bridge/generated-generic-types` (O(n)): #901's metric, the type records that instantiate a
-  `Runic.Application.Views.Generated` type over a fixture ViewModel, also inside another generic.
+  `RunicArtifex.Application.Views.Generated` type over a fixture ViewModel, also inside another generic.
 - `aot/executable-bytes` (class `total`, no growth check): the whole executable at the larger size, with a 2 % margin,
   so that a fixed-size regression is also caught.
 - `aot/framework/System.Net.Http` and `aot/framework/System.Net.Security` (`total`, limit 0): the mstat bytes those
   assemblies own. Neither may be in a CS-WebUI application on linux-x64 (D072.2): a failure means something reached
   the HTTP client or TLS stack again, as `HttpListener` did before 0.22.
-- `aot/assembly/<Runic assembly>` (`total`, 5 % margin) for Runic.Application.Views, Runic.Navigation,
-  Runic.Application.Views.CsWebUi and Runic.Assets: the mstat bytes each assembly owns, so a regression names its
+- `aot/assembly/<Runic assembly>` (`total`, 5 % margin) for RunicArtifex.Application.Views, RunicArtifex.Navigation,
+  RunicArtifex.Application.Views.CsWebUi and RunicArtifex.Assets: the mstat bytes each assembly owns, so a regression names its
   package. mstat bytes do not move with section alignment, so they need no noise.
 
 An assembly owns the methods, type nodes, frozen objects and RVA data that MstatReader attributes to it: the declaring
@@ -119,25 +119,25 @@ stack-trace data, hashtables) and string literals belong to no Runic assembly.
 
 Two more fixtures share the ViewModels, each published once with K = 0 (sizes `[0, 0]`):
 
-- [`aot-size/DesktopFixture`](aot-size/DesktopFixture): the same application on the Runic.Desktop host with
-  `RunicDesktopServer=None` and no server package, so the host is measured without a presentation server.
+- [`aot-size/DesktopFixture`](aot-size/DesktopFixture): the same application on the RunicArtifex.Desktop host with
+  `RaxDesktopServer=None` and no server package, so the host is measured without a presentation server.
   `aot/desktop/executable-bytes` (2 % margin), and `aot/desktop/framework/System.Net.Http` and
   `…/System.Net.Security` with limit 0.
-- [`aot-size/TranslationsFixture`](aot-size/TranslationsFixture): the CS-WebUI fixture with Runic.Translations.Hosting
-  and Runic.Application.Views.Translations registered. `aot/views-translations/executable-bytes` (2 % margin).
+- [`aot-size/TranslationsFixture`](aot-size/TranslationsFixture): the CS-WebUI fixture with RunicArtifex.Translations.Hosting
+  and RunicArtifex.Application.Views.Translations registered. `aot/views-translations/executable-bytes` (2 % margin).
 - [`aot-size/Net11Fixture`](aot-size/Net11Fixture): the Desktop fixture's application targeting `net11.0` (D088.1),
   published with ILC 11, on the `net11.0` builds of the libraries, which are compiled with runtime async (#1460).
   `aot/desktop-net11/executable-bytes` (2 % margin; 10,695,584 B on the `net10.0` builds, 10,262,320 B on the
-  `net11.0` ones) and `aot/desktop-net11/runic-async-state-machines`: the compiler-generated state machines of Runic
+  `net11.0` ones) and `aot/desktop-net11/rax-async-state-machines`: the compiler-generated state machines of Runic
   assemblies that an async method builder or state machine box is instantiated over, which runtime async leaves only
   to async iterators (282 on the `net10.0` builds, 4 on the `net11.0` ones), so a library whose `net11.0` build loses
   runtime async fails it.
 
 `measure.mjs` also checks two things a publish must do, and fails without changing a budget. ILC's response file
 (`obj/Release/<tfm>/<rid>/native/<assembly>.ilc.rsp`) of the Desktop fixture on `net10.0` (ILC 10) and on `net11.0`
-(ILC 11) must have a `--feature:` line for each of Runic's publish switches, `Runic.Application.Views.Blobs`,
-`…Desktop.DevelopmentAssets`, `Runic.Application.DevelopmentServerForwarding`, `Runic.Desktop.WebUiRemoteDebugging` and
-`Runic.Application.Views.DevelopmentOnlyViews`, all `false` (#1456). And the `net11.0` build must have generated its
+(ILC 11) must have a `--feature:` line for each of Runic's publish switches, `RunicArtifex.Application.Views.Blobs`,
+`…Desktop.DevelopmentAssets`, `RunicArtifex.Application.DevelopmentServerForwarding`, `RunicArtifex.Desktop.WebUiRemoteDebugging` and
+`RunicArtifex.Application.Views.DevelopmentOnlyViews`, all `false` (#1456). And the `net11.0` build must have generated its
 Shell Bridge with the .NET 10 runtime installed too, where the generator would otherwise run on .NET 10 and fail to load
 the application (#1457).
 
@@ -166,25 +166,25 @@ Desktop fixture's under `fdd/desktop/`:
 - `fdd/folder-bytes` and `fdd/desktop/folder-bytes` (`total`, 2 % margin): the bytes of every file in the folder.
   The fixtures reach Runic through project references, and a project-reference publish here holds what a package
   consumer's does (FD5): no `BridgeCodegen` apphost, `deps.json` or `runtimeconfig.json` (the codegen
-  `ProjectReference` in `Runic.Application.Views.targets` has `Private="false"`), and no referenced project's XML doc
+  `ProjectReference` in `RunicArtifex.Application.Views.targets` has `Private="false"`), and no referenced project's XML doc
   or PDB (`Directory.Build.props`). The fixture's own PDB is published, as a consumer application's is. `--update`
   also records the entry's `files`, the bytes of each file. A failure compares the current files with those and names
   the ones that grew or are new, largest growth first, so an XML doc or PDB that comes back is named.
 - `fdd/other-os-bytes` and `fdd/desktop/other-os-bytes` (`total`, limit 0): the bytes of files that belong to another
   operating system, as FD1 (D072.9) defines them for a RID-specific publish. On linux-x64 these are the Windows and
-  macOS `Runic.Platform` providers, files under `runtimes/<rid>/` of another runtime, Mach-O libraries and native PE
-  images. `Runic.Desktop.Gtk4` is not counted as Linux-only, since FD1 still copies it everywhere
-  ([#1150](https://github.com/Runic-Artifex/runic-sdk/issues/1150)). A failure names every such file.
+  macOS `RunicArtifex.Platform` providers, files under `runtimes/<rid>/` of another runtime, Mach-O libraries and native PE
+  images. `RunicArtifex.Desktop.Gtk4` is not counted as Linux-only, since FD1 still copies it everywhere
+  ([#1150](https://github.com/Runic-Artifex/sdk/issues/1150)). A failure names every such file.
 
 FD1 also leaves out the other operating systems' providers that a publish reaches through project references, as
-the fixtures do: `Runic.Platform.targets` matches them by assembly name
-([#1151](https://github.com/Runic-Artifex/runic-sdk/issues/1151)), and the repository's `Directory.Build.targets`
+the fixtures do: `RunicArtifex.Platform.targets` matches them by assembly name
+([#1151](https://github.com/Runic-Artifex/sdk/issues/1151)), and the repository's `Directory.Build.targets`
 imports it into every executable, as NuGet does for a package consumer. With `--keep`, the folders stay under `artifacts/scaling/aot-size/fdd-<fixture>/`, and
 `results.json` has every file under `frameworkDependent`.
 
 ## Counters in the product
 
 The Bridge counts its own work in an internal `BridgeCostCounters`
-(`packages/dotnet/Runic.Application.Views/Generated/BridgeCostCounters.cs`), one per Bridge, read through the internal
+(`packages/dotnet/RunicArtifex.Application.Views/Generated/BridgeCostCounters.cs`), one per Bridge, read through the internal
 `IBridgeCostSource`. Each count is a field add in code that holds the model gate already; nothing reads them outside
 tests. They are an instance member of the non-generic runtime, with each increment at the code it counts.

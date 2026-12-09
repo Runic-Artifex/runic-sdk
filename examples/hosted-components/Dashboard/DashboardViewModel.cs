@@ -1,9 +1,9 @@
 using System.Collections.Concurrent;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Navigation;
 
 namespace HostedDashboard;
 
@@ -11,16 +11,16 @@ namespace HostedDashboard;
 // shows its widget.
 public sealed class DashboardViewModel : ReactiveObject, IDisposable
 {
-    private readonly IRunicHostedApplications _applications;
-    private readonly IRunicModelContext _context;
+    private readonly IRaxHostedApplications _applications;
+    private readonly IRaxModelContext _context;
     private readonly DashboardOptions _options;
-    private readonly ConcurrentDictionary<string, RunicHostedRegion> _regions = new();
-    private readonly List<RunicHostedApplication> _widgets = [];
+    private readonly ConcurrentDictionary<string, RaxHostedRegion> _regions = new();
+    private readonly List<RaxHostedApplication> _widgets = [];
     private string _indexer = "stopped";
     private string _sync = "stopped";
     private string _scopedRegistries = "";
 
-    public DashboardViewModel(IRunicHostedApplications applications, IRunicModelContext context, DashboardOptions options)
+    public DashboardViewModel(IRaxHostedApplications applications, IRaxModelContext context, DashboardOptions options)
     {
         _applications = applications;
         _context = context;
@@ -41,9 +41,9 @@ public sealed class DashboardViewModel : ReactiveObject, IDisposable
 
     public ReactiveCommand<string, RxVoid> ReportEngineCommand { get; }
 
-    internal RunicHostedRegion? Region(string name) => _regions.GetValueOrDefault(name);
+    internal RaxHostedRegion? Region(string name) => _regions.GetValueOrDefault(name);
 
-    internal IReadOnlyList<RunicHostedApplication> Widgets => _widgets;
+    internal IReadOnlyList<RaxHostedApplication> Widgets => _widgets;
 
     // Starts both widgets; their windows then open in the page's regions (WidgetPolicy).
     internal async Task StartWidgetsAsync(CancellationToken cancellationToken = default)
@@ -54,17 +54,17 @@ public sealed class DashboardViewModel : ReactiveObject, IDisposable
             try
             {
                 _widgets.Add(await _applications.StartAsync(Guests.Widget(service, _options.Elevated),
-                    new RunicHostedApplicationOptions { HostName = "Hosted components dashboard", Policy = new WidgetPolicy(region) },
+                    new RaxHostedApplicationOptions { HostName = "Hosted components dashboard", Policy = new WidgetPolicy(region) },
                     cancellationToken));
             }
-            catch (RunicHostedApplicationException error)
+            catch (RaxHostedApplicationException error)
             {
                 Set(region, $"failed: {error.Code}");
             }
         }
     }
 
-    private void OnWindowOpened(object? sender, RunicHostedWindowEventArgs e)
+    private void OnWindowOpened(object? sender, RaxHostedWindowEventArgs e)
     {
         if (e.Window.Region is not { } region) return;
         _regions[region.Name] = region;

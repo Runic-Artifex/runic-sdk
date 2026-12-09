@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { checkToolchainCopies, parseToolchain, readToolchain } from "./toolchain.mjs";
 const inputs = () => ({global:{sdk:{version:"11.0.100"}},node:"24.20.0\n",workspace:{packageManager:"bun@1.4.2"},setup:"        global-json-file: global.json\n        dotnet-version: 10.0.400\nbun-version: 1.4.2\nrun: npm install --global npm@12.0.2 pnpm@12.3.4 --allow-scripts=pnpm\n",
   downloads:[{id:"Microsoft.NETCore.App.Runtime.linux-x64",version:"10.0.12"},{id:"Microsoft.NETCore.App.Runtime.NativeAOT.linux-x64",version:"10.0.12"},
-    {id:"Microsoft.NETCore.App.Runtime.win-x64",version:"10.0.12"},{id:"Microsoft.NETCore.App.Runtime.win-x64",version:"11.0.0"},{id:"Runic.Assets",version:"0.24.0"}]});
+    {id:"Microsoft.NETCore.App.Runtime.win-x64",version:"10.0.12"},{id:"Microsoft.NETCore.App.Runtime.win-x64",version:"11.0.0"},{id:"RunicArtifex.Assets",version:"0.24.0"}]});
 test("toolchain reads maintained pins without a historical authority", () => {
   assert.deepEqual(parseToolchain(inputs()),{dotnetSdk:"10.0.400",dotnetRuntime:"10.0.12",node:"24.20.0",bun:"1.4.2",npm:"12.0.2",pnpm:"12.3.4",additionalDotnetSdks:["11.0.100"]});
   assert.equal(Object.keys(readToolchain()).length,7);

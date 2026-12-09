@@ -1,5 +1,5 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace InvoiceGrid;
 
-public sealed partial class InvoiceWindow : RunicWindow<InvoiceViewModel>;
+public sealed partial class InvoiceWindow : RaxWindow<InvoiceViewModel>;

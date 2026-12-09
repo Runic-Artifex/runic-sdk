@@ -2,9 +2,9 @@ using System.ComponentModel;
 using HybridNotes;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Time.Testing;
-using Runic.Application.Testing;
-using Runic.Application.Views;
-using Runic.Navigation;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
 
 namespace HybridNotes.Tests;
 
@@ -24,7 +24,7 @@ public sealed class EditorTests
         await Assert.That(app.Editor.IsDirty).IsTrue();
         var save = web.Root.Start(vm => vm.SaveCommand);
         app.Clock.Advance(TimeSpan.FromMilliseconds(350));
-        await Assert.That((await save.WaitAsync()).Kind).IsEqualTo(RunicOperationStatusKind.Succeeded);
+        await Assert.That((await save.WaitAsync()).Kind).IsEqualTo(RaxOperationStatusKind.Succeeded);
         await Assert.That(app.Store.Get(1).Title).IsEqualTo("Updated");
         await Assert.That(app.Editor.IsDirty).IsFalse();
         await Assert.That(web.Root.Snapshot().Read(vm => vm.Status)).IsEqualTo("Saved.");
@@ -258,18 +258,18 @@ internal sealed class TestApp : IAsyncDisposable
     private TestApp(INoteStore? storage)
     {
         Clock = new FakeTimeProvider();
-        var services = new ServiceCollection().AddSingleton<TimeProvider>(Clock).AddRunicNavigation().AddHybridNotes().AddRunicViews();
+        var services = new ServiceCollection().AddSingleton<TimeProvider>(Clock).AddRaxNavigation().AddHybridNotes().AddRaxViews();
         if (storage is not null) services.AddSingleton(storage);
         _provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         _scope = _provider.CreateAsyncScope();
         Regions = _scope.ServiceProvider.GetRequiredService<AppRegions>();
-        Context = _scope.ServiceProvider.GetRequiredService<IRunicModelContext>();
+        Context = _scope.ServiceProvider.GetRequiredService<IRaxModelContext>();
         Store = _scope.ServiceProvider.GetRequiredService<INoteStore>();
     }
 
     public FakeTimeProvider Clock { get; }
     public AppRegions Regions { get; }
-    public IRunicModelContext Context { get; }
+    public IRaxModelContext Context { get; }
     public INoteStore Store { get; }
     public EditorViewModel Editor { get; private set; } = null!;
 
@@ -282,9 +282,9 @@ internal sealed class TestApp : IAsyncDisposable
         return app;
     }
 
-    public RunicWindowTestHost<EditorViewModel> Connect() => new(Editor,
+    public RaxWindowTestHost<EditorViewModel> Connect() => new(Editor,
         _scope.ServiceProvider.GetRequiredService<Func<IBridgeTransport, WindowContentSession, EditorViewModel, IDisposable>>(),
-        new RunicWindowTestHostOptions { ModelContext = Context, TimeProvider = Clock });
+        new RaxWindowTestHostOptions { ModelContext = Context, TimeProvider = Clock });
 
     public async ValueTask DisposeAsync()
     {

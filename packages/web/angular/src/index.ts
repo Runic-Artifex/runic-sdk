@@ -1,7 +1,7 @@
 export {
   ViewOutlet,
   RegionOutlets,
-  RunicViewOutlet,
+  RaxViewOutlet,
   type RegionOutletsMode,
   type RegionPanelAttributes,
   type ViewOutletMissingContext,
@@ -43,13 +43,13 @@ export { injectCollectionViewport, type InjectCollectionViewportOptions } from "
 export { injectQueryCollection, type InjectQueryCollectionOptions, type QueryCollectionHandle } from "./inject-query-collection.js";
 export { injectBridgeConnection, type BridgeConnectionHandle, type InjectBridgeConnectionOptions } from "./inject-bridge-connection.js";
 export {
-  injectText, injectTextLocale, injectWindowLocale, RunicTextPipe, textLocaleSignal, type InjectTextOptions,
+  injectText, injectTextLocale, injectWindowLocale, RaxTextPipe, textLocaleSignal, type InjectTextOptions,
 } from "./inject-text.js";
 export { injectAppearance, type InjectAppearanceOptions } from "./inject-appearance.js";
 export {
-  injectRunicInstance, provideRunicInstance, RUNIC_INSTANCE, type InjectRunicInstanceOptions,
+  injectRaxInstance, provideRaxInstance, RAX_INSTANCE, type InjectRaxInstanceOptions,
 } from "./instance.js";
-export { createRunicInstance, pageInstance, type RunicInstance, type RunicInstanceOptions } from "@runic-artifex/views";
+export { createRaxInstance, pageInstance, type RaxInstance, type RaxInstanceOptions } from "@runic-artifex/views";
 export {
   configureFieldErrorText, configureTranslatedText, fieldErrorText, resolveText, syncDocumentLocale, textDirection,
   windowLocale, type DocumentLocaleOptions, type FieldErrorArguments, type FieldErrorReason, type FieldErrorText,
@@ -61,7 +61,7 @@ export {
 } from "@runic-artifex/views";
 export { onBridgeConnection, type BridgeConnectionOptions, type BridgeConnectionState } from "@runic-artifex/views";
 // blobs/1: uploads from the page and the blob values of state.
-export { upload, type BlobRef, type RunicBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
+export { upload, type BlobRef, type RaxBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
 export {
   regionEntries,
   selectedRegion,

@@ -49,7 +49,7 @@ test("ci-verified support entries match the Native CI jobs", () => {
   const runsOn = (step, entry) => step.if === undefined
     || step.if.split(" && ").every(condition => holds(condition, entry, runner(entry.os)));
   for (const entry of matrix) {
-    const probes = [["Runic Desktop WebView smoke", /dotnet\s+\S*Runic\.Desktop\.WebViewSmoke\.dll|Runic\.Desktop\.WebViewSmoke\.exe/]];
+    const probes = [["Runic Desktop WebView smoke", /dotnet\s+\S*RunicArtifex\.Desktop\.WebViewSmoke\.dll|RunicArtifex\.Desktop\.WebViewSmoke\.exe/]];
     if (entry.cswebui) probes.push(["CS-WebUI window probes", /CsWebUiWindowProbes\$\{\{ matrix\.extension \}\} --probe-window-close/]);
     const legs = matrix.filter(leg => leg.rid === entry.rid);
     for (const [probe, pattern] of probes)
@@ -68,7 +68,7 @@ test("ci-verified support entries match the Native CI jobs", () => {
   assert.ok(workflow.jobs["native-musl"].steps.some(step => step.run?.includes('sh eng/ci/native-musl.sh "$RID"')
     && step.env?.RID === "${{ matrix.rid }}"));
   assert.match(script, /xvfb-run -a dotnet "\$smoke"\n/);
-  assert.match(script, /xvfb-run -a artifacts\/webview-aot\/Runic\.Desktop\.WebViewSmoke\n/);
+  assert.match(script, /xvfb-run -a artifacts\/webview-aot\/RunicArtifex\.Desktop\.WebViewSmoke\n/);
 });
 
 // Read from the restored NuGet cache when present; the CI engineering job may not restore it.
@@ -89,23 +89,23 @@ test("support hosts name shipped packages and the README table is current", () =
     assert.ok(workspace.nuget.some(entry => entry.name === host.package), `${host.id}: unknown package ${host.package}`);
   assert.ok(supportRids(support).length >= 3);
   const readme = readFileSync(resolve(root, "README.md"), "utf8");
-  assert.equal(renderReadme(readme, support), readme, "run bun tools/dotnet-runic/metadata/generate.mjs --write");
+  assert.equal(renderReadme(readme, support), readme, "run bun tools/RunicArtifex.Tool/metadata/generate.mjs --write");
 });
 
 test("the compatibility set embeds the support matrix", () => {
-  const set = JSON.parse(readFileSync(resolve(root, "tools/dotnet-runic/metadata/runic.compatibility-set.json"), "utf8"));
+  const set = JSON.parse(readFileSync(resolve(root, "tools/RunicArtifex.Tool/metadata/rax.compatibility-set.json"), "utf8"));
   assert.equal(set.schemaVersion, 2);
   const { $comment, schemaVersion, ...embedded } = support;
   assert.deepEqual(set.support, embedded);
 });
 
-// RUNICBRIDGE033 warns below the versions that `dotnet runic doctor` requires: the compatibility set's toolchain.
+// RAXBRIDGE033 warns below the versions that `dotnet rax doctor` requires: the compatibility set's toolchain.
 test("the build's toolchain floor is the compatibility set's", () => {
-  const set = JSON.parse(readFileSync(resolve(root, "tools/dotnet-runic/metadata/runic.compatibility-set.json"), "utf8"));
-  const targets = readFileSync(resolve(root, "packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets"), "utf8");
-  assert.equal(targets.match(/<_RunicMinimumDotNetRuntimeVersion>([^<]+)</)?.[1], set.toolchain.dotnetRuntime);
-  assert.equal(targets.match(/<_RunicMinimumDotNetSdkVersion>([^<]+)</)?.[1], set.toolchain.dotnetSdk);
-  assert.equal(targets.match(/<_RunicMinimumBunVersion>([^<]+)</)?.[1], set.toolchain.bun);
+  const set = JSON.parse(readFileSync(resolve(root, "tools/RunicArtifex.Tool/metadata/rax.compatibility-set.json"), "utf8"));
+  const targets = readFileSync(resolve(root, "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets"), "utf8");
+  assert.equal(targets.match(/<_RaxMinimumDotNetRuntimeVersion>([^<]+)</)?.[1], set.toolchain.dotnetRuntime);
+  assert.equal(targets.match(/<_RaxMinimumDotNetSdkVersion>([^<]+)</)?.[1], set.toolchain.dotnetSdk);
+  assert.equal(targets.match(/<_RaxMinimumBunVersion>([^<]+)</)?.[1], set.toolchain.bun);
 });
 
 test("support validation rejects incomplete entries", () => {
@@ -142,5 +142,5 @@ test("the README marks the CI-verified pairs with limits", () => {
   assert.match(markdown, /\| `win-arm64` \| CI-verified, with limits \| Unsupported \|/);
   assert.match(markdown, /\| `linux-x64` \| CI-verified \| CI-verified \|/);
   assert.match(markdown, /- Runic Desktop, `win-arm64`: Drag-and-drop with WebView2/);
-  assert.match(markdown, /- Runic Desktop, `linux-musl-x64`: `Runic.Desktop.Gtk4`/);
+  assert.match(markdown, /- Runic Desktop, `linux-musl-x64`: `RunicArtifex.Desktop.Gtk4`/);
 });

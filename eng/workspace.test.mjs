@@ -14,7 +14,7 @@ test("workspace defines the complete public SDK package inventory", () => {
   assert.equal(new Set(names).size, names.length);
   for (const p of workspace.npm) assert.ok(p.name.startsWith("@runic-artifex/"), p.name);
   for (const p of workspace.nuget) {
-    assert.match(p.name, /^(?:Runic\.|dotnet-runic(?:$|-))/);
+    assert.match(p.name, /^(?:RunicArtifex\.|RunicArtifex.Tool(?:$|-))/);
     assert.doesNotMatch(p.name, /(?:Generators?|Inspector|Packer|Compiler)$/,
       "Embedded implementation tools must not become public packages");
   }
@@ -44,33 +44,33 @@ test("SDK package consumers use cross-platform target and execution strategies",
   }
 });
 test("the WPF navigation consumer builds everywhere and runs on Windows", () => {
-  const packageEntry = workspace.nuget.find(entry => entry.name === "Runic.Navigation.Wpf");
+  const packageEntry = workspace.nuget.find(entry => entry.name === "RunicArtifex.Navigation.Wpf");
   for (const platform of ["linux", "win32"]) {
     assert.deepEqual(packageConsumerStrategy(packageEntry, platform), {
       targetFramework: "net10.0-windows",
       execute: platform === "win32",
       enableWindowsTargeting: true,
       useWpf: true,
-      canaryType: "Runic.Navigation.Wpf.NavigationHost",
+      canaryType: "RunicArtifex.Navigation.Wpf.NavigationHost",
     }, platform);
   }
 });
 test("the embedded WPF View consumer builds everywhere and runs on Windows", () => {
-  const packageEntry = workspace.nuget.find(entry => entry.name === "Runic.Application.Views.Wpf");
+  const packageEntry = workspace.nuget.find(entry => entry.name === "RunicArtifex.Application.Views.Wpf");
   for (const platform of ["linux", "win32"]) {
     assert.deepEqual(packageConsumerStrategy(packageEntry, platform), {
       targetFramework: "net10.0-windows",
       execute: platform === "win32",
       enableWindowsTargeting: true,
       useWpf: true,
-      canaryType: "Runic.Application.Views.Wpf.RunicWebView",
+      canaryType: "RunicArtifex.Application.Views.Wpf.RaxWebView",
     }, platform);
   }
 });
 test("package verification honors non-Debug build output paths", () => {
   assert.deepEqual(dotnetBuildArguments("Consumer.csproj", "Release", ["--nologo"]),
     ["build", "Consumer.csproj", "--configuration", "Release", "--nologo"]);
-  const projectDirectory = resolve("temporary-runic-package-consumer");
+  const projectDirectory = resolve("temporary-rax-package-consumer");
   assert.equal(resolveMsbuildPathValue(projectDirectory, "obj\\Release/net10.0/"),
     resolve(projectDirectory, "obj/Release/net10.0"));
   const verifier = readFileSync(resolve(root, "eng/verify-packages.mjs"), "utf8");
@@ -125,7 +125,7 @@ test("SDK artifacts have exactly one component owner", () => {
 test("affected detection follows component code and its dependents", () => {
   assert.deepEqual(
     affectedComponents([
-      "packages/dotnet/Runic.Desktop/DesktopSurface.cs",
+      "packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs",
     ]).sort(),
     ["desktop", "assets", "platform", "application", "scaling", "application-wpf", "views-effect", "views-translations", "vite", "svelte", "templates", "packaging", "examples", "spelling", "conformance"].sort(),
   );
@@ -140,7 +140,7 @@ test("affected detection follows component code and its dependents", () => {
   assert.deepEqual(
     affectedComponents(["eng/build/desktop.props"]).sort(),
     affectedComponents([
-      "packages/dotnet/Runic.Desktop/DesktopSurface.cs",
+      "packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs",
     ]).sort(),
   );
   assert.deepEqual(
@@ -163,7 +163,7 @@ test("development workspaces and workflows use the SDK layout", () => {
   for (const path of files.stdout.trim().split("\n")) {
     if (!existsSync(resolve(root, path))) continue;
     assert.ok(
-      !path.startsWith("packages/runic-"),
+      !path.startsWith("packages/rax-"),
       `retired package root: ${path}`,
     );
     // The split CI example (D082.5) is a repository of its own, whose workflow runs once it is copied out; GitHub
@@ -176,13 +176,13 @@ test("development workspaces and workflows use the SDK layout", () => {
 });
 
 test("solution projects use the maintained SDK layout", () => {
-  const solution = readFileSync(resolve(root, "RunicSdk.slnx"), "utf8");
+  const solution = readFileSync(resolve(root, "RunicArtifexSdk.slnx"), "utf8");
   for (const [, path] of solution.matchAll(/<Project Path="([^"]+)"/g)) {
     assert.match(path, /^(?:packages\/dotnet|tools|tests|examples|apps)\//);
     const project = readFileSync(resolve(root, path), "utf8");
     assert.doesNotMatch(
       project,
-      /packages[\\/]runic-/,
+      /packages[\\/]rax-/,
       path,
     );
   }
@@ -190,9 +190,9 @@ test("solution projects use the maintained SDK layout", () => {
 test("package layouts describe shipped NuGet packages", () => {
   const shipped = new Set(workspace.nuget.map(p => p.name));
   for (const name of Object.keys(packageLayouts)) assert.ok(shipped.has(name), name);
-  assert.ok(packageLayouts["Runic.Navigation"].files.includes("lib/net10.0/Runic.Navigation.dll"));
-  assert.ok(packageLayouts["Runic.Application.Views"].includes.includes("tools/net10.0/Runic.Navigation.dll"));
-  assert.deepEqual(packageLayouts["Runic.Application.Views"].exactDependencies, ["Runic.Navigation"]);
+  assert.ok(packageLayouts["RunicArtifex.Navigation"].files.includes("lib/net10.0/RunicArtifex.Navigation.dll"));
+  assert.ok(packageLayouts["RunicArtifex.Application.Views"].includes.includes("tools/net10.0/RunicArtifex.Navigation.dll"));
+  assert.deepEqual(packageLayouts["RunicArtifex.Application.Views"].exactDependencies, ["RunicArtifex.Navigation"]);
 });
 
 // SemVer 2 precedence: release > prerelease; prerelease identifiers compare numerically or by text.
@@ -229,27 +229,27 @@ test("compareVersions orders releases and prereleases", () => {
 // compatibility checks, so it must be removed (eng/release/README.md step 6).
 test("validation baseline opt-outs are only on packages newer than the baseline", () => {
   const baseline = readFileSync(resolve(root, "eng/Versions.props"), "utf8")
-    .match(/<RunicPackageValidationBaselineVersion>([^<]+)</)?.[1]?.trim();
-  assert.ok(baseline, "RunicPackageValidationBaselineVersion was not found");
+    .match(/<RaxPackageValidationBaselineVersion>([^<]+)</)?.[1]?.trim();
+  assert.ok(baseline, "RaxPackageValidationBaselineVersion was not found");
   for (const p of workspace.nuget) {
     const project = readFileSync(resolve(root, p.project), "utf8");
-    if (!/<RunicPackageValidationBaselineMissing>\s*true\s*</i.test(project)) continue;
-    const first = project.match(/<RunicPackageFirstReleaseVersion>([^<]+)</)?.[1]?.trim();
-    assert.ok(first, `${p.name} sets RunicPackageValidationBaselineMissing without RunicPackageFirstReleaseVersion`);
+    if (!/<RaxPackageValidationBaselineMissing>\s*true\s*</i.test(project)) continue;
+    const first = project.match(/<RaxPackageFirstReleaseVersion>([^<]+)</)?.[1]?.trim();
+    assert.ok(first, `${p.name} sets RaxPackageValidationBaselineMissing without RaxPackageFirstReleaseVersion`);
     assert.ok(compareVersions(first, baseline) > 0,
-      `${p.name} was first released in ${first}, at or below the validation baseline ${baseline}; remove RunicPackageValidationBaselineMissing and RunicPackageFirstReleaseVersion`);
+      `${p.name} was first released in ${first}, at or below the validation baseline ${baseline}; remove RaxPackageValidationBaselineMissing and RaxPackageFirstReleaseVersion`);
   }
 });
 
-test("the ReactiveUI navigation adapters ship without Runic.Application.Views", () => {
-  for (const [name, reactive] of [["Runic.Navigation.ReactiveUI", false], ["Runic.Navigation.ReactiveUI.Reactive", true]]) {
+test("the ReactiveUI navigation adapters ship without RunicArtifex.Application.Views", () => {
+  for (const [name, reactive] of [["RunicArtifex.Navigation.ReactiveUI", false], ["RunicArtifex.Navigation.ReactiveUI.Reactive", true]]) {
     const layout = packageLayouts[name];
     assert.ok(layout.files.includes(`lib/net10.0/${name}.dll`), name);
-    assert.ok(layout.requires.includes("Runic.Navigation"), name);
-    assert.ok(layout.forbidden.some(pattern => pattern.test("Runic.Application.Views")), name);
+    assert.ok(layout.requires.includes("RunicArtifex.Navigation"), name);
+    assert.ok(layout.forbidden.some(pattern => pattern.test("RunicArtifex.Application.Views")), name);
     assert.ok(layout.requires.includes(reactive ? "ReactiveUI.Reactive" : "ReactiveUI"), name);
     const project = readFileSync(resolve(root, `packages/dotnet/${name}/${name}.csproj`), "utf8");
-    assert.doesNotMatch(project, /Runic\.Application/, name);
+    assert.doesNotMatch(project, /RunicArtifex\.Application/, name);
   }
 });
 
@@ -259,12 +259,12 @@ test("exposed third-party packages are bounded to their tested major and referen
   const props = readFileSync(resolve(root, "Directory.Packages.props"), "utf8");
   const versionOf = name => props.match(new RegExp(`<PackageVersion Include="${name.replaceAll(".", "\\.")}" Version="([^"]+)"`))?.[1];
   const exposed = {
-    "Runic.Application.Views.ReactiveUI": ["ReactiveUI", "ReactiveUI.Core", "ReactiveUI.Binding", "ReactiveUI.Primitives"],
-    "Runic.Application.Views.ReactiveUI.Reactive": ["ReactiveUI.Reactive", "ReactiveUI.Core", "ReactiveUI.Binding.Reactive", "System.Reactive"],
-    "Runic.Navigation.ReactiveUI": ["ReactiveUI", "ReactiveUI.Binding", "ReactiveUI.Disposables", "ReactiveUI.Primitives"],
-    "Runic.Navigation.ReactiveUI.Reactive": ["ReactiveUI.Reactive", "ReactiveUI.Binding.Reactive", "ReactiveUI.Primitives.Reactive", "System.Reactive"],
-    "Runic.Application.Views.CsWebUi": ["CsWebUi"],
-    "Runic.Application.Testing": ["Microsoft.Extensions.TimeProvider.Testing"],
+    "RunicArtifex.Application.Views.ReactiveUI": ["ReactiveUI", "ReactiveUI.Core", "ReactiveUI.Binding", "ReactiveUI.Primitives"],
+    "RunicArtifex.Application.Views.ReactiveUI.Reactive": ["ReactiveUI.Reactive", "ReactiveUI.Core", "ReactiveUI.Binding.Reactive", "System.Reactive"],
+    "RunicArtifex.Navigation.ReactiveUI": ["ReactiveUI", "ReactiveUI.Binding", "ReactiveUI.Disposables", "ReactiveUI.Primitives"],
+    "RunicArtifex.Navigation.ReactiveUI.Reactive": ["ReactiveUI.Reactive", "ReactiveUI.Binding.Reactive", "ReactiveUI.Primitives.Reactive", "System.Reactive"],
+    "RunicArtifex.Application.Views.CsWebUi": ["CsWebUi"],
+    "RunicArtifex.Application.Testing": ["Microsoft.Extensions.TimeProvider.Testing"],
   };
   for (const [project, packages] of Object.entries(exposed)) {
     const file = readFileSync(resolve(root, `packages/dotnet/${project}/${project}.csproj`), "utf8");
@@ -281,27 +281,27 @@ test("exposed third-party packages are bounded to their tested major and referen
 });
 
 // Runic Translations releases on its own; before its 1.0 a minor may break. The catalog package pins plain versions, and
-// packing it Runic.Translations.Build stamps the Runic.Translations dependency to its minor, [0.N.x, 0.N+1.0-0.0), after
+// packing it RunicArtifex.Translations.Build stamps the RunicArtifex.Translations dependency to its minor, [0.N.x, 0.N+1.0-0.0), after
 // NuGet's pack checks (verify-packages checks the packed range). A range written in Directory.Packages.props would fail
 // those checks (NU5104), and suppressing them would hide a real prerelease dependency. One compiler builds the catalog:
-// Runic.Translations.Build for the NuGet package, the dotnet-runic-translations tool for the npm package and for Vite
+// RunicArtifex.Translations.Build for the NuGet package, the RunicArtifex.Translations.Tool tool for the npm package and for Vite
 // builds of the npm package's overrides, so every Runic Translations version here is the same release.
 test("Runic Translations is one release, stamped to its minor when packed", () => {
   const props = readFileSync(resolve(root, "Directory.Packages.props"), "utf8");
   const versionOf = name => props.match(new RegExp(`<PackageVersion Include="${name.replaceAll(".", "\\.")}" Version="([^"]+)"`))?.[1];
-  const project = "packages/dotnet/Runic.Application.Views.Translations/Runic.Application.Views.Translations.csproj";
+  const project = "packages/dotnet/RunicArtifex.Application.Views.Translations/RunicArtifex.Application.Views.Translations.csproj";
   const catalog = readFileSync(resolve(root, project), "utf8");
-  const build = versionOf("Runic.Translations.Build");
-  assert.match(build ?? "", /^\d+\.\d+\.\d+$/, `Runic.Translations.Build is a plain version: ${build}`);
-  for (const name of ["Runic.Translations", "Runic.Translations.Hosting"]) {
+  const build = versionOf("RunicArtifex.Translations.Build");
+  assert.match(build ?? "", /^\d+\.\d+\.\d+$/, `RunicArtifex.Translations.Build is a plain version: ${build}`);
+  for (const name of ["RunicArtifex.Translations", "RunicArtifex.Translations.Hosting"]) {
     assert.match(catalog, new RegExp(`<PackageReference Include="${name.replaceAll(".", "\\.")}" />`), `${project} references ${name}`);
-    assert.equal(versionOf(name), build, `${name} is the release of Runic.Translations.Build`);
+    assert.equal(versionOf(name), build, `${name} is the release of RunicArtifex.Translations.Build`);
   }
-  assert.match(catalog, /<PackageReference Include="Runic\.Translations\.Build" PrivateAssets="all" \/>/, `${project} packs with Runic.Translations.Build`);
-  assert.doesNotMatch(catalog, /NU5104|RunicTranslationsStampRuntimeRange/, `${project} keeps NuGet's prerelease check and the stamped range`);
-  const tool = json(".config/dotnet-tools.json").tools["dotnet-runic-translations"];
-  assert.equal(tool?.version, build, ".config/dotnet-tools.json pins the dotnet-runic-translations of Runic.Translations.Build");
-  assert.equal(tool?.rollForward, false, "dotnet-runic-translations does not roll forward");
+  assert.match(catalog, /<PackageReference Include="RunicArtifex\.Translations\.Build" PrivateAssets="all" \/>/, `${project} packs with RunicArtifex.Translations.Build`);
+  assert.doesNotMatch(catalog, /NU5104|RaxTranslationsStampRuntimeRange/, `${project} keeps NuGet's prerelease check and the stamped range`);
+  const tool = json(".config/dotnet-tools.json").tools["RunicArtifex.Translations.Tool"];
+  assert.equal(tool?.version, build, ".config/dotnet-tools.json pins the RunicArtifex.Translations.Tool of RunicArtifex.Translations.Build");
+  assert.equal(tool?.rollForward, false, "RunicArtifex.Translations.Tool does not roll forward");
 });
 
 // The DynamicData fork pin (dynamicData.forkRevision, which the DynamicData consumer workflow builds from source) and
@@ -333,14 +333,14 @@ test("the DynamicData fork pin matches the locked RunicArtifex.DynamicData versi
 // it carries a shared library for, all in the solutions the release packs from. The server benchmarks stay out.
 test("the native Desktop server and its static packages are in the release inventory", () => {
   const rids = ["linux-x64", "linux-arm64", "linux-musl-x64", "linux-musl-arm64", "win-x64", "win-arm64", "osx-arm64"];
-  const runtimes = /<RunicNativeServerRuntimes>([^<]+)</.exec(readFileSync(resolve(root,
-    "packages/dotnet/Runic.Desktop.NativeServer/Runic.Desktop.NativeServer.csproj"), "utf8"))?.[1].split(";");
+  const runtimes = /<RaxNativeServerRuntimes>([^<]+)</.exec(readFileSync(resolve(root,
+    "packages/dotnet/RunicArtifex.Desktop.NativeServer/RunicArtifex.Desktop.NativeServer.csproj"), "utf8"))?.[1].split(";");
   assert.deepEqual(runtimes, rids);
-  const names = ["Runic.Desktop.NativeServer", ...rids.map(rid => `Runic.Desktop.NativeServer.Static.${rid}`)];
+  const names = ["RunicArtifex.Desktop.NativeServer", ...rids.map(rid => `RunicArtifex.Desktop.NativeServer.Static.${rid}`)];
   for (const name of names) assert.ok(workspace.nuget.some(p => p.name === name), `${name} is not in eng/workspace.json`);
-  const solutions = ["RunicSdk.slnx", "RunicSdk.Core.slnx"].map(file => readFileSync(resolve(root, file), "utf8"));
+  const solutions = ["RunicArtifexSdk.slnx", "RunicArtifexSdk.Core.slnx"].map(file => readFileSync(resolve(root, file), "utf8"));
   for (const solution of solutions) {
     for (const name of names) assert.match(solution, new RegExp(`/${name.replaceAll(".", "\\.")}\\.csproj"`));
-    assert.doesNotMatch(solution, /Runic\.Desktop\.ServerBenchmarks/);
+    assert.doesNotMatch(solution, /RunicArtifex\.Desktop\.ServerBenchmarks/);
   }
 });

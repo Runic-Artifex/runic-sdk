@@ -1,14 +1,14 @@
 using System.Reflection;
 using System.Text.Json;
 using ReactiveUi25AotProof;
-using Runic.Application.Views;
-using Runic.Application.Views.Generated;
-using Runic.Application.Views.Generated.Bridges;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Generated;
+using RunicArtifex.Application.Views.Generated.Bridges;
+using RunicArtifex.Navigation;
 
-await using var context = new RunicModelContext();
+await using var context = new RaxModelContext();
 var model = new AotProofViewModel(context);
-using var modelLease = RunicModelContextRegistry.Shared.Bind(context, model);
+using var modelLease = RaxModelContextRegistry.Shared.Bind(context, model);
 var transport = new AotTransport();
 using var content = new WindowContentSession(transport, new WindowContentSessionOptions { RootModel = model });
 using var bridge = new AotProofBridge(transport, model, content: content);
@@ -48,7 +48,7 @@ if (!status.Contains("9007199254740994", StringComparison.Ordinal))
 // RunicArtifex.ReactiveUI.Validation: the property rule reports at its path, and a rule that names no member pushes a
 // frame that sets validation (the ValidationContext is observed).
 var rules = new AotRulesViewModel { Name = "far too long" };
-using var rulesLease = RunicModelContextRegistry.Shared.Bind(context, rules);
+using var rulesLease = RaxModelContextRegistry.Shared.Bind(context, rules);
 var rulesTransport = new AotTransport();
 using var rulesContent = new WindowContentSession(rulesTransport, new WindowContentSessionOptions { RootModel = rules });
 using var rulesBridge = new AotRulesBridge(rulesTransport, rules, content: rulesContent);
@@ -72,7 +72,7 @@ if (!pushed) throw new InvalidOperationException("A rule that names no member di
 
 // A ViewModel that implements only IValidatableViewModel has validation too.
 var only = new AotValidatableOnlyViewModel();
-using var onlyLease = RunicModelContextRegistry.Shared.Bind(context, only);
+using var onlyLease = RaxModelContextRegistry.Shared.Bind(context, only);
 var onlyTransport = new AotTransport();
 using var onlyContent = new WindowContentSession(onlyTransport, new WindowContentSessionOptions { RootModel = only });
 using var onlyBridge = new AotValidatableOnlyBridge(onlyTransport, only, content: onlyContent);

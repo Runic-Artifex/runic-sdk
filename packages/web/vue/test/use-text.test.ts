@@ -84,7 +84,7 @@ describe("useTextLocale", () => {
 
 // The Runic Translations text-change channel as the Vite plugin's development client creates it (Translations 0.12.0):
 // an in-place update swaps the message's text, increments `revision` and calls every listener.
-const textChannelKey = Symbol.for("runic.translations.text");
+const textChannelKey = Symbol.for("rax.translations.text");
 
 describe("useTextLocale and in-place message updates (translations#176)", () => {
   test("a template that reads the text locale renders the edited text again and keeps its state, with no change to Vue's helper", async () => {

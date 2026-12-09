@@ -1,8 +1,8 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Navigation.ReactiveUI;
+using RunicArtifex.Navigation.ReactiveUI;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 // A dialog answers through its entry: the Yes command completes it with true, No dismisses it without a result.
 // The caller constructs it with NavigationTarget.Create and passes it its own entry.

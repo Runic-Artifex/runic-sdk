@@ -8,7 +8,7 @@ import { zipEntries } from '../nupkg.mjs';
 import { releaseLinks } from './readme-links.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
-const repository = 'Runic-Artifex/runic-sdk';
+const repository = 'Runic-Artifex/sdk';
 const version = '0.2.0-preview.1';
 const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 
@@ -16,9 +16,9 @@ const xml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;');
 // shell continuation at the end of a line, with LF and CRLF line ends.
 const hostile = [
   '# Package', '', '```sh',
-  'dotnet runic size --runtime linux-x64 \\', '  --report measurements/linux.json \\', '  --verbose', '```', '',
+  'dotnet rax size --runtime linux-x64 \\', '  --report measurements/linux.json \\', '  --verbose', '```', '',
   'Paths C:\\temp\\x and \\\\server\\share, an escape "\\u00FC\\n", a; b ; c, 100% %3B %5C, $(Property) @(Items) *.cs',
-  '[guide](https://github.com/Runic-Artifex/runic-sdk/blob/main/docs/guide.md#setup)',
+  '[guide](https://github.com/Runic-Artifex/sdk/blob/main/docs/guide.md#setup)',
   'a last line that ends in a backslash \\',
 ];
 
@@ -26,7 +26,7 @@ const hostile = [
 // and returns the README in the package with its folder relative to the repository
 // root, which the packed relative links name.
 function packedReadme(source) {
-  const directory = mkdtempSync(join(tmpdir(), 'runic-readme-pack-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-readme-pack-'));
   try {
     mkdirSync(join(directory, 'Package'));
     writeFileSync(join(directory, 'Directory.Build.props'),
@@ -66,8 +66,8 @@ test('a packed README keeps CRLF line ends and the missing final newline', { tim
   expectStamped(hostile.join('\r\n'));
 });
 
-test('the dotnet-runic README packs as its source with stamped links', { timeout: 120000 }, () => {
-  const source = readFileSync(join(root, 'tools/dotnet-runic/README.md'), 'utf8');
+test('the RunicArtifex.Tool README packs as its source with stamped links', { timeout: 120000 }, () => {
+  const source = readFileSync(join(root, 'tools/RunicArtifex.Tool/README.md'), 'utf8');
   expect(source).toMatch(/ \\\r?\n/);
   expectStamped(source);
 });

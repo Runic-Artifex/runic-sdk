@@ -3,19 +3,19 @@ using DynamicData;
 using DynamicDataExample;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Advanced;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Application.Views.Generated.Bridges;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views.Generated.Bridges;
+using RunicArtifex.Navigation;
 
 if (args.Contains("--benchmark", StringComparer.Ordinal)) { await Benchmarks.RunAsync(); return; }
-await using var firstContext = new RunicModelContext();
-await using var secondContext = new RunicModelContext();
+await using var firstContext = new RaxModelContext();
+await using var secondContext = new RaxModelContext();
 using var store = new RowStore(10000);
 using var first = new RowsViewModel(store, firstContext);
 using var second = new RowsViewModel(store, secondContext);
-using var firstLease = RunicModelContextRegistry.Shared.Bind(firstContext, first);
-using var secondLease = RunicModelContextRegistry.Shared.Bind(secondContext, second);
+using var firstLease = RaxModelContextRegistry.Shared.Bind(firstContext, first);
+using var secondLease = RaxModelContextRegistry.Shared.Bind(secondContext, second);
 await firstContext.InvokeAsync(() => { });
 await secondContext.InvokeAsync(() => { });
 var transport = new Benchmarks.MeteredTransport();
@@ -80,9 +80,9 @@ if (keyModel.Rows.Count != 2) throw new InvalidOperationException("The DynamicDa
 
 // Frame replay: the frames since a snapshot, applied as a client applies them, give the next snapshot. A viewport move
 // (SortAndVirtualize) and a SortAndBind comparer change move, add and remove rows.
-await using var replayContext = new RunicModelContext();
+await using var replayContext = new RaxModelContext();
 using var replayModel = new RowsViewModel(store, replayContext);
-using var replayLease = RunicModelContextRegistry.Shared.Bind(replayContext, replayModel);
+using var replayLease = RaxModelContextRegistry.Shared.Bind(replayContext, replayModel);
 await replayContext.InvokeAsync(() => { });
 var replayTransport = new Benchmarks.MeteredTransport();
 using var replayBridge = new RowsBridge(replayTransport, replayModel, "viewport");
@@ -94,11 +94,11 @@ await ReplayAsync(replayTransport, "viewport", replayContext, async () =>
     await ExecuteAsync(replayModel.SetViewportCommand.Execute(new(0, 30)));
 }, minimumFrames: 3, requiredKinds: ["add", "remove"]);
 
-await using var sortContext = new RunicModelContext();
+await using var sortContext = new RaxModelContext();
 using var sortSource = new SourceCache<Row, int>(row => row.Id);
 sortSource.AddOrUpdate(Enumerable.Range(0, 40).Select(id => new Row(id, $"Row {(id * 7) % 40:00}", id % 5)));
 using var sortModel = new SortProofViewModel(sortSource, ReactiveSchedulers.For(sortContext));
-using var sortLease = RunicModelContextRegistry.Shared.Bind(sortContext, sortModel);
+using var sortLease = RaxModelContextRegistry.Shared.Bind(sortContext, sortModel);
 await sortContext.InvokeAsync(() => { });
 var sortTransport = new Benchmarks.MeteredTransport();
 using var sortBridge = new SortProofBridge(sortTransport, sortModel, "sorted");
@@ -131,7 +131,7 @@ await ReplayAsync(sortTransport, "sorted", sortContext, async () =>
         });
     await StepAsync(() => sortModel.SortBy(SortProofViewModel.ById));
 }, minimumFrames: 8, requiredKinds: ["move", "set", "add", "remove"]);
-Console.WriteLine("DYNAMICDATA_RUNIC_OK: independent viewports, deferred batching, off-screen suppression, generated collection deltas, withheld invalid keys and frames that replay to the snapshot.");
+Console.WriteLine("DYNAMICDATA_RAX_OK: independent viewports, deferred batching, off-screen suppression, generated collection deltas, withheld invalid keys and frames that replay to the snapshot.");
 
 static async Task ExecuteAsync(IObservable<ReactiveUI.Primitives.RxVoid> execution)
 {
@@ -143,7 +143,7 @@ static async Task ExecuteAsync(IObservable<ReactiveUI.Primitives.RxVoid> executi
 
 // Reads a snapshot, runs the changes, reads the next snapshot and requires that the frames between them, applied to the
 // first, give the second: frames only, at least minimumFrames, with each of requiredKinds among their changes.
-static async Task ReplayAsync(Benchmarks.MeteredTransport transport, string route, RunicModelContext context, Func<Task> change,
+static async Task ReplayAsync(Benchmarks.MeteredTransport transport, string route, RaxModelContext context, Func<Task> change,
     int minimumFrames, string[] requiredKinds)
 {
     using var start = JsonDocument.Parse(await transport.RequestAsync(Snapshot(route)));

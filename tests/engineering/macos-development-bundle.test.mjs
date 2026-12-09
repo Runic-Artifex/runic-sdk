@@ -6,20 +6,20 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { root } from "../../eng/run.mjs";
 
-// G-8: on macOS, dotnet run (and dotnet watch and dotnet runic dev, which use it) starts the application from a
-// development bundle that Runic.Platform.MacOS's targets make when dotnet run computes the command
-// (ComputeRunArguments). These tests run the target on any OS, as on a Mac (_RunicMacDevelopmentBundleHost), with a
+// G-8: on macOS, dotnet run (and dotnet watch and dotnet rax dev, which use it) starts the application from a
+// development bundle that RunicArtifex.Platform.MacOS's targets make when dotnet run computes the command
+// (ComputeRunArguments). These tests run the target on any OS, as on a Mac (_RaxMacDevelopmentBundleHost), with a
 // script in place of codesign, and check the bundle, its Info.plist, the links to the build output and when it is
 // signed again. The macOS packaging leg runs the probe through dotnet run on a Mac.
-const targets = resolve(root, "packages/dotnet/Runic.Platform.MacOS/buildTransitive/Runic.Platform.MacOS.targets");
-// Runic.Platform's targets, which every consumer of Runic.Platform.MacOS also gets, bring the icon task (sdk#1207).
-const platformTargets = resolve(root, "packages/dotnet/Runic.Platform/buildTransitive/Runic.Platform.targets");
-const templateIcon = resolve(root, "tools/Runic.Application.Templates/content/runic-app/icons/icon.png");
+const targets = resolve(root, "packages/dotnet/RunicArtifex.Platform.MacOS/buildTransitive/RunicArtifex.Platform.MacOS.targets");
+// RunicArtifex.Platform's targets, which every consumer of RunicArtifex.Platform.MacOS also gets, bring the icon task (sdk#1207).
+const platformTargets = resolve(root, "packages/dotnet/RunicArtifex.Platform/buildTransitive/RunicArtifex.Platform.targets");
+const templateIcon = resolve(root, "tools/RunicArtifex.Application.Templates/content/rax-app/icons/icon.png");
 const windows = process.platform === "win32";
 let directory;
 
 before(() => {
-  directory = mkdtempSync(join(tmpdir(), "runic-macos-bundle-"));
+  directory = mkdtempSync(join(tmpdir(), "rax-macos-bundle-"));
 });
 
 after(() => {
@@ -51,8 +51,8 @@ function fixture(name, properties = "") {
     <IntermediateOutputPath>obj/Debug/net10.0/</IntermediateOutputPath>
     <RunCommand>${output}/Notes</RunCommand>
     <ApplicationId>org.example.Notes</ApplicationId>
-    <_RunicMacDevelopmentBundleHost>true</_RunicMacDevelopmentBundleHost>
-    <_RunicMacCodesign>${codesign}</_RunicMacCodesign>
+    <_RaxMacDevelopmentBundleHost>true</_RaxMacDevelopmentBundleHost>
+    <_RaxMacCodesign>${codesign}</_RaxMacCodesign>
 ${properties}
   </PropertyGroup>
   <Target Name="ComputeRunArguments" />
@@ -60,7 +60,7 @@ ${properties}
   <Import Project="${targets}" />
 </Project>
 `);
-  return { project, output, bundle: join(project, "obj", "Debug", "net10.0", "runic-macos", "Notes.app") };
+  return { project, output, bundle: join(project, "obj", "Debug", "net10.0", "rax-macos", "Notes.app") };
 }
 
 function runCommand({ project }, properties = []) {
@@ -77,10 +77,10 @@ test("dotnet run starts the application from an ad-hoc signed development bundle
   const app = fixture("bundle", `
     <ApplicationTitle>Notes &amp; Co</ApplicationTitle>
     <Version>2.1.0-preview.3</Version>
-    <RunicApplicationUrlSchemes>Notes; notes-x</RunicApplicationUrlSchemes>
-    <RunicApplicationFileTypes>.notes=application/x-example-notes;.MD</RunicApplicationFileTypes>
-    <RunicMacCameraUsageDescription>Notes shows your camera in &lt;video&gt; notes.</RunicMacCameraUsageDescription>
-    <RunicMacMicrophoneUsageDescription>Notes records voice notes.</RunicMacMicrophoneUsageDescription>`);
+    <RaxApplicationUrlSchemes>Notes; notes-x</RaxApplicationUrlSchemes>
+    <RaxApplicationFileTypes>.notes=application/x-example-notes;.MD</RaxApplicationFileTypes>
+    <RaxMacCameraUsageDescription>Notes shows your camera in &lt;video&gt; notes.</RaxMacCameraUsageDescription>
+    <RaxMacMicrophoneUsageDescription>Notes records voice notes.</RaxMacMicrophoneUsageDescription>`);
   const macOS = join(app.bundle, "Contents", "MacOS");
   assert.equal(runCommand(app), join(macOS, "Notes"));
   // The host is a copy, which the signature covers; everything else links to the build output.
@@ -127,19 +127,19 @@ test("dotnet run starts the application from an ad-hoc signed development bundle
   assert.equal(readFileSync(join(macOS, "Notes"), "utf8"), "#!/bin/sh\necho rebuilt\n");
   assert.equal(signatures(app).length, 4);
 
-  // RunicMacBundleIdentifier names the bundle, as for the privileged daemon.
-  runCommand(app, ["RunicMacBundleIdentifier=org.example.NotesApp"]);
+  // RaxMacBundleIdentifier names the bundle, as for the privileged daemon.
+  runCommand(app, ["RaxMacBundleIdentifier=org.example.NotesApp"]);
   assert.ok(readFileSync(join(app.bundle, "Contents", "Info.plist"), "utf8").includes("<string>org.example.NotesApp</string>"));
   assert.equal(signatures(app).length, 5);
 });
 
-test("the development bundle declares RunicApplicationLocales with CFBundleLocalizations and an lproj per locale", { skip: windows && "symbolic links need privileges on Windows" }, () => {
+test("the development bundle declares RaxApplicationLocales with CFBundleLocalizations and an lproj per locale", { skip: windows && "symbolic links need privileges on Windows" }, () => {
   const app = fixture("locales", `
-    <RunicApplicationLocales>en;de</RunicApplicationLocales>
+    <RaxApplicationLocales>en;de</RaxApplicationLocales>
   </PropertyGroup>
   <ItemGroup>
-    <RunicApplicationLocale Include="pt-BR" Name="Notas" />
-    <RunicApplicationLocale Include="de" Name="Notizen" />
+    <RaxApplicationLocale Include="pt-BR" Name="Notas" />
+    <RaxApplicationLocale Include="de" Name="Notizen" />
   </ItemGroup>
   <PropertyGroup>`);
   runCommand(app);
@@ -160,31 +160,31 @@ test("the development bundle declares RunicApplicationLocales with CFBundleLocal
 
 test("the development bundle canonicalizes the locales and removes the lproj of a locale no longer listed", { skip: windows && "symbolic links need privileges on Windows" }, () => {
   const app = fixture("locale-removal", `
-    <RunicApplicationLocales>en;de;pt_br;ZH-hant</RunicApplicationLocales>`);
+    <RaxApplicationLocales>en;de;pt_br;ZH-hant</RaxApplicationLocales>`);
   const resources = join(app.bundle, "Contents", "Resources");
   const folders = () => readdirSync(resources).sort().join(",");
   const info = () => readFileSync(join(app.bundle, "Contents", "Info.plist"), "utf8");
   runCommand(app);
-  // The same tags as dotnet runic package writes: pt_br is pt-BR, ZH-hant is zh-Hant.
+  // The same tags as dotnet rax package writes: pt_br is pt-BR, ZH-hant is zh-Hant.
   assert.equal(folders(), "de.lproj,en.lproj,pt-BR.lproj,zh-Hant.lproj");
   assert.ok(info().includes("<array><string>en</string><string>de</string><string>pt-BR</string><string>zh-Hant</string></array>"), info());
   assert.equal(signatures(app).length, 1);
   // A language removed from the list loses its folder, and the bundle is signed again.
-  runCommand(app, ["RunicApplicationLocales=en"]);
+  runCommand(app, ["RaxApplicationLocales=en"]);
   assert.equal(folders(), "en.lproj");
   assert.equal(signatures(app).length, 2);
   // A folder of another spelling of a listed tag is replaced by the canonical one (also on a case-insensitive volume).
   rmSync(join(resources, "en.lproj"), { recursive: true });
   mkdirSync(join(resources, "EN.lproj"));
-  runCommand(app, ["RunicApplicationLocales=en"]);
+  runCommand(app, ["RaxApplicationLocales=en"]);
   assert.equal(folders(), "en.lproj");
   assert.equal(signatures(app).length, 3);
   // Without any locale, no folder and no CFBundleLocalizations remain.
-  runCommand(app, ["RunicApplicationLocales="]);
+  runCommand(app, ["RaxApplicationLocales="]);
   assert.equal(folders(), "");
   assert.ok(!info().includes("CFBundleLocalizations"), info());
   assert.equal(signatures(app).length, 4);
-  runCommand(app, ["RunicApplicationLocales="]);
+  runCommand(app, ["RaxApplicationLocales="]);
   assert.equal(signatures(app).length, 4);
 });
 
@@ -192,11 +192,11 @@ test("dotnet run starts the build output without the development bundle when it 
   const app = fixture("skipped");
   const output = join(app.output, "Notes");
   for (const properties of [
-    ["RunicMacDevelopmentBundle=false"],
-    ["_RunicMacDevelopmentBundleHost=false"],
+    ["RaxMacDevelopmentBundle=false"],
+    ["_RaxMacDevelopmentBundleHost=false"],
     ["ApplicationId="],
     ["IsTestProject=true"],
-    ["RunicMacPrivilegedDaemon=true"],
+    ["RaxMacPrivilegedDaemon=true"],
     ["UseAppHost=false"],
     ["OutputType=Library"],
     ["RuntimeIdentifier=linux-x64"],
@@ -233,8 +233,8 @@ test("the development bundle has the application icon as icon.icns, written from
   // An unchanged icon is neither written nor signed again.
   runCommand(app);
   assert.equal(signatures(app).length, 1);
-  // RunicApplicationIconGenerationEnabled=false, and an application without an icon, have none.
-  runCommand(app, ["RunicApplicationIconGenerationEnabled=false"]);
+  // RaxApplicationIconGenerationEnabled=false, and an application without an icon, have none.
+  runCommand(app, ["RaxApplicationIconGenerationEnabled=false"]);
   assert.equal(existsSync(icns), false);
   assert.ok(!info().includes("CFBundleIconFile"), info());
   assert.equal(signatures(app).length, 2);

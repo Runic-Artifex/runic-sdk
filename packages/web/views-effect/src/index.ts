@@ -22,7 +22,7 @@ export {
   command,
   connect,
   connectionStates,
-  CurrentRunicInstance,
+  CurrentRaxInstance,
   followViewport,
   indexOfKey,
   operation,

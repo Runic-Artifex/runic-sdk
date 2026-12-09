@@ -2,9 +2,9 @@ using System.Windows;
 using System.Windows.Controls;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Signals;
-using static Runic.Navigation.Examples.Notes.Tests.Scene;
+using static RunicArtifex.Navigation.Examples.Notes.Tests.Scene;
 
-namespace Runic.Navigation.Examples.Notes.Tests;
+namespace RunicArtifex.Navigation.Examples.Notes.Tests;
 
 // The ReactiveUI variant (../NotesNavigation.ReactiveUI) through the same scenarios: the leave guard asks through
 // the ViewModel's Interaction, the confirm answers with the adapter's result commands, and the list reloads in

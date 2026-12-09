@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Runic instances: two guests in one document, each under its own RunicInstanceProvider, connect the same route to their
+// Runic instances: two guests in one document, each under its own RaxInstanceProvider, connect the same route to their
 // own Bridges and show their own state, connection state and translated text.
 import * as React from "react";
 import { createElement, type ReactNode } from "react";
@@ -9,8 +9,8 @@ import { connectView } from "@runic-artifex/views/generated";
 import * as bridgeWire from "@runic-artifex/views/generated/wire";
 import { createMockBridge, type MockBridge, type MockView } from "@runic-artifex/views/mock";
 import {
-  configureTranslatedText, createRunicInstance, RunicInstanceProvider, useBridgeConnection, useRunicInstance, useText,
-  useView, useWindowLocale, pageInstance, type RunicInstance, type TextReference,
+  configureTranslatedText, createRaxInstance, RaxInstanceProvider, useBridgeConnection, useRaxInstance, useText,
+  useView, useWindowLocale, pageInstance, type RaxInstance, type TextReference,
 } from "../dist/index.js";
 
 const act: typeof React.act = React.act ?? (React as unknown as { unstable_act: typeof React.act }).unstable_act;
@@ -28,11 +28,11 @@ const members = { count: (value: unknown) => bridgeWire.integer(value, 0, 1_000)
 const counter = { connect: () => connectView<Counter>({ contract: "Tests.Counter:fp-1", route: "counter", members }) };
 const status = (key: string): TextReference => ({ version: 2, catalog: "app", contractFingerprint: "sha256:1", key, arguments: {}, fallbackText: key });
 
-interface Guest { readonly bridge: MockBridge; readonly view: MockView; readonly instance: RunicInstance }
+interface Guest { readonly bridge: MockBridge; readonly view: MockView; readonly instance: RaxInstance }
 function guest(count: number, key: string): Guest {
   const bridge = createMockBridge();
   const view = bridge.view("counter", { state: { count, status: status(key) } });
-  const instance = createRunicInstance({ bridge });
+  const instance = createRaxInstance({ bridge });
   cleanup.push(() => instance.dispose());
   return { bridge, view, instance };
 }
@@ -42,18 +42,18 @@ function Widget({ name }: { readonly name: string }): ReactNode {
   const text = useText(view.state?.status);
   const locale = useWindowLocale();
   const connection = useBridgeConnection();
-  const page = useRunicInstance().page;
+  const page = useRaxInstance().page;
   return createElement("p", { "data-name": name },
     `${view.state?.count ?? "…"}|${text}|${locale ?? "-"}|${connection.state}|${page ? "page" : "guest"}`);
 }
 
-async function mount(name: string, instance: RunicInstance | undefined): Promise<HTMLElement> {
+async function mount(name: string, instance: RaxInstance | undefined): Promise<HTMLElement> {
   const container = document.body.appendChild(document.createElement("div"));
   const element = createElement(Widget, { name });
   await act(async () => {
     const root = createRoot(container);
     roots.push(root);
-    root.render(instance ? createElement(RunicInstanceProvider, { instance }, element) : element);
+    root.render(instance ? createElement(RaxInstanceProvider, { instance }, element) : element);
   });
   return container;
 }

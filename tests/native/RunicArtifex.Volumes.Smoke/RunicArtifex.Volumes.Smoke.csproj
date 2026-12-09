@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <!-- nixos/volumes and nixos/network-status run the NativeAOT publish of this program against a real UDisks2 and Polkit, and NetworkManager, in a VM. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>RunicArtifex.Volumes.Smoke</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Linux.Portal/RunicArtifex.Platform.Linux.Portal.csproj" />
+  </ItemGroup>
+</Project>

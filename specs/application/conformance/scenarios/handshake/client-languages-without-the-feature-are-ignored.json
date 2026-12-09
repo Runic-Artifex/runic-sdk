@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.client-languages-without-the-feature-are-ignored.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer"],
   "description": "A hello that does not list client-languages/1 succeeds whatever its languages member, and its connection reports no languages.",

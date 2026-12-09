@@ -16,22 +16,22 @@ export const mvvmLibraries = ["ReactiveUI", "System.Reactive", "CommunityToolkit
 // Project -> the libraries it may use and why. Keep entries minimal: a new
 // general-purpose dependency belongs in an adapter, not in this list.
 export const mvvmAllowList = {
-  "packages/dotnet/Runic.Application.Views.ReactiveUI/Runic.Application.Views.ReactiveUI.csproj":
+  "packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj":
     { libraries: ["ReactiveUI"], reason: "ReactiveUI Views adapter" },
-  "packages/dotnet/Runic.Application.Views.ReactiveUI.Reactive/Runic.Application.Views.ReactiveUI.Reactive.csproj":
+  "packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive/RunicArtifex.Application.Views.ReactiveUI.Reactive.csproj":
     { libraries: ["ReactiveUI", "System.Reactive"], reason: "ReactiveUI System.Reactive-flavour Views adapter" },
-  "packages/dotnet/Runic.Navigation.ReactiveUI/Runic.Navigation.ReactiveUI.csproj":
+  "packages/dotnet/RunicArtifex.Navigation.ReactiveUI/RunicArtifex.Navigation.ReactiveUI.csproj":
     { libraries: ["ReactiveUI"], reason: "ReactiveUI Navigation adapter" },
-  "packages/dotnet/Runic.Navigation.ReactiveUI.Reactive/Runic.Navigation.ReactiveUI.Reactive.csproj":
+  "packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive/RunicArtifex.Navigation.ReactiveUI.Reactive.csproj":
     { libraries: ["ReactiveUI", "System.Reactive"], reason: "ReactiveUI System.Reactive-flavour Navigation adapter" },
-  "tools/Runic.Application.Views.Codegen.ReactiveUI/Runic.Application.Views.Codegen.ReactiveUI.csproj":
+  "tools/RunicArtifex.Application.Views.Codegen.ReactiveUI/RunicArtifex.Application.Views.Codegen.ReactiveUI.csproj":
     { libraries: ["ReactiveUI"], reason: "ReactiveUI generator plug-in" },
-  "tools/Runic.Application.Views.Codegen.Toolkit/Runic.Application.Views.Codegen.Toolkit.csproj":
+  "tools/RunicArtifex.Application.Views.Codegen.Toolkit/RunicArtifex.Application.Views.Codegen.Toolkit.csproj":
     { libraries: ["CommunityToolkit.Mvvm"], reason: "CommunityToolkit generator plug-in" },
   // The generator host composes the plug-ins through its Conventions/ modules. It
-  // ships only as the private build tool under tools/ in Runic.Application.Views and is
+  // ships only as the private build tool under tools/ in RunicArtifex.Application.Views and is
   // never part of an application's compile or runtime closure.
-  "tools/Runic.Application.Views.Codegen/Runic.Application.Views.Codegen.csproj":
+  "tools/RunicArtifex.Application.Views.Codegen/RunicArtifex.Application.Views.Codegen.csproj":
     { libraries: ["ReactiveUI", "CommunityToolkit.Mvvm"], reason: "generator host for the plug-ins above" },
 };
 
@@ -102,7 +102,7 @@ export function mvvmLayeringErrors(projects, inspect, allowList = mvvmAllowList)
     for (const [library, via] of closure(project))
       if (!allowed.includes(library))
         errors.push(`${project} depends on ${library} (${via}). General-purpose projects must stay free of MVVM libraries (D018.9): `
-          + `move the library-specific code into an adapter such as Runic.Application.Views.ReactiveUI, or, for a new adapter, add it to mvvmAllowList in eng/mvvm-layering.test.mjs.`);
+          + `move the library-specific code into an adapter such as RunicArtifex.Application.Views.ReactiveUI, or, for a new adapter, add it to mvvmAllowList in eng/mvvm-layering.test.mjs.`);
   }
   return errors;
 }

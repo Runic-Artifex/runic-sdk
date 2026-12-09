@@ -8,35 +8,35 @@ import { checkShippingProjects, shippingPolicyErrors, shippingProjects } from ".
 
 test("shipping project inventory matches the workspace", checkShippingProjects);
 test("shipping project generation rejects ambiguous identities and escaping paths", () => {
-  const entry = { name: "Runic.Example", project: "packages/dotnet/Example/Example.csproj" };
+  const entry = { name: "RunicArtifex.Example", project: "packages/dotnet/Example/Example.csproj" };
   assert.throws(() => shippingProjects({ nuget: [entry, entry] }), /Duplicate/);
   assert.throws(() => shippingProjects({ nuget: [{ ...entry, project: "packages/../outside.csproj" }] }), /Invalid/);
 });
 test("shipping projects must set their component shipping flag", () => {
   const sources = {
-    "packages/a.csproj": '<Import Project="../../eng/build/assets.props" /><RunicAssetsShippingProject>true</RunicAssetsShippingProject>',
+    "packages/a.csproj": '<Import Project="../../eng/build/assets.props" /><RaxAssetsShippingProject>true</RaxAssetsShippingProject>',
     "packages/b.csproj": '<Import Project="../../eng/build/assets.props" />',
-    "packages/b2.csproj": '<Import Project="../../eng/build/assets.props" /><!-- <RunicAssetsShippingProject>true</RunicAssetsShippingProject> -->',
+    "packages/b2.csproj": '<Import Project="../../eng/build/assets.props" /><!-- <RaxAssetsShippingProject>true</RaxAssetsShippingProject> -->',
     "packages/c.csproj": '<Import Project="../../eng/build/desktop.props" /><IsAotCompatible>true</IsAotCompatible>',
     "tools/d.csproj": '<Import Project="../../eng/build/application.props" /><PackageType>Template</PackageType><IncludeBuildOutput>false</IncludeBuildOutput>',
     "tools/e.csproj": "<Project />",
   };
   const workspace = { nuget: Object.keys(sources).map(project => ({ project })) };
   assert.deepEqual(shippingPolicyErrors(workspace, project => sources[project]), [
-    "packages/b.csproj must set <RunicAssetsShippingProject>true</RunicAssetsShippingProject> for assets.props",
-    "packages/b2.csproj must set <RunicAssetsShippingProject>true</RunicAssetsShippingProject> for assets.props",
+    "packages/b.csproj must set <RaxAssetsShippingProject>true</RaxAssetsShippingProject> for assets.props",
+    "packages/b2.csproj must set <RaxAssetsShippingProject>true</RaxAssetsShippingProject> for assets.props",
     "packages/c.csproj must set <IsTrimmable>true</IsTrimmable> for desktop.props",
     "tools/e.csproj imports no shipping build policy from eng/build",
   ]);
 });
 
 test("real NuGet pack pins shipping project dependencies and preserves external ranges", { timeout: 120000 }, () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-package-dependencies-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-package-dependencies-"));
   const xml = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
   try {
     for (const name of ["Internal", "External", "Parent"]) mkdirSync(join(directory, name));
     writeFileSync(join(directory, "Directory.Build.props"), '<Project><PropertyGroup><TargetFramework>net10.0</TargetFramework><Version>0.2.0-preview.1</Version></PropertyGroup></Project>');
-    writeFileSync(join(directory, "Directory.Build.targets"), `<Project><Import Project="${xml(resolve("eng/build/package-dependencies.targets"))}" /><ItemGroup><RunicShippingProject Include="${xml(join(directory, "Internal/Internal.csproj"))}" /></ItemGroup></Project>`);
+    writeFileSync(join(directory, "Directory.Build.targets"), `<Project><Import Project="${xml(resolve("eng/build/package-dependencies.targets"))}" /><ItemGroup><RaxShippingProject Include="${xml(join(directory, "Internal/Internal.csproj"))}" /></ItemGroup></Project>`);
     for (const name of ["Internal", "External"]) writeFileSync(join(directory, name, `${name}.csproj`), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><PackageId>${name}.Package</PackageId></PropertyGroup></Project>`);
     writeFileSync(join(directory, "Parent/Parent.csproj"), '<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><ProjectReference Include="../Internal/Internal.csproj" /><ProjectReference Include="../External/External.csproj" /></ItemGroup></Project>');
     // Empty feeds make this deterministic: the fixture has no third-party packages.
@@ -50,9 +50,9 @@ test("real NuGet pack pins shipping project dependencies and preserves external 
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
-// D072.9 (FD1): a RID-specific publish copies only its operating system's Runic.Platform providers and Linux-only
-// libraries (Runic.Platform's buildTransitive targets), and its deps.json leaves the others out, so the host starts.
-// A build, a portable publish, trimmed or NativeAOT publishes and RunicPublishAllPlatformAssemblies=true keep them all.
+// D072.9 (FD1): a RID-specific publish copies only its operating system's RunicArtifex.Platform providers and Linux-only
+// libraries (RunicArtifex.Platform's buildTransitive targets), and its deps.json leaves the others out, so the host starts.
+// A build, a portable publish, trimmed or NativeAOT publishes and RaxPublishAllPlatformAssemblies=true keep them all.
 // A single-file bundle embeds the deps.json that the publish writes again, incrementally, into obj/.
 // Stand-in packages with the real IDs, from a local feed, exercise the SDK's actual package resolution.
 // The entries and the embedded deps.json of a .NET single-file bundle (format 6: the header's offset is stored just
@@ -86,7 +86,7 @@ function singleFileBundle(path) {
 }
 
 test("a RID-specific publish leaves other operating systems' platform packages out", { timeout: 600000 }, () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-platform-publish-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-platform-publish-"));
   const xml = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
   const dotnet = (...args) => {
     const result = spawnSync("dotnet", [...args, "--disable-build-servers", "-p:UseSharedCompilation=false", "-nologo"],
@@ -95,11 +95,11 @@ test("a RID-specific publish leaves other operating systems' platform packages o
     return result.stdout;
   };
   const packages = {
-    "Runic.Platform.Windows": "windows", "Runic.Platform.MacOS": "macos", "Runic.Platform.Linux.Portal": "linux",
+    "RunicArtifex.Platform.Windows": "windows", "RunicArtifex.Platform.MacOS": "macos", "RunicArtifex.Platform.Linux.Portal": "linux",
     "Tmds.DBus.Protocol": "linux", "GirCore.GLib-2.0": "linux", "Shared.Library": "any",
-    // Runic.Desktop.Gtk4 stays in every publish (#1150): a GTK 4 application calls its WithGtk4 from Main on every
+    // RunicArtifex.Desktop.Gtk4 stays in every publish (#1150): a GTK 4 application calls its WithGtk4 from Main on every
     // operating system, and the JIT loads it when it compiles Main. Only its GirCore bindings are Linux-only.
-    "Runic.Desktop.Gtk4": "any",
+    "RunicArtifex.Desktop.Gtk4": "any",
   };
   const type = id => id.replace(/[^A-Za-z0-9]/g, "_");
   try {
@@ -117,8 +117,8 @@ test("a RID-specific publish leaves other operating systems' platform packages o
     writeFileSync(join(directory, "src", "Build.Tool", "Build.Tool.csproj"), '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><PackageId>Build.Tool</PackageId></PropertyGroup></Project>');
     dotnet("pack", join("src", "Build.Tool"), "-c", "Release", "-o", "feed");
     mkdirSync(join(directory, "app"));
-    // As NuGet imports Runic.Platform's buildTransitive targets into a package consumer.
-    writeFileSync(join(directory, "app", "Directory.Build.targets"), `<Project><Import Project="${xml(resolve("packages/dotnet/Runic.Platform/buildTransitive/Runic.Platform.targets"))}" /></Project>`);
+    // As NuGet imports RunicArtifex.Platform's buildTransitive targets into a package consumer.
+    writeFileSync(join(directory, "app", "Directory.Build.targets"), `<Project><Import Project="${xml(resolve("packages/dotnet/RunicArtifex.Platform/buildTransitive/RunicArtifex.Platform.targets"))}" /></Project>`);
     writeFileSync(join(directory, "app", "App.csproj"), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><UseAppHost>false</UseAppHost></PropertyGroup><ItemGroup>${Object.keys(packages).map(id => `<PackageReference Include="${id}" Version="1.0.0" />`).join("")}<PackageReference Include="Build.Tool" Version="1.0.0" PrivateAssets="all" /></ItemGroup></Project>`);
     // Each provider is called only from a method of its own that runs on its operating system, as Runic does.
     const probe = { windows: "OperatingSystem.IsWindows()", macos: "OperatingSystem.IsMacOS()", linux: "OperatingSystem.IsLinux()" };
@@ -126,7 +126,7 @@ test("a RID-specific publish leaves other operating systems' platform packages o
     writeFileSync(join(directory, "app", "Program.cs"), `using System.Runtime.CompilerServices;
 Console.WriteLine(Declarations.All);
 // As the GTK 4 template's Program.cs calls DesktopHostOptions.WithGtk4 on every operating system.
-Console.WriteLine(global::Runic_Desktop_Gtk4.Name);
+Console.WriteLine(global::Rax_Desktop_Gtk4.Name);
 ${ids.map(id => `if (${probe[packages[id]]}) Console.WriteLine(Probes.${type(id)}());`).join("\n")}
 // As the generated PrivilegedActions class: static fields of every provider's types, initialized on first use.
 static class Declarations
@@ -158,13 +158,13 @@ ${ids.map(id => `    [MethodImpl(MethodImplOptions.NoInlining)] public static st
     assert.deepEqual(shipped("win-x64").files.sort(), only("windows"));
     assert.deepEqual(shipped("osx-arm64").files.sort(), only("macos"));
     assert.deepEqual(shipped(undefined).files.sort(), all);
-    assert.deepEqual(shipped("linux-x64", "-p:RunicPublishAllPlatformAssemblies=true").files.sort(), all);
+    assert.deepEqual(shipped("linux-x64", "-p:RaxPublishAllPlatformAssemblies=true").files.sort(), all);
     // The build output keeps every assembly, also for a RuntimeIdentifier.
     dotnet("build", "app", "-c", "Release", "-r", "linux-x64", "--self-contained", "false");
     const built = join(directory, "app", "bin", "Release", "net10.0", "linux-x64");
     assert.deepEqual(all.filter(id => existsSync(join(built, `${id}.dll`))), all);
     if (process.platform === "linux" && process.arch === "x64") {
-      const linuxOutput = ["Shared.Library", "Runic.Desktop.Gtk4", "Runic.Platform.Linux.Portal", "Tmds.DBus.Protocol", "GirCore.GLib-2.0"];
+      const linuxOutput = ["Shared.Library", "RunicArtifex.Desktop.Gtk4", "RunicArtifex.Platform.Linux.Portal", "Tmds.DBus.Protocol", "GirCore.GLib-2.0"];
       const run = spawnSync("dotnet", [join(linux.output, "App.dll")], { encoding: "utf8", timeout: 60000 });
       assert.equal(run.status, 0, run.stdout + run.stderr);
       assert.deepEqual(run.stdout.trim().split(/\r?\n/), linuxOutput);
@@ -173,7 +173,7 @@ ${ids.map(id => `    [MethodImpl(MethodImplOptions.NoInlining)] public static st
       for (const [index, optOut] of [false, true, false].entries()) {
         const output = join(directory, "out", `single-file-${index}`);
         dotnet("publish", "app", "-c", "Release", "-r", "linux-x64", "--self-contained", "false", "-p:PublishSingleFile=true",
-          "-p:UseAppHost=true", "-p:EnableSingleFileAnalyzer=false", ...(optOut ? ["-p:RunicPublishAllPlatformAssemblies=true"] : []), "-o", output);
+          "-p:UseAppHost=true", "-p:EnableSingleFileAnalyzer=false", ...(optOut ? ["-p:RaxPublishAllPlatformAssemblies=true"] : []), "-o", output);
         const { entries, deps } = singleFileBundle(join(output, "App"));
         const bundled = entries.filter(name => name.endsWith(".dll")).map(name => basename(name, ".dll")).sort();
         const listed = Object.values(deps.targets).flatMap(Object.values).flatMap(entry => Object.keys(entry.runtime ?? {}))
@@ -191,7 +191,7 @@ ${ids.map(id => `    [MethodImpl(MethodImplOptions.NoInlining)] public static st
 // sdk#1151: the same selection for an application inside this repository, which reaches the providers through
 // ProjectReference items (ReferenceCopyLocalPaths, matched by assembly name) instead of packages.
 test("a RID-specific publish leaves other operating systems' platform projects out", { timeout: 600000 }, () => {
-  const directory = mkdtempSync(join(tmpdir(), "runic-platform-project-publish-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-platform-project-publish-"));
   const xml = value => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
   const dotnet = (...args) => {
     const result = spawnSync("dotnet", [...args, "--disable-build-servers", "-p:UseSharedCompilation=false", "-nologo"],
@@ -200,13 +200,13 @@ test("a RID-specific publish leaves other operating systems' platform projects o
     return result.stdout;
   };
   const projects = {
-    "Runic.Platform.Windows": "windows", "Runic.Platform.MacOS": "macos", "Runic.Platform.Linux.Portal": "linux",
-    "Shared.Library": "any", "Runic.Desktop.Gtk4": "any",
+    "RunicArtifex.Platform.Windows": "windows", "RunicArtifex.Platform.MacOS": "macos", "RunicArtifex.Platform.Linux.Portal": "linux",
+    "Shared.Library": "any", "RunicArtifex.Desktop.Gtk4": "any",
   };
   const type = id => id.replace(/[^A-Za-z0-9]/g, "_");
   try {
     writeFileSync(join(directory, "Directory.Build.props"), '<Project><PropertyGroup><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings><GenerateDocumentationFile>true</GenerateDocumentationFile><DebugType>portable</DebugType></PropertyGroup></Project>');
-    writeFileSync(join(directory, "Directory.Build.targets"), `<Project><Import Project="${xml(resolve("packages/dotnet/Runic.Platform/buildTransitive/Runic.Platform.targets"))}" Condition="'$(OutputType)' == 'Exe'" /></Project>`);
+    writeFileSync(join(directory, "Directory.Build.targets"), `<Project><Import Project="${xml(resolve("packages/dotnet/RunicArtifex.Platform/buildTransitive/RunicArtifex.Platform.targets"))}" Condition="'$(OutputType)' == 'Exe'" /></Project>`);
     for (const id of Object.keys(projects)) {
       mkdirSync(join(directory, "src", id), { recursive: true });
       writeFileSync(join(directory, "src", id, `${id}.csproj`), `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><AssemblyName>${id}</AssemblyName></PropertyGroup></Project>`);
@@ -218,7 +218,7 @@ test("a RID-specific publish leaves other operating systems' platform projects o
     const ids = Object.keys(projects).filter(id => projects[id] !== "any");
     writeFileSync(join(directory, "app", "Program.cs"), `using System.Runtime.CompilerServices;
 Console.WriteLine(Shared_Library.Name);
-Console.WriteLine(Runic_Desktop_Gtk4.Name);
+Console.WriteLine(Rax_Desktop_Gtk4.Name);
 ${ids.map(id => `if (${probe[projects[id]]}) Console.WriteLine(Probes.${type(id)}());`).join("\n")}
 static class Probes
 {
@@ -245,19 +245,19 @@ ${ids.map(id => `    [MethodImpl(MethodImplOptions.NoInlining)] public static st
     assert.deepEqual(shipped("win-x64").files, only("windows"));
     assert.deepEqual(shipped("osx-arm64").files, only("macos"));
     assert.deepEqual(shipped(undefined).files, all);
-    assert.deepEqual(shipped("linux-x64", "-p:RunicPublishAllPlatformAssemblies=true").files, all);
+    assert.deepEqual(shipped("linux-x64", "-p:RaxPublishAllPlatformAssemblies=true").files, all);
     dotnet("build", "app", "-c", "Release", "-r", "linux-x64", "--self-contained", "false");
     const built = join(directory, "app", "bin", "Release", "net10.0", "linux-x64");
     assert.deepEqual(all.filter(id => existsSync(join(built, `${id}.dll`))), all);
     if (process.platform === "linux" && process.arch === "x64") {
-      const linuxOutput = ["Shared.Library", "Runic.Desktop.Gtk4", "Runic.Platform.Linux.Portal"];
+      const linuxOutput = ["Shared.Library", "RunicArtifex.Desktop.Gtk4", "RunicArtifex.Platform.Linux.Portal"];
       const run = spawnSync("dotnet", [join(linux.output, "App.dll")], { encoding: "utf8", timeout: 60000 });
       assert.equal(run.status, 0, run.stdout + run.stderr);
       assert.deepEqual(run.stdout.trim().split(/\r?\n/), linuxOutput);
       for (const [index, optOut] of [false, true, false].entries()) {
         const output = join(directory, "out", `single-file-${index}`);
         dotnet("publish", "app", "-c", "Release", "-r", "linux-x64", "--self-contained", "false", "-p:PublishSingleFile=true",
-          "-p:UseAppHost=true", "-p:EnableSingleFileAnalyzer=false", ...(optOut ? ["-p:RunicPublishAllPlatformAssemblies=true"] : []), "-o", output);
+          "-p:UseAppHost=true", "-p:EnableSingleFileAnalyzer=false", ...(optOut ? ["-p:RaxPublishAllPlatformAssemblies=true"] : []), "-o", output);
         const { entries, deps } = singleFileBundle(join(output, "App"));
         const bundled = entries.filter(name => name.endsWith(".dll")).map(name => basename(name, ".dll")).sort();
         const listed = Object.values(deps.targets).flatMap(Object.values).flatMap(entry => Object.keys(entry.runtime ?? {}))

@@ -1,15 +1,15 @@
 # Single instance and login startup on Plasma 6, in a VM. It runs
-# tests/native/Runic.Lifetime.Smoke (published with NativeAOT; its path in
-# RUNIC_LIFETIME_SMOKE), launches it again so the running instance receives the
+# tests/native/RunicArtifex.Lifetime.Smoke (published with NativeAOT; its path in
+# RAX_LIFETIME_SMOKE), launches it again so the running instance receives the
 # launch, enables login startup, logs in again and expects the smoke to start
 # with the session. It needs KVM and runs outside the sandbox:
 #
 #   nix build .#application-lifetime-plasma.driver
-#   RUNIC_LIFETIME_SMOKE=/path/to/Runic.Lifetime.Smoke result/bin/nixos-test-driver --no-interactive -o out
+#   RAX_LIFETIME_SMOKE=/path/to/RunicArtifex.Lifetime.Smoke result/bin/nixos-test-driver --no-interactive -o out
 { pkgs }:
 {
   plasma = pkgs.testers.runNixOSTest {
-    name = "runic-application-lifetime-plasma";
+    name = "runic-artifex-application-lifetime-plasma";
     nodes.machine = {
       imports = [ (pkgs.path + "/nixos/tests/common/user-account.nix") ];
       virtualisation = {
@@ -33,7 +33,7 @@
 
       smoke = "/var/lib/test/lifetime"
       log_file = "/var/lib/test/log"
-      entry = "/home/alice/.config/autostart/dev.runic.LifetimeSmoke.desktop"
+      entry = "/home/alice/.config/autostart/dev.rax.LifetimeSmoke.desktop"
 
       def user(command):
           return machine.succeed(
@@ -50,7 +50,7 @@
 
       start_all()
       session()
-      machine.copy_from_host(os.environ["RUNIC_LIFETIME_SMOKE"], smoke)
+      machine.copy_from_host(os.environ["RAX_LIFETIME_SMOKE"], smoke)
       machine.succeed(f"chmod 755 {smoke}")
 
       with subtest("A second launch reaches the running instance"):
@@ -66,7 +66,7 @@
           logged("enable success")
           logged("enabled True")
           print(machine.succeed(f"cat {entry}"))
-          machine.succeed(f"grep -qx 'X-Runic-Application=dev.runic.LifetimeSmoke' {entry}")
+          machine.succeed(f"grep -qx 'X-Rax-Application=dev.rax.LifetimeSmoke' {entry}")
           user(f"{smoke} {log_file} --quit")
           logged("quit")
           machine.wait_until_fails("pgrep -f '^/var/lib/test/[l]ifetime'")

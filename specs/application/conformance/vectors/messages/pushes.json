@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "messages.pushes",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "messages",
   "description": "Pushes as a client reads them. invalid means the client discards the push (and recovers, for a frame of an open route); ignored means it is not for this client.",
   "roles": ["client"],

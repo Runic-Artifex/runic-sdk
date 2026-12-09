@@ -1,16 +1,16 @@
-// The page of component.browser.test.ts: an Angular guest's component (runicComponentMount) defined with
-// defineRunicComponent, as the `component` build target does, on a host page with a strict Content-Security-Policy.
+// The page of component.browser.test.ts: an Angular guest's component (raxComponentMount) defined with
+// defineRaxComponent, as the `component` build target does, on a host page with a strict Content-Security-Policy.
 // Like the unit tests it runs the partially compiled package in JIT mode; examples/hosted-components builds the same
 // with Vite and the Analog plugin, ahead of time.
 import "@angular/compiler";
 import { Component, ViewEncapsulation } from "@angular/core";
 import { defaultInstance } from "@runic-artifex/views";
-import { defineRunicComponent, type RunicComponentElement } from "@runic-artifex/views/experimental";
+import { defineRaxComponent, type RaxComponentElement } from "@runic-artifex/views/experimental";
 import { connectView } from "@runic-artifex/views/generated";
 import * as wire from "@runic-artifex/views/generated/wire";
 import { createMockBridge, type MockBridge } from "@runic-artifex/views/mock";
 import { injectView } from "@runic-artifex/angular";
-import { runicComponentMount } from "@runic-artifex/angular/experimental";
+import { raxComponentMount } from "@runic-artifex/angular/experimental";
 
 type State = { readonly count: number };
 const counter = {
@@ -37,13 +37,13 @@ Component({
   styles: `:host { display: block; border-inline-start: 3px solid var(--host-accent, black); } .label { color: rgb(200, 0, 0); font-weight: 700; }`,
 })(Counter);
 
-const definition = defineRunicComponent({
+const definition = defineRaxComponent({
   tag: "test-angular-guest-1a2b3c4d",
   styles: [{ text: ".bundle { color: rgb(0, 128, 0); }", href: location.href }],
-  mount: runicComponentMount(Counter),
+  mount: raxComponentMount(Counter),
 });
 
-const guests = new Map<string, { element: RunicComponentElement; mock: MockBridge; counter: ReturnType<MockBridge["view"]> }>();
+const guests = new Map<string, { element: RaxComponentElement; mock: MockBridge; counter: ReturnType<MockBridge["view"]> }>();
 const componentTest = {
   tag: definition.tag,
   snapshot() {
@@ -65,7 +65,7 @@ const componentTest = {
       onMessage: (listener: (message: string) => void) => mock.onMessage(listener),
       onConnectionChange: (listener: (connected: boolean) => void) => mock.onConnectionChange(listener),
     };
-    const element = document.createElement(definition.tag) as RunicComponentElement;
+    const element = document.createElement(definition.tag) as RaxComponentElement;
     element.id = key;
     element.connect({ bridge });
     document.getElementById("slot")!.append(element);

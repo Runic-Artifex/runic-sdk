@@ -1,4 +1,4 @@
-// sdk#1207: checks that a Windows executable or assembly carries the application icon that Runic.Platform's targets
+// sdk#1207: checks that a Windows executable or assembly carries the application icon that RunicArtifex.Platform's targets
 // derive from the package icon, as its first icon group (RT_GROUP_ICON) with the generated sizes. Reads the PE file's
 // resource directory itself, so it runs on any operating system:
 //

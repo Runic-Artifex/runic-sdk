@@ -8,8 +8,8 @@ let cached;
 export function nodeCompatibility() {
   if (cached) return cached;
   const name = process.platform === "win32" ? "node.exe" : "node";
-  const candidates = process.env.RUNIC_NODE_EXECUTABLE
-    ? [process.env.RUNIC_NODE_EXECUTABLE]
+  const candidates = process.env.RAX_NODE_EXECUTABLE
+    ? [process.env.RAX_NODE_EXECUTABLE]
     : (process.env.PATH ?? "").split(delimiter).filter(Boolean).map(path => join(path, name));
   for (const executable of candidates) {
     if (!existsSync(executable)) continue;
@@ -21,5 +21,5 @@ export function nodeCompatibility() {
         PATH: `${dirname(executable)}${delimiter}${process.env.PATH ?? ""}` } };
     }
   }
-  throw new Error("npm/pnpm compatibility verification requires Node; set RUNIC_NODE_EXECUTABLE to its executable.");
+  throw new Error("npm/pnpm compatibility verification requires Node; set RAX_NODE_EXECUTABLE to its executable.");
 }

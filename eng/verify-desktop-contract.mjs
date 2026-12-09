@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const contractPath = "specs/desktop";
-const contractId = "runic.desktop.presentation";
+const contractId = "rax.desktop.presentation";
 const contractVersion = 1;
 const contractIdentity = `${contractId}/${contractVersion}`;
 const dottedId = /^[a-z][a-z0-9-]*(?:\.[a-z0-9][a-z0-9-]*)+$/;
@@ -73,14 +73,14 @@ export function verifyContract(root = repositoryRoot) {
 
   validateSchemaMetadata(
     scenarioSchema,
-    "https://runic-artifex.org/schemas/runic-desktop/conformance-scenario-1.schema.json",
-    "runic.desktop.conformance-scenario/1",
+    "https://runic-artifex.org/schemas/rax-desktop/conformance-scenario-1.schema.json",
+    "rax.desktop.conformance-scenario/1",
     report,
   );
   validateSchemaMetadata(
     vectorSchema,
-    "https://runic-artifex.org/schemas/runic-desktop/codec-vector-1.schema.json",
-    "runic.desktop.codec-vector/1",
+    "https://runic-artifex.org/schemas/rax-desktop/codec-vector-1.schema.json",
+    "rax.desktop.codec-vector/1",
     report,
   );
   if (operations) validateSchemaOperations(scenarioSchema, operations, report);
@@ -118,7 +118,7 @@ function validateParityCatalog(catalog, catalogDirectory, report) {
   const label = `${contractPath}/conformance/cs-webui-example-parity.json`;
   if (!hasOnlyKeys(catalog, ["format", "oracles", "entries"], label, report)) return;
   requireKeys(catalog, ["format", "oracles", "entries"], label, report);
-  if (catalog.format !== "runic.desktop.cs-webui-example-parity/1") report(`${label} has an invalid format.`);
+  if (catalog.format !== "rax.desktop.cs-webui-example-parity/1") report(`${label} has an invalid format.`);
   if (!hasOnlyKeys(catalog.oracles, ["webUiExamplesRevision", "csWebUiRevision"], `${label}.oracles`, report)) return;
   requireKeys(catalog.oracles, ["webUiExamplesRevision", "csWebUiRevision"], `${label}.oracles`, report);
   for (const [key, value] of Object.entries(catalog.oracles)) {
@@ -229,7 +229,7 @@ function validateFixtureDirectory(directory, expected, kind, validate, report) {
 export function validateScenario(fixture, label, report, operations) {
   if (!hasOnlyKeys(fixture, ["format", "id", "contract", "area", "requires", "clock", "ids", "policy", "limits", "arrange", "steps", "expect"], label, report)) return;
   requireKeys(fixture, ["format", "id", "contract", "area", "ids", "arrange", "steps", "expect"], label, report);
-  if (fixture.format !== "runic.desktop.conformance-scenario/1") report(`${label} has an invalid format.`);
+  if (fixture.format !== "rax.desktop.conformance-scenario/1") report(`${label} has an invalid format.`);
   validateIdentity(fixture.contract, label, report);
   if (typeof fixture.id !== "string" || !dottedId.test(fixture.id)) report(`${label} has an invalid id.`);
   if (!new Set(["lifecycle", "requests", "protocol", "serialization", "cancellation-streaming", "security", "errors"]).has(fixture.area)) {
@@ -248,7 +248,7 @@ export function validateScenario(fixture, label, report, operations) {
 export function readOperationCatalog(path, label, report) {
   const catalog = readJson(path, report);
   if (!hasOnlyKeys(catalog, ["format", "contract", "kinds", "operations"], label, report)) return undefined;
-  if (catalog.format !== "runic.desktop.conformance-operations/1") report(`${label} has an invalid format.`);
+  if (catalog.format !== "rax.desktop.conformance-operations/1") report(`${label} has an invalid format.`);
   validateIdentity(catalog.contract, label, report);
   validateNameArray(catalog.kinds, `${label}.kinds`, report, false);
   if (!Array.isArray(catalog.kinds) || !isObject(catalog.operations)) return undefined;
@@ -367,7 +367,7 @@ export function validateScenarioResources(fixture, label, catalog, report) {
 function validateVector(fixture, label, report) {
   if (!hasOnlyKeys(fixture, ["format", "id", "contract", "area", "profile", "operation", "limits", "input", "expect"], label, report)) return;
   requireKeys(fixture, ["format", "id", "contract", "area", "profile", "operation", "input", "expect"], label, report);
-  if (fixture.format !== "runic.desktop.codec-vector/1") report(`${label} has an invalid format.`);
+  if (fixture.format !== "rax.desktop.codec-vector/1") report(`${label} has an invalid format.`);
   validateIdentity(fixture.contract, label, report);
   if (typeof fixture.id !== "string" || !dottedId.test(fixture.id)) report(`${label} has an invalid id.`);
   if (!new Set(["protocol", "serialization"]).has(fixture.area)) report(`${label} has an invalid area.`);

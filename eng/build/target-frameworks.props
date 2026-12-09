@@ -2,13 +2,13 @@
   <!-- The target frameworks of the shipping libraries (#1460, D088.1): net10.0, the LTS release that applications and the
        templates target, and net11.0, whose build is compiled with runtime async (runtime-async.targets). NuGet gives a
        net11.0 application the net11.0 assets and a net10.0 application the net10.0 ones. A library with a Windows build
-       ships both releases' -windows assets too (RunicLibraryWindowsTargetFrameworks). Tests, tools and examples stay
-       on RunicTargetFramework (eng/build/common.props). -->
+       ships both releases' -windows assets too (RaxLibraryWindowsTargetFrameworks). Tests, tools and examples stay
+       on RaxTargetFramework (eng/build/common.props). -->
   <PropertyGroup>
-    <RunicLibraryTargetFrameworks>net10.0;net11.0</RunicLibraryTargetFrameworks>
-    <RunicLibraryWindowsTargetFrameworks>net10.0-windows;net11.0-windows</RunicLibraryWindowsTargetFrameworks>
+    <RaxLibraryTargetFrameworks>net10.0;net11.0</RaxLibraryTargetFrameworks>
+    <RaxLibraryWindowsTargetFrameworks>net10.0-windows;net11.0-windows</RaxLibraryWindowsTargetFrameworks>
     <!-- The test suites that also run against the libraries' net11.0 builds: one or two of each managed group's, on Linux
          in the managed job (eng/ci/plan.mjs, managedTests). Every other suite, and every other job, runs net10.0. -->
-    <RunicNet11TestTargetFrameworks>net10.0;net11.0</RunicNet11TestTargetFrameworks>
+    <RaxNet11TestTargetFrameworks>net10.0;net11.0</RaxNet11TestTargetFrameworks>
   </PropertyGroup>
 </Project>

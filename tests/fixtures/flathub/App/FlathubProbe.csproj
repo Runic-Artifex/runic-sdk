@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The application that the packaging job's flathub leg builds with dotnet runic package flathub and its build option: from a git
+  <!-- The application that the packaging job's flathub leg builds with dotnet rax package flathub and its build option: from a git
        repository of this directory, offline from the sources the command generates from packages.aot.lock.json and
        Frontend/package-lock.json. It opens no window: opened with its URL scheme, it writes a receipt. -->
   <PropertyGroup>
@@ -8,12 +8,12 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <ApplicationId>org.runic.tests.FlathubProbe</ApplicationId>
+    <ApplicationId>org.rax.tests.FlathubProbe</ApplicationId>
     <ApplicationTitle>Runic Flathub Probe</ApplicationTitle>
     <Version>1.0.0</Version>
-    <Description>Checks the Flathub source build of dotnet runic package</Description>
-    <PackageProjectUrl>https://github.com/Runic-Artifex/runic-sdk</PackageProjectUrl>
-    <RunicApplicationUrlSchemes>runic-flathub-probe</RunicApplicationUrlSchemes>
+    <Description>Checks the Flathub source build of dotnet rax package</Description>
+    <PackageProjectUrl>https://github.com/Runic-Artifex/sdk</PackageProjectUrl>
+    <RaxApplicationUrlSchemes>rax-flathub-probe</RaxApplicationUrlSchemes>
     <!-- The lock files the Flathub sources come from: the NativeAOT restore has its own, for both Flathub
          architectures. -->
     <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>

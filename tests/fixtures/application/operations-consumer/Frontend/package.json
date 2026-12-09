@@ -1,5 +1,5 @@
 {
-  "name": "runic-operations-package-consumer",
+  "name": "rax-operations-package-consumer",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.4",

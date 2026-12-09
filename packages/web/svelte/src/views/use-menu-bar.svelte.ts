@@ -1,5 +1,5 @@
 import { untrack } from "svelte";
-import { getRunicInstance } from "./instance.js";
+import { getRaxInstance } from "./instance.js";
 import {
   BridgeError,
   createMenuBarController,
@@ -45,7 +45,7 @@ export function useMenuBar(options: UseMenuBarOptions = {}): MenuBarHandle {
     accessKeyHints: false, revision: 0, menus: Object.freeze([]),
   }));
   let controller: MenuBarController | undefined;
-  const instance = getRunicInstance();
+  const instance = getRaxInstance();
   $effect.pre(() => untrack(() => {
     // The menu bar of the component's Runic instance.
     const created = instance.run(() => createMenuBarController(controllerOptions));
@@ -62,7 +62,7 @@ export function useMenuBar(options: UseMenuBarOptions = {}): MenuBarHandle {
     get state() { return state; },
     invoke: item => controller
       ? controller.invoke(item)
-      : Promise.reject(new BridgeError("disconnected", "The menu bar is not connected yet.", { route: "runic.menu-bar" })),
+      : Promise.reject(new BridgeError("disconnected", "The menu bar is not connected yet.", { route: "rax.menu-bar" })),
     handleKeyDown: event => controller?.handleKeyDown(event) ?? false,
   };
 }

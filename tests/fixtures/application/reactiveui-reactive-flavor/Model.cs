@@ -6,8 +6,8 @@ using ReactiveUI.Reactive;
 using ReactiveUI.SourceGenerators;
 using ReactiveUI.Validation.Reactive.Extensions;
 using ReactiveUI.Validation.Reactive.Helpers;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
 
 namespace ReactiveUiReactiveFlavorProof
 {
@@ -35,12 +35,12 @@ namespace ReactiveUiReactiveFlavorProof
         public ReactiveCommand<Unit, int> DisableCommand { get; }
 
         // #472 in the System.Reactive flavor: the page sends the key, the Bridge resolves the item.
-        [RunicCommandKey(nameof(FindItem))]
+        [RaxCommandKey(nameof(FindItem))]
         public ReactiveCommand<FlavorItem, Unit> RemoveCommand { get; } = ReactiveCommand.Create<FlavorItem>(item => item.Removed = true);
 
         public FlavorItem? FindItem(int id) => id == Item.Id ? Item : null;
 
-        [RunicIgnore]
+        [RaxIgnore]
         public FlavorItem Item { get; } = new(7);
     }
 
@@ -52,7 +52,7 @@ namespace ReactiveUiReactiveFlavorProof
         public System.IO.Stream? Data { get; init; }
     }
 
-    public sealed partial class FlavorView : ReactiveRunicView<FlavorModel>
+    public sealed partial class FlavorView : ReactiveRaxView<FlavorModel>
     {
     }
 
@@ -75,7 +75,7 @@ namespace ReactiveUiReactiveFlavorProof
         public ReactiveCommand<Unit, Unit> OpenCommand { get; }
     }
 
-    public sealed partial class FlavorShellWindow : RunicWindow<FlavorShellModel>
+    public sealed partial class FlavorShellWindow : RaxWindow<FlavorShellModel>
     {
     }
 
@@ -132,7 +132,7 @@ namespace ReactiveUiReactiveFlavorProof
         }
     }
 
-    public sealed partial class FlavorValidationWindow : RunicWindow<FlavorValidationModel>
+    public sealed partial class FlavorValidationWindow : RaxWindow<FlavorValidationModel>
     {
     }
 
@@ -140,13 +140,13 @@ namespace ReactiveUiReactiveFlavorProof
     // navigator disposes the page only after their work ended (I-192), not when their calls returned `cancelled`.
     public sealed class FlavorRetireShellModel : ReactiveObject
     {
-        public FlavorRetireShellModel(Runic.Navigation.RunicNavigator navigator) =>
+        public FlavorRetireShellModel(RunicArtifex.Navigation.RaxNavigator navigator) =>
             Main = navigator.CreateRegion<FlavorRetirePageModel>(this);
 
-        public Runic.Navigation.NavigationRegion<FlavorRetirePageModel> Main { get; }
+        public RunicArtifex.Navigation.NavigationRegion<FlavorRetirePageModel> Main { get; }
     }
 
-    public sealed partial class FlavorRetireShellWindow : RunicWindow<FlavorRetireShellModel>
+    public sealed partial class FlavorRetireShellWindow : RaxWindow<FlavorRetireShellModel>
     {
     }
 
@@ -178,10 +178,10 @@ namespace ReactiveUiReactiveFlavorProof
             }, outputScheduler: commandScheduler);
         }
 
-        [RunicOperationRetirement(RunicOperationRetirement.Cancel)]
+        [RaxOperationRetirement(RaxOperationRetirement.Cancel)]
         public ReactiveCommand<Unit, Unit> UploadCommand { get; }
 
-        [RunicOperationRetirement(RunicOperationRetirement.Cancel)]
+        [RaxOperationRetirement(RaxOperationRetirement.Cancel)]
         public ReactiveCommand<Unit, Unit> LateCommand { get; }
 
         internal TaskCompletionSource Started { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -197,7 +197,7 @@ namespace ReactiveUiReactiveFlavorProof
         }
     }
 
-    public sealed partial class FlavorRetirePageView : ReactiveRunicView<FlavorRetirePageModel>
+    public sealed partial class FlavorRetirePageView : ReactiveRaxView<FlavorRetirePageModel>
     {
     }
 }

@@ -16,7 +16,7 @@ export interface AppearancePushChannel {
 
 /** The channel of the instance with `slots`, which every copy of the package shares. */
 export function appearancePushChannel(slots: Slots): AppearancePushChannel {
-  return (slots[Symbol.for("runic.views.appearance")] ??= { push: undefined, received: undefined }) as AppearancePushChannel;
+  return (slots[Symbol.for("rax.views.appearance")] ??= { push: undefined, received: undefined }) as AppearancePushChannel;
 }
 
 /**

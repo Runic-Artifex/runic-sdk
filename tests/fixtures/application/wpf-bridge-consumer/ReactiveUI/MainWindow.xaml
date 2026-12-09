@@ -6,6 +6,6 @@
         Title="Notes">
   <!-- A local type makes WPF compile its temporary *_wpftmp assembly, after the Bridge is generated. -->
   <local:NotesHost>
-    <rv:RunicViewHost />
+    <rv:RaxViewHost />
   </local:NotesHost>
 </Window>

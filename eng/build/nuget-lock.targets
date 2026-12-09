@@ -1,29 +1,29 @@
 <Project>
   <!-- NuGet lock files pin the transitive graph of the RID-neutral restore of
-       RunicSdk.Core.slnx. A project opts in by committing its lock file, and
+       RunicArtifexSdk.Core.slnx. A project opts in by committing its lock file, and
        `bun run lock:nuget` regenerates them. A publish command's RuntimeIdentifier
        and PublishAot flow into every referenced project and change its package
        graph, so those restores read a lock path that never exists and stay
        unlocked; Directory.Packages.props still pins their direct versions. So do
-       builds with -p:RunicDesktopServer=Native, whose executables leave out
-       their Runic.Desktop.Kestrel reference.
+       builds with -p:RaxDesktopServer=Native, whose executables leave out
+       their RunicArtifex.Desktop.Kestrel reference.
        CI (CI=true) restores in locked mode.
-       The train feed (eng/ci/train-feed.mjs, RUNIC_TRAIN_FEED) holds the Runic Command Line and Runic Translations
+       The train feed (eng/ci/train-feed.mjs, RAX_TRAIN_FEED) holds the Runic Command Line and Runic Translations
        releases of this train before they are on nuget.org. A candidate built from another commit than the published
        one is not the package nuget.org will serve, and a later candidate of one version differs again, so a lock
        file cannot pin them (NU1403); the signature nuget.org adds is outside the lock hash. Those restores
        add the feed as a source and stay unlocked like the RID-specific ones, against a lock path in obj/. A CI run
        built that way cannot be published (eng/release/ci-run.mjs). `bun run lock:nuget` with the feed still writes
        the committed lock files; they must be written again once the releases are on nuget.org (eng/train/README.md). -->
-  <PropertyGroup Condition="'$(RUNIC_TRAIN_FEED)' != ''">
-    <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(RUNIC_TRAIN_FEED)</RestoreAdditionalProjectSources>
+  <PropertyGroup Condition="'$(RAX_TRAIN_FEED)' != ''">
+    <RestoreAdditionalProjectSources>$(RestoreAdditionalProjectSources);$(RAX_TRAIN_FEED)</RestoreAdditionalProjectSources>
   </PropertyGroup>
   <PropertyGroup>
-    <_RunicLockable Condition="'$(RuntimeIdentifier)' == '' and '$(PublishAot)' != 'true' and '$(RunicDesktopServer)' != 'Native' and ('$(RUNIC_TRAIN_FEED)' == '' or '$(RunicUpdateLockFiles)' == 'true')">true</_RunicLockable>
-    <_RunicLockFile>$(NuGetLockFilePath)</_RunicLockFile>
-    <_RunicLockFile Condition="'$(_RunicLockFile)' == ''">packages.lock.json</_RunicLockFile>
-    <RestorePackagesWithLockFile Condition="'$(_RunicLockable)' == 'true' and ('$(RunicUpdateLockFiles)' == 'true' or Exists('$(MSBuildProjectDirectory)/$(_RunicLockFile)'))">true</RestorePackagesWithLockFile>
-    <NuGetLockFilePath Condition="'$(_RunicLockable)' != 'true'">$(BaseIntermediateOutputPath)runic-unlocked-restore/packages.lock.json</NuGetLockFilePath>
-    <RestoreLockedMode Condition="'$(RestorePackagesWithLockFile)' == 'true' and '$(CI)' == 'true' and '$(RunicUpdateLockFiles)' != 'true'">true</RestoreLockedMode>
+    <_RaxLockable Condition="'$(RuntimeIdentifier)' == '' and '$(PublishAot)' != 'true' and '$(RaxDesktopServer)' != 'Native' and ('$(RAX_TRAIN_FEED)' == '' or '$(RaxUpdateLockFiles)' == 'true')">true</_RaxLockable>
+    <_RaxLockFile>$(NuGetLockFilePath)</_RaxLockFile>
+    <_RaxLockFile Condition="'$(_RaxLockFile)' == ''">packages.lock.json</_RaxLockFile>
+    <RestorePackagesWithLockFile Condition="'$(_RaxLockable)' == 'true' and ('$(RaxUpdateLockFiles)' == 'true' or Exists('$(MSBuildProjectDirectory)/$(_RaxLockFile)'))">true</RestorePackagesWithLockFile>
+    <NuGetLockFilePath Condition="'$(_RaxLockable)' != 'true'">$(BaseIntermediateOutputPath)rax-unlocked-restore/packages.lock.json</NuGetLockFilePath>
+    <RestoreLockedMode Condition="'$(RestorePackagesWithLockFile)' == 'true' and '$(CI)' == 'true' and '$(RaxUpdateLockFiles)' != 'true'">true</RestoreLockedMode>
   </PropertyGroup>
 </Project>

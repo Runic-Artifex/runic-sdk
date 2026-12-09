@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <TargetFramework>net10.0</TargetFramework>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Linux.DBus/RunicArtifex.Platform.Linux.DBus.csproj" />
+    <!-- The package's analyzer and props, as a project reference instead of the packed package. -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Linux.DBus.Generator/RunicArtifex.Platform.Linux.DBus.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"
+        UndefineProperties="RuntimeIdentifier;SelfContained;PublishAot;IlcTreatWarningsAsErrors" />
+    <AdditionalFiles Include="Interfaces/org.rax.Test.Media.xml" RaxDBusMode="Proxy,Service" RaxDBusNamespace="RunicArtifex.Platform.Linux.DBus.Tests.Generated" />
+  </ItemGroup>
+  <Import Project="../../../packages/dotnet/RunicArtifex.Platform.Linux.DBus/buildTransitive/RunicArtifex.Platform.Linux.DBus.props" />
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

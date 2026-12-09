@@ -65,7 +65,7 @@ class Scenario {
   private readonly reportError: ((error: unknown) => void) | undefined;
 
   constructor() {
-    (globalThis as { __runicBridge?: unknown }).__runicBridge = this.host.bridge;
+    (globalThis as { __raxBridge?: unknown }).__raxBridge = this.host.bridge;
     this.stops.push(onBridgeDiagnostic(diagnostic => { this.diagnostics.push(diagnostic.code); }));
     // The runtime reports errors it cannot throw to a caller, such as a `failure` push, with `reportError`.
     const page = globalThis as { reportError?: ((error: unknown) => void) | undefined };
@@ -80,7 +80,7 @@ class Scenario {
     for (const stop of this.stops) stop();
     for (const view of this.clients.values()) view.dispose();
     this.host.disconnect();
-    delete (globalThis as { __runicBridge?: unknown }).__runicBridge;
+    delete (globalThis as { __raxBridge?: unknown }).__raxBridge;
     await idle();
     (globalThis as { reportError?: ((error: unknown) => void) | undefined }).reportError = this.reportError;
     useRealClock();

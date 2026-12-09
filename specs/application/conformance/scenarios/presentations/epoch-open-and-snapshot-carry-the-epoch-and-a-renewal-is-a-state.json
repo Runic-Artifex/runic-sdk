@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "presentations.epoch-open-and-snapshot-carry-the-epoch-and-a-renewal-is-a-state.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "presentations",
   "roles": ["producer","client"],
   "description": "With presentation-epoch/1, open and snapshot replies carry the route's epoch. A renewal that changes no member is a state at a new revision with a new epoch; the client notifies no subscriber and sends the new epoch with its next scoped command.",

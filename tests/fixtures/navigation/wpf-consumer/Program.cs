@@ -1,4 +1,4 @@
-// A WPF app that uses only the packed Runic.Navigation.Wpf (W240-001 §11). With --smoke it shows
+// A WPF app that uses only the packed RunicArtifex.Navigation.Wpf (W240-001 §11). With --smoke it shows
 // its window off-screen, pushes a page, goes back with BrowseBack and exits 0.
 using System.Diagnostics;
 using System.Windows;
@@ -6,8 +6,8 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Navigation;
-using Runic.Navigation.Wpf;
+using RunicArtifex.Navigation;
+using RunicArtifex.Navigation.Wpf;
 
 namespace WpfConsumer;
 
@@ -26,7 +26,7 @@ public static class Program
             app.Shutdown(1);
         };
         var services = new ServiceCollection()
-            .AddRunicWpfNavigation(options => options.MapView<HomeViewModel, HomeView>().MapView<DetailViewModel, DetailView>())
+            .AddRaxWpfNavigation(options => options.MapView<HomeViewModel, HomeView>().MapView<DetailViewModel, DetailView>())
             .AddSingleton<MainNavigation>()
             .AddSingleton<DialogNavigation>()
             .AddSingleton<ShellViewModel>()
@@ -106,13 +106,13 @@ public static class Program
 // The region holder: nested ViewModels inject it instead of the shell.
 public sealed class MainNavigation
 {
-    public MainNavigation(RunicNavigator navigator) => Region = navigator.CreateRegion<object>(this);
+    public MainNavigation(RaxNavigator navigator) => Region = navigator.CreateRegion<object>(this);
     public NavigationRegion<object> Region { get; }
 }
 
 public sealed class DialogNavigation
 {
-    public DialogNavigation(RunicNavigator navigator) => Region = navigator.CreateRegion<object>(this);
+    public DialogNavigation(RaxNavigator navigator) => Region = navigator.CreateRegion<object>(this);
     public NavigationRegion<object> Region { get; }
 }
 

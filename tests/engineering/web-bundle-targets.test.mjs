@@ -9,17 +9,17 @@ import { validate } from "../../eng/json-schema.mjs";
 import { configuration, root } from "../../eng/run.mjs";
 
 // D082, split CI: the Views targets write a web bundle (rax.web-bundle/1, specs/application/web-bundle.md) with
-// RunicApplicationFrontendBundleDirectory. These tests run the targets on small projects that import them, with a
+// RaxApplicationFrontendBundleDirectory. These tests run the targets on small projects that import them, with a
 // contract IR, generated clients and a built page written as the generator and the frontend build would, and run the
 // generator tool, which writes the bundle on .NET alone.
-const targets = resolve(root, "packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets");
+const targets = resolve(root, "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets");
 const schema = JSON.parse(readFileSync(resolve(root, "specs/application/web-bundle/web-bundle.schema.json"), "utf8"));
 let directory;
 
 before(() => {
-  directory = mkdtempSync(join(tmpdir(), "runic-web-bundle-"));
+  directory = mkdtempSync(join(tmpdir(), "rax-web-bundle-"));
   // The targets run the generator tool from its build output, as a source-tree build does.
-  const build = spawnSync("dotnet", ["build", resolve(root, "tools/Runic.Application.Views.Codegen"), "-c", configuration,
+  const build = spawnSync("dotnet", ["build", resolve(root, "tools/RunicArtifex.Application.Views.Codegen"), "-c", configuration,
     "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:q", "-clp:NoSummary"], { cwd: root, encoding: "utf8" });
   assert.equal(build.status, 0, build.stdout + build.stderr);
 });
@@ -30,7 +30,7 @@ after(() => {
 
 const fingerprint = text => createHash("sha256").update(text).digest("hex").toUpperCase();
 
-// The Microsoft.NET.Sdk targets that RunicViewsCollectReferencedFrontends depends on.
+// The Microsoft.NET.Sdk targets that RaxViewsCollectReferencedFrontends depends on.
 const sdkStubs = `  <Target Name="AssignProjectConfiguration" />
   <Target Name="_GetProjectReferenceTargetFrameworkProperties" />
   <Target Name="_SplitProjectReferencesByFileExistence">
@@ -44,7 +44,7 @@ function project(solution, name, { kind = "application", host = "", views = [`${
   const folder = join(solution, name);
   const frontend = join(folder, "frontend");
   const generated = join(frontend, "src/generated");
-  const bridge = join(folder, "obj", configuration, "net10.0", "runic-bridge");
+  const bridge = join(folder, "obj", configuration, "net10.0", "rax-bridge");
   mkdirSync(generated, { recursive: true });
   mkdirSync(bridge, { recursive: true });
   writeFileSync(join(frontend, "package.json"), JSON.stringify({ name: name.toLowerCase(), private: true }));
@@ -56,14 +56,14 @@ function project(solution, name, { kind = "application", host = "", views = [`${
   const outputType = kind === "application" ? "Exe" : "Library";
   writeFileSync(join(folder, `${name}.proj`), `<Project>
   <PropertyGroup>
-    <RunicApplicationFrontendGenerationEnabled>true</RunicApplicationFrontendGenerationEnabled>
-    <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)/frontend</RunicApplicationFrontendDirectory>
-    <RunicApplicationFrontendBuildCommand>node build.mjs</RunicApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendGenerationEnabled>true</RaxApplicationFrontendGenerationEnabled>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/frontend</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendBuildCommand>node build.mjs</RaxApplicationFrontendBuildCommand>
     <Configuration>${configuration}</Configuration>
     <TargetFramework>net10.0</TargetFramework>
     <OutputType>${outputType}</OutputType>
     <TargetDir>$(MSBuildProjectDirectory)/bin/</TargetDir>
-${kind === "clientLibrary" ? "    <RunicApplicationFrontendClientLibrary>true</RunicApplicationFrontendClientLibrary>\n" : ""}${host ? `    <RunicApplicationHost>${host}</RunicApplicationHost>\n` : ""}${properties}
+${kind === "clientLibrary" ? "    <RaxApplicationFrontendClientLibrary>true</RaxApplicationFrontendClientLibrary>\n" : ""}${host ? `    <RaxApplicationHost>${host}</RaxApplicationHost>\n` : ""}${properties}
   </PropertyGroup>
   <ItemGroup>
 ${references.map(reference => `    <ProjectReference Include="../${reference}/${reference}.proj" />`).join("\n")}
@@ -87,13 +87,13 @@ function writePage(folder, page) {
 
 function writeIr(folder, unit, views, clientLibrary = false) {
   const ir = {
-    format: "runic.views.contract-ir/1",
+    format: "rax.views.contract-ir/1",
     producer: { language: "csharp", tool: "test", unit, ...(clientLibrary ? { clientLibrary: true } : {}) },
     views: views.map(view => typeof view === "string" ? { id: view, fingerprint: fingerprint(view) } : view)
       .map(({ id, fingerprint }) => ({ id, name: id.split(".").at(-1).replace(/ViewModel$/, ""), fingerprint, kinds: ["default"], members: [], commands: [] })),
     types: {}, sources: {},
   };
-  writeFileSync(join(folder, "obj", configuration, "net10.0", "runic-bridge", "contract.ir.json"), JSON.stringify(ir));
+  writeFileSync(join(folder, "obj", configuration, "net10.0", "rax-bridge", "contract.ir.json"), JSON.stringify(ir));
 }
 
 function msbuild(project, { targets: run, properties = [], env = {}, cwd } = {}) {
@@ -105,7 +105,7 @@ function msbuild(project, { targets: run, properties = [], env = {}, cwd } = {})
 }
 
 const write = (project, bundle, options = {}) =>
-  msbuild(project, { targets: "RunicViewsWriteWebBundle", ...options, properties: [`RunicApplicationFrontendBundleDirectory=${bundle}`, ...(options.properties ?? [])] });
+  msbuild(project, { targets: "RaxViewsWriteWebBundle", ...options, properties: [`RaxApplicationFrontendBundleDirectory=${bundle}`, ...(options.properties ?? [])] });
 
 // Errors and warnings as MSBuild logs them, once each, without the project suffix.
 const reported = (output, kind) => [...new Set(output.split("\n").filter(line => new RegExp(`^\\S.* ${kind} [A-Z]+\\d+:`).test(line))
@@ -120,7 +120,7 @@ test("a solution's projects write their entries side by side, and web-bundle.jso
   // A WPF application's model project (a library with a page), a client library (a package, no page) and the application.
   const model = project(solution, "Acme.Model", { kind: "library", page: { "model.html": "<p>model</p>" } });
   const shared = project(solution, "Acme.Shared", { kind: "clientLibrary", page: { "index.js": "export {};" },
-    properties: "    <RunicApplicationFrontendBuildEnabled>false</RunicApplicationFrontendBuildEnabled>" });
+    properties: "    <RaxApplicationFrontendBuildEnabled>false</RaxApplicationFrontendBuildEnabled>" });
   const app = project(solution, "Acme.App", { host: "desktop", views: ["Acme.App.CounterViewModel", "Acme.Shared.AboutViewModel"],
     page: { "index.html": "<p>app</p>", "assets/index-1.js": "export {};" }, references: ["Acme.Model", "Acme.Shared"],
     properties: "    <Optimize>true</Optimize>" });
@@ -134,7 +134,7 @@ test("a solution's projects write their entries side by side, and web-bundle.jso
   const written = manifest(bundle);
   assert.deepEqual(validate(schema, written), []);
   assert.equal(written.format, "rax.web-bundle/1");
-  assert.equal(written.producer.name, "Runic.Application.Views");
+  assert.equal(written.producer.name, "RunicArtifex.Application.Views");
   assert.deepEqual(written.projects.map(entry => [entry.assembly, entry.kind]),
     [["Acme.App", "application"], ["Acme.Model", "library"], ["Acme.Shared", "clientLibrary"]]);
 
@@ -147,7 +147,7 @@ test("a solution's projects write their entries side by side, and web-bundle.jso
     { id: "Acme.Shared.AboutViewModel", fingerprint: fingerprint("Acme.Shared.AboutViewModel") },
   ]);
   assert.equal(appEntry.contracts.irSha256,
-    createHash("sha256").update(readFileSync(join(app.folder, "obj", configuration, "net10.0", "runic-bridge", "contract.ir.json"))).digest("hex"));
+    createHash("sha256").update(readFileSync(join(app.folder, "obj", configuration, "net10.0", "rax-bridge", "contract.ir.json"))).digest("hex"));
   assert.equal(appEntry.frontend.buildCommand, "node build.mjs");
   assert.equal(sharedEntry.frontend.buildCommand, undefined, "the client library's package build is off");
 
@@ -178,7 +178,7 @@ test("projects that write at the same time all end up in web-bundle.json", async
   const projects = Array.from({ length: 4 }, (_, index) => project(solution, `Parallel${index}`));
   const bundle = join(solution, "bundle");
   const results = await Promise.all(projects.map(item => new Promise(done => {
-    const child = spawn("dotnet", ["msbuild", item.file, "-t:RunicViewsWriteWebBundle", `-p:RunicApplicationFrontendBundleDirectory=${bundle}`,
+    const child = spawn("dotnet", ["msbuild", item.file, "-t:RaxViewsWriteWebBundle", `-p:RaxApplicationFrontendBundleDirectory=${bundle}`,
       "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:m"], { cwd: item.folder, env: { ...process.env, NODE_ENV: "" } });
     let output = "";
     child.stdout.on("data", data => output += data);
@@ -189,31 +189,31 @@ test("projects that write at the same time all end up in web-bundle.json", async
   assert.deepEqual(manifest(bundle).projects.map(entry => entry.assembly), projects.map(item => item.name));
 });
 
-test("RUNICBRIDGE092: a project whose frontend build is off writes no bundle, and neither does a prebuilt build", () => {
+test("RAXBRIDGE092: a project whose frontend build is off writes no bundle, and neither does a prebuilt build", () => {
   const solution = join(directory, "build-off");
-  const app = project(solution, "Off.App", { properties: "    <RunicApplicationFrontendBuildEnabled>false</RunicApplicationFrontendBuildEnabled>" });
+  const app = project(solution, "Off.App", { properties: "    <RaxApplicationFrontendBuildEnabled>false</RaxApplicationFrontendBuildEnabled>" });
   let result = write(app, join(solution, "bundle"));
   assert.notEqual(result.status, 0);
   assert.deepEqual(reported(result.output, "error").map(line => line.replace(/^.*?: error/, "error")), [
-    "error RUNICBRIDGE092: RunicApplicationFrontendBundleDirectory asks for a web bundle, but Off.App does not build its frontend in this build (RunicApplicationFrontendBuildEnabled is false), so the bundle would carry an old page or none. Write the bundle with a build that builds the frontend (dotnet build -c Release -p:RunicApplicationFrontendBundleDirectory=...), without dotnet runic dev running.",
+    "error RAXBRIDGE092: RaxApplicationFrontendBundleDirectory asks for a web bundle, but Off.App does not build its frontend in this build (RaxApplicationFrontendBuildEnabled is false), so the bundle would carry an old page or none. Write the bundle with a build that builds the frontend (dotnet build -c Release -p:RaxApplicationFrontendBundleDirectory=...), without dotnet rax dev running.",
   ]);
   assert.equal(existsSync(join(solution, "bundle/web-bundle.json")), false);
 
-  // dotnet runic dev serves the page.
+  // dotnet rax dev serves the page.
   const served = project(solution, "Served.App");
-  result = write(served, join(solution, "bundle"), { properties: [`RunicApplicationFrontendDevSessionProject=${served.file}`] });
-  assert.match(result.output, /error RUNICBRIDGE092: .*\(dotnet runic dev serves its frontend\)/);
+  result = write(served, join(solution, "bundle"), { properties: [`RaxApplicationFrontendDevSessionProject=${served.file}`] });
+  assert.match(result.output, /error RAXBRIDGE092: .*\(dotnet rax dev serves its frontend\)/);
 
   // A frontend build that wrote nothing.
   const empty = project(solution, "Empty.App", { page: null });
   result = write(empty, join(solution, "bundle"));
   assert.notEqual(result.status, 0);
-  assert.match(result.output, /error RUNICBRIDGE092: Empty\.App's frontend build wrote no files to .*dist/);
+  assert.match(result.output, /error RAXBRIDGE092: Empty\.App's frontend build wrote no files to .*dist/);
 });
 
-// RunicApplicationFrontendPrebuiltDirectory: each project takes its page from its entry, after the check.
-const prebuilt = (project, bundle, { targets: run = "RunicViewsCheckPrebuiltFrontend", properties = [], ...options } = {}) =>
-  msbuild(project, { targets: run, ...options, properties: [`RunicApplicationFrontendPrebuiltDirectory=${bundle}`, ...properties] });
+// RaxApplicationFrontendPrebuiltDirectory: each project takes its page from its entry, after the check.
+const prebuilt = (project, bundle, { targets: run = "RaxViewsCheckPrebuiltFrontend", properties = [], ...options } = {}) =>
+  msbuild(project, { targets: run, ...options, properties: [`RaxApplicationFrontendPrebuiltDirectory=${bundle}`, ...properties] });
 
 const evaluate = (project, properties, names) => {
   const result = spawnSync("dotnet", ["msbuild", project.file, ...names.map(name => `-getProperty:${name}`),
@@ -234,19 +234,19 @@ function bundledSolution(name) {
 
 test("a prebuilt build takes each project's page from its entry and installs, builds and emits nothing", () => {
   const { solution, model, app, bundle } = bundledSolution("prebuilt");
-  const properties = evaluate(app, [`RunicApplicationFrontendPrebuiltDirectory=bundle`],
-    ["RunicApplicationFrontendBuildEnabled", "_RunicFrontendInstallMode", "_RunicApplicationFrontendOutputPath"]);
+  const properties = evaluate(app, [`RaxApplicationFrontendPrebuiltDirectory=bundle`],
+    ["RaxApplicationFrontendBuildEnabled", "_RaxFrontendInstallMode", "_RaxApplicationFrontendOutputPath"]);
   assert.deepEqual(properties, {
-    RunicApplicationFrontendBuildEnabled: "false",
-    _RunicFrontendInstallMode: "Never",
-    _RunicApplicationFrontendOutputPath: `${join(app.folder, "bundle/projects/Acme.App/www")}/`,
+    RaxApplicationFrontendBuildEnabled: "false",
+    _RaxFrontendInstallMode: "Never",
+    _RaxApplicationFrontendOutputPath: `${join(app.folder, "bundle/projects/Acme.App/www")}/`,
   }, "a relative directory is relative to where the build starts, here the project's folder");
 
   // The projects' own dist/ is not what the build copies.
   writePage(app.folder, { "stale.html": "<p>stale</p>" });
   writePage(model.folder, null);
   for (const item of [model, app]) {
-    const result = prebuilt(item, bundle, { targets: "RunicViewsCheckPrebuiltFrontend;RunicViewsCopyReferencedFrontends;RunicViewsCopyFrontend" });
+    const result = prebuilt(item, bundle, { targets: "RaxViewsCheckPrebuiltFrontend;RaxViewsCopyReferencedFrontends;RaxViewsCopyFrontend" });
     assert.equal(result.status, 0, result.output);
     assert.deepEqual(reported(result.output, "warning"), []);
     assert.match(result.output, new RegExp(`Web bundle: ${item.name.replaceAll(".", "\\.")} takes its frontend from .*bundle/ \\(\\d Views? match`));
@@ -257,81 +257,81 @@ test("a prebuilt build takes each project's page from its entry and installs, bu
   mkdirSync(bin);
   // MSBuild's Exec runs its commands with sh.
   for (const tool of ["dotnet", "sh"]) symlinkSync(spawnSync("sh", ["-c", `command -v ${tool}`], { encoding: "utf8" }).stdout.trim(), join(bin, tool));
-  let result = msbuild(app, { targets: "RunicViewsGenerateClients", env: { PATH: bin }, properties: ["RunicApplicationFrontendInstallMode=Never"] });
-  assert.match(result.output, /error RUNICBRIDGE084: .* declares Runic Views, whose TypeScript clients .* but neither node nor bun is on PATH/);
-  result = prebuilt(app, bundle, { targets: "RunicViewsGenerateClients;RunicViewsCheckPrebuiltFrontend", env: { PATH: bin } });
+  let result = msbuild(app, { targets: "RaxViewsGenerateClients", env: { PATH: bin }, properties: ["RaxApplicationFrontendInstallMode=Never"] });
+  assert.match(result.output, /error RAXBRIDGE084: .* declares Runic Views, whose TypeScript clients .* but neither node nor bun is on PATH/);
+  result = prebuilt(app, bundle, { targets: "RaxViewsGenerateClients;RaxViewsCheckPrebuiltFrontend", env: { PATH: bin } });
   assert.equal(result.status, 0, result.output);
-  assert.doesNotMatch(result.output, /RUNICBRIDGE084/);
+  assert.doesNotMatch(result.output, /RAXBRIDGE084/);
 });
 
-test("RUNICBRIDGE094: a View that changed, or that only the bundle or the build has, is an error naming it and both fingerprints", () => {
+test("RAXBRIDGE094: a View that changed, or that only the bundle or the build has, is an error naming it and both fingerprints", () => {
   const { app, bundle } = bundledSolution("contract");
   const changed = fingerprint("changed");
   writeIr(app.folder, "Acme.App", [{ id: "Acme.App.CounterViewModel", fingerprint: changed }, "Acme.App.NotesViewModel"]);
   let result = prebuilt(app, bundle);
   assert.notEqual(result.status, 0);
-  const advice = "Build the bundle from the same commit, or set RunicApplicationFrontendPrebuiltCheck=warning to publish anyway.";
+  const advice = "Build the bundle from the same commit, or set RaxApplicationFrontendPrebuiltCheck=warning to publish anyway.";
   const errors = reported(result.output, "error").map(line => line.replace(/^.*?: error/, "error"));
-  for (const line of errors) assert.match(line, / See https:\/\/github\.com\/Runic-Artifex\/runic-sdk\/blob\/v[^/]+\/docs\/diagnostics\.md#runicbridge094$/);
+  for (const line of errors) assert.match(line, / See https:\/\/github\.com\/Runic-Artifex\/sdk\/blob\/v[^/]+\/docs\/diagnostics\.md#raxbridge094$/);
   assert.deepEqual(errors.map(line => line.replace(/ See https:\S+$/, "")), [
-    `error RUNICBRIDGE094: The prebuilt frontend in ${bundle}/ was built from other ViewModels: Acme.App.CounterViewModel is ${changed} in this build and ${fingerprint("Acme.App.CounterViewModel")} in the bundle. ${advice}`,
-    `error RUNICBRIDGE094: The prebuilt frontend in ${bundle}/ was built from other ViewModels: Acme.App.NotesViewModel is ${fingerprint("Acme.App.NotesViewModel")} in this build and missing from the bundle's Acme.App. ${advice}`,
-    `error RUNICBRIDGE094: The prebuilt frontend in ${bundle}/ was built from other ViewModels: Acme.App.SettingsViewModel is ${fingerprint("Acme.App.SettingsViewModel")} in the bundle's Acme.App and not in this build. ${advice}`,
+    `error RAXBRIDGE094: The prebuilt frontend in ${bundle}/ was built from other ViewModels: Acme.App.CounterViewModel is ${changed} in this build and ${fingerprint("Acme.App.CounterViewModel")} in the bundle. ${advice}`,
+    `error RAXBRIDGE094: The prebuilt frontend in ${bundle}/ was built from other ViewModels: Acme.App.NotesViewModel is ${fingerprint("Acme.App.NotesViewModel")} in this build and missing from the bundle's Acme.App. ${advice}`,
+    `error RAXBRIDGE094: The prebuilt frontend in ${bundle}/ was built from other ViewModels: Acme.App.SettingsViewModel is ${fingerprint("Acme.App.SettingsViewModel")} in the bundle's Acme.App and not in this build. ${advice}`,
   ]);
 
   // warning publishes anyway.
-  result = prebuilt(app, bundle, { targets: "RunicViewsCheckPrebuiltFrontend;RunicViewsCopyFrontend", properties: ["RunicApplicationFrontendPrebuiltCheck=Warning"] });
+  result = prebuilt(app, bundle, { targets: "RaxViewsCheckPrebuiltFrontend;RaxViewsCopyFrontend", properties: ["RaxApplicationFrontendPrebuiltCheck=Warning"] });
   assert.equal(result.status, 0, result.output);
   assert.deepEqual(reported(result.output, "error"), []);
-  assert.equal(reported(result.output, "warning").filter(line => line.includes("warning RUNICBRIDGE094:")).length, 3);
+  assert.equal(reported(result.output, "warning").filter(line => line.includes("warning RAXBRIDGE094:")).length, 3);
   assert.deepEqual(files(join(app.folder, "bin/www")), ["assets/index-1.js", "index.html"]);
 });
 
-test("RUNICBRIDGE095 and RUNICBRIDGE096: a page built for another host, or a development page in an optimized build", () => {
+test("RAXBRIDGE095 and RAXBRIDGE096: a page built for another host, or a development page in an optimized build", () => {
   const { app, bundle } = bundledSolution("settings");
-  let result = prebuilt(app, bundle, { properties: ["RunicApplicationHost=cswebui"] });
+  let result = prebuilt(app, bundle, { properties: ["RaxApplicationHost=cswebui"] });
   assert.notEqual(result.status, 0);
-  assert.match(result.output, /error RUNICBRIDGE095: The prebuilt frontend of Acme\.App in .* was built for the host 'desktop' \(RUNIC_APPLICATION_HOST\), but this build runs it on 'cswebui'\. Write the bundle with the same RunicApplicationHost, or set RunicApplicationFrontendPrebuiltCheck=warning to publish anyway\./);
-  result = prebuilt(app, bundle, { properties: ["RunicApplicationHost=cswebui", "RunicApplicationFrontendPrebuiltCheck=warning"] });
+  assert.match(result.output, /error RAXBRIDGE095: The prebuilt frontend of Acme\.App in .* was built for the host 'desktop' \(RAX_APPLICATION_HOST\), but this build runs it on 'cswebui'\. Write the bundle with the same RaxApplicationHost, or set RaxApplicationFrontendPrebuiltCheck=warning to publish anyway\./);
+  result = prebuilt(app, bundle, { properties: ["RaxApplicationHost=cswebui", "RaxApplicationFrontendPrebuiltCheck=warning"] });
   assert.equal(result.status, 0, result.output);
-  assert.match(result.output, /warning RUNICBRIDGE095:/);
+  assert.match(result.output, /warning RAXBRIDGE095:/);
 
   // The bundle was written by a build that is not optimized, so its page has no NODE_ENV.
   result = prebuilt(app, bundle, { properties: ["Optimize=true"] });
   assert.equal(result.status, 0, result.output);
-  assert.match(result.output, /Acme\.App\.proj : warning RUNICBRIDGE096: The prebuilt frontend of Acme\.App in .* is a development build \(NODE_ENV unset, configuration \w+\), and this build is optimized \(\w+\)\. Write the bundle with -c Release, as the publish runs\./);
-  // With TreatWarningsAsErrors, as for the other RUNICBRIDGE warnings.
+  assert.match(result.output, /Acme\.App\.proj : warning RAXBRIDGE096: The prebuilt frontend of Acme\.App in .* is a development build \(NODE_ENV unset, configuration \w+\), and this build is optimized \(\w+\)\. Write the bundle with -c Release, as the publish runs\./);
+  // With TreatWarningsAsErrors, as for the other RAXBRIDGE warnings.
   result = prebuilt(app, bundle, { properties: ["Optimize=true", "TreatWarningsAsErrors=true"] });
   assert.notEqual(result.status, 0);
 });
 
-test("RUNICBRIDGE093 and RUNICBRIDGE092: an unusable prebuilt directory, and a build that would write and take a bundle", () => {
+test("RAXBRIDGE093 and RAXBRIDGE092: an unusable prebuilt directory, and a build that would write and take a bundle", () => {
   const { solution, app, bundle } = bundledSolution("unusable");
   let result = prebuilt(app, join(solution, "missing"));
-  assert.match(result.output, /error RUNICBRIDGE093: RunicApplicationFrontendPrebuiltDirectory is .*missing\/, which has no web-bundle\.json\./);
+  assert.match(result.output, /error RAXBRIDGE093: RaxApplicationFrontendPrebuiltDirectory is .*missing\/, which has no web-bundle\.json\./);
 
   const other = project(solution, "Other.App");
   result = prebuilt(other, bundle);
-  assert.match(result.output, /error RUNICBRIDGE093: The web bundle in .* has no entry for Other\.App, which declares Runic Views; it has Acme\.App, Acme\.Model\./);
+  assert.match(result.output, /error RAXBRIDGE093: The web bundle in .* has no entry for Other\.App, which declares Runic Views; it has Acme\.App, Acme\.Model\./);
 
-  result = prebuilt(app, bundle, { properties: ["RunicApplicationFrontendPrebuiltCheck=sometimes"] });
-  assert.match(result.output, /error RUNICBRIDGE093: RunicApplicationFrontendPrebuiltCheck is 'sometimes', which is not error or warning\./);
+  result = prebuilt(app, bundle, { properties: ["RaxApplicationFrontendPrebuiltCheck=sometimes"] });
+  assert.match(result.output, /error RAXBRIDGE093: RaxApplicationFrontendPrebuiltCheck is 'sometimes', which is not error or warning\./);
 
   // A truncated download.
   rmSync(join(bundle, "projects/Acme.App/www/assets"), { recursive: true });
   result = prebuilt(app, bundle);
   assert.notEqual(result.status, 0);
-  assert.match(result.output, /error RUNICBRIDGE093: The page of Acme\.App in the web bundle, .*www, is not the one the bundle recorded: 1 files with SHA-256 [0-9a-f]{64}, but web-bundle\.json lists 2 files/);
+  assert.match(result.output, /error RAXBRIDGE093: The page of Acme\.App in the web bundle, .*www, is not the one the bundle recorded: 1 files with SHA-256 [0-9a-f]{64}, but web-bundle\.json lists 2 files/);
 
-  result = write(app, join(solution, "other-bundle"), { properties: [`RunicApplicationFrontendPrebuiltDirectory=${bundle}`] });
-  assert.match(result.output, /error RUNICBRIDGE092: RunicApplicationFrontendBundleDirectory and RunicApplicationFrontendPrebuiltDirectory are both set/);
+  result = write(app, join(solution, "other-bundle"), { properties: [`RaxApplicationFrontendPrebuiltDirectory=${bundle}`] });
+  assert.match(result.output, /error RAXBRIDGE092: RaxApplicationFrontendBundleDirectory and RaxApplicationFrontendPrebuiltDirectory are both set/);
 });
 
-// Embedded delivery stages the bundle's page, with the referenced projects', for Runic.Assets to pack (as the delivery
+// Embedded delivery stages the bundle's page, with the referenced projects', for RunicArtifex.Assets to pack (as the delivery
 // tests of views-frontend-targets.test.mjs do, with a stand-in packer).
-test("an Embedded build stages the bundle's pages for Runic.Assets and copies no www/", () => {
+test("an Embedded build stages the bundle's pages for RunicArtifex.Assets and copies no www/", () => {
   const { model, app, bundle } = bundledSolution("embedded");
-  const assets = resolve(root, "packages/dotnet/Runic.Assets/buildTransitive");
+  const assets = resolve(root, "packages/dotnet/RunicArtifex.Assets/buildTransitive");
   writeFileSync(join(app.folder, "packer.mjs"), `import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 const args = process.argv.slice(2);
@@ -340,21 +340,21 @@ writeFileSync(args[1], "archive");
 writeFileSync("packed.json", JSON.stringify(args));
 `);
   writeFileSync(app.file, readFileSync(app.file, "utf8")
-    .replace("<Project>", `<Project>\n  <Import Project="${join(assets, "Runic.Assets.props")}" />`)
-    .replace("</PropertyGroup>", `    <RunicApplicationFrontendDelivery>Embedded</RunicApplicationFrontendDelivery>
-    <RunicAssetsPackerPath>$(MSBuildProjectDirectory)/packer.mjs</RunicAssetsPackerPath>
+    .replace("<Project>", `<Project>\n  <Import Project="${join(assets, "RunicArtifex.Assets.props")}" />`)
+    .replace("</PropertyGroup>", `    <RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>
+    <RaxAssetsPackerPath>$(MSBuildProjectDirectory)/packer.mjs</RaxAssetsPackerPath>
     <DotNetHostPath>${process.execPath}</DotNetHostPath>
     <!-- What the staging runs first: in a build the generator, which runs the check after it. -->
-    <_RunicViewsEmbeddedFrontendBuildTargets>RunicViewsCheckPrebuiltFrontend;RunicViewsCollectReferencedFrontends</_RunicViewsEmbeddedFrontendBuildTargets>
+    <_RaxViewsEmbeddedFrontendBuildTargets>RaxViewsCheckPrebuiltFrontend;RaxViewsCollectReferencedFrontends</_RaxViewsEmbeddedFrontendBuildTargets>
   </PropertyGroup>`)
-    .replace("</Project>", `  <Import Project="${join(assets, "Runic.Assets.targets")}" />\n</Project>`));
+    .replace("</Project>", `  <Import Project="${join(assets, "RunicArtifex.Assets.targets")}" />\n</Project>`));
   writePage(model.folder, null);
   const result = prebuilt(app, bundle, {
-    targets: "RunicViewsResolveHost;RunicViewsResolveFrontendDelivery;RunicAssetsEmbedStagedFileSystem;RunicViewsCopyFrontend;RunicViewsCopyReferencedFrontends",
+    targets: "RaxViewsResolveHost;RaxViewsResolveFrontendDelivery;RaxAssetsEmbedStagedFileSystem;RaxViewsCopyFrontend;RaxViewsCopyReferencedFrontends",
   });
   assert.equal(result.status, 0, result.output);
   assert.match(result.output, /Web bundle: Acme\.App takes its frontend from /);
-  assert.deepEqual(files(join(app.folder, "runic-www")), ["assets/index-1.js", "index.html", "model.html"]);
+  assert.deepEqual(files(join(app.folder, "rax-www")), ["assets/index-1.js", "index.html", "model.html"]);
   assert.ok(existsSync(join(app.folder, "packed.json")), result.output);
   assert.equal(existsSync(join(app.folder, "bin/www")), false);
 });

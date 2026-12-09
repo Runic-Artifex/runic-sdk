@@ -1,13 +1,13 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://runic-artifex.org/schemas/runic-views/conformance-vector-1.schema.json",
+  "$id": "https://runic-artifex.org/schemas/rax-views/conformance-vector-1.schema.json",
   "title": "Runic Application Views conformance vector set",
   "description": "A file of pure-function vectors: canonical form, wire values or message well-formedness. See README.md in this directory.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "id", "contract", "area", "description", "cases"],
   "properties": {
-    "format": { "const": "runic.views.vector/1" },
+    "format": { "const": "rax.views.vector/1" },
     "id": { "$ref": "#/$defs/dottedId" },
     "contract": { "$ref": "#/$defs/contract" },
     "area": { "enum": ["canonical", "values", "messages"] },
@@ -72,7 +72,7 @@
       "additionalProperties": false,
       "required": ["id", "version"],
       "properties": {
-        "id": { "const": "runic.views" },
+        "id": { "const": "rax.views" },
         "version": { "const": 4 }
       }
     },

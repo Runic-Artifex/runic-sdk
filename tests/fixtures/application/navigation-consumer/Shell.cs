@@ -1,14 +1,14 @@
 using System.ComponentModel;
-using Runic.Application.Views;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
 
 namespace NavigationConsumer;
 
-public sealed partial class ShellWindow : RunicWindow<ShellViewModel>;
+public sealed partial class ShellWindow : RaxWindow<ShellViewModel>;
 
-public sealed partial class HomeView : RunicView<HomeViewModel>;
+public sealed partial class HomeView : RaxView<HomeViewModel>;
 
-public sealed partial class EditorView : RunicView<EditorViewModel>;
+public sealed partial class EditorView : RaxView<EditorViewModel>;
 
 public interface IPageViewModel : INotifyPropertyChanged
 {
@@ -18,14 +18,14 @@ public interface IPageViewModel : INotifyPropertyChanged
 // The window's root: a generated NavigationRegion<TContent> slot, with no forwarding.
 public sealed class ShellViewModel : INotifyPropertyChanged
 {
-    public ShellViewModel(RunicNavigator navigator, HomeViewModel home)
+    public ShellViewModel(RaxNavigator navigator, HomeViewModel home)
     {
         Navigator = navigator;
         Main = navigator.CreateRegion<IPageViewModel>(this, NavigationTarget.Borrow<IPageViewModel>(home));
     }
 
-    [RunicIgnore]
-    public RunicNavigator Navigator { get; }
+    [RaxIgnore]
+    public RaxNavigator Navigator { get; }
 
     public NavigationRegion<IPageViewModel> Main { get; }
 
@@ -45,10 +45,10 @@ public sealed class EditorViewModel(string title) : IPageViewModel, INavigationD
 {
     public string Title { get; } = title;
 
-    [RunicIgnore]
+    [RaxIgnore]
     public bool CanLeave { get; set; }
 
-    [RunicIgnore]
+    [RaxIgnore]
     public bool Disposed { get; private set; }
 
     public ValueTask<bool> CanDepartAsync(NavigationDeparture departure, CancellationToken cancellationToken) =>

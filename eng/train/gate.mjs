@@ -76,7 +76,7 @@ export async function runGate(values) {
   refuseFollowingMain(values);
   const out = resolve(values.out);
   mkdirSync(out, { recursive: true });
-  const work = values.work ? resolve(values.work) : mkdtempSync(join(process.env.RUNNER_TEMP ?? tmpdir(), 'runic-train-compat-'));
+  const work = values.work ? resolve(values.work) : mkdtempSync(join(process.env.RUNNER_TEMP ?? tmpdir(), 'rax-train-compat-'));
   const logs = join(work, 'logs');
   mkdirSync(logs, { recursive: true });
   const specs = Object.fromEntries(repoKeys.map(key => [key, values[key]]));
@@ -102,20 +102,20 @@ export async function runGate(values) {
   } catch (error) {
     if (error.artifactAccess) {
       result.artifactAccess = { ...error.artifactAccess, message: error.message };
-      console.log(`::error title=Cross-repository artifact refused::${error.message}. D061.12: the maintainer provides a read-only token or GitHub App (RUNIC_TRAIN_TOKEN).`);
+      console.log(`::error title=Cross-repository artifact refused::${error.message}. D061.12: the maintainer provides a read-only token or GitHub App (RAX_TRAIN_TOKEN).`);
       return finish(3);
     }
     throw error;
   }
   const crossRepository = Object.values(sources).filter(source => source.run && source.repository !== process.env.GITHUB_REPOSITORY);
-  if (crossRepository.length) result.artifactAccess = { status: 200, repositories: crossRepository.map(source => source.repository), token: process.env.RUNIC_TRAIN_TOKEN_SOURCE ?? null };
+  if (crossRepository.length) result.artifactAccess = { status: 200, repositories: crossRepository.map(source => source.repository), token: process.env.RAX_TRAIN_TOKEN_SOURCE ?? null };
   for (const [key, source] of Object.entries(sources))
     result.inputs[key] = { repository: source.repository, input: source.input, kind: source.kind, version: source.version, run: source.run,
       packages: source.packages.map(({ id, version, source: from, sha256 }) => ({ id, version, source: from, sha256 })),
       npm: source.npm.map(({ name, version, sha256 }) => ({ name, version, sha256 })) };
   console.log(Object.values(sources).map(source => `${repos[source.repo].title}: ${source.input} -> ${source.version}${source.run ? ` (run ${source.run.id})` : ''}`).join('\n'));
 
-  // H5: an upstream candidate must be the one runic-sdk's run built against through its train feed (I4). Checked
+  // H5: an upstream candidate must be the one rax-sdk's run built against through its train feed (I4). Checked
   // before any consumer builds, so a moved upstream main fails in seconds.
   if (sources.sdk.run) {
     let feed;
@@ -124,7 +124,7 @@ export async function runGate(values) {
     } catch (error) {
       if (!error.artifactAccess) throw error;
       result.artifactAccess = { ...error.artifactAccess, message: error.message };
-      console.log(`::error title=Cross-repository artifact refused::${error.message}. D061.12: the maintainer provides a read-only token or GitHub App (RUNIC_TRAIN_TOKEN).`);
+      console.log(`::error title=Cross-repository artifact refused::${error.message}. D061.12: the maintainer provides a read-only token or GitHub App (RAX_TRAIN_TOKEN).`);
       return finish(3);
     }
     result.trainCandidate = { sdkRun: sources.sdk.run.id, feed: Boolean(feed), ...upstreamMovement(feed, sources) };
@@ -137,19 +137,19 @@ export async function runGate(values) {
 
   // Candidates carry final release versions, so they must never reach a shared NuGet, npm or tool cache.
   const hasRun = Object.values(sources).some(source => source.kind !== 'published');
-  const shared = !hasRun && process.env.RUNIC_TRAIN_NUGET_PACKAGES;
+  const shared = !hasRun && process.env.RAX_TRAIN_NUGET_PACKAGES;
   const env = { ...process.env, DOTNET_CLI_HOME: join(work, 'dotnet-home'), NUGET_PACKAGES: shared || join(work, 'nuget-packages'),
     NUGET_HTTP_CACHE_PATH: join(work, 'nuget-http-cache'), npm_config_cache: join(work, 'npm-cache'), DOTNET_NOLOGO: '1',
     DOTNET_CLI_TELEMETRY_OPTOUT: '1', DOTNET_SKIP_FIRST_TIME_EXPERIENCE: '1', MSBUILDDISABLENODEREUSE: '1', DOTNET_CLI_DO_NOT_USE_MSBUILD_SERVER: '1',
     UseSharedCompilation: 'false' };
-  for (const key of ['GH_TOKEN', 'GITHUB_TOKEN', 'RUNIC_TRAIN_TOKEN']) delete env[key];
+  for (const key of ['GH_TOKEN', 'GITHUB_TOKEN', 'RAX_TRAIN_TOKEN']) delete env[key];
   const feeds = Object.fromEntries(repoKeys.map(key => [key, sources[key].kind !== 'published' ? join(work, 'candidates', key, 'nuget') : null]));
   const nugetConfig = join(work, 'nuget.config');
   writeNugetConfig(nugetConfig, feeds);
   // Every consumer below the work directory restores through nuget.config and builds with warnings as errors;
-  // RunicTrainWaive adds the warnings an expected failure waives (I1's NU1608) to NoWarn.
+  // RaxTrainWaive adds the warnings an expected failure waives (I1's NU1608) to NoWarn.
   writeFileSync(join(work, 'Directory.Build.props'), '<Project>\n  <PropertyGroup>\n    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>\n    <Nullable>enable</Nullable>\n    <ImplicitUsings>enable</ImplicitUsings>\n    <NuGetAudit>true</NuGetAudit>\n  </PropertyGroup>\n</Project>\n');
-  writeFileSync(join(work, 'Directory.Build.targets'), '<Project>\n  <PropertyGroup Condition="\'$(RunicTrainWaive)\' != \'\'">\n    <NoWarn>$(NoWarn);$(RunicTrainWaive)</NoWarn>\n  </PropertyGroup>\n</Project>\n');
+  writeFileSync(join(work, 'Directory.Build.targets'), '<Project>\n  <PropertyGroup Condition="\'$(RaxTrainWaive)\' != \'\'">\n    <NoWarn>$(NoWarn);$(RaxTrainWaive)</NoWarn>\n  </PropertyGroup>\n</Project>\n');
 
   const versionOf = id => Object.values(sources).flatMap(source => source.packages).find(item => item.id.toLowerCase() === id.toLowerCase())?.version ?? null;
   const entries = loadExpected();
@@ -164,7 +164,7 @@ export async function runGate(values) {
     packageFile: (repo, id) => packageFile(sources[repo], id, join(work, 'candidates'), {}),
   };
   context.run = createRunner(context);
-  // D077.23: an upstream patch is bound into the scratch template applications instead of runic-sdk main pinning it.
+  // D077.23: an upstream patch is bound into the scratch template applications instead of rax-sdk main pinning it.
   try {
     context.binding = result.patchBinding = await bindingFor(context, values.row);
   } catch (error) {
@@ -172,7 +172,7 @@ export async function runGate(values) {
     context.binding = null;
   }
   for (const line of describeBinding(context.binding ?? {})) console.log(`Patch path (D077.23): ${line}`);
-  // The registry serves runic-sdk's npm candidates and, while Translations is a candidate too, its npm packages: a
+  // The registry serves rax-sdk's npm candidates and, while Translations is a candidate too, its npm packages: a
   // --translations template locks the Translations Vite plugin of the train, which is not on npm before its release.
   const npmArchives = [sources.sdk, sources.translations].filter(source => source.kind !== 'published').flatMap(source => source.npm.map(item => item.file));
   if (sources.sdk.kind !== 'published') context.npmRegistry = await startNpmRegistry(context, npmArchives);

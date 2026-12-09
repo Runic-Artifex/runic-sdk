@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <_RaxNativeServerRuntime>osx-arm64</_RaxNativeServerRuntime>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+  <Import Project="../../RunicArtifex.Desktop.NativeServer/build/RunicArtifex.Desktop.NativeServer.Static.props" />
+</Project>

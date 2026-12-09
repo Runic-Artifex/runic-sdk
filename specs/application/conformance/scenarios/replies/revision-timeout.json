@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "replies.revision-timeout.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "replies",
   "roles": ["client"],
   "description": "If the route has not reached a reply's revision 5 seconds after the reply, the client reads a snapshot, resolves the call after it and reports revision-timeout.",

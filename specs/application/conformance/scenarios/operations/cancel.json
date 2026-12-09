@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.cancel.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer","client"],
   "description": "cancel requests cancellation without waiting; the operation ends cancelled, with the revision of its last frame.",

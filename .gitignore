@@ -22,6 +22,6 @@
 **/.claude/worktrees/
 
 # examples/multi-window: the catalog ESM its build writes for the page.
-examples/multi-window/Frontend/.runic/
+examples/multi-window/Frontend/.rax/
 # examples/hosted-windows: the counter's catalog ESM, as for multi-window.
-examples/hosted-windows/Counter/Frontend/.runic/
+examples/hosted-windows/Counter/Frontend/.rax/

@@ -2,8 +2,8 @@
 // A package's scripts/build.mjs calls it after `tsc -p tsconfig.build.json`, which emits dist/*.js and dist/*.d.ts:
 //
 // - dist/development/*.js, the `development` export condition (Vite's `vite dev`, the Angular CLI's `ng serve`):
-//   tsc's output with `__RUNIC_DEVELOPMENT__` (the package's src/development.d.ts) set to `true`;
-// - dist/*.js, every other condition: `__RUNIC_DEVELOPMENT__` is `false`, and esbuild removes the code it guards from
+//   tsc's output with `__RAX_DEVELOPMENT__` (the package's src/development.d.ts) set to `true`;
+// - dist/*.js, every other condition: `__RAX_DEVELOPMENT__` is `false`, and esbuild removes the code it guards from
 //   the files that use it (the other files are tsc's output). A module that no production entry reaches any more is
 //   left out.
 //
@@ -13,7 +13,7 @@ import { transform } from "esbuild";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative } from "node:path";
 
-export const developmentFlag = "__RUNIC_DEVELOPMENT__";
+export const developmentFlag = "__RAX_DEVELOPMENT__";
 
 /**
  * Builds dist/development and the production dist of the package at `root` (a directory path). `markers` are strings
@@ -39,7 +39,7 @@ export async function buildDevelopment({ root, markers }) {
   for (const { name, code } of modules) {
     const target = join(development, name);
     mkdirSync(dirname(target), { recursive: true });
-    writeFileSync(target, code.replace(/\b__RUNIC_DEVELOPMENT__\b/g, "true"));
+    writeFileSync(target, code.replace(/\b__RAX_DEVELOPMENT__\b/g, "true"));
     if (!code.includes(flag)) { production.set(name, code); continue; }
     const result = await transform(code, {
       loader: "js", format: "esm", target: "es2022", platform: "neutral", sourcefile: name,

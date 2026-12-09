@@ -48,15 +48,15 @@ def main():
             parser.error('Input/runtime directories must be immutable Nix store paths')
     if args.flatpak and not args.runtime:
         parser.error('--flatpak requires --runtime')
-    required = ['install-flatpak.sh', 'Runic.Desktop.Gtk4.Smoke.flatpak'] if args.flatpak else ['Runic.Desktop.Gtk4.Smoke']
+    required = ['install-flatpak.sh', 'RunicArtifex.Desktop.Gtk4.Smoke.flatpak'] if args.flatpak else ['RunicArtifex.Desktop.Gtk4.Smoke']
     if args.notifications and args.flatpak:
-        required.append('Runic.Desktop.Gtk4.Smoke')
+        required.append('RunicArtifex.Desktop.Gtk4.Smoke')
     if any(not (args.inputs / name).is_file() for name in required):
         parser.error('Missing fixture inputs: ' + ', '.join(required))
     args.output.mkdir(parents=True, exist_ok=False)
-    machine = 'runic-test-' + uuid.uuid4().hex[:12]
-    guest_output = '/home/runic/.cache/' + machine
-    wayland = 'runic-wayland' if args.desktop == 'gnome' else 'wayland-0'
+    machine = 'rax-test-' + uuid.uuid4().hex[:12]
+    guest_output = '/home/rax/.cache/' + machine
+    wayland = 'rax-wayland' if args.desktop == 'gnome' else 'wayland-0'
     process = None
     leader = None
     x11_env = {}
@@ -68,7 +68,7 @@ def main():
         return [str(HOST / 'nsenter'), '-t', str(leader), '-m', '-U', '-p', '-n', '-i', '-u', '--', *argv]
 
     def guest(argv, timeout=60, **kwargs):
-        env = dict(HOME='/home/runic', XDG_RUNTIME_DIR='/run/user/1000',
+        env = dict(HOME='/home/rax', XDG_RUNTIME_DIR='/run/user/1000',
                    DBUS_SESSION_BUS_ADDRESS='unix:path=/run/user/1000/bus',
                    WAYLAND_DISPLAY=wayland, XDG_SESSION_TYPE='wayland',
                    XDG_CURRENT_DESKTOP='GNOME' if args.desktop == 'gnome' else 'KDE', PATH=GUEST[:-1])
@@ -76,8 +76,8 @@ def main():
             env.pop('WAYLAND_DISPLAY')
             env.update(DISPLAY=':0', XDG_SESSION_TYPE='x11')
         env.update(x11_env)
-        return command(enter([GUEST + 'systemd-run', '--wait', '--collect', '--pipe', '--uid=runic',
-                              '--working-directory=/home/runic',
+        return command(enter([GUEST + 'systemd-run', '--wait', '--collect', '--pipe', '--uid=rax',
+                              '--working-directory=/home/rax',
                               *['--setenv=' + key + '=' + value for key, value in env.items()], *argv]), timeout=timeout, **kwargs)
 
     def interrupted(signum, frame):
@@ -90,7 +90,7 @@ def main():
                       '--directory=' + str(args.root), '--private-users=managed',
                       '--private-users-ownership=foreign', '--volatile=yes', '--tmpfs=/usr/bin:mode=0755',
                       '--private-network', '--bind-ro=/nix/store',
-                      '--bind-ro=' + str(args.inputs) + ':/run/runic-test-input', '--console=pipe']
+                      '--bind-ro=' + str(args.inputs) + ':/run/rax-test-input', '--console=pipe']
             if args.runtime:
                 launch.append('--bind-ro=' + str(args.runtime) + ':/var/lib/flatpak')
             launch.append(str(args.system / 'init'))
@@ -115,7 +115,7 @@ def main():
         with (args.output / 'session.log').open('w') as log:
             while time.monotonic() < deadline:
                 try:
-                    guest([GUEST + 'runic-session-probe'], stdout=log, stderr=subprocess.STDOUT, timeout=20)
+                    guest([GUEST + 'runic-artifex-session-probe'], stdout=log, stderr=subprocess.STDOUT, timeout=20)
                     break
                 except subprocess.CalledProcessError:
                     time.sleep(2)
@@ -130,16 +130,16 @@ def main():
             x11_env.update(GDK_BACKEND='x11', GTK_IM_MODULE='xim', XMODIFIERS='@im=fcitx')
         with (args.output / 'suite.log').open('w') as log:
             if args.flatpak:
-                guest([GUEST + 'bash', '/run/runic-test-input/install-flatpak.sh',
-                       '/run/runic-test-input/Runic.Desktop.Gtk4.Smoke.flatpak', args.backend], stdout=log, stderr=subprocess.STDOUT)
+                guest([GUEST + 'bash', '/run/rax-test-input/install-flatpak.sh',
+                       '/run/rax-test-input/RunicArtifex.Desktop.Gtk4.Smoke.flatpak', args.backend], stdout=log, stderr=subprocess.STDOUT)
                 fixture = [GUEST + 'flatpak', 'run', '--user']
                 if args.backend == 'x11':
                     fixture += ['--env=GTK_IM_MODULE=xim', '--env=XMODIFIERS=@im=fcitx']
-                fixture.append('com.runic.tests.Sandbox')
+                fixture.append('com.rax.tests.Sandbox')
             else:
-                guest([GUEST + 'cp', '/run/runic-test-input/Runic.Desktop.Gtk4.Smoke', '/home/runic/Runic.Desktop.Gtk4.Smoke'],
+                guest([GUEST + 'cp', '/run/rax-test-input/RunicArtifex.Desktop.Gtk4.Smoke', '/home/rax/RunicArtifex.Desktop.Gtk4.Smoke'],
                       stdout=log, stderr=subprocess.STDOUT)
-                fixture = [GUEST + 'runic-container-fixture', '/home/runic/Runic.Desktop.Gtk4.Smoke', '--usability']
+                fixture = [GUEST + 'runic-artifex-container-fixture', '/home/rax/RunicArtifex.Desktop.Gtk4.Smoke', '--usability']
             options = ['--orca'] if args.orca else []
             if args.backend == 'x11':
                 options.append('--xorg' if args.session == 'xorg' else '--x11')
@@ -149,13 +149,13 @@ def main():
                 options.append('--kde-scaling' if args.desktop == 'kde' else '--gnome-scaling')
             if args.flatpak:
                 options.append('--gnome-pickers' if args.desktop == 'gnome' else '--kde-pickers')
-            guest([GUEST + 'runic-portal-automate', '--output', guest_output, '--startup-timeout', '60',
+            guest([GUEST + 'runic-artifex-portal-automate', '--output', guest_output, '--startup-timeout', '60',
                    *options, '--', *fixture], timeout=660, stdout=log, stderr=subprocess.STDOUT)
             if args.notifications:
                 if args.flatpak:
-                    guest([GUEST + 'cp', '/run/runic-test-input/Runic.Desktop.Gtk4.Smoke', '/home/runic/Runic.Desktop.Gtk4.Smoke'])
-                guest([GUEST + 'runic-notification-automate', '--output', guest_output + '/notifications',
-                       '--fixture', '/home/runic/Runic.Desktop.Gtk4.Smoke'], timeout=180, stdout=log, stderr=subprocess.STDOUT)
+                    guest([GUEST + 'cp', '/run/rax-test-input/RunicArtifex.Desktop.Gtk4.Smoke', '/home/rax/RunicArtifex.Desktop.Gtk4.Smoke'])
+                guest([GUEST + 'runic-artifex-notification-automate', '--output', guest_output + '/notifications',
+                       '--fixture', '/home/rax/RunicArtifex.Desktop.Gtk4.Smoke'], timeout=180, stdout=log, stderr=subprocess.STDOUT)
     finally:
         # Even failed log collection or shutdown must reap our nspawn process.
         try:

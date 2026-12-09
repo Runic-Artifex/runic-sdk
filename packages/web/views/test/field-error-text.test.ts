@@ -150,7 +150,7 @@ test("an error of an older copy, without arguments or reason, takes the recipe's
   // A 0.16 copy's error: the brand, `kind` and message, and no `arguments` or `reason`; frozen, as a copy may send it.
   const old = new Error("1e is not a number.") as Error & { kind: string };
   old.kind = "invalid-text";
-  Object.defineProperty(old, Symbol.for("runic.views.FieldError"), { value: true });
+  Object.defineProperty(old, Symbol.for("rax.views.FieldError"), { value: true });
   Object.freeze(old);
   const legacy = old as unknown as FieldError;
   assert.equal(legacy instanceof FieldError, true, "the brand still identifies it");

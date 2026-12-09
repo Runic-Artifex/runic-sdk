@@ -1,5 +1,5 @@
 using System.Reflection;
-using Runic.Application.Views.Desktop;
+using RunicArtifex.Application.Views.Desktop;
 
 namespace HostedDashboard;
 
@@ -12,7 +12,7 @@ public static class Guests
     // The dashboard's two widgets: two processes of one widget application, each for another service.
     public static readonly IReadOnlyList<(string Region, string Service)> Widgets = [("indexer", "Indexer"), ("sync", "Sync")];
 
-    public static RunicGuestStartInfo Widget(string service, bool elevated) => new(WidgetPath(), ["hosted", service])
+    public static RaxGuestStartInfo Widget(string service, bool elevated) => new(WidgetPath(), ["hosted", service])
     {
         AllowElevatedGuest = elevated,
     };

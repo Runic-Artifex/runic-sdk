@@ -1,9 +1,9 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 
 namespace HostedInstaller;
 
@@ -11,14 +11,14 @@ namespace HostedInstaller;
 // sees. The check step shows the check's Window in the page's region "check" and asks it before the wizard leaves.
 public sealed class InstallerViewModel : ReactiveObject, IDisposable
 {
-    private readonly IRunicHostedApplications _applications;
-    private readonly IRunicModelContext _context;
+    private readonly IRaxHostedApplications _applications;
+    private readonly IRaxModelContext _context;
     private readonly InstallerOptions _options;
     private readonly NavigationRegion<InstallerStep> _steps;
     private readonly WelcomeStep _welcome = new();
     private readonly CheckStep _check = new();
     private readonly FinishStep _finish = new();
-    private RunicHostedApplication? _checkApplication;
+    private RaxHostedApplication? _checkApplication;
     private string _step = "welcome";
     private string _checkState = "stopped";
     private string _checkTitle = "";
@@ -27,14 +27,14 @@ public sealed class InstallerViewModel : ReactiveObject, IDisposable
     // The latest choice, which the policy and the region read off the model context.
     private volatile string _chosenDesign = "system";
 
-    public InstallerViewModel(RunicNavigator navigator, IRunicHostedApplications applications, IRunicModelContext context, InstallerOptions options)
+    public InstallerViewModel(RaxNavigator navigator, IRaxHostedApplications applications, IRaxModelContext context, InstallerOptions options)
     {
         _applications = applications;
         _context = context;
         _options = options;
         _steps = navigator.CreateRegion<InstallerStep>(this, NavigationTarget.Borrow<InstallerStep>(_welcome));
         _steps.PropertyChanged += (_, _) => Step = _steps.Current?.Name ?? "welcome";
-        // Each window of the check: in a region, RunicHostedWindow.Region follows it.
+        // Each window of the check: in a region, RaxHostedWindow.Region follows it.
         _applications.WindowOpened += OnWindowOpened;
 
         NextCommand = ReactiveCommand.CreateFromTask(async token => { await NextAsync(token); },
@@ -86,21 +86,21 @@ public sealed class InstallerViewModel : ReactiveObject, IDisposable
     // page; the rest stay the desktop's, such as its text scale and accent colour. "High contrast" is the applications' own
     // palette, the light design with stronger contrast rules, which the desktop never reports. "System" is no override
     // (null): the check shows the desktop's appearance, as DesktopColorScheme.NoPreference would.
-    internal static RunicHostedAppearance? AppearanceOf(string design) => design switch
+    internal static RaxHostedAppearance? AppearanceOf(string design) => design switch
     {
-        "light" => new RunicHostedAppearance { ColorScheme = DesktopColorScheme.Light },
-        "dark" => new RunicHostedAppearance { ColorScheme = DesktopColorScheme.Dark },
-        "high-contrast" => new RunicHostedAppearance { ColorScheme = DesktopColorScheme.Light, Contrast = DesktopContrast.More },
+        "light" => new RaxHostedAppearance { ColorScheme = DesktopColorScheme.Light },
+        "dark" => new RaxHostedAppearance { ColorScheme = DesktopColorScheme.Dark },
+        "high-contrast" => new RaxHostedAppearance { ColorScheme = DesktopColorScheme.Light, Contrast = DesktopContrast.More },
         _ => null,
     };
 
     // The check's appearance for the current design, which the policy gives its window from its open (CheckPolicy).
-    internal RunicHostedAppearance? CheckAppearance => AppearanceOf(_chosenDesign);
+    internal RaxHostedAppearance? CheckAppearance => AppearanceOf(_chosenDesign);
 
     // The region that shows the check's Window, while one does; the probe follows it.
-    internal RunicHostedRegion? CheckRegion => _check.Region;
+    internal RaxHostedRegion? CheckRegion => _check.Region;
 
-    internal RunicHostedApplication? CheckApplication => _checkApplication;
+    internal RaxHostedApplication? CheckApplication => _checkApplication;
 
     // Next and Back replace the step. Leaving the check step asks the check's close guard first (CheckStep): when the user
     // keeps the check running, the wizard stays.
@@ -143,11 +143,11 @@ public sealed class InstallerViewModel : ReactiveObject, IDisposable
         try
         {
             var check = await _applications.StartAsync(Guests.Check(_options.Elevated),
-                new RunicHostedApplicationOptions { HostName = "Hosted region installer", Policy = new CheckPolicy(() => CheckAppearance) }, cancellationToken);
+                new RaxHostedApplicationOptions { HostName = "Hosted region installer", Policy = new CheckPolicy(() => CheckAppearance) }, cancellationToken);
             _checkApplication = check;
             _ = WatchAsync(check);
         }
-        catch (RunicHostedApplicationException error)
+        catch (RaxHostedApplicationException error)
         {
             // Such as guest-refused with guest-elevated for a check that runs elevated under an installer without
             // --elevated, or host-not-elevated for --elevated without administrator rights.
@@ -155,7 +155,7 @@ public sealed class InstallerViewModel : ReactiveObject, IDisposable
         }
     }
 
-    private void OnWindowOpened(object? sender, RunicHostedWindowEventArgs e)
+    private void OnWindowOpened(object? sender, RaxHostedWindowEventArgs e)
     {
         // The installer hosts only the check, and shows only its main window, in a region (CheckPolicy).
         if (e.Window.Region is not { } region) return;
@@ -173,7 +173,7 @@ public sealed class InstallerViewModel : ReactiveObject, IDisposable
 
     // The check exits when its Window closed, such as after the wizard left its step, or when it crashes. The region then
     // shows its "ended" content, with a button that starts the check again.
-    private async Task WatchAsync(RunicHostedApplication check)
+    private async Task WatchAsync(RaxHostedApplication check)
     {
         var exitCode = await check.Exited;
         _context.TryPost(() =>
@@ -204,16 +204,16 @@ public sealed class WelcomeStep() : InstallerStep("welcome");
 
 public sealed class FinishStep() : InstallerStep("finish");
 
-// The check step asks the check before the wizard leaves it: RunicHostedRegion.AsDepartureGuard sends the check a close
+// The check step asks the check before the wizard leaves it: RaxHostedRegion.AsDepartureGuard sends the check a close
 // request, which its close guard answers, and lets the departure go ahead once the check allowed and its Window closed.
 public sealed class CheckStep() : InstallerStep("check"), INavigationDepartureGuard
 {
-    private volatile RunicHostedRegion? _region;
+    private volatile RaxHostedRegion? _region;
 
-    public RunicHostedRegion? Region { get => _region; set => _region = value; }
+    public RaxHostedRegion? Region { get => _region; set => _region = value; }
 
     public ValueTask<bool> CanDepartAsync(NavigationDeparture departure, CancellationToken cancellationToken) =>
-        Region is { State: not RunicHostedRegionState.Ended } region
+        Region is { State: not RaxHostedRegionState.Ended } region
             ? region.AsDepartureGuard().CanDepartAsync(departure, cancellationToken)
             : ValueTask.FromResult(true);
 }

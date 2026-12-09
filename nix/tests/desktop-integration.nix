@@ -1,4 +1,4 @@
-# desktop-integration.py, which buildRunicApplication runs in postFixup, with a package that installs its own
+# desktop-integration.py, which buildRunicArtifexApplication runs in postFixup, with a package that installs its own
 # shared-mime-info definition in postInstall: the definition, with its magic and sub-class-of, stays as it is, the desktop
 # entry still lists the type, and a definition without a declared type fails the build. builder-file-types covers the
 # definition the build writes itself.
@@ -11,8 +11,8 @@ let
         ApplicationId = "org.example.Worlds";
         ApplicationTitle = "Worlds";
         AssemblyName = "Worlds";
-        RunicApplicationFileTypes = ".world=application/x-example-world;.atlas";
-        RunicApplicationUrlSchemes = "";
+        RaxApplicationFileTypes = ".world=application/x-example-world;.atlas";
+        RaxApplicationUrlSchemes = "";
       };
     }
   );
@@ -33,7 +33,7 @@ let
       </mime-type>
     </mime-info>
   '';
-  # Without the .atlas type, which RunicApplicationFileTypes declares.
+  # Without the .atlas type, which RaxApplicationFileTypes declares.
   incomplete = pkgs.writeText "org.example.Worlds.xml" ''
     <?xml version="1.0" encoding="UTF-8"?>
     <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
@@ -49,7 +49,7 @@ let
     Exec=worlds
   '';
 in
-pkgs.runCommand "runic-desktop-integration-check"
+pkgs.runCommand "rax-desktop-integration-check"
   {
     nativeBuildInputs = [
       pkgs.python3

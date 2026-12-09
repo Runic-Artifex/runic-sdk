@@ -10,8 +10,8 @@ it runs brings the counter forward instead of starting a second copy.
 
 | File | What it does |
 | --- | --- |
-| [`Program.cs`](Program.cs) | Claims the single instance, takes `IDesktopStatusIcon` and `IDesktopLoginStartup` from `AddRunicPlatformServices(id)`, shows the icon, and opens, reuses or presents the Window as activations and launches arrive. |
-| [`CounterViewModel.cs`](CounterViewModel.cs), [`CounterWindow.cs`](CounterWindow.cs) | The counter Window from First Window on Runic Desktop, with a Hide command that hides it through `IRunicWindowPresentation`. |
+| [`Program.cs`](Program.cs) | Claims the single instance, takes `IDesktopStatusIcon` and `IDesktopLoginStartup` from `AddRaxPlatformServices(id)`, shows the icon, and opens, reuses or presents the Window as activations and launches arrive. |
+| [`CounterViewModel.cs`](CounterViewModel.cs), [`CounterWindow.cs`](CounterWindow.cs) | The counter Window from First Window on Runic Desktop, with a Hide command that hides it through `IRaxWindowPresentation`. |
 
 ```sh
 dotnet run --project examples/status-icon -c Release
@@ -22,9 +22,9 @@ later launch forwards its arguments, working directory and activation token, and
 exits; the primary instance raises `IApplicationInstance.Launched`, and
 `window.Presentation.PresentAsync(context)` brings the open Window forward with
 that token, showing it again when its Hide command hid it. The ViewModel takes
-the same `IRunicWindowPresentation` from its scope (`AddRunicWindowService()`),
+the same `IRaxWindowPresentation` from its scope (`AddRaxWindowService()`),
 so neither names Runic Desktop's types.
-Without an open Window, `RunicDesktopHost.OpenWindowAsync(options, context)`
+Without an open Window, `RaxDesktopHost.OpenWindowAsync(options, context)`
 opens one and presents it with the token, so that Wayland compositors such as
 KWin give it focus.
 
@@ -54,7 +54,7 @@ only a theme icon, which macOS lacks, so the menu bar shows its title as text;
 supply `Images` to show an icon. A click opens the counter, and a right click or
 a Control-click opens the menu. Without a bundle the sample runs without a Dock
 icon until it opens the counter; a bundle that never shows one sets
-`LSUIElement` (see [Runic.Platform.MacOS](../../packages/dotnet/Runic.Platform.MacOS/README.md#status-icon)).
+`LSUIElement` (see [RunicArtifex.Platform.MacOS](../../packages/dotnet/RunicArtifex.Platform.MacOS/README.md#status-icon)).
 **Start at login** needs a signed application bundle and macOS 13. Under
 `dotnet run`, login startup reports unavailable and the item changes nothing. A
 second launch brings the counter forward without an activation token.

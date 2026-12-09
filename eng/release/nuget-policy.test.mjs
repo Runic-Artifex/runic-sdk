@@ -5,9 +5,9 @@ const workspace = JSON.parse(readFileSync(new URL('../workspace.json', import.me
 // Keyless nuget.org lookups answered from fixtures, so no test reaches nuget.org.
 const search = 'https://azuresearch-usnc.nuget.org/query';
 const fixtures = {
-  'runic.desktop': {owners: ['runic-artifex']},
-  'runic.foreign': {owners: ['someone-else']},
-  'runic.unlisted': {unlisted: true},
+  'runicartifex.desktop': {owners: ['runic-artifex']},
+  'rax.foreign': {owners: ['someone-else']},
+  'rax.unlisted': {unlisted: true},
 };
 const requests = [];
 async function nugetFixture(url) {
@@ -25,61 +25,61 @@ async function nugetFixture(url) {
 }
 const ownership = id => nugetOwnership(id, {fetchImpl: nugetFixture});
 test('nuget.org ownership lookups need no key and tell new IDs from published ones', async () => {
-  expect(await ownership('Runic.Desktop')).toEqual({exists: true, owners: ['runic-artifex']});
-  expect(await ownership('Runic.Unlisted')).toEqual({exists: true, owners: undefined});
-  expect(await ownership('Runic.New')).toEqual({exists: false});
+  expect(await ownership('RunicArtifex.Desktop')).toEqual({exists: true, owners: ['runic-artifex']});
+  expect(await ownership('RunicArtifex.Unlisted')).toEqual({exists: true, owners: undefined});
+  expect(await ownership('RunicArtifex.New')).toEqual({exists: false});
   expect(requests.every(url => new URL(url).hostname.endsWith('nuget.org'))).toBe(true);
-  await expect(nugetOwnership('Runic.Desktop', {maxAttempts: 1, fetchImpl: async () => new Response('', {status: 500})})).rejects.toThrow('NuGet lookup failed: 500');
+  await expect(nugetOwnership('RunicArtifex.Desktop', {maxAttempts: 1, fetchImpl: async () => new Response('', {status: 500})})).rejects.toThrow('NuGet lookup failed: 500');
 });
 test('package globs follow nuget.org: * matches any run, case-insensitively', () => {
-  expect(globMatches('*', 'dotnet-runic')).toBe(true);
-  expect(globMatches('Runic.*', 'runic.application.views')).toBe(true);
-  expect(globMatches('dotnet-runic*', 'dotnet-runic')).toBe(true);
-  expect(globMatches('Runic.*', 'Runic')).toBe(false);
-  expect(globMatches('Runic.*', 'RunicXApplication')).toBe(false);
-  expect(globMatches('Runic.Application', 'Runic.Application.Views')).toBe(false);
+  expect(globMatches('*', 'RunicArtifex.Tool')).toBe(true);
+  expect(globMatches('RunicArtifex.*', 'runicartifex.application.views')).toBe(true);
+  expect(globMatches('RunicArtifex.Tool*', 'RunicArtifex.Tool')).toBe(true);
+  expect(globMatches('RunicArtifex.*', 'Runic')).toBe(false);
+  expect(globMatches('RunicArtifex.*', 'RaxXApplication')).toBe(false);
+  expect(globMatches('RunicArtifex.Application', 'RunicArtifex.Application.Views')).toBe(false);
 });
 test('an ID outside the policy fails the check by name with the remedy; a covered published ID passes', async () => {
-  const policy = {owner: 'runic-artifex', packageGlobs: ['Runic.Desktop', 'Runic.Navigation'], pushNewPackages: true};
-  await checkNugetPush(['Runic.Desktop'], {policy, ownership, log: () => {}});
-  const failure = checkNugetPush(['Runic.Desktop', 'Runic.New', 'dotnet-runic'], {policy, ownership, log: () => {}});
-  await expect(failure).rejects.toThrow('- Runic.New matches none of the policy\'s package globs (Runic.Desktop, Runic.Navigation).\n- dotnet-runic matches none');
+  const policy = {owner: 'runic-artifex', packageGlobs: ['RunicArtifex.Desktop', 'RunicArtifex.Navigation'], pushNewPackages: true};
+  await checkNugetPush(['RunicArtifex.Desktop'], {policy, ownership, log: () => {}});
+  const failure = checkNugetPush(['RunicArtifex.Desktop', 'RunicArtifex.New', 'RunicArtifex.Tool'], {policy, ownership, log: () => {}});
+  await expect(failure).rejects.toThrow('- RunicArtifex.New matches none of the policy\'s package globs (RunicArtifex.Desktop, RunicArtifex.Navigation).\n- RunicArtifex.Tool matches none');
   await expect(failure).rejects.toThrow('nothing was published');
   await expect(failure).rejects.toThrow('eng/release/nuget-policy.json');
-  await expect(failure).rejects.not.toThrow('- Runic.Desktop');
+  await expect(failure).rejects.not.toThrow('- RunicArtifex.Desktop');
 });
 test('a covered new ID passes with a notice unless the policy may only push new versions', async () => {
-  const messages = [], policy = {owner: 'runic-artifex', packageGlobs: ['Runic.*'], pushNewPackages: true};
-  await checkNugetPush(['Runic.Desktop', 'Runic.New', 'Runic.Unlisted'], {policy, ownership, log: message => messages.push(message)});
+  const messages = [], policy = {owner: 'runic-artifex', packageGlobs: ['RunicArtifex.*'], pushNewPackages: true};
+  await checkNugetPush(['RunicArtifex.Desktop', 'RunicArtifex.New', 'RunicArtifex.Unlisted'], {policy, ownership, log: message => messages.push(message)});
   expect(messages).toEqual([
-    '::notice::Runic.New is a new nuget.org package ID; the mirrored policy of runic-artifex covers it (glob Runic.*).',
-    '::warning::Runic.Unlisted has no listed version on nuget.org, so its owners could not be checked.',
+    '::notice::RunicArtifex.New is a new nuget.org package ID; the mirrored policy of runic-artifex covers it (glob Runic.*).',
+    '::warning::RunicArtifex.Unlisted has no listed version on nuget.org, so its owners could not be checked.',
   ]);
-  await expect(checkNugetPush(['Runic.New'], {policy: {...policy, pushNewPackages: false}, ownership, log: () => {}}))
-    .rejects.toThrow('Runic.New is a new nuget.org package ID, but the policy may only push new versions');
+  await expect(checkNugetPush(['RunicArtifex.New'], {policy: {...policy, pushNewPackages: false}, ownership, log: () => {}}))
+    .rejects.toThrow('RunicArtifex.New is a new nuget.org package ID, but the policy may only push new versions');
 });
 test('an existing ID that runic-artifex does not own fails the check', async () => {
-  await expect(checkNugetPush(['Runic.Foreign'], {ownership, log: () => {}}))
-    .rejects.toThrow('Runic.Foreign is owned on nuget.org by someone-else, not by runic-artifex');
+  await expect(checkNugetPush(['RunicArtifex.Foreign'], {ownership, log: () => {}}))
+    .rejects.toThrow('RunicArtifex.Foreign is owned on nuget.org by someone-else, not by runic-artifex');
 });
 test('the NuGet check covers only unpublished packages, runs in the dry run, and precedes every push', async () => {
   const packages = [
     {registry: 'npm', name: '@runic-artifex/views'},
-    {registry: 'nuget', name: 'Runic.Desktop'},
-    {registry: 'nuget', name: 'Runic.New'},
+    {registry: 'nuget', name: 'RunicArtifex.Desktop'},
+    {registry: 'nuget', name: 'RunicArtifex.New'},
   ];
   for (const dryRun of [false, true]) {
     const pushed = [], checked = [];
     await expect(publishMissing(packages, {dryRun, log: () => {}, push: p => { pushed.push(p.name); },
-      matches: async p => p.name === 'Runic.Desktop',
+      matches: async p => p.name === 'RunicArtifex.Desktop',
       checkPush: async ids => { checked.push(...ids); throw new Error('refused'); }})).rejects.toThrow('refused');
-    expect(checked).toEqual(['Runic.New']);
+    expect(checked).toEqual(['RunicArtifex.New']);
     expect(pushed).toEqual([]);
   }
   const pushed = [], checked = [];
   await publishMissing(packages, {dryRun: true, log: () => {}, matches: async () => false,
     checkPush: async ids => { checked.push(...ids); }, push: p => { pushed.push(p.name); }});
-  expect(checked).toEqual(['Runic.Desktop', 'Runic.New']);
+  expect(checked).toEqual(['RunicArtifex.Desktop', 'RunicArtifex.New']);
   expect(pushed).toEqual([]);
   await publishMissing(packages, {dryRun: false, log: () => {}, matches: async () => false,
     checkPush: async () => {}, push: p => { pushed.push(p.name); }});

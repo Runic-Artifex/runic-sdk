@@ -6,18 +6,18 @@ step indicator and footer stay; the check tool's page fills the content area
 between them. The check tool is a Runic Desktop application of its own, with its
 own process and ViewModel, and it also runs on its own. Hosted applications and
 regions are experimental, and so is a region's appearance override: both
-projects suppress [`RUNICDESK103`](../../docs/experimental.md#RUNICDESK103).
+projects suppress [`RAXDESK103`](../../docs/experimental.md#RAXDESK103).
 
 | File | What it does |
 | --- | --- |
 | [`Check/Program.cs`](Check/Program.cs) | The guest. Its own `hosted` parameter accepts a host; without it the check opens its own window. It accepts an elevated host (`AllowElevatedHost`, see [Elevated](#elevated)). |
 | [`Check/CheckViewModel.cs`](Check/CheckViewModel.cs) | Three checks, which run when the Window opens. Its close guard asks, with a message box, before a running check is given up. It does not know whether it is in a region. |
 | [`Check/Frontend/src/app.ts`](Check/Frontend/src/app.ts) | The check's page. It maps its appearance onto its root with `onAppearance`, so it shows the installer's design in the region ([Design](#design)). |
-| [`Check/Tests`](Check/Tests/HostedCheckTests.cs) | The check in a region without an installer: `RunicTestHost` attaches it to a region, plays the installer's departures and gives it the installer's design. |
-| [`Installer/CheckPolicy.cs`](Installer/CheckPolicy.cs) | The installer's policy: `RunicHostedWindowDecision.Embed("check", options)` when `CanEmbed`, with the frame's permissions and the current design as the appearance override. |
-| [`Installer/InstallerViewModel.cs`](Installer/InstallerViewModel.cs) | The wizard: Welcome, System check, Finish in a navigation region. Its check step is a departure guard that asks the check (`RunicHostedRegion.AsDepartureGuard`). It follows the region's state, title, attaches and detaches, and starts the check again after it ended. Its design menu sets the check's appearance (`SetAppearanceAsync`). |
+| [`Check/Tests`](Check/Tests/HostedCheckTests.cs) | The check in a region without an installer: `RaxTestHost` attaches it to a region, plays the installer's departures and gives it the installer's design. |
+| [`Installer/CheckPolicy.cs`](Installer/CheckPolicy.cs) | The installer's policy: `RaxHostedWindowDecision.Embed("check", options)` when `CanEmbed`, with the frame's permissions and the current design as the appearance override. |
+| [`Installer/InstallerViewModel.cs`](Installer/InstallerViewModel.cs) | The wizard: Welcome, System check, Finish in a navigation region. Its check step is a departure guard that asks the check (`RaxHostedRegion.AsDepartureGuard`). It follows the region's state, title, attaches and detaches, and starts the check again after it ended. Its design menu sets the check's appearance (`SetAppearanceAsync`). |
 | [`Installer/InstallerWindow.cs`](Installer/InstallerWindow.cs) | The installer's window: its close asks the current step first, as Back and Next do. |
-| [`Installer/Frontend/index.html`](Installer/Frontend/index.html) | The step page: `<runic-hosted-region name="check">` with content for each state. |
+| [`Installer/Frontend/index.html`](Installer/Frontend/index.html) | The step page: `<rax-hosted-region name="check">` with content for each state. |
 | [`Installer/Program.cs`](Installer/Program.cs) | The host: GTK 3 on Linux, the page's Content-Security-Policy, the host-wide region events, `--elevated` and `--probe`. |
 
 Run the installer. It builds the check first:
@@ -48,11 +48,11 @@ dotnet run --project examples/hosted-region/Check -c Release
 
 - **The decision.** The installer's policy shows the check's Window in the
   region "check" (`Embed`) when the check speaks `region/1`
-  (`RunicHostedWindowRequest.CanEmbed`); a check of 0.17 could not be embedded,
+  (`RaxHostedWindowRequest.CanEmbed`); a check of 0.17 could not be embedded,
   and the policy refuses it. The check asks for nothing: its
   `OpenWindowAsync` completes at once, and its page loads when the region
   attaches the Window.
-- **The region.** The page declares the region with `<runic-hosted-region>`
+- **The region.** The page declares the region with `<rax-hosted-region>`
   (`defineHostedRegion()` from `@runic-artifex/views/experimental`). The
   region's layout sets its size (`sizing="fill"`): it fills the content area,
   and the check's page scrolls inside it. The check's page loads in a
@@ -65,11 +65,11 @@ dotnet run --project examples/hosted-region/Check -c Release
   `loading`, `detached` (with the reason from `InstallerViewModel.CheckNote`),
   `ended` (with a button that starts the check again) and `unsupported`.
   `slot="fallback"` covers any other. The installer's C# follows the same
-  states (`RunicHostedRegion.State`, `StateChanged`) and shows the latest
+  states (`RaxHostedRegion.State`, `StateChanged`) and shows the latest
   attach or detach and its reason (`Attached`, `Detached`) in the footer.
 - **Departures.** Back, Next and the window's close are navigation departures
   of the wizard's step region. The check step's guard calls
-  `RunicHostedRegion.AsDepartureGuard()`, which sends the check a close request:
+  `RaxHostedRegion.AsDepartureGuard()`, which sends the check a close request:
   the check's `CanCloseAsync` decides, and the departure goes ahead only once
   the check allowed it and its Window closed. A page that removes or reloads the
   region without a decision in C# only detaches the Window, which attaches again
@@ -113,8 +113,8 @@ the hosted regions guide.
   contrast sets `ColorScheme = Light` and `Contrast = More`, and System is
   `null`, no override, so the check shows the desktop's appearance. The policy
   passes the current design when the check's window opens
-  (`RunicHostedRegionOptions.Appearance`), and the menu changes it with
-  `RunicHostedRegion.SetAppearanceAsync`, also while the region is detached:
+  (`RaxHostedRegionOptions.Appearance`), and the menu changes it with
+  `RaxHostedRegion.SetAppearanceAsync`, also while the region is detached:
   the next page shows it from its first render.
 - **The check's page** reads the design as its appearance, which the store
   reports over the engine's media queries, and maps it onto its root with three
@@ -133,8 +133,8 @@ the hosted regions guide.
 The issue this example follows (#866) is an installer that runs as
 administrator and hosts a check tool that needs administrator rights too (#865).
 With `--elevated` the installer starts the check with
-`RunicGuestStartInfo.AllowElevatedGuest`; the check accepts it because it sets
-`RunicGuestOptions.AllowElevatedHost`, and then checks itself that its parent is
+`RaxGuestStartInfo.AllowElevatedGuest`; the check accepts it because it sets
+`RaxGuestOptions.AllowElevatedHost`, and then checks itself that its parent is
 the installer, elevated and the same user. In a region, the elevated check
 admits connections, its frame's included, only from processes that run elevated,
 such as the installer's WebView2 (event 2029 for a refused one).
@@ -166,7 +166,7 @@ dotnet run --project examples/hosted-region/Check/Tests -c Release
 xvfb-run -a dotnet run --project examples/hosted-region/Installer -c Release -- --probe
 ```
 
-The check's tests start the built check with `RunicTestHost` and need no
+The check's tests start the built check with `RaxTestHost` and need no
 display. `--probe` is CI's check on a real desktop: the installer goes to the
 check step, the check's Window attaches to the region and its page reports its
 title from the frame, the installer switches the design to High contrast and

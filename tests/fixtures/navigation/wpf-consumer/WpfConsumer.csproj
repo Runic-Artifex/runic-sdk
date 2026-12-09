@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Built only by package-smoke.mjs, in a temporary copy that restores the packed
-       Runic.Navigation.Wpf from a local feed. It references no other Runic package. -->
+       RunicArtifex.Navigation.Wpf from a local feed. It references no other Runic package. -->
   <PropertyGroup>
     <!-- Exe, not WinExe, so the smoke run reports to the console. -->
     <OutputType>Exe</OutputType>
@@ -15,7 +15,7 @@
   </PropertyGroup>
   <ItemGroup>
     <!-- The container; the package itself needs only the abstractions. -->
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RunicContainerVersion)" />
-    <PackageReference Include="Runic.Navigation.Wpf" Version="$(RunicPackageVersion)" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(RaxContainerVersion)" />
+    <PackageReference Include="RunicArtifex.Navigation.Wpf" Version="$(RaxPackageVersion)" />
   </ItemGroup>
 </Project>

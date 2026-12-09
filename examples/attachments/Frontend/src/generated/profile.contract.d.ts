@@ -4,7 +4,7 @@ import type { Attachment } from "./types.js";
 
 export interface ProfileState {
   /** The avatar, drawn by .NET; the page shows it with <img src>. */
-  readonly avatar: import("@runic-artifex/views").RunicBlob;
+  readonly avatar: import("@runic-artifex/views").RaxBlob;
   /** The attachments, newest last. */
   readonly attachments: readonly Attachment[];
   readonly canRedraw: boolean;
@@ -26,7 +26,7 @@ export interface ProfileClient extends ViewClient<ProfileState> {
   readonly [viewCommands]?: ProfileCommandName;
   /**
    * Uploads a file to the window's .NET host over HTTP (blobs/1) and resolves with the reference that a command's
-   * `RunicUpload` input takes. `options.onProgress` reports the bytes sent; `options.signal` aborts the upload.
+   * `RaxUpload` input takes. `options.onProgress` reports the bytes sent; `options.signal` aborts the upload.
    */
   upload(content: Blob, options?: import("@runic-artifex/views").UploadOptions): Promise<import("@runic-artifex/views").BlobRef>;
   /** Draws the avatar in the next color: a new blob, so the page loads a new URL and the old one is released. */

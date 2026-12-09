@@ -3,8 +3,8 @@ using System.Runtime.InteropServices;
 using CsWebUi;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
 
 namespace CsWebUiWindowProbes;
 
@@ -23,12 +23,12 @@ internal static partial class WebViewProbe
         var log = new RecordingLoggerFactory();
         var services = new ServiceCollection();
         services.AddScoped<GuardedProbeViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         services.AddSingleton<ILoggerFactory>(log);
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-        var result = RunicCsWebUiHost.Run(provider, new RunicCsWebUiHostOptions { UseWebView = true }, async host =>
+        var result = RaxCsWebUiHost.Run(provider, new RaxCsWebUiHostOptions { UseWebView = true }, async host =>
         {
-            var window = await host.OpenWindowAsync<GuardedProbeWindow>(new RunicWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
+            var window = await host.OpenWindowAsync<GuardedProbeWindow>(new RaxWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
             var native = CsWebUiPlatformServices.GetWebUiWindow(window) ?? throw new InvalidOperationException("The Window has no WebUI window.");
             window.Answer = false;
             RequestUserClose(native);
@@ -54,7 +54,7 @@ internal static partial class WebViewProbe
         return 0;
     }
 
-    // sdk#1149, --probe-webview-placement: RunicCsWebUiHostOptions.Placement places the shown window; the presentation
+    // sdk#1149, --probe-webview-placement: RaxCsWebUiHostOptions.Placement places the shown window; the presentation
     // reports the placement, notices a move it did not make (polling), maximizes and restores over the same restored bounds,
     // and keeps the placement the window had when the user closed it. On Linux under a window manager (Openbox in CI),
     // which maximizes; GDK_BACKEND=x11 gives a position.
@@ -63,43 +63,43 @@ internal static partial class WebViewProbe
         if (!Prepare(out var root)) return 0;
         var services = new ServiceCollection();
         services.AddScoped<ProbeViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-        var initial = new RunicWindowPlacement { X = 150, Y = 120, Width = 700, Height = 500 };
-        RunicWindowPlacement? closedAt = null;
-        var options = new RunicCsWebUiHostOptions
+        var initial = new RaxWindowPlacement { X = 150, Y = 120, Width = 700, Height = 500 };
+        RaxWindowPlacement? closedAt = null;
+        var options = new RaxCsWebUiHostOptions
         {
             UseWebView = true,
             Placement = window => window is ProbeWindow ? initial : null,
         };
-        var result = RunicCsWebUiHost.Run(provider, options, async host =>
+        var result = RaxCsWebUiHost.Run(provider, options, async host =>
         {
-            var window = await host.OpenWindowAsync<ProbeWindow>(new RunicWindowOptions { ContentRoot = root, Width = 400, Height = 300 });
+            var window = await host.OpenWindowAsync<ProbeWindow>(new RaxWindowOptions { ContentRoot = root, Width = 400, Height = 300 });
             var native = CsWebUiPlatformServices.GetWebUiWindow(window) ?? throw new InvalidOperationException("The Window has no WebUI window.");
             var presentation = window.Presentation;
-            Check(presentation.Features.HasFlag(RunicWindowPresentationFeatures.Placement | RunicWindowPresentationFeatures.Maximize),
+            Check(presentation.Features.HasFlag(RaxWindowPresentationFeatures.Placement | RaxWindowPresentationFeatures.Maximize),
                 $"A WebView window reported {presentation.Features}.");
             var changes = 0;
             presentation.PropertyChanged += (_, args) =>
             {
-                if (args.PropertyName == nameof(IRunicWindowPresentation.Placement)) Interlocked.Increment(ref changes);
+                if (args.PropertyName == nameof(IRaxWindowPresentation.Placement)) Interlocked.Increment(ref changes);
             };
             await Until(() => Same(presentation.Placement, initial), $"The initial placement was not taken: {presentation.Placement}.");
 
             // A move the presentation did not make, as the user's drag: the poll reports it.
             var before = Volatile.Read(ref changes);
             Check(native.TrySetPlacement(new WebUiWindowPlacement(260, 140, 720, 520)), "TrySetPlacement failed.");
-            await Until(() => Same(presentation.Placement, new RunicWindowPlacement { X = 260, Y = 140, Width = 720, Height = 520 })
+            await Until(() => Same(presentation.Placement, new RaxWindowPlacement { X = 260, Y = 140, Width = 720, Height = 520 })
                 && Volatile.Read(ref changes) > before, $"The poll did not report the move: {presentation.Placement}.");
 
-            var placed = new RunicWindowPlacement { X = 200, Y = 100, Width = 640, Height = 480 };
-            Check(await presentation.SetPlacementAsync(placed) is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success,
+            var placed = new RaxWindowPlacement { X = 200, Y = 100, Width = 640, Height = 480 };
+            Check(await presentation.SetPlacementAsync(placed) is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success,
                 "SetPlacementAsync failed.");
             await Until(() => Same(presentation.Placement, placed), $"SetPlacementAsync was not reported: {presentation.Placement}.");
-            Check(await presentation.MaximizeAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success, "MaximizeAsync failed.");
+            Check(await presentation.MaximizeAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success, "MaximizeAsync failed.");
             await Until(() => presentation.Placement is { Maximized: true } maximized && Same(maximized with { Maximized = false }, placed),
                 $"MaximizeAsync did not keep the restored bounds: {presentation.Placement}.");
-            Check(await presentation.RestoreAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success, "RestoreAsync failed.");
+            Check(await presentation.RestoreAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success, "RestoreAsync failed.");
             await Until(() => Same(presentation.Placement, placed), $"RestoreAsync did not restore: {presentation.Placement}.");
 
             RequestUserClose(native);
@@ -109,7 +109,7 @@ internal static partial class WebViewProbe
             return 7;
         });
         Check(result == 7, $"Run returned {result} instead of the application's result.");
-        Check(Same(closedAt, new RunicWindowPlacement { X = 200, Y = 100, Width = 640, Height = 480 }),
+        Check(Same(closedAt, new RaxWindowPlacement { X = 200, Y = 100, Width = 640, Height = 480 }),
             $"The placement at the user's close was {closedAt}.");
         Console.WriteLine("CSWEBUI_WEBVIEW_PLACEMENT_OK");
         return 0;
@@ -123,24 +123,24 @@ internal static partial class WebViewProbe
         var log = new RecordingLoggerFactory();
         var services = new ServiceCollection();
         services.AddScoped<ProbeViewModel>();
-        services.AddRunicViews();
-        services.AddRunicWindowService();
+        services.AddRaxViews();
+        services.AddRaxWindowService();
         services.AddSingleton<ILoggerFactory>(log);
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-        var options = new RunicCsWebUiHostOptions { UseWebView = true, CloseDrain = RunicCloseDrain.For(TimeSpan.FromSeconds(60)) };
-        var result = RunicCsWebUiHost.Run(provider, options, async host =>
+        var options = new RaxCsWebUiHostOptions { UseWebView = true, CloseDrain = RaxCloseDrain.For(TimeSpan.FromSeconds(60)) };
+        var result = RaxCsWebUiHost.Run(provider, options, async host =>
         {
-            var window = await host.OpenWindowAsync<ProbeWindow>(new RunicWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
+            var window = await host.OpenWindowAsync<ProbeWindow>(new RaxWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
             var native = CsWebUiPlatformServices.GetWebUiWindow(window) ?? throw new InvalidOperationException("The Window has no WebUI window.");
             var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             await using var work = new AcceptedWorkScope();
             _ = work.RunAsync(() => release.Task);
-            using var drained = window.Services.GetRequiredService<IRunicWindowContext>().DrainOnClose(work);
-            var windows = window.Services.GetRequiredService<IRunicWindowService>();
+            using var drained = window.Services.GetRequiredService<IRaxWindowContext>().DrainOnClose(work);
+            var windows = window.Services.GetRequiredService<IRaxWindowService>();
             var closed = window.WaitForCloseAsync().AsTask();
 
             RequestUserClose(native);
-            await Until(() => !windows.Windows.Contains(window), "The decided close did not take the Window out of IRunicWindowService.Windows.");
+            await Until(() => !windows.Windows.Contains(window), "The decided close did not take the Window out of IRaxWindowService.Windows.");
             await Task.Delay(1000);
             Check(native.IsShown && !closed.IsCompleted, "The window closed while its work was draining.");
             RequestUserClose(native);
@@ -163,7 +163,7 @@ internal static partial class WebViewProbe
     }
 
     // The same bounds and state; Wayland reports no position, so there only the size and state count.
-    private static bool Same(RunicWindowPlacement? actual, RunicWindowPlacement expected) =>
+    private static bool Same(RaxWindowPlacement? actual, RaxWindowPlacement expected) =>
         actual is not null && actual.Width == expected.Width && actual.Height == expected.Height && actual.Maximized == expected.Maximized
         && (actual.X is null || (actual.X == expected.X && actual.Y == expected.Y));
 
@@ -177,7 +177,7 @@ internal static partial class WebViewProbe
             Console.WriteLine("CSWEBUI_WEBVIEW_SKIPPED: Windows and Linux only");
             return false;
         }
-        Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", null);
+        Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", null);
         new Thread(static () =>
         {
             Thread.Sleep(TimeSpan.FromMinutes(2));
@@ -185,7 +185,7 @@ internal static partial class WebViewProbe
             Environment.Exit(3);
         })
         { IsBackground = true }.Start();
-        root = Directory.CreateTempSubdirectory("runic-cswebui-webview-").FullName;
+        root = Directory.CreateTempSubdirectory("rax-cswebui-webview-").FullName;
         File.WriteAllText(Path.Combine(root, "index.html"),
             "<!doctype html><html><head><meta charset=\"utf-8\"><title>Probe</title><script src=\"/webui.js\"></script></head><body>Probe</body></html>");
         AppDomain.CurrentDomain.ProcessExit += (_, _) =>

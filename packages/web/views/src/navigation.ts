@@ -55,7 +55,7 @@ async function navigationIn(slots: Slots, message: Record<string, unknown>): Pro
 }
 
 /**
- * Goes back in the window as its Back button does: the .NET `RunicNavigator.BackAsync`, in the innermost presented region
+ * Goes back in the window as its Back button does: the .NET `RaxNavigator.BackAsync`, in the innermost presented region
  * that can go back, through its departure guards. A guard's refusal resolves with a `Rejected` outcome; a host without
  * `navigation-path/1` rejects with a `failed` BridgeError.
  */
@@ -219,7 +219,7 @@ export interface NavigationPathOptions {
   readonly prefix?: string;
 }
 
-const stateKey = "runicNavigation";
+const stateKey = "raxNavigation";
 
 // What this install keeps in history.state: the entry's index and the path it shows, so a reload keeps both.
 interface HistoryRecord {

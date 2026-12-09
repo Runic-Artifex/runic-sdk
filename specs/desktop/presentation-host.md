@@ -1,7 +1,7 @@
 # Presentation host contract
 
 The key words **must**, **must not**, **should**, and **may** describe normative
-requirements for `runic.desktop.presentation/1`.
+requirements for `rax.desktop.presentation/1`.
 
 ## Scope
 
@@ -191,7 +191,7 @@ generated one per window, created owner-only: on Windows a protected access
 control list that grants only the current user and SYSTEM and inherits nothing
 from the temporary folder, elsewhere mode 0700. The host marks each folder it
 generates with the generated-profile marker (an empty file named
-`Runic.GeneratedProfile`) and removes it when the run ends. For as long as it
+`RunicArtifex.GeneratedProfile`) and removes it when the run ends. For as long as it
 uses the folder, the host holds the marker open without sharing: on Windows
 with no share mode, elsewhere with an exclusive `flock`, taken before the file
 has its name. A crashed run leaves its folders, so a host sweeps them at a later
@@ -334,7 +334,7 @@ distinguished from a non-browser client.
 An installed browser's command line is readable by other users of Linux and
 macOS, so it must not carry the surface address. A host that launches a browser
 for a surface with required session credentials and single-client admission
-passes it a one-time launch code instead, at `<surface>/_runic_launch/<code>`.
+passes it a one-time launch code instead, at `<surface>/_rax_launch/<code>`.
 The launch code is not a session credential: it carries no authority after its
 first use. The first request with the code binds the surface to that client
 through the client cookie and is redirected to the entry. From then on, for the

@@ -7,13 +7,13 @@ import { root, workspace } from "../../eng/run.mjs";
 
 // #614: the tools that a Runic app build or its developer runs target net10.0. Without roll-forward a machine with
 // only a newer runtime (for example the .NET 11 SDK alone) fails with exit 150. MSBuild starts BridgeCodegen and the
-// assets packer as `dotnet <tool>.dll`; dotnet-runic and runic-create start through the .NET tool shim or `dnx`.
+// assets packer as `dotnet <tool>.dll`; RunicArtifex.Tool and rax-create start through the .NET tool shim or `dnx`.
 // Every path reads rollForward from the tool's runtimeconfig.json, which the SDK writes from RollForward.
 const tools = [
-  "tools/Runic.Application.Views.Codegen/Runic.Application.Views.Codegen.csproj",
-  "tools/Runic.Assets.Packer/Runic.Assets.Packer.csproj",
-  "tools/Runic.Create/Runic.Create.csproj",
-  "tools/dotnet-runic/Runic.Application.Tool.csproj",
+  "tools/RunicArtifex.Application.Views.Codegen/RunicArtifex.Application.Views.Codegen.csproj",
+  "tools/RunicArtifex.Assets.Packer/RunicArtifex.Assets.Packer.csproj",
+  "tools/RunicArtifex.Create/RunicArtifex.Create.csproj",
+  "tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj",
 ];
 
 test("the shipped tools are .NET tools or the executables whose runtimeconfig a package carries", () => {

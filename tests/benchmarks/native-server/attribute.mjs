@@ -24,7 +24,7 @@ const family = name =>
   name.startsWith("System.IO.Pipelines") ? "System.IO.Pipelines" :
   name.startsWith("System.Net.") ? "System.Net" :
   name.startsWith("System.") || name === "System" || name === "mscorlib" || name === "netstandard" ? "Base class library" :
-  name.startsWith("Runic.") ? "Runic" : "Other";
+  name.startsWith("RunicArtifex.") ? "Runic" : "Other";
 const sizes = new Map();
 let total = 0;
 let unattributed = 0;

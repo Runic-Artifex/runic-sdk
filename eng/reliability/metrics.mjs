@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 export const quantile = (values, q) => [...values].sort((a,b) => a-b)[Math.ceil(values.length*q)-1];
 export function validate(receipt) {
-  assert.equal(receipt.schema, 'runic.reliability/1');
+  assert.equal(receipt.schema, 'rax.reliability/1');
   assert.equal(receipt.status, 'passed');
   assert.match(receipt.sourceRevision, /^[a-f0-9]{40}$/);
   assert.ok(receipt.artifacts && Object.keys(receipt.artifacts).length > 0);
@@ -25,7 +25,7 @@ export function compare(baseline, candidate, provider = false) {
     const medianRatio = quantile(c,.5)/quantile(b,.5), upperQuartileRatio = quantile(c,.75)/quantile(b,.75);
     return [key, { medianRatio, upperQuartileRatio, regression: medianRatio > 1.2 && upperQuartileRatio > 1.2 }];
   }));
-  return { schema:'runic.reliability-comparison/1', kind:provider?'provider-delta':'equivalent-configuration', baseline:baseline.sourceRevision, candidate:candidate.sourceRevision, metrics,
+  return { schema:'rax.reliability-comparison/1', kind:provider?'provider-delta':'equivalent-configuration', baseline:baseline.sourceRevision, candidate:candidate.sourceRevision, metrics,
     passed: provider ? null : !Object.values(metrics).some(x => x.regression) };
 }
 export function checkCycle(s) {

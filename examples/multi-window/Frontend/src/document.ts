@@ -1,6 +1,6 @@
 import { connectDocument } from "./generated/document";
 
-// A document Window: IRunicWindowService.FindOrOpenAsync opens one per path and focuses it on the next request.
+// A document Window: IRaxWindowService.FindOrOpenAsync opens one per path and focuses it on the next request.
 const doc = await connectDocument();
 const path = document.querySelector<HTMLHeadingElement>("#path")!;
 const project = document.querySelector<HTMLOutputElement>("#project")!;

@@ -1,9 +1,9 @@
 import { configureTranslatedText, resolveText, subscribeText, syncDocumentLocale, textLocale } from "@runic-artifex/views";
 import { connectCounter } from "./generated/counter";
 // The catalog's ESM, which the .NET build generates from Frontend/translations (CounterTool.csproj).
-import { m } from "../.runic/translations/messages.js";
-import { configureSharedLocaleResolver, createLocaleSource, localeDirection } from "../.runic/translations/runtime.js";
-import { resolveTextReference } from "../.runic/translations/transport.js";
+import { m } from "../.rax/translations/messages.js";
+import { configureSharedLocaleResolver, createLocaleSource, localeDirection } from "../.rax/translations/runtime.js";
+import { resolveTextReference } from "../.rax/translations/transport.js";
 
 // The Window's language is the application's, which follows the shell's when a shell hosts the counter. Until it
 // arrives, the page uses the browser's.

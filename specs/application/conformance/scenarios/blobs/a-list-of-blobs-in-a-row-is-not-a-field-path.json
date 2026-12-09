@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "blobs.a-list-of-blobs-in-a-row-is-not-a-field-path.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "blobs",
   "roles": ["producer"],
   "requires": ["blobs/1", "field-paths/1"],
@@ -26,7 +26,7 @@
   "steps": [
     {"connect":"c1"},
     {"send":{"kind":"hello","protocol":4,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["blobs/1","field-paths/1"]}},"id":"hello-c1"},
-    {"receive":{"ok":true,"protocol":4,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["blobs/1","field-paths/1"]},"blobs":{"upload":{"$any":"string","default":"http://conformance.test/_runic/upload"},"token":{"$any":"string","default":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"maximumBytes":268435456}},"replyTo":"hello-c1"},
+    {"receive":{"ok":true,"protocol":4,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["blobs/1","field-paths/1"]},"blobs":{"upload":{"$any":"string","default":"http://conformance.test/_rax/upload"},"token":{"$any":"string","default":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},"maximumBytes":268435456}},"replyTo":"hello-c1"},
     {"send":{"kind":"open","route":"files","presentation":{"$id":"presentation"}},"id":"open-files"},
     {"receive":{"ok":true,"revision":0,"state":{"avatar":null,"lastUpload":null,"attachments":[{"id":1,"name":"a.txt","preview":{"url":{"$id":"previewUrl"},"type":"text/plain","size":1,"name":"a.txt"},"cover":{"caption":"Lake","image":{"url":{"$id":"imageUrl"},"type":"image/png","size":3,"name":"lake.png"}},"pages":[{"url":{"$id":"page1Url"},"type":"text/plain","size":2,"name":"1.txt"},{"url":{"$id":"page2Url"},"type":"text/plain","size":2,"name":"2.txt"}]}]},"presentation":"ok"},"replyTo":"open-files"},
     {"send":{"kind":"write","route":"files","member":"attachments","path":["1","pages"],"requestId":{"$id":"w1"},"expectedVersion":0,"expectedValue":[{"url":{"$id":"page1Url"},"type":"text/plain","size":2,"name":"1.txt"},{"url":{"$id":"page2Url"},"type":"text/plain","size":2,"name":"2.txt"}],"value":[]},"id":"pages"},

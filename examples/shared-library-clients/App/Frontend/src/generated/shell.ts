@@ -6,7 +6,7 @@ import { pageAbout } from "@acme/shared-ui/generated";
 import { pageSupport } from "@acme/shared-ui/generated";
 import type { ShellState, ShellClient, ShellPageReference } from "./shell.contract.js";
 export type { ShellState, ShellClient, ShellPageReference } from "./shell.contract.js";
-import type {} from "./runic-client-modules.js";
+import type {} from "./rax-client-modules.js";
 
 const pageShellReferences = viewReferences<ShellPageReference>(id => ({ kind: "shell", connect: () => connectShellAt(`content${id}`) }));
 export function pageShell(id: string): ShellPageReference { return pageShellReferences(id); }

@@ -3,13 +3,13 @@
 2026-11-16T13:54:44.8907439Z ##[endgroup]
 2026-11-16T13:54:44.8907591Z 
 2026-11-16T13:54:44.8907885Z ##[group]test/inspect-host.browser.test.mjs:
-2026-11-16T13:54:45.6673709Z (pass) dotnet runic dev's page: Runic Inspect gets C# locations and opens them over Vite's connection [775.39ms]
+2026-11-16T13:54:45.6673709Z (pass) dotnet rax dev's page: Runic Inspect gets C# locations and opens them over Vite's connection [775.39ms]
 2026-11-16T13:54:45.6674201Z 
 2026-11-16T13:54:45.6674642Z ##[endgroup]
 2026-11-16T13:54:45.6674771Z 
 2026-11-16T13:54:45.6675059Z ##[group]test/access.test.mjs:
 2026-11-16T13:54:45.6698875Z (pass) the allow list: addresses, CIDR networks, host names; loopback always; invalid entries name themselves [0.94ms]
-2026-11-16T13:54:45.7592277Z (pass) from another machine: the data endpoints answer only when allowed, /__runic/open never [89.31ms]
+2026-11-16T13:54:45.7592277Z (pass) from another machine: the data endpoints answer only when allowed, /__rax/open never [89.31ms]
 2026-11-16T13:54:45.8141973Z (pass) over Vite's HMR connection: reads answer only when allowed, open never from another machine [54.92ms]
 2026-11-16T13:54:45.8150786Z 
 2026-11-16T13:54:45.8172863Z ##[endgroup]
@@ -30,20 +30,20 @@
 2026-11-16T13:55:32.6422769Z 40 |       throw new Error(`No editor was launched within ${timeout} ms: ${record} holds no arguments.${detail ? `\n${detail}` : ""}`);
 2026-11-16T13:55:32.6423218Z                      ^
 2026-11-16T13:55:32.6423590Z error: No editor was launched within 40000 ms: undefined holds no arguments.
-2026-11-16T13:55:32.6424220Z       at readRecord (/home/runner/work/runic-sdk/runic-sdk/tests/support/recording-editor.mjs:40:17)
-2026-11-16T13:55:32.6424938Z       at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:789:30)
-2026-11-16T13:55:32.6425663Z       at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:793:11)
-2026-11-16T13:55:32.6426393Z       at async withPage (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:263:11)
-2026-11-16T13:55:32.6427101Z       at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:762:9)
+2026-11-16T13:55:32.6424220Z       at readRecord (/home/runner/work/sdk/sdk/tests/support/recording-editor.mjs:40:17)
+2026-11-16T13:55:32.6424938Z       at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:789:30)
+2026-11-16T13:55:32.6425663Z       at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:793:11)
+2026-11-16T13:55:32.6426393Z       at async withPage (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:263:11)
+2026-11-16T13:55:32.6427101Z       at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:762:9)
 2026-11-16T13:55:32.6427578Z       at async <anonymous> (node:test:1445:26)
 2026-11-16T13:55:32.6427884Z       at async executeTestNode (node:test:1448:63)
 2026-11-16T13:55:32.6428059Z 
 2026-11-16T13:55:32.6454494Z ##[error]
-      at readRecord (/home/runner/work/runic-sdk/runic-sdk/tests/support/recording-editor.mjs:40:17)
-      at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:789:30)
-      at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:793:11)
-      at async withPage (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:263:11)
-      at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:762:9)
+      at readRecord (/home/runner/work/sdk/sdk/tests/support/recording-editor.mjs:40:17)
+      at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:789:30)
+      at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:793:11)
+      at async withPage (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:263:11)
+      at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:762:9)
       at async <anonymous> (node:test:1445:26)
       at async executeTestNode (node:test:1448:63)
 2026-11-16T13:55:32.6461637Z (fail) Runic Inspect keeps a pressed card link through a refresh in chromium [41232.03ms]
@@ -59,7 +59,7 @@
 2026-11-16T13:55:44.4145848Z 
 2026-11-16T13:55:44.4146219Z ##[group]test/inpage-edit.translations.browser.test.mjs:
 2026-11-16T13:55:44.4165569Z (skip) edit a translation on the page with the real Runic Translations dev server
-2026-11-16T13:55:44.4166295Z (skip) from another machine with the real Runic Translations dev server: 403, then RUNIC_DEV_ALLOW
+2026-11-16T13:55:44.4166295Z (skip) from another machine with the real Runic Translations dev server: 403, then RAX_DEV_ALLOW
 2026-11-16T13:55:44.4166645Z 
 2026-11-16T13:55:44.4166896Z ##[endgroup]
 2026-11-16T13:55:44.4167027Z 
@@ -88,7 +88,7 @@
 2026-11-16T13:55:46.0733761Z (skip) Runic Inspect on a React page in webkit
 2026-11-16T13:55:46.0734149Z (skip) Runic Inspect keeps a pressed card link through a refresh in webkit
 2026-11-16T13:55:46.0734618Z (skip) edit a translation on the page with the real Runic Translations dev server
-2026-11-16T13:55:46.0735150Z (skip) from another machine with the real Runic Translations dev server: 403, then RUNIC_DEV_ALLOW
+2026-11-16T13:55:46.0735150Z (skip) from another machine with the real Runic Translations dev server: 403, then RAX_DEV_ALLOW
 2026-11-16T13:55:46.0735419Z 
 2026-11-16T13:55:46.0735424Z 
 2026-11-16T13:55:46.0735503Z 1 tests failed:

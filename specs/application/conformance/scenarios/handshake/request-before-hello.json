@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.request-before-hello.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer"],
   "description": "A request that arrives before any hello waits for one; after 5 seconds without a hello that succeeds it answers no-hello. After hello the same request succeeds.",

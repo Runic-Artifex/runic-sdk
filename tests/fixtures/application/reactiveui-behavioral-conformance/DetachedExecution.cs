@@ -3,18 +3,18 @@
 // observing the command until the executions it started have ended, so with no application subscriber nothing reaches
 // ReactiveUI's default handler, which would end the process. These cases run after BridgeExceptionSemanticsAsync and
 // read the recording default handler it installs.
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 using TUnit.Core;
 
 #if SYSTEM_REACTIVE
 using ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive.Generated;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
 using FlavorUnit = System.Reactive.Unit;
 #else
 using ReactiveUI;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Application.Views.ReactiveUI.Generated;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views.ReactiveUI.Generated;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 #endif
 
@@ -25,7 +25,7 @@ internal sealed class DetachedExecutionTests
     {
         var handled = DefaultExceptionHandlerRecorder.Install();
         handled.Clear();
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ReactiveSchedulers.For(context);
 
         // A cancelled operation whose work stops after the Bridge detached: its cancellation reaches no subscriber of
@@ -108,7 +108,7 @@ internal sealed class DetachedExecutionTests
 
     // Waits until the command is no longer executing, then until the model context ran what ReactiveUI scheduled after
     // it (the ThrownExceptions delivery follows the IsExecuting change on the output scheduler).
-    private static async Task WhenIdleAsync(global::ReactiveUI.IReactiveCommand command, RunicModelContext context)
+    private static async Task WhenIdleAsync(global::ReactiveUI.IReactiveCommand command, RaxModelContext context)
     {
         var idle = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         using (command.IsExecuting.Subscribe(new Next<bool>(executing => { if (!executing) idle.TrySetResult(); })))

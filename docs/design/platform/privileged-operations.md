@@ -10,16 +10,16 @@ policy and pkexec.
 
 This document records the cross-platform investigation, the delivery matrix,
 the Linux design and its security review. The package guide,
-[Runic.Platform.Linux.Polkit](../../../packages/dotnet/Runic.Platform.Linux.Polkit/README.md),
+[RunicArtifex.Platform.Linux.Polkit](../../../packages/dotnet/RunicArtifex.Platform.Linux.Polkit/README.md),
 describes the API.
 
 ## Delivery matrix — 2026-10-14
 
 | Platform | Delivery state | Validation |
 | --- | --- | --- |
-| Linux | Implemented: Polkit policy generated from `RunicPrivilegedAction` items, pkexec provider in Runic.Platform.Linux.Polkit, `PolkitHelper` for the privileged side. | Managed tests with a fake pkexec for every outcome and policy generation through MSBuild; `nixos/privileged-operations` against polkit 127 with a NativeAOT smoke. |
-| Windows | Implemented (W300-025): Runic.Platform.Windows.Elevation starts a NativeAOT helper with `ShellExecuteExW` and `runas`; `ElevatedHelper` for the elevated side; output and cancellation over a named pipe. Runic.Platform.Administration.Windows has no elevation or process launch; a helper can use it for its work. | Managed tests with a fake host and an in-process helper for every outcome and cancellation phase; the Windows native CI job runs a stand-in helper over the real pipe and the installed NativeAOT helper through real `runas`, under JIT and NativeAOT. |
-| macOS | Implemented: launch daemon, property list and rights generated from `RunicPrivilegedAction` items, `MacPrivilegedActions` and `MacPrivilegedDaemon` in Runic.Platform.MacOS. | Portable tests for generation, outcomes, the rule and the request checks; on the macOS runner the XPC protocol and both code-signing checks with the daemon in the test process, and the NativeAOT test executable as a root launch daemon with real rights, under JIT and NativeAOT. `SMAppService` registration, approval and the launch constraint are manual checks. |
+| Linux | Implemented: Polkit policy generated from `RaxPrivilegedAction` items, pkexec provider in RunicArtifex.Platform.Linux.Polkit, `PolkitHelper` for the privileged side. | Managed tests with a fake pkexec for every outcome and policy generation through MSBuild; `nixos/privileged-operations` against polkit 127 with a NativeAOT smoke. |
+| Windows | Implemented (W300-025): RunicArtifex.Platform.Windows.Elevation starts a NativeAOT helper with `ShellExecuteExW` and `runas`; `ElevatedHelper` for the elevated side; output and cancellation over a named pipe. RunicArtifex.Platform.Administration.Windows has no elevation or process launch; a helper can use it for its work. | Managed tests with a fake host and an in-process helper for every outcome and cancellation phase; the Windows native CI job runs a stand-in helper over the real pipe and the installed NativeAOT helper through real `runas`, under JIT and NativeAOT. |
+| macOS | Implemented: launch daemon, property list and rights generated from `RaxPrivilegedAction` items, `MacPrivilegedActions` and `MacPrivilegedDaemon` in RunicArtifex.Platform.MacOS. | Portable tests for generation, outcomes, the rule and the request checks; on the macOS runner the XPC protocol and both code-signing checks with the daemon in the test process, and the NativeAOT test executable as a root launch daemon with real rights, under JIT and NativeAOT. `SMAppService` registration, approval and the launch constraint are manual checks. |
 
 `PolkitPrivilegedActions.Create` returns `DesktopPrivilegedActions.Unavailable(BackendUnavailable)`
 off Linux, so application code is the same everywhere.
@@ -32,7 +32,7 @@ off Linux, so application code is the same everywhere.
 | Minimum | polkit 0.107 for `exec.argv1` (2012); `--disable-internal-agent` is older. Messages checked against polkit 0.105 to 127. `statx` (glibc 2.28, Linux 4.11). | Windows Vista for UAC; the SDK's Windows 10/11 baseline. | macOS 14 for launch constraints (`SMAppService` and `NSXPCConnection.setCodeSigningRequirement` need 13); the SDK's macOS baseline, from the .NET 10 support policy, is 15. |
 | Permissions | None for the caller. The policy decides who may run the action; installing the policy needs root. | None for the caller; the user approves each run. A standard user needs an administrator's credentials. | The user approves the daemon once in System Settings > General > Login Items; each action asks for authorization. |
 | Packaging | The `.policy` file in `share/polkit-1/actions`; the program at a path only root can change. pkexec must be setuid (NixOS: `security.polkit.enable`, `security.wrappers.pkexec`). | The helper installed under Program Files, Authenticode-signed so the consent prompt names the publisher, with a `requireAdministrator` manifest. No policy file. | A signed, notarized app bundle with hardened runtime; the daemon's plist in `Contents/Library/LaunchDaemons` (`BundleProgram`, `AssociatedBundleIdentifiers`, `MachServices`) and the helper in the bundle. |
-| NativeAOT | Works: `Process`, `LibraryImport` for `statx`, `kill`, `syscall` (pidfd), `getuid`, `geteuid`, `umask`, `sigaction`, `signal`, `sigprocmask`, `getrlimit`, `setrlimit`, `setpriority` and `close`, non-backtracking `Regex`. The smoke publishes without trim or AOT warnings. | Works, and required for the helper: `LibraryImport` for `ShellExecuteExW`, `CreateNamedPipeW`, `CreateFileW`, the pipe and token queries, `GetNamedSecurityInfoW` and `NtQueryInformationProcess`; both sides publish without trim or AOT warnings. | Expected to work with Runic.Platform.MacOS's Objective-C interop, which already builds blocks for XPC handlers; Security.framework is a C API. |
+| NativeAOT | Works: `Process`, `LibraryImport` for `statx`, `kill`, `syscall` (pidfd), `getuid`, `geteuid`, `umask`, `sigaction`, `signal`, `sigprocmask`, `getrlimit`, `setrlimit`, `setpriority` and `close`, non-backtracking `Regex`. The smoke publishes without trim or AOT warnings. | Works, and required for the helper: `LibraryImport` for `ShellExecuteExW`, `CreateNamedPipeW`, `CreateFileW`, the pipe and token queries, `GetNamedSecurityInfoW` and `NtQueryInformationProcess`; both sides publish without trim or AOT warnings. | Expected to work with RunicArtifex.Platform.MacOS's Objective-C interop, which already builds blocks for XPC handlers; Security.framework is a C API. |
 
 ### Rejected options
 
@@ -52,19 +52,19 @@ off Linux, so application code is the same everywhere.
 
 ### Declared once
 
-`RunicPrivilegedAction` items are the single declaration. Runic.Platform's
+`RaxPrivilegedAction` items are the single declaration. RunicArtifex.Platform's
 `buildTransitive` targets validate the platform-neutral part once
-(`RUNICPA001` to `RUNICPA009`, `RUNICPA011` and `RUNICPA015`, in
-`RunicValidatePrivilegedActions`)
+(`RAXPA001` to `RAXPA009`, `RAXPA011` and `RAXPA015`, in
+`RaxValidatePrivilegedActions`)
 and write `PrivilegedActions.g.cs`, a partial class with one
 `PrivilegedActionDeclaration` per item, compiled into the application, which
 uses it on both sides of the action. Each platform package adds its artifacts
 in a target that depends on that validation:
 
-- Runic.Platform.Linux.Polkit writes the Polkit policy, copied to
-  `share/polkit-1/actions/<RunicPolkitPolicyName>.policy` in the output and
+- RunicArtifex.Platform.Linux.Polkit writes the Polkit policy, copied to
+  `share/polkit-1/actions/<RaxPolkitPolicyName>.policy` in the output and
   publish directories, for the package (W300-005) to install, and checks what
-  only the policy carries (`RUNICPA010`, `RUNICPA012` to `RUNICPA014`): the
+  only the policy carries (`RAXPA010`, `RAXPA012` to `RAXPA014`): the
   metadata `PolkitAllowAny`, `PolkitAllowInactive`, `PolkitAllowActive`,
   `PolkitAllowGui` and `PolkitIconName`.
 - The Windows and macOS packages read the same items. Their artifacts (a
@@ -81,7 +81,7 @@ platform-neutral; `Program` is the Linux path, which other platforms map to
 their own location.
 
 Every action has its own verb, across all programs, and an action without a
-verb is allowed only on its own (`RUNICPA003`, and `ArgumentException` in
+verb is allowed only on its own (`RAXPA003`, and `ArgumentException` in
 `Create`). pkexec picks the first action whose path matches the program's real
 path and whose `exec.argv1`, when set, matches argv\[1\]. The privileged program
 sees only argv\[1\]: one executable can be installed under several paths (a
@@ -91,7 +91,7 @@ matched. If two programs shared a verb, or one had a verbless action, `pkexec
 on B's. With globally unique verbs, the verb alone identifies the action that
 pkexec authorized, and `PolkitHelper.Match` uses nothing else.
 
-An action can have commands (`RunicPrivilegedCommand` items, #294): the first
+An action can have commands (`RaxPrivilegedCommand` items, #294): the first
 argument after the verb names one, and each further argument matches the
 pattern at its position, with optional trailing arguments. Commands do not
 change the policy: they share their action's entry, its message and its
@@ -105,7 +105,7 @@ positional rules, and the program switches on the command name.
 
 Declare the actions in one project. When the privileged program is a separate
 project, both import the same items and only one writes the policy
-(`RunicPolkitPolicyCopyEnabled=false` in the other), so no action ID appears in two policy
+(`RaxPolkitPolicyCopyEnabled=false` in the other), so no action ID appears in two policy
 files.
 
 ### Contract
@@ -164,7 +164,7 @@ The provider reads standard output and standard error into UTF-8 lines (16 KiB
 parts at most) and calls the request's `Output` callback one line at a time.
 The program blocks while the callback runs, which bounds memory. After the
 program exits, output still held open by a process it started is read for at
-most five seconds. This is a small internal pump; runic-cli-sdk W300-006 adds
+most five seconds. This is a small internal pump; rax-cli-sdk W300-006 adds
 live output to `ProcessRunner`, and the provider should move to it once that
 ships in a released Command Line package (follow-up below).
 
@@ -237,7 +237,7 @@ pkexec clears the environment and keeps only `SHELL`, `LANG`, `LC_*`, `TERM`,
 `LOGNAME`, `USER`, `HOME`, `PKEXEC_UID`, `SUDO_UID`/`SUDO_GID` and a fixed `PATH`
 (`DISPLAY` and `XAUTHORITY` only with `allow_gui`). On NixOS, pkexec's PAM
 session adds root's system environment, including its `PATH`; the VM test shows
-the caller's `RUNIC_CALLER_SECRET` does not reach the program. The privileged
+the caller's `RAX_CALLER_SECRET` does not reach the program. The privileged
 program therefore must call tools by absolute path (or set its own `PATH`), and
 never read configuration from the caller's environment. `LD_PRELOAD` and
 similar variables are ignored for the setuid pkexec and cleared before the
@@ -321,7 +321,7 @@ the active session today. It is opt-in per action (`PolkitAllowActive="auth_admi
 `yes` belongs in site rules (`/etc/polkit-1/rules.d`), not in a shipped policy,
 and `auth_self` and `auth_self_keep` accept the user's own password, which any
 process running as that user can effectively supply; the build warns about all
-three (`RUNICPA014`). An action that activates a system stays `auth_admin`:
+three (`RAXPA014`). An action that activates a system stays `auth_admin`:
 its store-path pattern is not a trust boundary, because any user can create
 `/nix/store/<hash>-nixos-system-x` by building it.
 `allow_gui` is off unless asked for, because it passes the X11 display to a root
@@ -334,7 +334,7 @@ element, and expat splits text at entity references and line breaks. The first
 VM run showed a message with `&lt;` and `&amp;` cut down to its last fragment.
 The generator therefore writes text that needs escaping as one CDATA section and
 rejects line breaks, other control characters and characters XML cannot carry
-(`RUNICPA013`); the VM test checks the full message reaches the agent.
+(`RAXPA013`); the VM test checks the full message reaches the agent.
 
 ### Argument patterns
 
@@ -372,11 +372,11 @@ paths (`realpath`), checks the resolved path again and uses only it.
 
 ## Windows
 
-Runic.Platform.Windows.Elevation implements the provider; its
-[guide](../../../packages/dotnet/Runic.Platform.Windows.Elevation/README.md)
+RunicArtifex.Platform.Windows.Elevation implements the provider; its
+[guide](../../../packages/dotnet/RunicArtifex.Platform.Windows.Elevation/README.md)
 describes the API, outcomes and packaging. It is a small package beside
-Runic.Platform.Windows rather than part of it, so a NativeAOT helper references
-nothing but Runic.Platform. Runic.Platform.Administration.Windows performs
+RunicArtifex.Platform.Windows rather than part of it, so a NativeAOT helper references
+nothing but RunicArtifex.Platform. RunicArtifex.Platform.Administration.Windows performs
 administration with the caller's identity and has no elevation or launch API;
 an elevated helper can use it for its work.
 
@@ -385,14 +385,14 @@ an elevated helper can use it for its work.
 1. The application resolves the action's helper (`WindowsProgram`, or the file
    name of `Program` with `.exe`, in the application's directory) and checks
    its location before the prompt (below).
-2. It creates a named pipe `\\.\pipe\runic-elevation-<128 random bits>` with
+2. It creates a named pipe `\\.\pipe\rax-elevation-<128 random bits>` with
    `FILE_FLAG_FIRST_PIPE_INSTANCE`, one instance, `PIPE_REJECT_REMOTE_CLIENTS`
    and the DACL `D:P(A;;GA;;;<caller>)(A;;GA;;;SY)(A;;GA;;;BA)`, and starts
    listening.
 3. It calls `ShellExecuteExW` with `runas`, `SEE_MASK_NOCLOSEPROCESS |
    SEE_MASK_NOASYNC | SEE_MASK_FLAG_NO_UI`, `SW_HIDE`, System32 as the working
    directory, the owner window from the options, and the command line
-   `--runic-elevation <pipe> <verb> <arguments>`, quoted with the C runtime's
+   `--rax-elevation <pipe> <verb> <arguments>`, quoted with the C runtime's
    rules (the inverse of `CommandLineToArgvW`), never through `cmd`. The call
    blocks on a dedicated thread until the prompt is answered.
 4. The helper (`ElevatedHelper.Match`) resets its process, opens the pipe with
@@ -471,7 +471,7 @@ dependencies from `DOTNET_ADDITIONAL_DEPS` or a profiler from
 therefore be NativeAOT, and three layers check it:
 
 - the build refuses to publish a helper without `PublishAot`, or to build it
-  for a runtime identifier (`RUNICEL002`). A portable `dotnet build` stays
+  for a runtime identifier (`RAXEL002`). A portable `dotnet build` stays
   allowed for development;
 - before the prompt, the application refuses a helper with `<name>.dll`,
   `<name>.runtimeconfig.json` or `<name>.deps.json` beside it, or whose image
@@ -488,7 +488,7 @@ standalone GC (`DOTNET_GCPath`, `DOTNET_GCName`, loaded with `LoadLibrary`)
 when the image was linked with `IlcStandaloneGCSupport`, and EventPipe with
 the diagnostic server (`DOTNET_DiagnosticPorts` connects to an IPC peer that
 can set environment variables and start sessions; `DOTNET_EventPipeOutputPath`
-writes a file) when linked with `EventSourceSupport`. `RunicWindowsElevatedHelper`
+writes a file) when linked with `EventSourceSupport`. `RaxWindowsElevatedHelper`
 forces both off and turns on `InvariantGlobalization`, so ICU, which
 `DOTNET_SYSTEM_GLOBALIZATION_APPLOCALICU` could load from another directory,
 is never loaded. The invariant mode is compiled in as a constant; the
@@ -498,7 +498,7 @@ properties or later imports can still override the targets' values, so the
 publish and the native link check them again: a helper published or linked
 with EventSource, the standalone GC (`eventpipe-enabled` or
 `standalonegc-enabled` among the linked libraries) or without invariant
-globalization fails with `RUNICEL005`. What remains (`gcServer`, `gcConservative`, the stress log and
+globalization fails with `RAXEL005`. What remains (`gcServer`, `gcConservative`, the stress log and
 the GC heap settings) changes performance only; crash dumps
 (`DOTNET_DbgEnableMiniDump`, createdump) exist only in the Unix runtime. The
 helper is linked with `/DEPENDENTLOADFLAG:0x800`, so static imports that are
@@ -622,7 +622,7 @@ validated" policy.
 - The NativeAOT runtime reads performance settings (`gcServer`, heap limits,
   the stress log) from the user-writable environment; with the standalone GC
   and EventPipe pinned off, none loads code or writes files. A helper built
-  without `RunicWindowsElevatedHelper` gets none of these pins.
+  without `RaxWindowsElevatedHelper` gets none of these pins.
 - Tools the helper starts read the user's configuration (`cmd` `AutoRun`,
   PowerShell profiles, modules and execution policy) unless started with the
   options above.
@@ -639,19 +639,19 @@ validated" policy.
 
 ## macOS design
 
-Implemented in Runic.Platform.MacOS (W300-026), not in a separate package as on
-Linux (Runic.Platform.Linux.Polkit) and Windows (Runic.Platform.Windows.Elevation):
+Implemented in RunicArtifex.Platform.MacOS (W300-026), not in a separate package as on
+Linux (RunicArtifex.Platform.Linux.Polkit) and Windows (RunicArtifex.Platform.Windows.Elevation):
 a macOS application ships as one bundle whose daemon is generated only when
-`RunicMacPrivilegedDaemonLabel` is set, so the opt-in is that property rather than
+`RaxMacPrivilegedDaemonLabel` is set, so the opt-in is that property rather than
 a package reference, and the daemon's XPC server needs the bundle's code-signing
 identity that the provider package already checks (W319-003 mac-02). The
-[package guide](../../../packages/dotnet/Runic.Platform.MacOS/README.md#privileged-actions)
+[package guide](../../../packages/dotnet/RunicArtifex.Platform.MacOS/README.md#privileged-actions)
 describes the API, the build properties and the packaging.
 
 ### Pieces
 
-- **Build.** With `RunicMacPrivilegedDaemonLabel` set, the package's targets read
-  the same `RunicPrivilegedAction` items after `RunicValidatePrivilegedActions`
+- **Build.** With `RaxMacPrivilegedDaemonLabel` set, the package's targets read
+  the same `RaxPrivilegedAction` items after `RaxValidatePrivilegedActions`
   and write the daemon's launchd property list (`Label`, `BundleProgram`,
   `MachServices`, `AssociatedBundleIdentifiers` and a `SpawnConstraint` with
   `team-identifier` and `signing-identifier`) for the bundle's
@@ -661,7 +661,7 @@ describes the API, the build properties and the packaging.
 - **Application.** `MacPrivilegedActions` registers the daemon with
   `SMAppService.daemon(plistName:)` and runs actions.
 - **Daemon.** The daemon executable, a NativeAOT project with
-  `RunicMacPrivilegedDaemon` set, calls `MacPrivilegedDaemon.Run` from its
+  `RaxMacPrivilegedDaemon` set, calls `MacPrivilegedDaemon.Run` from its
   `Main`; it is the counterpart of `PolkitHelper`.
 
 ### A run
@@ -768,7 +768,7 @@ with `en.lproj` and `de.lproj`, pre-defines a right with `shared`, `timeout
 creator unchanged (in place), and sees its `modified` time unchanged over three
 further runs. After that, only administrators can change
 it. Action IDs in namespaces macOS uses for its own rights (`system.`,
-`config.`, `com.apple.`, and the rule names) are build errors (`RUNICPA102`)
+`config.`, `com.apple.`, and the rule names) are build errors (`RAXPA102`)
 and rejected by `MacPrivilegedRight`, so the daemon never redefines a system
 right.
 
@@ -790,8 +790,8 @@ service, and untrusted input that reaches the application.
   not what a JIT .NET runtime loads beside it: assemblies, `*.deps.json` and
   `*.runtimeconfig.json` (startup hooks, probing paths), and possibly a shared
   framework. So the daemon must be NativeAOT: the build fails a publish, or a
-  build for a runtime identifier, of a `RunicMacPrivilegedDaemon` project
-  without `PublishAot` (`RUNICPA106`), and `Run` refuses when
+  build for a runtime identifier, of a `RaxMacPrivilegedDaemon` project
+  without `PublishAot` (`RAXPA106`), and `Run` refuses when
   `RuntimeFeature.IsDynamicCodeSupported` (an `AppContext` switch on CoreCLR),
   when `TRUSTED_PLATFORM_ASSEMBLIES` is set (only a CoreCLR host sets it), or
   when its own image carries the .NET host's bundle marker. A program that
@@ -814,7 +814,7 @@ service, and untrusted input that reaches the application.
   same team does not pass. There is no Mac App Store alternative: Apple re-signs
   store apps with its own certificate, whose OU is not the team's, and a
   sandboxed store app cannot register an `SMAppService` daemon. The
-  `RunicMacPrivilegedDevelopmentSigning` mode drops the marker and must not
+  `RaxMacPrivilegedDevelopmentSigning` mode drops the marker and must not
   ship; a daemon signed with Developer ID refuses to run with it. libxpc checks
   the peer's audit token for every message, and the daemon checks the sender of
   every `prepare` and every run again, including its kernel status and
@@ -830,7 +830,7 @@ service, and untrusted input that reaches the application.
   .NET client reads `DOTNET_STARTUP_HOOKS` and its debugger and profiler
   settings from whoever starts it, and code signing does not cover its
   assemblies. A client published, or built for a macOS runtime identifier,
-  must therefore be NativeAOT (`RUNICPA107`, outside development mode). A vulnerability in the application itself, or an older signed
+  must therefore be NativeAOT (`RAXPA107`, outside development mode). A vulnerability in the application itself, or an older signed
   version of it, remains a way in.
 - **What the application can ask for.** Declared actions with arguments within
   their declarations, each run behind an administrator's password. A
@@ -845,7 +845,7 @@ service, and untrusted input that reaches the application.
   root's (`acl_get_link_np`). Any other program, including one in the bundle and
   any path through a symbolic link, must satisfy `ProgramRequirement` (by
   default the Team ID and the distribution marker) and `identifier` with the
-  item's `MacProgramIdentifier` (`RUNICPA105` for a bundle program without one;
+  item's `MacProgramIdentifier` (`RAXPA105` for a bundle program without one;
   without it such a program is refused at run time):
   `SecStaticCodeCheckValidity` with strict validation before the start, then
   `SecCodeCheckValidity` of the started, still suspended process
@@ -874,7 +874,7 @@ service, and untrusted input that reaches the application.
   caller chooses none of it. The program gets `/` as working directory, umask
   022, default dispositions for every signal, an empty signal mask, no inherited
   files but its three pipes (`POSIX_SPAWN_CLOEXEC_DEFAULT`), and only `PATH`,
-  `HOME`, `USER`, `LOGNAME`, `RUNIC_CALLER_UID` and locale variables whose values
+  `HOME`, `USER`, `LOGNAME`, `RAX_CALLER_UID` and locale variables whose values
   are letters, digits and `_.@-`. No `DYLD_` variable reaches it.
 - **Replay.** The external form is a handle to the run's authorization in
   authd. libxpc checks the daemon's requirement on what the daemon sends back,
@@ -938,7 +938,7 @@ Cancellation matches Linux as far as macOS allows:
   polkitd's actions directory through `environment.systemPackages`), build with
   `Program` pointing into `$out`, and enable `security.polkit.enable` with the
   pkexec wrapper in the NixOS module.
-- **Align with runic-cli-sdk W300-006**: once `ProcessRunner` with live output
+- **Align with rax-cli-sdk W300-006**: once `ProcessRunner` with live output
   ships in a released Command Line package, replace the internal line pump and
   use its documented ordering and backpressure.
 - **Windows**: an Authenticode-signed helper in an MSI or MSIX package, checked
@@ -958,7 +958,7 @@ Cancellation matches Linux as far as macOS allows:
 
 ## Verification — 2026-10-14
 
-- `tests/dotnet/Runic.Platform.Linux.Polkit.Tests`: 32 cases, three runs in a
+- `tests/dotnet/RunicArtifex.Platform.Linux.Polkit.Tests`: 32 cases, three runs in a
   row, also under NativeAOT in the Linux native CI job. A fake pkexec plays the
   authority and prints polkit 127's messages; the cases cover every outcome, the
   environment pkexec receives, terminal authentication, argument vectors with
@@ -979,7 +979,7 @@ Cancellation matches Linux as far as macOS allows:
   chose; killing the caller stops a helper that watches its input, while one
   that ignores it runs on and its child's write to the closed output fails; and
   the root helper in the caller's user cgroup is killed through `cgroup.kill`.
-- Windows (W300-025): `tests/dotnet/Runic.Platform.Windows.Elevation.Tests`,
+- Windows (W300-025): `tests/dotnet/RunicArtifex.Platform.Windows.Elevation.Tests`,
   20 portable cases on every OS (three runs in a row, and under NativeAOT): the
   command line against the C runtime's rules and `CommandLineToArgvW`, frames,
   lines, helper locations, the trust evaluation over sample DACLs, outcome
@@ -1013,7 +1013,7 @@ Cancellation matches Linux as far as macOS allows:
   credential prompt nobody answers.
   The security review follow-up adds a JIT build installed under Program
   Files, which the application refuses before the prompt.
-- macOS (W300-026), `tests/dotnet/Runic.Platform.MacOS.Tests` on the macos-26
+- macOS (W300-026), `tests/dotnet/RunicArtifex.Platform.MacOS.Tests` on the macos-26
   arm64 runner. The portable cases (generation through MSBuild, outcomes, the
   rule, program checks, the daemon's request checks, the provider's flow) also
   run in the managed job and under NativeAOT. `NativePrivileged`, under JIT and
@@ -1051,7 +1051,7 @@ Cancellation matches Linux as far as macOS allows:
   keeping only authd's metadata (`version`, `created`, `modified`,
   `identifier`, `requirement`). The portable cases cover the strict right
   comparison, ACLs, the hardened-client flags, the run limits and
-  `RUNICPA105`–`RUNICPA107`.
+  `RAXPA105`–`RAXPA107`.
 - macOS after the focused re-review, on the same runner. The root daemon runs
   from an ad hoc signed application bundle with `en.lproj` and `de.lproj`: a
   right pre-defined by `security authorizationdb write` is replaced in place

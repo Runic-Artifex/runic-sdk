@@ -3,10 +3,10 @@
 // names and speaks the Views protocol over it (specs/application/README.md, "Host bridge (page)"): a request and its
 // reply, and the producer's pushes. The transport is the host's private wire, which the adapter names in `describe`
 // (`pageTransport`); the driver knows two:
-// - `webui-compat/52f9e75`, Runic.Desktop's (specs/desktop/wire-profile.md): the bootstrap `webui.js` beside the
+// - `webui-compat/52f9e75`, RunicArtifex.Desktop's (specs/desktop/wire-profile.md): the bootstrap `webui.js` beside the
 //   page's surface address, its `TOKEN` and `SESSION_CREDENTIAL`, the WebSocket `_webui_ws_connect`, and binary packets
-//   (0xDD, the token, an id, a command): a request is a call of `__runicViews`, a push a raw send to `__runicViewsPush`;
-// - `native-bridge/1`, the Rust and C++ hosts' (specs/desktop/native-bridge-wire.md): the socket `/_runic/bridge` with
+//   (0xDD, the token, an id, a command): a request is a call of `__raxViews`, a push a raw send to `__raxViewsPush`;
+// - `native-bridge/1`, the Rust and C++ hosts' (specs/desktop/native-bridge-wire.md): the socket `/_rax/bridge` with
 //   `rax-bridge.1` and `rax-secret.<secret>`, and text frames `<tag> <message>`, `r<tag> <reply>` and `p <push>`. The
 //   secret is the adapter's for a window, or serve-only's bootstrap's for the page's path.
 import { randomBytes } from "node:crypto";
@@ -170,8 +170,8 @@ const SIGNATURE = 0xdd;
 const CHECK_TOKEN = 0xf5;
 const CALL_FUNCTION = 0xf9;
 const SEND_RAW = 0xf8;
-const VIEWS_CAPABILITY = "__runicViews";
-const VIEWS_PUSH = "__runicViewsPush";
+const VIEWS_CAPABILITY = "__raxViews";
+const VIEWS_PUSH = "__raxViewsPush";
 
 function packet(token: number, id: number, command: number, payload: Uint8Array) {
   const bytes = new Uint8Array(8 + payload.length);
@@ -200,7 +200,7 @@ function call(capability: string, argument: string) {
 const webuiCompat: PageClientProfile = {
   async connect(page, timeoutMs) {
     // The surface serves webui.js at its own path: the page's directory, or a parent of it for a start page in a folder
-    // of the surface (Runic.Desktop serves a window's surface below a path of the listener).
+    // of the surface (RunicArtifex.Desktop serves a window's surface below a path of the listener).
     let surface = page.surface;
     let bootstrap: HttpAnswer;
     for (;;) {
@@ -219,7 +219,7 @@ const webuiCompat: PageClientProfile = {
       port: Number(socketUrl.port),
       target: socketUrl.pathname,
       host: socketUrl.host,
-      headers: [["Origin", page.origin], ...page.cookieHeader(), ...(credential ? [["Sec-WebSocket-Protocol", `runic-desktop.${credential}`] as [string, string]] : [])],
+      headers: [["Origin", page.origin], ...page.cookieHeader(), ...(credential ? [["Sec-WebSocket-Protocol", `rax-desktop.${credential}`] as [string, string]] : [])],
       timeoutMs,
     });
     if (result.status !== 101 || !result.socket) throw new Error(`the page's WebSocket upgrade was answered ${result.status ?? "with nothing"}${result.problem ? `: ${result.problem}` : ""}`);

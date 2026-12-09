@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "interactions.confirm-clear-without-a-handler-succeeds.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "interactions",
   "roles": ["producer"],
   "description": "confirmClear when no presentation of the invoking connection registered confirm asks nothing and succeeds without clearing the rows.",

@@ -1,5 +1,5 @@
 // A stand-in for a guest's surface in component mode (host-protocol.md, region-component/1), for the component tests:
-// it admits a WebSocket upgrade only with `runic-desktop.<token>` as its subprotocol and, when `origin` is given, with
+// it admits a WebSocket upgrade only with `rax-desktop.<token>` as its subprotocol and, when `origin` is given, with
 // that Origin, as Runic Desktop's guest does, and speaks the guest's page wire (webui.js). Views requests are answered
 // by `answer`; `push` sends a Views push to every admitted socket.
 // The part of Bun's server that these tests use; the package's type check has no Bun types.
@@ -81,11 +81,11 @@ export function startComponentGuest(options: {
       if (url.pathname === "/_webui_ws_connect") {
         const protocols = request.headers.get("sec-websocket-protocol");
         const offered = (protocols ?? "").split(",").map(value => value.trim());
-        const admitted = !revoked && offered.includes(`runic-desktop.${token}`) &&
+        const admitted = !revoked && offered.includes(`rax-desktop.${token}`) &&
           (options.origin === undefined || origin === options.origin);
         upgrades.push({ origin, protocols, admitted });
         if (!admitted) return new Response("Forbidden", { status: 403 });
-        if (bun.upgrade(request, { headers: { "Sec-WebSocket-Protocol": `runic-desktop.${token}` }, data: undefined })) return undefined;
+        if (bun.upgrade(request, { headers: { "Sec-WebSocket-Protocol": `rax-desktop.${token}` }, data: undefined })) return undefined;
         return new Response("Upgrade failed", { status: 400 });
       }
       return options.files?.(url.pathname, origin) ?? new Response("Not found", { status: 404 });
@@ -155,7 +155,7 @@ export function startComponentGuest(options: {
     checks,
     open: () => sockets.size,
     push(message) {
-      const name = encoder.encode("__runicViewsPush");
+      const name = encoder.encode("__raxViewsPush");
       const value = encoder.encode(message);
       const bytes = packet(name.length + 1 + value.length + 1, 0, commandRaw);
       bytes.set(name, headerSize);

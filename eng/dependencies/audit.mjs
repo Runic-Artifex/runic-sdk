@@ -10,7 +10,7 @@ const files = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "ut
   .filter(path => path && existsSync(resolve(root, path)));
 const packages = new Map();
 function declare(ecosystem, name, version, path, kind) {
-  if (name.startsWith("@runic-artifex/") || name.startsWith("Runic.") || version.includes("$(") || version.startsWith("__")) return;
+  if (name.startsWith("@runic-artifex/") || name.startsWith("RunicArtifex.") || version.includes("$(") || version.startsWith("__")) return;
   const key = `${ecosystem}:${name}`;
   if (!packages.has(key)) packages.set(key, { ecosystem, name, declarations: [], resolved: [] });
   packages.get(key).declarations.push({ path, kind, version });

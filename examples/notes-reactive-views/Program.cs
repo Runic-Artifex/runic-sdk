@@ -18,7 +18,7 @@ if (portOption >= 0)
         throw new ArgumentException("--port requires a TCP port from 1 to 65535.");
     port = value;
 }
-var devFrontend = Environment.GetEnvironmentVariable("RUNIC_DEV_FRONTEND");
+var devFrontend = Environment.GetEnvironmentVariable("RAX_DEV_FRONTEND");
 var serveOnly = args.Contains("--serve-only", StringComparer.Ordinal);
 
 using var app = NotesApplication.Create();

@@ -1,7 +1,7 @@
-# Points a project at the runic-sdk release candidate in this folder (eng/ci/candidate-feed.mjs in runic-sdk, D077.24).
+# Points a project at the rax-sdk release candidate in this folder (eng/ci/candidate-feed.mjs in rax-sdk, D077.24).
 #
 #   Use-Candidate.ps1 -New <name> [-TemplateArguments '--frontend','react','--package-manager','bun']
-#     creates apps\<name> with the candidate's Runic.Application.Templates (installed into this folder's own template
+#     creates apps\<name> with the candidate's RunicArtifex.Application.Templates (installed into this folder's own template
 #     hive) and points it at the candidate;
 #   Use-Candidate.ps1 -Path <project folder>
 #     points an existing project at it.
@@ -26,19 +26,19 @@ function Assert-Exit([string]$what) { if ($LASTEXITCODE) { throw "$what failed (
 if ($New) {
     $hive = Join-Path $root 'hive'
     if (!(Test-Path -LiteralPath $hive)) {
-        $template = @(Get-ChildItem -LiteralPath (Join-Path $root 'nuget') -Filter 'Runic.Application.Templates.*.nupkg')
-        if ($template.Count -ne 1) { throw "Expected one Runic.Application.Templates package in $root\nuget." }
+        $template = @(Get-ChildItem -LiteralPath (Join-Path $root 'nuget') -Filter 'RunicArtifex.Application.Templates.*.nupkg')
+        if ($template.Count -ne 1) { throw "Expected one RunicArtifex.Application.Templates package in $root\nuget." }
         & dotnet new install $template[0].FullName --debug:custom-hive $hive | Out-Host; Assert-Exit 'dotnet new install'
     }
     $Path = Join-Path $root "apps\$New"
     if (Test-Path -LiteralPath $Path) { throw "$Path exists." }
-    & dotnet new runic-app -n $New -o $Path --debug:custom-hive $hive @TemplateArguments | Out-Host; Assert-Exit 'dotnet new runic-app'
+    & dotnet new rax-app -n $New -o $Path --debug:custom-hive $hive @TemplateArguments | Out-Host; Assert-Exit 'dotnet new rax-app'
 }
 
 $Path = (Resolve-Path -LiteralPath $Path).Path
 if (-not $Path.StartsWith($root.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) {
     $config = Join-Path $Path 'NuGet.config'
-    if (Test-Path -LiteralPath $config) { throw "$config exists: add the runic-candidate source and mapping of $root\NuGet.config to it by hand." }
+    if (Test-Path -LiteralPath $config) { throw "$config exists: add the rax-candidate source and mapping of $root\NuGet.config to it by hand." }
     Copy-Item -LiteralPath (Join-Path $root 'NuGet.config') $config
     "NuGet: $config"
 }
@@ -64,4 +64,4 @@ foreach ($frontend in $frontends.FullName) {
     if (Test-Path -LiteralPath $lock) { & node (Join-Path $root 'bind-npm-lock.mjs') $lock | Out-Host; Assert-Exit 'bind-npm-lock.mjs' }
     "npm: $frontend"
 }
-"$Path uses runic-sdk $($candidate.sdk.version) from run $($candidate.sdk.run.id) ($($candidate.sdk.run.headSha)); npm registry http://127.0.0.1:$($candidate.machine.port)/"
+"$Path uses rax-sdk $($candidate.sdk.version) from run $($candidate.sdk.run.id) ($($candidate.sdk.run.headSha)); npm registry http://127.0.0.1:$($candidate.machine.port)/"

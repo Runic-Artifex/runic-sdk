@@ -11,7 +11,7 @@ interface NotificationQueue {
   cancel: (() => void) | undefined;
 }
 
-const queueKey = Symbol.for("runic.views.notifications");
+const queueKey = Symbol.for("rax.views.notifications");
 // A frame requested while the page was visible still arrives if the page is hidden before it: the timer delivers it.
 const frameFallback = 100;
 // A hidden page: about one display refresh.

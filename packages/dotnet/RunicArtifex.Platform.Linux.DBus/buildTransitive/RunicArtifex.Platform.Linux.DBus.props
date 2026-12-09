@@ -1,0 +1,14 @@
+<Project>
+  <!-- The D-Bus source generator reads these AdditionalFiles metadata names:
+       <AdditionalFiles Include="org.example.Player.xml" RaxDBusMode="Proxy" RaxDBusNamespace="Example.DBus" />
+       RaxDBusMode is Proxy, Service or Proxy,Service; RaxDBusVisibility is internal (default) or public;
+       RaxDBusClassName names the generated class. Namespace is the former name of RaxDBusNamespace, an alias
+       until 2.0; RaxDBusNamespace wins when both are set. -->
+  <ItemGroup>
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxDBusMode" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxDBusNamespace" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="Namespace" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxDBusVisibility" />
+    <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="RaxDBusClassName" />
+  </ItemGroup>
+</Project>

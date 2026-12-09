@@ -1,8 +1,8 @@
 {
-  "format": "runic.views.contract-ir/1",
+  "format": "rax.views.contract-ir/1",
   "producer": {
     "language": "csharp",
-    "tool": "Runic.Application.Views.Codegen",
+    "tool": "RunicArtifex.Application.Views.Codegen",
     "unit": "NotesReactiveViews"
   },
   "views": [
@@ -60,7 +60,7 @@
             "direction": "to-page",
             "type": {
               "kind": "named",
-              "ref": "Runic.Navigation.NavigationOutcome"
+              "ref": "RunicArtifex.Navigation.NavigationOutcome"
             }
           },
           "async": true,
@@ -217,7 +217,7 @@
             "direction": "to-page",
             "type": {
               "kind": "named",
-              "ref": "Runic.Navigation.NavigationOutcome"
+              "ref": "RunicArtifex.Navigation.NavigationOutcome"
             }
           },
           "failure": {
@@ -237,7 +237,7 @@
             "direction": "to-page",
             "type": {
               "kind": "named",
-              "ref": "Runic.Navigation.NavigationOutcome"
+              "ref": "RunicArtifex.Navigation.NavigationOutcome"
             }
           },
           "async": true,
@@ -568,10 +568,10 @@
         }
       ]
     },
-    "Runic.Navigation.NavigationArrivalState": {
+    "RunicArtifex.Navigation.NavigationArrivalState": {
       "kind": "enum",
       "name": {
-        "source": "Runic.Navigation.NavigationArrivalState",
+        "source": "RunicArtifex.Navigation.NavigationArrivalState",
         "base": "NavigationArrivalState",
         "qualifiers": [
           "Navigation",
@@ -602,10 +602,10 @@
         }
       ]
     },
-    "Runic.Navigation.NavigationOutcome": {
+    "RunicArtifex.Navigation.NavigationOutcome": {
       "kind": "object",
       "name": {
-        "source": "Runic.Navigation.NavigationOutcome",
+        "source": "RunicArtifex.Navigation.NavigationOutcome",
         "base": "NavigationOutcome",
         "qualifiers": [
           "Navigation",
@@ -618,7 +618,7 @@
           "wire": "kind",
           "type": {
             "kind": "named",
-            "ref": "Runic.Navigation.NavigationOutcomeKind"
+            "ref": "RunicArtifex.Navigation.NavigationOutcomeKind"
           },
           "doc": "How the request ended."
         },
@@ -626,7 +626,7 @@
           "wire": "rejection",
           "type": {
             "kind": "named",
-            "ref": "Runic.Navigation.NavigationRejection",
+            "ref": "RunicArtifex.Navigation.NavigationRejection",
             "nullable": true
           },
           "optional": true,
@@ -636,16 +636,16 @@
           "wire": "arrival",
           "type": {
             "kind": "named",
-            "ref": "Runic.Navigation.NavigationArrivalState"
+            "ref": "RunicArtifex.Navigation.NavigationArrivalState"
           },
           "doc": "Gets how the arrival hooks (`INavigationArrived`) of the entries a `Committed` transition made current ended, so a page can show that their data failed to load; `None` for every other kind. Only the full navigation result carries the exception of a `Failed` hook."
         }
       ]
     },
-    "Runic.Navigation.NavigationOutcomeKind": {
+    "RunicArtifex.Navigation.NavigationOutcomeKind": {
       "kind": "enum",
       "name": {
-        "source": "Runic.Navigation.NavigationOutcomeKind",
+        "source": "RunicArtifex.Navigation.NavigationOutcomeKind",
         "base": "NavigationOutcomeKind",
         "qualifiers": [
           "Navigation",
@@ -676,10 +676,10 @@
         }
       ]
     },
-    "Runic.Navigation.NavigationRejection": {
+    "RunicArtifex.Navigation.NavigationRejection": {
       "kind": "enum",
       "name": {
-        "source": "Runic.Navigation.NavigationRejection",
+        "source": "RunicArtifex.Navigation.NavigationRejection",
         "base": "NavigationRejection",
         "qualifiers": [
           "Navigation",

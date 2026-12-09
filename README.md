@@ -9,10 +9,10 @@ Translations are independently released SDKs.
 Create an app with the guided creator, then run it:
 
 ```sh
-dnx Runic.Create@<VERSION>
+dnx RunicArtifex.Create@<VERSION>
 cd MyApp
 dotnet tool restore
-dotnet runic dev
+dotnet rax dev
 ```
 
 The creator asks for the frontend (React, Vue, Svelte, SvelteKit or Angular), package
@@ -21,7 +21,7 @@ native window, CS-WebUI opens a browser window) and ViewModel library
 (ReactiveUI by default, or CommunityToolkit.Mvvm), then prints a command
 that recreates the project without questions. The
 [project creator](https://docs.runic-artifex.eu/create/) builds the same command
-in the browser, and `dotnet new runic-app --help` lists the template options.
+in the browser, and `dotnet new rax-app --help` lists the template options.
 The [getting-started guide](https://docs.runic-artifex.eu/getting-started/)
 lists the prerequisites and the current version. For an existing project, copy
 the install command for the capability you need from the
@@ -35,9 +35,9 @@ Window and View model. The instructions below are for contributing to the SDK it
 ## Supported platforms
 
 Support per Window host and runtime identifier (RID). Runtime identifiers that
-are not listed are unsupported. `dotnet runic doctor --rid <rid>` reports the
+are not listed are unsupported. `dotnet rax doctor --rid <rid>` reports the
 same status for your project. The table is generated from `eng/support.json`;
-edit that file and run `bun tools/dotnet-runic/metadata/generate.mjs --write`.
+edit that file and run `bun tools/RunicArtifex.Tool/metadata/generate.mjs --write`.
 
 <!-- support-matrix:begin (generated from eng/support.json) -->
 | RID | Runic Desktop | CS-WebUI |
@@ -63,9 +63,9 @@ edit that file and run `bun tools/dotnet-runic/metadata/generate.mjs --write`.
 | macOS | CS-WebUI | macOS 15 or newer | The bundled native library loads on macOS 15 (cs-webui package smoke on macos-15). |
 | Linux | CS-WebUI | glibc 2.34 or newer | The CsWebUi.Native Linux library; musl distributions are unsupported. |
 | Linux | Runic Desktop, CS-WebUI | GTK 3 and WebKitGTK 4.1 | Runic Desktop's default Linux host, and CS-WebUI's fallback when no Chromium-family browser is installed. |
-| Linux | Runic Desktop | Alpine Linux (musl), an Alpine release that .NET 10 supports | For the linux-musl RIDs, with Alpine's gtk+3.0 and webkit2gtk-4.1 packages. CI runs Alpine 3.22 with WebKit's sandbox enabled; Runic.Desktop.Gtk4 is not CI-verified on musl. |
-| Linux | Runic Desktop | GTK 4.12 or newer | With Runic.Desktop.Gtk4. |
-| Linux | Runic Desktop | WebKitGTK 6.0 or newer | With Runic.Desktop.Gtk4. |
+| Linux | Runic Desktop | Alpine Linux (musl), an Alpine release that .NET 10 supports | For the linux-musl RIDs, with Alpine's gtk+3.0 and webkit2gtk-4.1 packages. CI runs Alpine 3.22 with WebKit's sandbox enabled; RunicArtifex.Desktop.Gtk4 is not CI-verified on musl. |
+| Linux | Runic Desktop | GTK 4.12 or newer | With RunicArtifex.Desktop.Gtk4. |
+| Linux | Runic Desktop | WebKitGTK 6.0 or newer | With RunicArtifex.Desktop.Gtk4. |
 
 Notes on targets that CI does not verify:
 
@@ -77,9 +77,9 @@ Notes on targets that CI does not verify:
 
 Limits of CI-verified targets (CI-verified, with limits):
 
-- Runic Desktop, `linux-musl-x64`: `Runic.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
-- Runic Desktop, `linux-musl-arm64`: `Runic.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
-- Runic Desktop, `win-arm64`: Drag-and-drop with WebView2 ([#391](https://github.com/Runic-Artifex/runic-sdk/issues/391)) and the side panel's frame capture and Tab between its views are not CI-verified: the hosted Arm runner delivers no input to WebView2 and captures no frames. Everything else runs in CI. Accepted for 1.0.
+- Runic Desktop, `linux-musl-x64`: `RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
+- Runic Desktop, `linux-musl-arm64`: `RunicArtifex.Desktop.Gtk4` (GTK 4 and WebKitGTK 6.0) is not CI-verified on musl: CI runs Alpine with GTK 3 and WebKitGTK 4.1, the default Linux host. Accepted for 1.0.
+- Runic Desktop, `win-arm64`: Drag-and-drop with WebView2 ([#391](https://github.com/Runic-Artifex/sdk/issues/391)) and the side panel's frame capture and Tab between its views are not CI-verified: the hosted Arm runner delivers no input to WebView2 and captures no frames. Everything else runs in CI. Accepted for 1.0.
 <!-- support-matrix:end -->
 
 ## Start developing
@@ -100,7 +100,7 @@ bun run build           # SDK libraries and web packages
 bun run test application # Focused checks in the current checkout
 ```
 
-Open `RunicSdk.Core.slnx` for the SDK and test work. Builds use Debug by default;
+Open `RunicArtifexSdk.Core.slnx` for the SDK and test work. Builds use Debug by default;
 set `CONFIGURATION=Release` for release builds.
 
 ## Layout
@@ -112,7 +112,7 @@ set `CONFIGURATION=Release` for release builds.
 | `examples` | First Window and Notes application examples |
 | `tests` | Managed/native suites, package/template consumers and required fixtures |
 | `specs` | Shared protocols, schemas and conformance corpora |
-| `docs` | Link to the shared portal in runic-site |
+| `docs` | Link to the shared portal in rax-site |
 | `eng` | Shared build policy, focused checks, package inventory and release tooling |
 
 Source dependencies use explicit `ProjectReference` and `workspace:*` links.

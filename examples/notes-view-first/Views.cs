@@ -1,13 +1,13 @@
 using ReactiveUI;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace NotesWindowViews;
 
 // An optional ReactiveUI adapter: the Runic core does not depend on ReactiveUI.
 // These .NET objects describe view identity, context, and presentation lifetime.
 // Their HTML and component lifetimes remain in the frontend.
-public abstract class ReactiveRunicView<TViewModel> : RunicView<TViewModel>,
-    IViewFor<TViewModel>, IRunicViewLifetime, IRunicWebMountLifetime where TViewModel : class
+public abstract class ReactiveRaxView<TViewModel> : RaxView<TViewModel>,
+    IViewFor<TViewModel>, IRaxViewLifetime, IRaxWebMountLifetime where TViewModel : class
 {
     public TViewModel? ViewModel
     {
@@ -28,12 +28,12 @@ public abstract class ReactiveRunicView<TViewModel> : RunicView<TViewModel>,
     public virtual void OnWebUnmounted() => ViewTrace.WebUnmounted(GetType());
 }
 
-public sealed partial class SidebarView : ReactiveRunicView<SidebarViewModel>;
-public sealed partial class HomeView : ReactiveRunicView<HomeViewModel>;
-public sealed partial class DocumentView : ReactiveRunicView<DocumentViewModel>;
-public sealed partial class EditorView : ReactiveRunicView<EditorViewModel>;
-public sealed partial class PreviewView : ReactiveRunicView<PreviewViewModel>;
-public sealed partial class ConfirmNavigationView : ReactiveRunicView<ConfirmNavigationViewModel>;
+public sealed partial class SidebarView : ReactiveRaxView<SidebarViewModel>;
+public sealed partial class HomeView : ReactiveRaxView<HomeViewModel>;
+public sealed partial class DocumentView : ReactiveRaxView<DocumentViewModel>;
+public sealed partial class EditorView : ReactiveRaxView<EditorViewModel>;
+public sealed partial class PreviewView : ReactiveRaxView<PreviewViewModel>;
+public sealed partial class ConfirmNavigationView : ReactiveRaxView<ConfirmNavigationViewModel>;
 
 public static class ViewTrace
 {

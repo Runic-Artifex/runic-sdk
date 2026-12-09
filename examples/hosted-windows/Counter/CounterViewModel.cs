@@ -1,16 +1,16 @@
 using System.Windows.Input;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Platform;
-using Runic.Translations;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Platform;
+using RunicArtifex.Translations;
 
 namespace CounterTool;
 
 // The counter's root ViewModel. Nothing in it knows whether a shell hosts the counter: in hosted mode the message box
 // and the launcher it takes are the host's (dialogs/1, window-services/1), and the menu bar's items run its commands
 // whether the user chooses them in the counter's own window or in the shell's window that shows it.
-public sealed class CounterViewModel : ReactiveObject, IRunicMenuCommandSource, IDisposable
+public sealed class CounterViewModel : ReactiveObject, IRaxMenuCommandSource, IDisposable
 {
     public static readonly Uri Documentation = new("https://docs.runic-artifex.eu/");
 
@@ -32,7 +32,7 @@ public sealed class CounterViewModel : ReactiveObject, IRunicMenuCommandSource, 
             }, token);
             if (answer is PlatformResult<DesktopMessageBoxButton?>.Success { Value.Id: "reset" }) Count = 0;
         });
-        // Hosted, the shell decides whether the link opens (its IRunicHostedWindowPolicy); a refusal is PermissionDenied.
+        // Hosted, the shell decides whether the link opens (its IRaxHostedWindowPolicy); a refusal is PermissionDenied.
         OpenDocumentationCommand = ReactiveCommand.CreateFromTask(async token =>
         {
             var result = await launcher.LaunchUriAsync(Documentation, token);

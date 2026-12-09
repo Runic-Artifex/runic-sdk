@@ -1,6 +1,6 @@
 name: Scale test timeouts
 description: >-
-  Sets RUNIC_TEST_TIMEOUT_SCALE for the rest of the job from the runner's OS and architecture
+  Sets RAX_TEST_TIMEOUT_SCALE for the rest of the job from the runner's OS and architecture
   (testTimeoutScales in eng/ci/platforms.mjs), unless the job already sets it. Runs with the runner's Node.
 runs:
   using: composite

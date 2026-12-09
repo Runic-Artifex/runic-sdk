@@ -6,7 +6,7 @@
       "initial": { "revision": 0, "rows": [{ "id": 1, "label": "one" }, { "id": 2, "label": "two" }, { "id": 3, "label": "three" }], "title": "rows" },
       "steps": [{ "batch": [{ "op": "move", "oldIndex": 0, "newIndex": 2 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
           { "field": "rows", "kind": "move", "index": 2, "oldIndex": 0, "keys": ["1"], "items": [] }
         ] }
       ],
@@ -17,7 +17,7 @@
       "initial": { "revision": 0, "rows": [{ "id": 1, "label": "one" }, { "id": 2, "label": "two" }, { "id": 3, "label": "three" }], "title": "rows" },
       "steps": [{ "batch": [{ "op": "move", "oldIndex": 2, "newIndex": 0 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
           { "field": "rows", "kind": "move", "index": 0, "oldIndex": 2, "keys": ["3"], "items": [] }
         ] }
       ],

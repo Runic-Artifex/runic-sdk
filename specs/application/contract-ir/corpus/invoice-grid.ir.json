@@ -1,8 +1,8 @@
 {
-  "format": "runic.views.contract-ir/1",
+  "format": "rax.views.contract-ir/1",
   "producer": {
     "language": "csharp",
-    "tool": "Runic.Application.Views.Codegen",
+    "tool": "RunicArtifex.Application.Views.Codegen",
     "unit": "InvoiceGrid"
   },
   "views": [

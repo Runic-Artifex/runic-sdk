@@ -4,7 +4,7 @@ import {
   type QueryCollection,
   type QueryViewport,
   type QueryViewportOptions,
-  type RunicQuery,
+  type RaxQuery,
 } from "@runic-artifex/views";
 
 export interface QueryCollectionHandle<TRow> extends QueryViewport<TRow> {
@@ -16,7 +16,7 @@ export interface QueryCollectionHandle<TRow> extends QueryViewport<TRow> {
   scrollToKey(key: string, align?: "start" | "center" | "end"): Promise<boolean>;
   scrollToIndex(index: number, align?: "start" | "center" | "end"): void;
   /** Changes the collection's sort and filter (ViewModel state every presentation shares). */
-  setQuery(query: RunicQuery): Promise<void>;
+  setQuery(query: RaxQuery): Promise<void>;
   /** Loads the range again after a failure. */
   retry(): void;
 }

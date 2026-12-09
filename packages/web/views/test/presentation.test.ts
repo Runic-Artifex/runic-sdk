@@ -3,14 +3,14 @@
 // `closing`.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { createCommandController, isBridgeOutcome, onBridgeConnection, onBridgeDiagnostic, onBridgeDraining, type BridgeConnectionState, type RunicBridgeClient } from "../dist/index.js";
+import { createCommandController, isBridgeOutcome, onBridgeConnection, onBridgeDiagnostic, onBridgeDraining, type BridgeConnectionState, type RaxBridgeClient } from "../dist/index.js";
 import { connectView } from "../dist/generated.js";
 import * as bridgeWire from "../dist/wire.js";
 import { createMockBridge, installMockBridge } from "../dist/mock.js";
 
 type State = { readonly page: number; readonly title: string };
 const members = { page: (value: unknown) => bridgeWire.integer(value, 0, 1000), title: bridgeWire.string };
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const tick = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 const allFeatures = [
@@ -32,7 +32,7 @@ function installBridge(features: readonly string[] = allFeatures) {
   let hello: string | undefined;
   const sent: Sent[] = [];
   const epoch = (value: number) => features.includes("presentation-epoch/1") ? { epoch: value } : {};
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => connected,
     onConnectionChange(report) { connection.add(report); report(connected); return () => { connection.delete(report); }; },
     onMessage(next) { listeners.add(next); return () => { listeners.delete(next); }; },
@@ -52,7 +52,7 @@ function installBridge(features: readonly string[] = allFeatures) {
   };
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   const push = (message: object) => { for (const listener of [...listeners]) listener(JSON.stringify(message)); };
   return {
     sent,
@@ -113,8 +113,8 @@ const connectWizard = () => connectView<State>({ contract: "Tests.Wizard:fp-1", 
 test("hello lists presentation-epoch/1, presented/1, view-requests/1 and client-errors/1", async () => {
   const requests: Record<string, unknown>[] = [];
   const bridge = installBridge();
-  const original = (host["__runicBridge"] as RunicBridgeClient).request;
-  (host["__runicBridge"] as { request: RunicBridgeClient["request"] }).request = text => { requests.push(JSON.parse(text)); return original(text); };
+  const original = (host["__raxBridge"] as RaxBridgeClient).request;
+  (host["__raxBridge"] as { request: RaxBridgeClient["request"] }).request = text => { requests.push(JSON.parse(text)); return original(text); };
   const client = await connectWizard();
   assert.deepEqual(requests.find(message => message["kind"] === "hello")?.["features"], allFeatures);
   client.dispose();
@@ -194,7 +194,7 @@ test("a superseded command resolves like one that ran, after its revision, witho
 });
 
 test("the development state inspector receives states, superseded commands and the close, only once requested", async () => {
-  const inspectorKey = Symbol.for("runic.views.inspector");
+  const inspectorKey = Symbol.for("rax.views.inspector");
   const events: Record<string, unknown>[] = [];
   const channel = { listeners: new Set<(event: Record<string, unknown>) => void>(), requested: false };
   channel.listeners.add(event => { events.push({ ...event }); });

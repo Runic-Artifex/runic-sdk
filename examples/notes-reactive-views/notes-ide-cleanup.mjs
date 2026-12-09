@@ -3,11 +3,11 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const project = dirname(fileURLToPath(import.meta.url));
-const sessionPath = join(project, "obj", "runic-ide-session.json");
+const sessionPath = join(project, "obj", "rax-ide-session.json");
 if (!existsSync(sessionPath)) process.exit(0);
 
 const { pid, url, profilePath } = JSON.parse(readFileSync(sessionPath, "utf8"));
-const profileRoot = resolve(project, "obj", "runic-ide-browser");
+const profileRoot = resolve(project, "obj", "rax-ide-browser");
 if (!Number.isSafeInteger(pid) || pid < 1 || !/^http:\/\/127\.0\.0\.1:[1-9][0-9]*\/$/.test(url) ||
     typeof profilePath !== "string" || dirname(resolve(profilePath)) !== profileRoot ||
     !new RegExp(`^${pid}-[0-9a-f]{32}$`).test(basename(profilePath)))

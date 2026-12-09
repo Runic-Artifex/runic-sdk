@@ -1,5 +1,5 @@
 import { appearance, onAppearance, unknownAppearance, type Appearance } from "@runic-artifex/views";
-import { getRunicInstance } from "./instance.js";
+import { getRaxInstance } from "./instance.js";
 
 export interface AppearanceHandle {
   /** The page's appearance. A reactive property; every member is `null` under server rendering. */
@@ -19,7 +19,7 @@ export interface AppearanceHandle {
  * ```
  */
 export function useAppearance(): AppearanceHandle {
-  const instance = getRunicInstance();
+  const instance = getRaxInstance();
   let current = $state.raw<Appearance>(typeof window === "undefined" ? unknownAppearance : instance.run(appearance));
   $effect.pre(() => instance.run(() => {
     const stop = onAppearance(next => { current = next; });

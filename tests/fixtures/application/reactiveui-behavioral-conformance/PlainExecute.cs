@@ -4,22 +4,22 @@
 // AmbientMainThreadSchedulerSemanticsAsync installs.
 using System.ComponentModel;
 using System.Windows.Input;
-using Runic.Application.Views.Generated;
-using Runic.Navigation;
+using RunicArtifex.Application.Views.Generated;
+using RunicArtifex.Navigation;
 using TUnit.Core;
 
 #if SYSTEM_REACTIVE
 using ReactiveUI.Reactive;
 using System.Reactive.Threading.Tasks;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive.Generated;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
 using FlavorUnit = System.Reactive.Unit;
 using FlavorScheduler = System.Reactive.Concurrency.IScheduler;
 #else
 using ReactiveUI;
 using ReactiveUI.Primitives.Signals;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Application.Views.ReactiveUI.Generated;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views.ReactiveUI.Generated;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 using FlavorScheduler = ReactiveUI.Primitives.Concurrency.ISequencer;
 #endif
@@ -32,8 +32,8 @@ internal sealed class PlainExecuteTests
     public async Task PlainExecuteInATurnDeliversOnThatTurnsContextAsync()
     {
         Require(ReactiveSchedulers.InstallMainThreadScheduler(), "The model-context main-thread scheduler is not installed.");
-        await using var first = new RunicModelContext();
-        await using var second = new RunicModelContext();
+        await using var first = new RaxModelContext();
+        await using var second = new RaxModelContext();
         foreach (var awaiting in new[] { false, true })
         {
             var runs = await Task.WhenAll(RunAsync(first, awaiting), RunAsync(second, awaiting));
@@ -42,16 +42,16 @@ internal sealed class PlainExecuteTests
                 + $"first=[{Describe(runs[0], first, second)}] second=[{Describe(runs[1], first, second)}].");
         }
 
-        static async Task<List<RunicModelContext?>> RunAsync(RunicModelContext context, bool awaiting)
+        static async Task<List<RaxModelContext?>> RunAsync(RaxModelContext context, bool awaiting)
         {
-            var observed = new List<RunicModelContext?>();
+            var observed = new List<RaxModelContext?>();
             var command = ReactiveCommand.CreateFromTask(async (CancellationToken token) =>
             {
                 await Task.Delay(10, token);
                 return 1;
             });
-            using var output = command.Subscribe(new Recorder<int>(_ => { lock (observed) observed.Add(RunicModelContext.Current); }));
-            using var executing = command.IsExecuting.Subscribe(new Recorder<bool>(SkipFirst(() => { lock (observed) observed.Add(RunicModelContext.Current); })));
+            using var output = command.Subscribe(new Recorder<int>(_ => { lock (observed) observed.Add(RaxModelContext.Current); }));
+            using var executing = command.IsExecuting.Subscribe(new Recorder<bool>(SkipFirst(() => { lock (observed) observed.Add(RaxModelContext.Current); })));
             var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             await context.InvokeAsync(() =>
             {
@@ -78,8 +78,8 @@ internal sealed class PlainExecuteTests
     {
         var logs = new RecordingLoggerFactory();
         Require(ReactiveSchedulers.InstallMainThreadScheduler(logs), "The model-context main-thread scheduler is not installed.");
-        await using var first = new RunicModelContext();
-        await using var second = new RunicModelContext();
+        await using var first = new RaxModelContext();
+        await using var second = new RaxModelContext();
         var command = ReactiveCommand.Create(() => 1);
         var viewModel = new TurnFlowViewModel();
 
@@ -102,13 +102,13 @@ internal sealed class PlainExecuteTests
 
         // The flow stays in the turn: the code that awaited the turn is not in it.
         await first.InvokeAsync(() => { });
-        var caller = new TaskCompletionSource<RunicModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
-        await Task.Run(() => ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => caller.TrySetResult(RunicModelContext.Current)));
+        var caller = new TaskCompletionSource<RaxModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        await Task.Run(() => ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => caller.TrySetResult(RaxModelContext.Current)));
         Require(await caller.Task.WaitAsync(TimeSpan.FromSeconds(5)) is null, "The turn's flow reached the code that awaited the turn.");
 
-        static async Task<RunicModelContext?> ObserveAsync(RunicModelContext context, Action<Action<RunicModelContext?>> start)
+        static async Task<RaxModelContext?> ObserveAsync(RaxModelContext context, Action<Action<RaxModelContext?>> start)
         {
-            var result = new TaskCompletionSource<RunicModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var result = new TaskCompletionSource<RaxModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
             await context.InvokeAsync(() => start(observed => result.TrySetResult(observed)));
             return await result.Task.WaitAsync(TimeSpan.FromSeconds(5));
         }
@@ -123,8 +123,8 @@ internal sealed class PlainExecuteTests
         Require(ReactiveSchedulers.InstallMainThreadScheduler(logs), "The model-context main-thread scheduler is not installed.");
         var viewModel = new ClosedContextViewModel();
         var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var result = new TaskCompletionSource<RunicModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
-        var context = new RunicModelContext();
+        var result = new TaskCompletionSource<RaxModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var context = new RaxModelContext();
         await context.InvokeAsync(() => viewModel.PushAfter(release.Task, observed => result.TrySetResult(observed)));
         await context.DisposeAsync();
         release.TrySetResult();
@@ -139,7 +139,7 @@ internal sealed class PlainExecuteTests
     public async Task HandWrittenCallerFailureBookkeepingAsync()
     {
         Require(ReactiveSchedulers.InstallMainThreadScheduler(), "The model-context main-thread scheduler is not installed.");
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var failures = new List<string>();
         foreach (var scheduler in new[] { "main-thread", "context", "immediate" })
         {
@@ -166,7 +166,7 @@ internal sealed class PlainExecuteTests
         }
     }
 
-    private static FlavorScheduler? SchedulerOf(RunicModelContext context, string kind) => kind switch
+    private static FlavorScheduler? SchedulerOf(RaxModelContext context, string kind) => kind switch
     {
         "context" => ReactiveSchedulers.For(context),
 #if SYSTEM_REACTIVE
@@ -177,7 +177,7 @@ internal sealed class PlainExecuteTests
         _ => null,
     };
 
-    private static ReactiveCommand<int, int> Native(RunicModelContext context, string scheduler) =>
+    private static ReactiveCommand<int, int> Native(RaxModelContext context, string scheduler) =>
         ReactiveCommand.CreateFromTask<int, int>(async (id, token) =>
         {
             await Task.Delay(5, token);
@@ -187,7 +187,7 @@ internal sealed class PlainExecuteTests
     // Called once Runic has decided about the native command's failure: it was delivered on ThrownExceptions
     // (ThrownExceptionsProbe) and every call that could hold it had ended, or the expected entry arrived. The settle
     // then gives an unexpected later entry the time these cases always gave it, so the checks are no less strict.
-    private static async Task SettleAsync(RunicModelContext context)
+    private static async Task SettleAsync(RaxModelContext context)
     {
         await Task.Delay(150);
         await context.InvokeAsync(() => { });
@@ -205,7 +205,7 @@ internal sealed class PlainExecuteTests
             : $"{name}: expected {(expected ? $"one event 1042 for 'disk full {id}'" : "nothing")}, logged {log.Describe()}";
     }
 
-    private static async Task<string?> InBridgeCallAsync(RunicModelContext context, string scheduler, string caller, bool expected)
+    private static async Task<string?> InBridgeCallAsync(RaxModelContext context, string scheduler, string caller, bool expected)
     {
         var native = Native(context, scheduler);
         var nativeLog = new RecordingLogger();
@@ -276,7 +276,7 @@ internal sealed class PlainExecuteTests
     }
 
     // A plain Execute is logged, as the caller's handling cannot be told from fire-and-forget; RunAsync is not.
-    private static async Task<string?> OutsideBridgeCallAsync(RunicModelContext context, string scheduler, bool runAsync, bool inTurn, string name)
+    private static async Task<string?> OutsideBridgeCallAsync(RaxModelContext context, string scheduler, bool runAsync, bool inTurn, string name)
     {
         var native = Native(context, scheduler);
         var nativeLog = new RecordingLogger();
@@ -308,7 +308,7 @@ internal sealed class PlainExecuteTests
 
     // A stream operation can stay open as long as its client wants, so its flow holds no failures until it ends: a
     // fire-and-forget failure in it is logged while the stream still runs.
-    private static async Task<string?> InStreamCallAsync(RunicModelContext context, string scheduler)
+    private static async Task<string?> InStreamCallAsync(RaxModelContext context, string scheduler)
     {
         var native = Native(context, scheduler);
         var nativeLog = new RecordingLogger();
@@ -353,7 +353,7 @@ internal sealed class PlainExecuteTests
         };
     }
 
-    private static string Describe(List<RunicModelContext?> observed, RunicModelContext first, RunicModelContext second) =>
+    private static string Describe(List<RaxModelContext?> observed, RaxModelContext first, RaxModelContext second) =>
         string.Join(",", observed.Select(context => context is null ? "outside" : context == first ? "first" : context == second ? "second" : "other"));
 
     private static Task WaitUntilAsync(Func<bool> condition, string message) => ConformanceWait.UntilAsync(condition, message);
@@ -376,24 +376,24 @@ sealed class TurnFlowViewModel : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged { add { } remove { } }
 
-    public void PushFromTaskRun(Action<RunicModelContext?> report) =>
-        _ = Task.Run(() => ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RunicModelContext.Current)));
+    public void PushFromTaskRun(Action<RaxModelContext?> report) =>
+        _ = Task.Run(() => ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RaxModelContext.Current)));
 
-    public void PushAfterConfigureAwait(Action<RunicModelContext?> report) => _ = PushAsync(report);
+    public void PushAfterConfigureAwait(Action<RaxModelContext?> report) => _ = PushAsync(report);
 
-    private static async Task PushAsync(Action<RunicModelContext?> report)
+    private static async Task PushAsync(Action<RaxModelContext?> report)
     {
         await Task.Delay(5).ConfigureAwait(false);
-        _ = ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RunicModelContext.Current));
+        _ = ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RaxModelContext.Current));
     }
 
-    public void PushFromTimer(Action<RunicModelContext?> report)
+    public void PushFromTimer(Action<RaxModelContext?> report)
     {
         Timer? timer = null;
         timer = new Timer(_ =>
         {
             timer?.Dispose();
-            _ = ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RunicModelContext.Current));
+            _ = ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RaxModelContext.Current));
         }, null, 5, Timeout.Infinite);
     }
 }
@@ -402,11 +402,11 @@ sealed class ClosedContextViewModel : INotifyPropertyChanged
 {
     public event PropertyChangedEventHandler? PropertyChanged { add { } remove { } }
 
-    public void PushAfter(Task released, Action<RunicModelContext?> report) => _ = PushAsync(released, report);
+    public void PushAfter(Task released, Action<RaxModelContext?> report) => _ = PushAsync(released, report);
 
-    private static async Task PushAsync(Task released, Action<RunicModelContext?> report)
+    private static async Task PushAsync(Task released, Action<RaxModelContext?> report)
     {
         await released.ConfigureAwait(false);
-        _ = ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RunicModelContext.Current));
+        _ = ConformanceTests.Schedule(RxSchedulers.MainThreadScheduler, 0, _ => report(RaxModelContext.Current));
     }
 }

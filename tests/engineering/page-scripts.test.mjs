@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
 import { bridgeSource, generated, render, scripts } from "../../eng/generate-page-scripts.mjs";
 
-// The page scripts Runic.Desktop compiles in as UTF-8 data (runic-sdk#1109): eng/generate-page-scripts.mjs writes
+// The page scripts RunicArtifex.Desktop compiles in as UTF-8 data (sdk#1109): eng/generate-page-scripts.mjs writes
 // PageScripts.g.cs from Internal/*.js, with /webui.js's WebUiBridge.js minified.
 const readable = readFileSync(bridgeSource, "utf8");
 const served = (await scripts()).find(script => script.name === "WebUiBridge").text;
@@ -11,7 +11,7 @@ const placeholders = ["__TOKEN__", "__PORT__", "__BASE_PATH__", "__SESSION_CREDE
   "__FRAME__", "__MEASURE_HEIGHT__"];
 
 test("PageScripts.g.cs is the generator's output of the scripts", async () => {
-  // Run bun eng/generate-page-scripts.mjs after changing a script in packages/dotnet/Runic.Desktop/Internal.
+  // Run bun eng/generate-page-scripts.mjs after changing a script in packages/dotnet/RunicArtifex.Desktop/Internal.
   expect(readFileSync(generated, "utf8")).toBe(await render());
 });
 

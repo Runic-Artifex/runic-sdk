@@ -4,7 +4,7 @@
 #
 #   tests/benchmarks/native-server/measure.sh [output-directory]
 #
-# Needs eng/native/build-runic-server.sh linux-x64 first. Writes publish directories and results.json under the
+# Needs eng/native/build-rax-server.sh linux-x64 first. Writes publish directories and results.json under the
 # output directory (artifacts/native-server-measure by default) and prints a Markdown table. Startup and memory come
 # from startup.mjs (serve-only, median of 15 runs); <server>-aot-code.json attributes the NativeAOT code to assembly
 # families (attribute.mjs).
@@ -14,14 +14,14 @@ root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 out="${1:-$root/artifacts/native-server-measure}"
 project="$root/examples/first-window-desktop/FirstWindowDesktop.csproj"
 rid=linux-x64
-runs="${RUNIC_MEASURE_RUNS:-15}"
+runs="${RAX_MEASURE_RUNS:-15}"
 mkdir -p "$out"
 results="$out/results.jsonl"
-[[ -n "${RUNIC_MEASURE_APPEND:-}" ]] || : >"$results"
+[[ -n "${RAX_MEASURE_APPEND:-}" ]] || : >"$results"
 
 publish() {
   local server="$1" mode="$2" directory="$out/$1-$2"
-  local -a properties=(-p:RunicDesktopServer="$server")
+  local -a properties=(-p:RaxDesktopServer="$server")
   case "$mode" in
     fdd) properties+=(--self-contained false) ;;
     sc) properties+=(--self-contained true) ;;
@@ -52,7 +52,7 @@ publish() {
   echo "$server $mode: $total bytes, startup $startup" >&2
 }
 
-for mode in ${RUNIC_MEASURE_MODES:-fdd sc trimmed aot}; do
+for mode in ${RAX_MEASURE_MODES:-fdd sc trimmed aot}; do
   for server in Kestrel Native; do
     publish "$server" "$mode"
   done

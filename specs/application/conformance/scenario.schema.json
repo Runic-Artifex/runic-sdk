@@ -1,19 +1,19 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://runic-artifex.org/schemas/runic-views/conformance-scenario-1.schema.json",
+  "$id": "https://runic-artifex.org/schemas/rax-views/conformance-scenario-1.schema.json",
   "title": "Runic Application Views conformance scenario",
   "description": "A transcript of one window: model mutations, client calls, the requests on the wire and the replies and pushes that answer them. See README.md in this directory.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "id", "contract", "set", "roles", "description", "view", "ids", "arrange", "steps"],
   "properties": {
-    "format": { "const": "runic.views.scenario/1" },
+    "format": { "const": "rax.views.scenario/1" },
     "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*\\.[a-z0-9][a-z0-9-]*\\.v[1-9][0-9]*$" },
     "contract": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "version"],
-      "properties": { "id": { "const": "runic.views" }, "version": { "const": 4 } }
+      "properties": { "id": { "const": "rax.views" }, "version": { "const": 4 } }
     },
     "set": { "enum": ["handshake", "state-changes", "replies", "edits", "operations", "presentations", "regions", "navigation", "interactions", "view-requests", "errors", "request-sessions", "query-collections", "blobs"] },
     "roles": {

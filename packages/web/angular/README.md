@@ -17,34 +17,34 @@ match your Runic SDK packages. Angular 22 is supported.
 
 The package is in the Angular Package Format, so every Angular-aware build links
 it: the Angular CLI (`@angular/build`), and Vite through the Analog Angular
-plugin (`@analogjs/vite-plugin-angular`). `dotnet new runic-app --frontend
+plugin (`@analogjs/vite-plugin-angular`). `dotnet new rax-app --frontend
 angular` starts with the Angular CLI, and `--angular-build vite` with Vite.
 
 The Angular CLI runs no Vite plugins, so the Runic development tools come in
-through `runicDevSessionProxy()` in the dev server's `proxyConfig` and an
+through `raxDevSessionProxy()` in the dev server's `proxyConfig` and an
 import in `main.ts`
-([`@runic-artifex/vite-plugin-runic`, "SvelteKit and Angular"](../vite-plugin-runic/README.md#sveltekit-and-angular)).
+([`@runic-artifex/vite-plugin-rax`, "SvelteKit and Angular"](../vite-plugin-rax/README.md#sveltekit-and-angular)).
 With Vite, the page uses the Vite plugins the other frameworks use:
 
 ```ts
 // vite.config.ts
 import { defineConfig } from "vite";
 import angular from "@analogjs/vite-plugin-angular";
-import { runic } from "@runic-artifex/vite-plugin-runic";
-import { runicTranslations } from "@runic-artifex/vite-plugin-runic-translations";
+import { runic } from "@runic-artifex/vite-plugin-rax";
+import { raxTranslations } from "@runic-artifex/vite-plugin-rax-translations";
 
 export default defineConfig({
   base: "./",
-  plugins: [angular({ liveReload: true }), runic(), runicTranslations()],
+  plugins: [angular({ liveReload: true }), runic(), raxTranslations()],
 });
 ```
 
 That adds the Translations development loop (an edited message reaches the
 page without a build), the Runic DevTools dock and the
-[component build target](../vite-plugin-runic/README.md#component-build-target-experimental),
+[component build target](../vite-plugin-rax/README.md#component-build-target-experimental),
 which the Angular CLI cannot build ([components](#components-experimental)). `vite build` checks no types: run
 `ngc -p tsconfig.app.json --noEmit` for that, as the template's `build` and
-`typecheck` scripts do. Without `angular.json`, `dotnet runic dev` serves the
+`typecheck` scripts do. Without `angular.json`, `dotnet rax dev` serves the
 page with Vite. Tests run on Vitest with the same plugin, after
 `getTestBed().initTestEnvironment(BrowserTestingModule, platformBrowserTesting())`
 in a setup file that imports `@angular/compiler` first.
@@ -176,7 +176,7 @@ export class CounterPage {
 
 Bind a text input to a member with `injectTextField(view, read, write, options?)`,
 which wraps the framework-neutral
-[text field controller](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#text-inputs)
+[text field controller](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#text-inputs)
 for the lifetime of the injection context:
 
 ```ts
@@ -219,7 +219,7 @@ text at once and hides the race.
 
 For generated Views prefer `injectField(view, field, options?)`: pass a descriptor of the
 generated `{View}Fields`, such as `EditorFields.title`. It wraps the framework-neutral
-[field controller](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#fields)
+[field controller](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#fields)
 for every kind (text, numbers, booleans, enums) and returns signals and actions:
 
 - `value`, `text` (what a text input shows: `1.` stays while typing `1.5`), `editing`,
@@ -262,7 +262,7 @@ The options are those of the controller and `injector`:
   ViewModel's setter runs once, when the user leaves the field. It is the mode a
   WPF port wants: WPF binds `TextBox.Text` with `UpdateSourceTrigger=LostFocus`,
   and its setters often validate, normalize or start work. There is no timer, so
-  pass no `delay`; `[runicField]` still writes each choice of a checkbox, radio or
+  pass no `delay`; `[raxField]` still writes each choice of a checkbox, radio or
   select at once, as WPF's default `PropertyChanged` trigger does for those
   controls. `injectForm`'s `submit()` and `commit()`, `commitAllFields()` and the
   runtime's flush before a window close or a departure (`field-flush/1`) write the
@@ -276,8 +276,8 @@ A checked write's receipt is read: `rejected` keeps the draft with a `FieldError
 `{ value, version }` and writes nothing until `retry()` (write the draft over it) or
 `reset()` (take the producer's value); `committed-with-error` keeps the committed value
 with a `FieldError`. A text that does not parse is a `FieldError` `invalid-text` with a `reason` and `arguments`:
-`{{ title.error() | runicText }}` shows your text for it after `configureFieldErrorText`, in the window's language
-([Translating field errors](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#translating-field-errors)).
+`{{ title.error() | raxText }}` shows your text for it after `configureFieldErrorText`, in the window's language
+([Translating field errors](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#translating-field-errors)).
 `errors` follows the member's validation in the View's state:
 
 ```html
@@ -290,9 +290,9 @@ with a `FieldError`. A text that does not parse is a `FieldError` `invalid-text`
 ### Row cells and nested members
 
 Since 0.16, `InvoiceFields.address.street` and `InvoiceFields.lines.at(line.id).quantity` are fields too
-(`field-paths/1`): a member of an object member, and a cell of a row that .NET edits with `[RunicRowEditor]`. Call
+(`field-paths/1`): a member of an object member, and a cell of a row that .NET edits with `[RaxRowEditor]`. Call
 `injectField(view, InvoiceFields.lines.at(line.id).quantity)` in the row's component, or bind it with
-`[runicField]`; `at(key)` returns the same descriptor for the same key. Such a field always writes checked, conflicts
+`[raxField]`; `at(key)` returns the same descriptor for the same key. Such a field always writes checked, conflicts
 only when another writer changed the same cell, and shows the messages .NET reports at the cell's validation path. See
 [Fields below a member and row cells](../views/README.md#fields-below-a-member-and-row-cells).
 
@@ -307,21 +307,21 @@ readonly form = injectForm({ title: this.title, step: this.step }, { dirty: comp
 // <button [disabled]="!form.valid() || form.submitting()" (click)="form.submit(() => editor.client()!.save())">Save</button>
 ```
 
-### `[runicField]` and Reactive Forms
+### `[raxField]` and Reactive Forms
 
 `@runic-artifex/angular/forms` needs `@angular/forms` (an optional peer; the main
-entry does not). `RunicFieldDirective` wires an `<input>`, `<textarea>` or
+entry does not). `RaxFieldDirective` wires an `<input>`, `<textarea>` or
 `<select>` in one attribute: input (`change` for checkboxes, radios and selects),
 composition, `commit()` on blur, the element's `value` or `checked`, and
 `aria-invalid`:
 
 ```ts
-import { RunicFieldDirective } from "@runic-artifex/angular/forms";
+import { RaxFieldDirective } from "@runic-artifex/angular/forms";
 
 @Component({
   selector: "editor-page",
-  imports: [RunicFieldDirective],
-  template: `<input [runicField]="title"> <input type="checkbox" [runicField]="pinned">`,
+  imports: [RaxFieldDirective],
+  template: `<input [raxField]="title"> <input type="checkbox" [raxField]="pinned">`,
 })
 export class EditorPage {
   readonly page = input.required<EditorPageReference>();
@@ -345,11 +345,11 @@ import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 @Component({
   selector: "editor-page",
-  imports: [RunicFieldDirective, ReactiveFormsModule],
+  imports: [RaxFieldDirective, ReactiveFormsModule],
   template: `
     <form [formGroup]="form">
-      <input formControlName="title" [runicField]="title">
-      @if (form.controls.title.errors?.["runic"]; as messages) { <p role="alert">{{ messages[0] }}</p> }
+      <input formControlName="title" [raxField]="title">
+      @if (form.controls.title.errors?.["rax"]; as messages) { <p role="alert">{{ messages[0] }}</p> }
     </form>
   `,
 })
@@ -363,14 +363,14 @@ export class EditorPage {
 
 ### Signal Forms
 
-`runicFieldModel(handle)` is a `WritableSignal` over a field for `form()` from
+`raxFieldModel(handle)` is a `WritableSignal` over a field for `form()` from
 `@angular/forms/signals`: it reads `value`, and `set`/`update` call `input`.
-`validateRunicField(path, handle)` adds the field's `errors` to the schema as
+`validateRaxField(path, handle)` adds the field's `errors` to the schema as
 errors of kind `runic` with the message:
 
 ```ts
 import { form, FormField } from "@angular/forms/signals";
-import { runicFieldModel, validateRunicField } from "@runic-artifex/angular/forms";
+import { raxFieldModel, validateRaxField } from "@runic-artifex/angular/forms";
 
 @Component({
   selector: "editor-page",
@@ -381,7 +381,7 @@ export class EditorPage {
   readonly page = input.required<EditorPageReference>();
   readonly editor = injectView(this.page);
   readonly title = injectField(this.editor, EditorFields.title);
-  readonly titleForm = form(runicFieldModel(this.title), path => validateRunicField(path, this.title));
+  readonly titleForm = form(raxFieldModel(this.title), path => validateRaxField(path, this.title));
 }
 ```
 
@@ -390,7 +390,7 @@ Signal Forms does not tell the field when the element loses focus: always bind
 `commit: "pause"` field writes only after the pause, a `commit: "change"` field
 only when a form or a flush commits it, and a value typed just before Save may
 still wait. `[formField]` also writes during IME composition; prefer
-`[runicField]` where composition matters.
+`[raxField]` where composition matters.
 
 ## Outlet
 
@@ -405,7 +405,7 @@ import type { DocumentReference } from "./generated/document";
 const registry = { document: DocumentPage } satisfies ViewRegistry<DocumentReference>;
 
 // Add ViewOutlet to the parent's imports and bind:
-// <runic-view-outlet [content]="current()" [registry]="registry">Connecting…</runic-view-outlet>
+// <rax-view-outlet [content]="current()" [registry]="registry">Connecting…</rax-view-outlet>
 ```
 
 The outlet's projected content renders while there is no reference, like
@@ -413,8 +413,8 @@ React's `fallback`, Vue's default slot and Svelte's `fallback` snippet.
 
 `ViewOutlet` is the outlet's name in every Runic frontend package (React, Vue,
 Svelte and Angular); its element keeps Angular's prefix convention,
-`<runic-view-outlet>`. Before 0.7.0-preview.7 the Angular class was
-`RunicViewOutlet`. That name is still exported as a deprecated alias of the
+`<rax-view-outlet>`. Before 0.7.0-preview.7 the Angular class was
+`RaxViewOutlet`. That name is still exported as a deprecated alias of the
 same class, and is removed in 2.0.
 
 The outlet is generic over the reference union it receives, so the registry
@@ -426,7 +426,7 @@ reference; `injectView(this.page)` owns its connection and cleanup. Declare
 decorator `@Input() page` or an optional `input<DocumentReference>()` does not
 satisfy `ViewRegistry`. A component whose `page` input is a shared page
 reference, `input.required<ResultPagePageReference>()` for a .NET
-[`[RunicSharedClient]`](../../dotnet/Runic.Application.Views/README.md#shared-clients)
+[`[RaxSharedClient]`](../../dotnet/RunicArtifex.Application.Views/README.md#shared-clients)
 interface, registers for each of its kinds without a cast:
 `{ ...registryEntries(resultPageKinds, ResultPage), settings: Settings }`. Missing kinds render an English `<p role="alert">` in a
 development build (`isDevMode()`); a production build renders nothing and
@@ -440,14 +440,14 @@ whose kind has no component as `$implicit` and as `content`, and its markup
 (including any `role`) is yours. The outlet then leaves its `error` signal unset:
 
 ```html
-<runic-view-outlet [content]="current()" [registry]="registry" [missing]="missingView" />
+<rax-view-outlet [content]="current()" [registry]="registry" [missing]="missingView" />
 <ng-template #missingView let-page><p role="alert">{{ missingText(page.kind) }}</p></ng-template>
 ```
 
 ### Region collections
 
-A .NET `[RunicRegionCollection]` member, such as `state.documents`, lists
-regions that each keep their own back stack. `<runic-region-outlets>`
+A .NET `[RaxRegionCollection]` member, such as `state.documents`, lists
+regions that each keep their own back stack. `<rax-region-outlets>`
 (`RegionOutlets`) renders a `ViewOutlet` for each region, tracked by the
 region's key, inside a `<div data-region-key>`. The default
 `mode="keep-mounted"` keeps every region mounted and sets `hidden` and an inline
@@ -474,9 +474,9 @@ The package has no tab bar. Build one with `regionEntries` and the generated
     <button aria-label="Close" (click)="close(tab.key)">×</button>
   }
 </div>
-<runic-region-outlets [collection]="state()?.documents" [registry]="documentPages" [panelProps]="panel">
+<rax-region-outlets [collection]="state()?.documents" [registry]="documentPages" [panelProps]="panel">
   No open documents
-</runic-region-outlets>
+</rax-region-outlets>
 ```
 
 ```ts
@@ -545,7 +545,7 @@ offered, and in explicit publication neither is a command that is not published.
 `run()` calls the client connected when it starts; before the client connected it
 resolves to `undefined`.
 
-For a command that declares a failure (`[RunicFailure]` in .NET), `run` resolves the
+For a command that declares a failure (`[RaxFailure]` in .NET), `run` resolves the
 `BridgeOutcome`, and `failure` holds the declared failure of the latest run, typed
 from the outcome, while `error` keeps unexpected failures. Starting a run and
 `reset()` clear both, and a run superseded by a later run or by `reset()` sets
@@ -560,14 +560,14 @@ For example, a navigation command whose departure guard awaits a dialog's
 answer never completes while the answer waits behind it. Order such commands
 by dispatch instead: start the next one once the previous one has been sent,
 as the Notes example's
-[`WindowOperations.runDispatched`](https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-view-first/Angular/src/app/window-operations.ts)
+[`WindowOperations.runDispatched`](https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-view-first/Angular/src/app/window-operations.ts)
 does for its navigation commands.
 
 ## Operations
 
 `injectOperation(start, options?)` observes a generated `start<Command>()` operation
 through the framework-neutral
-[operation controller](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#operation-feedback-and-latest-selection)
+[operation controller](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#operation-feedback-and-latest-selection)
 for the lifetime of the injection context:
 
 ```ts
@@ -582,7 +582,7 @@ It returns `run(...args)`, `cancel()` and `reset()`, which never reject, and the
 `pending`, `admitting`, `operation`, `status`, `progress`, `outcome`, `failure`, `error`,
 `cancelled`, `cancellationRequested`, `cancelling`, `cancellation` and `cancelError`
 signals. `progress` is how far the running operation got, from 0 to 1, when its
-command reports progress (`RunicOperationProgress.Report` in .NET), for example
+command reports progress (`RaxOperationProgress.Report` in .NET), for example
 `<progress [value]="push.progress()">`; it is `undefined` while unknown and after the run. A run that ends with a `cancelled` status sets `cancelled` and resolves to
 `undefined` without an `error`; `failed` and `timed-out` statuses are still `error`.
 `pending` stays true after a Cancel response until the operation reaches its terminal
@@ -593,7 +593,7 @@ context.
 
 `injectLatestOperation(options?)` admits only the newest of several reads, for example
 loading the item the user selected last, through the framework-neutral
-[latest-operation controller](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#operation-feedback-and-latest-selection).
+[latest-operation controller](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#operation-feedback-and-latest-selection).
 Each `run(intent)` replaces the queued intent and cancels the active read; the next
 read starts only after the previous one reaches its terminal status and the intent's
 optional `waitForCompletion` barrier:
@@ -625,7 +625,7 @@ from `@runic-artifex/views` (re-exported here since 0.11, with the
 `BridgeConnectionState` and `BridgeConnectionOptions` types) and returns `{ state }`, a signal of a
 `BridgeConnectionState`: `connecting`, `connected`, `reconnecting`, `lost` or `closed` (the
 application closed the window, since 0.15; a closed set, see
-[Connection state](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#connection-state)):
+[Connection state](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#connection-state)):
 
 ```ts
 import { injectBridgeConnection } from "@runic-artifex/angular";
@@ -643,7 +643,7 @@ not observe and stays `connecting`. An invalid `lostAfter` throws a `RangeError`
 `injectMenuBar(options?)` follows the declared menu bar of a Runic Desktop
 window that leaves it to the page (`DesktopMenuBarPresentation.Page`) for the
 lifetime of the injection context. It wraps `createMenuBarController` from
-`@runic-artifex/views` (see [In-page menu bar](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#in-page-menu-bar))
+`@runic-artifex/views` (see [In-page menu bar](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#in-page-menu-bar))
 and returns `{ state, invoke, handleKeyDown }`, where `state` is a signal of a
 `MenuBarState`. The bar is rendered by the application's own menubar, for
 example the CDK Menu's `cdkMenuBar`. Runic ships no menubar component.
@@ -668,7 +668,7 @@ it creates none and stays `connecting`.
 ### With the CDK Menu
 
 The CDK's `cdkMenuBar` with `CdkMenuTrigger.open()` for `open` requests; the
-[Notes example](https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-view-first#in-page-menu-bar) adds submenus, check and radio
+[Notes example](https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-view-first#in-page-menu-bar) adds submenus, check and radio
 items (`cdkMenuItemCheckbox`, `cdkMenuItemRadio` in a `cdkMenuGroup`) and is
 tested with real keys:
 
@@ -720,9 +720,9 @@ export class AppMenuBar {
 ## Translated text
 
 `injectText(() => source, () => fallback?)` is a signal of a text reference in
-the window's language, and the `runicText` pipe does the same in templates; both
+the window's language, and the `raxText` pipe does the same in templates; both
 follow a language switch. Connect the page's Translations runtime once with
-`configureTranslatedText` ([Translated text](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)).
+`configureTranslatedText` ([Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)).
 `injectWindowLocale()` reads the window's locale. `textLocaleSignal()` is the
 locale that text is shown in, as one signal for the page that needs no injection
 context; in a component or service, `injectTextLocale()` returns the same signal
@@ -744,7 +744,7 @@ syncDocumentLocale();   // <html lang dir>
 place, with the page's state kept, build Angular with Vite
 (`@analogjs/vite-plugin-angular`) and the Translations Vite plugin 0.12.0 or
 later. An added, removed or renamed message, or changed inputs or markup, still
-reload the page ([Edited messages in `vite dev`](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)).
+reload the page ([Edited messages in `vite dev`](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)).
 
 The pipe formats again only
 when its value, fallback or the language changed. Under server rendering, call
@@ -753,9 +753,9 @@ with `resolveTextReference` and the request's locale.
 
 ```ts
 @Component({
-  imports: [RunicTextPipe],
-  template: `<p>{{ view.state()?.status | runicText }}</p>
-    @for (error of view.state()?.validation.errors; track $index) { <li>{{ error.text | runicText: error.message }}</li> }`,
+  imports: [RaxTextPipe],
+  template: `<p>{{ view.state()?.status | raxText }}</p>
+    @for (error of view.state()?.validation.errors; track $index) { <li>{{ error.text | raxText: error.message }}</li> }`,
 })
 ```
 
@@ -765,7 +765,7 @@ with `resolveTextReference` and the request's locale.
 injection context: the colour scheme, contrast and reduced motion of the page's
 engine, combined with the desktop's text scale, accent colour, forced-colours
 palette, contrast and motion that a Runic host pushes
-([Appearance](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/web/views/README.md#appearance)). On the server every member is `null`.
+([Appearance](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#appearance)). On the server every member is `null`.
 
 ```ts
 readonly appearance = injectAppearance();
@@ -777,7 +777,7 @@ readonly fontSize = computed(() => `${this.appearance().textScale ?? 1}rem`);
 The `error()` signal of `injectView` and of a command or operation is typed
 `unknown`: it holds whatever the connection or the call rejected with. A Bridge
 failure is a `BridgeError` from `@runic-artifex/views`. Show it with
-`describeBridgeError(error)`, one sentence (in the window's language with `configureRunicViewsText()`), instead of interpolating
+`describeBridgeError(error)`, one sentence (in the window's language with `configureRaxViewsText()`), instead of interpolating
 the error, and narrow it with `isBridgeError` (or `instanceof`) before reading
 `kind`, `route` or `detail`:
 
@@ -789,7 +789,7 @@ readonly message = computed(() => describeBridgeError(this.view.error()));
 ```
 
 `instanceof` holds for errors from every copy of the package on the page.
-[Errors and diagnostics](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#errors-and-diagnostics)
+[Errors and diagnostics](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#errors-and-diagnostics)
 lists the kinds. Any other value, such as an exception that your own connect
 function or command callback throws, arrives unchanged.
 
@@ -872,10 +872,10 @@ client changes or the injection context is destroyed. Several open requests are 
 whose input is empty (`Unit`) still has a request object while one is open. The
 input and the answer are typed from the generated interaction.
 
-The [ReactiveUI leave confirmation](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views.ReactiveUI/README.md#leave-confirmation-in-a-web-view)
+The [ReactiveUI leave confirmation](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md#leave-confirmation-in-a-web-view)
 has the .NET side and which View answers which departure. In a frontend test,
 the generated mock's `interactions.<name>.request(input)` resolves with the
-registered handler's answer; see the [Testing guide](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#testing).
+registered handler's answer; see the [Testing guide](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#testing).
 
 ## View requests
 
@@ -913,15 +913,15 @@ the page painted the state the request was raised with, so the field of that
 state is rendered; `signal` aborts when the handler is replaced or removed, the
 client is disposed or the connection is lost. A request is never replayed: one
 raised before the effect ran, or while the page is disconnected, is not
-delivered later. See [View requests](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#view-requests) for the rules, and in a frontend
+delivered later. See [View requests](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#view-requests) for the rules, and in a frontend
 test raise one with the generated mock's `requests.<name>.raise(input)` (the
-[Testing guide](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#testing)).
+[Testing guide](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#testing)).
 
 ## Collection viewports
 
 `injectCollectionViewport(element, options)` follows a fixed-row-height scroll
 container and returns a signal with its
-[`collectionViewport`](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#collectionviewportoptions)
+[`collectionViewport`](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#collectionviewportoptions)
 range. Pass the container as a signal, such as a `viewChild`, and the options as
 a function or signal, then send the range to the ViewModel from an effect:
 
@@ -953,7 +953,7 @@ export class RowsPage {
 ## Query collections
 
 `injectQueryCollection(element, collection, options)` follows a scroll container for a
-[query collection](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#query-collections) (`client.queries.{name}`), whose rows stay in .NET: it loads the rows the container shows,
+[query collection](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#query-collections) (`client.queries.{name}`), whose rows stay in .NET: it loads the rows the container shows,
 with placeholders until they arrive, and lays them out with variable heights. `viewport` is a signal of the
 `QueryViewport` (`items` with `top` and `size`, `totalSize`, `total`, `query`, `loading`, `error`); `observe(element,
 index)` measures a rendered row, and `scrollToKey`, `scrollToIndex`, `setQuery` and `retry` act on the collection.
@@ -970,20 +970,20 @@ The package re-exports `installBackNavigation`, `installNavigationPath`,
 `@runic-artifex/views` (since 0.16). Call the installs once where the page
 starts, before or after mounting: the mouse's Back button and Alt+Left then go
 back in the .NET window, and `#/customers/42` follows its path region. See
-[Back and the URL](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/web/views/README.md#back-and-the-url).
+[Back and the URL](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#back-and-the-url).
 
 ## Hosted regions (experimental)
 
-`RunicHostedRegion` from `@runic-artifex/angular/experimental` is the component whose
-element is `<runic-hosted-region>` itself, a region where the host application shows
+`RaxHostedRegion` from `@runic-artifex/angular/experimental` is the component whose
+element is `<rax-hosted-region>` itself, a region where the host application shows
 a hosted guest's Window ([hosted regions](../views/README.md#hosted-regions-experimental)). Projected content shows while no
 guest page shows in it, and `state()` tells which state the region is in:
 
 ```html
-<runic-hosted-region #check="runicHostedRegion" name="check" style="height: 420px" (stateChange)="onState($event)">
+<rax-hosted-region #check="raxHostedRegion" name="check" style="height: 420px" (stateChange)="onState($event)">
   @if (check.state() === "ended") { <button (click)="runAgain()">Run the check again</button> }
   @else { <p>Starting the check…</p> }
-</runic-hosted-region>
+</rax-hosted-region>
 ```
 
 While the host waits for the guest's page, a projected element with
@@ -998,26 +998,26 @@ and a failed one without `slot="failed"` content the projected content for
 when only those changed.
 
 ```html
-<runic-hosted-region #check="runicHostedRegion" name="check" style="height: 420px">
+<rax-hosted-region #check="raxHostedRegion" name="check" style="height: 420px">
   <p>Starting the check…</p>
   <p slot="stalled">The check is taking longer than usual…</p>
   <p slot="failed">The check could not start ({{ check.failureReason() }}). <button (click)="check.retry()">Try again</button></p>
-</runic-hosted-region>
+</rax-hosted-region>
 ```
 
-Add `RunicHostedRegion` to the component's `imports`.
+Add `RaxHostedRegion` to the component's `imports`.
 
 ## Components (experimental)
 
 In [trusted component mode](../../../docs/hosted-regions.md#component-mode) a
 guest's Views render as a custom element in the host application's page. A
 guest built with Vite and the Analog plugin builds its component with the
-`component` target of `runic()` from `@runic-artifex/vite-plugin-runic/experimental`, and `runicComponentMount` from
+`component` target of `runic()` from `@runic-artifex/vite-plugin-rax/experimental`, and `raxComponentMount` from
 `@runic-artifex/angular/experimental` is the entry's mount function:
 
 ```ts
 // vite.config.ts
-import { runic } from "@runic-artifex/vite-plugin-runic/experimental";
+import { runic } from "@runic-artifex/vite-plugin-rax/experimental";
 
 export default defineConfig({
   base: "./",
@@ -1027,18 +1027,18 @@ export default defineConfig({
 
 ```ts
 // src/component.ts
-import { runicComponentMount } from "@runic-artifex/angular/experimental";
+import { raxComponentMount } from "@runic-artifex/angular/experimental";
 import { Widget } from "./app/widget";
 
-export default runicComponentMount(Widget);
+export default raxComponentMount(Widget);
 ```
 
 The entry imports `@angular/platform-browser`, an optional peer of this package
 that every browser application has. Each element gets an Angular application of
-its own (`createApplication`, zoneless), whose `RUNIC_INSTANCE` is the element's Runic instance, so
+its own (`createApplication`, zoneless), whose `RAX_INSTANCE` is the element's Runic instance, so
 `injectView` and the other helpers connect to the guest's Window, never to the
 host page's. The standalone component renders in the element's shadow root.
-`runicComponentMount(Widget, { providers })` adds providers to each
+`raxComponentMount(Widget, { providers })` adds providers to each
 application; leave out document-level ones such as the router's history,
 `provideBrowserGlobalErrorListeners` and `Title`.
 

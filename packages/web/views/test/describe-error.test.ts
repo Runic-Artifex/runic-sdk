@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  BridgeError, BridgeOperationUncertainError, FieldError, configureRunicText, configureTranslatedText, describeBridgeError, formatShortcut, isBridgeError,
-  runicText, runicTextKeys,
+  BridgeError, BridgeOperationUncertainError, FieldError, configureRaxText, configureTranslatedText, describeBridgeError, formatShortcut, isBridgeError,
+  raxText, raxTextKeys,
 } from "../dist/index.js";
 
 test("isBridgeError tells Bridge errors and narrows them by kind", () => {
@@ -15,7 +15,7 @@ test("isBridgeError tells Bridge errors and narrows them by kind", () => {
   assert.equal(isBridgeError(undefined), false);
   // Another copy of the package brands its errors with the same registered symbol.
   const foreign = Object.assign(new Error("x"), { kind: "timeout" });
-  Object.defineProperty(foreign, Symbol.for("runic.views.BridgeError"), { value: true });
+  Object.defineProperty(foreign, Symbol.for("rax.views.BridgeError"), { value: true });
   assert.equal(isBridgeError(foreign, "timeout"), true);
   const error: unknown = released;
   if (isBridgeError(error, "released")) {
@@ -27,7 +27,7 @@ test("isBridgeError tells Bridge errors and narrows them by kind", () => {
 test("describeBridgeError gives Runic's sentence for a Bridge error, and the application's text for a field error", () => {
   assert.equal(describeBridgeError(undefined), "");
   assert.equal(describeBridgeError(null), "");
-  assert.match(describeBridgeError(new BridgeError("unavailable", "No __runicBridge.")), /not running in a Runic host/);
+  assert.match(describeBridgeError(new BridgeError("unavailable", "No __raxBridge.")), /not running in a Runic host/);
   assert.match(describeBridgeError(new BridgeError("timeout", "Timed out after 5000 ms.")), /did not answer in time/);
   assert.match(describeBridgeError(new BridgeError("disconnected", "The Bridge is disconnected.")), /connection to the application was lost/);
   assert.match(describeBridgeError(new BridgeError("released", "This View was released.")), /closed or replaced/);
@@ -54,11 +54,11 @@ test("describeBridgeError gives Runic's sentence for a Bridge error, and the app
   assert.equal(describeBridgeError("offline"), "offline");
 });
 
-test("configureRunicText gives describeBridgeError and formatShortcut the application's text in the text locale", () => {
+test("configureRaxText gives describeBridgeError and formatShortcut the application's text in the text locale", () => {
   let locale = "de";
   const stopTranslations = configureTranslatedText({ resolve: () => undefined, getLocale: () => locale });
   const seen: unknown[] = [];
-  const stop = configureRunicText((key, at) => {
+  const stop = configureRaxText((key, at) => {
     seen.push([key, at]);
     if (key === "bridge.failed") return at === "de" ? "Die Anfrage ist fehlgeschlagen." : undefined;
     if (key === "platform.control_key") return "Strg";
@@ -87,23 +87,23 @@ test("a throwing Runic text hook is reported once per key and locale, and the En
   const reported: unknown[] = [];
   const previous = globalThis.reportError;
   globalThis.reportError = error => { reported.push(error); };
-  const stop = configureRunicText(() => { throw new Error("broken hook"); });
+  const stop = configureRaxText(() => { throw new Error("broken hook"); });
   try {
-    assert.equal(runicText("shortcut.escape"), "Esc");
-    assert.equal(runicText("shortcut.escape"), "Esc");
-    assert.equal(runicText("bridge.failed"), "The request failed.");
+    assert.equal(raxText("shortcut.escape"), "Esc");
+    assert.equal(raxText("shortcut.escape"), "Esc");
+    assert.equal(raxText("bridge.failed"), "The request failed.");
     assert.equal(reported.length, 2);
   } finally {
     stop();
     globalThis.reportError = previous;
   }
-  assert.throws(() => configureRunicText("text" as never), TypeError);
+  assert.throws(() => configureRaxText("text" as never), TypeError);
 });
 
-test("Runic's text keys are the runic-views messages the page shows", () => {
-  assert.ok(Object.isFrozen(runicTextKeys));
-  for (const key of runicTextKeys) {
+test("Runic's text keys are the rax-views messages the page shows", () => {
+  assert.ok(Object.isFrozen(raxTextKeys));
+  for (const key of raxTextKeys) {
     assert.match(key, /^(bridge|shortcut|platform)\.[a-z_]+$/);
-    assert.ok(runicText(key).length > 0, key);
+    assert.ok(raxText(key).length > 0, key);
   }
 });

@@ -1,7 +1,7 @@
 import { untrack } from "svelte";
 import { createViewController, type ViewClient, type ViewConnector, type ViewSource } from "@runic-artifex/views";
 import { isViewClient, viewSourceIdentity, viewSourcePreview } from "@runic-artifex/views/bindings";
-import { getRunicInstance } from "./instance.js";
+import { getRaxInstance } from "./instance.js";
 
 export interface ViewHandle<TClient extends ViewClient> {
   /** The latest state, or undefined until the client connects. */
@@ -45,7 +45,7 @@ export interface UseViewOptions<TClient extends ViewClient> {
 }
 
 export function useView<TClient extends ViewClient>(source: () => ViewSource<TClient>, options: UseViewOptions<TClient> = {}): ViewHandle<TClient> {
-  const instance = getRunicInstance();
+  const instance = getRaxInstance();
   // The controller connects in the component's Runic instance, also when it retries.
   const controller = instance.run(() => createViewController<TClient>({
     ...(options.release ? { release: options.release } : {}),

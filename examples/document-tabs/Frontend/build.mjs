@@ -12,7 +12,7 @@ const result = await Bun.build({
   format: "esm",
   naming: "app.js",
   // The binding's source names the development-build constant that its own build replaces (eng/web/development-build.mjs).
-  define: { "process.env.NODE_ENV": JSON.stringify("production"), __RUNIC_DEVELOPMENT__: "false" },
+  define: { "process.env.NODE_ENV": JSON.stringify("production"), __RAX_DEVELOPMENT__: "false" },
   plugins: [{
     name: "workspace-react",
     setup(build) {

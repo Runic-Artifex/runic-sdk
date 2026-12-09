@@ -11,7 +11,7 @@ The build runs after the MVVM source generators and emits C# attachments plus
 one TypeScript client module per ViewModel.
 Commands set ViewModel properties directly, also after `await`: an async
 command resumes on the window's model context (see the
-[threading rule](../../packages/dotnet/Runic.Application.Views/README.md#threading-state-after-await)).
+[threading rule](../../packages/dotnet/RunicArtifex.Application.Views/README.md#threading-state-after-await)).
 
 ```text
 NotesWindow<ShellViewModel>
@@ -27,7 +27,7 @@ clients and the shared `@runic-artifex/views` runtime; the Svelte and Angular
 pages connect them with `useView` and `injectView()` from the workspace
 packages. A .NET View is a logical presentation object whose lifetime follows
 the browser outlet that mounts it. Microsoft DI owns one scope per window, and
-[`NotesApplication`](NotesApplication.cs) calls `AddRunicViews()` to register
+[`NotesApplication`](NotesApplication.cs) calls `AddRaxViews()` to register
 the Views and the default View locator. The `--splat` variant locates Views
 through ReactiveUI's Splat instead, with the same scoped ViewModels.
 
@@ -37,7 +37,7 @@ Every Editor binds Title and Body to the generated `EditorFields` descriptors:
 [Fields](../../packages/web/views/README.md#fields)). A field is written after
 a pause in typing (`commit: "pause"`) or when it loses focus, and Save awaits
 the fields' `commit()`, so it saves what the user typed. The Angular Editor binds its Reactive Forms
-controls with `[runicField]` from `@runic-artifex/angular/forms`; its
+controls with `[raxField]` from `@runic-artifex/angular/forms`; its
 `?mode=baseline` variant binds the fields in the template without forms. Its
 field writes go through `WindowOperations`, so they take their turn with the
 window's other operations.
@@ -83,8 +83,8 @@ React or Vue; their own install holds only the menubar library:
 
 ## Navigation
 
-`AddNotes` calls `AddRunicNavigation()`, so each window scope has one
-`RunicNavigator` from the `Runic.Navigation` package and namespace.
+`AddNotes` calls `AddRaxNavigation()`, so each window scope has one
+`RaxNavigator` from the `RunicArtifex.Navigation` package and namespace.
 `WorkspaceNavigation` creates two regions on it: `Main`
 starts with the window's Home, and `Dialog` starts empty. `ShellViewModel`
 exposes both regions as content slots. The generated `main` and `dialog`
@@ -132,12 +132,12 @@ The React, Vue, Svelte and Angular frontends render the window's menu bar in the
 page, as a CS-WebUI window always does and a Runic Desktop window with
 `DesktopMenuBarPresentation.Page` does, each with a popular headless menubar
 library. [NotesMenu.cs](NotesMenu.cs) declares the bar
-(`RunicCsWebUiHostOptions.MenuBar`): File, Edit, View and Help, with Save's
+(`RaxCsWebUiHostOptions.MenuBar`): File, Edit, View and Help, with Save's
 shortcut, an Undo that its command's `CanExecute` keeps disabled, a radio group
 for the pane and a check item for the sidebar. `ShellViewModel`, the window's
-root ViewModel, runs the items (`IRunicMenuCommandSource`), and a View choice,
+root ViewModel, runs the items (`IRaxMenuCommandSource`), and a View choice,
 which this example only records, replaces the bar with
-`RunicCsWebUiHost.SetMenuBar` so the checked state follows. Runic ships no
+`RaxCsWebUiHost.SetMenuBar` so the checked state follows. Runic ships no
 menubar component:
 the adapter's `useMenuBar` or `injectMenuBar` provides the menus, `invoke` and
 the Alt/F10 and access-key requests, and the library provides the WAI-ARIA
@@ -160,7 +160,7 @@ first menu. The plain and Effect frontends render none
 
 [menu-bar-smoke.mjs](menu-bar-smoke.mjs) serves a built frontend in Chromium,
 with `installMockMenuBar` from `@runic-artifex/views/mock` as the host or, with
-`RUNIC_MENU_BAR_HOST=cswebui`, with this example's CS-WebUI host
+`RAX_MENU_BAR_HOST=cswebui`, with this example's CS-WebUI host
 (`--serve-only --trace-menu`, which prints each command that ran), and checks,
 with real keys and clicks:
 click and invoke, an Alt tap and F10 focusing File, arrows, Escape returning to
@@ -173,9 +173,9 @@ each frontend's lockfile.
 
 ## Declared failures
 
-`EditorViewModel.Save` declares `[RunicFailure(typeof(SaveFailure))]`, a
-`[RunicUnion]` of `TitleRequired` and `TitleTaken`, and throws
-`RunicFailureException` instead of an exception the Bridge would report as
+`EditorViewModel.Save` declares `[RaxFailure(typeof(SaveFailure))]`, a
+`[RaxUnion]` of `TitleRequired` and `TitleTaken`, and throws
+`RaxFailureException` instead of an exception the Bridge would report as
 `rejected`. The generated `save()` resolves a `BridgeOutcome`, so every variant
 checks `outcome.ok` and shows the failure with
 [`describeSaveFailure`](Frontend/src/save-failure.ts), which handles each case
@@ -185,16 +185,16 @@ helper's `failure`, Svelte from `useCommand` too, and the Effect editor from the
 
 This example builds the Runic packages from source. To copy it out, replace the
 `ProjectReference` and `Import` lines in `NotesViewFirst.csproj` with a
-`Runic.Application.Views.CsWebUi` package reference, as described in the
+`RunicArtifex.Application.Views.CsWebUi` package reference, as described in the
 [First Window README](../first-window/README.md#copy-it-into-your-own-project).
 
 ## Tests
 
 [Tests](Tests/NotesWindowTests.cs) is a TUnit test application that drives the real
-ViewModels and generated Bridges with `RunicWindowTestHost` from
-[Runic.Application.Testing](../../packages/dotnet/Runic.Application.Testing/README.md).
+ViewModels and generated Bridges with `RaxWindowTestHost` from
+[RunicArtifex.Application.Testing](../../packages/dotnet/RunicArtifex.Application.Testing/README.md).
 Storage waits on the injected `TimeProvider`, so a test advances a fake clock
-to finish a save. Home lists saved notes in a `[RunicCollection]`; a test checks
+to finish a save. Home lists saved notes in a `[RaxCollection]`; a test checks
 that saving a note again arrives as keyed collection changes.
 
 [Frontend/test](Frontend/test/notes.test.ts) tests the frontend against the
@@ -222,21 +222,21 @@ dotnet run --no-build -c Release --project examples/notes-view-first/NotesViewFi
 dotnet run --no-build -c Release --project examples/notes-view-first/NotesViewFirst.csproj -- --check-view-lifetime --splat
 node examples/notes-view-first/browser-smoke.mjs
 node examples/notes-view-first/window-smoke.mjs
-RUNIC_WEB_ROOT="$PWD/examples/notes-view-first/Svelte/dist" node examples/notes-view-first/browser-smoke.mjs
-RUNIC_WEB_ROOT="$PWD/examples/notes-view-first/Effect/dist" node examples/notes-view-first/browser-smoke.mjs
-RUNIC_WEB_ROOT="$PWD/examples/notes-view-first/React/dist" node examples/notes-view-first/browser-smoke.mjs
-RUNIC_WEB_ROOT="$PWD/examples/notes-view-first/Vue/dist" node examples/notes-view-first/browser-smoke.mjs
-RUNIC_WEB_ROOT="$PWD/examples/notes-view-first/Angular/dist/angular-composed/browser" node examples/notes-view-first/browser-smoke.mjs
-RUNIC_WEB_ROOT="$PWD/examples/notes-view-first/React/dist" node examples/notes-view-first/menu-bar-smoke.mjs
+RAX_WEB_ROOT="$PWD/examples/notes-view-first/Svelte/dist" node examples/notes-view-first/browser-smoke.mjs
+RAX_WEB_ROOT="$PWD/examples/notes-view-first/Effect/dist" node examples/notes-view-first/browser-smoke.mjs
+RAX_WEB_ROOT="$PWD/examples/notes-view-first/React/dist" node examples/notes-view-first/browser-smoke.mjs
+RAX_WEB_ROOT="$PWD/examples/notes-view-first/Vue/dist" node examples/notes-view-first/browser-smoke.mjs
+RAX_WEB_ROOT="$PWD/examples/notes-view-first/Angular/dist/angular-composed/browser" node examples/notes-view-first/browser-smoke.mjs
+RAX_WEB_ROOT="$PWD/examples/notes-view-first/React/dist" node examples/notes-view-first/menu-bar-smoke.mjs
 ```
 
 `menu-bar-smoke.mjs` takes any of the React, Vue, Svelte or Angular outputs
 above, and axe-core from the plain frontend's install. With the mock it needs no
-.NET build; `RUNIC_MENU_BAR_HOST=cswebui` runs the Release build of this
+.NET build; `RAX_MENU_BAR_HOST=cswebui` runs the Release build of this
 example:
 
 ```sh
-RUNIC_MENU_BAR_HOST=cswebui RUNIC_WEB_ROOT="$PWD/examples/notes-view-first/React/dist" node examples/notes-view-first/menu-bar-smoke.mjs
+RAX_MENU_BAR_HOST=cswebui RAX_WEB_ROOT="$PWD/examples/notes-view-first/React/dist" node examples/notes-view-first/menu-bar-smoke.mjs
 ```
 
 On Linux with Nix, prefix the commands with `direnv exec .`.

@@ -1,7 +1,7 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 
 namespace CheckTool;
 
@@ -13,7 +13,7 @@ public sealed class CheckViewModel : ReactiveObject, IDisposable
     // The least free space the installation needs.
     public const long RequiredBytes = 1L << 30;
 
-    private readonly IRunicModelContext _context;
+    private readonly IRaxModelContext _context;
     private readonly IDesktopMessageBoxes _messageBoxes;
     private CancellationTokenSource? _run;
     private string _space = "pending";
@@ -24,7 +24,7 @@ public sealed class CheckViewModel : ReactiveObject, IDisposable
     private string _accountDetail = "";
     private string _outcome = "pending";
 
-    public CheckViewModel(IRunicModelContext context, IDesktopMessageBoxes messageBoxes)
+    public CheckViewModel(IRaxModelContext context, IDesktopMessageBoxes messageBoxes)
     {
         _context = context;
         _messageBoxes = messageBoxes;
@@ -146,7 +146,7 @@ public sealed class CheckViewModel : ReactiveObject, IDisposable
     {
         try
         {
-            var folder = Directory.CreateTempSubdirectory("runic-check-");
+            var folder = Directory.CreateTempSubdirectory("rax-check-");
             File.WriteAllText(Path.Combine(folder.FullName, "probe.txt"), "check");
             folder.Delete(recursive: true);
             return ("passed", "The temporary folder can be written.");

@@ -4,20 +4,20 @@ import { zipEntries } from '../nupkg.mjs';
 
 export const repos = Object.freeze({
   cli: {
-    key: 'cli', title: 'Command Line', repository: 'Runic-Artifex/command-line', anchor: 'Runic.CommandLine',
-    artifact: () => 'command-line-packages', patterns: ['Runic.CommandLine', 'Runic.CommandLine.*'], npm: [],
+    key: 'cli', title: 'Command Line', repository: 'Runic-Artifex/command-line', anchor: 'RunicArtifex.CommandLine',
+    artifact: () => 'command-line-packages', patterns: ['RunicArtifex.CommandLine', 'RunicArtifex.CommandLine.*'], npm: [],
     // A train input takes only a full run of this repository's ci.yml (sources.mjs, fullRunVerdict).
     fullRun: true,
   },
   translations: {
-    key: 'translations', title: 'Translations', repository: 'Runic-Artifex/translations', anchor: 'Runic.Translations',
-    artifact: () => 'runic-translations-packages', patterns: ['Runic.Translations', 'Runic.Translations.*', 'dotnet-runic-translations'],
-    npm: ['@runic-artifex/translations-svelte', '@runic-artifex/translations-sveltekit', '@runic-artifex/vite-plugin-runic-translations'],
+    key: 'translations', title: 'Translations', repository: 'Runic-Artifex/translations', anchor: 'RunicArtifex.Translations',
+    artifact: () => 'rax-translations-packages', patterns: ['RunicArtifex.Translations', 'RunicArtifex.Translations.*', 'RunicArtifex.Translations.Tool'],
+    npm: ['@runic-artifex/translations-svelte', '@runic-artifex/translations-sveltekit', '@runic-artifex/vite-plugin-rax-translations'],
     fullRun: true,
   },
   sdk: {
-    key: 'sdk', title: 'runic-sdk', repository: 'Runic-Artifex/sdk', anchor: 'Runic.Application.Views',
-    artifact: runId => `runic-sdk-${runId}`, patterns: ['Runic.*', 'dotnet-runic'], npm: ['@runic-artifex/*'],
+    key: 'sdk', title: 'sdk', repository: 'Runic-Artifex/sdk', anchor: 'RunicArtifex.Application.Views',
+    artifact: runId => `rax-sdk-${runId}`, patterns: ['RunicArtifex.*', 'RunicArtifex.Tool'], npm: ['@runic-artifex/*'],
   },
 });
 export const repoKeys = Object.keys(repos);

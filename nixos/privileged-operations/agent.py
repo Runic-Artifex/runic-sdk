@@ -39,12 +39,12 @@ async def main():
     with open(f"/proc/{child.pid}/stat") as stat:
         start_time = int(stat.read().rsplit(")", 1)[1].split()[19])
     bus = await MessageBus(bus_type=BusType.SYSTEM).connect()
-    bus.export("/dev/runic/TestAgent", Agent(child))
+    bus.export("/dev/rax/TestAgent", Agent(child))
     introspection = await bus.introspect("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority")
     authority = bus.get_proxy_object("org.freedesktop.PolicyKit1", "/org/freedesktop/PolicyKit1/Authority", introspection) \
         .get_interface("org.freedesktop.PolicyKit1.Authority")
     subject = ["unix-process", {"pid": Variant("u", child.pid), "start-time": Variant("t", start_time), "uid": Variant("i", os.getuid())}]
-    await authority.call_register_authentication_agent(subject, "C", "/dev/runic/TestAgent")
+    await authority.call_register_authentication_agent(subject, "C", "/dev/rax/TestAgent")
     child.stdin.write("go\n")
     child.stdin.flush()
     while child.poll() is None:

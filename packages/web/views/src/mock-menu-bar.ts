@@ -3,7 +3,7 @@
 import type { MenuBarEntry, MenuBarInvokeResult, MenuBarItem, MenuBarMenu } from "./menu-bar.js";
 import { createMockBridge, installMockBridge, type MockBridge } from "./mock-bridge.js";
 import { isApplePlatform } from "./shortcuts.js";
-import type { RunicBridgeClient } from "./transport.js";
+import type { RaxBridgeClient } from "./transport.js";
 
 // The route's names. The rename of 0.25 renames it to "rax.menu-bar"; like a host, the mock serves both names through 1.0.x
 // and pushes under the name the page watched with (specs/desktop/menu-bar-page.md, "Rename window").
@@ -73,7 +73,7 @@ function find(entries: readonly MenuBarEntry[], key: string, enabled = true): { 
  * bar, `disabled` for a disabled item, and `executed` after recording the invocation.
  */
 export function installMockMenuBar(menus: readonly MenuBarMenu[], options: MockMenuBarOptions = {}): MockMenuBar {
-  const installed = (globalThis as { __runicBridge?: RunicBridgeClient }).__runicBridge;
+  const installed = (globalThis as { __raxBridge?: RaxBridgeClient }).__raxBridge;
   const bridge = options.bridge ?? (isMockBridge(installed) ? installed : installMockBridge(createMockBridge()));
   const platform = options.platform ?? (isApplePlatform() ? "macos" : "linux");
   const invocations: MenuBarItem[] = [];

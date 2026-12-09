@@ -13,7 +13,7 @@
     // package's `exports` instead and deletes these lines.
     "paths": {
       "@acme/shared-ui": ["../../shared-ui/src/index.ts"],
-      "@acme/shared-ui/generated": ["../../shared-ui/src/generated/runic-clients.ts"]
+      "@acme/shared-ui/generated": ["../../shared-ui/src/generated/rax-clients.ts"]
     }
   },
   "include": ["src/**/*.ts"]

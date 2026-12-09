@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "regions.a-close-of-a-region-whose-close-is-pending-joins-it.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "regions",
   "roles": ["producer","client"],
   "description": "While the departure guard of the region a close asks is pending, a second close of the same region joins the first: the guard is asked once, and when it agrees one frame removes the region and both replies, after it, carry the Committed outcome.",

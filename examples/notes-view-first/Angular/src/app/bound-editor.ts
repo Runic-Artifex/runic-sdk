@@ -5,17 +5,17 @@ import { describeSaveFailure } from "../../../Frontend/src/save-failure.js";
 import { injectPage, WindowOperations } from "./window-operations";
 import { injectCommand } from "../../../../../packages/web/angular/src/inject-command";
 import { injectField } from "../../../../../packages/web/angular/src/inject-field";
-import { RunicFieldDirective } from "../../../../../packages/web/angular/src/forms";
+import { RaxFieldDirective } from "../../../../../packages/web/angular/src/forms";
 
 @Component({
   selector: "notes-bound-editor",
-  imports: [ReactiveFormsModule, RunicFieldDirective],
+  imports: [ReactiveFormsModule, RaxFieldDirective],
   template: `
     @if (editor.state(); as state) {
       <h2>Editor</h2>
       <form [formGroup]="form">
-        <label>Title <input formControlName="title" [runicField]="title" /></label>
-        <label>Body <textarea formControlName="body" [runicField]="body"></textarea></label>
+        <label>Title <input formControlName="title" [raxField]="title" /></label>
+        <label>Body <textarea formControlName="body" [raxField]="body"></textarea></label>
       </form>
       <button data-save [disabled]="!state.canSave" (click)="save.run()">Save</button>
       <p data-message role="status">{{ state.isDirty ? "Unsaved changes. " : "" }}{{ state.savedMessage }}</p>
@@ -33,7 +33,7 @@ export class BoundEditorComponent {
   private readonly operations = inject(WindowOperations);
   readonly describeSaveFailure = describeSaveFailure;
   // The fields' writes take their turn with the window's other operations. A field is written after a pause in
-  // typing or when it loses focus; the form's controls follow the View through [runicField].
+  // typing or when it loses focus; the form's controls follow the View through [raxField].
   readonly title = injectField(this.editor, this.operations.field(EditorFields.title), { commit: "pause" });
   readonly body = injectField(this.editor, this.operations.field(EditorFields.body), { commit: "pause" });
   readonly form = new FormGroup({

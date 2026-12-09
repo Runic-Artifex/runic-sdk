@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "decision": "D079.11: build errors for old package IDs in the graph and for renamed MSBuild names and environment variables, through 1.0.x, removed in 2.0",
+  "family": {
+    "token": "RaxSdk",
+    "buildName": "Runic",
+    "helpLinkBase": "$(_RaxDiagnosticsHelpLinkBase)",
+    "diagnostics": {
+      "packages": "RAXBRIDGE085",
+      "msbuild": "RAXBRIDGE017",
+      "environment": "RAXBRIDGE086"
+    },
+    "skipCondition": "'$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true'",
+    "root": "../../../..",
+    "generator": "packages/dotnet/RunicArtifex.Application.Views/rename/old-names.mjs",
+    "input": "packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json",
+    "outputs": [
+      "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Sdk.RenamedNames.targets",
+      "packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Sdk.RenamedNames.targets"
+    ]
+  },
+  "packages": [],
+  "msbuild": [
+    { "old": "RunicBridgeFrontendDir", "new": "RaxApplicationFrontendDirectory", "kind": "property", "note": "The Bridge build properties and RunicViewsWindowProject of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RaxApplicationFrontend." },
+    { "old": "RunicBridgeTypescriptDir", "new": "RaxApplicationFrontendGeneratedDirectory", "kind": "property" },
+    { "old": "RunicBridgeFrontendPackageManager", "new": "RaxApplicationFrontendPackageManager", "kind": "property" },
+    { "old": "RunicBridgeFrontendBuildCommand", "new": "RaxApplicationFrontendBuildCommand", "kind": "property" },
+    { "old": "RunicBridgeFrontendInstallCommand", "new": "RaxApplicationFrontendInstallCommand", "kind": "property" },
+    { "old": "RunicBridgeInstallFrontend", "new": "RaxApplicationFrontendInstallEnabled", "kind": "property" },
+    { "old": "RunicBridgeBuildFrontend", "new": "RaxApplicationFrontendBuildEnabled", "kind": "property" },
+    { "old": "RunicBridgeCopyFrontend", "new": "RaxApplicationFrontendCopyEnabled", "kind": "property" },
+    { "old": "RunicBridgeBuildEnabled", "new": "RaxApplicationFrontendGenerationEnabled", "kind": "property" },
+    { "old": "RunicBridgeCompositionType", "new": "RaxApplicationFrontendCompositionType", "kind": "property" },
+    { "old": "RunicBridgeModelAssembly", "new": "RaxApplicationFrontendModelAssembly", "kind": "property" },
+    { "old": "RunicBridgeDocumentation", "new": "RaxApplicationFrontendDocumentationEnabled", "kind": "property" },
+    { "old": "RunicViewsWindowProject", "new": "RaxApplicationFrontendWindowProject", "kind": "property" },
+    { "old": "RunicBridgeFrontendInput", "new": "RaxApplicationFrontendInput", "kind": "item" },
+    { "old": "RunicApplicationId", "new": "ApplicationId", "kind": "property", "whenNewUnset": true, "note": "The rax-app template's names of 0.8: the application's identity is MSBuild's ApplicationId and ApplicationTitle, which RunicArtifex.Platform.MacOS and RunicArtifex.Platform.Linux.Polkit read too. A project that keeps its own RunicApplicationId next to ApplicationId is left alone." },
+    { "old": "RunicApplicationName", "new": "ApplicationTitle", "kind": "property", "whenNewUnset": true }
+  ],
+  "environment": []
+}

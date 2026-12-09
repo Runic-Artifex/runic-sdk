@@ -1,7 +1,7 @@
 // The comparison's shared domain (comparison/shared/Domain.cs), the same in every app apart from its namespace. Not counted.
 using System.Collections.ObjectModel;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 public sealed record Note(int Id, string Title);
 

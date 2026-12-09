@@ -1,0 +1,66 @@
+#nullable enable
+RunicArtifex.Platform.MacOS.MacOSPlatformProvider
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateInhibition() -> RunicArtifex.Platform.IDesktopInhibition!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateNotifications() -> RunicArtifex.Platform.IDesktopNotifications!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateSettings() -> RunicArtifex.Platform.IDesktopSettings!
+RunicArtifex.Platform.MacOS.MacPrivilegedActions
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemon
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.ApplicationIdentifier.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.ApplicationRequirement.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.ApplicationRequirement.init -> void
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.DaemonIdentifier.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.DaemonRequirement.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.DaemonRequirement.init -> void
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.DevelopmentSigning.get -> bool
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.DevelopmentSigning.init -> void
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.FindRight(string! actionId) -> RunicArtifex.Platform.MacOS.MacPrivilegedRight?
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.Label.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.MacPrivilegedDaemonDefinition(string! label, string! teamIdentifier, string! applicationIdentifier, string! daemonIdentifier, System.Collections.Generic.IEnumerable<RunicArtifex.Platform.MacOS.MacPrivilegedRight!>! rights) -> void
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.PlistName.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.ProgramRequirement.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.ProgramRequirement.init -> void
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.Rights.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.MacOS.MacPrivilegedRight!>
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition.TeamIdentifier.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus.Enabled = 1 -> RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus.NotFound = 3 -> RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus.NotRegistered = 0 -> RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus.RequiresApproval = 2 -> RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus
+RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus.Unavailable = 4 -> RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus
+RunicArtifex.Platform.MacOS.MacPrivilegedRight
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.<Clone>$() -> RunicArtifex.Platform.MacOS.MacPrivilegedRight!
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.ActionId.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.Equals(RunicArtifex.Platform.MacOS.MacPrivilegedRight? other) -> bool
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.MacPrivilegedRight(string! actionId, string! message) -> void
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.Message.get -> string!
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.Program.get -> string?
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.Program.init -> void
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.ProgramIdentifier.get -> string?
+RunicArtifex.Platform.MacOS.MacPrivilegedRight.ProgramIdentifier.init -> void
+override RunicArtifex.Platform.MacOS.MacPrivilegedRight.Equals(object? obj) -> bool
+override RunicArtifex.Platform.MacOS.MacPrivilegedRight.GetHashCode() -> int
+override RunicArtifex.Platform.MacOS.MacPrivilegedRight.ToString() -> string!
+static RunicArtifex.Platform.MacOS.MacPrivilegedActions.Create(System.Collections.Generic.IEnumerable<RunicArtifex.Platform.PrivilegedActionDeclaration!>! actions, RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition! daemon) -> RunicArtifex.Platform.IDesktopPrivilegedActions!
+static RunicArtifex.Platform.MacOS.MacPrivilegedActions.GetDaemonStatus(RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition! daemon) -> RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus
+static RunicArtifex.Platform.MacOS.MacPrivilegedActions.OpenLoginItemsSettings() -> bool
+static RunicArtifex.Platform.MacOS.MacPrivilegedActions.RegisterDaemon(RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition! daemon) -> RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus>!
+static RunicArtifex.Platform.MacOS.MacPrivilegedActions.UnregisterDaemon(RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition! daemon) -> RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.MacOS.MacPrivilegedDaemonStatus>!
+static RunicArtifex.Platform.MacOS.MacPrivilegedDaemon.Run(System.Collections.Generic.IEnumerable<RunicArtifex.Platform.PrivilegedActionDeclaration!>! actions, RunicArtifex.Platform.MacOS.MacPrivilegedDaemonDefinition! daemon) -> int
+static RunicArtifex.Platform.MacOS.MacPrivilegedRight.operator !=(RunicArtifex.Platform.MacOS.MacPrivilegedRight? left, RunicArtifex.Platform.MacOS.MacPrivilegedRight? right) -> bool
+static RunicArtifex.Platform.MacOS.MacPrivilegedRight.operator ==(RunicArtifex.Platform.MacOS.MacPrivilegedRight? left, RunicArtifex.Platform.MacOS.MacPrivilegedRight? right) -> bool
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateSecretStore() -> RunicArtifex.Platform.IDesktopSecretStore!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateOpenRequests(RunicArtifex.Platform.DesktopOpenOptions! options, RunicArtifex.Platform.IApplicationInstance? instance = null, RunicArtifex.Platform.ApplicationLaunch? launch = null) -> RunicArtifex.Platform.IDesktopOpenRequests!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateTrash() -> RunicArtifex.Platform.IDesktopTrash!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateThumbnails() -> RunicArtifex.Platform.IDesktopThumbnails!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateVolumes() -> RunicArtifex.Platform.IDesktopVolumes!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateApplications() -> RunicArtifex.Platform.IDesktopApplications!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateLoginStartup() -> RunicArtifex.Platform.IDesktopLoginStartup!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateStatusIcon() -> RunicArtifex.Platform.IDesktopStatusIcon!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateFileBookmarks() -> RunicArtifex.Platform.IDesktopFileBookmarks!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateOpenRegistration() -> RunicArtifex.Platform.IDesktopOpenRegistration!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateNetworkStatus() -> RunicArtifex.Platform.IDesktopNetworkStatus!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateGlobalShortcuts() -> RunicArtifex.Platform.IDesktopGlobalShortcuts!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateSecretStore(RunicArtifex.Platform.DesktopSecretStoreOptions! options) -> RunicArtifex.Platform.IDesktopSecretStore!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreatePowerEvents() -> RunicArtifex.Platform.IDesktopPowerEvents!
+static RunicArtifex.Platform.MacOS.MacOSPlatformProvider.CreateUnownedFileDialogs() -> RunicArtifex.Platform.Runtime.IPickerBackend!

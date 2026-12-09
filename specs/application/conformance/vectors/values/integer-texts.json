@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "values.integer-texts",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "values",
   "description": "Integer types read the value of the number, not its text.",
   "cases": [

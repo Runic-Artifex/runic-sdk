@@ -1,6 +1,6 @@
 # Runic Desktop presentation contract
 
-Contract identity: `runic.desktop.presentation/1`
+Contract identity: `rax.desktop.presentation/1`
 
 This directory is the language-neutral authority for Runic Desktop observable
 behavior. It defines the presentation-host concepts that every implementation
@@ -44,8 +44,8 @@ intentionally divergent, or not applicable.
   [state cases](fixtures/menu-bar-page.json).
 - The [server corpus](server/README.md) states what the HTTP and WebSocket
   server under a host must, should and may do, with vectors the
-  conformance driver runs against runic-server (`bun run conformance rax-server`).
-- The [Runic host protocol](host-protocol.md) (`runic-host/1`, experimental) is
+  conformance driver runs against runic-artifex-server (`bun run conformance rax-server`).
+- The [Runic host protocol](host-protocol.md) (`rax-host/1`, experimental) is
   how a host application shows a guest application's windows, with its own
   [conformance scenarios](host-conformance/README.md). It versions
   independently of this contract.

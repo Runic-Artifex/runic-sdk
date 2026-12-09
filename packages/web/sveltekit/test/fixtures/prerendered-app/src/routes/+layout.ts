@@ -1,3 +1,3 @@
-import { runicPrerenderedPageOptions } from "@runic-artifex/sveltekit/page-options";
+import { raxPrerenderedPageOptions } from "@runic-artifex/sveltekit/page-options";
 
-export const { prerender } = runicPrerenderedPageOptions;
+export const { prerender } = raxPrerenderedPageOptions;

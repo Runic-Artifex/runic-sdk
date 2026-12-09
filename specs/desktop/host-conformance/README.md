@@ -1,6 +1,6 @@
 # Runic host protocol conformance scenarios
 
-Portable scenarios for the [Runic host protocol](../host-protocol.md), `runic-host` version 1, and for the host side of a
+Portable scenarios for the [Runic host protocol](../host-protocol.md), `rax-host` version 1, and for the host side of a
 desktop application ([application scenarios](#application-scenarios)). They are normative test inputs. An
 implementation checks itself with a runner that plays the other side, and reports, for each scenario id, its own
 implementation identity and one outcome: pass, fail, unsupported (an optional feature it does not implement) or
@@ -20,8 +20,8 @@ The language-neutral [conformance driver](../../../eng/conformance/README.md) ru
 host for the `guest` role and the guest for the `host` role, and talks to the implementation through a small adapter
 ([`rax.conformance-adapter/1`](../../../eng/conformance/PROTOCOL.md#host-protocol-host1)). For the `host` role, the
 host starts a relay guest that relays its standard input and output to the driver, which listens on its own channel.
-`bun run conformance dotnet-desktop` runs Runic's .NET guest and host (`IRunicHostedApplications`) and its desktop host
-as an application of its own (`RunicDesktopHost`); [`cases.json`](cases.json)
+`bun run conformance dotnet-desktop` runs Runic's .NET guest and host (`IRaxHostedApplications`) and its desktop host
+as an application of its own (`RaxDesktopHost`); [`cases.json`](cases.json)
 is the case list and [`status/dotnet-desktop.json`](status/dotnet-desktop.json) the expected outcomes
 ([outcomes](#outcomes-and-statuses)).
 
@@ -40,21 +40,21 @@ A case is one scenario. Its outcome for an implementation is:
 - otherwise `pass` or `fail`.
 
 The status file records each case's expected outcome and the comparison follows the driver's rules
-([status files](../../../eng/conformance/README.md#status-files)). `runic-host/1` is experimental, so an implementation of
+([status files](../../../eng/conformance/README.md#status-files)). `rax-host/1` is experimental, so an implementation of
 it is at most `preview`.
 
 ### Page transport
 
 The [region scenarios](#region-scenarios) make requests of a frame surface or a component as a host page would. The
 driver checks them at the HTTP and WebSocket upgrade level only: statuses, the redirect and its fragment, the
-`Content-Security-Policy`, `Referrer-Policy`, CORS and cookie headers, and the subprotocol `runic-desktop.<token>`. What a
+`Content-Security-Policy`, `Referrer-Policy`, CORS and cookie headers, and the subprotocol `rax-desktop.<token>`. What a
 page sends after the upgrade so that the guest counts it, the bootstrap script's path and the page WebSocket's path belong
 to the surface's own page transport, which this corpus does not define. The adapter names its profile in `describe`
 (`pageTransport`). The driver knows one:
 
 | Profile | Bootstrap | Page WebSocket | After `101` |
 | --- | --- | --- | --- |
-| `webui-compat/52f9e75` ([wire profile](../wire-profile.md), private to `Runic.Desktop`) | `webui.js`; a bootstrap with `const SESSION_CREDENTIAL="` carries a credential | `_webui_ws_connect` | The token check: a binary message of 9 bytes, `0xDD`, the bootstrap's `const TOKEN=<n>;` as a little-endian 32-bit number (0 for a component), two zero bytes, `0xF5` and a zero byte |
+| `webui-compat/52f9e75` ([wire profile](../wire-profile.md), private to `RunicArtifex.Desktop`) | `webui.js`; a bootstrap with `const SESSION_CREDENTIAL="` carries a credential | `_webui_ws_connect` | The token check: a binary message of 9 bytes, `0xDD`, the bootstrap's `const TOKEN=<n>;` as a little-endian 32-bit number (0 for a component), two zero bytes, `0xF5` and a zero byte |
 
 A guest without a profile the driver knows reports the `frame` and `component` requests, and the `component-url` secret,
 `unsupported`. A Runic-owned page transport for regions would be a new profile with its own vectors
@@ -65,32 +65,32 @@ page does ([host bridge](../../application/README.md#host-bridge-page)). The dri
 
 | Profile | Bootstrap and credential | Page WebSocket | Requests, replies and pushes |
 | --- | --- | --- | --- |
-| `webui-compat/52f9e75` (Runic.Desktop) | `webui.js` in the page's folder or the nearest parent that serves it; its `TOKEN` and `SESSION_CREDENTIAL` | `_webui_ws_connect` beside the bootstrap, after the token check | A call of `__runicViews` with the request as its one argument, and its reply; a raw send to `__runicViewsPush` is a push |
-| `native-bridge/1` (the Rust and C++ hosts, [native hosts' bridge wire](../native-bridge-wire.md)) | The adapter's credential for a window; in serve-only the secret that `/_runic/bridge.js` lists for the page's path | `/_runic/bridge` with `rax-bridge.1` and `rax-secret.<secret>` (`/_rax/` after the 0.25 rename) | `<tag> <request>`, `r<tag> <reply>`, `p <push>` |
+| `webui-compat/52f9e75` (RunicArtifex.Desktop) | `webui.js` in the page's folder or the nearest parent that serves it; its `TOKEN` and `SESSION_CREDENTIAL` | `_webui_ws_connect` beside the bootstrap, after the token check | A call of `__raxViews` with the request as its one argument, and its reply; a raw send to `__raxViewsPush` is a push |
+| `native-bridge/1` (the Rust and C++ hosts, [native hosts' bridge wire](../native-bridge-wire.md)) | The adapter's credential for a window; in serve-only the secret that `/_rax/bridge.js` lists for the page's path | `/_rax/bridge` with `rax-bridge.1` and `rax-secret.<secret>` (`/_rax/` after the 0.25 rename) | `<tag> <request>`, `r<tag> <reply>`, `p <push>` |
 
 ### Runner seams
 
 A runner drives an implementation only through these seams. An adapter gives the driver each one that its
 implementation has (the ops of [`host/1`](../../../eng/conformance/PROTOCOL.md#host-protocol-host1)); in .NET they are
-`RunicGuestOptions` members and the test suite's fakes.
+`RaxGuestOptions` members and the test suite's fakes.
 
 | Seam | Role | What the runner needs | In .NET |
 | --- | --- | --- | --- |
-| Standard input and output | guest | Write the offer line to the guest's standard input, close it, and read its output line by line | `RunicGuestOptions.FromStreams`: the guest runs in the adapter's process on two pipes |
-| Process exit | guest | See that the guest ends its process, without ending the runner | `RunicGuestOptions.ExitProcess` records the code |
-| Limits | guest, host | Configure the `arrange.limits` of the scenario | `RunicGuestOptions` (`StartTimeout`, `UnauthenticatedTimeout`, `HelloTimeout`, `RequestTimeout`, `MaximumWaitingRequests`) and `RunicHostedApplicationOptions` with `RunicHostedLimits` |
+| Standard input and output | guest | Write the offer line to the guest's standard input, close it, and read its output line by line | `RaxGuestOptions.FromStreams`: the guest runs in the adapter's process on two pipes |
+| Process exit | guest | See that the guest ends its process, without ending the runner | `RaxGuestOptions.ExitProcess` records the code |
+| Limits | guest, host | Configure the `arrange.limits` of the scenario | `RaxGuestOptions` (`StartTimeout`, `UnauthenticatedTimeout`, `HelloTimeout`, `RequestTimeout`, `MaximumWaitingRequests`) and `RaxHostedApplicationOptions` with `RaxHostedLimits` |
 | Privileges | guest | Play a standard user, or an elevated guest without running elevated | `ReadPrivileges`, `RunsElevated` |
 | Test application | guest | The Windows, actions and results of the [test application](#test-application), without loading pages | `HostConformanceAdapter` and `ConformanceMenus`, `ConformanceGuardedWindow`, `ConformanceDropWindow` |
-| Guest process | host | A guest the host starts that relays its standard input and output to the runner, which listens on its own channel | The driver's relay guest ([PROTOCOL](../../../eng/conformance/PROTOCOL.md#host-protocol-host1)): `--puppet-guest`, with the driver's relay port in `RUNIC_TEST_PUPPET_PORT` |
+| Guest process | host | A guest the host starts that relays its standard input and output to the runner, which listens on its own channel | The driver's relay guest ([PROTOCOL](../../../eng/conformance/PROTOCOL.md#host-protocol-host1)): `--puppet-guest`, with the driver's relay port in `RAX_TEST_PUPPET_PORT` |
 | Headless windows and the user | host | Windows without a screen, their native menu bars, and the user's clicks, shortcuts, dialogs and context menus ([the host's user](#the-hosts-user)) | `ConformanceHost` with `HostFixture`, `HostedWindowHost`, `FakeHostDialogs`, `HostUser`, `ScenarioPolicy`, `HostedRegionTestPage` |
-| Clipboard, monitors and launches | host | Fakes whose content a step sets and an `expect` reads | `RunicTestPlatform` |
+| Clipboard, monitors and launches | host | Fakes whose content a step sets and an `expect` reads | `RaxTestPlatform` |
 | Application process | application | The [application's test application](#the-applications-test-application) as a process of its own, started with the scenario's environment, its standard input and output relayed, its log reported, the address of a window it shows without a screen, and the desktop appearance it reads | `ApplicationConformanceProgram` (the test executable with `--conformance-application`), started by `ConformanceApplication` with a control channel; `HostAppearanceSettings`; a headless `IDesktopWindowHostFactory` |
-| Time | guest, host, application | Real time: `advance` waits the named limit; the host role waits at least `guestActivation` | The driver waits the limit and 500 ms, for `guestActivation` at least the adapter's `guestActivationMs`, `RunicHostedWindow.GuestActivationWindow` (2,000 ms) for .NET |
+| Time | guest, host, application | Real time: `advance` waits the named limit; the host role waits at least `guestActivation` | The driver waits the limit and 500 ms, for `guestActivation` at least the adapter's `guestActivationMs`, `RaxHostedWindow.GuestActivationWindow` (2,000 ms) for .NET |
 | Timeouts | guest, host | The runner's own wait for a message, a line or a result | The driver: twice its receive timeout (2 × 5 s, scaled by `RAX_TEST_TIMEOUT_SCALE`) |
 
 ## Scenarios
 
-A scenario file follows [`scenario.schema.json`](scenario.schema.json) (format `runic.host.scenario/1`). Its `id` is
+A scenario file follows [`scenario.schema.json`](scenario.schema.json) (format `rax.host.scenario/1`). Its `id` is
 `{set}.{file}.v{n}` for the file `scenarios/{set}/{file}.json`. `roles` names the role it checks, `requires` the
 features it needs, `arrange` the limits and application of the implementation under test, `ids` every identifier it
 uses, and `steps` what happens, in order.
@@ -120,7 +120,7 @@ uses, and `steps` what happens, in order.
   `maximize` and clamps the size of a `set-placement` to at most 1,200 by 900. With `windowPlacement: true`, the host's
   windows maximize, restore and take a placement, and report their placement, at 100, 100 with 800 by 600 when they
   open: the host lists `maximize` and `placement` for them. With `userStarted: true`, the host starts the guest
-  as one the user started directly (in .NET, `RunicGuestStartInfo.UserStarted`).
+  as one the user started directly (in .NET, `RaxGuestStartInfo.UserStarted`).
 
 ### Steps
 
@@ -184,7 +184,7 @@ Messages are compared by JSON value, never by bytes or member order.
 | `launch-url` | Matches a launch address of the [`window-open`](../host-protocol.md#window-open) form |
 | `frame-url` | Matches a new frame launch address of the [`region-attach`](../host-protocol.md#region-attach) form, on the loopback family that the embedder of the latest `region-attach` the runner sent does not use, and binds it for `frame` steps |
 | `frame-token` | The frame token of the latest `frame` `launch` (only written, as a `frame` step's `token`) |
-| `component-module` | Matches the module address of a component attach ([`region-component/1`](../host-protocol.md#component-mode-region-component1)): `http://`, a loopback literal and a port, ending in `/_runic_component/component.js`, on `127.0.0.1`, or on `[::1]` when the latest `region-attach` the runner sent named a `127.0.0.1` embedder without `allowSameSite`, or with `browser: true` named an embedder other than `[::1]`; it binds it for `component` steps |
+| `component-module` | Matches the module address of a component attach ([`region-component/1`](../host-protocol.md#component-mode-region-component1)): `http://`, a loopback literal and a port, ending in `/_rax_component/component.js`, on `127.0.0.1`, or on `[::1]` when the latest `region-attach` the runner sent named a `127.0.0.1` embedder without `allowSameSite`, or with `browser: true` named an embedder other than `[::1]`; it binds it for `component` steps |
 | `component-url` | Matches the component's WebSocket address, `ws://` on the module's authority ending in the page WebSocket's path of the [page transport](#page-transport) (`/_webui_ws_connect`), and binds it |
 | `component-token` | Matches a new component token, 43 characters of base64url, and binds it; written as a `component` step's `token` |
 
@@ -195,17 +195,17 @@ runner checks the protocol, not the page. A guest application under test opens n
 
 For [`region-component/1`](../host-protocol.md#component-mode-region-component1), `arrange.application` has two optional
 members: `allowComponentEmbedding: true` makes the application allow component embedding for every host, and
-`componentBuild: true` gives its content a component build, `_runic_component/runic-component.json`
+`componentBuild: true` gives its content a component build, `_rax_component/rax-component.json`
 (`{"version":1,"name":"conformance-guest","module":"component.js","tag":"conformance-guest-00000000"}`) and the module
-`_runic_component/component.js`.
+`_rax_component/component.js`.
 
 | Window type | Guards its close |
 | --- | --- |
 | `Main` | no |
 | `Guarded` | yes: its guard answers what the last `answerGuard` action said, `true` before any; after `holdGuard` it waits for the next `answerGuard` |
-| `Drop` | no; its root ViewModel takes dropped files (`IRunicFileDropTarget`) and records their file names |
+| `Drop` | no; its root ViewModel takes dropped files (`IRaxFileDropTarget`) and records their file names |
 
-The test application has an application locale (`IRunicApplicationLocale`), which follows the host's
+The test application has an application locale (`IRaxApplicationLocale`), which follows the host's
 ([appearance and locale](../host-protocol.md#appearance-and-locale)); it sets none of its own until a `setLocale`
 action.
 
@@ -220,7 +220,7 @@ action.
 | `setColorScheme` | `window`, `value` | A platform outcome |
 | `answerGuard` | `allow` | — |
 | `holdGuard` | — | — |
-| `activity` | `window` | The Window's `IRunicWindowPresentation.Activity`, `{active, minimized, visible}` |
+| `activity` | `window` | The Window's `IRaxWindowPresentation.Activity`, `{active, minimized, visible}` |
 | `setMenuBar` | `menu`: `"test"`, `"german"` or `"none"` | — (the application declares that [menu bar](#menus-and-dialogs), or none) |
 | `setCommandEnabled` | `command`, one of the bar's command ids; `value`: boolean | — (the application's command can run, or no longer) |
 | `holdCommand` | `command`, one of the bar's command ids; `value`: `"blocking"` or `"running"` | — (the command's next run holds until `releaseCommand`: `"blocking"` waits in its `Execute`, as a long synchronous command, and is recorded when it returns; `"running"` is recorded and returns at once, and the command cannot run until released, as an asynchronous command that allows one run at a time) |
@@ -239,9 +239,9 @@ action.
 | `launch` | `window`, `value`: an absolute URI, or a `$file` path | A platform outcome: `IDesktopFileLauncher.LaunchUriAsync` for a URI, `LaunchAsync` with `reveal` for a path |
 | `drops` | `window` | `dropped`: the file names of the files dropped onto the application's `Drop` Windows, in order; the runner waits until they are the expected ones |
 | `setTitle` | `window`, `value`: the title | — (the title of the Window's page changes, as its page reports it in a [region](../host-protocol.md#set-title)) |
-| `maximize`, `restore` | `window` | A platform outcome (`IRunicWindowPresentation.MaximizeAsync`, `RestoreAsync`) |
-| `setPlacement` | `window`, `value`: a placement, `{x, y, width, height, maximized, fullScreen}` with `x` and `y` optional | A platform outcome (`IRunicWindowPresentation.SetPlacementAsync`) |
-| `placement` | `window` | `placement`: the Window's `IRunicWindowPresentation.Placement` as `{x, y, width, height, maximized, fullScreen}`, or `null`; the runner waits until it is the expected one |
+| `maximize`, `restore` | `window` | A platform outcome (`IRaxWindowPresentation.MaximizeAsync`, `RestoreAsync`) |
+| `setPlacement` | `window`, `value`: a placement, `{x, y, width, height, maximized, fullScreen}` with `x` and `y` optional | A platform outcome (`IRaxWindowPresentation.SetPlacementAsync`) |
+| `placement` | `window` | `placement`: the Window's `IRaxWindowPresentation.Placement` as `{x, y, width, height, maximized, fullScreen}`, or `null`; the runner waits until it is the expected one |
 
 `expect` names the action by the step's `as`, or checks `startFailure` (the guest's hosted start, or the host's start
 of the guest, failed with a code), `exited` (the guest process exited; a code when given), `running` (the guest still
@@ -255,7 +255,7 @@ does not use the feature `unavailable` with `owner-unavailable`.
 ### Menus and dialogs
 
 The test application's menu bar is declared for the application (`DesktopHost.SetMenuBar`) when it starts, before any
-Window opens, and runs the application's commands (`RunicDesktopHost.UseApplicationMenu`): `file.open`, `file.save`,
+Window opens, and runs the application's commands (`RaxDesktopHost.UseApplicationMenu`): `file.open`, `file.save`,
 `file.recent` and `view.grid`, each recorded for `invoked` when it runs and able to run until `setCommandEnabled` says
 otherwise. Its Windows' root ViewModels take no part in the bar. `"test"` is the bar in English, `"german"` the same
 bar in German (the titles in brackets); the shortcuts use the [shortcut text](../fixtures/shortcuts.json):
@@ -293,7 +293,7 @@ for a `user` step that answers it, or until the host closes it.
 | `copyText` | `text`, optional `repeat` | Copies the text, repeated that many times, in another application: the host's clipboard has it |
 | `changeMonitors` | — | Changes the host's monitors, such as a monitor unplugged |
 | `dropFiles` | `window`, `paths` (`$file` or `$directory` values) | Drops the files onto the window |
-| `setLocale` | `locale`: a tag or `null` | Changes the host application's locale (`IRunicApplicationLocale`) |
+| `setLocale` | `locale`: a tag or `null` | Changes the host application's locale (`IRaxApplicationLocale`) |
 | `setAppearance` | `appearance`: `{colorScheme, contrast}`, `colorScheme` `light` or `dark`, `contrast` `no-preference`, `more` or `forced-colors` | Changes the host's desktop appearance, with no reduced motion, a text scale of 1 and no accent colour |
 
 The host starts with no application locale and the appearance `{"colorScheme":"light","contrast":"no-preference",
@@ -368,9 +368,9 @@ New steps and actions the runners need:
 
   | `request` | The request |
   | --- | --- |
-  | `launch` | `GET` of the frame launch address, without following the redirect or sending a cookie. A `303` must redirect to the frame surface with `#runic-frame=<token>`, which binds `frame-token`, and carry `Content-Security-Policy: frame-ancestors <embedder>`, `Referrer-Policy: no-referrer` and no `X-Frame-Options` or `Set-Cookie` |
+  | `launch` | `GET` of the frame launch address, without following the redirect or sending a cookie. A `303` must redirect to the frame surface with `#rax-frame=<token>`, which binds `frame-token`, and carry `Content-Security-Policy: frame-ancestors <embedder>`, `Referrer-Policy: no-referrer` and no `X-Frame-Options` or `Set-Cookie` |
   | `bootstrap` | `GET` of the frame surface's bootstrap script ([page transport](#page-transport)), which must carry no session credential |
-  | `upgrade` | The page WebSocket upgrade from the frame surface's origin, with `runic-desktop.<token>` as its subprotocol when the step names a `token` (a string, or `{"$secret": "frame-token"}`). After `101` the runner admits the page as its [page transport](#page-transport) says, so the guest counts the page, and keeps the connection until the scenario ends |
+  | `upgrade` | The page WebSocket upgrade from the frame surface's origin, with `rax-desktop.<token>` as its subprotocol when the step names a `token` (a string, or `{"$secret": "frame-token"}`). After `101` the runner admits the page as its [page transport](#page-transport) says, so the guest counts the page, and keeps the connection until the scenario ends |
   | `closed` | No request: waits until the guest closes the page connection that the latest `101` kept, as a `region-detach` does, and fails after the runner's timeout. It takes no `status` or `refused` |
 
   For [`region-component/1`](../host-protocol.md#component-mode-region-component1), the step `component` makes one
@@ -380,7 +380,7 @@ New steps and actions the runners need:
   | `request` | The request |
   | --- | --- |
   | `module` | `GET` of the bound `component-module`, without a cookie. A `200` must carry `Access-Control-Allow-Origin` with exactly the request's `Origin` and no `Set-Cookie` |
-  | `upgrade` | The WebSocket upgrade of the bound `component-url`, with `runic-desktop.<token>` as its subprotocol when the step names a `token` (a string, or `{"$secret": "component-token"}`). After `101` the runner admits the page as its [page transport](#page-transport) says for a component, so the guest counts the page, and keeps the connection until the scenario ends |
+  | `upgrade` | The WebSocket upgrade of the bound `component-url`, with `rax-desktop.<token>` as its subprotocol when the step names a `token` (a string, or `{"$secret": "component-token"}`). After `101` the runner admits the page as its [page transport](#page-transport) says for a component, so the guest counts the page, and keeps the connection until the scenario ends |
   | `closed` | As for `frame`: waits until the guest closes the page that the latest `101` kept |
 
   `region-detach` is a push without a reply, which the guest applies in its own time. A scenario checks a frame or
@@ -429,9 +429,9 @@ What the runners do for them:
   needs no other step. A detached window has no page, so RA3 checks the first push of the page that the next attach
   admits.
 - **Host runner.** `arrange.host.embedOptions.appearance`, the override of the regions the host's policy embeds (in
-  .NET, `RunicHostedRegionOptions.Appearance`); the host application's action `setRegionAppearance` (`window`, the
+  .NET, `RaxHostedRegionOptions.Appearance`); the host application's action `setRegionAppearance` (`window`, the
   guest's window, and `appearance`, an override or `null`), whose result, the `bool` of
-  `RunicHostedRegion.SetAppearanceAsync`, an `expect` with `applied` checks, one per action in their order; and `expect`
+  `RaxHostedRegion.SetAppearanceAsync`, an `expect` with `applied` checks, one per action in their order; and `expect`
   with `window` (a host window) and `page` also checks the region's `colorScheme`.
 
 ## Application scenarios

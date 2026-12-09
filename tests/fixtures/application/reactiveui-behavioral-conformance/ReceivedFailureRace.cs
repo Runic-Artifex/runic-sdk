@@ -5,20 +5,20 @@
 // any more and it was logged as event 1042, although the caller had received it.
 // These cases force that order: the gate lets the execution notify its observer only after the delivery reached Runic
 // (BridgeCommandFailures.UnreceivedDelivery), and that seam lets Runic decide only after the receiving call ended.
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 using TUnit.Core;
 
 #if SYSTEM_REACTIVE
 using ReactiveUI.Reactive;
 using System.Reactive.Threading.Tasks;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive.Generated;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
 using FlavorScheduler = System.Reactive.Concurrency.IScheduler;
 #else
 using ReactiveUI;
 using ReactiveUI.Primitives.Signals;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Application.Views.ReactiveUI.Generated;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views.ReactiveUI.Generated;
 using FlavorScheduler = ReactiveUI.Primitives.Concurrency.ISequencer;
 #endif
 
@@ -29,7 +29,7 @@ internal sealed class ReceivedFailureRaceTests
     [Test, NotInParallel(Order = 28)]
     public async Task FailureReceivedWhileItsDeliveryIsDecidedIsNotLoggedAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var failures = new List<string>();
         foreach (var caller in new[] { "run-async-in-turn", "run-async-outside-turn", "plain-execute-in-bridge-call" })
         {
@@ -40,7 +40,7 @@ internal sealed class ReceivedFailureRaceTests
     }
 
     // Returns the event 1042 entries logged for the native command.
-    private static async Task<List<string>> RaceAsync(RunicModelContext context, string caller)
+    private static async Task<List<string>> RaceAsync(RaxModelContext context, string caller)
     {
         var failure = new InvalidOperationException("disk full");
         var go = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
@@ -127,7 +127,7 @@ internal sealed class ReceivedFailureRaceTests
 
         public IDisposable Schedule<TState>(TState state, Func<FlavorScheduler, TState, IDisposable> action)
         {
-            if (!_armed || RunicModelContext.Current is not null) return inner.Schedule(state, action);
+            if (!_armed || RaxModelContext.Current is not null) return inner.Schedule(state, action);
             var ran = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var scheduled = inner.Schedule(state, (scheduler, value) =>
             {
@@ -157,7 +157,7 @@ internal sealed class ReceivedFailureRaceTests
 
         public void Schedule(ReactiveUI.Primitives.Concurrency.IWorkItem item)
         {
-            if (!_armed || RunicModelContext.Current is not null)
+            if (!_armed || RaxModelContext.Current is not null)
             {
                 inner.Schedule(item);
                 return;

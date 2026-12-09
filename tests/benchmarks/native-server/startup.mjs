@@ -1,5 +1,5 @@
 // Startup and memory of a published Runic Desktop application in serve-only mode (X1; Linux, macOS and Windows since
-// X2): the time from process start until the surface printed RUNIC_APPLICATION_URL, until its page, bootstrap script
+// X2): the time from process start until the surface printed RAX_APPLICATION_URL, until its page, bootstrap script
 // and Views client were served, and the resident memory then and at its peak (Linux: VmRSS and VmHWM; macOS: ps's
 // RSS, no peak; Windows: the working set and its peak). On Linux it also reports whether the process had loaded ICU and
 // OpenSSL by then (S1: neither is on the startup path).
@@ -48,7 +48,7 @@ async function once() {
   const started = process.hrtime.bigint();
   const child = spawn(executable, [], {
     stdio: ["pipe", "pipe", "pipe"],
-    env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" },
+    env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" },
   });
   let output = "";
   let errors = "";
@@ -58,7 +58,7 @@ async function once() {
     child.on("exit", code => reject(new Error(`exited with ${code}: ${errors}`)));
     child.stdout.on("data", chunk => {
       output += chunk;
-      const match = output.match(/RUNIC_APPLICATION_URL=(\S+)/);
+      const match = output.match(/RAX_APPLICATION_URL=(\S+)/);
       if (match) { clearTimeout(timer); resolve(match[1]); }
     });
   });
@@ -68,7 +68,7 @@ async function once() {
   const page = await fetch(url, { redirect: "follow" });
   if (!page.ok) throw new Error(`the page answered ${page.status}`);
   await page.text();
-  for (const script of ["webui.js", "runic-views.js"]) {
+  for (const script of ["webui.js", "rax-views.js"]) {
     const response = await fetch(new URL(script, page.url));
     if (!response.ok) throw new Error(`${script} answered ${response.status}`);
     await response.arrayBuffer();

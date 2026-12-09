@@ -1,9 +1,9 @@
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI.Builder;
-using Runic.Navigation.Wpf;
+using RunicArtifex.Navigation.Wpf;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 public partial class App : Application
 {
@@ -14,7 +14,7 @@ public partial class App : Application
 
     // The tests build the same container.
     public static IServiceCollection AddNotes(IServiceCollection services) => services
-        .AddRunicWpfNavigation(options => options.UseViewNamingConvention()) // NotesListViewModel -> NotesListView
+        .AddRaxWpfNavigation(options => options.UseViewNamingConvention()) // NotesListViewModel -> NotesListView
         .AddSingleton<NoteStore>()
         .AddSingleton<AppRegions>();
 

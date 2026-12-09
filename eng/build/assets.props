@@ -1,13 +1,13 @@
 <Project>
   <PropertyGroup>
-    <RunicBuildModeProperty>RunicAssetsBuildMode</RunicBuildModeProperty>
-    <RunicBuildMode>$(RunicAssetsBuildMode)</RunicBuildMode>
-    <RunicPolicyIcon>$(MSBuildThisFileDirectory)../branding/assets/icon.png</RunicPolicyIcon>
+    <RaxBuildModeProperty>RaxAssetsBuildMode</RaxBuildModeProperty>
+    <RaxBuildMode>$(RaxAssetsBuildMode)</RaxBuildMode>
+    <RaxPolicyIcon>$(MSBuildThisFileDirectory)../branding/assets/icon.png</RaxPolicyIcon>
     <PackageTags Condition="'$(PackageTags)' == ''">runic-artifex;assets;dotnet;nativeaot</PackageTags>
   </PropertyGroup>
   <Import Project="common.props" />
   <PropertyGroup>
-    <RunicAssetsBuildMode>$(RunicBuildMode)</RunicAssetsBuildMode>
-    <RunicAssetsDefaultTargetFramework>$(RunicTargetFramework)</RunicAssetsDefaultTargetFramework>
+    <RaxAssetsBuildMode>$(RaxBuildMode)</RaxAssetsBuildMode>
+    <RaxAssetsDefaultTargetFramework>$(RaxTargetFramework)</RaxAssetsDefaultTargetFramework>
   </PropertyGroup>
 </Project>

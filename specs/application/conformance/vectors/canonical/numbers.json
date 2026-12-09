@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "canonical.numbers",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "canonical",
   "description": "Numbers are IEEE 754 doubles written with ECMAScript Number::toString (RFC 8785 section 3.2.2.3).",
   "roles": ["producer"],

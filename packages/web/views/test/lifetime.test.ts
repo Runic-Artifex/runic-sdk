@@ -15,7 +15,7 @@ import {
   onBridgeDiagnostic,
   waitForBridge,
   type BridgeDiagnostic,
-  type RunicBridgeClient,
+  type RaxBridgeClient,
   type ViewClient,
 } from "../dist/index.js";
 import { bridgeOperations, connectView, disposable } from "../dist/generated.js";
@@ -23,7 +23,7 @@ import { bridgeOperations, connectView, disposable } from "../dist/generated.js"
 // AbortSignal on connect, waitForBridge and operation waits, and Symbol.dispose on
 // clients and controllers (I-038).
 
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const contract = "Tests.CounterViewModel:fingerprint";
 const members = { count: (value: unknown) => value as number };
@@ -35,7 +35,7 @@ interface Held { readonly kind: string; readonly message: Record<string, unknown
 function heldBridge(connected = true) {
   const requests: Held[] = [];
   const messageListeners = new Set<(message: string) => void>();
-  const bridge: RunicBridgeClient & { connected: boolean } = {
+  const bridge: RaxBridgeClient & { connected: boolean } = {
     connected,
     isConnected() { return this.connected; },
     request(text) {
@@ -63,7 +63,7 @@ function heldBridge(connected = true) {
   const push = (message: object) => { for (const listener of [...messageListeners]) listener(JSON.stringify(message)); };
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   return { bridge, requests, kinds, all, reply, push };
 }
 
@@ -265,7 +265,7 @@ test("the runtime loads and disposes where Symbol.dispose is undefined", async (
 });
 
 test("a consumer on the ES2022 library without skipLibCheck type-checks `using` with the package types", async () => {
-  const directory = await mkdtemp(join(tmpdir(), "runic-views-using-"));
+  const directory = await mkdtemp(join(tmpdir(), "rax-views-using-"));
   const dist = join(root, "dist");
   try {
     await writeFile(join(directory, "consumer.ts"), [

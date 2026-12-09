@@ -2,11 +2,11 @@
 
 > Protocol 3. [State changes](state-changes.md) replaces this document for protocol 4. It is kept, with
 > [its fixtures](fixtures/collection-deltas), only because `TrackerConformanceTests` in
-> `tests/dotnet/Runic.Application.Testing.Tests` still translates those fixtures to protocol-4 pushes.
+> `tests/dotnet/RunicArtifex.Application.Testing.Tests` still translates those fixtures to protocol-4 pushes.
 
 This is the contract for incremental collection updates in the
 [Runic Application Views wire protocol](https://github.com/Runic-Artifex/runic-sdk/blob/v0.12.1/specs/application/README.md), version 1. The producer is
-the generated `ViewModelBridge` in `Runic.Application.Views`. The consumer is the
+the generated `ViewModelBridge` in `RunicArtifex.Application.Views`. The consumer is the
 shared browser runtime in `@runic-artifex/views`, used by generated clients.
 Both are tested against the [conformance fixtures](fixtures/collection-deltas).
 
@@ -16,9 +16,9 @@ same change.
 
 ## Opting in
 
-A read-only ViewModel property of DTO rows marked `[RunicCollection(keyProperty)]`
+A read-only ViewModel property of DTO rows marked `[RaxCollection(keyProperty)]`
 publishes deltas, for example
-`[RunicCollection(nameof(Row.Id))] ReadOnlyObservableCollection<Row> Rows`. The
+`[RaxCollection(nameof(Row.Id))] ReadOnlyObservableCollection<Row> Rows`. The
 generated client registers a codec and key function for the field with
 `defineCollection` and `defineCollections` from `@runic-artifex/views/generated` (see the [views package guide](../../packages/web/views/README.md#incremental-collections)).
 The key property is a nonnullable `string`, `Guid`, `Int32` or `Int64` (`long`,
@@ -61,11 +61,11 @@ would be skipped ([fixture](fixtures/collection-deltas/keys.json)).
   `The field write was processed, but the updated state and receipt could not be sent: `.
   Clients must not retry such a call as if it had not run.
 
-The failure notice is `{ "__runicFailure": 1, "revision", "error": { "kind",
+The failure notice is `{ "__raxFailure": 1, "revision", "error": { "kind",
 "message", "detail"? } }`. `revision` is the producer's current revision and
 does not change the client's. The message names the model, field and rows but
 no key value, for example
-`CollectionDeltaViewModel.rows: rows 0 and 1 have the same key. [RunicCollection] keys must be nonempty and unique within the collection.`
+`CollectionDeltaViewModel.rows: rows 0 and 1 have the same key. [RaxCollection] keys must be nonempty and unique within the collection.`
 In development (see `IncludeFailureDetail`), `detail` carries the exception, whose
 message names the key (`rows 0 and 1 have the duplicate key '1'`), as do the
 log entries. The client reports the notice as a `failed` `BridgeError` for
@@ -98,14 +98,14 @@ A collection-only change publishes a frame on the route's state channel
 (`__{route}Changed`) in place of a full state:
 
 ```json
-{ "__runicDelta": 1, "baseRevision": 12, "revision": 16,
+{ "__raxDelta": 1, "baseRevision": 12, "revision": 16,
   "changes": [{ "field": "rows", "kind": "replace", "index": 2,
     "oldIndex": 2, "keys": ["42"], "items": [{ "id": 42, "label": "updated" }] }] }
 ```
 
 | Member | Contract |
 | --- | --- |
-| `__runicDelta` | Frame format version. Always `1`. A full state never has this member. |
+| `__raxDelta` | Frame format version. Always `1`. A full state never has this member. |
 | `baseRevision` | The revision of the last state or frame the producer published on this route. |
 | `revision` | The revision after the frame. Greater than `baseRevision`; not necessarily `baseRevision + 1`. |
 | `changes` | 1 to 4,096 changes, applied in order. |
@@ -119,7 +119,7 @@ Every change has all six members, written in this order:
 
 | Member | Contract |
 | --- | --- |
-| `field` | The generated wire name of a `[RunicCollection]` field. |
+| `field` | The generated wire name of a `[RaxCollection]` field. |
 | `kind` | `add`, `remove`, `replace` or `move`. |
 | `index` | See the table below. |
 | `oldIndex` | See the table below. |
@@ -154,13 +154,13 @@ a row publishes a full state.
 
 ### Text changes
 
-A read-only `string` property marked `[RunicAppendOnlyText]`, such as a live
+A read-only `string` property marked `[RaxAppendOnlyText]`, such as a live
 log, publishes text changes in the same frames. The generated client registers
 the field with `defineText()` (`defineText(true)` for a `string?`) among its
 collections.
 
 ```json
-{ "__runicDelta": 1, "baseRevision": 7, "revision": 8,
+{ "__raxDelta": 1, "baseRevision": 7, "revision": 8,
   "changes": [{ "field": "log", "kind": "text", "length": 128000, "trim": 37, "text": "building /nix/store/...\n" }] }
 ```
 
@@ -252,10 +252,10 @@ fixture's "1 MiB of pending frames" case shows this.
 ## Applying frames
 
 The client holds the current state and its revision for each route. A message
-with `__runicFailure` is a failure notice ([Invalid keys](#invalid-keys)): the
+with `__raxFailure` is a failure notice ([Invalid keys](#invalid-keys)): the
 client reports it and changes nothing. For an incoming frame it:
 
-1. Recovers (below) if `__runicDelta` is not `1` or `revision` is not a safe
+1. Recovers (below) if `__raxDelta` is not `1` or `revision` is not a safe
    integer.
 2. Ignores the frame if `revision` is not greater than the current revision.
    Repeated and stale frames have no effect.
@@ -344,7 +344,7 @@ generator:
   at `index` equal to its id.
 
 The .NET test (`CollectionDeltaConformanceTests` in
-`tests/dotnet/Runic.Application.Testing.Tests`) drives the producer through the
+`tests/dotnet/RunicArtifex.Application.Testing.Tests`) drives the producer through the
 steps and requires byte-identical frames and snapshot states after expanding the
 generators and encoding them compactly, or the exact `error`. The views test
 (`packages/web/views/test/collection-fixtures.test.ts`) serves `initial`, pushes

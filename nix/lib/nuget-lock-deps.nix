@@ -42,7 +42,7 @@ let
       hashes = lib.unique (map (entry: entry.contentHash) group);
     in
     assert lib.assertMsg (lib.length hashes == 1)
-      "buildRunicApplication: the lock files record different contentHash values for NuGet package ${name}: ${lib.concatStringsSep ", " hashes}. Restore them again from the same source.";
+      "buildRunicArtifexApplication: the lock files record different contentHash values for NuGet package ${name}: ${lib.concatStringsSep ", " hashes}. Restore them again from the same source.";
     lib.head group
   ) grouped;
   byKey = removeAttrs locked (lib.attrNames provided);
@@ -73,7 +73,7 @@ in
   # For nugetDeps.
   packages = map fetch (lib.attrValues byKey);
   # "<id> <version> <contentHash>" per locked package, lowercased as in the packages folder, for restoring in
-  # locked mode (see build-runic-application.nix).
+  # locked mode (see build-rax-application.nix).
   lockedPackages = lib.mapAttrsToList (
     name: entry: "${lib.replaceStrings [ "/" ] [ " " ] name} ${entry.contentHash}"
   ) locked;

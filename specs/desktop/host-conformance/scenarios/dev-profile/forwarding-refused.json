@@ -1,5 +1,5 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "dev-profile.forwarding-refused.v1",
   "contract": {"id":"desktop-application","version":1},
   "set": "dev-profile",
@@ -11,7 +11,7 @@
     "p1": {"kind":"page"}
   },
   "arrange": {"process":{"presentation":"headless","environment":{"RAX_ENVIRONMENT":"Development","RAX_APPLICATION_SERVE_ONLY":"1","RAX_APPLICATION_VITE_DEV_SERVER":{"$devServer":"/"}},
-    "devServer":{"/missing.js":{"status":200,"type":"text/javascript","body":"export {};\n"},"/__runic/state":{"status":200,"type":"application/json","body":"{}"},"/@vite/client":{"status":200,"type":"text/javascript","body":"export {};\n"}}}},
+    "devServer":{"/missing.js":{"status":200,"type":"text/javascript","body":"export {};\n"},"/__rax/state":{"status":200,"type":"application/json","body":"{}"},"/@vite/client":{"status":200,"type":"text/javascript","body":"export {};\n"}}}},
   "steps": [
     {"start":{"application":true}},
     {"line":{"application":"URL"}},
@@ -20,7 +20,7 @@
     {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"headers":{"Sec-Fetch-Site":"cross-site"}}},
     {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"headers":{"Sec-Fetch-Site":"same-site"}}},
     {"request":{"page":"p1","method":"GET","target":{"page":"missing.js"},"host":"conformance.example:{port}","headers":{"Sec-Fetch-Site":"same-origin"}}},
-    {"request":{"page":"p1","method":"GET","target":{"page":"__runic/state"},"headers":{"Sec-Fetch-Site":"same-origin"}}},
+    {"request":{"page":"p1","method":"GET","target":{"page":"__rax/state"},"headers":{"Sec-Fetch-Site":"same-origin"}}},
     {"request":{"page":"p1","method":"GET","target":{"page":"@vite/client"},"headers":{"Sec-Fetch-Site":"same-origin"}}},
     {"expect":{"devServer":[]}}
   ]

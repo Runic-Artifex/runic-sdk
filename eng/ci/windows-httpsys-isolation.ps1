@@ -8,11 +8,11 @@ param([Parameter(Mandatory)][string]$TestAssembly)
 $ErrorActionPreference = 'Stop'
 if ($env:RUNNER_ENVIRONMENT -ne 'github-hosted') { throw 'These checks create local accounts and need an ephemeral GitHub-hosted runner.' }
 
-$users = 'runic-httpsys-a', 'runic-httpsys-b'
+$users = 'rax-httpsys-a', 'rax-httpsys-b'
 $assembly = (Resolve-Path $TestAssembly).Path
 $bin = Split-Path $assembly
-$temp = 'C:\runic-httpsys-temp'
-$agents = 'C:\runic-httpsys-agents'
+$temp = 'C:\rax-httpsys-temp'
+$agents = 'C:\rax-httpsys-agents'
 $reservations = @()
 
 function Free-Port {
@@ -77,7 +77,7 @@ try {
     # A reservation of a whole port and one of a path under a port, for every user.
     $whole = Free-Port
     $under = Free-Port
-    foreach ($url in "http://localhost:$whole/", "http://localhost:$under/_runic/") {
+    foreach ($url in "http://localhost:$whole/", "http://localhost:$under/_rax/") {
         netsh http add urlacl url=$url user=BUILTIN\Users listen=yes | Out-Null
         if ($LASTEXITCODE -ne 0) { throw "netsh could not reserve $url." }
         $script:reservations += $url
@@ -98,9 +98,9 @@ try {
     foreach ($name in 'TEMP', 'TMP') { $start.Environment[$name] = $temp }
     $start.Environment['DOTNET_CLI_HOME'] = $temp
     foreach ($name in 'GITHUB_STEP_SUMMARY', 'GITHUB_OUTPUT', 'GITHUB_ENV', 'GITHUB_PATH', 'GITHUB_STATE') { $start.Environment.Remove($name) | Out-Null }
-    $start.Environment['RUNIC_TEST_HTTPSYS'] = '1'
-    $start.Environment['RUNIC_TEST_HTTPSYS_AGENTS'] = $agents
-    $start.Environment['RUNIC_TEST_HTTPSYS_RESERVED_PORTS'] = "$whole,$under"
+    $start.Environment['RAX_TEST_HTTPSYS'] = '1'
+    $start.Environment['RAX_TEST_HTTPSYS_AGENTS'] = $agents
+    $start.Environment['RAX_TEST_HTTPSYS_RESERVED_PORTS'] = "$whole,$under"
     Write-Output "Running the http.sys checks as $($users[0]) (reserved: $($script:reservations -join ', '))"
     $process = [Diagnostics.Process]::Start($start)
     $output = $process.StandardOutput.ReadToEndAsync()

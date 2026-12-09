@@ -48,7 +48,7 @@ only when explicitly exported; the launcher does not retrieve credentials from
 `gh` or load local `.secrets`/`.env` files. The workflow never publishes packages.
 
 `DOCKER_HOST` selects an explicit daemon; otherwise the launcher detects the
-current user's Podman socket, falling back to Docker. `RUNIC_CONTAINER_ENGINE`
+current user's Podman socket, falling back to Docker. `RAX_CONTAINER_ENGINE`
 can override the image-build CLI. These are local trusted development runs:
 containers use host networking for the loopback artifact/cache servers. They do
 not receive a mounted container-daemon socket or a writable checkout bind mount.
@@ -64,7 +64,7 @@ is not evidence that the other operating systems passed. Intel macOS is not supp
 ## Test timeouts
 
 Hosted runners are slower and less even than a developer machine: a cold Chromium or WebView2 start, a GC pause or
-a busy neighbour can stall one wait for seconds. `RUNIC_TEST_TIMEOUT_SCALE`, a positive number that defaults to 1,
+a busy neighbour can stall one wait for seconds. `RAX_TEST_TIMEOUT_SCALE`, a positive number that defaults to 1,
 multiplies the waits of the tests and smokes for a condition, so a slow runner gets more room and a real hang still
 fails:
 
@@ -75,7 +75,7 @@ fails:
   given more time. A wait that must *not* end (nothing happens within X) is not scaled either.
 - **Never scale performance budgets or benchmarks.**
 
-The helpers are `tests/support/TestTimeouts.cs` (a project opts in with `<RunicTestTimeouts>true</RunicTestTimeouts>`,
+The helpers are `tests/support/TestTimeouts.cs` (a project opts in with `<RaxTestTimeouts>true</RaxTestTimeouts>`,
 `eng/build/test-timeouts.targets`; it compiles into the test project, not into any package) and
 `tests/support/timeouts.mjs` for Bun and Node, which `examples/shared/smoke.mjs` re-exports. In .NET use
 `task.WaitScaledAsync(limit)`, `process.WaitForExitScaled(limit)`, `TestTimeouts.UntilAsync(condition, limit)` or
@@ -99,8 +99,8 @@ DevTools in some launches (#70).
 To reproduce a CI-like run locally, set the CI value and run the focused suite:
 
 ```sh
-RUNIC_TEST_TIMEOUT_SCALE=4 bun run test tests/dotnet/Runic.Desktop.Tests/Runic.Desktop.Tests.csproj
-RUNIC_TEST_TIMEOUT_SCALE=4 node examples/first-window/browser-smoke.mjs
+RAX_TEST_TIMEOUT_SCALE=4 bun run test tests/dotnet/RunicArtifex.Desktop.Tests/RunicArtifex.Desktop.Tests.csproj
+RAX_TEST_TIMEOUT_SCALE=4 node examples/first-window/browser-smoke.mjs
 ```
 
 A failure that goes away with a larger scale is runner slowness, and its passing run prints the "Slow test wait"
@@ -115,7 +115,7 @@ The `native` matrix (`nativeLegs` in `eng/ci/platforms.mjs`) runs on `linux-x64`
 `linux-musl-x64` and `linux-musl-arm64`. These are the CI-verified RIDs of
 [`eng/support.json`](../support.json), and `eng/support.test.mjs` keeps them equal.
 Matrix entries with `cswebui: false` (`win-arm64`) skip the CS-WebUI window probes,
-because CS-WebUI ships no native library there; `Runic.Platform.Administration.Windows`
+because CS-WebUI ships no native library there; `RunicArtifex.Platform.Administration.Windows`
 and the IDE reload check run on Windows x64 only. The `windows-11-arm` image starts
 its session with Windows' full-screen "Microsoft account" prompt (`WWAHost.exe`) over the
 desktop; while it is up, Explorer refuses `Shell_NotifyIcon(NIM_ADD)` with `E_FAIL` and
@@ -173,11 +173,11 @@ bus outside the X display they exited with "cannot open display" on each activat
 The native job changes the runner's own display and preferences to check W315-017
 and W315-011, and restores them before the step ends:
 
-- Windows (`--dpi` mode of the WebView smoke, `RUNIC_TEST_DISPLAY_SCALING=1`) raises
+- Windows (`--dpi` mode of the WebView smoke, `RAX_TEST_DISPLAY_SCALING=1`) raises
   the virtual display to 1920x1080 and switches the scale to 150 % and 175 % while the
   WebView2 window is open, with JIT and NativeAOT. The undocumented
   `SPI_SETLOGICALDPIOVERRIDE` selects the scale step without signing out;
-  `tests/native/Runic.Desktop.WebViewSmoke/windows-display-scaling.ps1` does the same
+  `tests/native/RunicArtifex.Desktop.WebViewSmoke/windows-display-scaling.ps1` does the same
   through Windows Settings for manual runs.
 - macOS (`eng/ci/macos-appearance.sh`) writes the accent colour, Increase contrast and
   Reduce motion before each test process starts and switches dark mode through System
@@ -197,7 +197,7 @@ The `screen-readers` job (`screenReaderLegs` in `eng/ci/platforms.mjs`) runs the
 accessibility fixture with a screen reader and checks what it says, as the native
 job's `osx-arm64` leg does with VoiceOver: NVDA on `windows-2025` (WebView2) and Orca
 on `ubuntu-24.04` (WebKitGTK, GTK 3 and GTK 4, under Xvfb on a private session bus).
-`Runic.Desktop.AccessibilityProbe --screen-reader nvda|orca` starts the screen reader
+`RunicArtifex.Desktop.AccessibilityProbe --screen-reader nvda|orca` starts the screen reader
 before the page opens, acts on the page through the accessibility API and quits it;
 `Expectations.cs` lists what each one is known not to say. The receipts and the
 screen reader's own logs are the `screen-reader-<reader>-<run>` artifact.
@@ -208,7 +208,7 @@ screen reader's own logs are the `screen-reader-<reader>-<run>` artifact.
   check or sounds) and the silence synthesizer, and reads the speech that NVDA logs at
   its input/output level. The speech checks change values and the list selection with
   the keys an NVDA user presses (`SendInput`), since a UI Automation action makes WebView2
-  activate its own window and NVDA read the page again (Runic.Desktop README,
+  activate its own window and NVDA read the page again (RunicArtifex.Desktop README,
   "Accessibility"). To update NVDA, change the version and hash in the script;
   NV Access publishes the launcher's SHA-1 at
   `https://api.nvaccess.org/nvdaUpdateCheck?versionType=stable`.
@@ -217,10 +217,10 @@ screen reader's own logs are the `screen-reader-<reader>-<run>` artifact.
   utterance to a file instead of synthesizing it (audio goes to ALSA's null device).
   To run it locally, use an isolated session, never the desktop's own:
   `GDK_BACKEND=x11 GSETTINGS_BACKEND=memory dbus-run-session -- xvfb-run -a dotnet run
-  --project tests/native/Runic.Desktop.Gtk4.Smoke -c Release -- --accessibility gtk4
+  --project tests/native/RunicArtifex.Desktop.Gtk4.Smoke -c Release -- --accessibility gtk4
   --probe dotnet <probe.dll> --screen-reader orca --receipt artifacts/screen-reader/gtk4.json`.
 
-Both legs run for changes to `Runic.Desktop`, `Runic.Desktop.Gtk4`, the WebView and
+Both legs run for changes to `RunicArtifex.Desktop`, `RunicArtifex.Desktop.Gtk4`, the WebView and
 GTK 4 smokes and the probe (`screenReaderPaths`), and with every job; NVDA only when
 `win-x64` is planned. They are not release jobs (`releaseJobs`). Narrator stays a manual check.
 
@@ -361,13 +361,13 @@ rule applies to each file:
 | Changed files | Legs |
 | --- | --- |
 | Markdown files (`*.md`), including package READMEs, except the analyzers' `AnalyzerReleases.*.md` (compiler inputs) | Linux only |
-| `Runic.Desktop.Gtk4`, its smoke, the manual global menu check, `Runic.Platform.Linux*` and their tests, `eng/portals` | Linux only |
-| `Runic.Desktop`, its tests and fixtures, `Runic.Platform`, `Runic.Platform.Runtime` and its tests, the WebView smoke, the accessibility probe, `eng/build/desktop.props`, `eng/branding/desktop`, the template's packaging manifests, `ApplicationIdentity.cs` and icons, `dotnet runic package` (`tools/dotnet-runic/Packaging`), the packaging probe | all three |
-| `Runic.Application.Views`, `.Desktop` and `.CsWebUi`, `examples/first-window`, the CS-WebUI window probes, `Runic.Application.Testing` and its tests | win-x64, osx-arm64 |
-| `Runic.Platform.Windows*` and their tests, the elevation smoke, `windows-notifications` | win-x64, win-arm64 |
-| The template's WebView2 script-debugging launch profile (`Properties/launchSettings.json`) and VS Code `launch.json`, the `dev-live-assets` fixture that checks them against WebView2, `dotnet runic dev`'s session file and contract lines (`DevSession.cs`, `DevApplication.cs`), and the tool's files that start programs or choose how (npm is `npm.cmd` on Windows: `CommandRunner.cs`, `ExecutableSearch.cs`, `JavaScriptPackageManager.cs`, `RunningProcess.cs`, `HostProcessController.cs`, the Vite and Angular servers; `windowsProgramStartPaths`), their Windows tests and `dev-npm-smoke.mjs`. The tool's other files plan no Windows leg; `plan.test.mjs` fails if a tool file other than `CommandRunner.cs` starts a process itself | win-x64 |
-| WPF hosts and their tests, `Runic.Navigation` and its WPF consumer, the Views ReactiveUI adapters (`Runic.Application.Views.ReactiveUI*`, whose failure bookkeeping the WPF suite checks under WPF's dispatcher), `examples/wpf-*`, the WPF Bridge consumer, `Runic.Application.Views.Codegen*`, `Runic.Application.Views.Dev`, `examples/notes-reactive-views`, Windows administration | win-x64 |
-| `Runic.Platform.MacOS*` and their tests, `platform-sandbox`, the sandbox probe | osx-arm64 |
+| `RunicArtifex.Desktop.Gtk4`, its smoke, the manual global menu check, `RunicArtifex.Platform.Linux*` and their tests, `eng/portals` | Linux only |
+| `RunicArtifex.Desktop`, its tests and fixtures, `RunicArtifex.Platform`, `RunicArtifex.Platform.Runtime` and its tests, the WebView smoke, the accessibility probe, `eng/build/desktop.props`, `eng/branding/desktop`, the template's packaging manifests, `ApplicationIdentity.cs` and icons, `dotnet rax package` (`tools/RunicArtifex.Tool/Packaging`), the packaging probe | all three |
+| `RunicArtifex.Application.Views`, `.Desktop` and `.CsWebUi`, `examples/first-window`, the CS-WebUI window probes, `RunicArtifex.Application.Testing` and its tests | win-x64, osx-arm64 |
+| `RunicArtifex.Platform.Windows*` and their tests, the elevation smoke, `windows-notifications` | win-x64, win-arm64 |
+| The template's WebView2 script-debugging launch profile (`Properties/launchSettings.json`) and VS Code `launch.json`, the `dev-live-assets` fixture that checks them against WebView2, `dotnet rax dev`'s session file and contract lines (`DevSession.cs`, `DevApplication.cs`), and the tool's files that start programs or choose how (npm is `npm.cmd` on Windows: `CommandRunner.cs`, `ExecutableSearch.cs`, `JavaScriptPackageManager.cs`, `RunningProcess.cs`, `HostProcessController.cs`, the Vite and Angular servers; `windowsProgramStartPaths`), their Windows tests and `dev-npm-smoke.mjs`. The tool's other files plan no Windows leg; `plan.test.mjs` fails if a tool file other than `CommandRunner.cs` starts a process itself | win-x64 |
+| WPF hosts and their tests, `RunicArtifex.Navigation` and its WPF consumer, the Views ReactiveUI adapters (`RunicArtifex.Application.Views.ReactiveUI*`, whose failure bookkeeping the WPF suite checks under WPF's dispatcher), `examples/wpf-*`, the WPF Bridge consumer, `RunicArtifex.Application.Views.Codegen*`, `RunicArtifex.Application.Views.Dev`, `examples/notes-reactive-views`, Windows administration | win-x64 |
+| `RunicArtifex.Platform.MacOS*` and their tests, `platform-sandbox`, the sandbox probe | osx-arm64 |
 | Nix, `flake.*`, `eng/release`, `eng/verify-packages.mjs`, the solutions, the shipping-project generator (unowned, neutral) | Linux only |
 | any other unowned file: `ci.yml`, `eng/ci`, `.github/actions`, `global.json`, `Directory.*`, `eng/Versions.props`, `eng/build`, `bun.lock`, `eng/workspace.json`, `eng/support.json` | all three |
 | everything else: web packages, templates, assets, the Navigation ReactiveUI adapters, examples, documentation | Linux only |
@@ -413,7 +413,7 @@ Other runs choose legs this way:
   is affected. The `managed` job runs each planned group, and the `web` job each planned
   web package, as its own named step; a step also runs after another one failed, so one
   run reports every failure. When React, Vue, Svelte, Angular, views-effect,
-  vite-plugin-runic or sveltekit is planned, the `web` job also runs their tests at
+  vite-plugin-rax or sveltekit is planned, the `web` job also runs their tests at
   the lowest framework (or Vite) version each peer range accepts
   (`tests/web/lowest-peers`). The `web` job's Svelte checks and npm framework consumers
   follow `svelte`; `views` follows `examples`; package consumers and templates run for
@@ -427,7 +427,7 @@ Other runs choose legs this way:
   and leg. None has dependents or platform rules:
   - `rust`: the Rust workspace (`native/Cargo.toml`, `Cargo.lock`, the toolchain and
     format files), the crates under `native/crates` and `eng/native/crates.mjs`.
-    `desktop` owns `native/runic-server` only, plus the workspace files that change its
+    `desktop` owns `native/runic-artifex-server` only, plus the workspace files that change its
     bytes (`Cargo.toml`, `rust-toolchain.toml`, `rustfmt.toml`), which both own. A crate
     or a `Cargo.lock` change alone runs no skippable job until the `rust` job lands.
   - `cpp`: `native/cpp`; no skippable job until its CI slice.
@@ -436,8 +436,8 @@ Other runs choose legs this way:
   - `tool-aot`: `eng/aot`, the NativeAOT tool builds; package consumers and templates on
     Linux until its Windows and macOS jobs land.
 
-  Outside ci.yml, `native-server.yml` filters on runic-server's paths (not `native/**`),
-  and the native libraries' cache key hashes `native/runic-server/**`, `native/Cargo.toml`,
+  Outside ci.yml, `native-server.yml` filters on runic-artifex-server's paths (not `native/**`),
+  and the native libraries' cache key hashes `native/runic-artifex-server/**`, `native/Cargo.toml`,
   `native/rust-toolchain.toml`, the build script and the library workflow. `Cargo.lock` is
   in neither: each shipped library has its own notices file in its crate
   (`eng/native/crates.mjs`), which changes with that library's dependency graph.
@@ -548,7 +548,7 @@ it) plus the pull request, and runs `ci.yml` on it as a `merge_group` event. The
   and keeps only what that run did not run: the suites, legs and jobs it skipped. Usually
   that is nothing, and the push run skips every job, `build` and `engineering` included,
   except `native-libraries`: only runs on `main` save caches, and the native server
-  libraries' cache entries have exact keys (a new one with every change to runic-server's paths, the
+  libraries' cache entries have exact keys (a new one with every change to runic-artifex-server's paths, the
   post-release version bump included), so its lookup job runs and builds and saves only a
   missing library. The other caches (NuGet, Bun, apt) fall back to an older entry until the
   nightly run saves new ones. `verify` still reports on `main`. When several entries merge
@@ -564,7 +564,7 @@ it) plus the pull request, and runs `ci.yml` on it as a `merge_group` event. The
 - **Who reads `main` runs.** The release (`eng/release/ci-run.mjs`) and the train gate's
   `run@<commit>`, `run:<id>` and `run` inputs (`eng/train/sources.mjs`) take a passed
   `merge_group` run of a commit on `main` as that commit's `main` run, with its package
-  artifact (`runic-sdk-<run id>`, kept 30 days). A covered push run has no artifact and no
+  artifact (`rax-sdk-<run id>`, kept 30 days). A covered push run has no artifact and no
   Windows or macOS leg, so they pass over it to the queue run. `eng/ci/flakes.mjs` reads
   every event, so it is unaffected. The nightly run is unchanged: every job on every
   platform.
@@ -584,7 +584,7 @@ The repository builds with the .NET 11 SDK that `global.json` pins, without roll
 target `net10.0`, so `setup-sdk` installs the .NET 10 SDK beside it, in the same directory: its .NET 10 runtime,
 ASP.NET Core runtime and, on Windows, Windows Desktop runtime run the tests and tools. That SDK is the `dotnet-version`
 of `setup-sdk`'s install step, and `eng/toolchain.mjs` reads it as `dotnetSdk`: the SDK applications are certified with
-(the CLI compatibility set, `dotnet runic doctor` and RUNICBRIDGE033). `native-musl.sh` installs both SDKs the same way,
+(the CLI compatibility set, `dotnet rax doctor` and RAXBRIDGE033). `native-musl.sh` installs both SDKs the same way,
 and the development shell combines both (`nix/toolchain`).
 
 A project outside the repository without a `global.json` resolves the newest SDK, the .NET 11 SDK; one whose `global.json`
@@ -604,18 +604,18 @@ A `net11.0` application is covered by `tests/scaling/aot-size/Net11Fixture` in t
 
 The libraries ship `net10.0` and `net11.0` builds (#1460, `eng/build/target-frameworks.props`). Every suite runs on
 `net10.0`; the managed job also runs a few suites against the `net11.0` builds, which are compiled with runtime async:
-those whose project targets `$(RunicNet11TestTargetFrameworks)` (Runic.Navigation.Tests, Runic.Assets.Tests,
-Runic.Platform.Linux.Polkit.Tests, Runic.Application.Views.Desktop.Tests and Runic.Application.Views.Translations.Tests),
+those whose project targets `$(RaxNet11TestTargetFrameworks)` (RunicArtifex.Navigation.Tests, RunicArtifex.Assets.Tests,
+RunicArtifex.Platform.Linux.Polkit.Tests, RunicArtifex.Application.Views.Desktop.Tests and RunicArtifex.Application.Views.Translations.Tests),
 at least one of each managed group. `eng/ci/test-managed.mjs` runs each such suite once per framework with
 `--framework`, the `net11.0` run as a task of its own whose reports are `<suite>.net11.0`; this adds about 30 s to the
 job, not a second run of every suite. Another job that runs one of these suites passes `--framework net10.0` (`dotnet
-run` and `dotnet publish -r` need it for a project with two target frameworks). Runic.Application.Testing.Tests stays
+run` and `dotnet publish -r` need it for a project with two target frameworks). RunicArtifex.Application.Testing.Tests stays
 on `net10.0`: its generator tests start the Bridge generator, a `net10.0` tool, themselves and read the `net10.0`
 build's generated files.
 
 ## NuGet lock files
 
-Projects in `RunicSdk.Core.slnx` commit `packages.lock.json`
+Projects in `RunicArtifexSdk.Core.slnx` commit `packages.lock.json`
 (`eng/build/nuget-lock.targets`), and CI restores with `--locked-mode`. Run
 `bun run lock:nuget` after changing references, package versions or the SDK pin.
 Publishing with a RuntimeIdentifier or NativeAOT changes the package graph of every
@@ -708,7 +708,7 @@ Every workflow step installs through `.github/actions/apt-install` (the native j
 WebView prerequisites, GNOME Keyring and gio, the Desktop template runtimes, Orca,
 Playwright's Chromium dependencies and the packaging tools); `contracts.test.mjs` fails
 on a direct call of the script. The action caches the downloaded `.deb` archives in
-`/var/cache/runic-apt` through the dependency cache. On `main` it saves them right after
+`/var/cache/rax-apt` through the dependency cache. On `main` it saves them right after
 the install (`defer-save`, then `save-now`) rather than at the end of the job, so a later
 failure in the job no longer discards a slow download; other branches only restore. It
 does not save after an exact hit or when every package was already on the image. The key
@@ -763,7 +763,7 @@ Signature checking stays on: dnf verifies every package's checksum against the
 repository metadata and its OpenPGP signature against the Fedora key in the image,
 including cached packages. A cached package that does not match is downloaded again.
 
-The native job mounts `/var/cache/runic-dnf` as the container's `/var/cache/libdnf5` and
+The native job mounts `/var/cache/rax-dnf` as the container's `/var/cache/libdnf5` and
 keeps it in the dependency cache (only `main` saves). The key is
 `dnf-<hash of the image reference>-<arch>-<hash of real-portal.sh>-<year-month>`, restored
 by prefix, so `main` saves current updates once a month. Before the cache is saved the
@@ -783,11 +783,11 @@ The packaging job's `rpm` leg installs the probe's rpm the same way with
 The packaging job's Linux legs install `flatpak-builder`, `rpm`, `appstream` and
 `desktop-file-utils` through the bounded apt path. The `appimage` leg downloads
 `appimagetool` and the AppImage type2 runtime from their GitHub releases, pinned by
-version and SHA-256 in `.github/workflows/ci.yml`, so `dotnet runic package appimage`
+version and SHA-256 in `.github/workflows/ci.yml`, so `dotnet rax package appimage`
 downloads nothing. To update them, change the URLs and hashes there; GitHub shows each
 release asset's SHA-256. The `flathub` leg builds `tests/fixtures/flathub`, an
 independent project with its own lock files, from a temporary git repository with
-`dotnet runic package flathub --build`; its Flatpak cache entry
+`dotnet rax package flathub --build`; its Flatpak cache entry
 (`flatpak-gnome-50-flathub-…`) also holds the .NET and Node.js SDK extensions. The
 manifest pins the runtime to the fixture's lock file, so a newer .NET SDK needs no new
 lock files; to change a dependency, restore them in a copy outside the repository
@@ -812,15 +812,15 @@ Dependency caches are separate from build artifacts and never authorize reusing
 an old build for changed source.
 
 The build job packs the package candidates after archiving its outputs, independently
-of test completion, and uploads them as `runic-sdk-<run>`. The package-consumer,
+of test completion, and uploads them as `rax-sdk-<run>`. The package-consumer,
 template and WPF jobs validate these candidates. The two template lanes each run two
 frameworks as named steps. Every template lane installs Chromium and opens each
 frontend's production page, served by the Runic Desktop and CS-WebUI projects with
 their real Content-Security-Policy, and fails on any policy violation
-(`RUNIC_TEMPLATE_BROWSER_CHECK=1`, `tests/templates/check-template-page.mjs`).
+(`RAX_TEMPLATE_BROWSER_CHECK=1`, `tests/templates/check-template-page.mjs`).
 Only the final `verify` gate succeeding means all required jobs have passed.
 
-Desktop conformance (`Runic.Desktop.Tests`, a TUnit suite) runs in the native job
+Desktop conformance (`RunicArtifex.Desktop.Tests`, a TUnit suite) runs in the native job
 on every OS, not in the managed job. It writes Microsoft.Testing.Platform
 diagnostics and a TRX report to `artifacts/native-tests`. A case fails after two
 minutes, `--timeout 6m` ends the session, and the eight-minute Actions step limit
@@ -894,7 +894,7 @@ A failed test is retried once, and only a test marked for it (B1 of D077.25): a 
 a real window manager, focus, drag or dialog, of what a real screen reader says, of a
 real browser or WebView starting and connecting, or of a wait on real time. The mark is
 `[RecordedRetry(RetryReason.Gui)]` (or `Speech`, `BrowserConnect`, `RealClock`) on the
-class or method, in a project that sets `RunicFlakyTests` (which compiles
+class or method, in a project that sets `RaxFlakyTests` (which compiles
 `tests/support/RecordedRetry.cs`, a TUnit `RetryAttribute` with one retry). A security
 probe or budget check is never retried: the attribute refuses a test whose method,
 class or category names admission, redaction, an origin, a token, a sandbox, a
@@ -903,7 +903,7 @@ preflight, a permission, elevation, a budget, a size or memory, and
 
 Every retry is recorded. A job that runs these projects starts with
 `.github/actions/flaky-tests` (`mode: start`), which names the record file in
-`RUNIC_RETRIED_TESTS`; without it nothing is retried. The test appends a JSON line (the
+`RAX_RETRIED_TESTS`; without it nothing is retried. The test appends a JSON line (the
 test, its assembly and class, the leg, the reason, the first failure's exception, the
 attempt) before the retry. The job's last step (`mode: report`, `if: always()`)
 prints a `Flaky test retried` warning for each line, lists them in the job summary and
@@ -930,7 +930,7 @@ lists it with its issue:
 
 ```json
 { "quarantine": [
-  { "issue": 1273, "job": "native", "legs": ["linux-x64"], "project": "tests/dotnet/Runic.Desktop.Tests",
+  { "issue": 1273, "job": "native", "legs": ["linux-x64"], "project": "tests/dotnet/RunicArtifex.Desktop.Tests",
     "class": "BrowserHostTests", "method": "OwnsChromiumProcessProfileRestartAndNaturalExit" }
 ] }
 ```
@@ -938,10 +938,10 @@ lists it with its issue:
 `legs` (runtime identifiers, or a screen reader) is optional: without it the test is
 quarantined on every leg of the job. `wrapper` (such as `["xvfb-run", "-a"]`) and
 `arguments` (more test-host arguments) are optional too. Only a test in a project that
-sets `RunicFlakyTests`, run by a job that starts `.github/actions/flaky-tests`
+sets `RaxFlakyTests`, run by a job that starts `.github/actions/flaky-tests`
 (`managed`, `native`, `screen-readers`, `wpf`), can be listed.
 
-- **The required steps skip it.** The action's start step sets `RUNIC_QUARANTINE`, and
+- **The required steps skip it.** The action's start step sets `RAX_QUARANTINE`, and
   `tests/support/Quarantine.cs` skips a listed test on its legs, with the issue in the
   skip reason.
 - **It still runs and reports on the same leg.** The action's report step first runs
@@ -966,19 +966,19 @@ a step would need a `continue-on-error` condition from the plan job.
 ## Views golden check
 
 Since R7 G6 the build writes the generated clients with the Views TypeScript emitter (`@runic-artifex/views/codegen`)
-from each project's contract IR (`obj/<configuration>/<framework>/runic-bridge/contract.ir.json`); the .NET generator
+from each project's contract IR (`obj/<configuration>/<framework>/rax-bridge/contract.ir.json`); the .NET generator
 writes the C# Bridges and the IR, and no TypeScript, so G5's dual-run gate, which compared the two generators, has no
 second side. `eng/ci/views-golden.mjs` keeps its comparison and diff output, and compares the workspace emitter's output
 with committed outputs instead. The workspace emitter is `packages/web/views/dist/codegen` when the npm package is built,
-else the copy that the generator's build bundles (`tools/Runic.Application.Views.Codegen/bin/<configuration>/net10.0/codegen`),
+else the copy that the generator's build bundles (`tools/RunicArtifex.Application.Views.Codegen/bin/<configuration>/net10.0/codegen`),
 as in a template lane, else the source under Bun:
 
 - **examples:** each built example's generated directory as committed at `HEAD` (the modules with the generated header
   and the declaration maps); an example of the IR corpus without an IR fails the run as unbuilt;
-- **goldens:** each `golden/*/*.ts.golden` of the generator tests (`tests/dotnet/Runic.Application.Testing.Tests`),
+- **goldens:** each `golden/*/*.ts.golden` of the generator tests (`tests/dotnet/RunicArtifex.Application.Testing.Tests`),
   against the emitter's output for the whole test assembly, with only the golden tests' fingerprint placeholder applied;
 - **templates:** each project the template lanes generate: the files its build wrote with the emitter of the packed
-  `@runic-artifex/views` that its frontend installed (`runic-bridge/typescript.outputs`), against the workspace
+  `@runic-artifex/views` that its frontend installed (`rax-bridge/typescript.outputs`), against the workspace
   emitter's (`tests/templates/Test-Templates.sh`).
 
 ```sh
@@ -1019,7 +1019,7 @@ and the [`act` usage guide](https://nektosact.com/usage/index.html).
 
 Add verification commands as workflow steps or independently rerunnable jobs.
 Use the shared setup actions for pinned tools and frozen restores. Managed
-executable suites are discovered from `RunicSdk.Core.slnx`; web test suites are
+executable suites are discovered from `RunicArtifexSdk.Core.slnx`; web test suites are
 discovered from `eng/workspace.json`. Both matrices come from the plan. Add a new
 skippable job to `skippableJobs` in `eng/ci/plan.mjs` with its `if` condition, and
 give new projects a component owner; contract tests check both. Keep

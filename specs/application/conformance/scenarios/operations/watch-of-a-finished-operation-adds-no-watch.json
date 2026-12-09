@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.watch-of-a-finished-operation-adds-no-watch.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer"],
   "description": "watch of an operation that already ended answers its terminal status and adds no watch: nothing is pushed for it.",

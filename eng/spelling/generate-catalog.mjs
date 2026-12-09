@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
-// Generates Runic.Spelling's catalogue of downloadable Hunspell dictionaries,
-// packages/dotnet/Runic.Spelling/catalogue/catalogue.json:
+// Generates RunicArtifex.Spelling's catalogue of downloadable Hunspell dictionaries,
+// packages/dotnet/RunicArtifex.Spelling/catalogue/catalogue.json:
 //
 //   bun eng/spelling/generate-catalog.mjs
 //
@@ -18,7 +18,7 @@
 // those of the bytes the URLs serve. Commit the result. Requests carry a generic User-Agent and nothing else.
 //
 // Dictionaries whose tag has a variant (ca-valencia, el-polyton) are left out: a Hunspell name has no place for a
-// variant, so they would read as the language's other dictionary (packages/dotnet/Runic.Spelling/README.md).
+// variant, so they would read as the language's other dictionary (packages/dotnet/RunicArtifex.Spelling/README.md).
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
@@ -28,8 +28,8 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../..", import.meta.url));
-const output = resolve(root, "packages/dotnet/Runic.Spelling/catalogue/catalogue.json");
-const headers = { "User-Agent": "runic-sdk-spelling-catalogue", Accept: "application/vnd.github+json" };
+const output = resolve(root, "packages/dotnet/RunicArtifex.Spelling/catalogue/catalogue.json");
+const headers = { "User-Agent": "rax-sdk-spelling-catalogue", Accept: "application/vnd.github+json" };
 
 // 2024-09-09, "Regenerate Ukrainian": the newest commit of wooorm/dictionaries when the catalogue was added.
 const wooorm = { repository: "wooorm/dictionaries", commit: "8cfea406b505e4d7df52d5a19bce525df98c54ab" };
@@ -159,13 +159,13 @@ async function fromLibreOffice() {
 }
 
 async function main() {
-  const work = mkdtempSync(join(tmpdir(), "runic-spelling-catalogue-"));
+  const work = mkdtempSync(join(tmpdir(), "rax-spelling-catalogue-"));
   try {
     const skipped = [];
     const dictionaries = [...await fromWooorm(work, skipped), ...await fromLibreOffice()]
       .sort((a, b) => (a.tag < b.tag ? -1 : a.tag > b.tag ? 1 : 0));
     const catalogue = {
-      schema: "runic.spelling.catalogue/1",
+      schema: "rax.spelling.catalogue/1",
       sources: [wooorm, libreOffice].map(source => ({ repository: `https://github.com/${source.repository}`, commit: source.commit })),
       skipped,
       dictionaries,

@@ -48,7 +48,7 @@ See eng/ci/README.md for prerequisites and GitHub rerun semantics.`);
     return;
   }
   if (process.platform !== "linux") throw new Error("This launcher currently supports Linux; use GitHub for Windows/macOS native jobs.");
-  if (!process.env.RUNIC_CI_ACT) {
+  if (!process.env.RAX_CI_ACT) {
     process.exitCode = execute("nix", ["develop", "--command", "bun", "eng/ci/local.mjs", ...args]);
     return;
   }
@@ -56,7 +56,7 @@ See eng/ci/README.md for prerequisites and GitHub rerun semantics.`);
     if (arg.startsWith("os:") && arg !== "os:ubuntu-24.04") throw new Error("Local CI runs the Linux matrix only.");
   const socket = `${process.env.XDG_RUNTIME_DIR ?? `/run/user/${process.getuid()}`}/podman/podman.sock`;
   if (!process.env.DOCKER_HOST && existsSync(socket)) process.env.DOCKER_HOST = `unix://${socket}`;
-  const engine = process.env.RUNIC_CONTAINER_ENGINE ?? (process.env.DOCKER_HOST === `unix://${socket}` ? "podman" : "docker");
+  const engine = process.env.RAX_CONTAINER_ENGINE ?? (process.env.DOCKER_HOST === `unix://${socket}` ? "podman" : "docker");
   const recipe = createHash("sha256").update(readFileSync(resolve(root, "eng/ci/runner.Containerfile"))).digest("hex").slice(0, 12);
   const image = `localhost/runic-artifex/act-ubuntu-24.04:x86_64-dff4ec57d900-${recipe}`;
   const listing = args.some(arg => ["--list", "-l", "--dryrun", "-n", "--graph", "-g"].includes(arg));
@@ -75,7 +75,7 @@ See eng/ci/README.md for prerequisites and GitHub rerun semantics.`);
   console.log(`Running the Linux SDK workflow; artifacts: ${artifactPath}`);
   const forwarded = process.env.GITHUB_TOKEN ? ["--secret", "GITHUB_TOKEN", ...args] : args;
   if (listing) {
-    process.exitCode = execute(process.env.RUNIC_CI_ACT, actArguments(forwarded, image, artifactPath, port));
+    process.exitCode = execute(process.env.RAX_CI_ACT, actArguments(forwarded, image, artifactPath, port));
     return;
   }
   const snapshots = resolve(root, ".cache/act/workspaces");
@@ -83,7 +83,7 @@ See eng/ci/README.md for prerequisites and GitHub rerun semantics.`);
   const directory = mkdtempSync(resolve(snapshots, "run-"));
   try {
     snapshot(root, directory);
-    process.exitCode = execute(process.env.RUNIC_CI_ACT, actArguments(forwarded, image, artifactPath, port, directory), { cwd: directory });
+    process.exitCode = execute(process.env.RAX_CI_ACT, actArguments(forwarded, image, artifactPath, port, directory), { cwd: directory });
   } finally { rmSync(directory, { recursive: true, force: true }); }
 }
 

@@ -25,24 +25,24 @@ bounds what arrives over it. Your ViewModels decide what a connected page may do
 - **Settable state and commands are your API.** A public setter or a command is
   callable from the page with any value its type can hold, not only the values
   your UI offers. Give state that the page only reads a private setter
-  ([read-only and settable state](../packages/dotnet/Runic.Application.Views/README.md#read-only-and-settable-state)).
+  ([read-only and settable state](../packages/dotnet/RunicArtifex.Application.Views/README.md#read-only-and-settable-state)).
   Check ranges, lengths, identifiers and formats in the setter or command, and
   report problems with
-  [structured validation](../packages/dotnet/Runic.Application.Views/README.md#structured-validation).
+  [structured validation](../packages/dotnet/RunicArtifex.Application.Views/README.md#structured-validation).
   The generated TypeScript types do not validate anything at run time.
 - **Input size is bounded.** Each window decodes a Bridge input up to one limit,
   1 MiB in UTF-8 by default, and answers a larger one as invalid input before it
   reaches the ViewModel. Exact number strings are at most 4 096 characters, and a
   window runs at most 64 awaited command calls at once. Lower the limit for a
   window that only takes small values; raise it only for one that needs it
-  ([Bridge input limit](../packages/dotnet/Runic.Application.Views/README.md#bridge-input-limit)).
+  ([Bridge input limit](../packages/dotnet/RunicArtifex.Application.Views/README.md#bridge-input-limit)).
 - **Privileged steps need a decision the page cannot make.** A command that
   deletes, overwrites, sends or elevates should act on what the user chose in
   native UI, such as a file from `IFileDialogs`, or ask for confirmation from
   .NET. Do not take a file path, a program or an argument for a privileged action
   from the page. Privileged actions run only programs declared at build time;
   check page-derived arguments with `PrivilegedActionDeclaration.AcceptsArguments`
-  first ([privileged actions](../packages/dotnet/Runic.Platform/README.md#privileged-actions)).
+  first ([privileged actions](../packages/dotnet/RunicArtifex.Platform/README.md#privileged-actions)).
 - **Links and files from the page.** `IDesktopFileLauncher.LaunchUriAsync`
   accepts only absolute `http`, `https`, `mailto` and `ms-settings` URIs, and
   refuses `mailto` attachments. Still check a link the page supplies before you
@@ -50,11 +50,11 @@ bounds what arrives over it. Your ViewModels decide what a connected page may do
   scripts, installers and similar types on Windows and macOS, but those lists are
   best effort: for a downloaded file or a name the page supplies, use `Reveal` or
   `ChooseApplication`
-  ([opening links](../packages/dotnet/Runic.Platform/README.md#opening-links)).
+  ([opening links](../packages/dotnet/RunicArtifex.Platform/README.md#opening-links)).
 - **Activations are untrusted.** A URL opened with your application's scheme, a
   file opened with it and a notification activation can come from any web page or
   local process. Check them against the application's own state before acting
-  ([opening files and URLs](../packages/dotnet/Runic.Platform/README.md#opening-files-and-urls)).
+  ([opening files and URLs](../packages/dotnet/RunicArtifex.Platform/README.md#opening-files-and-urls)).
 
 ## Embedded windows and installed browsers
 
@@ -87,7 +87,7 @@ For a page that shows less-trusted content, or an application that runs on
 machines shared with other users, prefer embedded windows. If such an
 application can run in a browser, give the less-trusted surface its own listener
 and origin with `DesktopSurfaceOptions.UseIsolatedListener`. The
-[Runic Desktop security notes](../packages/dotnet/Runic.Desktop/README.md#security-notes)
+[Runic Desktop security notes](../packages/dotnet/RunicArtifex.Desktop/README.md#security-notes)
 describe each case, including the remaining risks.
 
 ## Surfaces and admission
@@ -115,7 +115,7 @@ unchecked.
 
 ## Blobs and uploads
 
-A `RunicBlob` crosses as a capability URL and a `RunicUpload` as an upload over
+A `RaxBlob` crosses as a capability URL and a `RaxUpload` as an upload over
 HTTP (Views feature `blobs/1`, `specs/application/README.md`, "Blobs and
 uploads"):
 
@@ -217,11 +217,11 @@ host channel, and no `X-Frame-Options`
 ([hosted windows in a region](#hosted-windows-in-a-region)).
 
 Add a Content-Security-Policy for your pages' scripts as a defence in depth
-against injected script. Set `RunicDesktopHostOptions.ContentSecurityPolicy`
-(Views on Runic Desktop), `RunicViewHost.ContentSecurityPolicy` (WPF),
+against injected script. Set `RaxDesktopHostOptions.ContentSecurityPolicy`
+(Views on Runic Desktop), `RaxViewHost.ContentSecurityPolicy` (WPF),
 `DesktopSurfaceOptions.ContentSecurityPolicy` (a Runic Desktop surface) or
 `AssetRoutingOptions.ContentSecurityPolicy` (Runic Assets adapters); each is
-sent with HTML responses. New `runic-app` projects set one outside
+sent with HTML responses. New `rax-app` projects set one outside
 `Development`:
 
 ```text
@@ -253,7 +253,7 @@ needs it:
   evaluate script and need `'unsafe-eval'`. CS-WebUI serves `SetRootFolder`
   files without headers of its own, so give such a page a
   `<meta http-equiv="Content-Security-Policy">` policy; a `<meta>` policy cannot
-  carry `frame-ancestors`. Keep any copy of the CS-WebUI client (`runic-views.js`)
+  carry `frame-ancestors`. Keep any copy of the CS-WebUI client (`rax-views.js`)
   that the application keeps itself current: a copy from before 0.11.0 receives
   no state under any policy.
 
@@ -263,8 +263,8 @@ does not needs `connect-src 'self' ws://127.0.0.1:*`.
 
 The policy does not cover development. A development server is another
 origin, and Vite's development client needs inline scripts and styles and its
-own WebSocket, so `runic-app` projects send no policy in `Development`
-(`dotnet runic dev`). Allow a development server only in development builds.
+own WebSocket, so `rax-app` projects send no policy in `Development`
+(`dotnet rax dev`). Allow a development server only in development builds.
 Frameworks that emit inline scripts need their own CSP support: the SvelteKit
 starter uses `kit.csp` hash mode, and the Angular starter allows inline styles
 and turns off critical-CSS inlining. Check the policy in each WebView you ship
@@ -278,7 +278,7 @@ microphone to the presented origin only, in WebView2, WKWebView and WebKitGTK
 windows; a browser fallback opens without it, and an explicitly selected
 Chromium-based browser asks the user. Request only the grants a window needs, and
 ask for capture before showing frames of other origins. See the
-[Runic Desktop README](../packages/dotnet/Runic.Desktop/README.md) for the
+[Runic Desktop README](../packages/dotnet/RunicArtifex.Desktop/README.md) for the
 diagnostics that report grants a presentation cannot apply.
 
 ## Release builds
@@ -286,7 +286,7 @@ diagnostics that report grants a presentation cannot apply.
 - **Developer tools** in an embedded window (F12, Inspect Element, Safari's Web
   Inspector) are available only when `DOTNET_ENVIRONMENT` (or else
   `ASPNETCORE_ENVIRONMENT`) is `Development`
-  ([links, new windows, downloads and developer tools](../packages/dotnet/Runic.Desktop/README.md#links-new-windows-downloads-and-developer-tools)).
+  ([links, new windows, downloads and developer tools](../packages/dotnet/RunicArtifex.Desktop/README.md#links-new-windows-downloads-and-developer-tools)).
 - **Engine debugging endpoints** are separate. A variable in the process's
   environment can open one whatever the developer tools setting says:
   `WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS` (`--remote-debugging-port`) for
@@ -304,9 +304,9 @@ diagnostics that report grants a presentation cannot apply.
   changed. See
   [the browser's developer tools per engine](debugging.md#the-browsers-developer-tools-per-engine).
 - **CS-WebUI's DevTools Protocol port** is Runic's own switch, not the
-  engine's: Runic.Desktop (since 0.22) and the CS-WebUI host (since 0.23,
+  engine's: RunicArtifex.Desktop (since 0.22) and the CS-WebUI host (since 0.23,
   #1221) add `--remote-debugging-port` to an installed Chromium browser's
-  command line only in Development, when `RUNIC_WEBUI_REMOTE_DEBUGGING_PORT`
+  command line only in Development, when `RAX_WEBUI_REMOTE_DEBUGGING_PORT`
   asks for it, and only in an untrimmed build. Outside Development the
   variable is ignored, so a build started with it opens nothing unless it also
   runs in Development: the gate is the environment, not the build
@@ -317,23 +317,23 @@ diagnostics that report grants a presentation cannot apply.
 - **Failure detail** (exception type, message and stack) reaches the page only in
   Development, or when a window sets `IncludeFailureDetail`. Detail can contain
   paths and application data; do not enable it for a distributed build
-  ([failure detail in development](../packages/dotnet/Runic.Application.Views/README.md#failure-detail-in-development)).
+  ([failure detail in development](../packages/dotnet/RunicArtifex.Application.Views/README.md#failure-detail-in-development)).
 - Do not ship with `DOTNET_ENVIRONMENT=Development`, and ship without debug
   symbols.
 
 ## Development server
 
-`dotnet runic dev` serves the application's entry page from a frontend
+`dotnet rax dev` serves the application's entry page from a frontend
 development server on a free loopback port. On a shared machine, another user
 could bind that port first. Since 0.11, `dev` gives the server a random value
 for each start and accepts the server only when it answers with that value, so
 another process's page is never served as the application's entry.
-`@runic-artifex/vite-plugin-runic` answers it; every frontend that
-`dotnet new runic-app` generates, including SvelteKit and Angular, is set up
+`@runic-artifex/vite-plugin-rax` answers it; every frontend that
+`dotnet new rax-app` generates, including SvelteKit and Angular, is set up
 for it. A project without the plugin, for example one created before 0.11, is
 not checked: `dev` then relies on the server exiting when its port is taken.
 Add the plugin as the
-[`dotnet runic dev` documentation](../tools/dotnet-runic/README.md) describes
+[`dotnet rax dev` documentation](../tools/RunicArtifex.Tool/README.md) describes
 for your frontend.
 
 The development pages that `dev` writes into the output's `www/` load their
@@ -349,13 +349,13 @@ The development server is not a boundary against other users of the same
 machine. Loopback admits every local account, and Vite serves the frontend
 sources to any of them. Runic's development endpoints add little to that: the
 reads are judged by address, not by account. The actions that change something
-check the account on Linux: `/__runic/open` and Runic Translations' in-page
+check the account on Linux: `/__rax/open` and Runic Translations' in-page
 editing write route accept a loopback client only when its socket belongs to
 the account that runs the server. macOS and Windows offer no such check to an
 unprivileged process, so there any local account that reaches the server can
 open a listed file in your editor and write translation sources. On a shared
 machine, run the dev server only for projects that the other accounts may see
-([vite-plugin-runic, "Security"](../packages/web/vite-plugin-runic/README.md#runic-inspect-from-another-machine)).
+([vite-plugin-rax, "Security"](../packages/web/vite-plugin-rax/README.md#runic-inspect-from-another-machine)).
 
 Since 0.22, a Window under `dev` with a Vite or Angular development server falls
 back to the server for what its own origin cannot serve. Its origin serves only
@@ -375,7 +375,7 @@ back to the server for what its own origin cannot serve. Its origin serves only
   `dev` passes (`http://127.0.0.1:<port>/`, never `localhost`), and only when
   the Window serves its build folder, not the embedded frontend archive. A
   trimmed or NativeAOT publish contains no fallback: the
-  `Runic.Application.DevelopmentServerForwarding` feature switch is off there,
+  `RunicArtifex.Application.DevelopmentServerForwarding` feature switch is off there,
   and the trimmer removes the code. Only the publish turns it off; a build of a
   project that sets `PublishAot` or `PublishTrimmed` keeps the fallback. The
   gate is the process environment, not the host's `IHostEnvironment`: an app
@@ -392,7 +392,7 @@ back to the server for what its own origin cannot serve. Its origin serves only
   nothing is fetched from, or redirected to, another host.
 - **Which endpoints.** A path whose first segment starts with `__` or `@` names
   one of the server's endpoints, such as Vite's `/__open-in-editor`,
-  `/@fs/`, or vite-plugin-runic's `/__runic/sources` and `/__runic/state`.
+  `/@fs/`, or vite-plugin-rax's `/__rax/sources` and `/__rax/state`.
   Those judge the browser's `Origin` and `Sec-Fetch-Site`, which a forwarded
   request does not carry, so none of them is forwarded. Only the dock's
   `__devtools` and `__devtools-assets` are redirected, at the root, where the
@@ -409,7 +409,7 @@ it could read from the server directly, as described above.
 
 On Linux, `dev` also opens two debugging endpoints for the Window's WebKitGTK
 pages, as the
-[`dotnet runic dev` documentation](../tools/dotnet-runic/README.md#debug-the-pages-javascript-on-linux)
+[`dotnet rax dev` documentation](../tools/RunicArtifex.Tool/README.md#debug-the-pages-javascript-on-linux)
 describes. Both listen on loopback only, and both can script the Window's page
 and its Bridge:
 
@@ -431,10 +431,10 @@ Since 0.22, on every operating system, a CS-WebUI Window's installed Chrome
 or Edge can open its Chrome DevTools Protocol endpoint, so an IDE's JavaScript
 debugger can attach to the page
 ([CS-WebUI pages in a JavaScript debugger](debugging.md#cs-webui-pages-in-a-javascript-debugger)).
-It opens only when an IDE asks: `dotnet runic dev --debug-endpoint`, which
+It opens only when an IDE asks: `dotnet rax dev --debug-endpoint`, which
 an IDE passes when it starts `dev`, `--no-window` for the Window the IDE starts, or the
 template's `(CS-WebUI script debugging)` launch profile, on port 9225. A
-terminal `dotnet runic dev` opens none. It is the browser's endpoint, so:
+terminal `dotnet rax dev` opens none. It is the browser's endpoint, so:
 
 - **What it exposes.** Whoever connects controls the page completely: they
   run script in it and so call the Window's Bridge as you, read what it shows,
@@ -472,9 +472,9 @@ On a machine that you share with other users, run `dev` with
 `--no-debug-endpoint`, which opens none of these, and do not use the script
 debugging profiles there. `--no-debug-endpoint` wins over `--debug-endpoint`.
 
-`dotnet runic dev --browser` serves the Window's pages to a browser through a
+`dotnet rax dev --browser` serves the Window's pages to a browser through a
 proxy on port 9224
-([the page in Chrome](debugging.md#the-page-in-chrome-dotnet-runic-dev---browser)).
+([the page in Chrome](debugging.md#the-page-in-chrome-dotnet-rax-dev---browser)).
 Whoever it admits uses the Window as you do, Bridge included. Since 0.23
 (#1187):
 
@@ -505,7 +505,7 @@ Whoever it admits uses the Window as you do, Bridge included. Since 0.23
   WebSocket connections. A request that only carries the code (a `file:` page
   that frames or opens the code page, for example) ends no admission.
 - **Where the code and the label are.** In `dev`'s `[dev] Browser:` output, and
-  in `obj/runic/dev-browser.html`, readable only by you: mode 0600 on Linux and
+  in `obj/rax/dev-browser.html`, readable only by you: mode 0600 on Linux and
   macOS, an access list of your account alone with no inherited entries on
   Windows. `dev` writes it atomically, rewrites it after each admission and
   deletes it when it stops. The session file names that page, and lists the
@@ -531,7 +531,7 @@ Whoever it admits uses the Window as you do, Bridge included. Since 0.23
   loopback connection's user, so there the secrets alone keep other local users
   out.
 - **What the Window admits.** `dev` tells the serve-only Window the address's
-  origin (`RUNIC_APPLICATION_SERVE_ORIGIN`). Runic Desktop admits that origin
+  origin (`RAX_APPLICATION_SERVE_ORIGIN`). Runic Desktop admits that origin
   for its surfaces and connects their Bridge through the proxy; Runic's
   CS-WebUI host admits it at its upload endpoint. Each host takes the variable
   only in serve-only mode, not in a guest, and only as an `http` origin on
@@ -549,7 +549,7 @@ Whoever it admits uses the Window as you do, Bridge included. Since 0.23
 A Runic Desktop application can show another Runic Desktop application's windows: the **host** starts the
 **guest**, which serves its pages without a window of its own, and opens a native window of its own for each of the
 guest's Windows. The two talk over the [Runic host protocol](../specs/desktop/host-protocol.md), which is
-experimental (`RUNICDESK103`). What Runic enforces:
+experimental (`RAXDESK103`). What Runic enforces:
 
 - **Both sides opt in.** A guest can be hosted only through a code path of its own, reached by a parameter the
   application defines; Runic has no well-known flag or environment variable for it. A host starts a guest only by
@@ -569,7 +569,7 @@ experimental (`RUNICDESK103`). What Runic enforces:
   [hosted windows in a region](#hosted-windows-in-a-region).
 - **The guest gets its own windows only.** The channel names windows by ids of the guest's own; it cannot list the
   host's windows, run script in the host's pages or navigate a hosted window away from its own origin. The host's
-  policy (`IRunicHostedWindowPolicy`) can refuse or limit every request, and the protocol bounds message sizes, waiting
+  policy (`IRaxHostedWindowPolicy`) can refuse or limit every request, and the protocol bounds message sizes, waiting
   requests, menus and dialogs.
 - **No elevated guests, no orphans.** A guest refuses hosted mode when it runs elevated, or when it cannot show that
   it runs as the same user as its parent: it compares real and effective user ids on Linux and macOS and the token's
@@ -588,7 +588,7 @@ experimental (`RUNICDESK103`). What Runic enforces:
   Quit and its reserved shortcuts stay the host's. A guest's file dialogs and message boxes are the host's own
   dialogs, owned by the guest's window and closed with it; the host hands the guest the selected paths and keeps no
   access to them. A guest's context menu shows only in the active window, inside it, and the host bounds the rate of a
-  window's menu requests and the dialogs a guest shows at once (`RunicHostedLimits`: 20 menu requests a second per
+  window's menu requests and the dialogs a guest shows at once (`RaxHostedLimits`: 20 menu requests a second per
   window, one dialog per guest, by default).
 - **Clipboard, links and files: the host's rights, the user's choices.** With `window-services/1` a guest uses the
   host's clipboard, monitors and launcher, which act with the host's rights. The clipboard holds what the user copies in
@@ -603,7 +603,7 @@ experimental (`RUNICDESK103`). What Runic enforces:
   only when the user next switches to the host, is the guest's too, however late it comes. The guest's windows,
   its first one included, therefore start guest-activated: a link the user clicks in a guest's fresh window is
   refused until the user switches to it. A host that started the guest at the user's request can set
-  `RunicGuestStartInfo.UserStarted`, which makes the first activation of the guest's first window the user's; leave it
+  `RaxGuestStartInfo.UserStarted`, which makes the first activation of the guest's first window the user's; leave it
   off otherwise, since the guest chooses when it opens that window. Activations right after any guest's request count
   as a guest's, also for another guest's window, so one guest cannot hand another, or a second instance of itself, the
   user's activation; a host policy's own prompt counts as a guest's dialog. A write
@@ -611,19 +611,19 @@ experimental (`RUNICDESK103`). What Runic enforces:
   guest when the clipboard changes: a guest in the background cannot snoop on it or replace what the user copies
   elsewhere (threat T14). A guest the user works in can read what the clipboard holds, as any focused application can;
   a host that does not trust a guest refuses reads, or narrows writes to plain text, in
-  `IRunicHostedWindowPolicy.ServiceAsync`, which also sees `RunicHostedServiceRequest.IsGuestActivated`. The host opens
+  `IRaxHostedWindowPolicy.ServiceAsync`, which also sees `RaxHostedServiceRequest.IsGuestActivated`. The host opens
   for a guest only `http`, `https` and `mailto` links and files the user gave it through the host (its open dialogs and
   drops, not a save dialog's destination, whose content the guest wrote), only while it is still the same file and only
   for the window the user works in, with the host launcher's own rules (no programs or scripts on Windows and macOS, no
   `mailto` attachments), at most five per ten seconds by default: a guest cannot start a program, open a settings page
   or flood the desktop with browser tabs unless the host's policy widens this (T15). The paths of a drop come from the
-  host's platform, never from a page; the drop's target label and effect are routing hints (T16). `RunicHostedLimits`
+  host's platform, never from a page; the drop's target label and effect are routing hints (T16). `RaxHostedLimits`
   bounds a guest's clipboard and monitor requests (20 a second), its launches, its requests that can activate a window
   (2 a second after a burst of 3) and its announcements (2 a second after a burst of 5).
 - **Screen reader announcements.** A guest's announcements speak through the host's window, so assistive technology
   attributes them to the host application. Only the window the user works in announces assertively, interrupting the
   screen reader; another window's announcements are polite, and their rate is bounded (T17). A host that does not trust
-  a guest refuses or rewords them in `IRunicHostedWindowPolicy.Present`.
+  a guest refuses or rewords them in `IRaxHostedWindowPolicy.Present`.
 - **Appearance and locale.** A guest's pages show the host's appearance (contrast, forced colours, reduced motion, text
   scale) and follow its locale, which the host sends; they never read the guest process's own desktop settings.
 - **What a guest can still word.** The guest chooses the titles, messages, details and button labels of its dialogs
@@ -631,12 +631,12 @@ experimental (`RUNICDESK103`). What Runic enforces:
   Update required" with a single Install button, or a File item "Quit HostApp", looks like the host's own. On macOS
   (a sheet) and GTK 4 (no title) only the box's attachment to the guest's window tells. This is the residual spoofing
   risk of threat T5: a host that does not trust a guest marks or refuses its texts in its policy, such as with the
-  guest's name before each dialog title (`IRunicHostedWindowPolicy.DialogAsync`, `Menu`), or refuses its message
+  guest's name before each dialog title (`IRaxHostedWindowPolicy.DialogAsync`, `Menu`), or refuses its message
   boxes.
 
 What it means for the guest application: **any process of the same user** that knows the guest's parameter can host
 it, see its pages and answer its dialogs, as such a process can already read its memory
-([what Runic does not protect against](#what-runic-protects-and-what-it-does-not)). `RunicGuestOptions.AcceptHost`
+([what Runic does not protect against](#what-runic-protects-and-what-it-does-not)). `RaxGuestOptions.AcceptHost`
 filters hosts by name and version for the product's sake; it is not a security boundary. A host can forge what its
 dialogs return and decide its windows' close, so a guest acts only on the files a dialog returned, as with its own
 dialogs. A host should treat a guest like any other program it starts: start only the executables it chose, and keep
@@ -720,7 +720,7 @@ What it means for applications:
 
 With `region-component/1` (**trusted component mode**), a region shows a guest's Window as a component in the host
 page's own document instead of in a frame: the host page loads the guest's component module, built by the `component`
-target of `@runic-artifex/vite-plugin-runic`, and the guest's Views render with the host page's theme and layout
+target of `@runic-artifex/vite-plugin-rax`, and the guest's Views render with the host page's theme and layout
 ([component mode](../specs/desktop/host-protocol.md#component-mode-region-component1)). Most of what frame mode holds
 does not hold here, by design:
 
@@ -728,8 +728,8 @@ does not hold here, by design:
   page, use its Bridge as the page does, patch its globals and use every permission the host page has. The host page
   can read the component's state and holds its token, so it can act as the guest's page. A shadow root separates
   styles, not code (T24).
-- **Both sides opt in.** The guest's application allows it per host with `RunicGuestOptions.AllowComponentEmbedding`,
-  and the host's policy decides it per window with `RunicHostedWindowDecision.EmbedComponent`. Without either, the
+- **Both sides opt in.** The guest's application allows it per host with `RaxGuestOptions.AllowComponentEmbedding`,
+  and the host's policy decides it per window with `RaxHostedWindowDecision.EmbedComponent`. Without either, the
   window can still show in a frame. Both filters read what the other side says about itself: they choose products, they
   do not authenticate them. **Embed components only of applications of your own vendor**, whose code you would ship in
   your own page.
@@ -777,7 +777,7 @@ design the user picked: members that replace the host's desktop values for that 
 enforces:
 
 - **Only the host's application sets it.** The override comes from the host's backend, over the authenticated channel
-  (`RunicHostedRegionOptions.Appearance`, `RunicHostedRegion.SetAppearanceAsync`). No page message sets or changes it:
+  (`RaxHostedRegionOptions.Appearance`, `RaxHostedRegion.SetAppearanceAsync`). No page message sets or changes it:
   a compromised host page cannot restyle a guest (T29), and the guest cannot send an override back.
 - **One window.** The guest applies it to that region window's pages only, a component's included. The guest's other
   Windows, the windows the region window owns and the host's own pages keep the desktop's appearance.
@@ -809,8 +809,8 @@ unsandboxed, or with the same file access.
 ### Elevated hosts and guests
 
 Administrative tools whose host and guest both need administrator rights, such as an installer that hosts a check
-tool, can opt into the **elevated pair**: the host sets `RunicGuestStartInfo.AllowElevatedGuest` and the guest
-`RunicGuestOptions.AllowElevatedHost`. A guest started by an elevated process inherits its elevation. What Runic
+tool, can opt into the **elevated pair**: the host sets `RaxGuestStartInfo.AllowElevatedGuest` and the guest
+`RaxGuestOptions.AllowElevatedHost`. A guest started by an elevated process inherits its elevation. What Runic
 enforces:
 
 - **Only this pair.** An elevated guest is hosted only when its parent process, the one that started it and not a newer
@@ -861,7 +861,7 @@ What the user's processes that do not run elevated can still do, and what they c
 
 ## CS-WebUI windows
 
-`Runic.Application.Views.CsWebUi` adds no admission of its own. Who can connect
+`RunicArtifex.Application.Views.CsWebUi` adds no admission of its own. Who can connect
 to a CS-WebUI window is decided by native WebUI: its local server, the token it
 writes into `webui.js` and its single-client default. That default admits the
 first local client that loads the window's page. A local process that reaches
@@ -869,27 +869,27 @@ the window's port before the browser does, on a shared machine also another
 user's process, becomes the window's client: it receives the page, WebUI's
 authentication cookie and the `webui.js` token, so it can call the window's
 Bridge, and WebUI refuses the browser's page. `SetPublic(true)`,
-serve-only mode (`RUNIC_APPLICATION_SERVE_ONLY=1`), multi-client configuration
+serve-only mode (`RAX_APPLICATION_SERVE_ONLY=1`), multi-client configuration
 and your own WebUI build are security decisions. A window that serves an
 embedded frontend through a file handler keeps WebUI's authentication cookie on,
 which WebUI otherwise turns off for the whole process. Runic does not review native
 WebUI's admission; for untrusted content or shared machines, prefer Runic Desktop
-([CS-WebUI security](../packages/dotnet/Runic.Application.Views.CsWebUi/README.md#security)).
-In Development, `dotnet runic dev` and the template's script debugging profile
+([CS-WebUI security](../packages/dotnet/RunicArtifex.Application.Views.CsWebUi/README.md#security)).
+In Development, `dotnet rax dev` and the template's script debugging profile
 open the browser's DevTools Protocol endpoint on loopback
 ([development server](#development-server)).
 
 ## Frontend packages and packed assets
 
 - **Lock files.** By default the build installs frontend packages only from a
-  lock file ([`RUNICBRIDGE026`](diagnostics.md#runicbridge026)); commit it, and commit
+  lock file ([`RAXBRIDGE026`](diagnostics.md#raxbridge026)); commit it, and commit
   `packages.lock.json` for NuGet.
 - **Packed assets are public.** Every file of the frontend build output that the
   asset packer includes ships to every user, and anyone can read it. Keep
   secrets out of the frontend: `.env` values that the bundler inlines, keys and
   source maps you do not want to publish. The
-  [packer README](../tools/Runic.Assets.Packer/README.md) lists what it leaves
-  out by default; exclude more with `RunicAssetsDistExclude`, and check what an
+  [packer README](../tools/RunicArtifex.Assets.Packer/README.md) lists what it leaves
+  out by default; exclude more with `RaxAssetsDistExclude`, and check what an
   archive contains before you ship it.
 - **Keep the lock file current.** A new application starts from the template's lock
   file, after which its dependencies are yours to update. Applications created

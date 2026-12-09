@@ -13,5 +13,5 @@ import { describe, type ViewDescription } from "./describe.js";
  * development build (the `development` export condition) describes clients; the production build returns `undefined`.
  */
 export function describeViewClient(client: unknown): ViewDescription | undefined {
-  return __RUNIC_DEVELOPMENT__ ? describe(client) : undefined;
+  return __RAX_DEVELOPMENT__ ? describe(client) : undefined;
 }

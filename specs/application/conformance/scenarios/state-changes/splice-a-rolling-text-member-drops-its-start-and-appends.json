@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.splice-a-rolling-text-member-drops-its-start-and-appends.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "A text member whose new value keeps the end of the old one, like a log that drops its oldest lines, is published as two splices: one that drops the start and one that appends.",

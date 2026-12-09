@@ -1,4 +1,4 @@
-# Creates a portable NVDA for the accessibility probe (Runic.Desktop.AccessibilityProbe --screen-reader nvda --nvda
+# Creates a portable NVDA for the accessibility probe (RunicArtifex.Desktop.AccessibilityProbe --screen-reader nvda --nvda
 # <Destination>\nvda.exe). The launcher is pinned by version and SHA-256 and must carry NV Access's valid Authenticode
 # signature; NV Access publishes its SHA-1 (https://api.nvaccess.org/nvdaUpdateCheck?versionType=stable). The probe
 # gives NVDA its own configuration, so nothing here changes the runner's settings.

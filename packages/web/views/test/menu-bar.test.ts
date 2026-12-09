@@ -9,16 +9,16 @@ const fixture = JSON.parse(readFileSync(new URL("../../../../specs/desktop/fixtu
   readonly menus: readonly MenuBarMenu[];
 };
 
-type Host = typeof globalThis & { __runicBridge?: unknown };
+type Host = typeof globalThis & { __raxBridge?: unknown };
 const controllers: MenuBarController[] = [];
 // A mock Bridge another test file left installed would otherwise be reused by installMockMenuBar.
 beforeEach(() => {
-  delete (globalThis as Host).__runicBridge;
+  delete (globalThis as Host).__raxBridge;
 });
 
 afterEach(() => {
   for (const controller of controllers.splice(0)) controller.dispose();
-  delete (globalThis as Host).__runicBridge;
+  delete (globalThis as Host).__raxBridge;
 });
 
 function controller(options?: Parameters<typeof createMenuBarController>[0]) {
@@ -106,7 +106,7 @@ test("invoke runs enabled items and reports disabled and stale ones", async () =
 });
 
 test("a host without the menu bar route leaves the controller unavailable", async () => {
-  // A host that does not serve runic.menu-bar answers released, as for any route it does not serve.
+  // A host that does not serve rax.menu-bar answers released, as for any route it does not serve.
   installMockBridge(createMockBridge());
   const bar = controller();
   await until(() => bar.current.status !== "connecting", "The controller kept connecting.");
@@ -117,7 +117,7 @@ test("a host without the menu bar route leaves the controller unavailable", asyn
 
 test("a host that rejects the menu bar request leaves the controller failed", async () => {
   const bridge = installMockBridge(createMockBridge());
-  bridge.intercept(({ route }) => route === "runic.menu-bar"
+  bridge.intercept(({ route }) => route === "rax.menu-bar"
     ? { ok: false, error: { kind: "rejected", reason: "invalid-request", message: "The menu bar request is invalid." } } : undefined);
   const bar = controller();
   await until(() => bar.current.status !== "connecting", "The controller kept connecting.");
@@ -131,9 +131,9 @@ test("the controller speaks menu bar page protocol 2 on the Views channel", asyn
   await until(() => bar.current.status === "ready", "The controller did not connect.");
   assert.equal(await bar.invoke(item(bar.current.menus, "file.new")), "executed");
   const calls = host.bridge.calls.map(call => [call.kind, call.route]);
-  assert.deepEqual(calls, [["hello", undefined], ["menu-bar-watch", "runic.menu-bar"], ["menu-bar-invoke", "runic.menu-bar"]]);
+  assert.deepEqual(calls, [["hello", undefined], ["menu-bar-watch", "rax.menu-bar"], ["menu-bar-invoke", "rax.menu-bar"]]);
   const invoke = host.bridge.calls.at(-1)!.message;
-  assert.deepEqual(invoke, { kind: "menu-bar-invoke", route: "runic.menu-bar", revision: host.revision, key: item(fixture.menus, "file.new").key });
+  assert.deepEqual(invoke, { kind: "menu-bar-invoke", route: "rax.menu-bar", revision: host.revision, key: item(fixture.menus, "file.new").key });
   // The host pushes each change of its revision while the controller watches; dispose stops the watch.
   const pushes: unknown[] = [];
   const stop = host.bridge.onMessage(message => pushes.push(JSON.parse(message)));
@@ -238,7 +238,7 @@ test("no keyboard requests on macOS, outside the page or with keyboard: false", 
     assert.deepEqual(requests, [], JSON.stringify(mock));
     assert.equal(bar.current.accessKeyHints, false);
     bar.dispose();
-    delete (globalThis as Host).__runicBridge;
+    delete (globalThis as Host).__raxBridge;
   }
 });
 
@@ -290,7 +290,7 @@ test("the mock host returns a lease under either spelling of the default owner a
   const lease = async (route: string, shortcuts: string) => JSON.parse(await host.bridge.request(JSON.stringify({
     kind: "menu-bar-shortcuts", route, session, shortcuts }))) as Record<string, any>;
   // The rename window (specs/desktop/menu-bar-page.md, "Rename window" and "Shortcut lease"): under either name of the
-  // route, "runic" and "rax" both return the lease.
+  // route, "rax" and "rax" both return the lease.
   for (const route of ["runic.menu-bar", "rax.menu-bar"]) {  // rax-rename: keep
     for (const owner of ["runic", "rax"]) {  // rax-rename: keep
       assert.equal((await lease(route, "app"))["state"]?.["shortcuts"], "app", route);

@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <RaxDesktopMinimalHost Condition="'$(RaxDesktopMinimalHost)' == ''">false</RaxDesktopMinimalHost>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RaxDesktopServer)' == 'Kestrel'">
+    <!-- A linker feature switch removes the unused builder path in NativeAOT. It is written also for the default,
+         false, so the trimmed application keeps only the default builder. -->
+    <RuntimeHostConfigurationOption Include="RunicArtifex.Desktop.MinimalHost" Value="$(RaxDesktopMinimalHost)" Trim="true" />
+  </ItemGroup>
+  <Target Name="RaxDesktopValidateHostProfile" BeforeTargets="PrepareForBuild">
+    <!-- The prefix keeps MSBuild from comparing as Booleans, where yes, on, no and off equal true or false; the
+         runtime switch accepts only true and false. -->
+    <Error Code="RAXDESK001" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk001"
+           Condition="'$(RaxDesktopMinimalHost)' != '' and 'value:$(RaxDesktopMinimalHost)' != 'value:true' and 'value:$(RaxDesktopMinimalHost)' != 'value:false'"
+           Text="RaxDesktopMinimalHost is '$(RaxDesktopMinimalHost)'; it must be true or false." />
+  </Target>
+</Project>

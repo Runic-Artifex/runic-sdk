@@ -16,7 +16,7 @@ type CaseHandlers<E> = {
 /**
  * Handles every case of a declared `$case` failure in the error channel:
  * the `ViewDomainFailure` of a `command` or `operation` whose .NET command
- * declares a `[RunicUnion]` failure. A missing or unknown case is a type error,
+ * declares a `[RaxUnion]` failure. A missing or unknown case is a type error,
  * and the Effect must have such a failure; other errors pass through.
  *
  * ```ts

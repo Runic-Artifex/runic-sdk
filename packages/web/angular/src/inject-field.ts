@@ -79,7 +79,7 @@ function textOf(event: Event | string): string {
  * ```ts
  * readonly editor = injectView(this.page);
  * readonly title = injectField(this.editor, EditorFields.title);
- * // <input [runicField]="title"> with RunicFieldDirective from @runic-artifex/angular/forms, or by hand:
+ * // <input [raxField]="title"> with RaxFieldDirective from @runic-artifex/angular/forms, or by hand:
  * // <input [value]="title.text()" (input)="title.inputText($event)" (blur)="title.commit()"
  * //        (compositionstart)="title.compositionStart()" (compositionend)="title.compositionEnd($event)">
  * ```

@@ -1,14 +1,14 @@
 using System.Threading.Channels;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Desktop;
-using Runic.Platform;
-using Runic.Platform.Runtime;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Desktop;
+using RunicArtifex.Platform;
+using RunicArtifex.Platform.Runtime;
 using StatusIconSample;
 
-const string ApplicationId = "dev.runic.examples.StatusIcon";
+const string ApplicationId = "dev.rax.examples.StatusIcon";
 
 // A second launch hands its arguments to the running instance and ends.
 var claim = await ApplicationInstance.ClaimAsync(ApplicationId, ApplicationLaunch.FromProcess(args));
@@ -22,18 +22,18 @@ var events = Channel.CreateUnbounded<object>();
 if (instance is not null) instance.Launched += (_, launch) => events.Writer.TryWrite(launch);
 
 var services = new ServiceCollection();
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 services.AddScoped<CounterViewModel>();
-services.AddRunicBridges();
-// IRunicWindowPresentation, which the counter's Hide command uses.
-services.AddRunicWindowService();
+services.AddRaxBridges();
+// IRaxWindowPresentation, which the counter's Hide command uses.
+services.AddRaxWindowService();
 // Registers the application's IDesktopStatusIcon and IDesktopLoginStartup, among the other platform services.
-services.AddRunicPlatformServices(ApplicationId);
+services.AddRaxPlatformServices(ApplicationId);
 await using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
 
 // The application starts without a window: only the icon in the desktop's status area.
 // The loop below ends on ShutdownRequested, so Ctrl+C and SIGTERM shut it down in order also without a window.
-return RunicDesktopHost.Run(provider, new DesktopHostOptions { HandlesShutdownWithoutWindow = true }, async host =>
+return RaxDesktopHost.Run(provider, new DesktopHostOptions { HandlesShutdownWithoutWindow = true }, async host =>
 {
     var icon = provider.GetRequiredService<IDesktopStatusIcon>();
     var startup = provider.GetRequiredService<IDesktopLoginStartup>();
@@ -60,7 +60,7 @@ return RunicDesktopHost.Run(provider, new DesktopHostOptions { HandlesShutdownWi
     if (await icon.ShowAsync(State()) is not PlatformResult<PlatformUnit>.Success)
         Console.Error.WriteLine("No status area is showing the icon yet; it appears once one starts.");
 
-    IRunicWindow? window = null;
+    IRaxWindow? window = null;
     Task? closed = null;
     await foreach (var item in events.Reader.ReadAllAsync())
     {
@@ -83,7 +83,7 @@ return RunicDesktopHost.Run(provider, new DesktopHostOptions { HandlesShutdownWi
         {
             if (window is null)
             {
-                window = await host.OpenWindowAsync<CounterWindow>(new RunicWindowOptions { Width = 480, Height = 320 }, context);
+                window = await host.OpenWindowAsync<CounterWindow>(new RaxWindowOptions { Width = 480, Height = 320 }, context);
                 closed = window.WaitForCloseAsync().AsTask();
             }
             else

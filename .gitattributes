@@ -22,7 +22,7 @@ eng/ci/*.patch text eol=lf -whitespace
 eng/ci/fixtures/diff-kind/*.diff text eol=lf -whitespace
 eng/ci/fixtures/diff-kind/*.gz binary
 # Pinned upstream protocol files: their SHA-256 is checked, so every checkout keeps upstream's bytes.
-packages/dotnet/Runic.Desktop/Internal/Wayland/*.xml -text
+packages/dotnet/RunicArtifex.Desktop/Internal/Wayland/*.xml -text
 .* text eol=lf
 *.ps1 text eol=crlf
 *.png binary

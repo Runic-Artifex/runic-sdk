@@ -1,5 +1,5 @@
 // bun run scaling [--update] [-- <suite arguments>]
-// Runs the scaling suite (tests/dotnet/Runic.Application.Scaling.Tests) against tests/scaling/budgets.json and prints
+// Runs the scaling suite (tests/dotnet/RunicArtifex.Application.Scaling.Tests) against tests/scaling/budgets.json and prints
 // the report (report.mjs). --update records the results without failing on a limit or a class, then rewrites each
 // measured entry's "measured" and "limit" (its class and sizes stay as written). Review the diff before committing it.
 import { spawnSync } from "node:child_process";
@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { report, resultsPath, suiteCases } from "./report.mjs";
 
 const root = resolve(fileURLToPath(import.meta.url), "../../..");
-const suite = resolve(root, "tests/dotnet/Runic.Application.Scaling.Tests");
+const suite = resolve(root, "tests/dotnet/RunicArtifex.Application.Scaling.Tests");
 const budgetsFile = resolve(root, "tests/scaling/budgets.json");
 
 // The budgets after an update: each measured entry records its values, and its limit becomes the larger size's value,
@@ -45,7 +45,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const update = own.includes("--update");
   const configuration = process.env.CONFIGURATION || "Release";
   const run = spawnSync("dotnet", ["run", "--project", suite, "-c", configuration, ...(extra.length ? ["--", ...extra] : [])], {
-    cwd: root, stdio: "inherit", env: { ...process.env, ...(update ? { RUNIC_SCALING_UPDATE: "1" } : {}) },
+    cwd: root, stdio: "inherit", env: { ...process.env, ...(update ? { RAX_SCALING_UPDATE: "1" } : {}) },
   });
   if (run.error) throw run.error;
   let results;

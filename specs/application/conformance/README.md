@@ -1,7 +1,7 @@
 # Views protocol 4 conformance corpus
 
 Portable vectors and scenarios for the [Runic Application Views protocol](../README.md), version 4: contract id
-`runic.views`, version 4. They are normative. An implementation in any language checks itself with two small
+`rax.views`, version 4. They are normative. An implementation in any language checks itself with two small
 runners, one for vectors and one for scenarios, and reports, for each vector case and scenario id, its own
 implementation identity and one outcome: pass, fail, unsupported (an optional capability it does not have) or excluded
 (a role it does not implement).
@@ -24,7 +24,7 @@ The runners:
   (`bun run conformance <implementation>`), which runs every case through a small adapter in the implementation's
   language ([`rax.conformance-adapter/1`](../../../eng/conformance/PROTOCOL.md)) and compares the outcomes with the
   implementation's [status file](status);
-- the .NET producer's own runner, in `tests/dotnet/Runic.Application.Testing.Tests/Conformance`;
+- the .NET producer's own runner, in `tests/dotnet/RunicArtifex.Application.Testing.Tests/Conformance`;
 - the TypeScript client's own runner, `packages/web/views/test/client-conformance.test.ts`.
 
 **Features an implementation has.** A runner takes the features an implementation has from the implementation's own
@@ -34,7 +34,7 @@ never keeps a list of its own. A scenario that [requires](#requirements) a featu
 
 ## Vectors
 
-A vector file follows [`vector.schema.json`](vector.schema.json) (format `runic.views.vector/1`) and holds the cases of
+A vector file follows [`vector.schema.json`](vector.schema.json) (format `rax.views.vector/1`) and holds the cases of
 one topic. Its `id` is `{area}.{file}`, and each case's `id` starts with it and is unique in the corpus. Every case has
 an `operation`, an `input` and one `expect`. `input.encoding` is `json` (the value is embedded), `utf8` (the bytes are
 the UTF-8 encoding of the string `value`) or `base64` (for bytes that are not UTF-8). A runner writes a `json` value
@@ -116,7 +116,7 @@ that).
 
 ## Scenarios
 
-A scenario file follows [`scenario.schema.json`](scenario.schema.json) (format `runic.views.scenario/1`). Its `id` is
+A scenario file follows [`scenario.schema.json`](scenario.schema.json) (format `rax.views.scenario/1`). Its `id` is
 `{set}.{file}.v{n}`. It describes one window whose root View is `view`, one of the [test Views](#test-views), with the
 model values of `arrange.model`, and lists `steps` in order. `roles` names the runners that execute it. `options` sets
 limits of the producer's window instead of its defaults: `inputBytes`, its input limit, and `pendingUploads`, the most
@@ -148,7 +148,7 @@ Each step has one action. `role` limits a step to one runner; `connection` names
 A `receive` step waits until the expected message is available, up to the runner's own timeout; time in the scenario
 passes only through `advance`. A producer runner's `expect` with `model` waits the same way: it reads the model again
 until every member matches, up to the same timeout. A runner scales its timeouts for slow machines, such as by
-`RAX_TEST_TIMEOUT_SCALE` for the driver or `RUNIC_TEST_TIMEOUT_SCALE` for the .NET runner. A scenario uses it to wait for work the producer does on its own, such as
+`RAX_TEST_TIMEOUT_SCALE` for the driver or `RAX_TEST_TIMEOUT_SCALE` for the .NET runner. A scenario uses it to wait for work the producer does on its own, such as
 a guard that a request asks, before its next step.
 
 Where the protocol leaves the order of messages open, such as a reply and the frame or reply of a request admitted
@@ -255,7 +255,7 @@ Expectations of the producer:
   runner waits for it as for a `receive` step.
 - `languages`: `{connection, value}`, the languages the producer reports for the connection after its `hello`, in
   order and in BCP 47 case ([client languages](../README.md#client-languages)), as the producer's API reports them
-  (in .NET, `RunicConnection.Languages`).
+  (in .NET, `RaxConnection.Languages`).
 
 ### Requirements
 
@@ -361,7 +361,7 @@ them:
 | `flushId` | string | The `id` of a `flush` push ([field flush](../README.md#field-flush)). |
 
 A producer derives the contract ids from the fingerprint of the `notes` View, or of the `retention` View for `contract`
-in its cases, `runic.views.fingerprint/1`
+in its cases, `rax.views.fingerprint/1`
 ([contract IR, Fingerprint](../contract-ir.md#fingerprint)), as [derived contracts](../contract-ir.md#derived-contracts)
 says:
 
@@ -373,7 +373,7 @@ The fingerprint depends only on the View's wire contract, so producers whose tes
 compute the same one, and the ids are comparable across producers: compare a producer's IR of the test Views with
 [`views.ir.json`](views.ir.json). Two parts still differ between producers by design:
 
-- `contract` contains the producer's View id (`Runic.Application.Testing.Tests.Conformance.NotesViewModel` or
+- `contract` contains the producer's View id (`RunicArtifex.Application.Testing.Tests.Conformance.NotesViewModel` or
   `….RetentionViewModel` in .NET);
 - the [projection](../contract-ir.md#projection) keeps the ids of the Views a member presents, so the fingerprint of a
   View with a content member, `notes` (`detail`) and `tabs` (`page`), and with it `confirmContract`, `focusContract`,

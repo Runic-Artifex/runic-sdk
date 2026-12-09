@@ -8,7 +8,7 @@ import { waitForBridgeIn } from "./transport.js";
 import { currentSlots } from "./scope.js";
 import { blobRef, type BlobGrant, type BlobRef } from "./blob-wire.js";
 
-export { blobsFeature, type BlobGrant, type BlobRef, type RunicBlob } from "./blob-wire.js";
+export { blobsFeature, type BlobGrant, type BlobRef, type RaxBlob } from "./blob-wire.js";
 
 /** The progress of an {@link upload}. */
 export interface UploadProgress {
@@ -44,7 +44,7 @@ export interface HostUploadRequest {
 }
 
 /**
- * An optional member of the host bridge (`globalThis.__runicBridge`): a host that sends uploads itself, such as the
+ * An optional member of the host bridge (`globalThis.__raxBridge`): a host that sends uploads itself, such as the
  * mock Bridge, implements it. It resolves with the HTTP status and the JSON text of the host's answer.
  */
 export interface HostUploads {
@@ -52,9 +52,9 @@ export interface HostUploads {
 }
 
 /**
- * Uploads a file to the .NET host of the current instance (the page's window, outside `RunicInstance.run`) and resolves
+ * Uploads a file to the .NET host of the current instance (the page's window, outside `RaxInstance.run`) and resolves
  * with its reference, which a command whose .NET parameter is a
- * `RunicUpload` takes. The content streams over HTTP, not over the Bridge, so the Bridge input limit does not apply;
+ * `RaxUpload` takes. The content streams over HTTP, not over the Bridge, so the Bridge input limit does not apply;
  * the window's upload limit does.
  *
  * Rejects with a BridgeError: `unavailable` when the host takes no uploads, `rejected` with reason `too-large` when the
@@ -107,8 +107,8 @@ function readAnswer(status: number, body: string): BlobRef {
 // The HTTP request: XMLHttpRequest, which reports upload progress; fetch where it is missing.
 function send(request: HostUploadRequest): Promise<{ readonly status: number; readonly body: string }> {
   const headers: Record<string, string> = {
-    "X-Runic-Upload-Token": request.token,
-    "X-Runic-Upload-Name": encodeURIComponent(request.name),
+    "X-Rax-Upload-Token": request.token,
+    "X-Rax-Upload-Name": encodeURIComponent(request.name),
     "Content-Type": request.type,
   };
   const Request = (globalThis as { XMLHttpRequest?: typeof XMLHttpRequest }).XMLHttpRequest;

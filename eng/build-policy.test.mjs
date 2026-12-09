@@ -15,7 +15,7 @@ test("an offline verification restore warns about missing audit data instead of 
   const packages = dotnet(["nuget", "locals", "global-packages", "--list"], root).stdout.replace(/^global-packages:\s*/, "").trim();
   const version = /Include="Microsoft\.Extensions\.DependencyInjection\.Abstractions" Version="([^"]+)"/
     .exec(readFileSync(resolve(root, "Directory.Packages.props"), "utf8"))[1];
-  const directory = mkdtempSync(join(tmpdir(), "runic-offline-audit-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-offline-audit-"));
   try {
     // The package comes from the repository's package folder; the only source is unreachable.
     writeFileSync(join(directory, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
@@ -40,8 +40,8 @@ test("an offline verification restore warns about missing audit data instead of 
     assert.equal(result.status, 0, output);
 
     const properties = JSON.parse(dotnet(["msbuild", "Offline.csproj", "-p:CI=true", "-nologo",
-      "-getProperty:RunicVerificationBuild,TreatWarningsAsErrors,NuGetAudit"], directory).stdout).Properties;
-    assert.deepEqual(properties, { RunicVerificationBuild: "true", TreatWarningsAsErrors: "true", NuGetAudit: "true" },
+      "-getProperty:RaxVerificationBuild,TreatWarningsAsErrors,NuGetAudit"], directory).stdout).Properties;
+    assert.deepEqual(properties, { RaxVerificationBuild: "true", TreatWarningsAsErrors: "true", NuGetAudit: "true" },
       "The verification build still audits with warnings as errors.");
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });

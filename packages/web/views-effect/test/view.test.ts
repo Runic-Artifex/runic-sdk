@@ -85,7 +85,7 @@ beforeEach(() => {
     return undefined;
   });
 });
-afterEach(() => { delete (globalThis as { __runicBridge?: unknown }).__runicBridge; });
+afterEach(() => { delete (globalThis as { __raxBridge?: unknown }).__raxBridge; });
 
 describe("connect", () => {
   test("closing the scope disposes the client", async () => {
@@ -112,7 +112,7 @@ describe("connect", () => {
     const rejected = await Effect.runPromise(Effect.flip(Effect.scoped(connect(() =>
       connectView<object>({ contract, route: "broken", members: {} })))));
     expect(rejected).toMatchObject({ _tag: "ViewRejected", message: "Not now", route: "broken" });
-    delete (globalThis as { __runicBridge?: unknown }).__runicBridge;
+    delete (globalThis as { __raxBridge?: unknown }).__raxBridge;
     const unavailable = await Effect.runPromise(Effect.flip(command(() => waitForBridge({ timeout: 0 }))));
     expect(unavailable._tag).toBe("ViewUnavailable");
   });
@@ -145,7 +145,7 @@ describe("clientLayer", () => {
     // A generated connect function returns the client with Symbol.dispose.
     const generated = () => connectCounter() as Promise<CounterClient & Disposable>;
     expectTypeOf(clientLayer(Counter, generated)).toEqualTypeOf<Layer.Layer<Counter, ViewError>>();
-    delete (globalThis as { __runicBridge?: unknown }).__runicBridge;
+    delete (globalThis as { __raxBridge?: unknown }).__raxBridge;
     const failed = await Effect.runPromise(Effect.flip(Effect.provide(Counter.useSync(counter => counter), clientLayer(Counter, () =>
       waitForBridge({ timeout: 0 }).then(() => connectCounter())))));
     expect(failed._tag).toBe("ViewUnavailable");

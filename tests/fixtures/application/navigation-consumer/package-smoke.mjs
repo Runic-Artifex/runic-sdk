@@ -15,19 +15,19 @@ const args = process.argv.slice(2);
 const keep = args.includes("--keep");
 const feed = resolve(args.find(arg => !arg.startsWith("--")) ?? join(root, "artifacts/packages/nuget"));
 const workspace = JSON.parse(readFileSync(join(root, "eng/workspace.json"), "utf8"));
-// Runic.Application.Views.CsWebUi may ship on a version of its own (eng/workspace.json).
-const version = packageVersion(workspace, "Runic.Application.Views.CsWebUi");
+// RunicArtifex.Application.Views.CsWebUi may ship on a version of its own (eng/workspace.json).
+const version = packageVersion(workspace, "RunicArtifex.Application.Views.CsWebUi");
 const packages = readFileSync(join(root, "Directory.Packages.props"), "utf8");
 const dependencyInjection = packages.match(/<PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="([^"]+)"/)?.[1];
 assert.ok(dependencyInjection, "The Microsoft.Extensions.DependencyInjection version was not found.");
-for (const id of ["Runic.Application.Views", "Runic.Application.Views.CsWebUi"])
+for (const id of ["RunicArtifex.Application.Views", "RunicArtifex.Application.Views.CsWebUi"])
   assert.ok(existsSync(join(feed, `${id}.${packageVersion(workspace, id)}.nupkg`)), `Pack ${id} ${packageVersion(workspace, id)} into ${feed} first.`);
 
 // The temporary tree has no parent workspace and its own package cache, so
 // only the packed Runic packages can satisfy the references.
-const directory = mkdtempSync(join(tmpdir(), "runic-navigation-consumer-"));
+const directory = mkdtempSync(join(tmpdir(), "rax-navigation-consumer-"));
 const env = { ...process.env, NUGET_PACKAGES: join(directory, "nuget-cache"), DOTNET_CLI_HOME: join(directory, "dotnet-home") };
-const properties = [`-p:RunicPackageVersion=${version}`, `-p:DependencyInjectionVersion=${dependencyInjection}`];
+const properties = [`-p:RaxPackageVersion=${version}`, `-p:DependencyInjectionVersion=${dependencyInjection}`];
 
 function run(command, commandArgs) {
   console.log(`> ${command} ${commandArgs.join(" ")}`);
@@ -43,7 +43,7 @@ try {
   copyFileSync(join(root, "global.json"), join(directory, "global.json"));
   writeFileSync(join(directory, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
 <configuration><packageSources><clear/><add key="candidate" value="${feed}"/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources>
-<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="Runic.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
+<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="RunicArtifex.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
 </configuration>`);
 
   const jit = run("dotnet", ["run", "--project", "NavigationConsumer.csproj", "-c", "Release", ...properties]);

@@ -6,10 +6,10 @@ WebSocket framing and the close handshake. The host decides everything else: wha
 scripts, origin and credential admission, and the Views protocol ([presentation host](../presentation-host.md)). The
 corpus fixes those decisions with a small [test application](#test-application), so a vector checks only the server.
 
-The rules below are normative for every server a Runic host uses: runic-server
-([`native/runic-server`](../../../native/runic-server), the Rust crate `rax_server` of D080.7), the planned C++ server
-on cpp-httplib (R7 C1) and later ones. They came from runic-server's own tests and the R4e research, which drove
-runic-server and a cpp-httplib server with the same client (R4e F4, open question 4; R7 T2-23).
+The rules below are normative for every server a Runic host uses: runic-artifex-server
+([`native/runic-artifex-server`](../../../native/runic-artifex-server), the Rust crate `rax_server` of D080.7), the planned C++ server
+on cpp-httplib (R7 C1) and later ones. They came from runic-artifex-server's own tests and the R4e research, which drove
+runic-artifex-server and a cpp-httplib server with the same client (R4e F4, open question 4; R7 T2-23).
 
 | File | Cases |
 | --- | --- |
@@ -36,16 +36,16 @@ Where a rule has a MUST part and a SHOULD part, they are separate cases: for exa
 that breaks the WebSocket protocol (`server.frames.unmasked`), and SHOULD send a close frame with code 1002 first
 (`server.frames.unmasked-close-code`).
 
-Sources: RFC 9110 (HTTP semantics), RFC 9112 (HTTP/1.1), RFC 6455 (WebSocket), and runic-server's
-[`server.rs`](../../../native/runic-server/src/server.rs), [`host.rs`](../../../native/runic-server/src/host.rs),
-[`files.rs`](../../../native/runic-server/src/files.rs) and
-[`websocket.rs`](../../../native/runic-server/src/websocket.rs), cited below as `file:line` at `main` c574ee0.
+Sources: RFC 9110 (HTTP semantics), RFC 9112 (HTTP/1.1), RFC 6455 (WebSocket), and runic-artifex-server's
+[`server.rs`](../../../native/runic-artifex-server/src/server.rs), [`host.rs`](../../../native/runic-artifex-server/src/host.rs),
+[`files.rs`](../../../native/runic-artifex-server/src/files.rs) and
+[`websocket.rs`](../../../native/runic-artifex-server/src/websocket.rs), cited below as `file:line` at `main` c574ee0.
 
 ## Rules
 
 ### Requests and responses
 
-| Rule | Level | Requirement | Source | runic-server |
+| Rule | Level | Requirement | Source | runic-artifex-server |
 | --- | --- | --- | --- | --- |
 | <a id="host-check"></a>`host-check` | MUST | A loopback listener answers a request (an upgrade too) whose `Host` is not `localhost` or a loopback address at the bound port with **421**, before the host sees it. A `Host` without a port, or an HTTP/1.0 request without `Host`, is refused the same way. | [presentation host](../presentation-host.md#security-policy); RFC 9110 §15.5.20 (421) | `host.rs:8-46`, `server.rs:693-697` |
 | <a id="host-missing"></a>`host-missing` | MUST | An HTTP/1.1 request without `Host` gets **400**, before the host sees it. | RFC 9112 §3.2 | `server.rs:689-692` |
@@ -68,7 +68,7 @@ Sources: RFC 9110 (HTTP semantics), RFC 9112 (HTTP/1.1), RFC 6455 (WebSocket), a
 
 The test application's `/file` is the 10 bytes `0123456789`.
 
-| Rule | Level | Requirement | Source | runic-server |
+| Rule | Level | Requirement | Source | runic-artifex-server |
 | --- | --- | --- | --- | --- |
 | <a id="file-bodies"></a>`file-bodies` | MUST | A file body is sent whole with its `Content-Length` and the host's `Content-Type`; `HEAD` sends the headers only; a missing file gets 404 with no body and no `Content-Type`. | RFC 9110 §9.3.2; Runic | `files.rs:25-77` |
 | <a id="accept-ranges"></a>`accept-ranges` | MAY | A file body sent with 200 carries `Accept-Ranges: bytes`. | RFC 9110 §14.3 | `files.rs:43-45` |
@@ -80,7 +80,7 @@ The test application's `/file` is the 10 bytes `0123456789`.
 
 ### WebSocket
 
-| Rule | Level | Requirement | Source | runic-server |
+| Rule | Level | Requirement | Source | runic-artifex-server |
 | --- | --- | --- | --- | --- |
 | <a id="ws-handshake"></a>`ws-handshake` | MUST | A `GET` with `Upgrade: websocket` (any case), a `Connection` that includes the `upgrade` token, version 13 and a key, that the host accepts, gets 101 with `Upgrade`, `Connection`, the `Sec-WebSocket-Accept` of RFC 6455 §1.3, no `Content-Length`, the subprotocol the host chose or none, and no extension. A message the host sends as it accepts follows the 101. | RFC 6455 §4.2.1, §4.2.2, §9.1 | `server.rs:671-678`, `websocket.rs:480-548` |
 | <a id="ws-version"></a>`ws-version` | MUST, SHOULD | An upgrade with another `Sec-WebSocket-Version` gets a 4xx with `Sec-WebSocket-Version: 13` (MUST), and that 4xx is 426 (SHOULD). | RFC 6455 §4.2.2, §4.4 | `server.rs:700-702`, `websocket.rs:490-505` |
@@ -100,9 +100,9 @@ The test application's `/file` is the 10 bytes `0123456789`.
 | <a id="ws-host-close"></a>`ws-host-close` | MUST | The host's close is written after the messages it sent before it, with its code and reason; the peer's answer is reported to the host. | Runic | `websocket.rs:244-302` |
 | <a id="ws-close-invalid"></a>`ws-close-invalid` | SHOULD | A close frame with a code outside the accepted ranges (such as 999, 1005 or 2000), or a one-byte payload, gets a close with 1002; a reason that is not UTF-8 gets 1007. | RFC 6455 §5.5.1, §7.4, §8.1 | `websocket.rs:831-845` |
 
-Not normative, so not in the corpus: the default headers on a 101 (runic-server adds them, cpp-httplib cannot); pings
-the server sends itself, and idle timeouts (runic-server has none; a quiet Views connection must stay open); how long
-the server waits for the peer's close answer (runic-server: 5 s, `websocket.rs:49`).
+Not normative, so not in the corpus: the default headers on a 101 (runic-artifex-server adds them, cpp-httplib cannot); pings
+the server sends itself, and idle timeouts (runic-artifex-server has none; a quiet Views connection must stay open); how long
+the server waits for the peer's close answer (runic-artifex-server: 5 s, `websocket.rs:49`).
 
 ### Questions for the maintainer
 
@@ -117,11 +117,11 @@ the server waits for the peer's close answer (runic-server: 5 s, `websocket.rs:4
    case today and its missing close frames are `deviation` rows until S1.
 4. **Malformed `Range`** (`ranges-invalid`): MAY, pinned to 200. cpp-httplib answers 416 before routing.
    *Recommendation:* pin 200, so a Runic host answers one way, and let the C++ server record a `deviation`.
-5. **An invalid `Host` value**, such as `localhost:+8080`: RFC 9112 §3.2 asks for 400; runic-server answers 421 and
+5. **An invalid `Host` value**, such as `localhost:+8080`: RFC 9112 §3.2 asks for 400; runic-artifex-server answers 421 and
    the corpus has no case. *Recommendation:* answer 400 for a value that does not parse as `uri-host [":" port]` and
    421 for a well-formed foreign one, then add the cases. This needs the exact grammar decided first.
 6. **Absolute-form targets** (`GET http://127.0.0.1:p/x HTTP/1.1`): RFC 9112 §3.2.2 says an origin server uses the
-   target's authority and ignores `Host`; runic-server checks `Host` and passes the path to the host. No case yet.
+   target's authority and ignores `Host`; runic-artifex-server checks `Host` and passes the path to the host. No case yet.
    *Recommendation:* refuse an absolute-form target on a loopback listener with 400; browsers never send it to an
    origin server.
 7. **A second implementation now:** the .NET host's default server (Kestrel) could run this corpus as `dotnet-kestrel`.
@@ -198,14 +198,14 @@ its file's `id` as its set and the role `server`. It starts the server with the 
 (`server.start`), runs the steps against the port it reports, and stops it ([PROTOCOL.md](../../../eng/conformance/PROTOCOL.md#desktop-server-desktop-server1)):
 
 ```sh
-bun run conformance rax-server                # every case through runic-server's adapter
+bun run conformance rax-server                # every case through runic-artifex-server's adapter
 bun run conformance rax-server --set server.frames
 bun run conformance rax-server --only range
 bun run conformance cases                     # cases.json is current
 ```
 
-runic-server's adapter is [`native/crates/server-conformance`](../../../native/crates/server-conformance), a test tool
-on runic-server's Rust API that is never shipped. It lives outside `native/runic-server` so that a corpus change does
+runic-artifex-server's adapter is [`native/crates/server-conformance`](../../../native/crates/server-conformance), a test tool
+on runic-artifex-server's Rust API that is never shipped. It lives outside `native/runic-artifex-server` so that a corpus change does
 not run the native server's workflow (and its macOS jobs). `status/rax-server.json` records its outcomes: all 114
 pass.
 

@@ -4,7 +4,7 @@ This is the Runic Application Views protocol, version 4, between a **producer** 
 Views and their state) and a **client** (the page runtime that shows them). It is a message protocol: the client
 sends requests and receives one reply per request, and the producer pushes messages to the client.
 
-Runic ships and supports one producer, the generated .NET bridges of `Runic.Application.Views`, and one client,
+Runic ships and supports one producer, the generated .NET bridges of `RunicArtifex.Application.Views`, and one client,
 `@runic-artifex/views` with the generated TypeScript clients. The protocol is specified so that other implementations
 are possible, in any language; this document does not claim that any exist. The specification is normative, and the
 [conformance corpus](conformance/README.md) lets an implementation check itself. How Runic's implementations map the
@@ -21,7 +21,7 @@ protocol to .NET and TypeScript is in the [language mappings](language-mappings.
 | [collection-deltas.md](collection-deltas.md) | Protocol 3's collection delta frames, kept with their fixtures while the .NET state tracker's tests read them |
 
 The key words MUST, MUST NOT, SHOULD and MAY are used as in RFC 2119. The independent MessageFormat 2 specification is
-maintained by [Runic Translations](https://github.com/Runic-Artifex/runic-translations-sdk).
+maintained by [Runic Translations](https://github.com/Runic-Artifex/translations).
 
 ## Conventions
 
@@ -64,10 +64,10 @@ it. Operations do not: they belong to the window.
 
 ### Host bridge (page)
 
-In a web page, the host's script installs the transport as `globalThis.__runicBridge`, an object with this shape:
+In a web page, the host's script installs the transport as `globalThis.__raxBridge`, an object with this shape:
 
 ```ts
-interface RunicBridgeClient {
+interface RaxBridgeClient {
   isConnected(): boolean;
   request(message: string): Promise<string>;
   onMessage(listener: (message: string) => void): () => void;
@@ -94,7 +94,7 @@ interface RunicBridgeClient {
   `{"ok":false,"state":null,"error":{"kind":"released","message":"This View was released."}}`, so a cached protocol-3
   page reports its protocol diagnostic. The first `call` of a page SHOULD also write one warning to the page console
   that names the call and points to `request`, since code written for protocol 3 otherwise sees only released Views.
-- A client that finds a `__runicBridge` without `request` reports that the host implements protocol 3 or earlier
+- A client that finds a `__raxBridge` without `request` reports that the host implements protocol 3 or earlier
   (see [Handshake](#handshake)).
 - Each `onMessage` and `onConnectionChange` registration is its own: a function registered twice is called twice, and
   each returned function removes only its own registration. A listener never receives the same connection state twice
@@ -125,57 +125,57 @@ A host script whose transport has a [mailbox](#receive) runs the connection's `r
 #### Shared globals
 
 One page can load several copies of `@runic-artifex/views`, for example from two bundles, and the development client
-of `@runic-artifex/vite-plugin-runic` reads its diagnostics. They find each other through `__runicBridge` and through
+of `@runic-artifex/vite-plugin-rax` reads its diagnostics. They find each other through `__raxBridge` and through
 these registered symbols (`Symbol.for`), so the keys and their shapes are part of the page contract of the TypeScript
-client. Every key starts with `runic.views.`. A release may add a key; renaming one or changing its shape is breaking.
+client. Every key starts with `rax.views.`. A release may add a key; renaming one or changing its shape is breaking.
 Another client implementation for the web SHOULD use the same keys. The development build and the production build of
 one release (the `development` export condition, since 0.20) are two such copies: a page that loads both shares its
 state through these keys.
 
 | Key | Set on | Contract |
 | --- | --- | --- |
-| `runic.views.generated-client-runtime` | `globalThis` | The page's runtime of generated clients for the current `__runicBridge`: its connection, routes, presentations and operations. It is the only `onMessage` listener and dispatches pushes by `route`. |
-| `runic.views.diagnostics` | `globalThis` | A `Set` of listener functions. Each is called with a `BridgeDiagnostic`: `kind` (`error` or `operation`), `code`, `message`, and optionally `route`, `detail`, `member`, `requestId` and, for local observers only, `error`. `code` is an open set; a listener ignores codes and fields it does not know. |
-| `runic.views.connection` | `globalThis` | `{ listeners, state, requested, start, closed, closedListeners, draining, drainingListeners }`: a `Set` of listener functions called with the page's `BridgeConnectionState` on each change, and the latest state. `closed` is `true` from a [`closing`](#window-close) push until the next connection, and `closedListeners` is a `Set` of functions called with each change of it, through which every copy reports the state `closed`. `draining` (0.19) is `true` from a `closing` push with `draining: true` until that connection ends or a new one opens, and `drainingListeners` is a `Set` of functions called with each change of it. The first View that connects starts it. A copy of `@runic-artifex/views` sets `start`, a function that starts it, when it loads; a reader that wants the state before a View connects (the Vite development client) sets `requested` to `true`, which a copy that loads later honours, and calls `start` if it is set. |
-| `runic.views.inspector` | `globalThis` | `{ listeners, requested }`: the development state inspector. A reader (the Vite development client) adds a listener function to the `Set` and sets `requested` to `true`; only then does each copy of `@runic-artifex/views` call the listeners, with `{ kind: "state", route, contract, revision, epoch, presentations, state }` (`contract` since 0.21) when the state its presentations receive changes, `{ kind: "closed", route }` when a route closes, and `{ kind: "superseded", route, member, epoch, revision }` when the producer answered a `command` `superseded`. `state` is the exposed state; a listener must not change it. A listener ignores kinds and fields it does not know. Since 0.15. |
-| `runic.views.calls` | An instance's slots (`globalThis` for the page instance) | `{ listeners, requested, devtools, sequence, trace }`: the development Bridge-call channel. A reader (the Vite development client) adds a listener function to the `Set` and sets `requested` to `true`; only then does each copy of `@runic-artifex/views` report each call of a generated client twice: `{ phase: "start", id, kind, request, route, contract, member, start }`, synchronously in the caller's stack, and `{ phase: "end", …, end, duration, outcome, revision?, reason?, error? }` once it settled. `kind` is `command`, `set`, `write`, `can`, `region`, `operation` or `query`; `request` is the wire request kind; `outcome` is `ok`, `error` or `cancelled`; times are `performance.now()` milliseconds. `id` is the next value of `sequence`, which every copy shares; it is local to the page and not sent. A reader that exports traces sets `trace`, a function that returns a call's W3C trace context `{ traceparent, tracestate? }`; each event then carries it as `trace`, and the call's requests carry it to the producer ([trace context](#trace-context)). The end event carries `handler: { name, start, end, duration }` when the producer named the call's handler ([handler timing](#handler-timing)). While a reader listens and `devtools` is not `false`, each copy also runs the call in a `console.createTask` task where the engine has it; drawing the calls, such as the Vite development client's Performance track, is the reader's. Without a reader a copy reads only this key. Only the development build reports calls: the production build neither reads this key nor tags calls. A listener ignores phases and fields it does not know. Since 0.20. |
-| `runic.views.presentation-refresh` | A connected client's `dispose` function | A non-enumerable function that reads the route's state again before a framework binding's keep-alive pool hands the client over. Since 0.20. |
-| `runic.views.presentation-bridge` | A connected client's `dispose` function | A non-enumerable reference to the Bridge the client connected over. A framework binding's keep-alive pool hands the client over only while the client's instance uses that Bridge. Since 0.21. |
-| `runic.views.describe` | A connected client's `dispose` function | Development build only: a non-enumerable function that returns `{ view, route, contract, revision, presentations, released }`, which the framework bindings' DevTools labels read (`describeViewClient` in `@runic-artifex/views/bindings`). The production build sets none. Since 0.21. |
-| `runic.views.diagnosticReported` | An error | `true` once a diagnostic reported the error, so each error is reported once. |
-| `runic.views.unavailableReported` | `globalThis` | `true` once the page reported that it has no `__runicBridge`. |
-| `runic.views.BridgeError`, `runic.views.BridgeOperationUncertainError` | An error | `true` on errors of that class, so `instanceof` holds across copies. |
-| `runic.views.BridgeOutcome` | An outcome | A non-enumerable `true` that `isBridgeOutcome` checks. |
-| `runic.views.mockFailure` | An error | The declared failure of an error from `mockFailure()` (`@runic-artifex/views/mock`). |
-| `runic.views.current-instance` | `globalThis` | While `RunicInstance.run` runs synchronously, that instance's slots (`globalThis` itself for the page instance); otherwise absent, and each copy uses its default instance. Every copy reads it, so a generated client of another bundle connects in the same instance. Since 0.18. |
-| `runic.views.instance` | A `RunicInstance` | A non-enumerable property: the instance's slots, so a copy that did not create the instance finds them. Since 0.18. |
-| `runic.views.client-languages` | `globalThis` | `false` while `configureClientLanguages({ send: false })` is in effect. Since 0.18. |
+| `rax.views.generated-client-runtime` | `globalThis` | The page's runtime of generated clients for the current `__raxBridge`: its connection, routes, presentations and operations. It is the only `onMessage` listener and dispatches pushes by `route`. |
+| `rax.views.diagnostics` | `globalThis` | A `Set` of listener functions. Each is called with a `BridgeDiagnostic`: `kind` (`error` or `operation`), `code`, `message`, and optionally `route`, `detail`, `member`, `requestId` and, for local observers only, `error`. `code` is an open set; a listener ignores codes and fields it does not know. |
+| `rax.views.connection` | `globalThis` | `{ listeners, state, requested, start, closed, closedListeners, draining, drainingListeners }`: a `Set` of listener functions called with the page's `BridgeConnectionState` on each change, and the latest state. `closed` is `true` from a [`closing`](#window-close) push until the next connection, and `closedListeners` is a `Set` of functions called with each change of it, through which every copy reports the state `closed`. `draining` (0.19) is `true` from a `closing` push with `draining: true` until that connection ends or a new one opens, and `drainingListeners` is a `Set` of functions called with each change of it. The first View that connects starts it. A copy of `@runic-artifex/views` sets `start`, a function that starts it, when it loads; a reader that wants the state before a View connects (the Vite development client) sets `requested` to `true`, which a copy that loads later honours, and calls `start` if it is set. |
+| `rax.views.inspector` | `globalThis` | `{ listeners, requested }`: the development state inspector. A reader (the Vite development client) adds a listener function to the `Set` and sets `requested` to `true`; only then does each copy of `@runic-artifex/views` call the listeners, with `{ kind: "state", route, contract, revision, epoch, presentations, state }` (`contract` since 0.21) when the state its presentations receive changes, `{ kind: "closed", route }` when a route closes, and `{ kind: "superseded", route, member, epoch, revision }` when the producer answered a `command` `superseded`. `state` is the exposed state; a listener must not change it. A listener ignores kinds and fields it does not know. Since 0.15. |
+| `rax.views.calls` | An instance's slots (`globalThis` for the page instance) | `{ listeners, requested, devtools, sequence, trace }`: the development Bridge-call channel. A reader (the Vite development client) adds a listener function to the `Set` and sets `requested` to `true`; only then does each copy of `@runic-artifex/views` report each call of a generated client twice: `{ phase: "start", id, kind, request, route, contract, member, start }`, synchronously in the caller's stack, and `{ phase: "end", …, end, duration, outcome, revision?, reason?, error? }` once it settled. `kind` is `command`, `set`, `write`, `can`, `region`, `operation` or `query`; `request` is the wire request kind; `outcome` is `ok`, `error` or `cancelled`; times are `performance.now()` milliseconds. `id` is the next value of `sequence`, which every copy shares; it is local to the page and not sent. A reader that exports traces sets `trace`, a function that returns a call's W3C trace context `{ traceparent, tracestate? }`; each event then carries it as `trace`, and the call's requests carry it to the producer ([trace context](#trace-context)). The end event carries `handler: { name, start, end, duration }` when the producer named the call's handler ([handler timing](#handler-timing)). While a reader listens and `devtools` is not `false`, each copy also runs the call in a `console.createTask` task where the engine has it; drawing the calls, such as the Vite development client's Performance track, is the reader's. Without a reader a copy reads only this key. Only the development build reports calls: the production build neither reads this key nor tags calls. A listener ignores phases and fields it does not know. Since 0.20. |
+| `rax.views.presentation-refresh` | A connected client's `dispose` function | A non-enumerable function that reads the route's state again before a framework binding's keep-alive pool hands the client over. Since 0.20. |
+| `rax.views.presentation-bridge` | A connected client's `dispose` function | A non-enumerable reference to the Bridge the client connected over. A framework binding's keep-alive pool hands the client over only while the client's instance uses that Bridge. Since 0.21. |
+| `rax.views.describe` | A connected client's `dispose` function | Development build only: a non-enumerable function that returns `{ view, route, contract, revision, presentations, released }`, which the framework bindings' DevTools labels read (`describeViewClient` in `@runic-artifex/views/bindings`). The production build sets none. Since 0.21. |
+| `rax.views.diagnosticReported` | An error | `true` once a diagnostic reported the error, so each error is reported once. |
+| `rax.views.unavailableReported` | `globalThis` | `true` once the page reported that it has no `__raxBridge`. |
+| `rax.views.BridgeError`, `rax.views.BridgeOperationUncertainError` | An error | `true` on errors of that class, so `instanceof` holds across copies. |
+| `rax.views.BridgeOutcome` | An outcome | A non-enumerable `true` that `isBridgeOutcome` checks. |
+| `rax.views.mockFailure` | An error | The declared failure of an error from `mockFailure()` (`@runic-artifex/views/mock`). |
+| `rax.views.current-instance` | `globalThis` | While `RaxInstance.run` runs synchronously, that instance's slots (`globalThis` itself for the page instance); otherwise absent, and each copy uses its default instance. Every copy reads it, so a generated client of another bundle connects in the same instance. Since 0.18. |
+| `rax.views.instance` | A `RaxInstance` | A non-enumerable property: the instance's slots, so a copy that did not create the instance finds them. Since 0.18. |
+| `rax.views.client-languages` | `globalThis` | `false` while `configureClientLanguages({ send: false })` is in effect. Since 0.18. |
 
 #### Runic instances
 
 Since 0.18 the page runtime belongs to a **Runic instance**, so that several Runic guests, or a guest inside a host page,
 can share one document.
 
-- The **page instance** is the document's own. Its slots are `globalThis`: its Bridge is `__runicBridge`, which the served
+- The **page instance** is the document's own. Its slots are `globalThis`: its Bridge is `__raxBridge`, which the served
   host script installs, and its state is at the keys above. A page that never creates another instance behaves exactly
   as before, and the Vite development client reads the page instance.
-- `createRunicInstance({ bridge })` creates another instance from a module export, with a Bridge it is given instead of
-  `__runicBridge`. Its slots are a plain object of its own: every key of this section that is set on `globalThis` for the
+- `createRaxInstance({ bridge })` creates another instance from a module export, with a Bridge it is given instead of
+  `__raxBridge`. Its slots are a plain object of its own: every key of this section that is set on `globalThis` for the
   page instance is set there for it, with the same shape. Two instances share no runtime, connection, connection state,
   diagnostics, translated text and window locale, appearance, fields, kept clients or reported missing views.
-- Code runs in an instance through `RunicInstance.run(fn)`: what `fn` calls synchronously, including a generated
+- Code runs in an instance through `RaxInstance.run(fn)`: what `fn` calls synchronously, including a generated
   `connect{View}`, belongs to that instance, and what it starts (a View, a controller, a subscription) keeps it. Outside
   `run` the current instance is the copy's **default instance** (`defaultInstance()`): the page instance, except in a
   component bundle (below). The framework bindings provide an instance to a subtree
-  (`RunicInstanceProvider` in React, `provideRunicInstance` in Vue and Angular, `setRunicInstance` in Svelte,
-  `CurrentRunicInstance` in `@runic-artifex/views-effect`).
-- `RunicInstance.dispose()` ends an instance other than the page instance: its runtime stops listening to its Bridge,
+  (`RaxInstanceProvider` in React, `provideRaxInstance` in Vue and Angular, `setRaxInstance` in Svelte,
+  `CurrentRaxInstance` in `@runic-artifex/views-effect`).
+- `RaxInstance.dispose()` ends an instance other than the page instance: its runtime stops listening to its Bridge,
   and its Views report `disconnected`.
 - Document-level resources stay with the document: `installNavigationPath` and `installBackNavigation` own the page's
   history, and `installErrorReporting` in an instance other than the page instance reports only the errors its runtime
   catches, not the document's uncaught errors.
 - A **component bundle** (`@runic-artifex/views/experimental`, built by the `component` target of
-  `@runic-artifex/vite-plugin-runic`) carries its own copy of the package. Each element of its custom element creates
+  `@runic-artifex/vite-plugin-rax`) carries its own copy of the package. Each element of its custom element creates
   an instance on its own Bridge and mounts the guest's Views in its shadow root inside that instance. The copy's default
   instance is that element's instance while exactly one element of the bundle is connected; with none or several it is
   a disposed instance without a Bridge, in which a connect call rejects as `unavailable`. Code of a component that runs
@@ -190,7 +190,7 @@ The first request on each connection is `hello`:
 
 ```json
 {"kind":"hello","protocol":4,"session":"6f1c2a9e-0d4b-4c51-9a83-5d2f7e1b0c44","client":{"name":"@runic-artifex/views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
-{"ok":true,"protocol":4,"implementation":{"name":"Runic.Application.Views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
+{"ok":true,"protocol":4,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
 ```
 
 | Member | Contract |
@@ -273,11 +273,11 @@ The lease value joined the window in 0.25: a 0.24 host accepts only `"runic"`, s
   a reserved route under both names, with the same handler and state, and answers and pushes under the name the
   connection used: a watch of `rax.menu-bar` is pushed with `"route":"rax.menu-bar"`.
 - **Ends.** The window ends with 2.0, together with the old-name build guards of D079.11. From then on, today's
-  spellings are ordinary names: a producer named `Runic.Application.Views` is another producer, and a route that starts
-  with `runic.` is not a route.
+  spellings are ordinary names: a producer named `RunicArtifex.Application.Views` is another producer, and a route that starts
+  with `rax.` is not a route.
 - The window does not change any other rule: a client refuses a producer of another protocol version
-  ([client rules](#handshake)) whatever its names. The page globals (`__runicBridge`, the
-  [shared keys](#shared-globals) `runic.views.*`) are not matched between a client and a producer and are not part of
+  ([client rules](#handshake)) whatever its names. The page globals (`__raxBridge`, the
+  [shared keys](#shared-globals) `rax.views.*`) are not matched between a client and a producer and are not part of
   the window.
 
 ## Features
@@ -731,7 +731,7 @@ also within one publication, and an object member that becomes `null` and an obj
 that added them. A move changes no cell.
 
 **Row conflicts.** The application may check the rows of a collection as a whole instead (the .NET
-`[RunicRowEditor(Conflicts = RunicRowConflicts.Row)]`): a write of any cell of a row is then based on the row's
+`[RaxRowEditor(Conflicts = RaxRowConflicts.Row)]`): a write of any cell of a row is then based on the row's
 version, the revision of the last publication that changed anything in the row, so a cell that another writer left
 alone conflicts too when they changed the row meanwhile. The client sends the same request either way.
 
@@ -1565,7 +1565,7 @@ from the page:
   count the rest, and add the count to `dropped` of the next report it logs.
 
 The `.NET` producer logs each report as event 1150 `PageError` (Error) in the category
-`Runic.Application.Views.Page`, at most 10 per connection and 30 per window a minute, and event 1151
+`RunicArtifex.Application.Views.Page`, at most 10 per connection and 30 per window a minute, and event 1151
 `PageErrorsSuppressed` or 1152 `WindowPageErrorsSuppressed` (Warning) once a minute when it starts counting. It cuts
 `message` and `url` at 2048 characters, `stack` at 8192 and `name` and `route` at 128, and starts every stack line with
 `    | `. Its minutes are fixed, not sliding: a connection's or the window's minute starts with the first report after
@@ -1590,9 +1590,9 @@ Feature `trace-context/1`. A client lists it when it implements it; a producer t
   call that a reader of the development Bridge-call channel gave a trace context ([Shared globals](#shared-globals)),
   so a page without the Vite development client and an OTLP export sends none, and its production build neither lists
   the feature nor sends the member.
-- **Producer.** It MAY ignore the member; it reads it only while it records spans. `Runic.Application.Views` parses it
-  only while its `ActivitySource` (`Runic.Application.Views`) has a listener, and makes it the remote parent of the
-  request's first `runic.bridge.*` span (kind `Server`), which the call's own spans, such as those of the ViewModel, then
+- **Producer.** It MAY ignore the member; it reads it only while it records spans. `RunicArtifex.Application.Views` parses it
+  only while its `ActivitySource` (`RunicArtifex.Application.Views`) has a listener, and makes it the remote parent of the
+  request's first `rax.bridge.*` span (kind `Server`), which the call's own spans, such as those of the ViewModel, then
   follow. A `trace` that is not an object, or whose `traceparent` does not parse, is ignored: tracing never fails a
   request.
 
@@ -1600,8 +1600,8 @@ Feature `trace-context/1`. A client lists it when it implements it; a producer t
 
 Feature `handler-timing/1`. A client lists it when it implements it. A producer lists it **only in development**, the
 mode in which it may also send [failure detail](#failure-detail); how an application runs a producer in development is
-the producer's own configuration ([language mappings](language-mappings.md)). `Runic.Application.Views` lists it when
-`DOTNET_ENVIRONMENT`, or else `ASPNETCORE_ENVIRONMENT`, is `Development`, which `dotnet runic dev` sets.
+the producer's own configuration ([language mappings](language-mappings.md)). `RunicArtifex.Application.Views` lists it when
+`DOTNET_ENVIRONMENT`, or else `ASPNETCORE_ENVIRONMENT`, is `Development`, which `dotnet rax dev` sets.
 
 - **Client.** On a connection that uses the feature, a request of a call MAY carry `timing: true`, which asks for the
   handler's timing. `@runic-artifex/views` implements the feature in its development build only, and sends `timing` only
@@ -1611,8 +1611,8 @@ the producer's own configuration ([language mappings](language-mappings.md)). `R
   and never to parse, and `duration` is the milliseconds from the start of the call to
   its end, as the producer measured them. A producer times the handlers of commands, setters, checked writes (path
   writes included, with the row editor as their handler) and operation admissions; a `can`, and the other requests,
-  carry no `handler`. `Runic.Application.Views` names the ViewModel type and the C# member (`EditorViewModel.Save`) and
-  times the requests it traces as `runic.bridge.*`. A producer without the feature in use never sends it.
+  carry no `handler`. `RunicArtifex.Application.Views` names the ViewModel type and the C# member (`EditorViewModel.Save`) and
+  times the requests it traces as `rax.bridge.*`. A producer without the feature in use never sends it.
 - The client places the handler on its own clock between sending the request and receiving its reply; the producer's
   clock is never compared with the page's.
 
@@ -1717,7 +1717,7 @@ find again, for example after a reload.
   an opaque string of 1 to 128 characters from U+0021 to U+007E without `:`. Two builds whose generated client and
   producer differ in anything visible on the wire (members, value types, commands, inputs, results, failures, keys,
   collection and text fields, content slots) MUST have different fingerprints. A producer MAY cover more. The Runic
-  producers use the View fingerprint of the contract IR, `runic.views.fingerprint/1`
+  producers use the View fingerprint of the contract IR, `rax.views.fingerprint/1`
   ([contract IR, Fingerprint](contract-ir.md#fingerprint)), a hash of the View's own contract, from which they also
   derive the contracts of its interactions and view requests.
 - The producer keys operations by `(contract, route, operation)`. A `start` with a known key is a **duplicate** when
@@ -2042,12 +2042,12 @@ With the feature `hosted-regions/1`, a host page declares **hosted regions**, pl
 application can show a guest application's Window ([regions](../desktop/host-protocol.md#regions-region1) of the Runic
 host protocol), and reports each region's size, visibility and focus to its own producer. The producer tells the page
 what to show in each. The page never talks to the guest: the guest's page loads in the region's frame and connects to
-the guest's own backend. Runic's client is the `<runic-hosted-region>` element of `@runic-artifex/views`.
+the guest's own backend. Runic's client is the `<rax-hosted-region>` element of `@runic-artifex/views`.
 
 ```json
 {"kind":"hosted-region-declare","name":"check","sizing":"fill"}
 {"ok":true}
-{"kind":"hosted-region-content","name":"check","embedding":"frame","src":"http://[::1]:40117/_runic_frame/Xk2bT9…","title":"System check","allow":""}
+{"kind":"hosted-region-content","name":"check","embedding":"frame","src":"http://[::1]:40117/_rax_frame/Xk2bT9…","title":"System check","allow":""}
 {"kind":"hosted-region-state","name":"check","width":800,"height":520,"scale":1.5,"x":0,"y":96,"visible":true,"focused":true,"focusSource":"tab"}
 {"ok":true}
 ```
@@ -2077,7 +2077,7 @@ Pushes (producer → the connection that declared the region):
   the window declares a name that a connection declared, the latest declaration wins, and the earlier one's region is
   emptied with `detached`.
 - **Producer.** The producer keeps each connection's regions and passes them to the host application (in .NET,
-  `RunicHostedRegion`), which decides what each shows. When the connection closes, its regions are removed, as a page
+  `RaxHostedRegion`), which decides what each shows. When the connection closes, its regions are removed, as a page
   reload or a crash removes them; the producer cannot tell those apart. `x` and `y` stay with the host: they place
   the host's context menus for the guest, and the host never sends them to a guest.
 - **Reports.** A page sends `hosted-region-state` after its declaration and then for each change, coalesced to at most
@@ -2134,7 +2134,7 @@ tell whether the guest's page loaded. The producer knows: the guest reports its 
 ([`region-page`](../desktop/host-protocol.md#region-page)).
 
 ```json
-{"kind":"hosted-region-content","name":"check","embedding":"frame","src":"http://[::1]:40117/_runic_frame/Xk2bT9…","title":null,"allow":""}
+{"kind":"hosted-region-content","name":"check","embedding":"frame","src":"http://[::1]:40117/_rax_frame/Xk2bT9…","title":null,"allow":""}
 {"kind":"hosted-region-loaded","name":"check"}
 {"ok":true}
 {"kind":"hosted-region-update","name":"check","connected":true}
@@ -2166,13 +2166,13 @@ The region's states, and who decides each change:
   shows once its element connected, as without the feature.
 - **Loads.** The client sends `hosted-region-loaded` for each `load` of the frame of the current content while the
   region loads, not for the initial `about:blank` of a frame inserted before its `src` is set. The producer passes them
-  to the host application (in .NET, `RunicHostedRegion.FrameLoads` and `FrameLoaded`), which decides how long the region
+  to the host application (in .NET, `RaxHostedRegion.FrameLoads` and `FrameLoaded`), which decides how long the region
   may load. A guest page that works usually connects around its `load`; the frame of a failed navigation loads, and its
   page never connects.
 - **Stalled.** A loading region whose frame fired `load` and whose producer has not said `connected` one second later is
   stalled. The client decides it alone, and it ends with the next state or content. It only changes what the page
   shows; the producer is not told.
-- **Failed.** The host application gives up a region (in .NET, `RunicHostedRegion.FailAsync`): the producer pushes
+- **Failed.** The host application gives up a region (in .NET, `RaxHostedRegion.FailAsync`): the producer pushes
   `hosted-region-empty` with `reason: "failed"` and `failure`, the application's reason or `null`, which the client
   passes on to the page's own content. The client removes the frame. A connection that does not use the feature receives
   `reason: "detached"` instead, and no `failure`.
@@ -2180,7 +2180,7 @@ The region's states, and who decides each change:
   application decides: Runic's host loads the region again only when it failed, at most 3 times a minute, with a new
   frame launch address that the guest gives under the same checks as any attach, and ignores other requests. The page
   sees the outcome as the next `hosted-region-content`. The host application can also load a region again by itself
-  (in .NET, `RunicHostedRegion.RetryAsync`).
+  (in .NET, `RaxHostedRegion.RetryAsync`).
 - **Compatibility.** A client that uses the feature and a producer that does not list it, such as one of an earlier
   release, keep the behaviour of `hosted-regions/1` alone: the frame's `load` attaches the region, and the page does not
   send `hosted-region-loaded` or `hosted-region-retry`. A producer that lists it and a client that does not: the client
@@ -2310,7 +2310,7 @@ page sends a file as an **upload**, over HTTP to the host, which a request then 
   128 random bits) and `maximumBytes` the largest upload the window takes. A connection that does not list the feature,
   or a host that takes no uploads, gets no `blobs` member.
 - The page uploads one file per request: `POST {upload}` with the file as the body, its media type as `Content-Type`,
-  the header `X-Runic-Upload-Token: {token}` and `X-Runic-Upload-Name` with the file name, percent-encoded as UTF-8.
+  the header `X-Rax-Upload-Token: {token}` and `X-Rax-Upload-Name` with the file name, percent-encoded as UTF-8.
   The host answers `201` with `{"ok": true, "upload": {id, name, type, size}}`, or an error
   `{"ok": false, "error": {kind, reason, message}}`: `403` (`forbidden`, a missing or wrong token or origin), `413`
   (`too-large`, larger than `maximumBytes`; a `Content-Length` above it is refused before the body is read), `429` or
@@ -2352,9 +2352,9 @@ names another site. Beyond that:
 
 | Host | Blob URLs | Uploads |
 | --- | --- | --- |
-| Runic Desktop and WPF | served below the window's surface (`{surface}/_runic/blobs/{token}`, same origin as the page); only to the browser client that holds the window's client cookie, and in an installed browser only to the client bound to its launch code | `{surface}/_runic/upload`; also only from that client |
-| CS-WebUI | a loopback listener of the window (`http://localhost:{port}/_runic/blobs/{token}`), another origin than WebUI's page, which it grants with CORS; it holds both loopback addresses that `localhost` names on its port (`::1` and `127.0.0.1`), so no other process can listen on either and receive a blob load, an upload or its token; it serves loopback peers only and cannot see WebUI's clients, so a URL is bound to the window, not to a connection or browser | the listener's `/_runic/upload`, with CORS for the page's origin only |
-| Tests (`Runic.Application.Testing`) | served in memory below `http://runic.test/` | simulated with `UploadAsync` |
+| Runic Desktop and WPF | served below the window's surface (`{surface}/_rax/blobs/{token}`, same origin as the page); only to the browser client that holds the window's client cookie, and in an installed browser only to the client bound to its launch code | `{surface}/_rax/upload`; also only from that client |
+| CS-WebUI | a loopback listener of the window (`http://localhost:{port}/_rax/blobs/{token}`), another origin than WebUI's page, which it grants with CORS; it holds both loopback addresses that `localhost` names on its port (`::1` and `127.0.0.1`), so no other process can listen on either and receive a blob load, an upload or its token; it serves loopback peers only and cannot see WebUI's clients, so a URL is bound to the window, not to a connection or browser | the listener's `/_rax/upload`, with CORS for the page's origin only |
+| Tests (`RunicArtifex.Application.Testing`) | served in memory below `http://rax.test/` | simulated with `UploadAsync` |
 
 A blob URL cannot be bound to one connection, because one encoding of a state goes to every connection of the
 window; the token of an upload is.

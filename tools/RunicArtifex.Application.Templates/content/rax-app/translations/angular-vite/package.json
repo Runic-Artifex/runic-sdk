@@ -1,0 +1,37 @@
+{
+  "name": "@runic-artifex/rax-app-starter",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "__PACKAGE_MANAGER__",
+  "engines": {
+    "node": "^24.18.0 || ^26.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "vite build && ngc --project tsconfig.app.json --noEmit",
+    "dev": "vite",
+    "test": "vitest run",
+    "typecheck": "ngc --project tsconfig.app.json --noEmit"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.2",
+    "@angular/core": "22.3.2",
+    "@angular/platform-browser": "22.3.2",
+    "@runic-artifex/angular": "__RAX_NPM_VERSION__",
+    "@runic-artifex/views": "__RAX_NPM_VERSION__",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@analogjs/vite-plugin-angular": "2.9.8",
+    "@angular/build": "22.3.0",
+    "@angular/compiler": "22.3.2",
+    "@angular/compiler-cli": "22.3.2",
+    "@runic-artifex/vite-plugin-rax": "__RAX_NPM_VERSION__",
+    "@runic-artifex/vite-plugin-rax-translations": "0.16.0",
+    "@vitejs/devtools": "0.7.6",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

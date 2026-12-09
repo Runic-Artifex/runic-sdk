@@ -2,7 +2,7 @@
 
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, describe, expect, expectTypeOf, test } from "vitest";
-import type { BridgeConnectionState, RunicBridgeClient } from "@runic-artifex/views";
+import type { BridgeConnectionState, RaxBridgeClient } from "@runic-artifex/views";
 import { connectView } from "@runic-artifex/views/generated";
 import { createMockBridge, installMockBridge } from "@runic-artifex/views/mock";
 import { useBridgeConnection, type BridgeConnectionHandle, type ViewRegistry } from "../src/views/index.js";
@@ -12,13 +12,13 @@ import Counter from "./fixtures/Counter.svelte";
 import MissingOutlet from "./fixtures/MissingOutlet.svelte";
 import type { Page } from "./fixtures/pages.js";
 
-const host = globalThis as typeof globalThis & { __runicBridge?: RunicBridgeClient };
+const host = globalThis as typeof globalThis & { __raxBridge?: RaxBridgeClient };
 
 // A host script's Bridge: `onConnectionChange` reports the current state, then each change.
 function hostBridge(initial: boolean) {
   let connected = initial;
   const listeners = new Set<(connected: boolean) => void>();
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => connected,
     request: () => Promise.reject(new Error("not used")),
     onMessage: () => () => {},
@@ -35,12 +35,12 @@ function hostBridge(initial: boolean) {
   };
 }
 
-afterEach(() => { delete host.__runicBridge; });
+afterEach(() => { delete host.__raxBridge; });
 
 describe("useBridgeConnection", () => {
   test("follows the connection reactively and unsubscribes when its owner is destroyed", () => {
     const fake = hostBridge(true);
-    host.__runicBridge = fake.bridge;
+    host.__raxBridge = fake.bridge;
     let connection!: BridgeConnectionHandle;
     const seen: BridgeConnectionState[] = [];
     const destroy = $effect.root(() => {
@@ -65,7 +65,7 @@ describe("useBridgeConnection", () => {
 
   test("an owner destroyed before its first flush leaves no subscription; lostAfter is forwarded", () => {
     const fake = hostBridge(false);
-    host.__runicBridge = fake.bridge;
+    host.__raxBridge = fake.bridge;
     let connection!: BridgeConnectionHandle;
     const destroy = $effect.root(() => { connection = useBridgeConnection({ lostAfter: 0 }); });
     expect(connection.state).toBe("lost");
@@ -96,7 +96,7 @@ describe("useBridgeConnection", () => {
 
   test("a component renders the state and stops observing when unmounted", async () => {
     const fake = hostBridge(true);
-    host.__runicBridge = fake.bridge;
+    host.__raxBridge = fake.bridge;
     const target = document.createElement("div");
     const component = mount(ConnectionOwner, { target });
     flushSync();
@@ -111,8 +111,8 @@ describe("useBridgeConnection", () => {
   test("is a root export (0.11) and the root keeps every earlier export, adding the Runic instance helpers (0.18)", () => {
     expect(Object.keys(root).sort()).toEqual([
       "FieldError", "RegionOutlets", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
-      "configureTranslatedText", "createRunicInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "getRunicInstance", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
-      "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "preloadView", "regionEntries", "resolveText", "selectedRegion", "setRunicInstance",
+      "configureTranslatedText", "createRaxInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "getRaxInstance", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
+      "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "preloadView", "regionEntries", "resolveText", "selectedRegion", "setRaxInstance",
       "syncDocumentLocale", "textDirection", "upload", "useAppearance", "useBridgeConnection", "useCollectionViewport", "useCommand", "useCommands",
       "useField", "useForm", "useInteraction", "useLatestOperation", "useMenuBar", "useOperation", "useQueryCollection", "useSuspenseView", "useText",
       "useTextField", "useTextLocale", "useView", "useWindowLocale", "windowLocale",

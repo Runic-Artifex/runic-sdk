@@ -2,9 +2,9 @@ using CsWebUi;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using ReactiveUI;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
+using RunicArtifex.Navigation;
 using Splat;
 
 namespace NotesWindowViews;
@@ -23,9 +23,9 @@ public sealed class NotesApplication : IDisposable
 
         if (useSplat)
         {
-            services.AddRunicBridges();
+            services.AddRaxBridges();
             RegisterSplatViews();
-            services.AddScoped<IRunicViewLocator, SplatViewLocator>();
+            services.AddScoped<IRaxViewLocator, SplatViewLocator>();
             if (AppLocator.Current.GetService<IViewFor<EditorViewModel>>() is not EditorView)
                 throw new InvalidOperationException("Splat did not register EditorView as IViewFor<EditorViewModel>.");
         }
@@ -33,7 +33,7 @@ public sealed class NotesApplication : IDisposable
         {
             // Registers the Bridges, every View as transient, and the
             // service-provider View locator.
-            services.AddRunicViews();
+            services.AddRaxViews();
         }
 
         return new NotesApplication(services.BuildServiceProvider(
@@ -45,14 +45,14 @@ public sealed class NotesApplication : IDisposable
     public ValueTask<NotesWindow> OpenWindowAsync(string webRoot, int width, int height, ushort? port = null, bool show = true)
     {
         var menu = _services.GetRequiredService<NotesMenuBar>();
-        var host = new RunicCsWebUiHost(_services, new RunicCsWebUiHostOptions
+        var host = new RaxCsWebUiHost(_services, new RaxCsWebUiHostOptions
         {
             ConfigureWindow = port is { } value ? native => native.SetPort(value) : null,
             ShowWindow = show ? null : static (_, _) => { },
             MenuBar = menu.Current,
         });
         menu.Changed += host.SetMenuBar;
-        return host.OpenWindowAsync<NotesWindow>(new RunicWindowOptions { ContentRoot = webRoot, Width = width, Height = height });
+        return host.OpenWindowAsync<NotesWindow>(new RaxWindowOptions { ContentRoot = webRoot, Width = width, Height = height });
     }
 
 
@@ -76,7 +76,7 @@ public sealed class NotesApplication : IDisposable
     }
 
     private static void Register<TView, TViewModel>()
-        where TView : ReactiveRunicView<TViewModel>, new()
+        where TView : ReactiveRaxView<TViewModel>, new()
         where TViewModel : class
     {
         AppLocator.CurrentMutable.Register(() => new TView(), typeof(IViewFor<TViewModel>));
@@ -91,7 +91,7 @@ public static class NotesServices
     {
         services.TryAddSingleton(TimeProvider.System);
         // One model context and one navigator per window scope; the window session shares the context.
-        services.AddRunicNavigation();
+        services.AddRaxNavigation();
         services.AddScoped<INotesStorage, MemoryNotesStorage>();
         services.AddScoped<NotesLibrary>();
         services.AddScoped<HomeViewModel>();
@@ -106,10 +106,10 @@ public static class NotesServices
     }
 }
 
-public sealed class SplatViewLocator : IRunicViewLocator
+public sealed class SplatViewLocator : IRaxViewLocator
 {
     public TView Locate<TView, TViewModel>()
-        where TView : class, IRunicView
+        where TView : class, IRaxView
         where TViewModel : class =>
         ReactiveUI.Binding.ViewLocator.GetCurrent().ResolveView<TViewModel>() as TView
             ?? throw new InvalidOperationException($"ReactiveUI could not locate {typeof(TView).Name} for {typeof(TViewModel).Name}.");

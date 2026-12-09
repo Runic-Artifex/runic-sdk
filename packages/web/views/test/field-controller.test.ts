@@ -357,7 +357,7 @@ test("FieldError is recognized across package copies", () => {
   const error = new FieldError("rejected", "No.");
   assert.ok(error instanceof FieldError);
   assert.ok(error instanceof Error);
-  assert.equal(Object.assign(Object.create(Error.prototype), { [Symbol.for("runic.views.FieldError")]: true }) instanceof FieldError, true);
+  assert.equal(Object.assign(Object.create(Error.prototype), { [Symbol.for("rax.views.FieldError")]: true }) instanceof FieldError, true);
 });
 
 test("a checked field against the mock bridge: applied, then a conflict with another writer", async () => {

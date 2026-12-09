@@ -1,17 +1,17 @@
 using System.ComponentModel;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 using StandaloneConsumer;
 
-// A consumer of the packed Runic.Navigation alone: no Runic.Application.Views, Bridge
+// A consumer of the packed RunicArtifex.Navigation alone: no RunicArtifex.Application.Views, Bridge
 // generator, Node or UI host. The same program runs with JIT and as a NativeAOT
 // publish (package-smoke.mjs). Scenarios use the API of W240-003 (target-form
 // push, PushForResult, Back, and DisposeAsync that retires every entry) and of
 // W240-004 (container-resolved targets, entry scopes and LeaveConfirmation).
 var log = new WarningLog();
-var context = new RunicModelContext(log.CreateLogger<RunicModelContext>());
-var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context, LoggerFactory = log });
+var context = new RaxModelContext(log.CreateLogger<RaxModelContext>());
+var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context, LoggerFactory = log });
 var home = new HomePage();
 var main = navigator.CreateRegion<IPage>(home, NavigationTarget.Borrow<IPage>(home));
 Require(main.Current == home && !main.CanGoBack, "The initial target is not current.");
@@ -21,7 +21,7 @@ DetailPage? detail = null;
 var pushed = await main.PushAsync(NavigationTarget.Create<IPage>(_ => detail = new DetailPage("detail")));
 Require(pushed is NavigationResult<IPage>.Committed { Current.Content.Title: "detail" } && main.CanGoBack,
     $"The push did not commit: {pushed}");
-Require(RunicModelContextRegistry.Shared.TryGet(detail!, out var bound) && bound == context,
+Require(RaxModelContextRegistry.Shared.TryGet(detail!, out var bound) && bound == context,
     "The owned page was not bound to the navigator's model context.");
 
 // Push a dialog for a result; it completes with true, which goes back from it.
@@ -39,7 +39,7 @@ Require(main.Current == detail && dialog.Disposed, "Completing did not retire th
 var back = await main.BackAsync();
 Require(back is NavigationResult<IPage>.Committed && main.Current == home && detail!.Disposed && home.Resumed == 1,
     $"Back did not retire the owned page: {back}");
-Require(!RunicModelContextRegistry.Shared.TryGet(detail!, out _), "Back did not release the page's lease.");
+Require(!RaxModelContextRegistry.Shared.TryGet(detail!, out _), "Back did not release the page's lease.");
 
 // Disposal retires the entry that is still current and leaves nothing unretired.
 var last = new DetailPage("last");
@@ -57,8 +57,8 @@ services.AddSingleton<Clock>();
 services.AddScoped<Draft>();
 await using (var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true }))
 {
-    var scopedContext = new RunicModelContext(log.CreateLogger<RunicModelContext>());
-    var scoped = new RunicNavigator(new RunicNavigatorOptions
+    var scopedContext = new RaxModelContext(log.CreateLogger<RaxModelContext>());
+    var scoped = new RaxNavigator(new RaxNavigatorOptions
     {
         ModelContext = scopedContext,
         LoggerFactory = log,
@@ -109,9 +109,9 @@ await using (var provider = services.BuildServiceProvider(new ServiceProviderOpt
     await scopedContext.DisposeAsync();
 }
 
-Require(typeof(RunicNavigator).Assembly.GetName().Name == "Runic.Navigation", "The navigator is not from Runic.Navigation.");
-Require(!AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetName().Name?.StartsWith("Runic.Application", StringComparison.Ordinal) == true),
-    "A Runic.Application assembly was loaded.");
+Require(typeof(RaxNavigator).Assembly.GetName().Name == "RunicArtifex.Navigation", "The navigator is not from RunicArtifex.Navigation.");
+Require(!AppDomain.CurrentDomain.GetAssemblies().Any(assembly => assembly.GetName().Name?.StartsWith("RunicArtifex.Application", StringComparison.Ordinal) == true),
+    "A RunicArtifex.Application assembly was loaded.");
 Require(log.Entries.Count == 0, $"Warnings or errors were logged: {string.Join("; ", log.Entries)}");
 Console.WriteLine("STANDALONE_NAVIGATION_OK");
 

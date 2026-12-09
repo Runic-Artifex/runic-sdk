@@ -1,10 +1,10 @@
-# The native Desktop server's library (native/runic-server) for every runtime identifier the SDK ships it for. Called
-# by ci.yml, whose packages carry the libraries (Runic.Desktop.NativeServer, Runic.Desktop.NativeServer.Static.<rid>),
+# The native Desktop server's library (native/runic-artifex-server) for every runtime identifier the SDK ships it for. Called
+# by ci.yml, whose packages carry the libraries (RunicArtifex.Desktop.NativeServer, RunicArtifex.Desktop.NativeServer.Static.<rid>),
 # and by native-server.yml.
 #
 # A library depends only on native/ (the crate, Cargo.lock and the toolchain pin), the build script and this workflow,
 # whose hash is the cache key. The lookup job checks the key for each runtime identifier on a Linux runner; a library
-# job, on Linux, Windows or macOS, runs only for a missing one, uploads it as the artifact runic-server-<rid> and, on
+# job, on Linux, Windows or macOS, runs only for a missing one, uploads it as the artifact rax-server-<rid> and, on
 # main, saves it. .github/actions/native-server-libraries collects all seven for a pack: from the cache, or from this
 # run's artifacts, and fails when one is missing.
 name: Native server libraries
@@ -36,12 +36,12 @@ jobs:
           persist-credentials: false
       - name: Compute the cache key
         id: key
-        run: echo "key=runic-server-${{ hashFiles('native/runic-server/**', 'native/Cargo.toml', 'native/rust-toolchain.toml', 'eng/native/build-runic-server.sh', '.github/workflows/native-libraries.yml') }}" >> "$GITHUB_OUTPUT"
+        run: echo "key=rax-server-${{ hashFiles('native/runic-artifex-server/**', 'native/Cargo.toml', 'native/rust-toolchain.toml', 'eng/native/build-rax-server.sh', '.github/workflows/native-libraries.yml') }}" >> "$GITHUB_OUTPUT"
       - name: Look up linux-x64
         id: linux-x64
         uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/linux-x64
+          path: artifacts/native/runic-artifex-server/linux-x64
           key: ${{ steps.key.outputs.key }}-linux-x64
           lookup-only: "true"
           enable-cross-os-archive: "true"
@@ -49,7 +49,7 @@ jobs:
         id: linux-arm64
         uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/linux-arm64
+          path: artifacts/native/runic-artifex-server/linux-arm64
           key: ${{ steps.key.outputs.key }}-linux-arm64
           lookup-only: "true"
           enable-cross-os-archive: "true"
@@ -57,7 +57,7 @@ jobs:
         id: linux-musl-x64
         uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/linux-musl-x64
+          path: artifacts/native/runic-artifex-server/linux-musl-x64
           key: ${{ steps.key.outputs.key }}-linux-musl-x64
           lookup-only: "true"
           enable-cross-os-archive: "true"
@@ -65,7 +65,7 @@ jobs:
         id: linux-musl-arm64
         uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/linux-musl-arm64
+          path: artifacts/native/runic-artifex-server/linux-musl-arm64
           key: ${{ steps.key.outputs.key }}-linux-musl-arm64
           lookup-only: "true"
           enable-cross-os-archive: "true"
@@ -73,7 +73,7 @@ jobs:
         id: win-x64
         uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/win-x64
+          path: artifacts/native/runic-artifex-server/win-x64
           key: ${{ steps.key.outputs.key }}-win-x64
           lookup-only: "true"
           enable-cross-os-archive: "true"
@@ -81,7 +81,7 @@ jobs:
         id: win-arm64
         uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/win-arm64
+          path: artifacts/native/runic-artifex-server/win-arm64
           key: ${{ steps.key.outputs.key }}-win-arm64
           lookup-only: "true"
           enable-cross-os-archive: "true"
@@ -89,7 +89,7 @@ jobs:
         id: osx-arm64
         uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/osx-arm64
+          path: artifacts/native/runic-artifex-server/osx-arm64
           key: ${{ steps.key.outputs.key }}-osx-arm64
           lookup-only: "true"
           enable-cross-os-archive: "true"
@@ -119,7 +119,7 @@ jobs:
       # Saves the library at the end of the job on main; elsewhere it only restores (a miss, as the lookup found).
       - uses: ./.github/actions/dependency-cache
         with:
-          path: artifacts/native/runic-server/${{ matrix.rid }}
+          path: artifacts/native/runic-artifex-server/${{ matrix.rid }}
           key: ${{ needs.lookup.outputs.key }}-${{ matrix.rid }}
           enable-cross-os-archive: "true"
       - name: Install the Rust target
@@ -132,19 +132,19 @@ jobs:
       # need MSVC and the Apple SDK on their own runners.
       - name: Build
         env:
-          RUNIC_CARGO_BUILD: ${{ matrix.zig && 'cargo zigbuild' || 'cargo build' }}
-          RUNIC_GLIBC: "2.28"
-        run: eng/native/build-runic-server.sh ${{ matrix.rid }}
-      # The shared library exports exactly the C functions of native/runic-server/abi/rax_server.symbols (R1 §5).
+          RAX_CARGO_BUILD: ${{ matrix.zig && 'cargo zigbuild' || 'cargo build' }}
+          RAX_GLIBC: "2.28"
+        run: eng/native/build-rax-server.sh ${{ matrix.rid }}
+      # The shared library exports exactly the C functions of native/runic-artifex-server/abi/rax_server.symbols (R1 §5).
       - name: Check the exported symbols
-        run: node eng/native/symbols.mjs check artifacts/native/runic-server/${{ matrix.rid }}
-      # The linker signs the dylib ad hoc. dotnet runic package macos signs every nested library again with the
+        run: node eng/native/symbols.mjs check artifacts/native/runic-artifex-server/${{ matrix.rid }}
+      # The linker signs the dylib ad hoc. dotnet rax package macos signs every nested library again with the
       # application's identity and the hardened runtime (MacOSBundleLayout; ci.yml's macOS packaging leg checks nested
       # libraries); this checks that the library takes that signature. NativeAOT links the static library instead.
       - name: Check the macOS library's signature
         if: runner.os == 'macOS'
         run: |
-          library=artifacts/native/runic-server/${{ matrix.rid }}/librax_server.dylib
+          library=artifacts/native/runic-artifex-server/${{ matrix.rid }}/librax_server.dylib
           codesign --verify --strict --verbose=2 "$library"
           codesign --display --verbose=2 "$library" 2>&1 | tee "$RUNNER_TEMP/linker-signature.txt"
           grep -Eq 'flags=0x[0-9a-f]+\((adhoc|linker-signed)' "$RUNNER_TEMP/linker-signature.txt"
@@ -155,6 +155,6 @@ jobs:
           codesign --display --verbose=2 "$signed" 2>&1 | grep -E '^CodeDirectory .*flags=0x[0-9a-f]+\(adhoc,runtime\)'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: runic-server-${{ matrix.rid }}
-          path: artifacts/native/runic-server/${{ matrix.rid }}
+          name: rax-server-${{ matrix.rid }}
+          path: artifacts/native/runic-artifex-server/${{ matrix.rid }}
           if-no-files-found: error

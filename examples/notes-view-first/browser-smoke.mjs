@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { launchChromium, pause, tail, waitFor, viewsProbe } from "../shared/smoke.mjs";
 
 const dll = fileURLToPath(new URL("./bin/Release/net10.0/NotesViewFirst.dll", import.meta.url));
-const host = spawn("dotnet", [dll, "--serve-only", ...(process.env.RUNIC_WEB_ROOT ? ["--web-root", process.env.RUNIC_WEB_ROOT] : []), ...(process.env.RUNIC_VIEW_LOCATOR === "splat" ? ["--splat"] : []), ...(process.env.RUNIC_VERIFY_WEB_MOUNT === "1" ? ["--verify-web-mount"] : [])], { stdio: ["pipe", "pipe", "pipe"] });
+const host = spawn("dotnet", [dll, "--serve-only", ...(process.env.RAX_WEB_ROOT ? ["--web-root", process.env.RAX_WEB_ROOT] : []), ...(process.env.RAX_VIEW_LOCATOR === "splat" ? ["--splat"] : []), ...(process.env.RAX_VERIFY_WEB_MOUNT === "1" ? ["--verify-web-mount"] : [])], { stdio: ["pipe", "pipe", "pipe"] });
 let output = "", errors = "";
 host.stdout.on("data", chunk => { output += chunk.toString(); });
 host.stderr.on("data", chunk => { errors += chunk.toString(); });
@@ -18,13 +18,13 @@ try {
     url = output.match(/https?:\/\/[^\s]+/)?.[0];
     return url;
   });
-  // RUNIC_SMOKE_MODE selects a page variant, such as the Angular frontend's `baseline` and `dispatch-probe` modes.
-  if (process.env.RUNIC_SMOKE_MODE) {
+  // RAX_SMOKE_MODE selects a page variant, such as the Angular frontend's `baseline` and `dispatch-probe` modes.
+  if (process.env.RAX_SMOKE_MODE) {
     const variant = new URL(url);
-    variant.searchParams.set("mode", process.env.RUNIC_SMOKE_MODE);
+    variant.searchParams.set("mode", process.env.RAX_SMOKE_MODE);
     url = variant.href;
   }
-  browser = await launchChromium(url, { profilePrefix: "runic-notes-composed-" });
+  browser = await launchChromium(url, { profilePrefix: "rax-notes-composed-" });
   const { evaluate } = browser;
   const query = expression => evaluate(expression);
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
@@ -169,14 +169,14 @@ try {
   } catch (error) {
     throw new Error(`Reconnect did not settle: ${await query('document.querySelector("#status")?.textContent')}; ${error}`);
   }
-  if (process.env.RUNIC_VERIFY_WEB_MOUNT === "1") {
+  if (process.env.RAX_VERIFY_WEB_MOUNT === "1") {
     host.stdin.end("\n");
     await retry(() => host.exitCode !== null);
     if (host.exitCode !== 0 || !output.includes("WEB_MOUNT_BROWSER_OK"))
       throw new Error(`Web mount verification failed: ${output}\n${errors}`);
   }
-  console.log("NOTES_COMPOSED_OK|sidebar|nested-pane|declared-failure|modal|discard|async-detach|reload" + (process.env.RUNIC_VERIFY_WEB_MOUNT === "1" ? "|web-mount" : "") +
-    (process.env.RUNIC_SMOKE_MODE ? `|mode=${process.env.RUNIC_SMOKE_MODE}` : ""));
+  console.log("NOTES_COMPOSED_OK|sidebar|nested-pane|declared-failure|modal|discard|async-detach|reload" + (process.env.RAX_VERIFY_WEB_MOUNT === "1" ? "|web-mount" : "") +
+    (process.env.RAX_SMOKE_MODE ? `|mode=${process.env.RAX_SMOKE_MODE}` : ""));
 } finally {
   try { await browser?.close(); }
   finally {

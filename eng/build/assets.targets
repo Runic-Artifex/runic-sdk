@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <RunicPolicyShippingProject>$(RunicAssetsShippingProject)</RunicPolicyShippingProject>
+    <RaxPolicyShippingProject>$(RaxAssetsShippingProject)</RaxPolicyShippingProject>
   </PropertyGroup>
   <Import Project="common.targets" />
 </Project>

@@ -4,7 +4,7 @@ import { after, before, test } from "node:test";
 import { chromium, type Browser, type Page } from "playwright-core";
 import { serveLoopback, startComponentGuest, type ComponentGuest } from "./component-guest.js";
 
-// <runic-hosted-region> in component mode (region-component/1), in Chromium: a host page on a loopback server with a
+// <rax-hosted-region> in component mode (region-component/1), in Chromium: a host page on a loopback server with a
 // fake producer behind its Bridge and a Content-Security-Policy, and a guest on another loopback port that serves a
 // component module built on this package's `experimental` entry, with CORS for the host page alone, and admits its
 // WebSocket with the token and the host page's Origin. Both are real loopback servers: Chromium's Local Network Access
@@ -14,14 +14,14 @@ let hostOrigin = "";
 const allowGuest = "script-src 'self' 'unsafe-inline' http://127.0.0.1:*; connect-src 'self' ws://127.0.0.1:*";
 
 const hostPage = `<!doctype html><html><body style="margin:0">
-<runic-hosted-region id="region" name="check">
+<rax-hosted-region id="region" name="check">
   <p slot="fallback">The check is not running.</p>
-</runic-hosted-region>
+</rax-hosted-region>
 <script type="module">
 import { defineHostedRegion } from "/dist/experimental.js";
 const listeners = new Set();
 const requests = [];
-globalThis.__runicBridge = {
+globalThis.__raxBridge = {
   isConnected: () => true,
   async request(text) {
     const message = JSON.parse(text);
@@ -34,14 +34,14 @@ globalThis.__runicBridge = {
   onConnectionChange(listener) { listener(true); return () => {}; },
 };
 const events = [];
-document.getElementById("region").addEventListener("runicregionstatechange", event => events.push(event.detail.state));
+document.getElementById("region").addEventListener("raxregionstatechange", event => events.push(event.detail.state));
 defineHostedRegion();
 globalThis.regionTest = { requests, events, push(message) { for (const listener of listeners) listener(JSON.stringify(message)); } };
 </script></body></html>`;
 
 // The guest's component entry: it renders what its guest answers and pushes, through the element's own instance.
-const componentModule = `import { defineRunicComponent } from "./views/experimental.js";
-const definition = defineRunicComponent({
+const componentModule = `import { defineRaxComponent } from "./views/experimental.js";
+const definition = defineRaxComponent({
   tag: "guest-check-1a2b3c4d",
   mount({ container, instance }) {
     container.innerHTML = '<input aria-label="Field"><output></output>';
@@ -74,9 +74,9 @@ interface Test {
 function guestFiles(path: string, origin: string | null): Response | Promise<Response> | undefined {
   if (origin !== hostOrigin) return new Response("Forbidden", { status: 403 });
   const headers = { "Content-Type": "text/javascript", "Access-Control-Allow-Origin": origin, "Vary": "Origin" };
-  if (path === "/_runic_component/component.js") return new Response(componentModule, { headers });
-  if (path.startsWith("/_runic_component/views/") && !path.includes(".."))
-    return readFile(new URL(path.slice("/_runic_component/views/".length), dist), "utf8").then(text => new Response(text, { headers }));
+  if (path === "/_rax_component/component.js") return new Response(componentModule, { headers });
+  if (path.startsWith("/_rax_component/views/") && !path.includes(".."))
+    return readFile(new URL(path.slice("/_rax_component/views/".length), dist), "utf8").then(text => new Response(text, { headers }));
   return undefined;
 }
 
@@ -129,14 +129,14 @@ test("Chromium: a component loads from its guest's origin, connects with its tok
     await tab.addStyleTag({ content: "#region { --host-accent: rebeccapurple; }" });
     await push(tab, {
       kind: "hosted-region-content", name: "check", embedding: "component",
-      module: `${guest.origin}/_runic_component/component.js`, url: guest.url, token: guest.token,
+      module: `${guest.origin}/_rax_component/component.js`, url: guest.url, token: guest.token,
     });
     await until(async () => await state(tab) === "attached", "The region did not attach its component.");
     await until(() => guest.requests.length > 0, "The component sent no request to its guest.");
     // The component's own request, from the host page's document: Origin is the host page's, the token its subprotocol.
     assert.deepEqual(JSON.parse(guest.requests[0]!), { kind: "probe", theme: "rebeccapurple" });
     assert.equal(guest.upgrades[0]!.origin, hostOrigin);
-    assert.equal(guest.upgrades[0]!.protocols, `runic-desktop.${guest.token}`);
+    assert.equal(guest.upgrades[0]!.protocols, `rax-desktop.${guest.token}`);
     assert.equal(guest.upgrades[0]!.admitted, true);
     // The component is in the page's own document: it takes part in the page's focus order.
     await tab.keyboard.press("Tab");
@@ -167,7 +167,7 @@ test("Chromium: the component's element takes the region's colorScheme as its co
     });
     await push(tab, {
       kind: "hosted-region-content", name: "check", embedding: "component",
-      module: `${guest.origin}/_runic_component/component.js`, url: guest.url, token: guest.token, colorScheme: "dark",
+      module: `${guest.origin}/_rax_component/component.js`, url: guest.url, token: guest.token, colorScheme: "dark",
     });
     await until(async () => await state(tab) === "attached", "The region did not attach its component.");
     const scheme = () => tab.evaluate(() => {
@@ -193,7 +193,7 @@ test("Chromium: a page whose Content-Security-Policy does not allow the guest le
   try {
     await push(tab, {
       kind: "hosted-region-content", name: "check", embedding: "component",
-      module: `${guest.origin}/_runic_component/component.js`, url: guest.url, token: guest.token,
+      module: `${guest.origin}/_rax_component/component.js`, url: guest.url, token: guest.token,
     });
     await until(async () => await state(tab) === "unsupported", "The region did not report that it cannot show the component.");
     assert.equal(guest.upgrades.length, 0);
@@ -209,11 +209,11 @@ test("Chromium: a component push without a token or with an address that is not 
     const before = (await tab.evaluate(() => (globalThis as unknown as Test).regionTest.events)).length;
     await push(tab, {
       kind: "hosted-region-content", name: "check", embedding: "component",
-      module: `${guest.origin}/_runic_component/component.js`, url: guest.origin, token: guest.token,
+      module: `${guest.origin}/_rax_component/component.js`, url: guest.origin, token: guest.token,
     });
     await push(tab, {
       kind: "hosted-region-content", name: "check", embedding: "component",
-      module: `${guest.origin}/_runic_component/component.js`, url: guest.url,
+      module: `${guest.origin}/_rax_component/component.js`, url: guest.url,
     });
     await tab.waitForTimeout(300);
     assert.equal((await tab.evaluate(() => (globalThis as unknown as Test).regionTest.events)).length, before);

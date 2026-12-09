@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.splice-a-keystroke-in-a-long-text-member-is-one-splice.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "With text-splice/1, a text member that keeps most of its value changes by one splice: the common prefix and suffix stay, and the splice replaces what lies between them.",

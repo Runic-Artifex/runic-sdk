@@ -16,7 +16,7 @@ const dryRun = process.argv.includes('--dry-run');
 const [command, ...args] = process.argv.slice(2).filter(arg => arg !== '--dry-run');
 const source = execFileSync('git', ['rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
 const tag = `v${VERSION}`;
-const archive = `runic-sdk-${VERSION}-packages.tar.gz`, sbom = `runic-sdk-${VERSION}.cdx.json`, sums = 'SHA256SUMS';
+const archive = `rax-sdk-${VERSION}-packages.tar.gz`, sbom = `rax-sdk-${VERSION}.cdx.json`, sums = 'SHA256SUMS';
 const assets = [archive, sbom, sums];
 const prerelease = githubPrerelease(VERSION);
 if (command === 'describe' && args.length === 2 && !dryRun) {
@@ -53,8 +53,8 @@ if (release && !release.isDraft) {
   if (tagged !== undefined) assert.equal(tagged, source, 'Tag belongs to different source');
   for (const name of assets) assert(existsSync(join(directory, name)), `Missing ${name}; run github.mjs describe first`);
   const kind = prerelease ? 'prerelease' : 'release';
-  // Tests point RUNIC_RELEASE_NOTES at a scratch directory.
-  const notesDirectory = process.env.RUNIC_RELEASE_NOTES ?? resolve('eng', 'release', 'notes');
+  // Tests point RAX_RELEASE_NOTES at a scratch directory.
+  const notesDirectory = process.env.RAX_RELEASE_NOTES ?? resolve('eng', 'release', 'notes');
   const notes = join(notesDirectory, `${VERSION}.md`);
   // The release pull request assembles the fragments into <version>.md (D066.33).
   assert(!existsSync(join(notesDirectory, VERSION)),

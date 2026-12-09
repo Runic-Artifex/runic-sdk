@@ -1,5 +1,5 @@
 import { useEffect, useInsertionEffect, useRef, useState, useSyncExternalStore } from "react";
-import { useRunicInstance } from "./instance.js";
+import { useRaxInstance } from "./instance.js";
 import {
   BridgeError,
   createMenuBarController,
@@ -81,7 +81,7 @@ function createMenuBarStore(shortcuts: MenuBarControllerOptions["shortcuts"]): M
     },
     invoke: item => controller
       ? controller.invoke(item)
-      : Promise.reject(new BridgeError("disconnected", "The menu bar is not connected yet.", { route: "runic.menu-bar" })),
+      : Promise.reject(new BridgeError("disconnected", "The menu bar is not connected yet.", { route: "rax.menu-bar" })),
     handleKeyDown: event => controller?.handleKeyDown(event) ?? false,
   };
 }
@@ -102,7 +102,7 @@ export function useMenuBar(options: UseMenuBarOptions = {}): MenuBarHandle {
   const { shortcuts, keyboard } = options;
   const onRequest = useRef(options.onRequest);
   useInsertionEffect(() => { onRequest.current = options.onRequest; });
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const [store] = useState(() => createMenuBarStore(shortcuts));
   useEffect(() => {
     // The menu bar of the component's Runic instance.

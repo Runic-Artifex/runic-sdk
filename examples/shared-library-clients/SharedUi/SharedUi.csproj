@@ -6,15 +6,15 @@
     <IsPackable>false</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <!-- A client library: the build generates the TypeScript of the Views below once, into the shared-ui package,
-         with runic-clients.ts and runic-mocks.ts. It builds and copies no frontend, and applications that reference
+         with rax-clients.ts and rax-mocks.ts. It builds and copies no frontend, and applications that reference
          it do not copy one either. -->
-    <RunicApplicationFrontendClientLibrary>true</RunicApplicationFrontendClientLibrary>
-    <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../shared-ui</RunicApplicationFrontendDirectory>
+    <RaxApplicationFrontendClientLibrary>true</RaxApplicationFrontendClientLibrary>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../shared-ui</RaxApplicationFrontendDirectory>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
-    <!-- Outside this repository: <PackageReference Include="Runic.Application.Views" Version="..." />. -->
-    <ProjectReference Include="../../../packages/dotnet/Runic.Application.Views/Runic.Application.Views.csproj" />
+    <!-- Outside this repository: <PackageReference Include="RunicArtifex.Application.Views" Version="..." />. -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
   </ItemGroup>
-  <Import Project="../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
 </Project>

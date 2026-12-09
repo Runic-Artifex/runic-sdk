@@ -6,14 +6,14 @@ import { join } from 'node:path';
 import { parseRetries, report, summary, warning } from './retried-tests.mjs';
 
 const line = { test: 'DirectoryReplacedWithoutAReadIsWatchedAgain(True)', method: 'DirectoryReplacedWithoutAReadIsWatchedAgain',
-  class: 'PathWatcherTests', assembly: 'Runic.Application.Testing.Tests', reason: 'RealClock', leg: 'win-arm64',
+  class: 'PathWatcherTests', assembly: 'RunicArtifex.Application.Testing.Tests', reason: 'RealClock', leg: 'win-arm64',
   exception: 'TimeoutException: No path change was reported within 10 s. 50% | done', attempt: 1, at: '2026-11-21T01:00:00Z' };
 
 test('each recorded retry is a warning and a job summary row; a torn line is skipped', () => {
   assert.deepEqual(parseRetries(`${JSON.stringify(line)}\n{"test": 1}\n{not json\n\n`), [line]);
-  assert.equal(warning(line), '::warning title=Flaky test retried::DirectoryReplacedWithoutAReadIsWatchedAgain(True) (Runic.Application.Testing.Tests, win-arm64)'
+  assert.equal(warning(line), '::warning title=Flaky test retried::DirectoryReplacedWithoutAReadIsWatchedAgain(True) (RunicArtifex.Application.Testing.Tests, win-arm64)'
     + ' failed and was retried once (RealClock): TimeoutException: No path change was reported within 10 s. 50%25 | done. A retry counts as a flake sighting (eng/ci/flakes.mjs).');
-  assert.match(summary([line]), /\| DirectoryReplacedWithoutAReadIsWatchedAgain\(True\) \| Runic\.Application\.Testing\.Tests \| win-arm64 \| RealClock \| TimeoutException: [^|]*50% \\\| done \|/);
+  assert.match(summary([line]), /\| DirectoryReplacedWithoutAReadIsWatchedAgain\(True\) \| RunicArtifex\.Application\.Testing\.Tests \| win-arm64 \| RealClock \| TimeoutException: [^|]*50% \\\| done \|/);
 });
 
 test('the report sets the retried output the upload depends on', () => {

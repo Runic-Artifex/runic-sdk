@@ -5,12 +5,12 @@ import {
 } from "@angular/core";
 import { regionEntries, type PageReference, type RegionCollection, type RegionEntry, type ViewRegistryPage } from "@runic-artifex/views";
 import { missingViewMessage, reportMissingView } from "@runic-artifex/views/bindings";
-import { injectRunicInstance } from "./instance.js";
+import { injectRaxInstance } from "./instance.js";
 
 /**
  * A build-known map checks each generated reference against its component input. A nullable
  * reference, such as a region slot's `State["main"]`, checks its non-null kinds. A component whose `page` input is a
- * shared page reference (`[RunicSharedClient]`), such as `ResultPagePageReference`, registers for each of its kinds.
+ * shared page reference (`[RaxSharedClient]`), such as `ResultPagePageReference`, registers for each of its kinds.
  */
 export type ViewRegistry<R extends PageReference | null | undefined> = {
   readonly [K in NonNullable<R>["kind"]]: PageComponent<ViewRegistryPage<R, K>>;
@@ -26,7 +26,7 @@ export interface ViewOutletMissingContext<R extends PageReference = PageReferenc
 }
 
 // Projected content renders while there is no reference, like React's `fallback`, Vue's default slot
-// and Svelte's `fallback` snippet: `<runic-view-outlet [content]="…" [registry]="…">Loading…</runic-view-outlet>`.
+// and Svelte's `fallback` snippet: `<rax-view-outlet [content]="…" [registry]="…">Loading…</rax-view-outlet>`.
 
 /**
  * Headless host for a selected logical .NET View. A changed reference remounts its component, and
@@ -36,13 +36,13 @@ export interface ViewOutletMissingContext<R extends PageReference = PageReferenc
  * `onBridgeDiagnostic`):
  *
  * ```html
- * <runic-view-outlet [content]="state()?.main" [registry]="pages" [missing]="missingView" />
+ * <rax-view-outlet [content]="state()?.main" [registry]="pages" [missing]="missingView" />
  * <ng-template #missingView let-page><p role="alert">{{ missingText(page.kind) }}</p></ng-template>
  * ```
  *
- * The element keeps Angular's prefix convention: `<runic-view-outlet [content]="…" [registry]="…" />`.
+ * The element keeps Angular's prefix convention: `<rax-view-outlet [content]="…" [registry]="…" />`.
  */
-@Component({ selector: "runic-view-outlet", standalone: true, template: `
+@Component({ selector: "rax-view-outlet", standalone: true, template: `
     <ng-container #mount />
     @if (!content()) { <ng-content /> }
     @if (error(); as issue) { <p role="alert">{{ issue }}</p> }
@@ -64,7 +64,7 @@ export class ViewOutlet<R extends PageReference = PageReference> {
   });
 
   constructor() {
-    const instance = injectRunicInstance();
+    const instance = injectRaxInstance();
     effect(() => {
       const container = this.mount();
       const selection = this.selected();
@@ -103,9 +103,9 @@ export type RegionPanelAttributes = Readonly<Record<string, string | null | unde
 const outletAttributes = new Set(["hidden", "style", "data-region-key"]);
 
 // Sets the attributes of the latest panelProps result on its element and removes the ones it no longer returns.
-@Directive({ selector: "[runicRegionPanel]", standalone: true })
+@Directive({ selector: "[raxRegionPanel]", standalone: true })
 export class RegionPanel {
-  readonly attributes = input<RegionPanelAttributes | undefined>(undefined, { alias: "runicRegionPanel" });
+  readonly attributes = input<RegionPanelAttributes | undefined>(undefined, { alias: "raxRegionPanel" });
 
   constructor() {
     const element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -132,17 +132,17 @@ export class RegionPanel {
  * outlet. `panelProps` returns attributes for each wrapper, so a tab can point `aria-controls` at its panel:
  *
  * ```html
- * <runic-region-outlets [collection]="state()?.documents" [registry]="pages" [panelProps]="panel">No open documents</runic-region-outlets>
+ * <rax-region-outlets [collection]="state()?.documents" [registry]="pages" [panelProps]="panel">No open documents</rax-region-outlets>
  * ```
  *
  * `mode` `"keep-mounted"` (the default) renders every region and hides all but the selected one, so each region
  * keeps its component and DOM. `"selected"` renders only the selected region.
  */
-@Component({ selector: "runic-region-outlets", standalone: true, imports: [ViewOutlet, RegionPanel], template: `
+@Component({ selector: "rax-region-outlets", standalone: true, imports: [ViewOutlet, RegionPanel], template: `
     @for (panel of shown(); track panel.region.key) {
-      <div [runicRegionPanel]="panel.attributes" [hidden]="!panel.region.selected" [style.display]="panel.region.selected ? null : 'none'"
+      <div [raxRegionPanel]="panel.attributes" [hidden]="!panel.region.selected" [style.display]="panel.region.selected ? null : 'none'"
         [attr.data-region-key]="panel.region.key">
-        <runic-view-outlet [content]="panel.region.content" [registry]="registry()" [missing]="missing()" />
+        <rax-view-outlet [content]="panel.region.content" [registry]="registry()" [missing]="missing()" />
       </div>
     } @empty { <ng-content /> }
   ` })
@@ -165,13 +165,13 @@ export class RegionOutlets<R extends PageReference = PageReference> {
 
 /**
  * The name of {@link ViewOutlet} before 0.7.0-preview.7, where React, Vue and Svelte already used
- * `ViewOutlet`. It is the same component class, so it renders the same `<runic-view-outlet>` element
+ * `ViewOutlet`. It is the same component class, so it renders the same `<rax-view-outlet>` element
  * without a second component definition for that selector (NG0912).
  * @deprecated Import `ViewOutlet` instead; this alias is removed in 2.0.
  */
-export const RunicViewOutlet = ViewOutlet;
+export const RaxViewOutlet = ViewOutlet;
 /**
  * The name of {@link ViewOutlet} before 0.7.0-preview.7.
  * @deprecated Import `ViewOutlet` instead; this alias is removed in 2.0.
  */
-export type RunicViewOutlet<R extends PageReference = PageReference> = ViewOutlet<R>;
+export type RaxViewOutlet<R extends PageReference = PageReference> = ViewOutlet<R>;

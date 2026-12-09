@@ -1,9 +1,9 @@
 using System.Collections.ObjectModel;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Navigation.ReactiveUI;
+using RunicArtifex.Navigation.ReactiveUI;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 public sealed class NotesListViewModel : ReactiveObject
 {

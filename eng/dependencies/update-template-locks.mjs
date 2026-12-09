@@ -4,9 +4,9 @@
 //
 //   bun eng/dependencies/update-template-locks.mjs [directory...]
 //
-// Directories, such as runic-app/frontends/react, limit the run to those starters, so that a change to one starter's
+// Directories, such as rax-app/frontends/react, limit the run to those starters, so that a change to one starter's
 // dependencies leaves the other locks as they are; without them every starter's locks are regenerated. A library
-// variant's workspace root, such as runic-app/library/workspaces/react, is locked with its members' package.json files
+// variant's workspace root, such as rax-app/library/workspaces/react, is locked with its members' package.json files
 // (templateLockDirectories' members) in their folders below it.
 import { spawn } from "node:child_process";
 import { copyFile, mkdtemp, readFile, writeFile, mkdir, rm } from "node:fs/promises";
@@ -15,7 +15,7 @@ import { basename, join } from "node:path";
 import { root, workspace, run } from "../run.mjs";
 import { readToolchain } from "../toolchain.mjs";
 import { nodeCompatibility } from "../node-compatibility.mjs";
-import { isIndependentRunicPackage, templateLibraryDependency, templateLockDirectories } from "../release/template-locks.mjs";
+import { isIndependentRaxPackage, templateLibraryDependency, templateLockDirectories } from "../release/template-locks.mjs";
 import { trainFeedNpm } from "../ci/train-feed.mjs";
 import { firstPartyScope, minimumReleaseAge, publishedBefore } from "./release-age.mjs";
 
@@ -24,7 +24,7 @@ const toolchain = readToolchain(root);
 // come from the candidate registry, which lists no publish times; the age check skips them. The independently released
 // Runic packages (the Translations Vite plugin of the --translations variants) are first-party too: the registry passes
 // them through from npm, or from the train feed, without publish times.
-const runicPackages = workspace.npm.map(entry => entry.name);
+const raxPackages = workspace.npm.map(entry => entry.name);
 const independentArchives = Object.values(trainFeedNpm()).map(item => item.file);
 // The archives the registry serves, so that each lock names npm's URL instead of the registry's: the candidates, and the
 // train feed's npm candidates of the independently released packages (their tarballs are the ones npm gets).
@@ -32,18 +32,18 @@ const servedArchives = [
   ...workspace.npm.map(entry => ({ name: entry.name, version: workspace.version, file: `${entry.name.replace('@', '').replace('/', '-')}-${workspace.version}.tgz` })),
   ...Object.entries(trainFeedNpm()).map(([name, item]) => ({ name, version: item.version, file: basename(item.file) })),
 ];
-function independentRunicPackages(manifests) {
+function independentRaxPackages(manifests) {
   return [...new Set(manifests.flatMap(manifest =>
-    Object.keys({ ...manifest.dependencies, ...manifest.devDependencies }).filter(isIndependentRunicPackage)))];
+    Object.keys({ ...manifest.dependencies, ...manifest.devDependencies }).filter(isIndependentRaxPackage)))];
 }
-const content = join(root, "tools/Runic.Application.Templates/content");
+const content = join(root, "tools/RunicArtifex.Application.Templates/content");
 // The Runic packages of this repository at the checkout's version; an independently released package keeps the published
 // version the template pins.
 async function readManifest(file) {
   const manifest = JSON.parse(await readFile(join(content, file), "utf8"));
   for (const section of ["dependencies", "devDependencies", "peerDependencies"]) {
     for (const name of Object.keys(manifest[section] ?? {})) {
-      if (name.startsWith("@runic-artifex/") && !isIndependentRunicPackage(name)) manifest[section][name] = workspace.version;
+      if (name.startsWith("@runic-artifex/") && !isIndependentRaxPackage(name)) manifest[section][name] = workspace.version;
     }
   }
   return manifest;
@@ -56,7 +56,7 @@ for (const directory of selected) {
     throw new Error(`${directory} is not a starter with locks: ${templateLockDirectories.map(entry => entry.directory).join(", ")}`);
   }
 }
-const temporary = await mkdtemp(join(tmpdir(), "runic-template-locks-"));
+const temporary = await mkdtemp(join(tmpdir(), "rax-template-locks-"));
 let registry;
 try {
   const archives = [];
@@ -80,7 +80,7 @@ try {
     const manifests = [manifest, ...memberManifests.map(([, member]) => member)];
     for (const [manager, filename, args] of [
       ["bun", "bun.lock", ["install", "--lockfile-only", "--ignore-scripts", `--minimum-release-age=${minimumReleaseAge}`,
-        ...[...runicPackages, ...independentRunicPackages(manifests)].map(name => `--minimum-release-age-excludes=${name}`)]],
+        ...[...raxPackages, ...independentRaxPackages(manifests)].map(name => `--minimum-release-age-excludes=${name}`)]],
       ["npm", "package-lock.json", ["install", "--package-lock-only", "--ignore-scripts", "--no-audit", "--no-fund", `--before=${publishedBefore()}`]],
       ["pnpm", "pnpm-lock.yaml", ["install", "--lockfile-only", "--ignore-scripts", `--config.minimumReleaseAge=${minimumReleaseAge / 60}`,
         `--config.minimumReleaseAgeExclude=${firstPartyScope}`]],

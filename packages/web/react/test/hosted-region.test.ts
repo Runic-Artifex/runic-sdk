@@ -1,11 +1,11 @@
 // @vitest-environment happy-dom
-// Hosted regions (experimental): RunicHostedRegion renders <runic-hosted-region> with its fallback per state.
+// Hosted regions (experimental): RaxHostedRegion renders <rax-hosted-region> with its fallback per state.
 import * as React from "react";
 import { createElement, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, expect, test } from "vitest";
-import { RunicHostedRegion } from "../dist/experimental.js";
+import { RaxHostedRegion } from "../dist/experimental.js";
 
 const act: typeof React.act = React.act ?? (React as unknown as { unstable_act: typeof React.act }).unstable_act;
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -34,7 +34,7 @@ const shown = (region: Element) => {
 // pushes.
 const listeners = new Set<(message: string) => void>();
 const requests: Record<string, unknown>[] = [];
-(globalThis as { __runicBridge?: unknown }).__runicBridge = {
+(globalThis as { __raxBridge?: unknown }).__raxBridge = {
   isConnected: () => true,
   async request(text: string) {
     const message = JSON.parse(text) as Record<string, unknown>;
@@ -66,13 +66,13 @@ async function mount(element: ReactNode): Promise<HTMLElement> {
 
 test("renders the element, declares the region and renders the fallback of each state", async () => {
   const states: string[] = [];
-  const container = await mount(createElement(RunicHostedRegion, {
+  const container = await mount(createElement(RaxHostedRegion, {
     name: "check", sizing: "content-height", label: "System check", className: "step",
     fallback: state => createElement("p", null, `fallback ${state}`), onStateChange: state => states.push(state),
   }));
-  const region = container.querySelector("runic-hosted-region")!;
+  const region = container.querySelector("rax-hosted-region")!;
   expect([region.getAttribute("name"), region.getAttribute("sizing"), region.getAttribute("label"), region.className]).toEqual(["check", "content-height", "System check", "step"]);
-  expect(customElements.get("runic-hosted-region")).toBeDefined();
+  expect(customElements.get("rax-hosted-region")).toBeDefined();
   await until(() => requests.some(request => request["kind"] === "hosted-region-declare" && request["sizing"] === "content-height"));
   expect(region.querySelector("[slot=fallback]")!.textContent).toBe("fallback waiting");
   await act(async () => { push({ kind: "hosted-region-empty", name: "check", reason: "ended" }); });
@@ -81,17 +81,17 @@ test("renders the element, declares the region and renders the fallback of each 
   expect(states).toEqual(["ended"]);
 });
 
-const frame = (name: string) => ({ kind: "hosted-region-content", name, embedding: "frame", src: `http://127.0.0.1:9/_runic_frame/${name}`, title: null, allow: "" });
+const frame = (name: string) => ({ kind: "hosted-region-content", name, embedding: "frame", src: `http://127.0.0.1:9/_rax_frame/${name}`, title: null, allow: "" });
 
 test("renders the stalled content of a stalled region, and its fallback for loading without it", async () => {
   const details: unknown[] = [];
   const fallback = (state: string, status: { stalled: boolean }) => createElement("p", null, `fallback ${state}${status.stalled ? " stalled" : ""}`);
   const container = await mount(createElement("div", null,
-    createElement(RunicHostedRegion, {
+    createElement(RaxHostedRegion, {
       name: "stalled", fallback, stalled: createElement("p", null, "taking longer"), onStateChange: (_state, _previous, detail) => details.push(detail),
     }),
-    createElement(RunicHostedRegion, { name: "loading", fallback })));
-  const [withContent, without] = [...container.querySelectorAll("runic-hosted-region")];
+    createElement(RaxHostedRegion, { name: "loading", fallback })));
+  const [withContent, without] = [...container.querySelectorAll("rax-hosted-region")];
   await until(() => ["stalled", "loading"].every(name => requests.some(request => request["kind"] === "hosted-region-declare" && request["name"] === name)));
   await act(async () => { push(frame("stalled")); push(frame("loading")); });
   await until(() => withContent!.getAttribute("state") === "loading" && without!.getAttribute("state") === "loading");
@@ -107,12 +107,12 @@ test("renders the stalled content of a stalled region, and its fallback for load
 
 test("renders the failed content with its reason, retry asks the host, and a region without it shows its fallback", async () => {
   const container = await mount(createElement("div", null,
-    createElement(RunicHostedRegion, {
+    createElement(RaxHostedRegion, {
       name: "failed", fallback: createElement("p", null, "fallback"),
       failed: ({ failureReason, retry }) => createElement("button", { type: "button", onClick: retry }, `failed: ${failureReason}`),
     }),
-    createElement(RunicHostedRegion, { name: "fallback", fallback: (state, { failureReason }) => createElement("p", null, `fallback ${state} ${failureReason}`) })));
-  const [withContent, without] = [...container.querySelectorAll("runic-hosted-region")];
+    createElement(RaxHostedRegion, { name: "fallback", fallback: (state, { failureReason }) => createElement("p", null, `fallback ${state} ${failureReason}`) })));
+  const [withContent, without] = [...container.querySelectorAll("rax-hosted-region")];
   await until(() => ["failed", "fallback"].every(name => requests.some(request => request["kind"] === "hosted-region-declare" && request["name"] === name)));
   await act(async () => {
     push({ kind: "hosted-region-empty", name: "failed", reason: "failed", failure: "unreachable" });
@@ -128,7 +128,7 @@ test("renders the failed content with its reason, retry asks the host, and a reg
 });
 
 test("renders on the server without a DOM registry", () => {
-  expect(renderToString(createElement(RunicHostedRegion, { name: "check", className: "step" }))).toBe('<runic-hosted-region class="step" name="check"></runic-hosted-region>');
-  expect(renderToString(createElement(RunicHostedRegion, { name: "check", fallback: createElement("p", null, "Not running") })))
-    .toBe('<runic-hosted-region name="check"><div slot="fallback" style="display:contents"><p>Not running</p></div></runic-hosted-region>');
+  expect(renderToString(createElement(RaxHostedRegion, { name: "check", className: "step" }))).toBe('<rax-hosted-region class="step" name="check"></rax-hosted-region>');
+  expect(renderToString(createElement(RaxHostedRegion, { name: "check", fallback: createElement("p", null, "Not running") })))
+    .toBe('<rax-hosted-region name="check"><div slot="fallback" style="display:contents"><p>Not running</p></div></rax-hosted-region>');
 });

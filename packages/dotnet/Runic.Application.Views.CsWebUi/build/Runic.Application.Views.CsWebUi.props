@@ -1,7 +1,0 @@
-<Project>
-  <PropertyGroup>
-    <!-- Host adapters turn Bridge generation on in every project that
-         references them, directly or transitively. -->
-    <_RunicApplicationHostAdapter>true</_RunicApplicationHostAdapter>
-  </PropertyGroup>
-</Project>

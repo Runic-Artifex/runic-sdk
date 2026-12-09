@@ -92,7 +92,7 @@ test("the lint enforces the status rules of R7 T1-13", () => {
       e: { status: "deviation" },
       f: { status: "deviation", deviation: "specs/application/language-mappings.md#no-such-row" },
       g: { status: "unsupported", issue: "TODO" },
-      h: { status: "unsupported", issue: "Runic-Artifex/runic-sdk#1350" },
+      h: { status: "unsupported", issue: "Runic-Artifex/sdk#1350" },
       i: { status: "deviation", deviation: "specs/application/language-mappings.md#date-time-offset" },
     }),
     anchorExists,
@@ -104,7 +104,7 @@ test("the lint enforces the status rules of R7 T1-13", () => {
 });
 
 test("a corpus-level unsupported status has one reason and no cases, and expects every case unsupported or excluded (D089.13)", () => {
-  const unsupported = { ...status({}, "development"), corpus: { id: "views/4", unsupported: "no runic-host/1" } };
+  const unsupported = { ...status({}, "development"), corpus: { id: "views/4", unsupported: "no rax-host/1" } };
   assert.deepEqual(lintStatus(unsupported), []);
   assert.match(lintStatus({ ...unsupported, corpus: { id: "views/4", unsupported: " " } }).join(), /one reason/);
   assert.match(lintStatus({ ...unsupported, cases: { a: { status: "pass" } } }).join(), /lists no cases/);
@@ -392,7 +392,7 @@ test("the adapter client speaks JSON lines, reports errors and survives a hang",
   }
 });
 
-// runic-cli-sdk and runic-translations-sdk vendor eng/conformance/core unchanged (core/README.md, R7 G11).
+// rax-cli-sdk and rax-translations-sdk vendor eng/conformance/core unchanged (core/README.md, R7 G11).
 test("the driver core imports only its own files, node:* and bun", () => {
   const dir = resolve(root, "eng/conformance/core");
   const files = readdirSync(dir).filter((f) => f.endsWith(".ts"));
@@ -549,7 +549,7 @@ test("the host protocol corpus loads every scenario, and its case list and statu
     const status = JSON.parse(readFileSync(join(corpus, "status", file), "utf8"));
     assert.deepEqual(lintStatus(status, anchorExists), [], file);
     assert.deepEqual(Object.keys(status.cases), cases.map((c) => c.id), file);
-    // runic-host/1 is experimental: no implementation of it is stable.
+    // rax-host/1 is experimental: no implementation of it is stable.
     assert.notEqual(status.implementation.maturity, "stable", file);
   }
 });
@@ -577,8 +577,8 @@ test("the guest runner matches by JSON value, binds ids once, and computes the p
   assert.deepEqual(run.resolve({ id: { $id: "r" } }), { id: 1 });
   // HMAC-SHA256 keyed with the nonce over "<label> <key>", base64url without padding.
   const nonce = new Uint8Array(32).fill(1);
-  assert.equal(proof(nonce, "runic-host/1 host", "k"), Buffer.from(createHmac("sha256", nonce).update("runic-host/1 host k").digest()).toString("base64url"));
-  assert.equal(proof(nonce, "runic-host/1 host", "k").length, 43);
+  assert.equal(proof(nonce, "rax-host/1 host", "k"), Buffer.from(createHmac("sha256", nonce).update("rax-host/1 host k").digest()).toString("base64url"));
+  assert.equal(proof(nonce, "rax-host/1 host", "k").length, 43);
 });
 
 test("the webui-compat page transport admits a page with the bootstrap's token check", () => {
@@ -743,12 +743,12 @@ test("the host runner reads the offer from the relay, writes the channel line, a
     call: async (op, args) => {
       if (op === "host.host.start") {
         const relay = createConnection({ host: "127.0.0.1", port: args.relayPort });
-        relay.write(`RUNIC_HOST_OFFER=${JSON.stringify({ protocols: [1], nonce, host: args.host })}\n`);
+        relay.write(`RAX_HOST_OFFER=${JSON.stringify({ protocols: [1], nonce, host: args.host })}\n`);
         started = new Promise((resolve) => {
           let text = "";
           relay.on("data", async (chunk) => {
             text += chunk;
-            const line = /^RUNIC_HOST_CHANNEL=(.*)$/m.exec(text);
+            const line = /^RAX_HOST_CHANNEL=(.*)$/m.exec(text);
             if (!line) return;
             const channel = JSON.parse(line[1]);
             const url = new URL(channel.url);

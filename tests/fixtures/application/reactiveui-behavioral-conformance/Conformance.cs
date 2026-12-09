@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
 using System.Text.Json;
-using Runic.Application.Testing;
-using Runic.Application.Views;
-using Runic.Application.Views.Generated;
-using Runic.Navigation;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Generated;
+using RunicArtifex.Navigation;
 using TUnit.Core;
 
 #if SYSTEM_REACTIVE
@@ -11,14 +11,14 @@ using System.Reactive;
 using ReactiveUI.Reactive;
 using ReactiveUI.Reactive.Builder;
 using System.Reactive.Linq;
-using Runic.Platform;
+using RunicArtifex.Platform;
 using ReactiveUI.Binding.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive.Generated;
-using Runic.Navigation.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
+using RunicArtifex.Navigation.ReactiveUI.Reactive;
 using FlavorUnit = System.Reactive.Unit;
 using FlavorScheduler = System.Reactive.Concurrency.IScheduler;
-using FlavorSchedulerProvider = Runic.Application.Views.ReactiveUI.Reactive.IReactiveSchedulerProvider;
+using FlavorSchedulerProvider = RunicArtifex.Application.Views.ReactiveUI.Reactive.IReactiveSchedulerProvider;
 using DispatcherSchedulerProbe = ConformanceProbes.DispatcherScheduler;
 #elif DEFAULT_FLAVOR
 using ReactiveUI;
@@ -26,12 +26,12 @@ using ReactiveUI.Builder;
 using ReactiveUI.Binding;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Application.Views.ReactiveUI.Generated;
-using Runic.Navigation.ReactiveUI;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views.ReactiveUI.Generated;
+using RunicArtifex.Navigation.ReactiveUI;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 using FlavorScheduler = ReactiveUI.Primitives.Concurrency.ISequencer;
-using FlavorSchedulerProvider = Runic.Application.Views.ReactiveUI.IReactiveSchedulerProvider;
+using FlavorSchedulerProvider = RunicArtifex.Application.Views.ReactiveUI.IReactiveSchedulerProvider;
 using DispatcherSchedulerProbe = ConformanceProbes.DispatcherSequencer;
 #else
 #error A ReactiveUI flavor must be selected.
@@ -42,7 +42,7 @@ internal sealed class ConformanceTests
     [Test, NotInParallel(Order = 1)]
     public async Task CommandSemanticsAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ReactiveSchedulers.For(context);
 
         var exact = ReactiveCommand.Create(() => 7, scheduler);
@@ -107,13 +107,13 @@ internal sealed class ConformanceTests
         // The route is served, so that open answers.
         using var bridge = new ConformanceInteractionBridge<ConformanceInteractionModel>(transport, model, route, session);
 
-        using (RunicInteractionInvocation.Enter(session, route, "client", BridgeDispatcher.For(transport).ConnectionKeyOf("connection")!))
+        using (RaxInteractionInvocation.Enter(session, route, "client", BridgeDispatcher.For(transport).ConnectionKeyOf("connection")!))
             Require(await model.Confirm.Handle("fallback"), "An interaction without an eligible browser did not fall back to .NET.");
 
         const string presentation = "scope-present";
         await ConformanceRequests.OpenAsync(transport, route, presentation, name, contract);
         Task<bool> answer;
-        using (RunicInteractionInvocation.Enter(session, route, "client", BridgeDispatcher.For(transport).ConnectionKeyOf("connection")!))
+        using (RaxInteractionInvocation.Enter(session, route, "client", BridgeDispatcher.For(transport).ConnectionKeyOf("connection")!))
             answer = model.Confirm.Handle("browser");
         using var request = await ConformanceRequests.NextPushAsync(transport, "interaction");
         var root = request.RootElement;
@@ -129,10 +129,10 @@ internal sealed class ConformanceTests
     public async Task NavigationInteractionSemanticsAsync()
     {
         using var transport = new InMemoryBridgeTransport();
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         // The bridge of the editor takes the model context the navigator bound it to.
         using var session = new WindowContentSession(transport, new WindowContentSessionOptions { ModelContext = context });
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var region = navigator.CreateRegion<object>(new object(), NavigationTarget.Borrow<object>(new object()));
         var editor = new ConformanceEditorModel();
         await region.PushAsync(NavigationTarget.Own<object>(editor));
@@ -151,7 +151,7 @@ internal sealed class ConformanceTests
         // The Back starts where a bridged command of the editor would, inside its invocation.
         Task<NavigationResult<object>> Close()
         {
-            using (RunicInteractionInvocation.Enter(session, route, "client", BridgeDispatcher.For(transport).ConnectionKeyOf("connection")!))
+            using (RaxInteractionInvocation.Enter(session, route, "client", BridgeDispatcher.For(transport).ConnectionKeyOf("connection")!))
                 return region.BackAsync().AsTask();
         }
 
@@ -185,7 +185,7 @@ internal sealed class ConformanceTests
     [Test, NotInParallel(Order = 4)]
     public async Task SchedulerFailureAndShutdownSemanticsAsync()
     {
-        var context = new RunicModelContext();
+        var context = new RaxModelContext();
         var scheduler = ReactiveSchedulers.For(context);
         var reported = new List<Exception>();
         context.UnhandledTurnException += (_, args) => { lock (reported) reported.Add(args.Exception); };
@@ -211,7 +211,7 @@ internal sealed class ConformanceTests
     [Test, NotInParallel(Order = 5)]
     public async Task StreamOverflowStopsExecutionAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ReactiveSchedulers.For(context);
         var producer = new OpenSequenceObservable<int>(1, 2, 3);
         var command = ReactiveCommand.CreateFromObservable<FlavorUnit, int>(_ => producer, scheduler);
@@ -240,11 +240,11 @@ internal sealed class ConformanceTests
     public void PlatformImportSemantics()
     {
     #if SYSTEM_REACTIVE
-        // With System.Reactive and Runic.Platform both imported, Unit stays System.Reactive.Unit.
+        // With System.Reactive and RunicArtifex.Platform both imported, Unit stays System.Reactive.Unit.
         Unit reactive = Unit.Default;
         PlatformResult<PlatformUnit> platform = new PlatformResult<PlatformUnit>.Success(default);
         Require(reactive == FlavorUnit.Default && platform is PlatformResult<PlatformUnit>.Success,
-            "System.Reactive and Runic.Platform types collided.");
+            "System.Reactive and RunicArtifex.Platform types collided.");
     #endif
     }
 
@@ -256,20 +256,20 @@ internal sealed class ConformanceTests
     [Test, NotInParallel(Order = 11)]
     public async Task BridgeExceptionSemanticsAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ReactiveSchedulers.For(context);
         var handled = DefaultExceptionHandlerRecorder.Install();
         handled.Clear();
         {
             var unobserved = ReactiveCommand.CreateFromTask<FlavorUnit, int>(
-                _ => Task.FromException<int>(new RunicFailureException("titleRequired")), scheduler);
+                _ => Task.FromException<int>(new RaxFailureException("titleRequired")), scheduler);
             // A plain execution's caller handles its failure, which still reaches ThrownExceptions.
             unobserved.Execute(UnitValue()).Subscribe(new IgnoringObserver<int>());
             await WaitUntilAsync(() => !handled.IsEmpty, "A declared failure without a ThrownExceptions subscriber did not reach the default handler.");
-            Require(handled.Single() is RunicFailureException, "The default handler did not receive the declared failure.");
+            Require(handled.Single() is RaxFailureException, "The default handler did not receive the declared failure.");
             handled.Clear();
             // The same failure of an execution that the Bridge runs is the caller's: the command is observed meanwhile.
-            await RequireThrowsAsync<RunicFailureException>(
+            await RequireThrowsAsync<RaxFailureException>(
                 () => ReactiveCommandExecution.Execute(unobserved, UnitValue(), CancellationToken.None),
                 "A declared failure did not reach the Bridge caller.");
             await Task.Delay(100);
@@ -277,11 +277,11 @@ internal sealed class ConformanceTests
             Require(handled.IsEmpty, "A declared failure of a Bridge execution reached the default handler.");
 
             var command = ReactiveCommand.CreateFromTask<bool, int>(unexpected => Task.FromException<int>(unexpected
-                ? new InvalidOperationException("disk full") : new RunicFailureException("titleRequired")), scheduler);
+                ? new InvalidOperationException("disk full") : new RaxFailureException("titleRequired")), scheduler);
             var reported = new System.Collections.Concurrent.ConcurrentQueue<Exception>();
             using (command.ObserveBridgeExceptions(reported.Enqueue))
             {
-                await RequireThrowsAsync<RunicFailureException>(
+                await RequireThrowsAsync<RaxFailureException>(
                     () => ReactiveCommandExecution.Execute(command, false, CancellationToken.None), "The declared failure was not thrown.");
                 await RequireThrowsAsync<InvalidOperationException>(
                     () => ReactiveCommandExecution.Execute(command, true, CancellationToken.None), "The unexpected failure was not thrown.");
@@ -295,7 +295,7 @@ internal sealed class ConformanceTests
             var logger = new RecordingLogger();
             using (command.ObserveBridgeExceptions(logger))
             {
-                await RequireThrowsAsync<RunicFailureException>(
+                await RequireThrowsAsync<RaxFailureException>(
                     () => ReactiveCommandExecution.Execute(command, false, CancellationToken.None), "The declared failure was not thrown.");
                 await RequireThrowsAsync<InvalidOperationException>(
                     () => ReactiveCommandExecution.Execute(command, true, CancellationToken.None), "The unexpected failure was not thrown.");
@@ -346,8 +346,8 @@ internal sealed class ConformanceTests
         Require(ReactiveSchedulers.InstallMainThreadScheduler(),
             "A second install did not report the installed scheduler.");
 
-        await using var first = new RunicModelContext();
-        await using var second = new RunicModelContext();
+        await using var first = new RaxModelContext();
+        await using var second = new RaxModelContext();
         var runs = await Task.WhenAll(ExecuteInTurnAsync(first), ExecuteInTurnAsync(second), ExecuteInTurnAsync(first));
         Require(runs[0].All(observed => observed == first) && runs[2].All(observed => observed == first)
             && runs[1].All(observed => observed == second) && runs.All(run => run.Count >= 3),
@@ -366,8 +366,8 @@ internal sealed class ConformanceTests
         for (var attempt = 0; attempt != 2; attempt++)
         {
             var command = ReactiveCommand.Create(() => 1);
-            var outside = new TaskCompletionSource<RunicModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
-            using (command.Subscribe(new TurnObserver<int>(_ => outside.TrySetResult(RunicModelContext.Current))))
+            var outside = new TaskCompletionSource<RaxModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            using (command.Subscribe(new TurnObserver<int>(_ => outside.TrySetResult(RaxModelContext.Current))))
             using (await Task.Run(() => command.Execute().Subscribe(new TurnObserver<int>(_ => { }))))
                 Require(await outside.Task.WaitAsync(TimeSpan.FromSeconds(5)) is null,
                     "Work scheduled outside a model turn ran on a model context.");
@@ -378,18 +378,18 @@ internal sealed class ConformanceTests
 
     // Creates a command without a scheduler, as a ViewModel does, and executes it from a turn of the context.
     // The body awaits, so its result is produced in the turn its continuation resumes in.
-    private static async Task<List<RunicModelContext?>> ExecuteInTurnAsync(RunicModelContext context)
+    private static async Task<List<RaxModelContext?>> ExecuteInTurnAsync(RaxModelContext context)
     {
-        var observed = new List<RunicModelContext?>();
+        var observed = new List<RaxModelContext?>();
         var command = ReactiveCommand.CreateFromTask(async () =>
         {
             await Task.Delay(10);
             return 1;
         });
         var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var output = command.Subscribe(new TurnObserver<int>(_ => { lock (observed) observed.Add(RunicModelContext.Current); }));
+        using var output = command.Subscribe(new TurnObserver<int>(_ => { lock (observed) observed.Add(RaxModelContext.Current); }));
         using var executing = command.IsExecuting.Skip(1)
-            .Subscribe(new TurnObserver<bool>(_ => { lock (observed) observed.Add(RunicModelContext.Current); }));
+            .Subscribe(new TurnObserver<bool>(_ => { lock (observed) observed.Add(RaxModelContext.Current); }));
         await context.InvokeAsync(() => { _ = command.Execute().Subscribe(new TurnObserver<int>(_ => { }, () => done.TrySetResult())); });
         await done.Task.WaitAsync(TimeSpan.FromSeconds(5));
         await WaitUntilAsync(() => { lock (observed) return observed.Count >= 3; }, "The command did not report its execution.");
@@ -399,17 +399,17 @@ internal sealed class ConformanceTests
 
 
     // Executes a token-taking command the way a generated bridge does, from a turn of the context.
-    private static async Task<List<RunicModelContext?>> ExecuteBridgedWithTokenAsync(RunicModelContext context)
+    private static async Task<List<RaxModelContext?>> ExecuteBridgedWithTokenAsync(RaxModelContext context)
     {
-        var observed = new List<RunicModelContext?>();
+        var observed = new List<RaxModelContext?>();
         var command = ReactiveCommand.CreateFromTask(async (CancellationToken cancellationToken) =>
         {
             await Task.Delay(10, cancellationToken);
             return 1;
         });
-        using var output = command.Subscribe(new TurnObserver<int>(_ => { lock (observed) observed.Add(RunicModelContext.Current); }));
+        using var output = command.Subscribe(new TurnObserver<int>(_ => { lock (observed) observed.Add(RaxModelContext.Current); }));
         using var executing = command.IsExecuting.Skip(1)
-            .Subscribe(new TurnObserver<bool>(_ => { lock (observed) observed.Add(RunicModelContext.Current); }));
+            .Subscribe(new TurnObserver<bool>(_ => { lock (observed) observed.Add(RaxModelContext.Current); }));
         Task<int>? execution = null;
         await context.InvokeAsync(() => execution = ReactiveCommandExecution.Execute(command, default(FlavorUnit), CancellationToken.None));
         Require(await execution!.WaitAsync(TimeSpan.FromSeconds(5)) == 1, "The bridged token-taking command returned the wrong result.");
@@ -420,7 +420,7 @@ internal sealed class ConformanceTests
     [Test, NotInParallel(Order = 7)]
     public async Task SchedulerSemanticsAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ReactiveSchedulers.For(context);
         var fifo = new List<int>();
         for (var value = 0; value != 16; value++)
@@ -447,16 +447,16 @@ internal sealed class ConformanceTests
     public async Task DependencyInjectionSemanticsAsync()
     {
         var services = new ServiceCollection();
-        services.AddRunicReactiveModelContext();
+        services.AddRaxReactiveModelContext();
         await using var provider = services.BuildServiceProvider();
 
-        IRunicModelContext firstContext;
+        IRaxModelContext firstContext;
         FlavorScheduler firstScheduler;
         await using (var first = provider.CreateAsyncScope())
         {
-            firstContext = first.ServiceProvider.GetRequiredService<IRunicModelContext>();
+            firstContext = first.ServiceProvider.GetRequiredService<IRaxModelContext>();
             firstScheduler = first.ServiceProvider.GetRequiredService<FlavorScheduler>();
-            Require(ReferenceEquals(firstContext, first.ServiceProvider.GetRequiredService<IRunicModelContext>()),
+            Require(ReferenceEquals(firstContext, first.ServiceProvider.GetRequiredService<IRaxModelContext>()),
                 "A scope did not retain its model context.");
             Require(ReferenceEquals(firstScheduler, first.ServiceProvider.GetRequiredService<FlavorScheduler>()),
                 "A scope did not retain its model scheduler.");
@@ -466,24 +466,24 @@ internal sealed class ConformanceTests
 
         await using (var second = provider.CreateAsyncScope())
         {
-            var secondContext = second.ServiceProvider.GetRequiredService<IRunicModelContext>();
+            var secondContext = second.ServiceProvider.GetRequiredService<IRaxModelContext>();
             var secondScheduler = second.ServiceProvider.GetRequiredService<FlavorScheduler>();
             Require(!ReferenceEquals(firstContext, secondContext) && !ReferenceEquals(firstScheduler, secondScheduler),
                 "Distinct service scopes shared a model context or scheduler.");
         }
 
-        await using var customContext = new RunicModelContext();
+        await using var customContext = new RaxModelContext();
         var customProvider = new RecordingProvider();
         var customServices = new ServiceCollection();
-        customServices.AddScoped<IRunicModelContext>(_ => customContext);
+        customServices.AddScoped<IRaxModelContext>(_ => customContext);
         customServices.AddSingleton<FlavorSchedulerProvider>(customProvider);
-        customServices.AddRunicReactiveModelContext();
+        customServices.AddRaxReactiveModelContext();
         await using var customContainer = customServices.BuildServiceProvider();
         await using var customScope = customContainer.CreateAsyncScope();
-        Require(ReferenceEquals(customContext, customScope.ServiceProvider.GetRequiredService<IRunicModelContext>()),
-            "AddRunicReactiveModelContext replaced an application model context registration.");
+        Require(ReferenceEquals(customContext, customScope.ServiceProvider.GetRequiredService<IRaxModelContext>()),
+            "AddRaxReactiveModelContext replaced an application model context registration.");
         _ = customScope.ServiceProvider.GetRequiredService<FlavorScheduler>();
-        Require(customProvider.Calls == 1, "AddRunicReactiveModelContext replaced an application scheduler provider registration.");
+        Require(customProvider.Calls == 1, "AddRaxReactiveModelContext replaced an application scheduler provider registration.");
     }
 
     // W319-003 B4: one Reactive* prefix and ...Extensions holders (D27 row g), ReactiveSchedulers as the static entry
@@ -502,10 +502,10 @@ internal sealed class ConformanceTests
         Require(typeof(ReactiveSchedulers).IsAbstract && typeof(ReactiveSchedulers).IsSealed, "ReactiveSchedulers is not a static class.");
         Require(typeof(ReactiveSchedulerProvider).GetConstructors().Length == 0, "ReactiveSchedulerProvider has a public constructor.");
 
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var services = new ServiceCollection();
-        services.AddSingleton<IRunicModelContext>(context);
-        services.AddRunicReactiveModelContext();
+        services.AddSingleton<IRaxModelContext>(context);
+        services.AddRaxReactiveModelContext();
         await using var container = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
         var provider = container.GetRequiredService<FlavorSchedulerProvider>();
         Require(provider is ReactiveSchedulerProvider && ReferenceEquals(provider.For(context), ReactiveSchedulers.For(context)),
@@ -517,17 +517,17 @@ internal sealed class ConformanceTests
     [Test, NotInParallel(Order = 9)]
     public async Task SchedulerLifetimeSemanticsAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         Require(ReferenceEquals(ReactiveSchedulers.For(context), ReactiveSchedulers.For(context)),
             "ReactiveSchedulers returned distinct schedulers for one context.");
-        await using var other = new RunicModelContext();
+        await using var other = new RaxModelContext();
         Require(!ReferenceEquals(ReactiveSchedulers.For(context), ReactiveSchedulers.For(other)),
             "ReactiveSchedulers shared a scheduler between contexts.");
 
         // A transient registration returns the cached scheduler, also for a singleton context.
         var services = new ServiceCollection();
-        services.AddSingleton<IRunicModelContext>(context);
-        services.AddRunicReactiveModelContext();
+        services.AddSingleton<IRaxModelContext>(context);
+        services.AddRaxReactiveModelContext();
         services.AddSingleton<SingletonViewModel>();
         await using var container = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
         var first = container.GetRequiredService<FlavorScheduler>();
@@ -538,7 +538,7 @@ internal sealed class ConformanceTests
 
         // A scoped context gets its own scheduler per scope, and one within the scope.
         var scoped = new ServiceCollection();
-        scoped.AddRunicReactiveModelContext();
+        scoped.AddRaxReactiveModelContext();
         await using var scopedContainer = scoped.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         FlavorScheduler inFirst;
         await using (var one = scopedContainer.CreateAsyncScope())
@@ -552,7 +552,7 @@ internal sealed class ConformanceTests
                 "Two scopes shared a scheduler.");
     }
 
-    // W260-015: a Runic Desktop, CS-WebUI or test-host window that opens while AddRunicReactiveModelContext() kept
+    // W260-015: a Runic Desktop, CS-WebUI or test-host window that opens while AddRaxReactiveModelContext() kept
     // another main-thread scheduler logs event 1090 once per scheduler type; a UI dispatcher's scheduler is silent.
     // It runs first, before AmbientMainThreadSchedulerSemanticsAsync installs the model-context scheduler.
     [Test, NotInParallel(Order = 0)]
@@ -573,7 +573,7 @@ internal sealed class ConformanceTests
             RxSchedulers.MainThreadScheduler = kept;
             await using var provider = WindowServices(logs);
             Require(ReferenceEquals(RxSchedulers.MainThreadScheduler, kept),
-                "AddRunicReactiveModelContext replaced a scheduler the application set.");
+                "AddRaxReactiveModelContext replaced a scheduler the application set.");
             NotifyWindowOpening(provider);
             NotifyWindowOpening(provider);
             Require(logs.Logger.Entries.SingleOrDefault() is
@@ -608,29 +608,29 @@ internal sealed class ConformanceTests
             $"Work outside a model turn was not logged once per ViewModel type: {string.Join(", ", outside)}");
     }
 
-    // D42 (vrx-04): ReactiveRunicView<T> activates and deactivates its ViewModel in explicit framework callbacks, so an
+    // D42 (vrx-04): ReactiveRaxView<T> activates and deactivates its ViewModel in explicit framework callbacks, so an
     // override of a protected hook that does not call base cannot keep a ViewModel activated.
     [Test, NotInParallel(Order = 14)]
     public void ViewHooksCannotSkipDeactivation()
     {
         var viewModel = new LifetimeProbeViewModel();
         var view = new LifetimeProbeView { DataContext = viewModel };
-        ((IRunicViewLifetime)view).OnAttached();
-        ((IRunicWebMountLifetime)view).OnWebMounted();
+        ((IRaxViewLifetime)view).OnAttached();
+        ((IRaxWebMountLifetime)view).OnWebMounted();
         Require(viewModel.Active == 1, "Mounting did not activate the ViewModel.");
-        ((IRunicWebMountLifetime)view).OnWebUnmounted();
-        ((IRunicWebMountLifetime)view).OnWebMounted();
+        ((IRaxWebMountLifetime)view).OnWebUnmounted();
+        ((IRaxWebMountLifetime)view).OnWebMounted();
         Require(viewModel.Active == 1, "Remounting did not reactivate the ViewModel once.");
-        ((IRunicViewLifetime)view).OnDetached();
+        ((IRaxViewLifetime)view).OnDetached();
         Require(viewModel.Active == 0, "An override that did not call base kept the ViewModel activated.");
         Require(view.Calls.SequenceEqual(["attached", "mounted", "unmounted", "mounted", "detached"]),
             $"The hooks ran as {string.Join(", ", view.Calls)}.");
         foreach (var name in new[] { "OnAttached", "OnDetached", "OnWebMounted", "OnWebUnmounted" })
         {
-            var method = typeof(ReactiveRunicView<LifetimeProbeViewModel>).GetMethod(name,
+            var method = typeof(ReactiveRaxView<LifetimeProbeViewModel>).GetMethod(name,
                 System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic,
                 Type.EmptyTypes)!;
-            Require(method.IsFamily && method.IsVirtual, $"ReactiveRunicView<T>.{name} must be a protected virtual hook.");
+            Require(method.IsFamily && method.IsVirtual, $"ReactiveRaxView<T>.{name} must be a protected virtual hook.");
         }
     }
 
@@ -652,7 +652,7 @@ internal sealed class ConformanceTests
         }
     }
 
-    private sealed class LifetimeProbeView : ReactiveRunicView<LifetimeProbeViewModel>
+    private sealed class LifetimeProbeView : ReactiveRaxView<LifetimeProbeViewModel>
     {
         public List<string> Calls { get; } = [];
         protected override void OnAttached() => Calls.Add("attached");
@@ -663,7 +663,7 @@ internal sealed class ConformanceTests
 
     // W260-015: ReactiveUI's builder after the install. Core services keep the model-context scheduler; platform
     // services replace it with ReactiveUI's default outside a test runner, which a window reports as event 1091 once;
-    // WithRunicModelContext() keeps it. Runs after BridgeExceptionSemanticsAsync, which builds ReactiveUI first.
+    // WithRaxModelContext() keeps it. Runs after BridgeExceptionSemanticsAsync, which builds ReactiveUI first.
     [Test, NotInParallel(Order = 13)]
     public async Task BuilderAfterInstallSemanticsAsync()
     {
@@ -696,16 +696,16 @@ internal sealed class ConformanceTests
             Require(logs.Logger.Entries.Count == 1, "A UI dispatcher's scheduler that replaced the install was reported.");
 
             Splat.Builder.AppBuilder.ResetBuilderStateForTests();
-            RxAppBuilder.CreateReactiveUIBuilder().WithPlatformServices().WithRunicModelContext().BuildApp();
+            RxAppBuilder.CreateReactiveUIBuilder().WithPlatformServices().WithRaxModelContext().BuildApp();
             Require(ReferenceEquals(RxSchedulers.MainThreadScheduler, installed),
-                "BuildApp with WithRunicModelContext() did not keep the model-context scheduler.");
+                "BuildApp with WithRaxModelContext() did not keep the model-context scheduler.");
             NotifyWindowOpening(provider);
             Require(logs.Logger.Entries.Count == 1, "The model-context scheduler was reported when a window opened.");
 
-            await using var context = new RunicModelContext();
+            await using var context = new RaxModelContext();
             var run = await ExecuteInTurnAsync(context);
             Require(run.Count >= 3 && run.All(observed => observed == context),
-                "A command created after WithRunicModelContext() did not deliver on the model context of its turn.");
+                "A command created after WithRaxModelContext() did not deliver on the model context of its turn.");
         }
         finally
         {
@@ -719,16 +719,16 @@ internal sealed class ConformanceTests
     {
         var services = new ServiceCollection();
         services.AddSingleton<Microsoft.Extensions.Logging.ILoggerFactory>(logs);
-        services.AddRunicReactiveModelContext();
-        services.AddRunicReactiveModelContext();
+        services.AddRaxReactiveModelContext();
+        services.AddRaxReactiveModelContext();
         return services.BuildServiceProvider();
     }
 
-    // What the Desktop and CS-WebUI hosts and RunicWindowTestHost.Create run before they resolve a window's ViewModel.
+    // What the Desktop and CS-WebUI hosts and RaxWindowTestHost.Create run before they resolve a window's ViewModel.
     private static void NotifyWindowOpening(IServiceProvider services)
     {
-        var observers = services.GetServices<IRunicWindowOpeningObserver>().ToList();
-        Require(observers.Count == 1, "AddRunicReactiveModelContext did not register one window-opening observer.");
+        var observers = services.GetServices<IRaxWindowOpeningObserver>().ToList();
+        Require(observers.Count == 1, "AddRaxReactiveModelContext did not register one window-opening observer.");
         observers[0].OnWindowOpening(services.GetService<Microsoft.Extensions.Logging.ILoggerFactory>());
     }
 
@@ -1109,7 +1109,7 @@ sealed class RecordingProvider : FlavorSchedulerProvider
 {
     public int Calls { get; private set; }
 
-    public FlavorScheduler For(IRunicModelContext context)
+    public FlavorScheduler For(IRaxModelContext context)
     {
         Calls++;
         return ReactiveSchedulers.For(context);
@@ -1132,7 +1132,7 @@ sealed class RecordingLoggerFactory : Microsoft.Extensions.Logging.ILoggerFactor
     public void Dispose() { }
 }
 
-// A scheduler an application sets before AddRunicReactiveModelContext(); it delegates to ReactiveUI's default.
+// A scheduler an application sets before AddRaxReactiveModelContext(); it delegates to ReactiveUI's default.
 sealed class ApplicationScheduler(FlavorScheduler inner) : DelegatingScheduler(inner);
 
 sealed class ModeDetectorProbe(bool inUnitTestRunner) : Splat.IModeDetector

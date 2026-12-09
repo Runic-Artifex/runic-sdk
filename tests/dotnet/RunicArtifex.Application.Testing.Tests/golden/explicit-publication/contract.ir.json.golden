@@ -1,0 +1,88 @@
+{
+  "format": "rax.views.contract-ir/1",
+  "producer": {
+    "language": "csharp",
+    "tool": "RunicArtifex.Application.Views.Codegen",
+    "unit": "RunicArtifex.Application.Testing.Tests"
+  },
+  "views": [
+    {
+      "id": "RunicArtifex.Application.Testing.Tests.ImportResultViewModel",
+      "name": "ImportResult",
+      "route": "importResult",
+      "fingerprint": "<fingerprint>",
+      "kinds": [
+        "importResult"
+      ],
+      "sharedClients": [
+        "RunicArtifex.Application.Testing.Tests.IImportSummary"
+      ],
+      "members": [
+        {
+          "name": "Title",
+          "wire": "title",
+          "kind": "value",
+          "value": {
+            "direction": "both",
+            "type": {
+              "kind": "string"
+            }
+          },
+          "settable": true,
+          "declaringType": "ImportResultViewModel",
+          "checked": true,
+          "text": true
+        },
+        {
+          "name": "Summary",
+          "wire": "summary",
+          "kind": "value",
+          "value": {
+            "direction": "to-page",
+            "type": {
+              "kind": "string"
+            }
+          },
+          "text": true
+        }
+      ],
+      "commands": [
+        {
+          "name": "Retry",
+          "wire": "retry"
+        }
+      ]
+    }
+  ],
+  "sharedClients": [
+    {
+      "id": "RunicArtifex.Application.Testing.Tests.IImportSummary",
+      "name": "ImportSummary",
+      "interface": "IImportSummary",
+      "doc": "The summary every import result page shows.",
+      "views": [
+        "RunicArtifex.Application.Testing.Tests.ImportResultViewModel"
+      ],
+      "members": [
+        {
+          "name": "Summary",
+          "doc": "One line about the import.",
+          "published": {
+            "RunicArtifex.Application.Testing.Tests.ImportResultViewModel": {
+              "member": "summary"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "types": {},
+  "sourceFiles": {
+    "RunicArtifex.Application.Testing.Tests.ImportResultViewModel": "tests/dotnet/RunicArtifex.Application.Testing.Tests/PublicationFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.ImportResultViewModel/state/summary": "tests/dotnet/RunicArtifex.Application.Testing.Tests/PublicationFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.ImportResultViewModel/state/title": "tests/dotnet/RunicArtifex.Application.Testing.Tests/PublicationFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.ImportResultViewModel/setter/title": "tests/dotnet/RunicArtifex.Application.Testing.Tests/PublicationFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.ImportResultViewModel/command/retry": "tests/dotnet/RunicArtifex.Application.Testing.Tests/PublicationFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.ImportResultViewModel/commandState/canRetry": "tests/dotnet/RunicArtifex.Application.Testing.Tests/PublicationFixture.cs"
+  }
+}

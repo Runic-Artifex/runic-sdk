@@ -3,7 +3,7 @@ using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Disposables;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 public partial class NoteDetailView
 {
@@ -16,5 +16,5 @@ public partial class NoteDetailView
     }
 }
 
-// XAML in a Runic.Navigation namespace can't name ReactiveUI's generic ReactiveUserControl, so the View derives from this.
+// XAML in a RunicArtifex.Navigation namespace can't name ReactiveUI's generic ReactiveUserControl, so the View derives from this.
 public class NoteDetailViewBase : ReactiveUserControl<NoteDetailViewModel>;

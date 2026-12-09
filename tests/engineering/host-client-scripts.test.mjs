@@ -7,8 +7,8 @@ import { runInNewContext } from "node:vm";
 // "Host bridge (page)" and "receive"). Each runs in a vm context with fakes of
 // the host's own script.
 const root = resolve(import.meta.dir, "../..");
-const csWebUi = "packages/dotnet/Runic.Application.Views.CsWebUi/www/runic-cswebui.js";
-const desktop = "packages/dotnet/Runic.Application.Views.Desktop/www/runic-desktop-views.js";
+const csWebUi = "packages/dotnet/RunicArtifex.Application.Views.CsWebUi/www/rax-cswebui.js";
+const desktop = "packages/dotnet/RunicArtifex.Application.Views.Desktop/www/rax-desktop-views.js";
 const scripts = [csWebUi, desktop];
 
 function load(script, globals = {}) {
@@ -51,11 +51,11 @@ for (const script of scripts) {
     const sent = [];
     const context = load(script);
     context.webui = { isConnected: () => true, allowNavigation() {}, call: async name => { sent.push(name); return ""; } };
-    const bridge = context.__runicBridge;
+    const bridge = context.__raxBridge;
     expect(await bridge.call("counterSnapshot")).toBe('{"ok":true,"state":{"revision":0},"error":null,"protocol":4}');
     expect(await bridge.call("counterIncrement", "{}")).toBe(
       '{"ok":false,"state":null,"error":{"kind":"released","message":"This View was released."}}');
-    expect(await bridge.call("__runicOperationWait")).toBe(
+    expect(await bridge.call("__raxOperationWait")).toBe(
       '{"ok":false,"state":null,"error":{"kind":"released","message":"This View was released."}}');
     expect(sent).toEqual([]);
     expect("onReconnect" in bridge).toBe(false);
@@ -66,23 +66,23 @@ for (const script of scripts) {
     const warnings = [];
     const context = load(script, { console: { ...console, warn: (...args) => warnings.push(args.join(" ")) } });
     context.webui = { isConnected: () => true, allowNavigation() {}, call: async () => "" };
-    const bridge = context.__runicBridge;
+    const bridge = context.__raxBridge;
     await bridge.call("counterSnapshot");
     await bridge.call("counterIncrement", "{}");
     expect(warnings.length).toBe(1);
-    expect(warnings[0]).toContain('__runicBridge.call("counterSnapshot")');
-    expect(warnings[0]).toContain("__runicBridge.request(message)");
+    expect(warnings[0]).toContain('__raxBridge.call("counterSnapshot")');
+    expect(warnings[0]).toContain("__raxBridge.request(message)");
   });
 
   test(`${script} rejects requests without the host's script`, async () => {
     const context = load(script);
-    await expect(context.__runicBridge.request('{"kind":"hello"}')).rejects.toThrow(/is unavailable\.$/);
-    expect(context.__runicBridge.isConnected()).toBe(false);
+    await expect(context.__raxBridge.request('{"kind":"hello"}')).rejects.toThrow(/is unavailable\.$/);
+    expect(context.__raxBridge.isConnected()).toBe(false);
   });
 }
 
 // ---------------------------------------------------------------------------
-// Runic Desktop: webui.js installs __runicDesktopViews with the Views messages
+// Runic Desktop: webui.js installs __raxDesktopViews with the Views messages
 // and the connection's transitions; the script adds no poll.
 
 function fakeDesktop({ connected = true } = {}) {
@@ -108,13 +108,13 @@ function fakeDesktop({ connected = true } = {}) {
 function loadDesktop(views, webui) {
   const intervals = [];
   const context = load(desktop, { setInterval: (...args) => { intervals.push(args); return 0; } });
-  if (views) context.__runicDesktopViews = views;
+  if (views) context.__raxDesktopViews = views;
   if (webui) context.webui = webui;
   context.intervals = intervals;
   return context;
 }
 
-test("runic-desktop-views.js sends a request on __runicViews and resolves with the reply text", async () => {
+test("rax-desktop-views.js sends a request on __raxViews and resolves with the reply text", async () => {
   const calls = [];
   let allowed = false;
   const context = loadDesktop(fakeDesktop(), {
@@ -123,17 +123,17 @@ test("runic-desktop-views.js sends a request on __runicViews and resolves with t
     call: async (name, ...args) => { calls.push([name, ...args, allowed]); return '{"ok":true}'; },
   });
   const message = '{"kind":"hello","protocol":4,"session":"s","client":{"name":"c","version":"0"}}';
-  expect(await context.__runicBridge.request(message)).toBe('{"ok":true}');
-  expect(calls).toEqual([["__runicViews", message, true]]);
+  expect(await context.__raxBridge.request(message)).toBe('{"ok":true}');
+  expect(calls).toEqual([["__raxViews", message, true]]);
 });
 
 // request-session/1: a request that page code sends itself, without the
 // session of the page's hello, gets it, so the producer runs it for this page;
 // the runtime's own requests, which name it, go out unchanged.
-test("runic-desktop-views.js names the page's session in a request that has none", async () => {
+test("rax-desktop-views.js names the page's session in a request that has none", async () => {
   const sent = [];
   const context = loadDesktop(fakeDesktop(), { isConnected: () => true, call: async (name, message) => { sent.push(message); return '{"ok":true}'; } });
-  const bridge = context.__runicBridge;
+  const bridge = context.__raxBridge;
   await bridge.request('{"kind":"snapshot","route":"before"}');
   await bridge.request('{"kind":"hello","protocol":4,"session":"s-page","client":{"name":"c","version":"0"}}');
   await bridge.request('{"kind":"snapshot","route":"raw"}');
@@ -146,7 +146,7 @@ test("runic-desktop-views.js names the page's session in a request that has none
 
 // 0.14 T2: webui.js's `request` sends the call right behind the token check; the
 // script prefers it to webui.call, which waits for the token reply.
-test("runic-desktop-views.js sends a request through webui.js's request when it has one", async () => {
+test("rax-desktop-views.js sends a request through webui.js's request when it has one", async () => {
   const requests = [];
   const views = fakeDesktop();
   views.request = async (name, ...args) => { requests.push([name, ...args]); return '{"ok":true}'; };
@@ -156,23 +156,23 @@ test("runic-desktop-views.js sends a request through webui.js's request when it 
     allowNavigation: status => { allowed = status; },
     call: async () => { throw new Error("webui.call"); },
   });
-  expect(await context.__runicBridge.request('{"kind":"hello"}')).toBe('{"ok":true}');
-  expect(requests).toEqual([["__runicViews", '{"kind":"hello"}']]);
+  expect(await context.__raxBridge.request('{"kind":"hello"}')).toBe('{"ok":true}');
+  expect(requests).toEqual([["__raxViews", '{"kind":"hello"}']]);
   expect(allowed).toBe(true);
 });
 
-test("runic-desktop-views.js passes a failed request through", async () => {
+test("rax-desktop-views.js passes a failed request through", async () => {
   const context = loadDesktop(fakeDesktop(), { isConnected: () => true, call: async () => { throw new Error("closed"); } });
-  await expect(context.__runicBridge.request("{}")).rejects.toThrow("closed");
+  await expect(context.__raxBridge.request("{}")).rejects.toThrow("closed");
 });
 
-test("runic-desktop-views.js delivers pushes to its listeners until they unsubscribe", () => {
+test("rax-desktop-views.js delivers pushes to its listeners until they unsubscribe", () => {
   const views = fakeDesktop();
   const context = loadDesktop(views, { isConnected: () => true, call: async () => "" });
   const first = [];
   const second = [];
-  const stopFirst = context.__runicBridge.onMessage(message => first.push(message));
-  context.__runicBridge.onMessage(message => second.push(message));
+  const stopFirst = context.__raxBridge.onMessage(message => first.push(message));
+  context.__raxBridge.onMessage(message => second.push(message));
   views.push('{"kind":"state","route":"a","revision":1}');
   views.push('{"kind":"frame","route":"a","baseRevision":1,"revision":2,"changes":[]}');
   stopFirst();
@@ -182,23 +182,23 @@ test("runic-desktop-views.js delivers pushes to its listeners until they unsubsc
   expect(views.messageListeners.size).toBe(1);
 });
 
-test("runic-desktop-views.js without __runicDesktopViews has no pushes and reports webui's state", () => {
+test("rax-desktop-views.js without __raxDesktopViews has no pushes and reports webui's state", () => {
   const context = loadDesktop(undefined, { isConnected: () => true, call: async () => "" });
-  const stop = context.__runicBridge.onMessage(() => {});
+  const stop = context.__raxBridge.onMessage(() => {});
   expect(typeof stop).toBe("function");
   stop();
   const states = [];
-  context.__runicBridge.onConnectionChange(connected => states.push(connected)).call();
+  context.__raxBridge.onConnectionChange(connected => states.push(connected)).call();
   expect(states).toEqual([true]);
-  expect(context.__runicBridge.isConnected()).toBe(true);
+  expect(context.__raxBridge.isConnected()).toBe(true);
 });
 
 // A page learns that the host ended when the WebSocket drops, not on its next
 // call (#406). webui.js reports transitions; the script adds the current state.
-test("runic-desktop-views.js reports the connection at once and on each transition", () => {
+test("rax-desktop-views.js reports the connection at once and on each transition", () => {
   const views = fakeDesktop({ connected: false });
   const context = loadDesktop(views, { isConnected: () => true, allowNavigation: () => { throw new Error("navigation"); }, call: async () => "" });
-  const bridge = context.__runicBridge;
+  const bridge = context.__raxBridge;
   expect(bridge.isConnected()).toBe(false);
 
   const states = [];
@@ -224,21 +224,21 @@ test("runic-desktop-views.js reports the connection at once and on each transiti
   expect(context.intervals).toEqual([]);
 });
 
-test("runic-desktop-views.js logs a failing listener and goes on", () => {
+test("rax-desktop-views.js logs a failing listener and goes on", () => {
   const views = fakeDesktop();
   const errors = [];
   const context = loadDesktop(views, { isConnected: () => true, call: async () => "" });
   context.console = { error: (...args) => errors.push(args[0]) };
   const states = [];
-  context.__runicBridge.onConnectionChange(() => { throw new Error("listener"); });
-  context.__runicBridge.onConnectionChange(connected => states.push(connected));
+  context.__raxBridge.onConnectionChange(() => { throw new Error("listener"); });
+  context.__raxBridge.onConnectionChange(connected => states.push(connected));
   views.transition(false);
   expect(states).toEqual([true, false]);
   expect(errors).toEqual(["Runic connection listener failed", "Runic connection listener failed"]);
 });
 
 // ---------------------------------------------------------------------------
-// CS-WebUI: requests on the __runicViews binding, broadcasts as raw data, and
+// CS-WebUI: requests on the __raxViews binding, broadcasts as raw data, and
 // targeted pushes through the mailbox.
 
 const receiveRequest = '{"kind":"receive"}';
@@ -273,14 +273,14 @@ function loadCsWebUi(webui, globals) {
 
 // WebUI assigns each concurrent call its own event slot since webui#721, which
 // CsWebUi 2.5.0-beta.4.7 and later bundle, so the client sends every request at once.
-test("runic-cswebui.js sends concurrent requests without waiting for replies", async () => {
+test("rax-cswebui.js sends concurrent requests without waiting for replies", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const requests = ["a", "b", "c"].map(route => bridge.request(`{"kind":"snapshot","route":"${route}"}`));
   expect(webui.calls.map(call => [call.name, ...call.args])).toEqual([
-    ["__runicViews", '{"kind":"snapshot","route":"a"}'],
-    ["__runicViews", '{"kind":"snapshot","route":"b"}'],
-    ["__runicViews", '{"kind":"snapshot","route":"c"}'],
+    ["__raxViews", '{"kind":"snapshot","route":"a"}'],
+    ["__raxViews", '{"kind":"snapshot","route":"b"}'],
+    ["__raxViews", '{"kind":"snapshot","route":"c"}'],
   ]);
   expect(webui.allowed).toBe(3);
   webui.answer(webui.calls[2], "c");
@@ -289,7 +289,7 @@ test("runic-cswebui.js sends concurrent requests without waiting for replies", a
   expect(await Promise.all(requests)).toEqual(["a", "b", "c"]);
 });
 
-test("runic-cswebui.js rejects a request that fails to start and passes failures through", async () => {
+test("rax-cswebui.js rejects a request that fails to start and passes failures through", async () => {
   const sent = [];
   const context = loadCsWebUi({
     isConnected: () => true,
@@ -299,29 +299,29 @@ test("runic-cswebui.js rejects a request that fails to start and passes failures
       return message === "missing" ? Promise.reject(new ReferenceError("No binding")) : Promise.resolve(`${message}-reply`);
     },
   });
-  const thrown = context.__runicBridge.request("throws");
-  const failed = context.__runicBridge.request("missing");
-  const next = context.__runicBridge.request("snapshot");
+  const thrown = context.__raxBridge.request("throws");
+  const failed = context.__raxBridge.request("missing");
+  const next = context.__raxBridge.request("snapshot");
   await expect(thrown).rejects.toThrow("WebUI failed");
   await expect(failed).rejects.toThrow("No binding");
   expect(await next).toBe("snapshot-reply");
   expect(sent).toEqual(["throws", "missing", "snapshot"]);
 });
 
-test("runic-cswebui.js does not hold requests behind an unanswered one", async () => {
+test("rax-cswebui.js does not hold requests behind an unanswered one", async () => {
   const context = loadCsWebUi({
     isConnected: () => true,
     call: (name, message) => message === "unanswered" ? new Promise(() => {}) : Promise.resolve(message),
   });
-  void context.__runicBridge.request("unanswered");
-  expect(await context.__runicBridge.request("snapshot")).toBe("snapshot");
+  void context.__raxBridge.request("unanswered");
+  expect(await context.__raxBridge.request("snapshot")).toBe("snapshot");
 });
 
 // WebUI never settles calls in flight when its WebSocket closes, so each would
 // wait forever: a command's pending state, an operation start, a receive.
-test("runic-cswebui.js rejects every request in flight when the connection is lost", async () => {
+test("rax-cswebui.js rejects every request in flight when the connection is lost", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const inFlight = ["set", "start", "watch"].map(kind => outcome(bridge.request(`{"kind":"${kind}"}`)));
 
   webui.online = false;
@@ -337,13 +337,13 @@ test("runic-cswebui.js rejects every request in flight when the connection is lo
   expect(await reconnecting).toEqual({ value: "answered" });
 });
 
-test("runic-cswebui.js stops watching the connection once every request settled", async () => {
+test("rax-cswebui.js stops watching the connection once every request settled", async () => {
   const intervals = new Set();
   const context = loadCsWebUi({ isConnected: () => true, call: (name, message) => Promise.resolve(message) }, {
     setInterval: (callback, milliseconds) => { const id = setInterval(callback, milliseconds); intervals.add(id); return id; },
     clearInterval: id => { intervals.delete(id); clearInterval(id); },
   });
-  const replies = await Promise.all(Array.from({ length: 50 }, (_, index) => context.__runicBridge.request(`${index}`)));
+  const replies = await Promise.all(Array.from({ length: 50 }, (_, index) => context.__raxBridge.request(`${index}`)));
   expect(replies.length).toBe(50);
   expect(intervals.size).toBe(1);
   await poll();
@@ -351,9 +351,9 @@ test("runic-cswebui.js stops watching the connection once every request settled"
 });
 
 // A hidden window throttles timers, so the poll can miss a loss for a while.
-test("runic-cswebui.js sends a request made after an unobserved loss on the next connection", async () => {
+test("rax-cswebui.js sends a request made after an unobserved loss on the next connection", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const before = outcome(bridge.request("before"));
   await settle();
   webui.online = false;
@@ -366,9 +366,9 @@ test("runic-cswebui.js sends a request made after an unobserved loss on the next
   expect(await after).toEqual({ value: "answered" });
 });
 
-test("runic-cswebui.js watches the connection while a request is unsettled", async () => {
+test("rax-cswebui.js watches the connection while a request is unsettled", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const lost = outcome(bridge.request("lost"));
   await settle();
   webui.online = false;
@@ -381,7 +381,7 @@ test("runic-cswebui.js watches the connection while a request is unsettled", asy
 // call (#406). The script reports WebUI's own connection state at once and after
 // each change, reads it without the Bridge's navigation side effect, and stops
 // polling once nothing listens.
-test("runic-cswebui.js reports connection changes as they happen", async () => {
+test("rax-cswebui.js reports connection changes as they happen", async () => {
   let online = true;
   let allowed = 0;
   const intervals = new Set();
@@ -389,7 +389,7 @@ test("runic-cswebui.js reports connection changes as they happen", async () => {
     setInterval: (callback, milliseconds) => { const id = setInterval(callback, milliseconds); intervals.add(id); return id; },
     clearInterval: id => { intervals.delete(id); clearInterval(id); },
   });
-  const bridge = context.__runicBridge;
+  const bridge = context.__raxBridge;
 
   const states = [];
   const stop = bridge.onConnectionChange(connected => states.push(connected));
@@ -410,11 +410,11 @@ test("runic-cswebui.js reports connection changes as they happen", async () => {
 
 // A page's connection indicator subscribes before WebUI connects; the Views runtime subscribes once it has seen
 // isConnected() true, before the next poll. It must get the current state, and the first listener the change.
-test("runic-cswebui.js gives a later listener the current state, not the last poll's", () => {
+test("rax-cswebui.js gives a later listener the current state, not the last poll's", () => {
   let online = false;
   const context = loadCsWebUi({ isConnected: () => online, allowNavigation: () => {}, call: () => new Promise(() => {}) },
     { setInterval: () => 1, clearInterval: () => {} });
-  const bridge = context.__runicBridge;
+  const bridge = context.__raxBridge;
   const first = [];
   const later = [];
   bridge.onConnectionChange(connected => first.push(connected));
@@ -426,18 +426,18 @@ test("runic-cswebui.js gives a later listener the current state, not the last po
 
 // D040: .NET broadcasts Views pushes as WebUI raw data (the UTF-8 JSON), which
 // the script decodes instead of evaluating, so a policy without 'unsafe-eval' works.
-test("runic-cswebui.js delivers raw pushes to every message listener", () => {
+test("rax-cswebui.js delivers raw pushes to every message listener", () => {
   const errors = [];
   const context = loadCsWebUi({ isConnected: () => false, call: async () => "" });
   context.console = { error: (...args) => errors.push(args[0]) };
-  const raw = json => context.__runicViewsPush(new TextEncoder().encode(json));
+  const raw = json => context.__raxViewsPush(new TextEncoder().encode(json));
   raw('{"kind":"state","route":"dropped","revision":1}');
 
   const first = [];
   const second = [];
-  context.__runicBridge.onMessage(() => { throw new Error("listener"); });
-  const stop = context.__runicBridge.onMessage(message => first.push(message));
-  context.__runicBridge.onMessage(message => second.push(message));
+  context.__raxBridge.onMessage(() => { throw new Error("listener"); });
+  const stop = context.__raxBridge.onMessage(message => first.push(message));
+  context.__raxBridge.onMessage(message => second.push(message));
   const message = '{"kind":"state","route":"counter","revision":2,"state":{"text":"Grüße \\u2028","__proto__":{"polluted":true}}}';
   raw(message);
   stop();
@@ -447,19 +447,19 @@ test("runic-cswebui.js delivers raw pushes to every message listener", () => {
   expect(second).toEqual([message, '{"kind":"failure","route":"counter","revision":3,"error":{}}']);
   expect(errors).toEqual(["Runic message listener failed", "Runic message listener failed"]);
   expect({}.polluted).toBeUndefined();
-  expect(typeof context.__runicContinueNavigation).toBe("function");
+  expect(typeof context.__raxContinueNavigation).toBe("function");
 });
 
 // The mailbox: CS-WebUI cannot push to one connection, so the script drains the
 // connection's targeted pushes with one pending receive.
-test("runic-cswebui.js drains the mailbox in order with one pending receive", async () => {
+test("rax-cswebui.js drains the mailbox in order with one pending receive", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const received = [];
   const stop = bridge.onMessage(message => received.push(message));
   const stopOther = bridge.onMessage(() => {});
   expect(webui.receives().length).toBe(1);
-  expect(webui.receives()[0].name).toBe("__runicViews");
+  expect(webui.receives()[0].name).toBe("__raxViews");
   // A request does not start a second receive.
   const hello = bridge.request('{"kind":"hello"}');
   webui.answer(webui.open('{"kind":"hello"}')[0], '{"ok":true}');
@@ -495,9 +495,9 @@ test("runic-cswebui.js drains the mailbox in order with one pending receive", as
 // request-session/1: WebUI can give a closed connection's slot to a new page
 // before .NET learned of the close, so the receive names the session of the
 // hello this page sent on its connection, and names none before that hello.
-test("runic-cswebui.js names the session of the page's hello in its receive", async () => {
+test("rax-cswebui.js names the session of the page's hello in its receive", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const stop = bridge.onMessage(() => {});
   expect(webui.receives().length).toBe(1);
   const hello = '{"kind":"hello","protocol":4,"session":"s-page","client":{"name":"t","version":"1"},"features":["request-session/1"]}';
@@ -525,9 +525,9 @@ test("runic-cswebui.js names the session of the page's hello in its receive", as
   stop();
 });
 
-test("runic-cswebui.js names the page's session in a request that has none", async () => {
+test("rax-cswebui.js names the page's session in a request that has none", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const hello = '{"kind":"hello","protocol":4,"session":"s-page","client":{"name":"t","version":"1"}}';
   const greeting = bridge.request(hello);
   webui.answer(webui.open(hello)[0], '{"ok":true}');
@@ -540,9 +540,9 @@ test("runic-cswebui.js names the page's session in a request that has none", asy
   expect(unchanged).toBe(own);
 });
 
-test("runic-cswebui.js pauses the mailbox until a request settles after no-hello", async () => {
+test("rax-cswebui.js pauses the mailbox until a request settles after no-hello", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const received = [];
   bridge.onMessage(message => received.push(message));
   webui.answer(webui.open(receiveRequest)[0], noHello);
@@ -564,9 +564,9 @@ test("runic-cswebui.js pauses the mailbox until a request settles after no-hello
 // Views protocol 4 lets a page send its first requests with the hello (specs/application/README.md, "Handshake"): the
 // script sends them at once, and the producer holds the open until the hello completed, even when WebUI's threads
 // deliver the open first.
-test("runic-cswebui.js sends an open with its hello and resumes the mailbox when the first of them settles", async () => {
+test("rax-cswebui.js sends an open with its hello and resumes the mailbox when the first of them settles", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   bridge.onMessage(() => {});
   webui.answer(webui.open(receiveRequest)[0], noHello);
   await settle();
@@ -584,9 +584,9 @@ test("runic-cswebui.js sends an open with its hello and resumes the mailbox when
   expect(webui.open(receiveRequest).length).toBe(1);
 });
 
-test("runic-cswebui.js resumes the mailbox at once when the hello settled before its no-hello arrived", async () => {
+test("rax-cswebui.js resumes the mailbox at once when the hello settled before its no-hello arrived", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   bridge.onMessage(() => {});
   // The receive and the hello race; the hello's reply arrives first.
   const hello = bridge.request('{"kind":"hello"}');
@@ -599,10 +599,10 @@ test("runic-cswebui.js resumes the mailbox at once when the hello settled before
   expect(webui.open(receiveRequest).length).toBe(1);
 });
 
-test("runic-cswebui.js pauses the mailbox after a failed or unreadable reply", async () => {
+test("rax-cswebui.js pauses the mailbox after a failed or unreadable reply", async () => {
   for (const reply of ['{"ok":false,"error":{"kind":"released","message":"This View was released."}}', "", "not json", '{"ok":true}']) {
     const webui = fakeCsWebUi();
-    const bridge = loadCsWebUi(webui).__runicBridge;
+    const bridge = loadCsWebUi(webui).__raxBridge;
     bridge.onMessage(() => {});
     webui.answer(webui.open(receiveRequest)[0], reply);
     await settle();
@@ -618,9 +618,9 @@ test("runic-cswebui.js pauses the mailbox after a failed or unreadable reply", a
 
 // WebUI can replace its WebSocket between two polls. The new connection has no
 // hello, so its first receive fails with no-hello after an earlier one succeeded.
-test("runic-cswebui.js reports a connection the poll missed when a receive finds no hello", async () => {
+test("rax-cswebui.js reports a connection the poll missed when a receive finds no hello", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const states = [];
   const hellos = [];
   bridge.onConnectionChange(connected => {
@@ -650,9 +650,9 @@ test("runic-cswebui.js reports a connection the poll missed when a receive finds
 
 // A receive in flight when the WebSocket closes is never answered; the loss
 // rejects it, and the next connection starts its own loop.
-test("runic-cswebui.js restarts the mailbox on the next connection", async () => {
+test("rax-cswebui.js restarts the mailbox on the next connection", async () => {
   const webui = fakeCsWebUi();
-  const bridge = loadCsWebUi(webui).__runicBridge;
+  const bridge = loadCsWebUi(webui).__raxBridge;
   const states = [];
   bridge.onConnectionChange(connected => states.push(connected));
   bridge.onMessage(() => {});
@@ -682,7 +682,7 @@ test("runic-cswebui.js restarts the mailbox on the next connection", async () =>
 // event for each element with an id. Runic does not use them, so the script
 // saves that traffic by marking the elements as WebUI does once it has attached
 // a listener.
-test("runic-cswebui.js stops WebUI from sending click events for elements with ids", () => {
+test("rax-cswebui.js stops WebUI from sending click events for elements with ids", () => {
   const element = (id, children = []) => ({
     nodeType: 1, id, dataset: {},
     querySelectorAll: () => children.flatMap(child => [child, ...child.querySelectorAll("[id]")]).filter(child => child.id),
@@ -711,7 +711,7 @@ test("runic-cswebui.js stops WebUI from sending click events for elements with i
 // Bridge call allows them and reports each to .NET, which then asks the page to
 // continue it (#196). The script repeats a cancelled same-origin navigation
 // with navigation allowed only for it, and leaves the others cancelled.
-test("runic-cswebui.js continues a cancelled same-origin navigation", () => {
+test("rax-cswebui.js continues a cancelled same-origin navigation", () => {
   const actions = [];
   let allowed = false;
   let navigate;
@@ -730,7 +730,7 @@ test("runic-cswebui.js continues a cancelled same-origin navigation", () => {
     const event = { destination: { url, key: "k" }, navigationType, formData, defaultPrevented: false };
     navigate(event);
     event.defaultPrevented = cancelled;
-    context.__runicContinueNavigation();
+    context.__raxContinueNavigation();
   };
 
   report("http://localhost:4000/index.html", "reload");
@@ -739,7 +739,7 @@ test("runic-cswebui.js continues a cancelled same-origin navigation", () => {
   report("http://example.com/", "push");
   report("http://localhost:4000/save", "push", { formData: {} });
   report("http://localhost:4000/allowed.html", "push", { cancelled: false });
-  context.__runicContinueNavigation();
+  context.__raxContinueNavigation();
 
   expect(actions).toEqual([
     ["reload", true],
@@ -749,11 +749,11 @@ test("runic-cswebui.js continues a cancelled same-origin navigation", () => {
   expect(allowed).toBe(false);
 });
 
-// #1225, `dotnet runic dev --browser`: the page runs at dev's session address and its WebUI connection goes to the
+// #1225, `dotnet rax dev --browser`: the page runs at dev's session address and its WebUI connection goes to the
 // Window's own port. The page's continued navigations keep the session address; one aimed at the Window's own address
 // (a link the application built from it, or WebUI's reload target after a restart) stays cancelled, so the tab keeps
 // the address and its admission.
-test("runic-cswebui.js keeps a --browser page on dev's session address", () => {
+test("rax-cswebui.js keeps a --browser page on dev's session address", () => {
   const actions = [];
   let navigate;
   const location = {
@@ -770,7 +770,7 @@ test("runic-cswebui.js keeps a --browser page on dev's session address", () => {
     const event = { destination: { url, key: "k" }, navigationType, formData: null, defaultPrevented: false };
     navigate(event);
     event.defaultPrevented = true;
-    context.__runicContinueNavigation();
+    context.__raxContinueNavigation();
   };
 
   report("http://k3x9a.localhost:9224/index.html#/notes", "reload");
@@ -838,9 +838,9 @@ function loadWebuiPage() {
   return context;
 }
 
-test("runic-cswebui.js sends hello as soon as WebUI reports the connection, without a poll", () => {
+test("rax-cswebui.js sends hello as soon as WebUI reports the connection, without a poll", () => {
   const context = loadWebuiPage();
-  const bridge = context.__runicBridge;
+  const bridge = context.__raxBridge;
   // A module script subscribes before the document has loaded, so before window.webui exists.
   const states = [];
   bridge.onConnectionChange(connected => {
@@ -860,7 +860,7 @@ test("runic-cswebui.js sends hello as soon as WebUI reports the connection, with
   expect(context.intervals).toEqual([]);
 });
 
-test("runic-cswebui.js keeps the application's own event callback", () => {
+test("rax-cswebui.js keeps the application's own event callback", () => {
   const context = loadWebuiPage();
   const webui = context.domContentLoaded();
   const application = [];
@@ -868,7 +868,7 @@ test("runic-cswebui.js keeps the application's own event callback", () => {
   webui.setEventCallback(function (event) { application.push(["first", event, this === webui]); });
   webui.connect();
   const states = [];
-  context.__runicBridge.onConnectionChange(connected => states.push(connected));
+  context.__raxBridge.onConnectionChange(connected => states.push(connected));
   webui.disconnect();
   // The application replaces its callback while the Bridge's is installed.
   webui.setEventCallback(function (event) { application.push(["second", event, this === webui]); });
@@ -880,22 +880,22 @@ test("runic-cswebui.js keeps the application's own event callback", () => {
   expect(context.intervals).toEqual([]);
 });
 
-test("runic-cswebui.js gives the application's callback each event even when a listener throws", () => {
+test("rax-cswebui.js gives the application's callback each event even when a listener throws", () => {
   const context = loadWebuiPage();
   const webui = context.domContentLoaded();
   const errors = [];
   context.console = { error: (...args) => errors.push(args[0]) };
   const application = [];
   webui.setEventCallback(event => application.push(event));
-  context.__runicBridge.onConnectionChange(connected => { if (connected) throw new Error("listener"); });
+  context.__raxBridge.onConnectionChange(connected => { if (connected) throw new Error("listener"); });
   webui.connect();
   expect(application).toEqual([0]);
   expect(errors).toEqual(["Runic connection listener failed"]);
 });
 
-test("runic-cswebui.js rejects calls in flight when WebUI reports the close", async () => {
+test("rax-cswebui.js rejects calls in flight when WebUI reports the close", async () => {
   const context = loadWebuiPage();
-  const bridge = context.__runicBridge;
+  const bridge = context.__raxBridge;
   const webui = context.domContentLoaded();
   webui.connect();
   const received = [];
@@ -917,9 +917,9 @@ test("runic-cswebui.js rejects calls in flight when WebUI reports the close", as
 // and records none while no callback is set. An application that cleared its
 // callback can leave a stale last event, so the first close after the Bridge
 // installs its own goes unreported; the next CONNECTED shows the new connection.
-test("runic-cswebui.js reports a new connection when WebUI reports CONNECTED without the close", async () => {
+test("rax-cswebui.js reports a new connection when WebUI reports CONNECTED without the close", async () => {
   const context = loadWebuiPage();
-  const bridge = context.__runicBridge;
+  const bridge = context.__raxBridge;
   const webui = context.domContentLoaded();
   webui.setEventCallback(() => {});
   webui.connect();
@@ -936,7 +936,7 @@ test("runic-cswebui.js reports a new connection when WebUI reports CONNECTED wit
   expect(await inFlight).toEqual({ error: lostMessage });
 });
 
-test("runic-cswebui.js polls when the page created window.webui before the script ran", async () => {
+test("rax-cswebui.js polls when the page created window.webui before the script ran", async () => {
   const WebuiBridge = fakeWebuiBridge();
   const intervals = [];
   const webui = new WebuiBridge();
@@ -948,7 +948,7 @@ test("runic-cswebui.js polls when the page created window.webui before the scrip
   const application = [];
   webui.setEventCallback(event => application.push(event));
   const states = [];
-  const stop = context.__runicBridge.onConnectionChange(connected => states.push(connected));
+  const stop = context.__raxBridge.onConnectionChange(connected => states.push(connected));
   expect(intervals).toEqual([250]);
   webui.disconnect();
   await poll();
@@ -960,7 +960,7 @@ test("runic-cswebui.js polls when the page created window.webui before the scrip
 // The mailbox: .NET writes each queued message into the receive reply as it
 // was queued (BridgeMessages.Receive). The script slices the texts out, so
 // the page parses each message once, and they keep their bytes.
-test("runic-cswebui.js delivers the mailbox messages as .NET wrote them, without parsing the reply", async () => {
+test("rax-cswebui.js delivers the mailbox messages as .NET wrote them, without parsing the reply", async () => {
   const webui = fakeCsWebUi();
   let parsed = 0;
   let serialized = 0;
@@ -971,7 +971,7 @@ test("runic-cswebui.js delivers the mailbox messages as .NET wrote them, without
   const context = load(csWebUi, { JSON: counting });
   context.webui = webui;
   const received = [];
-  context.__runicBridge.onMessage(message => received.push(message));
+  context.__raxBridge.onMessage(message => received.push(message));
   const messages = [
     '{"kind":"interaction","route":"a","text":"Gr\\u00FC\\u00DFe \\u2028 } ] { [ \\"quoted\\" \\\\"}',
     '{"kind":"operation","route":"a","operation":"o","status":{"kind":"running","steps":[[1,{"a":[]}],{}]}}',
@@ -991,14 +991,14 @@ test("runic-cswebui.js delivers the mailbox messages as .NET wrote them, without
   expect(webui.open(receiveRequest).length).toBe(1);
 });
 
-test("runic-cswebui.js pauses the mailbox after a reply that only looks like a receive reply", async () => {
+test("rax-cswebui.js pauses the mailbox after a reply that only looks like a receive reply", async () => {
   for (const reply of [
     '{"ok":true,"messages":[{"a":1},]}', '{"ok":true,"messages":[{"a":"}]}', '{"ok":true,"messages":[{"a":1}{"b":2}]}',
     '{"ok":true,"messages":[{"a":1}]]}', '{"ok":true,"messages":[1]}x]}',
   ]) {
     const webui = fakeCsWebUi();
     const received = [];
-    loadCsWebUi(webui).__runicBridge.onMessage(message => received.push(message));
+    loadCsWebUi(webui).__raxBridge.onMessage(message => received.push(message));
     webui.answer(webui.open(receiveRequest)[0], reply);
     await settle();
     expect(received, reply).toEqual([]);
@@ -1007,25 +1007,25 @@ test("runic-cswebui.js pauses the mailbox after a reply that only looks like a r
 });
 
 // cs-webui#32: the page loads the host's banner texts (WebUiTexts.BannerScript) once, from the window's own origin.
-test("runic-cswebui.js loads the banner texts script once", () => {
+test("rax-cswebui.js loads the banner texts script once", () => {
   const appended = [];
   const document = {
     head: { append: element => appended.push(element) },
     createElement: tag => ({ tag, dataset: {} }),
-    querySelector: selector => (selector === "script[data-runic-texts]" ? appended[0] ?? null : null),
+    querySelector: selector => (selector === "script[data-rax-texts]" ? appended[0] ?? null : null),
   };
   load(csWebUi, { document });
   load(csWebUi, { document });
-  expect(appended.map(element => [element.tag, element.src, element.dataset.runicTexts])).toEqual([
-    ["script", "/_runic/cswebui/texts.js", ""],
+  expect(appended.map(element => [element.tag, element.src, element.dataset.raxTexts])).toEqual([
+    ["script", "/_rax/cswebui/texts.js", ""],
   ]);
 });
 
 // Examples serve their own copy; each must match the package's script.
-test("example copies of the CS-WebUI runic-views.js match the package script", () => {
+test("example copies of the CS-WebUI rax-views.js match the package script", () => {
   const expected = readFileSync(resolve(root, csWebUi), "utf8");
   for (const example of ["notes-reactive-views", "notes-view-first"])
     for (const frontend of ["Frontend", "Angular"])
-      expect(readFileSync(resolve(root, `examples/${example}/${frontend}/public/runic-views.js`), "utf8"), `${example}/${frontend}`)
+      expect(readFileSync(resolve(root, `examples/${example}/${frontend}/public/rax-views.js`), "utf8"), `${example}/${frontend}`)
         .toBe(expected);
 });

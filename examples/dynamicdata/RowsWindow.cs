@@ -1,5 +1,5 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace DynamicDataExample;
 
-public sealed partial class RowsWindow : RunicWindow<RowsViewModel>;
+public sealed partial class RowsWindow : RaxWindow<RowsViewModel>;

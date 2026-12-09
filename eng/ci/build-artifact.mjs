@@ -8,7 +8,7 @@ import { root, workspace, configuration } from "../run.mjs";
 import { sourceDigest } from "./source-state.mjs";
 
 export function buildPaths(base = root, npm = workspace.npm) {
-  const projects = [...readFileSync(resolve(base, "RunicSdk.Core.slnx"), "utf8").matchAll(/<Project Path="([^"]+)"/g)].map(([, path]) => path);
+  const projects = [...readFileSync(resolve(base, "RunicArtifexSdk.Core.slnx"), "utf8").matchAll(/<Project Path="([^"]+)"/g)].map(([, path]) => path);
   const viewsExamples = ["first-window", "first-window-desktop", "attachments", "status-icon", "multi-window", "notes-view-first", "notes-reactive-views",
     "hosted-windows/Counter", "hosted-windows/Shell", "hosted-region/Check", "hosted-region/Installer", "hosted-components/Widget",
     "hosted-components/Dashboard"];
@@ -32,7 +32,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   // zstd on every core: gzip took about 100 s on the build job and 18 s in each job that restores it.
   const archive = resolve(directory, "build.tar.zst"), manifest = resolve(directory, "build.json");
   const zstd = { ...process.env, ZSTD_CLEVEL: "3", ZSTD_NBTHREADS: String(availableParallelism()) };
-  const metadata = { schema: "runic.ci-build/1", revision: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
+  const metadata = { schema: "rax.ci-build/1", revision: execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim(),
     source: sourceDigest(), directory: realpathSync(root), platform: process.platform, architecture: process.arch,
     configuration, sdk: execFileSync("dotnet", ["--version"], { cwd: root, encoding: "utf8" }).trim() };
   if (process.argv[2] === "create") {

@@ -278,8 +278,8 @@ export const unknownAppearance: Appearance = Object.freeze({
 });
 
 /**
- * The appearance of the current instance (the page's, outside `RunicInstance.run`) now: the colour scheme, contrast and reduced motion of the page's engine combined with the
- * desktop's appearance that a Runic host pushes (`appearance/1`, `RunicDesktopHost` in .NET), which also carries the
+ * The appearance of the current instance (the page's, outside `RaxInstance.run`) now: the colour scheme, contrast and reduced motion of the page's engine combined with the
+ * desktop's appearance that a Runic host pushes (`appearance/1`, `RaxDesktopHost` in .NET), which also carries the
  * text scale, the accent colour and the forced-colours palette; `engine` and `host` report each source alone. The same
  * frozen object until something changes. Under server rendering every member is `null`.
  */

@@ -7,7 +7,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <RootNamespace>Runic.Navigation.Examples.Notes.Tests</RootNamespace>
+    <RootNamespace>RunicArtifex.Navigation.Examples.Notes.Tests</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>

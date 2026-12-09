@@ -130,7 +130,7 @@ test("Chromium: outside a secure context the controller does not stay connecting
   let browser: Browser | undefined;
   try {
     browser = await chromium.launch({ executablePath: chromiumPath!, headless: true });
-    const { tab } = await open(browser, "http://runic.test");
+    const { tab } = await open(browser, "http://rax.test");
     assert.equal(await tab.evaluate(() => globalThis.isSecureContext), false);
     await tab.waitForFunction(() => (globalThis as { menuBarTest?: { bar: { current: { status: string } } } }).menuBarTest?.bar.current.status !== "connecting",
       undefined, { timeout: 10_000 });

@@ -1,0 +1,131 @@
+    // global::System.Int32
+    internal static class Int32
+    {
+        internal static void Write(global::System.Text.Json.Utf8JsonWriter writer, global::System.Int32 value)
+        {
+            writer.WriteNumberValue(value);
+        }
+
+        internal static global::System.Int32 Read(global::System.Text.Json.JsonElement element)
+        {
+            return global::RunicArtifex.Application.Views.Generated.BridgeWire.ReadInt32(element);
+        }
+    }
+
+    // global::RunicArtifex.Application.Testing.Tests.NotePublishBlock
+    internal static class NotePublishBlock
+    {
+        internal static void Write(global::System.Text.Json.Utf8JsonWriter writer, global::RunicArtifex.Application.Testing.Tests.NotePublishBlock value)
+        {
+            switch (value)
+            {
+                case global::RunicArtifex.Application.Testing.Tests.NotePublishBlock.Locked: writer.WriteStringValue("Locked"); break;
+                case global::RunicArtifex.Application.Testing.Tests.NotePublishBlock.Archived: writer.WriteStringValue("Archived"); break;
+                default: throw new global::System.ArgumentOutOfRangeException(nameof(value), "A bridge enum value must be declared.");
+            }
+        }
+
+        internal static global::RunicArtifex.Application.Testing.Tests.NotePublishBlock Read(global::System.Text.Json.JsonElement element)
+        {
+            return global::RunicArtifex.Application.Views.Generated.BridgeWire.ReadString(element) switch
+            {
+                "Locked" => global::RunicArtifex.Application.Testing.Tests.NotePublishBlock.Locked,
+                "Archived" => global::RunicArtifex.Application.Testing.Tests.NotePublishBlock.Archived,
+                _ => throw global::RunicArtifex.Application.Views.Generated.BridgeWire.Invalid("Unknown bridge enum name."),
+            };
+        }
+    }
+
+    // global::RunicArtifex.Application.Testing.Tests.NoteQuotaExceeded
+    internal static class NoteQuotaExceededToPage
+    {
+        internal static void Write(global::System.Text.Json.Utf8JsonWriter writer, global::RunicArtifex.Application.Testing.Tests.NoteQuotaExceeded value)
+        {
+            writer.WriteStartObject();
+            writer.WritePropertyName("limit"); RaxBridgeCodecs.Int32.Write(writer, value.Limit);
+            writer.WritePropertyName("requested"); RaxBridgeCodecs.Int32.Write(writer, value.Requested);
+            writer.WriteEndObject();
+        }
+
+        internal static global::RunicArtifex.Application.Testing.Tests.NoteQuotaExceeded Read(global::System.Text.Json.JsonElement element)
+        {
+            throw new global::System.NotSupportedException("RunicArtifex.Application.Testing.Tests.NoteQuotaExceeded is only written to the page.");
+        }
+    }
+
+    // global::RunicArtifex.Application.Testing.Tests.NoteSaveFailure
+    internal static class NoteSaveFailureToPage
+    {
+        internal static void Write(global::System.Text.Json.Utf8JsonWriter writer, global::RunicArtifex.Application.Testing.Tests.NoteSaveFailure value)
+        {
+            writer.WriteStartObject();
+            switch (value)
+            {
+                case global::RunicArtifex.Application.Testing.Tests.NoteTitleRequired item1:
+                    writer.WriteString("$case", "titleRequired");
+                    break;
+                case global::RunicArtifex.Application.Testing.Tests.NoteTitleTaken item2:
+                    writer.WriteString("$case", "titleTaken");
+                    writer.WritePropertyName("existingTitle"); RaxBridgeCodecs.String.Write(writer, item2.ExistingTitle);
+                    break;
+                default: throw new global::System.NotSupportedException("The value is not a declared bridge-union case.");
+            }
+            writer.WriteEndObject();
+        }
+
+        internal static global::RunicArtifex.Application.Testing.Tests.NoteSaveFailure Read(global::System.Text.Json.JsonElement element)
+        {
+            var discriminator = global::RunicArtifex.Application.Views.Generated.BridgeWire.ReadString(global::RunicArtifex.Application.Views.Generated.BridgeWire.RequiredProperty(element, "$case"));
+            return discriminator switch
+            {
+                "titleRequired" => RaxBridgeCodecs.NoteTitleRequiredToPage.Read(element),
+                "titleTaken" => RaxBridgeCodecs.NoteTitleTakenToPage.Read(element),
+                _ => throw global::RunicArtifex.Application.Views.Generated.BridgeWire.Invalid("Unknown bridge-union case."),
+            };
+        }
+    }
+
+    // global::RunicArtifex.Application.Testing.Tests.NoteTitleRequired
+    internal static class NoteTitleRequiredToPage
+    {
+        internal static void Write(global::System.Text.Json.Utf8JsonWriter writer, global::RunicArtifex.Application.Testing.Tests.NoteTitleRequired value)
+        {
+            writer.WriteStartObject();
+            writer.WriteEndObject();
+        }
+
+        internal static global::RunicArtifex.Application.Testing.Tests.NoteTitleRequired Read(global::System.Text.Json.JsonElement element)
+        {
+            throw new global::System.NotSupportedException("RunicArtifex.Application.Testing.Tests.NoteTitleRequired is only written to the page.");
+        }
+    }
+
+    // global::RunicArtifex.Application.Testing.Tests.NoteTitleTaken
+    internal static class NoteTitleTakenToPage
+    {
+        internal static void Write(global::System.Text.Json.Utf8JsonWriter writer, global::RunicArtifex.Application.Testing.Tests.NoteTitleTaken value)
+        {
+            writer.WriteStartObject();
+            writer.WritePropertyName("existingTitle"); RaxBridgeCodecs.String.Write(writer, value.ExistingTitle);
+            writer.WriteEndObject();
+        }
+
+        internal static global::RunicArtifex.Application.Testing.Tests.NoteTitleTaken Read(global::System.Text.Json.JsonElement element)
+        {
+            throw new global::System.NotSupportedException("RunicArtifex.Application.Testing.Tests.NoteTitleTaken is only written to the page.");
+        }
+    }
+
+    // global::System.String
+    internal static class String
+    {
+        internal static void Write(global::System.Text.Json.Utf8JsonWriter writer, global::System.String value)
+        {
+            writer.WriteStringValue(value);
+        }
+
+        internal static global::System.String Read(global::System.Text.Json.JsonElement element)
+        {
+            return global::RunicArtifex.Application.Views.Generated.BridgeWire.ReadString(element);
+        }
+    }

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.a-field-retains-the-receipts-of-64-writes.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer"],
   "description": "A producer retains the receipts of at least the latest 64 checked writes of a field: after 64 writes, a retry of the first receives its original receipt and writes nothing.",

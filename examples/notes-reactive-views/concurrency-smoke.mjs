@@ -10,7 +10,7 @@ const detail = async () => [
 const retry = (condition, timeout = 15_000) => waitFor(condition, { timeout, label: "concurrent Reactive Notes clients", detail });
 
 async function openClient(url) {
-  const browser = await launchChromium(url, { profilePrefix: "runic-reactive-client-", timeout: 15_000 });
+  const browser = await launchChromium(url, { profilePrefix: "rax-reactive-client-", timeout: 15_000 });
   clients.push(browser);
   const { evaluate } = browser;
   const { snapshot, command } = viewsProbe(evaluate);
@@ -31,7 +31,7 @@ async function openClient(url) {
 }
 
 const dll = fileURLToPath(new URL("./bin/Release/net10.0/NotesReactiveViews.dll", import.meta.url));
-const webRoot = process.env.RUNIC_WEB_ROOT;
+const webRoot = process.env.RAX_WEB_ROOT;
 const host = spawn("dotnet", [dll, "--serve-only", "--verify-multi-client", "--multi-client",
   ...(webRoot ? ["--web-root", webRoot] : [])], {
   stdio: ["pipe", "pipe", "pipe"],

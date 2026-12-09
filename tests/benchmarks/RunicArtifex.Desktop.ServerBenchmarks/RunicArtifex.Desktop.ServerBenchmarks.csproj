@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <!-- Kestrel against the experimental native server (X1): Views requests, bursts and pushes through a real surface
+       over loopback. The native library comes from artifacts/native/runic-artifex-server (eng/native/build-rax-server.sh);
+       each benchmark selects its server with the RunicArtifex.Desktop.NativeServer switch at setup. -->
+  <PropertyGroup>
+    <!-- Not named *Tests: the managed CI groups must not run benchmarks. -->
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <RaxDesktopServer>Native</RaxDesktopServer>
+    <!-- BenchmarkDotNet requires public, non-sealed benchmark classes. -->
+    <NoWarn>$(NoWarn);CA1001;CA1515;CA1822;CA1852;CA2007</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

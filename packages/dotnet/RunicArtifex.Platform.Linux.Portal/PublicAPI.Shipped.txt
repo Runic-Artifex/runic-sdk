@@ -1,0 +1,42 @@
+#nullable enable
+override RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.ToString() -> string!
+RunicArtifex.Platform.Linux.Portal.PortalApplication
+RunicArtifex.Platform.Linux.Portal.PortalApplication.ApplicationId.get -> string?
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateNotifications() -> RunicArtifex.Platform.IDesktopNotifications!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateSettings() -> RunicArtifex.Platform.IDesktopSettings!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateUnparentedFileDialogs() -> RunicArtifex.Platform.Runtime.IPickerBackend!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.PortalApplication(string? applicationId = null, System.Action<RunicArtifex.Platform.Linux.Portal.PortalDiagnostic!>? diagnosticSink = null) -> void
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.<Clone>$() -> RunicArtifex.Platform.Linux.Portal.PortalDiagnostic!
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Code.get -> string!
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Code.init -> void
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Equals(RunicArtifex.Platform.Linux.Portal.PortalDiagnostic? other) -> bool
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Message.get -> string!
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Message.init -> void
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Remediation.init -> void
+static RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.operator !=(RunicArtifex.Platform.Linux.Portal.PortalDiagnostic? left, RunicArtifex.Platform.Linux.Portal.PortalDiagnostic? right) -> bool
+static RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.operator ==(RunicArtifex.Platform.Linux.Portal.PortalDiagnostic? left, RunicArtifex.Platform.Linux.Portal.PortalDiagnostic? right) -> bool
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateLoginStartup() -> RunicArtifex.Platform.IDesktopLoginStartup!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateStatusIcon() -> RunicArtifex.Platform.IDesktopStatusIcon!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateSecretStore() -> RunicArtifex.Platform.IDesktopSecretStore!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateTrash() -> RunicArtifex.Platform.IDesktopTrash!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateApplications() -> RunicArtifex.Platform.IDesktopApplications!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateThumbnails() -> RunicArtifex.Platform.IDesktopThumbnails!
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Deconstruct(out string! Code, out string! Message, out string? Remediation) -> void
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.PortalDiagnostic(string! Code, string! Message, string? Remediation = null) -> void
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Remediation.get -> string?
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateInhibition() -> RunicArtifex.Platform.IDesktopInhibition!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateVolumes() -> RunicArtifex.Platform.IDesktopVolumes!
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Severity.get -> RunicArtifex.Platform.Linux.Portal.PortalDiagnosticSeverity
+RunicArtifex.Platform.Linux.Portal.PortalDiagnostic.Severity.init -> void
+RunicArtifex.Platform.Linux.Portal.PortalDiagnosticSeverity
+RunicArtifex.Platform.Linux.Portal.PortalDiagnosticSeverity.Information = 0 -> RunicArtifex.Platform.Linux.Portal.PortalDiagnosticSeverity
+RunicArtifex.Platform.Linux.Portal.PortalDiagnosticSeverity.Warning = 1 -> RunicArtifex.Platform.Linux.Portal.PortalDiagnosticSeverity
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateOpenRegistration() -> RunicArtifex.Platform.IDesktopOpenRegistration!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.ExportApplicationAsync(RunicArtifex.Platform.IApplicationInstance! instance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.IAsyncDisposable!>!>
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateNetworkStatus() -> RunicArtifex.Platform.IDesktopNetworkStatus!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateGlobalShortcuts() -> RunicArtifex.Platform.IDesktopGlobalShortcuts!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreateSecretStore(RunicArtifex.Platform.DesktopSecretStoreOptions! options) -> RunicArtifex.Platform.IDesktopSecretStore!
+RunicArtifex.Platform.Linux.Portal.PortalApplication.CreatePowerEvents() -> RunicArtifex.Platform.IDesktopPowerEvents!

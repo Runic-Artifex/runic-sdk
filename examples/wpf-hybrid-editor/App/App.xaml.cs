@@ -1,7 +1,7 @@
 using System.Windows;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Navigation;
-using Runic.Navigation.Wpf;
+using RunicArtifex.Navigation;
+using RunicArtifex.Navigation.Wpf;
 
 namespace HybridNotes.Wpf;
 
@@ -11,7 +11,7 @@ public partial class App : Application
     private IServiceScope? _windowScope;
 
     public static IServiceCollection AddServices(IServiceCollection services) => services
-            .AddRunicWpfNavigation(options =>
+            .AddRaxWpfNavigation(options =>
             {
                 options.NavigatorLifetime = ServiceLifetime.Scoped;
                 options.MapView<NotesListViewModel, NotesListView>()
@@ -19,7 +19,7 @@ public partial class App : Application
                     .MapView<ConfirmViewModel, ConfirmView>();
             })
             .AddHybridNotes()
-            .AddRunicViews();
+            .AddRaxViews();
 
     protected override void OnStartup(StartupEventArgs e)
     {

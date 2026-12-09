@@ -1,5 +1,5 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace FirstWindow;
 
-public sealed partial class CounterWindow : RunicWindow<CounterViewModel>;
+public sealed partial class CounterWindow : RaxWindow<CounterViewModel>;

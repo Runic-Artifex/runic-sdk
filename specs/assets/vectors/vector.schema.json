@@ -1,20 +1,20 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://runic-artifex.org/schemas/runic-assets/archive-vector-1.schema.json",
+  "$id": "https://runic-artifex.org/schemas/rax-assets/archive-vector-1.schema.json",
   "title": "Runic Assets archive vector set",
   "description": "A file of archive vectors: archives in base64 and what a reader reports for each, in eager and lazy reading. See README.md in this directory.",
   "type": "object",
   "additionalProperties": false,
   "required": ["format", "id", "contract", "description", "cases"],
   "properties": {
-    "format": { "const": "runic.assets.vector/1" },
+    "format": { "const": "rax.assets.vector/1" },
     "id": { "$ref": "#/$defs/dottedId" },
     "contract": {
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "versions"],
       "properties": {
-        "id": { "const": "runic.assets.archive" },
+        "id": { "const": "rax.assets.archive" },
         "versions": { "const": [1, 2] }
       }
     },

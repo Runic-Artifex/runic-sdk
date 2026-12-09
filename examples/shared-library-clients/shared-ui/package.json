@@ -5,8 +5,8 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./generated": "./src/generated/runic-clients.ts",
-    "./generated/mocks": "./src/generated/runic-mocks.ts"
+    "./generated": "./src/generated/rax-clients.ts",
+    "./generated/mocks": "./src/generated/rax-mocks.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

@@ -1,15 +1,15 @@
 # Runic Assets archive vectors
 
-Portable vectors for the [reader rules](../archive-v1.md#reader-rules) of `runic.assets.archive/1` and `/2`. They are
+Portable vectors for the [reader rules](../archive-v1.md#reader-rules) of `rax.assets.archive/1` and `/2`. They are
 normative. An implementation in any language checks its reader with them and reports, for each case id, its own
 implementation identity and one outcome: pass, fail, unsupported or excluded.
 
 | File | Cases |
 | --- | --- |
 | [`crafted.json`](crafted.json) | 71 archives that [`generate.mjs`](generate.mjs) builds byte by byte, with stored entries and a few hand-written deflate streams: 14 valid ones, and 57 invalid ones that each break one rule. 42 are the R4c lab's corpus; 7 were added with the reader rules (`valid-cache-modes`, `valid-manifest-bom`, `crc-mismatch-manifest`, `cache-mode-padded`, `length-exponent`, `manifest-duplicate-member-nested`, `manifest-invalid-utf8`), 15 for the rules that a second reader, the Rust one, needed stated: ZIP64 records, leading data and offsets, compression methods and deflate data, `-0`, white space and lone surrogates, and 7 when the .NET reader came to check the last of those rules (#1373): `local-name-differs`, `local-method-differs`, `entries-overlap`, `compression-deflate64`, `deflate-long`, `manifest-lone-surrogate-ignored-name` and `manifest-lone-surrogate-ignored-value` |
-| [`packer.json`](packer.json) | 2 valid archives that the .NET packer (runic-sdk de807a135) wrote, [`packer/basic.zip`](packer/basic.zip) and [`packer/shared.zip`](packer/shared.zip): deflated entries, a non-ASCII path, nested folders and shared content |
+| [`packer.json`](packer.json) | 2 valid archives that the .NET packer (rax-sdk de807a135) wrote, [`packer/basic.zip`](packer/basic.zip) and [`packer/shared.zip`](packer/shared.zip): deflated entries, a non-ASCII path, nested folders and shared content |
 
-A file follows [`vector.schema.json`](vector.schema.json) (format `runic.assets.vector/1`). Its `id` is
+A file follows [`vector.schema.json`](vector.schema.json) (format `rax.assets.vector/1`). Its `id` is
 `assets.{file}`, and each case's `id` starts with it. Every case has the `operation` `read`, an `input`, the archive's
 bytes in base64, and an `expect`; `expectLazy` replaces `expect` for lazy reading where the two differ (only
 `assets.crafted.digest-mismatch`, since lazy reading does not check digests).
@@ -52,9 +52,9 @@ The adapter lists the modes its reader has, `eager-reading` and `lazy-reading`, 
 `error-codes` when the reader reports the codes. For each mode the driver sends `assets.read {archive, mode}` with the
 input's base64; the adapter answers with what it read and served, and the driver compares as above
 ([PROTOCOL.md](../../../eng/conformance/PROTOCOL.md#assets-assets2)). The .NET adapter is
-[`tests/dotnet/Runic.Assets.Conformance`](../../../tests/dotnet/Runic.Assets.Conformance), on `Runic.Assets`' public
+[`tests/dotnet/RunicArtifex.Assets.Conformance`](../../../tests/dotnet/RunicArtifex.Assets.Conformance), on `RunicArtifex.Assets`' public
 API only, and `status/dotnet-assets.json` records its outcomes: it passes every case. `ArchiveVectorTests` in
-`tests/dotnet/Runic.Assets.Tests` runs the vectors against the .NET reader too, as a unit test.
+`tests/dotnet/RunicArtifex.Assets.Tests` runs the vectors against the .NET reader too, as a unit test.
 
 ## Changing the vectors
 

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RunicArtifex.Platform</AssemblyName>
+    <RootNamespace>RunicArtifex.Platform</RootNamespace>
+    <PackageId>RunicArtifex.Platform</PackageId>
+    <Description>Host-independent native-service contracts for Runic applications.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The privileged-action and application icon targets report RAXPA and RAXICON diagnostics with links to
+         docs/diagnostics.md at the release tag. -->
+    <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="buildTransitive/RunicArtifex.Platform.targets" Pack="true" PackagePath="buildTransitive/" />
+    <!-- The application icon task's source, which the targets compile with RoslynCodeTaskFactory; not part of the library. -->
+    <Compile Remove="buildTransitive/**" />
+    <None Include="buildTransitive/RaxApplicationIcon.cs" Pack="true" PackagePath="buildTransitive/" />
+    <!-- The menu bar checks menus with the internal DesktopMenuRules, as status icons do through RunicArtifex.Platform.Runtime's
+         linked copy. RunicArtifex.Desktop pins RunicArtifex.Platform to its own version (eng/build/package-dependencies.targets). -->
+    <InternalsVisibleTo Include="RunicArtifex.Desktop" />
+    <!-- DesktopLanguages.FromEnvironment and FromPosix are tested with the spell checker's languages. -->
+    <InternalsVisibleTo Include="RunicArtifex.Desktop.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- RAXPLAT analyzers and their code fixes ship in this package's analyzers/ folder (docs/diagnostics.md). -->
+    <ProjectReference Include="../RunicArtifex.Platform.Analyzers/RunicArtifex.Platform.Analyzers.csproj" ReferenceOutputAssembly="false" PrivateAssets="all"
+        UndefineProperties="RuntimeIdentifier;SelfContained;PublishAot;IlcTreatWarningsAsErrors" />
+    <ProjectReference Include="../RunicArtifex.Platform.Analyzers.CodeFixes/RunicArtifex.Platform.Analyzers.CodeFixes.csproj" ReferenceOutputAssembly="false" PrivateAssets="all"
+        UndefineProperties="RuntimeIdentifier;SelfContained;PublishAot;IlcTreatWarningsAsErrors" />
+    <None Include="../RunicArtifex.Platform.Analyzers/bin/$(Configuration)/netstandard2.0/RunicArtifex.Platform.Analyzers.dll" Pack="true" PackagePath="analyzers/dotnet/cs/" Visible="false" />
+    <None Include="../RunicArtifex.Platform.Analyzers.CodeFixes/bin/$(Configuration)/netstandard2.0/RunicArtifex.Platform.Analyzers.CodeFixes.dll" Pack="true" PackagePath="analyzers/dotnet/cs/" Visible="false" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

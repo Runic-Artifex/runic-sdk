@@ -2,7 +2,7 @@ using System.ComponentModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace WpfSingle;
 
@@ -17,7 +17,7 @@ public sealed class EditorViewModel : INotifyPropertyChanged
     }
 
     // A WPF-typed member that the Bridge does not expose (#269).
-    [RunicIgnore]
+    [RaxIgnore]
     public ImageSource? Preview { get; set; }
 
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -30,4 +30,4 @@ public sealed class EditorViewModel : INotifyPropertyChanged
     }
 }
 
-public sealed partial class EditorWebView : RunicView<EditorViewModel>;
+public sealed partial class EditorWebView : RaxView<EditorViewModel>;

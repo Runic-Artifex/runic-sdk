@@ -1,4 +1,4 @@
-// Proves that the packed Runic.Navigation installs and runs on its own: no Runic
+// Proves that the packed RunicArtifex.Navigation installs and runs on its own: no Runic
 // build targets, generator, Node or host (W240-001 §11). Restores the consumer
 // in a temporary copy from the packed feed, checks the package layout and the
 // restored graph, runs it with JIT, then publishes and runs it with NativeAOT on Linux.
@@ -17,11 +17,11 @@ const args = process.argv.slice(2);
 const keep = args.includes("--keep");
 const feed = resolve(args.find(arg => !arg.startsWith("--")) ?? join(root, "artifacts/packages/nuget"));
 const { version } = JSON.parse(readFileSync(join(root, "eng/workspace.json"), "utf8"));
-const nupkg = join(feed, `Runic.Navigation.${version}.nupkg`);
-assert.ok(existsSync(nupkg), `Pack Runic.Navigation ${version} into ${feed} first.`);
+const nupkg = join(feed, `RunicArtifex.Navigation.${version}.nupkg`);
+assert.ok(existsSync(nupkg), `Pack RunicArtifex.Navigation ${version} into ${feed} first.`);
 
 // 1. The package is a plain library with only the two abstractions as dependencies.
-verifyPackageLayout(nupkg, "Runic.Navigation", version);
+verifyPackageLayout(nupkg, "RunicArtifex.Navigation", version);
 
 function onPath(command) {
   for (const directory of (process.env.PATH ?? "").split(delimiter).filter(Boolean)) {
@@ -35,13 +35,13 @@ const hostDotnet = onPath(process.platform === "win32" ? "dotnet.exe" : "dotnet"
 assert.ok(hostDotnet, "dotnet is not on PATH.");
 
 // The temporary tree has no parent workspace and its own package cache, so only
-// the packed Runic.Navigation can satisfy the reference.
-const directory = mkdtempSync(join(tmpdir(), "runic-navigation-standalone-"));
+// the packed RunicArtifex.Navigation can satisfy the reference.
+const directory = mkdtempSync(join(tmpdir(), "rax-navigation-standalone-"));
 // The consumer is outside central package management; it takes the container's version from it.
 const packages = readFileSync(join(root, "Directory.Packages.props"), "utf8");
 const dependencyInjection = packages.match(/<PackageVersion Include="Microsoft\.Extensions\.DependencyInjection" Version="([^"]+)"/)?.[1];
 assert.ok(dependencyInjection, "Directory.Packages.props has no Microsoft.Extensions.DependencyInjection version.");
-const properties = [`-p:RunicPackageVersion=${version}`, `-p:RunicDependencyInjectionVersion=${dependencyInjection}`];
+const properties = [`-p:RaxPackageVersion=${version}`, `-p:RaxDependencyInjectionVersion=${dependencyInjection}`];
 
 // On Linux and macOS, dotnet is linked into its own directory, so a bin directory that it
 // shares with Node (a Nix profile, /usr/bin) need not appear on the consumer's PATH.
@@ -91,24 +91,24 @@ try {
   writeFileSync(join(directory, "Directory.Packages.props"), "<Project />\n");
   writeFileSync(join(directory, "NuGet.config"), `<?xml version="1.0" encoding="utf-8"?>
 <configuration><packageSources><clear/><add key="candidate" value="${feed}"/><add key="nuget.org" value="https://api.nuget.org/v3/index.json"/></packageSources>
-<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="Runic.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
+<packageSourceMapping><clear/><packageSource key="candidate"><package pattern="RunicArtifex.*"/></packageSource><packageSource key="nuget.org"><package pattern="*"/></packageSource></packageSourceMapping>
 </configuration>`);
 
   const env = environment();
   run(dotnet, ["restore", "StandaloneConsumer.csproj", ...properties], env);
 
-  // 2. Runic.Navigation is the only Runic library in the restored graph.
+  // 2. RunicArtifex.Navigation is the only Runic library in the restored graph.
   const assets = JSON.parse(readFileSync(join(directory, "obj/project.assets.json"), "utf8"));
-  const runic = Object.keys(assets.libraries).filter(library => /^runic\./i.test(library));
-  assert.deepEqual(runic, [`Runic.Navigation/${version}`], `Unexpected Runic libraries: ${runic.join(", ")}`);
+  const rax = Object.keys(assets.libraries).filter(library => /^runic\./i.test(library));
+  assert.deepEqual(rax, [`RunicArtifex.Navigation/${version}`], `Unexpected Runic libraries: ${rax.join(", ")}`);
 
   // 3. NuGet imports no Runic build assets, and no Bridge build property is defined.
   for (const file of readdirSync(join(directory, "obj")).filter(name => /\.nuget\.g\.(props|targets)$/.test(name))) {
     const imports = [...readFileSync(join(directory, "obj", file), "utf8").matchAll(/<Import\s+Project="([^"]+)"/g)].map(([, path]) => path);
-    assert.ok(!imports.some(path => /runic\./i.test(path)), `${file} imports a Runic package: ${imports.join(", ")}`);
+    assert.ok(!imports.some(path => /rax\./i.test(path)), `${file} imports a Runic package: ${imports.join(", ")}`);
   }
-  const bridge = run(dotnet, ["msbuild", "StandaloneConsumer.csproj", "-getProperty:RunicApplicationFrontendGenerationEnabled", ...properties], env).trim();
-  assert.equal(bridge, "", "RunicApplicationFrontendGenerationEnabled is defined in a standalone navigation consumer.");
+  const bridge = run(dotnet, ["msbuild", "StandaloneConsumer.csproj", "-getProperty:RaxApplicationFrontendGenerationEnabled", ...properties], env).trim();
+  assert.equal(bridge, "", "RaxApplicationFrontendGenerationEnabled is defined in a standalone navigation consumer.");
 
   // 5. JIT and NativeAOT runs of the scenarios.
   const jit = run(dotnet, ["run", "--no-restore", "--project", "StandaloneConsumer.csproj", "-c", "Release", ...properties], env);

@@ -1,36 +1,36 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RunicImportDesktopTargets>true</RunicImportDesktopTargets>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RunicApplicationFrontendCompositionType>WidgetTool.RunicViewsComposition</RunicApplicationFrontendCompositionType>
-    <!-- vite build: the page and, with the component target, Frontend/dist/_runic_component (vite.config.ts). -->
-    <RunicApplicationFrontendBuildCommand>bun run --bun build</RunicApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendCompositionType>WidgetTool.RaxViewsComposition</RaxApplicationFrontendCompositionType>
+    <!-- vite build: the page and, with the component target, Frontend/dist/_rax_component (vite.config.ts). -->
+    <RaxApplicationFrontendBuildCommand>bun run --bun build</RaxApplicationFrontendBuildCommand>
     <!-- Hosted mode and components are experimental (docs/experimental.md). -->
-    <NoWarn>$(NoWarn);RUNICDESK103</NoWarn>
+    <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
   </PropertyGroup>
   <!-- -p:WidgetFrontend=Angular: the same widget with its Angular frontend, built by Vite with the Analog plugin and the
        component target (Angular/vite.config.ts). It shares the default frontend's generated client. -->
   <PropertyGroup Condition="'$(WidgetFrontend)' == 'Angular'">
-    <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)/Angular</RunicApplicationFrontendDirectory>
-    <RunicApplicationFrontendGeneratedDirectory>$(MSBuildProjectDirectory)/Frontend/src/generated</RunicApplicationFrontendGeneratedDirectory>
-    <RunicApplicationFrontendBuildCommand>bun run build</RunicApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/Angular</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendGeneratedDirectory>$(MSBuildProjectDirectory)/Frontend/src/generated</RaxApplicationFrontendGeneratedDirectory>
+    <RaxApplicationFrontendBuildCommand>bun run build</RaxApplicationFrontendBuildCommand>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">
+  <PropertyGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
     <OutputType>Library</OutputType>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="ReactiveUI" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Desktop.Kestrel/Runic.Desktop.Kestrel.csproj" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Application.Views.Desktop/Runic.Application.Views.Desktop.csproj" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Application.Views.ReactiveUI/Runic.Application.Views.ReactiveUI.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj" />
   </ItemGroup>
-  <ItemGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
     <Compile Remove="Program.cs" />
   </ItemGroup>
-  <Import Project="../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
-  <Import Project="../../../packages/dotnet/Runic.Application.Views.Desktop/build/Runic.Application.Views.Desktop.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/build/RunicArtifex.Application.Views.Desktop.targets" />
 </Project>

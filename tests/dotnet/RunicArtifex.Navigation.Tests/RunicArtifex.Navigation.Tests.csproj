@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>$(RaxNet11TestTargetFrameworks)</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+    <!-- Only the engine: navigation and the model context need no Views runtime. -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Navigation/RunicArtifex.Navigation.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- NavigationSourceScanTests checks every await in the engine's sources (W240-001 §4.5). -->
+    <EmbeddedResource Include="../../../packages/dotnet/RunicArtifex.Navigation/**/*.cs"
+                      Exclude="../../../packages/dotnet/RunicArtifex.Navigation/bin/**;../../../packages/dotnet/RunicArtifex.Navigation/obj/**"
+                      LogicalName="RaxNavigationSource/%(RecursiveDir)%(Filename)%(Extension)"
+                      Visible="false" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

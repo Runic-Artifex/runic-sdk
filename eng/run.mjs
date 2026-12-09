@@ -74,14 +74,14 @@ export function viewsRuntime() {
 }
 // The hosted components example builds its widget's component with the workspace's Vite plugin (`vite build`).
 function vitePlugin() {
-  run("bun", ["run", "--bun", "build"], resolve(root, "packages/web/vite-plugin-runic"));
+  run("bun", ["run", "--bun", "build"], resolve(root, "packages/web/vite-plugin-rax"));
 }
 function core() {
   viewsRuntime();
   vitePlugin();
   run("dotnet", [
     "build",
-    "RunicSdk.Core.slnx",
+    "RunicArtifexSdk.Core.slnx",
     "-c",
     configuration,
     "-m:1",
@@ -91,7 +91,7 @@ function core() {
 function build() {
   core();
   // core() has just built the Views runtime and the Vite plugin.
-  web("build", ["@runic-artifex/views", "@runic-artifex/vite-plugin-runic"]);
+  web("build", ["@runic-artifex/views", "@runic-artifex/vite-plugin-rax"]);
 }
 export const packages = resolve(root, "artifacts/packages");
 // Each NuGet package packs at its own version (eng/version.mjs packageVersion). A package
@@ -107,30 +107,30 @@ export function nugetPackArguments(workspace, p, { built, nuget, npm, selectedCo
     "-o",
     nuget,
     `-p:${separateVersions[p.name] ?? "PackageVersion"}=${packageVersion(workspace, p.name)}`,
-    ...(p.name.endsWith(".Templates") ? [`-p:RunicTemplateNpmDirectory=${npm}`] : []),
+    ...(p.name.endsWith(".Templates") ? [`-p:RaxTemplateNpmDirectory=${npm}`] : []),
   ];
 }
 // The native Desktop server's static packages, one per runtime identifier, need that identifier's library, which
-// eng/native/build-runic-server.sh writes (CI: the native-libraries workflow). A local pack builds the host's and
-// leaves out the static packages it has no library for; CI (RUNIC_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES) needs all.
-const nativeServerStatic = /^Runic\.Desktop\.NativeServer\.Static\.(.+)$/;
+// eng/native/build-rax-server.sh writes (CI: the native-libraries workflow). A local pack builds the host's and
+// leaves out the static packages it has no library for; CI (RAX_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES) needs all.
+const nativeServerStatic = /^RunicArtifex\.Desktop\.NativeServer\.Static\.(.+)$/;
 export function nativeServerLibraryMissing(name) {
   const rid = nativeServerStatic.exec(name)?.[1];
   if (!rid) return false;
   const library = rid.startsWith("win-") ? "rax_server.lib" : "librax_server.a";
-  return !existsSync(resolve(root, "artifacts/native/runic-server", rid, library));
+  return !existsSync(resolve(root, "artifacts/native/runic-artifex-server", rid, library));
 }
-export const packedNuget = () => process.env.RUNIC_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES === "true"
+export const packedNuget = () => process.env.RAX_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES === "true"
   ? workspace.nuget
   : workspace.nuget.filter(p => !nativeServerLibraryMissing(p.name));
 function pack(built = false) {
   run("bun", ["eng/generate-shipping-projects.mjs", "--check"]);
   if (!built) build();
-  if (!existsSync(resolve(root, "artifacts/native/runic-server")) && process.env.RUNIC_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES !== "true")
-    run("bash", ["eng/native/build-runic-server.sh"]);
+  if (!existsSync(resolve(root, "artifacts/native/runic-artifex-server")) && process.env.RAX_NATIVE_SERVER_REQUIRE_ALL_RUNTIMES !== "true")
+    run("bash", ["eng/native/build-rax-server.sh"]);
   const nuget = packedNuget();
   for (const p of workspace.nuget.filter(p => !nuget.includes(p)))
-    console.warn(`Leaving out ${p.name}: no native server library for it under artifacts/native/runic-server.`);
+    console.warn(`Leaving out ${p.name}: no native server library for it under artifacts/native/runic-artifex-server.`);
   const revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
   // Build the complete candidate in a sibling directory and replace
   // artifacts/packages only after every package and check succeeds.
@@ -229,7 +229,7 @@ async function main() {
   switch (command) {
     case "bootstrap":
       run("bun", ["install", "--frozen-lockfile"]);
-      run("dotnet", ["restore", "RunicSdk.Core.slnx"]);
+      run("dotnet", ["restore", "RunicArtifexSdk.Core.slnx"]);
       break;
     case "build":
       build();

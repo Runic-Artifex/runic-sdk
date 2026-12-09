@@ -7,16 +7,16 @@
 //
 // 1. the author's one install writes the root lock file (third-party packages a day old, D038), and the copy is cleaned
 //    as a fresh clone (node_modules, bin, obj, dist and the generated folders deleted);
-// 2. `dotnet runic dev --no-window` reaches Ready: the build installs the workspace and builds the library's package,
-//    which the page imports (before 0.24 Vite failed to resolve it and dev stopped after 30 s with RAPPDEV1007);
+// 2. `dotnet rax dev --no-window` reaches Ready: the build installs the workspace and builds the library's package,
+//    which the page imports (before 0.24 Vite failed to resolve it and dev stopped after 30 s with RAXDEV1007);
 // 3. cleaned again, `dotnet build` passes with installs enabled, writes the contract declarations into the package's
 //    dist/ and the page into www/, and a second build installs and builds no frontend.
 //
 //   node examples/shared-library-clients/fresh-clone-smoke.mjs
 //
-// It needs the Release build of RunicSdk.Core.slnx (the generator and dotnet-runic) and of packages/web/views and
-// packages/web/vite-plugin-runic (their dist/), Bun, npm and pnpm, and the npm registry. RUNIC_FRESH_CLONE_MANAGERS
-// selects managers (bun,npm,pnpm); RUNIC_FRESH_CLONE_KEEP=1 keeps the temporary folder.
+// It needs the Release build of RunicArtifexSdk.Core.slnx (the generator and RunicArtifex.Tool) and of packages/web/views and
+// packages/web/vite-plugin-rax (their dist/), Bun, npm and pnpm, and the npm registry. RAX_FRESH_CLONE_MANAGERS
+// selects managers (bun,npm,pnpm); RAX_FRESH_CLONE_KEEP=1 keeps the temporary folder.
 import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -28,12 +28,12 @@ import { tail } from "../shared/smoke.mjs";
 const example = fileURLToPath(new URL(".", import.meta.url));
 const sdk = resolve(example, "../..");
 const configuration = process.env.CONFIGURATION ?? "Release";
-const tool = join(sdk, `tools/dotnet-runic/bin/${configuration}/net10.0/dotnet-runic.dll`);
-const managers = (process.env.RUNIC_FRESH_CLONE_MANAGERS ?? "bun,npm,pnpm").split(",").map(name => name.trim()).filter(Boolean);
-for (const required of [tool, join(sdk, "packages/web/views/dist"), join(sdk, "packages/web/vite-plugin-runic/dist")])
-  if (!existsSync(required)) throw new Error(`${required} is missing: build RunicSdk.Core.slnx (-c ${configuration}) and the web packages first.`);
+const tool = join(sdk, `tools/RunicArtifex.Tool/bin/${configuration}/net10.0/RunicArtifex.Tool.dll`);
+const managers = (process.env.RAX_FRESH_CLONE_MANAGERS ?? "bun,npm,pnpm").split(",").map(name => name.trim()).filter(Boolean);
+for (const required of [tool, join(sdk, "packages/web/views/dist"), join(sdk, "packages/web/vite-plugin-rax/dist")])
+  if (!existsSync(required)) throw new Error(`${required} is missing: build RunicArtifexSdk.Core.slnx (-c ${configuration}) and the web packages first.`);
 
-const scratch = mkdtempSync(join(tmpdir(), "runic-fresh-clone-"));
+const scratch = mkdtempSync(join(tmpdir(), "rax-fresh-clone-"));
 const run = (command, args, options = {}) => {
   const result = spawnSync(command, args, { encoding: "utf8", ...options });
   return { status: result.status, output: `${result.stdout ?? ""}${result.stderr ?? ""}${result.error ? String(result.error) : ""}` };
@@ -60,8 +60,8 @@ function workspace(manager, packs, archives) {
       let result = source.replaceAll("../../../", `${sdk.replaceAll("\\", "/")}/`);
       // dev serves a Window project; Bun's build command is the targets' default for a Bun workspace.
       if (project.startsWith("App/")) result = result
-        .replace("<OutputType>Exe</OutputType>", "<OutputType>Exe</OutputType>\n    <RunicApplicationFrontendWindowProject>true</RunicApplicationFrontendWindowProject>")
-        .replace(/\s*<RunicApplicationFrontendBuildCommand>.*<\/RunicApplicationFrontendBuildCommand>/, "");
+        .replace("<OutputType>Exe</OutputType>", "<OutputType>Exe</OutputType>\n    <RaxApplicationFrontendWindowProject>true</RaxApplicationFrontendWindowProject>")
+        .replace(/\s*<RaxApplicationFrontendBuildCommand>.*<\/RaxApplicationFrontendBuildCommand>/, "");
       return result;
     });
     rmSync(join(repo, project, "../packages.lock.json"), { force: true });
@@ -77,8 +77,8 @@ function workspace(manager, packs, archives) {
     value.scripts = { ...value.scripts, build: "tsc -p tsconfig.build.json" };
     value.exports = {
       ".": { types: "./dist/index.d.ts", default: "./dist/index.js" },
-      "./generated": { types: "./dist/generated/runic-clients.d.ts", default: "./dist/generated/runic-clients.js" },
-      "./generated/mocks": { types: "./dist/generated/runic-mocks.d.ts", default: "./dist/generated/runic-mocks.js" },
+      "./generated": { types: "./dist/generated/rax-clients.d.ts", default: "./dist/generated/rax-clients.js" },
+      "./generated/mocks": { types: "./dist/generated/rax-mocks.d.ts", default: "./dist/generated/rax-mocks.js" },
     };
   });
   writeFileSync(join(repo, "shared-ui/tsconfig.build.json"), `${JSON.stringify({ extends: "./tsconfig.json",
@@ -87,7 +87,7 @@ function workspace(manager, packs, archives) {
   const archive = name => `file:${join(packs, name).replaceAll("\\", "/")}`;
   json(join(repo, "App/Frontend/package.json"), value => {
     value.dependencies = { "@acme/shared-ui": manager === "npm" ? "*" : "workspace:*", "@runic-artifex/views": archive(archives.views) };
-    value.devDependencies = { "@runic-artifex/vite-plugin-runic": archive(archives.plugin), typescript: "6.0.3", vite: "8.4.1" };
+    value.devDependencies = { "@runic-artifex/vite-plugin-rax": archive(archives.plugin), typescript: "6.0.3", vite: "8.4.1" };
   });
   const root = { name: "acme", private: true, workspaces: ["shared-ui", "App/Frontend"] };
   const overrides = { "@runic-artifex/views": archive(archives.views) };
@@ -104,7 +104,7 @@ function workspace(manager, packs, archives) {
     .replace(/const sharedUi = .*\n/, "").replace(/, sharedUi\]/, "]"));
   // The author's one install, which writes the lock file they commit.
   const install = {
-    bun: ["install", "--ignore-scripts", `--minimum-release-age=${minimumReleaseAge}`, "--minimum-release-age-excludes=@runic-artifex/views", "--minimum-release-age-excludes=@runic-artifex/vite-plugin-runic"],
+    bun: ["install", "--ignore-scripts", `--minimum-release-age=${minimumReleaseAge}`, "--minimum-release-age-excludes=@runic-artifex/views", "--minimum-release-age-excludes=@runic-artifex/vite-plugin-rax"],
     npm: ["install", "--ignore-scripts", "--no-audit", "--no-fund", ...npmReleaseAgeArguments()],
     pnpm: ["install", "--ignore-scripts", `--config.minimumReleaseAge=${minimumReleaseAge / 60}`, `--config.minimumReleaseAgeExclude=${firstPartyScope}`],
   }[manager];
@@ -150,7 +150,7 @@ try {
   mkdirSync(packs, { recursive: true });
   const pack = folder => execFileSync("npm", ["pack", "--silent", "--pack-destination", packs],
     { cwd: join(sdk, folder), encoding: "utf8", shell: process.platform === "win32" }).trim().split("\n").pop();
-  const archives = { views: pack("packages/web/views"), plugin: pack("packages/web/vite-plugin-runic") };
+  const archives = { views: pack("packages/web/views"), plugin: pack("packages/web/vite-plugin-rax") };
   for (const manager of managers) {
     const repo = workspace(manager, packs, archives);
     const seconds = await devReady(repo);
@@ -170,6 +170,6 @@ try {
     console.log(`FRESH_CLONE_OK|${manager}|dev-ready-${seconds.toFixed(1)}s|build|contracts|no-change-rebuild`);
   }
 } finally {
-  if (process.env.RUNIC_FRESH_CLONE_KEEP === "1") console.log(`Kept ${scratch}`);
+  if (process.env.RAX_FRESH_CLONE_KEEP === "1") console.log(`Kept ${scratch}`);
   else rmSync(scratch, { recursive: true, force: true });
 }

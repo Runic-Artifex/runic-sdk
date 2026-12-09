@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Platform.Linux.Portal</PackageId>
+    <Description>The Linux provider of the RunicArtifex.Platform services, built on XDG desktop portals, D-Bus services and freedesktop.org specifications.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+    <!-- The IDesktopApplications argument checks, shared with DesktopApplications.Unavailable without a public type. -->
+    <Compile Include="../RunicArtifex.Platform/DesktopApplicationNames.cs" Link="Shared/DesktopApplicationNames.cs" />
+    <!-- The com.canonical.dbusmenu server, shared with the Linux global menu of Runic Desktop's GTK windows. -->
+    <Compile Include="../RunicArtifex.Desktop/Internal/DBusMenuServer.cs" Link="Shared/DBusMenuServer.cs" />
+    <!-- Every D-Bus call goes through RunicArtifex.Platform.Linux.DBus, with proxies its generator makes from the XML here. -->
+    <ProjectReference Include="../RunicArtifex.Platform.Linux.DBus/RunicArtifex.Platform.Linux.DBus.csproj" />
+    <ProjectReference Include="../RunicArtifex.Platform.Linux.DBus.Generator/RunicArtifex.Platform.Linux.DBus.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" PrivateAssets="all"
+        UndefineProperties="RuntimeIdentifier;SelfContained;PublishAot;IlcTreatWarningsAsErrors" />
+    <AdditionalFiles Include="Protocol/*.xml" RaxDBusMode="Proxy" RaxDBusNamespace="RunicArtifex.Platform.Linux.Portal.Protocol" />
+    <AdditionalFiles Include="UDisks/org.freedesktop.UDisks2.xml" RaxDBusMode="Proxy" RaxDBusNamespace="RunicArtifex.Platform.Linux.Portal.UDisks" />
+    <AdditionalFiles Include="Thumbnails/org.freedesktop.thumbnails.Thumbnailer1.xml" RaxDBusMode="Proxy" RaxDBusNamespace="RunicArtifex.Platform.Linux.Portal.Thumbnails" />
+    <!-- D-Bus activation: the application answers org.freedesktop.Application at its object path. -->
+    <AdditionalFiles Include="Activation/org.freedesktop.Application.xml" RaxDBusMode="Service" RaxDBusNamespace="RunicArtifex.Platform.Linux.Portal.Activation" />
+    <AdditionalFiles Include="LauncherEntry/com.canonical.Unity.LauncherEntry.xml" RaxDBusMode="Service" RaxDBusNamespace="RunicArtifex.Platform.Linux.Portal.LauncherEntry" />
+    <None Remove="Protocol/*.xml;Protocol/COPYING;Protocol/upstream.json;UDisks/*.xml;Thumbnails/*.xml;Activation/*.xml;LauncherEntry/*.xml" />
+    <None Include="Protocol/*.xml;Protocol/COPYING;Protocol/upstream.json" Pack="true" PackagePath="protocol/" />
+    <InternalsVisibleTo Include="RunicArtifex.Platform.Linux.Portal.Tests" />
+    <!-- Shipping packages pin each other exactly; GTK 3 shares document-portal classification. -->
+    <InternalsVisibleTo Include="RunicArtifex.Platform.Linux" />
+    <!-- Runic's hosts create the window services (dialogs, file handoff, window inhibition) for each window. -->
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Desktop" />
+    <InternalsVisibleTo Include="RunicArtifex.Desktop.Gtk4.Smoke" />
+    <InternalsVisibleTo Include="RunicArtifex.Platform.Runtime.Tests" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Import Project="../RunicArtifex.Platform.Linux.DBus/buildTransitive/RunicArtifex.Platform.Linux.DBus.props" />
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

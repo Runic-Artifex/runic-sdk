@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "diagnostics": [
+    {
+      "id": "RAXBRIDGE001",
+      "severity": "error",
+      "title": "Invalid generator invocation or build configuration, generated output that cannot be written, or a missing generator"
+    },
+    {
+      "id": "RAXBRIDGE002",
+      "severity": "error",
+      "title": "A CommunityToolkit ObservableValidator ViewModel in a Native AOT publish"
+    },
+    {
+      "id": "RAXBRIDGE003",
+      "severity": "error",
+      "title": "A value type that is not a supported bridge value"
+    },
+    {
+      "id": "RAXBRIDGE004",
+      "severity": "error",
+      "title": "Two generated names collide, or a command's client member is reserved in TypeScript"
+    },
+    {
+      "id": "RAXBRIDGE005",
+      "severity": "error",
+      "title": "An assembly, a Runic View or a bridged member's type could not be loaded"
+    },
+    {
+      "id": "RAXBRIDGE006",
+      "severity": "error",
+      "title": "No Window or View class, or an invalid class or View contract"
+    },
+    {
+      "id": "RAXBRIDGE007",
+      "severity": "error",
+      "title": "A ViewModel class has an unsupported shape"
+    },
+    {
+      "id": "RAXBRIDGE008",
+      "severity": "error",
+      "title": "A state property, ViewModel content member or append-only text has an unsupported shape"
+    },
+    {
+      "id": "RAXBRIDGE009",
+      "severity": "error",
+      "title": "A command has an unsupported name or shape"
+    },
+    {
+      "id": "RAXBRIDGE010",
+      "severity": "error",
+      "title": "A [RaxCollection] member is not a keyed collection of DTO rows"
+    },
+    {
+      "id": "RAXBRIDGE011",
+      "severity": "error",
+      "title": "A ReactiveUI interaction is not a get-only property"
+    },
+    {
+      "id": "RAXBRIDGE012",
+      "severity": "error",
+      "title": "A [RaxFailure] declaration is misplaced, repeated or names an unsupported type"
+    },
+    {
+      "id": "RAXBRIDGE013",
+      "severity": "warning",
+      "title": "A ViewModel that a content slot admits has no View"
+    },
+    {
+      "id": "RAXBRIDGE014",
+      "severity": "error",
+      "title": "The frontend directory or its package.json is missing"
+    },
+    {
+      "id": "RAXBRIDGE015",
+      "severity": "warning",
+      "title": "A project declares Views, but generation is off"
+    },
+    {
+      "id": "RAXBRIDGE016",
+      "severity": "error",
+      "title": "The frontend install or build command failed without a located error"
+    },
+    {
+      "id": "RAXBRIDGE017",
+      "severity": "error",
+      "title": "A build property or item uses a former name"
+    },
+    {
+      "id": "RAXBRIDGE018",
+      "severity": "error",
+      "title": "A referenced assembly already declares the generated composition type"
+    },
+    {
+      "id": "RAXBRIDGE019",
+      "severity": "warning",
+      "title": "The build cannot tell which host's Views client to copy"
+    },
+    {
+      "id": "RAXBRIDGE020",
+      "severity": "warning",
+      "title": "Types were skipped because an assembly they need could not be loaded"
+    },
+    {
+      "id": "RAXBRIDGE021",
+      "severity": "error",
+      "title": "The external node_modules could not be linked"
+    },
+    {
+      "id": "RAXBRIDGE022",
+      "severity": "error",
+      "title": "NoBuild=true finds no generated Bridge code to reuse"
+    },
+    {
+      "id": "RAXBRIDGE023",
+      "severity": "error",
+      "title": "The application references Runic ReactiveUI adapters of both ReactiveUI flavors"
+    },
+    {
+      "id": "RAXBRIDGE024",
+      "severity": "error",
+      "title": "An internal generator error"
+    },
+    {
+      "id": "RAXBRIDGE025",
+      "severity": "error",
+      "title": "A ReactiveUI command or interaction without the Runic ReactiveUI adapter of its flavor"
+    },
+    {
+      "id": "RAXBRIDGE026",
+      "severity": "error",
+      "title": "The frontend, or its JavaScript workspace, declares dependencies but has no lock file for the default install"
+    },
+    {
+      "id": "RAXBRIDGE027",
+      "severity": "error",
+      "title": "A [RaxCommandKey] declaration is misplaced, or its resolver is missing or has an unsupported shape"
+    },
+    {
+      "id": "RAXBRIDGE028",
+      "severity": "warning",
+      "title": "A [RaxOperationRetirement] declaration reaches no operation"
+    },
+    {
+      "id": "RAXBRIDGE029",
+      "severity": "warning",
+      "title": "RaxApplicationFrontendPackageManager is not npm, pnpm or bun"
+    },
+    {
+      "id": "RAXBRIDGE030",
+      "severity": "warning",
+      "title": "RaxApplicationFrontendDelivery is unknown, or Embedded cannot apply"
+    },
+    {
+      "id": "RAXBRIDGE031",
+      "severity": "warning",
+      "title": "A type implements an IValidatableViewModel that is not ReactiveUI.Validation's"
+    },
+    {
+      "id": "RAXBRIDGE032",
+      "severity": "warning",
+      "title": "An observable collection of DTO rows is not a [RaxCollection]"
+    },
+    {
+      "id": "RAXBRIDGE033",
+      "severity": "warning",
+      "title": "The .NET SDK or Bun is older than this release supports"
+    },
+    {
+      "id": "RAXBRIDGE034",
+      "severity": "warning",
+      "title": "A [RaxPresentationScoped] declaration reaches no Bridge command"
+    },
+    {
+      "id": "RAXBRIDGE035",
+      "severity": "error",
+      "title": "A ViewRequest or ViewQuestion member is not a get-only property"
+    },
+    {
+      "id": "RAXBRIDGE036",
+      "severity": "error",
+      "title": "A ViewModel does not publish a member of a [RaxSharedClient] interface alike, or the interface cannot have a shared client"
+    },
+    {
+      "id": "RAXBRIDGE037",
+      "severity": "error",
+      "title": "The build has no Runic Translations ESM for the page, or its directory holds other files"
+    },
+    {
+      "id": "RAXBRIDGE038",
+      "severity": "error",
+      "title": "Generated Bridges were built against another Runic release than the running runtime"
+    },
+    {
+      "id": "RAXBRIDGE039",
+      "severity": "warning",
+      "title": "A [RaxOperationClose] declaration reaches no operation"
+    },
+    {
+      "id": "RAXBRIDGE050",
+      "severity": "error",
+      "title": "A [RaxRowEditor] method matches no single keyed collection or has an unsupported signature"
+    },
+    {
+      "id": "RAXBRIDGE051",
+      "severity": "error",
+      "title": "A keyed collection has more than one [RaxRowEditor] method"
+    },
+    {
+      "id": "RAXBRIDGE052",
+      "severity": "error",
+      "title": "The rows of a [RaxRowEditor] collection cannot be copied with one cell changed"
+    },
+    {
+      "id": "RAXBRIDGE053",
+      "severity": "warning",
+      "title": "An object inside an editable row cannot be copied, so it has no fields below it"
+    },
+    {
+      "id": "RAXBRIDGE060",
+      "severity": "error",
+      "title": "A RaxQueryCollection member has an unsupported shape"
+    },
+    {
+      "id": "RAXBRIDGE065",
+      "severity": "error",
+      "title": "A RaxBlob is read from the page: a command input, an interaction result or a checked field"
+    },
+    {
+      "id": "RAXBRIDGE070",
+      "severity": "error",
+      "title": "A [RaxRegionCollection] is not on a get-only NavigationSelection property, or its content type is unsupported"
+    },
+    {
+      "id": "RAXBRIDGE071",
+      "severity": "error",
+      "title": "A region collection's select or close client method collides with another client member"
+    },
+    {
+      "id": "RAXBRIDGE072",
+      "severity": "warning",
+      "title": "A [RaxDevelopmentOnly] declaration on an interaction or view request has no effect"
+    },
+    {
+      "id": "RAXBRIDGE073",
+      "severity": "error",
+      "title": "A ReactiveUI interaction's [RaxInteractionTimeout] is not a timeout"
+    },
+    {
+      "id": "RAXBRIDGE074",
+      "severity": "error",
+      "title": "A [RaxInteractionTimeout] is on a view question"
+    },
+    {
+      "id": "RAXBRIDGE075",
+      "severity": "warning",
+      "title": "RaxDevelopmentOnlyViews or RaxBridgeBlobs is neither auto nor true"
+    },
+    {
+      "id": "RAXBRIDGE076",
+      "severity": "warning",
+      "title": "A generated client loses its declaration map or comments because an assembly has no PDB"
+    },
+    {
+      "id": "RAXBRIDGE077",
+      "severity": "error",
+      "title": "A ViewModel property is marked both [RaxInclude] and [RaxIgnore]"
+    },
+    {
+      "id": "RAXBRIDGE078",
+      "severity": "warning",
+      "title": "A [RaxInclude] declaration on a ViewModel member that the Bridge cannot publish has no effect"
+    },
+    {
+      "id": "RAXBRIDGE079",
+      "severity": "error",
+      "title": "A RaxApplicationFrontendClientModule names an assembly that is not referenced or not built as a client library"
+    },
+    {
+      "id": "RAXBRIDGE080",
+      "severity": "error",
+      "title": "A mapped client library's ViewModel also has Views in another assembly"
+    },
+    {
+      "id": "RAXBRIDGE081",
+      "severity": "error",
+      "title": "A mapped client library's ViewModel presents content of another owner, or a shared client's implementers have different owners"
+    },
+    {
+      "id": "RAXBRIDGE082",
+      "severity": "error",
+      "title": "A RaxApplicationFrontendClientModule item has no Specifier, a relative one, or a duplicate Include"
+    },
+    {
+      "id": "RAXBRIDGE083",
+      "severity": "warning",
+      "title": "A mapped client library declares no View, so its RaxApplicationFrontendClientModule item does nothing"
+    },
+    {
+      "id": "RAXBRIDGE084",
+      "severity": "error",
+      "title": "The TypeScript emitter cannot run: no Node.js or Bun, or no emitter in the frontend's @runic-artifex/views"
+    },
+    {
+      "id": "RAXBRIDGE085",
+      "severity": "error",
+      "title": "A package of a former ID is in the package graph"
+    },
+    {
+      "id": "RAXBRIDGE086",
+      "severity": "error",
+      "title": "An environment variable of a former name is set"
+    },
+    {
+      "id": "RAXBRIDGE087",
+      "severity": "error",
+      "title": "The frontend is below a JavaScript workspace that does not list it"
+    },
+    {
+      "id": "RAXBRIDGE088",
+      "severity": "error",
+      "title": "A file that a frontend package exports does not exist after its build"
+    },
+    {
+      "id": "RAXBRIDGE089",
+      "severity": "warning",
+      "title": "A workspace member declares another package manager than its workspace"
+    },
+    {
+      "id": "RAXBRIDGE090",
+      "severity": "error",
+      "title": "The frontend's package manager or JavaScript runtime does not run"
+    },
+    {
+      "id": "RAXBRIDGE091",
+      "severity": "warning",
+      "title": "RaxApplicationFrontendInstallMode is not Auto, Always or Never"
+    },
+    {
+      "id": "RAXBRIDGE092",
+      "severity": "error",
+      "title": "A web bundle cannot be written for a project whose frontend build is off"
+    },
+    {
+      "id": "RAXBRIDGE093",
+      "severity": "error",
+      "title": "The prebuilt frontend directory has no usable entry for the project"
+    },
+    {
+      "id": "RAXBRIDGE094",
+      "severity": "error",
+      "title": "A prebuilt frontend was built from other Views than the build's"
+    },
+    {
+      "id": "RAXBRIDGE095",
+      "severity": "error",
+      "title": "A prebuilt frontend was built for another host"
+    },
+    {
+      "id": "RAXBRIDGE096",
+      "severity": "warning",
+      "title": "An optimized build takes a development build of a prebuilt frontend"
+    },
+    {
+      "id": "RAXBRIDGE097",
+      "severity": "error",
+      "title": "dotnet tool restore failed for the Runic Translations tool"
+    }
+  ]
+}

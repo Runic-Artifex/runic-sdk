@@ -1,0 +1,27 @@
+#nullable enable
+const RunicArtifex.Platform.Windows.Elevation.WindowsPrivilegedActions.TerminatedExitCode = 1223 -> int
+override RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.GetHashCode() -> int
+override RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.ToString() -> string!
+RunicArtifex.Platform.Windows.Elevation.ElevatedHelper
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.ApplicationDirectory.get -> string?
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.ApplicationDirectory.init -> void
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.<Clone>$() -> RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions!
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.Equals(RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions? other) -> bool
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.Programs.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>?
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.Programs.init -> void
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.TerminateAfterCancellation.get -> System.TimeSpan?
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.TerminateAfterCancellation.init -> void
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.WindowsElevationOptions() -> void
+RunicArtifex.Platform.Windows.Elevation.WindowsPrivilegedActions
+static RunicArtifex.Platform.Windows.Elevation.ElevatedHelper.GetCallerImagePath() -> string?
+static RunicArtifex.Platform.Windows.Elevation.ElevatedHelper.GetCallerProcessId() -> int?
+static RunicArtifex.Platform.Windows.Elevation.ElevatedHelper.Initialize() -> bool
+static RunicArtifex.Platform.Windows.Elevation.ElevatedHelper.Match(System.Collections.Generic.IEnumerable<RunicArtifex.Platform.PrivilegedActionDeclaration!>! actions, System.Collections.Generic.IReadOnlyList<string!>! arguments, out System.Collections.Immutable.ImmutableArray<string!> actionArguments) -> RunicArtifex.Platform.PrivilegedActionDeclaration?
+static RunicArtifex.Platform.Windows.Elevation.ElevatedHelper.WatchCancellation() -> System.Threading.CancellationToken
+static RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.operator !=(RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions? left, RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions? right) -> bool
+static RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.operator ==(RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions? left, RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions? right) -> bool
+static RunicArtifex.Platform.Windows.Elevation.WindowsPrivilegedActions.Create(System.Collections.Generic.IEnumerable<RunicArtifex.Platform.PrivilegedActionDeclaration!>! actions, RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions? options = null) -> RunicArtifex.Platform.IDesktopPrivilegedActions!
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.Owner.get -> RunicArtifex.Platform.Runtime.INativeWindowOwner?
+RunicArtifex.Platform.Windows.Elevation.WindowsElevationOptions.Owner.init -> void

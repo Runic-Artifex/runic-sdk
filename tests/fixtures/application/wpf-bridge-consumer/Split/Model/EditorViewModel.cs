@@ -1,5 +1,5 @@
 using System.ComponentModel;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace SplitModel;
 
@@ -16,4 +16,4 @@ public sealed class EditorViewModel : INotifyPropertyChanged
     public event PropertyChangedEventHandler? PropertyChanged;
 }
 
-public sealed partial class EditorWebView : RunicView<EditorViewModel>;
+public sealed partial class EditorWebView : RaxView<EditorViewModel>;

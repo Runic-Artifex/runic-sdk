@@ -95,7 +95,7 @@ export interface ViewConnectOptions<TState> extends BridgeConnectOptions {
    */
   readonly texts?: readonly string[];
   /**
-   * Wire names of commands scoped to the presentation they were issued for (`[RunicPresentationScoped]`). With the
+   * Wire names of commands scoped to the presentation they were issued for (`[RaxPresentationScoped]`). With the
    * feature `presentation-epoch/1`, `command` sends them with the epoch of the state the presentation last delivered,
    * and a call the producer answers `superseded` (the route's epoch changed meanwhile) resolves like one that ran.
    */
@@ -538,7 +538,7 @@ class RouteEntry {
         if (!reply.ok || !this.live()) return false;
         // view-contract/1: the development build compares the page's generated contract with the Bridge's before it
         // decodes the state with the page's codecs. A Bridge before 0.24 sends no `contract`.
-        if (__RUNIC_DEVELOPMENT__ && typeof reply["contract"] === "string" && reply["contract"] !== this.contract) {
+        if (__RAX_DEVELOPMENT__ && typeof reply["contract"] === "string" && reply["contract"] !== this.contract) {
           if (reply["presentation"] === "ok" && this.runtime.connected)
             void this.runtime.request({ kind: "close", route: this.route, presentation: lease.id }, this.route).catch(() => undefined);
           throw contractMismatch(this.slots, this.route, this.contract, reply["contract"]);
@@ -649,7 +649,7 @@ class RouteEntry {
       if (previous === undefined || !Object.keys(this.members).every(member => Object.is(previous[member], next[member]))) {
         this.exposed = next;
         // The development build's console formatters name the state (formatters.ts).
-        if (__RUNIC_DEVELOPMENT__) markSnapshot(next, this.route, this.contract, this.revision);
+        if (__RAX_DEVELOPMENT__) markSnapshot(next, this.route, this.contract, this.revision);
         deferNotification(this.deliver);
         reportToInspector(this.slots, () => ({
           kind: "state", route: this.route, contract: this.contract, revision: this.revision, epoch: this.exposedEpoch,
@@ -796,11 +796,11 @@ class RouteEntry {
 // keep-alive pool can refresh a client it hands over without an API on the client. A registered symbol, so a pool of
 // another copy of this package finds it: the development and the production build (README, "Development build") or a
 // framework binding that resolved another copy than the generated client.
-const refreshKey = Symbol.for("runic.views.presentation-refresh");
+const refreshKey = Symbol.for("rax.views.presentation-refresh");
 
 // The Bridge a connected presentation belongs to, on its `dispose` function as the refresh is: the keep-alive pool hands
 // a kept client over only while its instance still uses that Bridge (README, "Client lifetime").
-const bridgeKey = Symbol.for("runic.views.presentation-bridge");
+const bridgeKey = Symbol.for("rax.views.presentation-bridge");
 
 /**
  * The Bridge `client` was connected over, or undefined for a client that is not a connected presentation of this
@@ -828,7 +828,7 @@ export function refreshPresentation(client: ViewClient): void {
  * its own subscribers and interaction handlers.
  */
 export async function connectView<TState>(options: ViewConnectOptions<TState>): Promise<ViewConnection<TState>> {
-  // The View belongs to the current instance: the page's, or that of the `RunicInstance.run` this call is made in.
+  // The View belongs to the current instance: the page's, or that of the `RaxInstance.run` this call is made in.
   const slots = currentSlots();
   try { return await connectRoute(slots, options); }
   catch (error) {
@@ -842,13 +842,13 @@ export async function connectView<TState>(options: ViewConnectOptions<TState>): 
 // ends the call on the development Bridge-call channel when a reader listens (calls.ts).
 async function observed<T>(slots: Slots, route: string, run: () => Promise<T>, call?: BridgeCall): Promise<T> {
   let result: T;
-  try { result = await (__RUNIC_DEVELOPMENT__ ? withinCall(call, run) : run()); }
+  try { result = await (__RAX_DEVELOPMENT__ ? withinCall(call, run) : run()); }
   catch (error) {
-    if (__RUNIC_DEVELOPMENT__ && call !== undefined) endCall(call, true, error);
+    if (__RAX_DEVELOPMENT__ && call !== undefined) endCall(call, true, error);
     emitErrorDiagnostic(slots, error, route);
     throw error;
   }
-  if (__RUNIC_DEVELOPMENT__ && call !== undefined) endCall(call, false);
+  if (__RAX_DEVELOPMENT__ && call !== undefined) endCall(call, false);
   return result;
 }
 
@@ -882,13 +882,13 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
   // context and asks for its handler's timing (calls.ts).
   const request = async (message: Message, call?: BridgeCall): Promise<Reply> => {
     assertConnected();
-    return !__RUNIC_DEVELOPMENT__ || call === undefined ? runtime.request(message, route)
+    return !__RAX_DEVELOPMENT__ || call === undefined ? runtime.request(message, route)
       : requestCall(call, runtime.features, sent => runtime.request(sent, route), message);
   };
   const { contract } = options;
   // Starts a call on the development Bridge-call channel; `undefined` without a reader, and always in the production build.
   const begin = (kind: Parameters<typeof beginCall>[1], wire: string, member: string) =>
-    __RUNIC_DEVELOPMENT__ ? beginCall(slots, kind, wire, route, contract, member) : undefined;
+    __RAX_DEVELOPMENT__ ? beginCall(slots, kind, wire, route, contract, member) : undefined;
   // The interaction handlers are created before `open`, so a reconnect can send them with it.
   if (options.interactions) lease.interactions = options.interactions({
     route, slots, presentation: lease.id, live, request, onPush: (kind, handler) => runtime.onPush(kind, route, handler),
@@ -943,8 +943,8 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
   Object.defineProperty(dispose, bridgeKey, { value: runtime.bridge });
   // The development build describes the client for the bindings' DevTools labels (describe.ts) and the console's
   // custom formatters (formatters.ts).
-  if (__RUNIC_DEVELOPMENT__) installFormatters();
-  if (__RUNIC_DEVELOPMENT__) describeWith(dispose, () => ({
+  if (__RAX_DEVELOPMENT__) installFormatters();
+  if (__RAX_DEVELOPMENT__) describeWith(dispose, () => ({
     view: viewName(entry.contract, route), route, contract: entry.contract, revision: entry.revision,
     presentations: entry.presentations.size, released: !live(),
   }));
@@ -954,7 +954,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
   const current = () => lease.current as TState;
   // A call that ran resolves once the route reached its revision; a failed one rejects after that.
   const settled = async (reply: Reply, call?: BridgeCall): Promise<void> => {
-    if (__RUNIC_DEVELOPMENT__) noteReply(call, reply);
+    if (__RAX_DEVELOPMENT__) noteReply(call, reply);
     if (reply.revision !== undefined) await entry.waitForRevision(reply.revision);
     // The caller reads the state of every frame that arrived before the reply.
     flushNotifications();
@@ -1013,7 +1013,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
         if (!reply.ok && reply.error?.reason === "splice-base") {
           // The producer no longer has the splice's base, and admitted nothing. A later edit carries a newer value;
           // otherwise this value is sent in full as a new edit.
-          if (entry.latestEdit(member) !== edit) { if (__RUNIC_DEVELOPMENT__) noteCancelled(call, "superseded"); flushNotifications(); return current(); }
+          if (entry.latestEdit(member) !== edit) { if (__RAX_DEVELOPMENT__) noteCancelled(call, "superseded"); flushNotifications(); return current(); }
           edit = entry.beginEdit(member, value);
           reply = await request({ kind: "set", route, member, value, edit }, call);
         }
@@ -1023,7 +1023,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
         entry.endEdit(member, edit, undefined);
         return failure(reply, "The value could not be set.", call);
       }
-      if (reply.released === true) { entry.endEdit(member, edit, undefined); if (__RUNIC_DEVELOPMENT__) noteReply(call, reply); return current(); }
+      if (reply.released === true) { entry.endEdit(member, edit, undefined); if (__RAX_DEVELOPMENT__) noteReply(call, reply); return current(); }
       // A superseded edit leaves the overlay to the newer edit, which is still on its way.
       if (reply["superseded"] !== true) entry.endEdit(member, edit, reply.revision);
       await settled(reply, call);
@@ -1075,7 +1075,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
     }, call); },
     can: (member, input) => { const call = begin("can", "can", member); return observed(slots, route, async () => {
       const reply = await request({ kind: "can", route, member, ...(input === undefined ? {} : { input }) }, call);
-      if (__RUNIC_DEVELOPMENT__) noteReply(call, reply);
+      if (__RAX_DEVELOPMENT__) noteReply(call, reply);
       if (!reply.ok) throw replyError(reply.error, route, "The command availability could not be read.");
       return reply["value"] as boolean;
     }, call); },
@@ -1134,7 +1134,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
     },
     start: (member, operation, input, codec) => { const call = begin("operation", "start", member); return observed(slots, route, () => {
       if (operation.length === 0) throw new RangeError("An operation id is required.");
-      return operations().start(!__RUNIC_DEVELOPMENT__ || call === undefined ? operationScope : { ...operationScope, call }, member, operation, input, codec);
+      return operations().start(!__RAX_DEVELOPMENT__ || call === undefined ? operationScope : { ...operationScope, call }, member, operation, input, codec);
     }, call); },
     recover: (member, operation, codec) =>
       observed(slots, route, () => operations().recover(operationScope, member, operation, codec), begin("operation", "status", member)),
@@ -1152,7 +1152,7 @@ async function connectRoute<TState>(slots: Slots, options: ViewConnectOptions<TS
         request: async message => {
           supported();
           const call = begin("query", message["kind"] as string, member);
-          if (!__RUNIC_DEVELOPMENT__ || call === undefined) return request(message);
+          if (!__RAX_DEVELOPMENT__ || call === undefined) return request(message);
           return traced(call, async () => { const reply = await request(message, call); noteReply(call, reply); return reply; });
         },
         setQuery: query => { const call = begin("query", "query-set", member); return observed(slots, route, async () => {

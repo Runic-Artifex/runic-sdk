@@ -1,7 +1,7 @@
 {
-  "format": "runic.desktop.conformance-scenario/1",
+  "format": "rax.desktop.conformance-scenario/1",
   "id": "security.unnamed-surface.v1",
-  "contract": { "id": "runic.desktop.presentation", "version": 1 },
+  "contract": { "id": "rax.desktop.presentation", "version": 1 },
   "area": "security",
   "ids": { "host": "host-1", "surface": "surface-1", "session": "session-1" },
   "arrange": [

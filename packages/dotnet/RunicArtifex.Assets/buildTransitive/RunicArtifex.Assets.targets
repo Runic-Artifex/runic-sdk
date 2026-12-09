@@ -1,0 +1,137 @@
+<Project>
+  <PropertyGroup>
+    <RaxAssetsEmbeddedResourceName Condition="'$(RaxAssetsEmbeddedResourceName)' == ''">RunicArtifex.Assets.StaticFiles</RaxAssetsEmbeddedResourceName>
+    <RaxAssetsEntryPoint Condition="'$(RaxAssetsEntryPoint)' == ''">index.html</RaxAssetsEntryPoint>
+    <!-- RaxAssetsDistExclude defaults in RunicArtifex.Assets.props, so a project can empty it. -->
+    <RaxAssetsPackerPath Condition="'$(RaxAssetsPackerPath)' == '' and Exists('$(MSBuildThisFileDirectory)..\tools\net10.0\RunicArtifex.Assets.Packer.dll')">$(MSBuildThisFileDirectory)..\tools\net10.0\RunicArtifex.Assets.Packer.dll</RaxAssetsPackerPath>
+    <RaxAssetsPackerPath Condition="'$(RaxAssetsPackerPath)' == ''">$(MSBuildThisFileDirectory)..\..\..\..\tools\RunicArtifex.Assets.Packer\bin\$(Configuration)\net10.0\RunicArtifex.Assets.Packer.dll</RaxAssetsPackerPath>
+    <_RaxAssetsDotNetHost Condition="'$(DotNetHostPath)' != ''">$(DotNetHostPath)</_RaxAssetsDotNetHost>
+    <_RaxAssetsDotNetHost Condition="'$(_RaxAssetsDotNetHost)' == ''">dotnet</_RaxAssetsDotNetHost>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(RaxAssetsDist)' != ''">
+    <_RaxAssetsDistInput Include="$(RaxAssetsDist)\**\*" />
+  </ItemGroup>
+
+  <Target Name="RaxAssetsPackFileSystem"
+          DependsOnTargets="_RaxAssetsCollectStagedDist"
+          Condition="'$(RaxAssetsDist)' != '' and '$(DesignTimeBuild)' != 'true'"
+          Inputs="$(MSBuildProjectFullPath);$(MSBuildThisFileFullPath);$(RaxAssetsPackerPath);@(_RaxAssetsDistInput)"
+          Outputs="$(IntermediateOutputPath)rax-assets\$(MSBuildProjectName).rax-assets">
+    <PropertyGroup>
+      <_RaxAssetsGeneratedArchive>$(IntermediateOutputPath)rax-assets\$(MSBuildProjectName).rax-assets</_RaxAssetsGeneratedArchive>
+      <!--
+        A trailing backslash before the closing quote would escape it on the Windows command line.
+        Ending with "\." keeps the same directory, including drive roots, without a backslash-quote.
+      -->
+      <_RaxAssetsDistArgument>$([MSBuild]::EnsureTrailingSlash('$(RaxAssetsDist)')).</_RaxAssetsDistArgument>
+      <!-- RaxAssetsDefaultExcludes=false packs .git directories and .env* files too. -->
+      <_RaxAssetsPackerOptions>--trusted-generated-output</_RaxAssetsPackerOptions>
+      <_RaxAssetsPackerOptions Condition="'$(RaxAssetsDefaultExcludes)' == 'false'">$(_RaxAssetsPackerOptions) --no-default-excludes</_RaxAssetsPackerOptions>
+    </PropertyGroup>
+
+    <Error Code="RAXAS2001" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2001"
+           Condition="'$(RaxAssetsEmbeddedArchive)' != ''"
+           Text="Set either RaxAssetsDist or RaxAssetsEmbeddedArchive, not both." />
+    <Error Code="RAXAS2002" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2002"
+           Condition="!Exists('$(RaxAssetsDist)')"
+           Text="The RaxAssetsDist directory '$(RaxAssetsDist)' does not exist. Build the web UI before compiling this project." />
+    <Error Code="RAXAS2003" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2003"
+           Condition="!Exists('$(RaxAssetsPackerPath)')"
+           Text="The Runic Assets packer '$(RaxAssetsPackerPath)' does not exist. Restore the project again; the RunicArtifex.Assets package may be incomplete." />
+
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_RaxAssetsGeneratedArchive)'))" />
+    <Exec Command="&quot;$(_RaxAssetsDotNetHost)&quot; &quot;$(RaxAssetsPackerPath)&quot; &quot;$(_RaxAssetsDistArgument)&quot; &quot;$(_RaxAssetsGeneratedArchive)&quot; --entry-point &quot;$(RaxAssetsEntryPoint)&quot; $(_RaxAssetsPackerOptions)"
+          Condition="'$(RaxAssetsDistExclude)' == ''" IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="_RaxAssetsPackerExitCode" />
+    </Exec>
+    <Exec Command="&quot;$(_RaxAssetsDotNetHost)&quot; &quot;$(RaxAssetsPackerPath)&quot; &quot;$(_RaxAssetsDistArgument)&quot; &quot;$(_RaxAssetsGeneratedArchive)&quot; --entry-point &quot;$(RaxAssetsEntryPoint)&quot; --exclude &quot;$(RaxAssetsDistExclude)&quot; $(_RaxAssetsPackerOptions)"
+          Condition="'$(RaxAssetsDistExclude)' != ''" IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="_RaxAssetsPackerExitCode" />
+    </Exec>
+    <!-- The packer writes warning RAXAS1005 in MSBuild's canonical form, so Exec reports it and NoWarn silences it.
+         It reports its RAXAS1xxx error above; this names the build step instead of MSB3073. -->
+    <Error Code="RAXAS2005" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2005"
+           Condition="'$(_RaxAssetsPackerExitCode)' != '' and '$(_RaxAssetsPackerExitCode)' != '0'"
+           Text="The Runic Assets packer could not pack '$(RaxAssetsDist)' and exited with code $(_RaxAssetsPackerExitCode). Its error is above." />
+  </Target>
+
+  <!-- AssetArchive.ReadEmbedded does not check the SHA-256 digests of an embedded archive at run time (since 0.15):
+       the build checks what it embeds. The packer reads back every archive it writes; an archive that the project
+       brings itself (RaxAssetsEmbeddedArchive) is checked here, again only when it or the packer changes. -->
+  <Target Name="_RaxAssetsVerifyEmbeddedArchive"
+          Condition="'$(RaxAssetsEmbeddedArchive)' != '' and '$(RaxAssetsDist)' == '' and Exists('$(RaxAssetsEmbeddedArchive)') and '$(DesignTimeBuild)' != 'true'"
+          Inputs="$(RaxAssetsEmbeddedArchive);$(RaxAssetsPackerPath)"
+          Outputs="$(IntermediateOutputPath)rax-assets\$(MSBuildProjectName).embedded-archive.verified">
+    <PropertyGroup>
+      <_RaxAssetsVerifiedStamp>$(IntermediateOutputPath)rax-assets\$(MSBuildProjectName).embedded-archive.verified</_RaxAssetsVerifiedStamp>
+    </PropertyGroup>
+    <Error Code="RAXAS2003" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2003"
+           Condition="!Exists('$(RaxAssetsPackerPath)')"
+           Text="The Runic Assets packer '$(RaxAssetsPackerPath)' does not exist. Restore the project again; the RunicArtifex.Assets package may be incomplete." />
+    <Exec Command="&quot;$(_RaxAssetsDotNetHost)&quot; &quot;$(RaxAssetsPackerPath)&quot; verify &quot;$(RaxAssetsEmbeddedArchive)&quot;" IgnoreExitCode="true">
+      <Output TaskParameter="ExitCode" PropertyName="_RaxAssetsVerifierExitCode" />
+    </Exec>
+    <Error Code="RAXAS2006" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2006"
+           Condition="'$(_RaxAssetsVerifierExitCode)' != '0'"
+           Text="The RaxAssetsEmbeddedArchive file '$(RaxAssetsEmbeddedArchive)' is not a valid Runic Assets archive, or an asset does not match its digest (the packer exited with code $(_RaxAssetsVerifierExitCode)). Its error is above; pack the archive again." />
+    <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_RaxAssetsVerifiedStamp)'))" />
+    <Touch Files="$(_RaxAssetsVerifiedStamp)" AlwaysCreate="true" />
+    <ItemGroup>
+      <FileWrites Include="$(_RaxAssetsVerifiedStamp)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="RaxAssetsEmbedFileSystem"
+          BeforeTargets="SplitResourcesByCulture"
+          DependsOnTargets="RaxAssetsPackFileSystem;_RaxAssetsVerifyEmbeddedArchive"
+          Condition="('$(RaxAssetsDist)' != '' or '$(RaxAssetsEmbeddedArchive)' != '') and '$(DesignTimeBuild)' != 'true' and '$(_RaxAssetsDistStaged)' != 'true'">
+    <PropertyGroup>
+      <_RaxAssetsGeneratedArchive>$(IntermediateOutputPath)rax-assets\$(MSBuildProjectName).rax-assets</_RaxAssetsGeneratedArchive>
+    </PropertyGroup>
+
+    <Error Code="RAXAS2001" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2001"
+           Condition="'$(RaxAssetsDist)' != '' and '$(RaxAssetsEmbeddedArchive)' != ''"
+           Text="Set either RaxAssetsDist or RaxAssetsEmbeddedArchive, not both." />
+    <Error Code="RAXAS2004" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2004"
+           Condition="'$(RaxAssetsEmbeddedArchive)' != '' and !Exists('$(RaxAssetsEmbeddedArchive)')"
+           Text="The RaxAssetsEmbeddedArchive file '$(RaxAssetsEmbeddedArchive)' does not exist." />
+
+    <ItemGroup>
+      <EmbeddedResource Include="$(_RaxAssetsGeneratedArchive)"
+                        Condition="'$(RaxAssetsDist)' != ''">
+        <LogicalName>$(RaxAssetsEmbeddedResourceName)</LogicalName>
+      </EmbeddedResource>
+      <EmbeddedResource Include="$(RaxAssetsEmbeddedArchive)"
+                        Condition="'$(RaxAssetsEmbeddedArchive)' != ''">
+        <LogicalName>$(RaxAssetsEmbeddedResourceName)</LogicalName>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+
+  <!-- RunicArtifex.Application.Views (RaxApplicationFrontendDelivery=Embedded) composes RaxAssetsDist during the build,
+       after the frontend build that runs just before CoreCompile, and sets _RaxAssetsDistStaged=true and
+       _RaxAssetsStageDistTargets to the targets that compose it. The archive is then packed and embedded just
+       before CoreCompile instead of before SplitResourcesByCulture, from the directory as those targets left it. -->
+  <Target Name="_RaxAssetsCollectStagedDist" DependsOnTargets="$(_RaxAssetsStageDistTargets)"
+          Condition="'$(_RaxAssetsDistStaged)' == 'true'">
+    <ItemGroup>
+      <_RaxAssetsDistInput Remove="@(_RaxAssetsDistInput)" />
+      <_RaxAssetsDistInput Include="$(RaxAssetsDist)\**\*" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="RaxAssetsEmbedStagedFileSystem"
+          BeforeTargets="CoreCompile"
+          DependsOnTargets="RaxAssetsPackFileSystem"
+          Condition="'$(_RaxAssetsDistStaged)' == 'true' and '$(RaxAssetsDist)' != '' and '$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_RaxAssetsGeneratedArchive>$(IntermediateOutputPath)rax-assets\$(MSBuildProjectName).rax-assets</_RaxAssetsGeneratedArchive>
+    </PropertyGroup>
+    <!-- _GenerateCompileInputs has run, so the resource is also added to the inputs that CoreCompile embeds. -->
+    <ItemGroup>
+      <EmbeddedResource Include="$(_RaxAssetsGeneratedArchive)" LogicalName="$(RaxAssetsEmbeddedResourceName)" WithCulture="false" Type="Non-Resx" />
+      <_CoreCompileResourceInputs Include="$(_RaxAssetsGeneratedArchive)" LogicalName="$(RaxAssetsEmbeddedResourceName)" WithCulture="false" Type="Non-Resx" />
+    </ItemGroup>
+  </Target>
+</Project>

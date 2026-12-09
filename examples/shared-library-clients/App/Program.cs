@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
 using SharedLibraryApp;
 using SharedUi;
 
@@ -9,7 +9,7 @@ services.AddScoped<ShellViewModel>();
 services.AddScoped<AboutViewModel>();
 services.AddScoped<SupportViewModel>();
 // The application's composition registers the Bridges of its own and SharedUi's ViewModels, and SharedUi's Views.
-services.AddRunicViews();
+services.AddRaxViews();
 
 using var provider = services.BuildServiceProvider(new ServiceProviderOptions
 {
@@ -17,7 +17,7 @@ using var provider = services.BuildServiceProvider(new ServiceProviderOptions
     ValidateOnBuild = true
 });
 
-return RunicCsWebUiHost.Run(provider, async host =>
+return RaxCsWebUiHost.Run(provider, async host =>
 {
     await using var window = await host.OpenWindowAsync<ShellWindow>();
     await window.WaitForCloseAsync();
