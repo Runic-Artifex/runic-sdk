@@ -1668,6 +1668,7 @@ payloads are, under these identifiers:
 | `doctor` | `rax.application.tool.doctor/1` |
 | `assets pack` | `rax.assets.pack-result/1`, as the asset packer |
 | `package <target>` | `rax.application.tool.package/1` (since 0.11) |
+| `migrate` | `rax.application.tool.migrate/1` (since 0.25; [Migrate a project](#migrate-a-project-to-the-runic-artifex-names)) |
 
 `rax.application.tool/1`, the payload of 0.8 and earlier, is gone: its
 `Command`, `ExitCode` and `Output` properties carried the human text.
@@ -1679,7 +1680,7 @@ asset packer) uses the same exit codes:
 | --- | --- |
 | 0 | Success. |
 | 1 | The command failed on what it found, or something it needs is unavailable, for example a missing or invalid project, a failed build, a failing doctor check or a missing tool. |
-| 2 | Usage or validation: the command line itself is wrong, for example an unknown option, an invalid value or two options that exclude each other. |
+| 2 | Usage or validation: the command line itself is wrong, for example an unknown option, an invalid value or two options that exclude each other. `migrate` also exits 2 after a run that left something only reported. |
 | 3 | An internal or host failure. Report it with the output. |
 | 130 | Cancelled, for example with Ctrl+C. Stopping `dev` with Ctrl+C also exits 130, after the Window and the frontend server have stopped. |
 
@@ -2167,6 +2168,103 @@ error, exit code 2. An invalid identity in the project (`RAXPKG1001`), a
 missing packaging tool (`RAXPKG1002`), a failed publish (`RAXPKG1003`), a
 failing packaging tool (`RAXPKG1005`), a failed validation (`RAXPKG1006`) or
 Flathub sources that cannot be generated (`RAXPKG1007`) exits 1.
+
+## Migrate a project to the Runic Artifex names
+
+0.25 renames every Runic package, namespace, build property, diagnostic ID and
+tool command (D079): `Runic.*` packages and namespaces become `RunicArtifex.*`, <!-- rax-rename: keep -->
+the tool `dotnet-runic` becomes `RunicArtifex.Tool` with the command `rax`, <!-- rax-rename: keep -->
+`RUNIC_*` variables become `RAX_*`, and `runic.json` and `.rmf2` catalogs become <!-- rax-rename: keep -->
+`rax.json` and `.ramf2`. `migrate` rewrites a project from 0.24 to those names.
+A project's tool manifest still names the former tool, so run it with `dnx`
+(.NET 10 SDK) the first time, from the project's root folder:
+
+```bash
+dnx RunicArtifex.Tool@0.25.0 migrate --dry-run   # print what would change
+dnx RunicArtifex.Tool@0.25.0 migrate             # rewrite the project
+dotnet tool restore && dotnet restore --force-evaluate && dotnet build
+```
+
+Once the manifest lists `RunicArtifex.Tool`, `dotnet rax migrate` runs it, for
+example on another branch. `--directory` (`-d`) names the root folder instead
+of the current directory.
+
+**What it rewrites**, from the rename's map (embedded in the tool), and only the
+names the map lists:
+
+| Files | What changes |
+| --- | --- |
+| `*.csproj`, `*.props`, `*.targets`, `Directory.Packages.props` | Package IDs and versions in `PackageReference`, `PackageVersion`, `GlobalPackageReference` and `PackageDownload` (to this release's versions: `0.25.0`, Command Line `0.16.0`, Translations `0.17.0`); `Using` items; public build properties, items and targets, also in `BeforeTargets`, `AfterTargets` and `DependsOnTargets`; diagnostic IDs in `NoWarn` and `WarningsAsErrors`; `$(PkgRunic_…)` path properties; paths of Translations files | <!-- rax-rename: keep -->
+| `.config/dotnet-tools.json`, `dotnet-tools.json` | `dotnet-runic` becomes `RunicArtifex.Tool` (`rax`) and `dotnet-runic-translations` `RunicArtifex.Translations.Tool` (`rax-translations`), at this release's versions; a former entry beside its successor is removed, since two tools that claim one command run the first one silently | <!-- rax-rename: keep -->
+| `*.cs`, `*.razor`, `*.cshtml`, `*.xaml`, `*.axaml` | `using`, `global::` and qualified names of the Runic namespaces, `clr-namespace:` and `using:` mappings, public types and members (`RunicWindow` → `RaxWindow`, `AddRunicViews()` → `AddRaxViews()`), attributes, and diagnostic IDs in `#pragma warning` and `SuppressMessage` | <!-- rax-rename: keep -->
+| `.editorconfig`, `*.globalconfig` | `dotnet_diagnostic.<ID>.severity` |
+| `appsettings*.json`, `serilog*.json` | Logging categories of the Runic namespaces |
+| Translations: `runic.json`, `*.rmf2`, `.runic-translations/` | The project file and catalogs are renamed (`rax.json`, `*.ramf2`, with `git mv`), the folder too; the markup and function names of the `runic:` namespace become `rax:`, library catalog IDs and packages in `overrides` follow, and the editor's review states take the new format name. Message text is never changed | <!-- rax-rename: keep -->
+| `.runic/`, `.runic-*` folders and `.gitignore` | Renamed when tracked, or when generated and ignored, and their `.gitignore` entries with them | <!-- rax-rename: keep -->
+| `package.json`, `vite.config.*`, `*.ts`, `*.tsx`, `*.js`, `*.svelte`, `*.vue`, `*.html`, `tsconfig.json` | `@runic-artifex/vite-plugin-runic` becomes `@runic-artifex/vite-plugin-rax` (and the Translations plugin likewise), the `@runic-artifex/*` versions this release's; the exported names (`runic()` → `rax()`, `runicTranslations()` → `raxTranslations()`, `createRunicInstance` → `createRaxInstance`), `virtual:runic-translations` modules, element tags such as `runic-view-outlet`, the hosted region's events, and `X-Runic-*` headers | <!-- rax-rename: keep -->
+| `packages.lock.json` | Deleted when it locks a former package ID; `dotnet restore --force-evaluate` writes it again |
+
+**What it only reports** (exit code 2), with the new name where there is one:
+scripts, CI workflows, launch settings, `.env` files, `package.json` scripts and
+VS Code tasks, unless you pass `--include-scripts`, which rewrites `dotnet runic`, <!-- rax-rename: keep -->
+tool IDs, template short names, `RUNIC_*` variables and build properties in them; <!-- rax-rename: keep -->
+environment variable names in code; `NuGet.config` source mappings, Dependabot and
+Renovate groups and Nix flakes of the old IDs; a variable removed in 0.25; and
+any other name that starts with the old prefix, which may be your own. A type of
+your own that merely starts with `Runic`, or a namespace outside the Runic
+packages' (`Runic.MyCompany`), is never renamed. Documentation, comments' prose and
+binary files are not touched.
+
+**Safety.** `migrate` refuses a Git work tree with uncommitted changes
+(`RAXTOOL1015`) and a folder outside Git (`RAXTOOL1016`), so that its changes can
+be reviewed and undone with Git; `--force` runs anyway. It moves files with
+`git mv`, so history follows them. A second run after the first one's changes
+are committed has nothing to do.
+
+The report lists what was rewritten (line by line), moved, deleted and only
+reported, then the steps left: `dotnet tool restore`, `dotnet restore
+--force-evaluate`, the frontend's package install for its lock file, the
+project templates (`dotnet new install RunicArtifex.Application.Templates`;
+short names `rax-app` and `rax-view`), a global install of the tool, and CI
+cache keys. Exit codes: 0 when everything was rewritten, 2 when something is
+only reported, 1 when it refused to run.
+
+`--json` (the same as `--format json`) writes the report as the payload
+`rax.application.tool.migrate/1`, which Runic DevKit reads to offer the
+migration (it runs `migrate --dry-run --json` first):
+
+```json
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["directory", "dryRun", "includeScripts", "nothingToDo", "rewritten", "moved", "deleted", "reported", "manualSteps", "map"],
+  "properties": {
+    "directory": { "type": "string", "description": "Absolute path of the migrated folder." },
+    "dryRun": { "type": "boolean" },
+    "includeScripts": { "type": "boolean" },
+    "nothingToDo": { "type": "boolean", "description": "Nothing was (or would be) rewritten, moved or deleted." },
+    "rewritten": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["path", "changes"], "properties": {
+      "path": { "type": "string", "description": "Relative to directory, with forward slashes." },
+      "changes": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["line", "old", "new", "kind"], "properties": {
+        "line": { "type": "integer", "minimum": 1 }, "old": { "type": "string" }, "new": { "type": "string" },
+        "kind": { "type": "string", "description": "namespace, package, version, csharp, msbuild, diagnostic, tool, npm, script-name, element, header, markup, catalog, path, format, …" } } } } } } },
+    "moved": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["from", "to", "git"], "properties": {
+      "from": { "type": "string" }, "to": { "type": "string" }, "git": { "type": "boolean", "description": "Moved with git mv." } } } },
+    "deleted": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["path", "reason"], "properties": {
+      "path": { "type": "string" }, "reason": { "type": "string" } } } },
+    "reported": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["path", "line", "text", "suggestion", "reason"], "properties": {
+      "path": { "type": "string" }, "line": { "type": "integer", "minimum": 0 }, "text": { "type": "string" },
+      "suggestion": { "type": ["string", "null"], "description": "The new name, when the map has one." }, "reason": { "type": "string" } } } },
+    "manualSteps": { "type": "array", "items": { "type": "string" } },
+    "map": { "type": "object", "additionalProperties": false, "required": ["version", "sha256", "names"], "properties": {
+      "version": { "type": "integer" }, "sha256": { "type": "string", "description": "SHA-256 of the embedded map." }, "names": { "type": "integer" } } }
+  }
+}
+```
+
+The migration guide, [docs/migration-1.0.md](https://github.com/Runic-Artifex/sdk/blob/main/docs/migration-1.0.md),
+lists every renamed name.
 
 ## Tool extensions
 

@@ -1550,6 +1550,32 @@ found. Exit code 1.
 
 **Fix:** correct or unset `RAX_TRANSLATIONS_TOOL`, or reinstall the tool.
 
+### RAXTOOL1015
+
+`dotnet rax migrate` found uncommitted changes in the Git work tree: changed,
+staged or untracked files. Exit code 1. Since 0.25.
+
+**Fix:** commit or stash them first, so that `migrate`'s changes can be reviewed
+and undone on their own, or pass `--force`. See [Migrate a
+project](../tools/RunicArtifex.Tool/README.md#migrate-a-project-to-the-runic-artifex-names).
+
+### RAXTOOL1016
+
+`dotnet rax migrate` ran in a folder outside a Git work tree, or Git is not on
+`PATH`, so its changes could not be reviewed or undone with Git. Exit code 1.
+Since 0.25.
+
+**Fix:** commit the project to Git first, or pass `--force`.
+
+### RAXTOOL1017
+
+`dotnet rax migrate` could not run Git to list, move or remove a file (`git
+ls-files`, `git mv`, `git rm`); the local detail has Git's output. Exit code 1.
+Since 0.25. Files rewritten before the failure stay rewritten.
+
+**Fix:** correct what Git reports, for example a locked index, then run
+`migrate` again: it continues where it stopped.
+
 ### RAXDEV1002
 
 The project cannot be selected: the given project does not exist or is not a

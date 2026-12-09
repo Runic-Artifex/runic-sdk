@@ -36,7 +36,9 @@ function shippedSources() {
     .split("\0")
     .filter(Boolean)
     .filter(file => !/(^|\/)(tests?|__tests__)\//.test(file) && !/\.(test|spec)\.[^/]+$/.test(file))
-    .filter(file => !/\.(md|png|ico|icns|jpg|gif|webp|svg|woff2?|ttf|dll|so|dylib|nupkg|zip)$/i.test(file));
+    .filter(file => !/\.(md|png|ico|icns|jpg|gif|webp|svg|woff2?|ttf|dll|so|dylib|nupkg|zip)$/i.test(file))
+    // rax migrate's embedded rename map lists every renamed name of every Runic repository, as data.
+    .filter(file => !/(^|\/)Migrate\/rax-map\.json$/.test(file));
 }
 
 test("docs/environment.md names every RAX_* name that the shipped sources use", () => {
