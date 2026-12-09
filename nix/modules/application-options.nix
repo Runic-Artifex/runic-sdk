@@ -11,7 +11,7 @@
     package = lib.mkOption {
       type = lib.types.package;
       description = ''
-        The application, for example from rax-sdk.lib.buildRunicArtifexApplication. Its desktop entries, icons and
+        The application, for example from runic-artifex-sdk.lib.buildRunicArtifexApplication. Its desktop entries, icons and
         Polkit policy (share/applications, share/icons, share/polkit-1/actions) are installed with it.
       '';
     };

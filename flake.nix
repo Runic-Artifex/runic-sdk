@@ -13,6 +13,13 @@
         "aarch64-linux"
       ];
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
+      # The warnings of 0.24's names (D079.32), which 0.25 keeps for one minor; nix/lib and the modules have their own.
+      formerNames = {
+        builder = "pkgs.buildRunicApplication is renamed to pkgs.buildRunicArtifexApplication (D079.32); the former name is removed after 0.25."; # rax-rename: keep
+        nixosModule = "nixosModules.runic-applications is renamed to nixosModules.runic-artifex-applications (D079.32); the former name is removed after 0.25."; # rax-rename: keep
+        homeManagerModule = "homeManagerModules.runic-applications is renamed to homeManagerModules.runic-artifex-applications (D079.32); the former name is removed after 0.25."; # rax-rename: keep
+        server = "packages.<system>.runic-server is renamed to packages.<system>.runic-artifex-server (D079.32); the former name is removed after 0.25."; # rax-rename: keep
+      };
     in
     {
       # Packaging Runic Artifex applications: buildRunicArtifexApplication, mkDevShell and the NixOS and Home Manager modules.
@@ -27,9 +34,17 @@
           meta.description = "Create a Runic application with RunicArtifex.Create";
         };
       });
-      overlays.default = final: prev: { buildRunicArtifexApplication = self.lib.buildRunicArtifexApplication final; };
-      nixosModules.rax-applications = import ./nix/modules/nixos.nix;
-      homeManagerModules.rax-applications = import ./nix/modules/home-manager.nix;
+      overlays.default = final: prev: {
+        buildRunicArtifexApplication = self.lib.buildRunicArtifexApplication final;
+        # D079.32: 0.24's name, for one minor, with a warning when a package uses it.
+        "buildRunicApplication" = nixpkgs.lib.warn formerNames.builder (self.lib.buildRunicArtifexApplication final); # rax-rename: keep
+      };
+      # Imported by path, so a configuration that imports a module under both names gets it once.
+      nixosModules.runic-artifex-applications.imports = [ ./nix/modules/nixos.nix ];
+      homeManagerModules.runic-artifex-applications.imports = [ ./nix/modules/home-manager.nix ];
+      # D079.32: 0.24's names of the modules, for one minor, with a warning when a configuration imports one.
+      nixosModules."runic-applications" = { lib, ... }: lib.warn formerNames.nixosModule { imports = [ ./nix/modules/nixos.nix ]; }; # rax-rename: keep
+      homeManagerModules."runic-applications" = { lib, ... }: lib.warn formerNames.homeManagerModule { imports = [ ./nix/modules/home-manager.nix ]; }; # rax-rename: keep
 
       # The status-icon example built with buildRunicArtifexApplication, under JIT and NativeAOT.
       checks.x86_64-linux =
@@ -63,6 +78,11 @@
             runic-artifex = self.lib;
           };
           home-manager-module = import ./nix/tests/modules.nix {
+            pkgs = import nixpkgs { system = "x86_64-linux"; };
+            inherit self;
+          };
+          # D079.32: 0.24's names still evaluate, with a warning, for one minor.
+          former-names = import ./nix/tests/former-names.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
             inherit self;
           };
@@ -133,6 +153,8 @@
           create = import ./nix/create.nix { inherit pkgs; };
           # The experimental native Desktop server (native/, X1) from source; see nix/runic-artifex-server.nix.
           runic-artifex-server = import ./nix/runic-artifex-server.nix { inherit pkgs; };
+          # D079.32: 0.24's name, for one minor, with a warning.
+          "runic-server" = nixpkgs.lib.warn formerNames.server (import ./nix/runic-artifex-server.nix { inherit pkgs; }); # rax-rename: keep
           # Status icon checks on Plasma and Waybar; see nixos/status-icon.
           status-icon-plasma = (import ./nixos/status-icon { inherit pkgs; }).plasma;
           status-icon-waybar = (import ./nixos/status-icon { inherit pkgs; }).waybar;

@@ -19,7 +19,7 @@
 #     fixed-output derivations share the host's network, so the sandbox reaches the loopback address.
 #   Pull requests and main run this mode, so it tests the code a change makes.
 # published: what a user downloads. The template is the published RunicArtifex.Application.Templates <version> from
-#   nuget.org, its NuGet and npm packages come from the registries, and its flake uses its own rax-sdk input
+#   nuget.org, its NuGet and npm packages come from the registries, and its flake uses its own runic-artifex-sdk input
 #   (the v<version> tag) with that tag's locked nixpkgs. The Nix workflow runs this mode after a preview is
 #   published, weekly and on request.
 #
@@ -103,7 +103,7 @@ case "$mode" in
     registry_url="$(<"$work/registry.url")"
     dotnet new install "$template" --debug:custom-hive "$work/hive" > /dev/null
     nixpkgs="github:NixOS/nixpkgs/$(jq -r .nodes.nixpkgs.locked.rev "$sdk/flake.lock")"
-    flake=(--override-input rax-sdk "git+file://$sdk?shallow=1" --override-input nixpkgs "$nixpkgs")
+    flake=(--override-input runic-artifex-sdk "git+file://$sdk?shallow=1" --override-input nixpkgs "$nixpkgs")
     ;;
   published)
     version="$source_argument"

@@ -8,7 +8,7 @@ let
   };
   home = lib.evalModules {
     modules = [
-      self.homeManagerModules.rax-applications
+      self.homeManagerModules.runic-artifex-applications
       {
         options.home.packages = lib.mkOption { type = lib.types.listOf lib.types.package; };
         options.systemd.user.services = lib.mkOption { type = lib.types.attrsOf lib.types.attrs; };
