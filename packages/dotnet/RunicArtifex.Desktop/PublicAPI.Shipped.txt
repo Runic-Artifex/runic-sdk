@@ -1115,3 +1115,4 @@ virtual RunicArtifex.Desktop.DesktopSidePanelResult.Equals(RunicArtifex.Desktop.
 virtual RunicArtifex.Desktop.DesktopSidePanelResult.PrintMembers(System.Text.StringBuilder! builder) -> bool
 RunicArtifex.Desktop.DesktopFileDropEventArgs.InSidePanel.get -> bool
 RunicArtifex.Desktop.DesktopFileDropEventArgs.InSidePanel.init -> void
+RunicArtifex.Desktop.DesktopDiagnosticSeverity.Information = 2 -> RunicArtifex.Desktop.DesktopDiagnosticSeverity

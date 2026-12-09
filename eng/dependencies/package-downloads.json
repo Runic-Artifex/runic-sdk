@@ -246,153 +246,153 @@
   },
   {
     "id": "RunicArtifex.Application.Testing",
-    "version": "0.24.0",
-    "contentHash": "6mmefVhkkxBaPvn6Z5bH8FjuSa1tm0oxtBHCUfoiXuwJ9LhLZ4VfMcb2T01Mrxd7nGSxdBemTbN+NcKYbvJFnA=="
+    "version": "0.25.0",
+    "contentHash": "tVxm7A75nR2jZGgJ3P7FWnfm9ZFswpnSvZ8bqO6FilaHkFygE+KrPFdM717KPZgYHRgUNqVNrOCOqMMqhyY7iQ=="
   },
   {
     "id": "RunicArtifex.Application.Views.CsWebUi",
-    "version": "0.24.0-preview.1",
-    "contentHash": "NP1CEAMuxu2hLONrK3rajhsL/4CYJipc4w0vFRP38DPg8c9cqgVPhmCMMhKbOdCQssnC0vIEagELxcFx7aM4/w=="
+    "version": "0.25.0-preview.1",
+    "contentHash": "RROkvcilgXrqL1mIpmf553YUkZq0HLLgtGI8Y5KgKuZbmVGCjfEkLt4aea7TwM41hGlElfqa6vwImY0pjpSaeQ=="
   },
   {
     "id": "RunicArtifex.Application.Views.Desktop",
-    "version": "0.24.0",
-    "contentHash": "RBQOTSMub0vIMa4vyxjlsGnPvLX6/Xt74VbsHoqiiYn9stiSvtSeIRCIlHZiCf6yoxGeys7SpGCzJTNxzaLJCA=="
+    "version": "0.25.0",
+    "contentHash": "e08Gj4PSJfnxgdVw5vLVlkxbGSMMjb0IZV/MGAo7lu3rOwgL9jDeDkN5TUqBCL/RwX6HAj7/9eAzKCh5WxrKzw=="
   },
   {
     "id": "RunicArtifex.Application.Views.ReactiveUI.Reactive",
-    "version": "0.24.0",
-    "contentHash": "g208eGnaMnuQ12NiHbbrvck23kpNOJcTliBCHblntGKl6+3ifNlD76HvbWe45PcGbA6Ib1j6z7hfk6+31pA/Jw=="
+    "version": "0.25.0",
+    "contentHash": "6r870D+hFX6nZU2BJtbRaSLQJwELenSU4KZLPJyR2gydGV/sVzLxW6o80dyVDve2A6CM+TtE1oj/s3lEFoO7Ow=="
   },
   {
     "id": "RunicArtifex.Application.Views.ReactiveUI",
-    "version": "0.24.0",
-    "contentHash": "hp2aqSMYT2o19U98BIJlWklgEu+1xLLQW4lYh38QOdYLEynCP0IVZ7plEnrm2if0QZVPyQFaVNsFeP/lIzphHQ=="
+    "version": "0.25.0",
+    "contentHash": "ltj13STb9IrgyGwH6+5RMm10FpI0LvqxIJ0dDNslEQMxSFTLxLIhQ2Yijew8ak/PtcN12Pn4oZ1DlHdPDQ1qng=="
   },
   {
     "id": "RunicArtifex.Application.Views.Translations",
-    "version": "0.24.0",
-    "contentHash": "q9B4tSWgKOVOhtsKKrLLHa9Qf9iDQBperT28xU2KcBYYYDfJeadusKlvaDAom2IJhc1OTAby5AYIYV0jdWFWSA=="
+    "version": "0.25.0",
+    "contentHash": "yYbMB2V7cxVJWIBCuwSFrKMkJbPAoQJowtamSUy+5OYvjYO42AQWrRtR5T3+aAkjKC+3UfQvQD1TydK5/nVxFw=="
   },
   {
     "id": "RunicArtifex.Application.Views.Wpf",
-    "version": "0.24.0",
-    "contentHash": "Nsfm7MYzGCMkwsxjbt/RoscC527e8Mc3iDlDbH93/DXvf8V/xowLNGFt4Jj6LreQUJEt+7xm1CWa0ts28wNpaQ=="
+    "version": "0.25.0",
+    "contentHash": "RtXp+41yrhSDwV787jbjIlMKGSAfk0yG0wvNZoCYdhGNdv7HBvKNNjTRuFxqhiMyBBP5uYKIk95BBv7DNYy2yA=="
   },
   {
     "id": "RunicArtifex.Application.Views",
-    "version": "0.24.0",
-    "contentHash": "+3WhOwszWatQOwVR5x3fH+62lCiX2GuuTR7aCRlOVPUL2Zj8XS/HMgwT3FgUInbcl4FHela6Q9qyPHqufuOUpA=="
+    "version": "0.25.0",
+    "contentHash": "T1V/N3lc8vK8VhYi6Qo0B1vThLqctxiopARpnx+Xx3T9Rrj3KhCiGRBylrzm8M3iDxFibKhzR8A05VSMIsHM3g=="
   },
   {
     "id": "RunicArtifex.Assets.AspNetCore",
-    "version": "0.24.0",
-    "contentHash": "Cm3J7tbOQIuRISEiwYKUJanXtiWpLwade/2Rwk0ylalE9pmzp2nZxFMrOGdnEpwNjXuvQSXHi7QMstzZdDENEQ=="
+    "version": "0.25.0",
+    "contentHash": "MSsKxysJNq9AzjL3XascCLjxdw99A8QtDm+qcEkpViuYtMQQae9xvJEvzDrkzU2ENzt/ro4XEp47qarlFMiDYA=="
   },
   {
     "id": "RunicArtifex.Assets.Desktop",
-    "version": "0.24.0",
-    "contentHash": "Wmti9XD+TYFVQ2GSinrk9JQt9lOQhrT1s1EK9/FZtPnnKerkNGfEp67+iZN/MTtrLDKP8ZapU0iUWSBbF4DoWQ=="
+    "version": "0.25.0",
+    "contentHash": "VqlyyTW71gwI83q0+QFwg+Hne4e0xo/IxRO7PA0uQ9vZYG6knz2Xd7Ov66E9G+OblBszujTDSpmYIUoMNcZJEQ=="
   },
   {
     "id": "RunicArtifex.Assets",
-    "version": "0.24.0",
-    "contentHash": "3oVuxWsSKc/n11ap4YmO1GGYw+BbtNAzN0Xe6a6BmuEmkIcL/85oGh11dM/CH7L9+eSgOifEnHDPSB+lhLJCIw=="
+    "version": "0.25.0",
+    "contentHash": "V4ZwXdrtGC3IIaNWl8FY9u9RnQ4hJ5/zQGqzj3vsGq3m851KgOs7XRvDIGEHrn/GxRI/B8x56NUE1aIKvf3weg=="
   },
   {
     "id": "RunicArtifex.Desktop.Gtk4",
-    "version": "0.24.0",
-    "contentHash": "+pLmNAI1kBCYC6K96Q/5W0exRSB8bh2euddJh4crDMyoaK0oiPnlYSd3HRVIBsIYm7CDQwE8RSRUbpRdM7qqDg=="
+    "version": "0.25.0",
+    "contentHash": "wmq1Sy0NI90zMjtievcyzcMD/FMl9VUPfsvMzV2VdfTA9Ky7vqauJnGcT4co5DTjgLVqLNAiSDyqcsZudeSz3Q=="
   },
   {
     "id": "RunicArtifex.Desktop.Kestrel",
-    "version": "0.24.0",
-    "contentHash": "gV0+zClv6HcOmqiUegf6+LoKsDQidTkorJUkO2TbX6AG9KtqcyZKuLYI+DfCB7/gpOcv6MQfgE51DD+PVENhEg=="
+    "version": "0.25.0",
+    "contentHash": "8ay1dm7TMhRco3fas2nNCjmg/21M+7rAfeCT4IzeY6ybeMV/zo5E8z8dEkCh9e0zFwHl7fPsFLIETFULb7+adw=="
   },
   {
     "id": "RunicArtifex.Desktop",
-    "version": "0.24.0",
-    "contentHash": "k3OoZfr0ju0JMzsSYP7Sn+AeTDYFCW16swPX6A8Zcni1lZ21t8j445lLpuryvHme+fr6cnA/0bgs+4m2S6VNIg=="
+    "version": "0.25.0",
+    "contentHash": "CRis+eGW8OXsVMZxDTbHbnxg42xJcj7ab/dIYVdEKAQZubBHbYv9oeAg0r0qU3m7w4gkH1//G6OJtDnmv4CLxA=="
   },
   {
     "id": "RunicArtifex.Navigation.ReactiveUI.Reactive",
-    "version": "0.24.0",
-    "contentHash": "260eNiapO3d2TPIX1Np3oLfnn0+w73Ah+IAYakGDIGboNoD/ZnkSP4gOP6vUOX8jceuV2rdDS3KUA7ify6Fwpg=="
+    "version": "0.25.0",
+    "contentHash": "NzH/HVps6pDOOMkgsxEvzWZYWCSztmD/XtaWUzmbMqC+Elj+qiwhD640BP6ZKvewMfqGEyia/0LphIQr7pyyHw=="
   },
   {
     "id": "RunicArtifex.Navigation.ReactiveUI",
-    "version": "0.24.0",
-    "contentHash": "H87smCr635aAVi7H7CXsxJuCOkdIifralVZUZ5f1Eyzn2a+BFZQI7yCYEdqlxAZxfgpDMcPIlAi0sTIU2tBglA=="
+    "version": "0.25.0",
+    "contentHash": "KXaYgNbAYh7K6qLVBi/YcxQ/gTTuO+tV19LzIbGW0yPGgjipaGDexzLaKX5+qQI4cHDpWSFWNE3n7VUAIpUA1Q=="
   },
   {
     "id": "RunicArtifex.Navigation.Wpf",
-    "version": "0.24.0",
-    "contentHash": "bOyLpCA0AvG3ayTRNqei5DLeCwR5uJ6pGtVjMHCXHWPzbI9+l5teSgRfWXJYpTQ2dBAiHfgcH9ny65k6EFcDrw=="
+    "version": "0.25.0",
+    "contentHash": "/XWqM3zyLD0GutPp35IzwaXhRQ3dBlLPH18ennFnWOu91g+7kEm6GJIAVJqxt8Nwi1sEF+nIFbv5sDGddd1MGg=="
   },
   {
     "id": "RunicArtifex.Navigation",
-    "version": "0.24.0",
-    "contentHash": "/3+J77FqYXVCcfChCxrvy5RsQN4cFdzJFzZit6P8u0pC6JlklwORq8XVLLkA24X38tYUS56munPUuC8RV5xQxQ=="
+    "version": "0.25.0",
+    "contentHash": "YIyWe5VBDfS6pBGElv9AE+t9NQ+TdpJHWfYvOcGVYhneQtROrguRPhNi1AMkll6tuxBggIfOPKJhh4K/YyhYeg=="
   },
   {
     "id": "RunicArtifex.Platform.Administration.Windows",
-    "version": "0.24.0",
-    "contentHash": "fnC9AwdpJxk+DD5M12kSM2ebT2VIAWwt9GgQgY/Vbwbq29QAztl9PQzFoZAQm1ARMxqS3Nb6yQ9/gBpzcWYvkg=="
+    "version": "0.25.0",
+    "contentHash": "GMz3OU94RPXTvKxC+WPoBCyKod/XHt3aXXbw51WyK2qH9Rn9DJOLTD5cPfdyu/DTCAVUrQC3ciR77lpP01XruA=="
   },
   {
     "id": "RunicArtifex.Platform.Linux.DBus",
-    "version": "0.24.0",
-    "contentHash": "EZlIToO3+AlbonmeelaWh94mPkGyUXOYFHmqtK1bWwzd938+/tu/oNgMbxO+PMf5IAy9TbXESg5u4k35Ab84rg=="
+    "version": "0.25.0",
+    "contentHash": "vBxuCoiLqUF7f6LsSQa7h1vEycL6rdoE27DlDzzCwFd51hTS2hkN1ilpk5vHRl3glKBOygcP+6uvgpKTqcAlRw=="
   },
   {
     "id": "RunicArtifex.Platform.Linux.Gtk4",
-    "version": "0.24.0",
-    "contentHash": "0xL67Q9fKYN8YWDJ4NtrKHh4E4pdyl5SbWM7jwH83Vq5hBySigtWzNNl/7SZIfznBcVOJwL8SU+inz0Pg4Sg7g=="
+    "version": "0.25.0",
+    "contentHash": "CWE/TKOukxR/1s3ArqPqTZ9f0KY+7LqPhZ9i3o2k13c+lwewh1F2IPsn3CrGKbXpkdXYYxdv778Fjkx0Kwl7Ow=="
   },
   {
     "id": "RunicArtifex.Platform.Linux.Polkit",
-    "version": "0.24.0",
-    "contentHash": "I34ojoZjPRDzPUwYi0JORlyRxjXPLNBjfTxgHCAjFKdvYjGtsIxEohDCTdwCvjSAYNLsaC7YGKTWBTuIngVk6A=="
+    "version": "0.25.0",
+    "contentHash": "LhmpnkTNp/F3//0ma3zikNkuDKwyT1F2GfUeGO+aquVjsF0pMVN+dXEBYrEufoIHU40290eDOE59wAehEOydsg=="
   },
   {
     "id": "RunicArtifex.Platform.Linux.Portal",
-    "version": "0.24.0",
-    "contentHash": "Gd9BfnhGB4zLvlRPhSt8yyPAykm6URZnHQLXaMM3D7iOV8AlzkpIrr1TcJG4DKtp+ZXP4/tzXJPxq3y8z2H/zg=="
+    "version": "0.25.0",
+    "contentHash": "nW7bDykIfw/gxNXf+ZmqcT/dq0nM9xOvuqxJx/K1TOYbEmpbB3Yaiu0lot0M5GrMkhXYZ2Ct2pHaj4QPntrOyA=="
   },
   {
     "id": "RunicArtifex.Platform.Linux",
-    "version": "0.24.0",
-    "contentHash": "eJoD+d/YW/HPy+jGn6RTEJ/+pRet9wFBC45bB85WRnGz5DTaT562CMV1VnVd20drwQTA9iQHZwuTmzGekuvY5A=="
+    "version": "0.25.0",
+    "contentHash": "79ZDnyxFh2ImTqatRA0XyNAhYSYuKs+Rwrpd8SrSTXlYvnRhdSuP89rr224+qYTcF9aw3Jt9AXJfAmmog7IB9Q=="
   },
   {
     "id": "RunicArtifex.Platform.MacOS",
-    "version": "0.24.0",
-    "contentHash": "ibsJshYcybEh4NzwqV/H2HDdvrjpDnUNVl/ZDTGx8GKaxZFj9auQPXWjWo12qsATohc0fYfukJOrevuSFs581Q=="
+    "version": "0.25.0",
+    "contentHash": "kqEz9lsD3PpyKQGpCKFYvQpvPH5MKQSunUxtqHXklv56yEItbby7BnwYcVOer5ZQAHAhz7LQNbGd2tvlE+5oSg=="
   },
   {
     "id": "RunicArtifex.Platform.Runtime",
-    "version": "0.24.0",
-    "contentHash": "bG8xLI/rAMVCMzDBtWnXnefDxa7Xu1180m0kahSZsNyUqq6tbQjiw9EdigJI4mSZdPoouVPtwdVQbBvzUOckeg=="
+    "version": "0.25.0",
+    "contentHash": "y1d0xI+0pBNd4ygvQGuKKfq+byMBMNL2pYSKnTlJ1ZnQG2O2dJRO3W4ArlgWbc9BkG6g0V5IvoqNrQQN0aCu+A=="
   },
   {
     "id": "RunicArtifex.Platform.Windows.Elevation",
-    "version": "0.24.0",
-    "contentHash": "3ET/p44APrUpLtIuDfTrT0fTVnUuhq/uCXspQKDn9832fWec3+kMZ2QXR46Q3eMq8cgkKSheHq566QhHzD7i5A=="
+    "version": "0.25.0",
+    "contentHash": "1KjP0l6uby4UmJcqRBg5F525QzeqizIbxQRSHnkozR0c/nVuuR+0Ans0xXk33hX7ntug/IYp1+Q9GQ5Mqlu07Q=="
   },
   {
     "id": "RunicArtifex.Platform.Windows",
-    "version": "0.24.0",
-    "contentHash": "3895h0nqjfx5Spw/caA+taG9yJjEimPMebhblXTl8B7D7yH1hs5sTpFtQtOo/c2GpcYVePjswp4o7iN0LYQNMg=="
+    "version": "0.25.0",
+    "contentHash": "6E6xFcAnynZCXu4QwX+D27cku65LUgfMqiszbiAw02rHVpMH75ESYLc/SBkR+xV1zIaepLt6eysNO2k3MHsejA=="
   },
   {
     "id": "RunicArtifex.Platform",
-    "version": "0.24.0",
-    "contentHash": "Z5zqA6u7TfASQ73Bvr7AZIgx4++DM4U8IkFgIgNLq5EsLyXfsuseIG6mNIY3+i5J+0wd6acUIVOeyYAeSFZYOg=="
+    "version": "0.25.0",
+    "contentHash": "IX+Tm0r4sanCQlNZhstN5YqHT3xYhLdhfA3Vp+uuWn4appzRxn4hT4AqinwxG6COEGxyPS0jwv/I0/pvxIDJxw=="
   },
   {
     "id": "RunicArtifex.Spelling",
-    "version": "0.24.0-preview.1",
-    "contentHash": "7H0ry4xecEFzg4LordctKV8U1QZmfoaLFQ7khn06M8TkC/ubRmL+HP9lxXmWUISKzH7crp1shunQO1QhQMFZmg=="
+    "version": "0.25.0-preview.1",
+    "contentHash": "C+/v685g69h8bgYLRRIe3mSgJ8YpIyVuxgHUJheqYDJEn15I8P+KlxLssFbPsm8yapDtBbCmRTvvUntIFrRJqA=="
   },
   {
     "id": "runtime.linux-arm64.Microsoft.DotNet.ILCompiler",

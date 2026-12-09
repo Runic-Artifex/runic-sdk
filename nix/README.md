@@ -23,7 +23,7 @@ without a .NET SDK can create a project. Its arguments follow `--`, as they
 do for `dnx RunicArtifex.Create`; add `--nix` for the project's `flake.nix`:
 
 ```sh
-nix run github:Runic-Artifex/sdk/v0.24.0#create -- MyApp --frontend react --nix
+nix run github:Runic-Artifex/sdk/v0.25.0#create -- MyApp --frontend react --nix
 cd MyApp
 git init && git add -A
 nix develop              # the .NET SDK, Node and the package manager, from the new flake
@@ -44,7 +44,7 @@ network, and installs the template into `~/.templateengine`, as
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     runic-artifex-sdk = {
-      url = "github:Runic-Artifex/sdk/v0.24.0";
+      url = "github:Runic-Artifex/sdk/v0.25.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -571,7 +571,7 @@ and `buildRunicArtifexApplication` follows it with the library it builds from so
   ```nix
   cargoLock = {
     lockFile = ./native/Cargo.lock;
-    outputHashes."runic-artifex-server-0.24.0" = "sha256-…";
+    outputHashes."runic-artifex-server-0.25.0" = "sha256-…";
   };
   ```
 

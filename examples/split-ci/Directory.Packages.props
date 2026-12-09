@@ -3,7 +3,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <!-- The Runic Artifex release. .config/dotnet-tools.json (RunicArtifex.Tool) and src/Acme.App/Frontend/package.json
          (@runic-artifex/views) name the same version; update the three together. -->
-    <RaxVersion>0.24.0</RaxVersion>
+    <RaxVersion>0.25.0</RaxVersion>
   </PropertyGroup>
   <ItemGroup>
     <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />

@@ -1739,7 +1739,7 @@ the runtime, the application's:
     "./generated": "./src/generated/rax-clients.ts",
     "./generated/mocks": "./src/generated/rax-mocks.ts"
   },
-  "peerDependencies": { "@runic-artifex/views": "0.24.x" }
+  "peerDependencies": { "@runic-artifex/views": "0.25.x" }
 }
 ```
 

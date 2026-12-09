@@ -131,7 +131,7 @@ linker optimise the server together with the application's own Rust code
 
 ```toml
 [dependencies]
-runic-artifex-server = { git = "https://github.com/Runic-Artifex/sdk", tag = "v0.24.0" }
+runic-artifex-server = { git = "https://github.com/Runic-Artifex/sdk", tag = "v0.25.0" }
 ```
 
 Its static library crate names it, because Rust links no dependency that the
@@ -181,7 +181,7 @@ link with undefined `rax_server_*` symbols.
   about 1 MiB; RunicArtifex.Desktop still loads `rax_server` under the JIT.
 - **Nix.** `buildRunicArtifexApplication` keeps building the server's library from
   source for JIT builds and tests. The application's Rust derivation fetches the
-  git dependency with a hash: `cargoLock.outputHashes."runic-artifex-server-0.24.0"`
+  git dependency with a hash: `cargoLock.outputHashes."runic-artifex-server-0.25.0"`
   ([nix/README.md](https://github.com/Runic-Artifex/sdk/blob/main/nix/README.md#the-native-desktop-server-and-an-applications-own-rust-library)).
 
 ## Building it

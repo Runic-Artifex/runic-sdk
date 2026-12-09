@@ -62,8 +62,8 @@ signal subscriptions. `-p:RaxRuntimeAsync=false` builds without it. `aot/desktop
 
 Both builds share one `PublicAPI.Shipped.txt` and `PublicAPI.Unshipped.txt`, since their public API is the same; code
 for one framework only (`#if NET11_0_OR_GREATER`, such as an overload that .NET 10 lacks) stays internal. Package
-validation compares each package with the 0.24.0 baseline, which has only `net10.0` assets: a new framework is
-additive, and its compatible-framework check requires the `net11.0` assembly to have every API of the `net10.0` one.
+validation compares each framework's assets with the same framework of the baseline release, which has both since
+0.25.0, and its compatible-framework check requires the `net11.0` assembly to have every API of the `net10.0` one.
 An item that a multi-targeted project packs is in its outer build, which globs no default items, so pack files with
 `<None Include="…" Pack="true" />`, not `Update`. A repository project that imports package targets explicitly, as a
 consumer's build would through NuGet, imports them only when `TargetFramework` is set, as NuGet does.
