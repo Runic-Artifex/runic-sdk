@@ -1,0 +1,35 @@
+rax migrate: <project>
+Nothing to do: no file uses a name the rename changed.
+Reported but not changed (27):
+  a script or launch setting: run rax migrate --include-scripts to rewrite it:
+    .env:1: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
+    .env:2: RUNIC_LOCALE -> RAX_LOCALE
+    .vscode/launch.json:3: runic -> rax
+    .vscode/tasks.json:5: runic -> rax
+    .vscode/tasks.json:6: dotnet runic -> dotnet rax
+    Makefile:2: dotnet runic -> dotnet rax
+    Makefile:2: RUNIC_LOCALE -> RAX_LOCALE
+    Properties/launchSettings.json:7: RUNIC_WEBUI_REMOTE_DEBUGGING_PORT -> RAX_WEBUI_REMOTE_DEBUGGING_PORT
+    azure-pipelines.yml:2: dotnet runic -> dotnet rax
+    azure-pipelines.yml:4: RUNIC_COMMANDLINE_OUTPUT -> RAX_COMMANDLINE_OUTPUT
+    build.cmd:1: RUNIC_LOCALE -> RAX_LOCALE
+    build.cmd:2: dotnet runic -> dotnet rax
+    build.ps1:1: RUNIC_DEV_ALLOW -> RAX_DEV_ALLOW
+    build.ps1:2: dotnet-runic -> RunicArtifex.Tool
+    build.ps1:3: dotnet-runic-translations -> RunicArtifex.Translations.Tool
+    build.sh:4: dotnet runic -> dotnet rax
+    build.sh:5: dotnet-runic -> rax
+    build.sh:7: runic.json -> rax.json
+    build.sh:7: runic-translations -> rax-translations
+    build.sh:8: Runic.Create -> RunicArtifex.Create
+    build.sh:9: Runic.Application.Templates -> RunicArtifex.Application.Templates
+    build.sh:10: runic-app -> rax-app
+    build.sh:11: runic-view -> rax-view
+    build.sh:12: RunicApplicationFrontendBuildEnabled -> RaxApplicationFrontendBuildEnabled
+    build.sh:13: runic -> rax
+  removed in 0.25 (D085.5): nothing reads it any more; delete it:
+    .env:3: RUNIC_APPLICATION_VITE_ENTRY
+  an environment variable with the old prefix that the rename's map does not list:
+    .env:4: RUNIC_ACME_SETTING
+Next, by hand:
+  - Run rax migrate --include-scripts to rewrite the scripts and launch settings it reported, or change them by hand.

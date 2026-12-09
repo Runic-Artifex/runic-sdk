@@ -1,0 +1,71 @@
+rax migrate: <project>
+Rewrote 8 files:
+  Frontend/package.json (10 changes)
+    12: @runic-artifex/views 0.24.0 -> @runic-artifex/views 0.25.0
+    13: @runic-artifex/react 0.24.0 -> @runic-artifex/react 0.25.0
+    14: @runic-artifex/views-translations 0.24.0 -> @runic-artifex/views-translations 0.25.0
+    18: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
+    18: @runic-artifex/vite-plugin-rax 0.24.0 -> @runic-artifex/vite-plugin-rax 0.25.0
+    19: @runic-artifex/vite-plugin-runic-translations -> @runic-artifex/vite-plugin-rax-translations
+    19: @runic-artifex/vite-plugin-rax-translations 0.16.0 -> @runic-artifex/vite-plugin-rax-translations 0.17.0
+    22: "runicTranslations" -> "raxTranslations"
+    22: runic-views -> rax-views
+    22: runic.json -> rax.json
+  Frontend/proxy.conf.mjs (3 changes)
+    1: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
+    1: runicDevSessionProxy -> raxDevSessionProxy
+    3: runicDevSessionProxy -> raxDevSessionProxy
+  Frontend/src/App.svelte (4 changes)
+    2: RunicHostedRegion -> RaxHostedRegion
+    2: useRunicInstance -> useRaxInstance
+    3: useRunicInstance -> useRaxInstance
+    6: RunicHostedRegion -> RaxHostedRegion
+  Frontend/src/App.vue (3 changes)
+    2: RunicViewOutlet -> RaxViewOutlet
+    6: runicregionstatechange -> raxregionstatechange
+    6: RunicViewOutlet -> RaxViewOutlet
+  Frontend/src/app/app.html (5 changes)
+    1: runic-view-outlet -> rax-view-outlet
+    1: runic-view-outlet -> rax-view-outlet
+    2: runic-hosted-region -> rax-hosted-region
+    2: runic-hosted-region -> rax-hosted-region
+    3: runicText -> raxText
+  Frontend/src/main.ts (11 changes)
+    1: .runic -> .rax
+    2: createRunicInstance -> createRaxInstance
+    2: RunicInstance -> RaxInstance
+    4: virtual:runic-translations -> virtual:rax-translations
+    5: runic-translations -> rax-translations
+    7: RunicInstance -> RaxInstance
+    7: createRunicInstance -> createRaxInstance
+    8: createRunicInstance -> createRaxInstance
+    9: __runicBridge -> __raxBridge
+    9: __runicBridge -> __raxBridge
+    10: X-Runic-Upload-Token -> X-Rax-Upload-Token
+  Frontend/tsconfig.json (1 change)
+    3: .runic -> .rax
+  Frontend/vite.config.ts (10 changes)
+    2: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
+    2: runic -> rax
+    3: @runic-artifex/vite-plugin-runic-translations -> @runic-artifex/vite-plugin-rax-translations
+    3: runicTranslations -> raxTranslations
+    5: runicTranslations -> raxTranslations
+    5: runic.json -> rax.json
+    7: runicTranslations -> raxTranslations
+    7: .runic -> .rax
+    7: runic.json -> rax.json
+    7: runic -> rax
+Reported but not changed (3):
+  a script or launch setting: run rax migrate --include-scripts to rewrite it:
+    Frontend/package.json:8: dotnet runic -> dotnet rax
+    Frontend/package.json:9: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
+  an environment variable in code: rename it by hand where it is a Runic Artifex variable:
+    Frontend/src/main.ts:12: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
+Next, by hand:
+  - Run rax migrate --include-scripts to rewrite the scripts and launch settings it reported, or change them by hand.
+  - Run your package manager's install (npm install, pnpm install or bun install) in each frontend, which updates its lock file to the new npm names and versions.
+  - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
+  - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
+  - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.
+  - Runic DevKit: update it, and rename editor settings that its release notes list as moved.
+  - Documentation and the prose of comments are not rewritten: rename the old product, package and command names in them by hand.

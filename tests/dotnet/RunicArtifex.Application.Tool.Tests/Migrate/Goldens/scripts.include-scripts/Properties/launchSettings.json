@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "App": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development",
+        "RAX_WEBUI_REMOTE_DEBUGGING_PORT": "9225"
+      }
+    }
+  }
+}

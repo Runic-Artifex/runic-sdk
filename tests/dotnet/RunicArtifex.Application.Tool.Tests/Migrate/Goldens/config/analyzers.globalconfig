@@ -1,0 +1,2 @@
+is_global = true
+dotnet_diagnostic.RAXPA108.severity = error

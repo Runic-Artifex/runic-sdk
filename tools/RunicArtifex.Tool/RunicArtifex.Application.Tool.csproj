@@ -30,6 +30,8 @@
     <None Remove="devtools-extension/manifest.json" />
     <EmbeddedResource Include="metadata/rax.compatibility-set.json"
                       LogicalName="RunicArtifex.Application.Tool.rax.compatibility-set.json" />
+    <!-- rax migrate's map (D079.10, the rename plan's rax-map.json): Migrate/rax-map.source.json pins its digest. -->
+    <EmbeddedResource Include="Migrate/rax-map.json" LogicalName="RunicArtifex.Application.Tool.Migrate.rax-map.json" />
     <PackageReference Include="RunicArtifex.CommandLine" />
     <ProjectReference Include="../../packages/dotnet/RunicArtifex.Assets/RunicArtifex.Assets.csproj" />
     <Compile Include="../RunicArtifex.Assets.Packer/AssetPackCommand.cs" Link="Shared/AssetPackCommand.cs" />

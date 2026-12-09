@@ -1,0 +1,131 @@
+rax migrate: <project>
+Rewrote 14 files:
+  .config/dotnet-tools.json (2 changes)
+    5: dotnet-runic -> RunicArtifex.Tool
+    9: dotnet-runic-translations -> RunicArtifex.Translations.Tool
+  .gitignore (1 change)
+    11: .runic -> .rax
+  Frontend/package.json (6 changes)
+    17: @runic-artifex/react 0.24.0 -> @runic-artifex/react 0.25.0
+    18: @runic-artifex/views 0.24.0 -> @runic-artifex/views 0.25.0
+    23: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
+    23: @runic-artifex/vite-plugin-rax 0.24.0 -> @runic-artifex/vite-plugin-rax 0.25.0
+    24: @runic-artifex/vite-plugin-runic-translations -> @runic-artifex/vite-plugin-rax-translations
+    24: @runic-artifex/vite-plugin-rax-translations 0.16.0 -> @runic-artifex/vite-plugin-rax-translations 0.17.0
+  Frontend/src/App.test.tsx (1 change)
+    7: virtual:runic-translations -> virtual:rax-translations
+  Frontend/src/translations.ts (7 changes)
+    1: virtual:runic-translations -> virtual:rax-translations
+    3: .runic -> .rax
+    5: runicTranslations -> raxTranslations
+    6: virtual:runic-translations -> virtual:rax-translations
+    7: virtual:runic-translations -> virtual:rax-translations
+    8: virtual:runic-translations -> virtual:rax-translations
+    12: runic.json -> rax.json
+  Frontend/vite.config.ts (10 changes)
+    4: @runic-artifex/vite-plugin-runic -> @runic-artifex/vite-plugin-rax
+    4: runic -> rax
+    5: @runic-artifex/vite-plugin-runic-translations -> @runic-artifex/vite-plugin-rax-translations
+    5: runicTranslations -> raxTranslations
+    14: runic -> rax
+    18: runic.json -> rax.json
+    19: virtual:runic-translations -> virtual:rax-translations
+    19: .runic -> .rax
+    20: .runic -> .rax
+    22: runicTranslations -> raxTranslations
+  Notes.Tests/Notes.Tests.csproj (3 changes)
+    13: Runic.Application.Testing -> RunicArtifex.Application.Testing
+    13: RunicArtifex.Application.Testing 0.24.0 -> RunicArtifex.Application.Testing 0.25.0
+    17: RunicApplicationFrontendBuildEnabled -> RaxApplicationFrontendBuildEnabled
+  Notes.Tests/WorkspaceWindowTests.cs (4 changes)
+    2: Runic.Application.Testing -> RunicArtifex.Application.Testing
+    3: Runic.Translations -> RunicArtifex.Translations
+    14: RunicWindowTestHost -> RaxWindowTestHost
+    22: RunicWindowTestHost -> RaxWindowTestHost
+  Notes.csproj (17 changes)
+    9: RunicApplicationFrontendWindowProject -> RaxApplicationFrontendWindowProject
+    9: RunicApplicationFrontendWindowProject -> RaxApplicationFrontendWindowProject
+    29: Runic.Application.Views.ReactiveUI -> RunicArtifex.Application.Views.ReactiveUI
+    29: RunicArtifex.Application.Views.ReactiveUI 0.24.0 -> RunicArtifex.Application.Views.ReactiveUI 0.25.0
+    30: Runic.Application.Views.Desktop -> RunicArtifex.Application.Views.Desktop
+    30: RunicArtifex.Application.Views.Desktop 0.24.0 -> RunicArtifex.Application.Views.Desktop 0.25.0
+    31: Runic.Desktop.Kestrel -> RunicArtifex.Desktop.Kestrel
+    33: Runic.Desktop.NativeServer -> RunicArtifex.Desktop.NativeServer
+    33: RunicArtifex.Desktop.NativeServer 0.24.0 -> RunicArtifex.Desktop.NativeServer 0.25.0
+    35: runic.json -> rax.json
+    39: Runic.Translations -> RunicArtifex.Translations
+    39: RunicArtifex.Translations 0.16.0 -> RunicArtifex.Translations 0.17.0
+    40: Runic.Translations.Build -> RunicArtifex.Translations.Build
+    40: RunicArtifex.Translations.Build 0.16.0 -> RunicArtifex.Translations.Build 0.17.0
+    41: RunicTranslationProject -> RaxTranslationProject
+    41: runic.json -> rax.json
+    45: Runic.Translations.Build -> RunicArtifex.Translations.Build
+  Program.cs (10 changes)
+    2: Runic.Application.Views -> RunicArtifex.Application.Views
+    3: Runic.Application.Views.Desktop -> RunicArtifex.Application.Views.Desktop
+    4: Runic.Desktop -> RunicArtifex.Desktop
+    5: Runic.Platform -> RunicArtifex.Platform
+    35: RunicDesktopHostOptions -> RaxDesktopHostOptions
+    38: RunicCsWebUiHost -> RaxCsWebUiHost
+    39: Runic.Application.Views.CsWebUi -> RunicArtifex.Application.Views.CsWebUi
+    40: RunicDesktopHost -> RaxDesktopHost
+    43: IRunicWindowHost -> IRaxWindowHost
+    48: RunicWindowOptions -> RaxWindowOptions
+  SampleView.cs (4 changes)
+    1: Runic.Application.Views -> RunicArtifex.Application.Views
+    2: Runic.Application.Views.ReactiveUI -> RunicArtifex.Application.Views.ReactiveUI
+    7: AddRunicViews -> AddRaxViews
+    8: ReactiveRunicView -> ReactiveRaxView
+  Views.cs (6 changes)
+    1: Runic.Application.Views -> RunicArtifex.Application.Views
+    2: Runic.Application.Views.ReactiveUI -> RunicArtifex.Application.Views.ReactiveUI
+    7: AddRunicViews -> AddRaxViews
+    9: RunicWindow -> RaxWindow
+    11: ReactiveRunicView -> ReactiveRaxView
+    12: ReactiveRunicView -> ReactiveRaxView
+  WorkspaceServices.cs (12 changes)
+    2: Runic.Application.Views.Desktop -> RunicArtifex.Application.Views.Desktop
+    3: Runic.Application.Views.ReactiveUI -> RunicArtifex.Application.Views.ReactiveUI
+    4: Runic.Application.Views -> RunicArtifex.Application.Views
+    5: Runic.Platform -> RunicArtifex.Platform
+    6: Runic.Translations -> RunicArtifex.Translations
+    15: AddRunicReactiveModelContext -> AddRaxReactiveModelContext
+    20: AddRunicViews -> AddRaxViews
+    24: AddRunicPlatformServices -> AddRaxPlatformServices
+    25: IRunicApplicationLocale -> IRaxApplicationLocale
+    26: AddRunicWindowService -> AddRaxWindowService
+    32: IRunicApplicationLocale -> IRaxApplicationLocale
+    53: IRunicApplicationLocale -> IRaxApplicationLocale
+  WorkspaceViewModel.cs (7 changes)
+    4: Runic.Application.Views -> RunicArtifex.Application.Views
+    5: Runic.Translations -> RunicArtifex.Translations
+    14: IRunicWindowLocale -> IRaxWindowLocale
+    17: AddRunicReactiveModelContext -> AddRaxReactiveModelContext
+    23: IRunicApplicationLocale -> IRaxApplicationLocale
+    23: IRunicWindowLocale -> IRaxWindowLocale
+    62: IRunicWindowLocale -> IRaxWindowLocale
+Moved 3 paths:
+  Frontend/translations/de.rmf2 -> Frontend/translations/de.ramf2 (git mv)
+  Frontend/translations/en.rmf2 -> Frontend/translations/en.ramf2 (git mv)
+  Frontend/translations/runic.json -> Frontend/translations/rax.json (git mv)
+Reported but not changed (8):
+  a script or launch setting: run rax migrate --include-scripts to rewrite it:
+    .vscode/launch.json:5: dotnet runic -> dotnet rax
+    .vscode/launch.json:9: runic -> rax
+    .vscode/launch.json:74: RAPPDEV1017 -> RAXDEV1017
+    .vscode/tasks.json:6: dotnet runic -> dotnet rax
+    .vscode/tasks.json:17: runic -> rax
+  an environment variable in code: rename it by hand where it is a Runic Artifex variable:
+    Notes.Tests/WorkspaceWindowTests.cs:52: RUNIC_LOCALE -> RAX_LOCALE
+    Program.cs:45: RUNIC_LOCALE -> RAX_LOCALE
+    WorkspaceServices.cs:39: RUNIC_LOCALE -> RAX_LOCALE
+Next, by hand:
+  - Run rax migrate --include-scripts to rewrite the scripts and launch settings it reported, or change them by hand.
+  - Run dotnet tool restore: the tool manifest now lists RunicArtifex.Tool (dotnet rax).
+  - Run dotnet restore --force-evaluate, which writes the NuGet lock files again for the new package IDs, then build and test.
+  - Run your package manager's install (npm install, pnpm install or bun install) in each frontend, which updates its lock file to the new npm names and versions.
+  - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
+  - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
+  - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.
+  - Runic DevKit: update it, and rename editor settings that its release notes list as moved.
+  - Documentation and the prose of comments are not rewritten: rename the old product, package and command names in them by hand.

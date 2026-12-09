@@ -1,0 +1,6 @@
+{
+  "configurations": [
+    { "name": "Window in Chrome", "type": "chrome", "request": "launch", "preLaunchTask": "runic: dev",
+      "file": "${workspaceFolder}/obj/runic/dev-browser.html" }
+  ]
+}

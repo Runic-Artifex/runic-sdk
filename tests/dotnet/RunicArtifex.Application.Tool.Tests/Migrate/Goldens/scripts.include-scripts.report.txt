@@ -1,0 +1,50 @@
+rax migrate: <project>
+Rewrote 9 files:
+  .env (2 changes)
+    1: RUNIC_APPLICATION_SERVE_ONLY -> RAX_APPLICATION_SERVE_ONLY
+    2: RUNIC_LOCALE -> RAX_LOCALE
+  .vscode/launch.json (2 changes)
+    3: runic -> rax
+    4: runic -> rax
+  .vscode/tasks.json (3 changes)
+    5: runic -> rax
+    6: dotnet runic -> dotnet rax
+    9: runic -> rax
+  Makefile (2 changes)
+    2: dotnet runic -> dotnet rax
+    2: RUNIC_LOCALE -> RAX_LOCALE
+  Properties/launchSettings.json (1 change)
+    7: RUNIC_WEBUI_REMOTE_DEBUGGING_PORT -> RAX_WEBUI_REMOTE_DEBUGGING_PORT
+  azure-pipelines.yml (2 changes)
+    2: dotnet runic -> dotnet rax
+    4: RUNIC_COMMANDLINE_OUTPUT -> RAX_COMMANDLINE_OUTPUT
+  build.cmd (2 changes)
+    1: RUNIC_LOCALE -> RAX_LOCALE
+    2: dotnet runic -> dotnet rax
+  build.ps1 (3 changes)
+    1: RUNIC_DEV_ALLOW -> RAX_DEV_ALLOW
+    2: dotnet-runic -> RunicArtifex.Tool
+    3: dotnet-runic-translations -> RunicArtifex.Translations.Tool
+  build.sh (11 changes)
+    4: dotnet runic -> dotnet rax
+    5: dotnet-runic -> rax
+    6: dotnet runic -> dotnet rax
+    7: runic-translations -> rax-translations
+    7: runic.json -> rax.json
+    8: Runic.Create -> RunicArtifex.Create
+    9: Runic.Application.Templates -> RunicArtifex.Application.Templates
+    10: runic-app -> rax-app
+    11: runic-view -> rax-view
+    12: RunicApplicationFrontendBuildEnabled -> RaxApplicationFrontendBuildEnabled
+    13: runic -> rax
+Reported but not changed (2):
+  removed in 0.25 (D085.5): nothing reads it any more; delete it:
+    .env:3: RUNIC_APPLICATION_VITE_ENTRY
+  an environment variable with the old prefix that the rename's map does not list:
+    .env:4: RUNIC_ACME_SETTING
+Next, by hand:
+  - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
+  - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
+  - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.
+  - Runic DevKit: update it, and rename editor settings that its release notes list as moved.
+  - Documentation and the prose of comments are not rewritten: rename the old product, package and command names in them by hand.

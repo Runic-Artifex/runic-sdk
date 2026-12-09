@@ -1,0 +1,2 @@
+welcome = Willkommen bei {#runic:bold}Acme{/runic:bold}.
+help = Lies {#runic:link href=|https://example.com|}die Anleitung{/runic:link}.

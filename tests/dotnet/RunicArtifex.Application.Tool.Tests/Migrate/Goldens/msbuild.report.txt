@@ -1,0 +1,63 @@
+rax migrate: <project>
+Rewrote 3 files:
+  App/App.csproj (20 changes)
+    5: RunicApplicationFrontendWindowProject -> RaxApplicationFrontendWindowProject
+    5: RunicApplicationFrontendWindowProject -> RaxApplicationFrontendWindowProject
+    6: RunicApplicationFrontendBuildEnabled -> RaxApplicationFrontendBuildEnabled
+    6: RunicApplicationFrontendBuildEnabled -> RaxApplicationFrontendBuildEnabled
+    11: Runic.Application.Views.Desktop -> RunicArtifex.Application.Views.Desktop
+    12: Runic.Desktop.Gtk4 -> RunicArtifex.Desktop.Gtk4
+    13: Runic.Translations.Build -> RunicArtifex.Translations.Build
+    14: RunicArtifex.Translations.Build 0.16.0 -> RunicArtifex.Translations.Build 0.17.0
+    16: Runic.Platform.Linux.Polkit -> RunicArtifex.Platform.Linux.Polkit
+    16: RunicArtifex.Platform.Linux.Polkit 0.24.0 -> RunicArtifex.Platform.Linux.Polkit 0.25.0
+    19: RunicApplicationFrontendClientModule -> RaxApplicationFrontendClientModule
+    20: RunicTranslationProject -> RaxTranslationProject
+    20: runic.json -> rax.json
+    21: RunicPrivilegedAction -> RaxPrivilegedAction
+    22: PkgRunic_ -> PkgRunicArtifex_
+    24: RunicViewsBuildFrontend -> RaxViewsBuildFrontend
+    24: RunicViewsResolveHost -> RaxViewsResolveHost
+    25: RunicApplicationFrontendDirectory -> RaxApplicationFrontendDirectory
+    27: RunicViewsGenerateBridge -> RaxViewsGenerateBridge
+    27: RunicValidatePrivilegedActions -> RaxValidatePrivilegedActions
+  Directory.Build.props (13 changes)
+    3: RUNICBRIDGE017 -> RAXBRIDGE017
+    3: RAPPDEV1007 -> RAXDEV1007
+    4: RUNICBRIDGE017 -> RAXBRIDGE017
+    4: RUNICDESK001 -> RAXDESK001
+    5: RAV1003 -> RAXVIEWS1003
+    5: RTR0010 -> RAXTR0010
+    6: RCLI1005 -> RAXCLI1005
+    7: RunicApplicationFrontendPackageManager -> RaxApplicationFrontendPackageManager
+    7: RunicApplicationFrontendPackageManager -> RaxApplicationFrontendPackageManager
+    8: RunicDesktopServer -> RaxDesktopServer
+    8: RunicDesktopServer -> RaxDesktopServer
+    11: Runic.Application.Views -> RunicArtifex.Application.Views
+    12: Runic.Desktop -> RunicArtifex.Desktop
+  Directory.Packages.props (10 changes)
+    7: Runic.Application.Views.Desktop -> RunicArtifex.Application.Views.Desktop
+    7: RunicArtifex.Application.Views.Desktop 0.24.0 -> RunicArtifex.Application.Views.Desktop 0.25.0
+    8: Runic.Application.Views.CsWebUi -> RunicArtifex.Application.Views.CsWebUi
+    8: RunicArtifex.Application.Views.CsWebUi 0.24.0-preview.1 -> RunicArtifex.Application.Views.CsWebUi 0.25.0-preview.1
+    9: Runic.Desktop.Gtk4 -> RunicArtifex.Desktop.Gtk4
+    10: Runic.Translations -> RunicArtifex.Translations
+    10: RunicArtifex.Translations 0.16.0 -> RunicArtifex.Translations 0.17.0
+    11: Runic.CommandLine -> RunicArtifex.CommandLine
+    11: RunicArtifex.CommandLine 0.15.0 -> RunicArtifex.CommandLine 0.16.0
+    12: Runic.Spelling -> RunicArtifex.Spelling
+Deleted 1 file:
+  App/packages.lock.json: it locks the old package IDs; dotnet restore --force-evaluate writes it again
+Reported but not changed (3):
+  a name with the old prefix that the rename's map does not list: rename it by hand if it is a Runic Artifex name:
+    App/App.csproj:7: RunicCompanyBrand
+    Directory.Packages.props:4: RunicVersion
+  the version comes from an MSBuild property: set it to the version given:
+    Directory.Packages.props:9: RunicArtifex.Desktop.Gtk4 $(RunicVersion) -> RunicArtifex.Desktop.Gtk4 0.25.0
+Next, by hand:
+  - Run dotnet restore --force-evaluate, which writes the NuGet lock files again for the new package IDs, then build and test.
+  - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
+  - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
+  - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.
+  - Runic DevKit: update it, and rename editor settings that its release notes list as moved.
+  - Documentation and the prose of comments are not rewritten: rename the old product, package and command names in them by hand.

@@ -1,0 +1,11 @@
+rax migrate: <project>
+Nothing to do: no file uses a name the rename changed.
+Reported but not changed (5):
+  a Dependabot or Renovate group of the old package IDs: change it by hand (RunicArtifex.*):
+    .github/dependabot.yml:7: Runic.*
+    renovate.json:1: ^Runic\\.
+  a NuGet.config: change the package ID or pattern by hand (RunicArtifex.*):
+    NuGet.config:5: Runic.*
+    NuGet.config:6: Runic.Desktop -> RunicArtifex.Desktop
+  a Nix file: the flake's attributes and options moved to runic-artifex-* (D079.32); rename them by hand:
+    flake.nix:2: runic

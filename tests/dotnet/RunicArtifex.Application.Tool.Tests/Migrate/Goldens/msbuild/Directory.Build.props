@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <!-- RAXBRIDGE017 is the renamed-property warning; RAXDEV1007 the dev readiness code. -->
+    <NoWarn>$(NoWarn);RAXBRIDGE017;RAXDESK001</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);RAXVIEWS1003;RAXTR0010</WarningsAsErrors>
+    <WarningsNotAsErrors>RAXCLI1005</WarningsNotAsErrors>
+    <RaxApplicationFrontendPackageManager>pnpm</RaxApplicationFrontendPackageManager>
+    <RaxDesktopServer>native</RaxDesktopServer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="RunicArtifex.Application.Views" />
+    <Using Include="RunicArtifex.Desktop" Alias="Desktop" />
+  </ItemGroup>
+</Project>

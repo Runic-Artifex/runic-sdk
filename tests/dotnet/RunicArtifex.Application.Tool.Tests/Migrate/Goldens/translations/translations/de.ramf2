@@ -1,0 +1,2 @@
+welcome = Willkommen bei {#rax:bold}Acme{/rax:bold}.
+help = Lies {#rax:link href=|https://example.com|}die Anleitung{/rax:link}.

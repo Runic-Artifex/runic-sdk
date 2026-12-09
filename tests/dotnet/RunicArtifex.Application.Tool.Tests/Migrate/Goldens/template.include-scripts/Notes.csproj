@@ -1,0 +1,46 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- Windows builds are GUI applications, so no console window opens next to the app. -->
+    <OutputType Condition="$(RuntimeIdentifier.StartsWith('win')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Windows')))">WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RaxApplicationFrontendWindowProject>true</RaxApplicationFrontendWindowProject>
+    <!-- The application's identity, in one place: the desktop entry, Flatpak and GTK application ID on Linux, the
+         bundle identifier on macOS and the package name on Windows. Program.cs reads it from the assembly. -->
+    <ApplicationId>com.example.Notes</ApplicationId>
+    <ApplicationTitle>Notes</ApplicationTitle>
+    <Version>1.0.0</Version>
+    <!-- icons/icon.png is the application's icon: the build derives the Windows icon (Explorer, the taskbar and the
+         windows) and the macOS icon from it, and dotnet runic package the packages' icons. -->
+    <!-- dotnet restore writes packages.lock.json with the exact version and content hash of every NuGet package.
+         Commit it: a later restore that resolves a different package fails instead of using it. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- The test project has its own sources and build output. -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);Notes.Tests/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ApplicationId" Value="$(ApplicationId)" />
+    <AssemblyMetadata Include="ApplicationTitle" Value="$(ApplicationTitle)" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.14" />
+    <PackageReference Include="RunicArtifex.Application.Views.ReactiveUI" Version="0.25.0" />
+    <PackageReference Include="RunicArtifex.Application.Views.Desktop" Version="0.25.0" />
+    <!-- The server Runic Desktop serves the page from: the native server, without ASP.NET Core. RunicArtifex.Desktop.Kestrel
+         replaces it for an application that uses ASP.NET Core itself. -->
+    <PackageReference Include="RunicArtifex.Desktop.NativeServer" Version="0.25.0" />
+  </ItemGroup>
+  <!-- Runic Translations: one catalog, Frontend/translations/rax.json, for the page and C#. The build generates AppText
+       (the messages, the References factories for ViewModels and AppTextCatalog.Registration) and checks every
+       translation. https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md -->
+  <ItemGroup>
+    <PackageReference Include="RunicArtifex.Translations" Version="0.17.0" />
+    <PackageReference Include="RunicArtifex.Translations.Build" Version="0.17.0" PrivateAssets="all" />
+    <RaxTranslationProject Include="Frontend/translations/rax.json" />
+  </ItemGroup>
+  <!-- The page compiles the same catalog itself: runicTranslations() in Frontend/vite.config.ts runs the
+       dotnet-runic-translations tool of .config/dotnet-tools.json (run dotnet tool restore once), the release of
+       RunicArtifex.Translations.Build above, when Vite builds or serves the page. -->
+</Project>

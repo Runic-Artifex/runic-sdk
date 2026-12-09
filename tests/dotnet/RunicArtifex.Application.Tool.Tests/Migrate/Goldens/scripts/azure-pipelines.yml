@@ -1,0 +1,4 @@
+steps:
+  - script: dotnet runic doctor --fail-on warn
+    env:
+      RUNIC_COMMANDLINE_OUTPUT: json
