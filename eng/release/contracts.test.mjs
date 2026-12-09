@@ -211,7 +211,7 @@ test('a package on its own version is scanned at that version and dependents pin
 test('registry lookups use the version each package ships on', async()=>{
  const urls=[];const p={name:'RunicArtifex.Own',registry:'nuget',version:'9.0.0-Preview.1'};
  expect(await registryMatches(p,{fetchImpl:async url=>{urls.push(url);return new Response('',{status:404});}})).toBe(false);
- expect(urls).toEqual(['https://api.nuget.org/v3-flatcontainer/rax.own/9.0.0-preview.1/rax.own.9.0.0-preview.1.nupkg']);
+ expect(urls).toEqual(['https://api.nuget.org/v3-flatcontainer/runicartifex.own/9.0.0-preview.1/runicartifex.own.9.0.0-preview.1.nupkg']);
  const npm={name:'@runic-artifex/own',registry:'npm',version:'9.0.0-preview.1'};urls.length=0;
  expect(await registryMatches(npm,{fetchImpl:async url=>{urls.push(url);return new Response('',{status:404});}})).toBe(false);
  expect(urls).toEqual(['https://registry.npmjs.org/%40runic-artifex%2Fown/9.0.0-preview.1']);

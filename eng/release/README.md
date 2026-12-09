@@ -519,8 +519,14 @@ Before releasing a new NuGet package ID:
    **Trusted Publishing**, and edit the policy `Runic-Artifex-SDK` for
    `Runic-Artifex/sdk`, `publish-preview.yml` and the `preview` environment:
    allow pushing new packages and make a package glob match the new ID. Since
-   2026-10-12 the globs are `RunicArtifex.*` and `RunicArtifex.Tool*`, which cover every ID in
-   `eng/workspace.json`; an ID outside them needs a new glob.
+   the rename's repository and policy window (2026-12-08) the globs are the
+   families `RunicArtifex.Application*`, `RunicArtifex.Assets*`,
+   `RunicArtifex.Create`, `RunicArtifex.Desktop*`, `RunicArtifex.Navigation*`,
+   `RunicArtifex.Platform*`, `RunicArtifex.Spelling` and `RunicArtifex.Tool*`,
+   which cover every ID in `eng/workspace.json`, beside the former `Runic.*` and
+   `dotnet-runic*` until those IDs are deprecated; an ID outside them needs a new
+   glob. The forks' and Translations' `RunicArtifex.*` IDs belong to their own
+   policies.
 2. Update `nuget-policy.json` in the same pull request that adds the package, so it
    stays an exact copy of the policy.
 3. Run **Publish preview** with **dry-run**; it reports the new ID with a notice.

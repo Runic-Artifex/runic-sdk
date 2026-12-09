@@ -6,8 +6,8 @@ const workspace = JSON.parse(readFileSync(new URL('../workspace.json', import.me
 const search = 'https://azuresearch-usnc.nuget.org/query';
 const fixtures = {
   'runicartifex.desktop': {owners: ['runic-artifex']},
-  'rax.foreign': {owners: ['someone-else']},
-  'rax.unlisted': {unlisted: true},
+  'runicartifex.platform.foreign': {owners: ['someone-else']},
+  'runicartifex.unlisted': {unlisted: true},
 };
 const requests = [];
 async function nugetFixture(url) {
@@ -52,15 +52,16 @@ test('a covered new ID passes with a notice unless the policy may only push new 
   const messages = [], policy = {owner: 'runic-artifex', packageGlobs: ['RunicArtifex.*'], pushNewPackages: true};
   await checkNugetPush(['RunicArtifex.Desktop', 'RunicArtifex.New', 'RunicArtifex.Unlisted'], {policy, ownership, log: message => messages.push(message)});
   expect(messages).toEqual([
-    '::notice::RunicArtifex.New is a new nuget.org package ID; the mirrored policy of runic-artifex covers it (glob Runic.*).',
+    '::notice::RunicArtifex.New is a new nuget.org package ID; the mirrored policy of runic-artifex covers it (glob RunicArtifex.*).',
     '::warning::RunicArtifex.Unlisted has no listed version on nuget.org, so its owners could not be checked.',
   ]);
   await expect(checkNugetPush(['RunicArtifex.New'], {policy: {...policy, pushNewPackages: false}, ownership, log: () => {}}))
     .rejects.toThrow('RunicArtifex.New is a new nuget.org package ID, but the policy may only push new versions');
 });
 test('an existing ID that runic-artifex does not own fails the check', async () => {
-  await expect(checkNugetPush(['RunicArtifex.Foreign'], {ownership, log: () => {}}))
-    .rejects.toThrow('RunicArtifex.Foreign is owned on nuget.org by someone-else, not by runic-artifex');
+  // An ID that the mirrored policy's globs cover (RunicArtifex.Platform*), so only its owner fails it.
+  await expect(checkNugetPush(['RunicArtifex.Platform.Foreign'], {ownership, log: () => {}}))
+    .rejects.toThrow('RunicArtifex.Platform.Foreign is owned on nuget.org by someone-else, not by runic-artifex');
 });
 test('the NuGet check covers only unpublished packages, runs in the dry run, and precedes every push', async () => {
   const packages = [
