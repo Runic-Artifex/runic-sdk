@@ -16,6 +16,7 @@ const page = readFileSync(resolve(root, "docs/environment.md"), "utf8");
 // Names in shipped code that are neither variables nor line prefixes nor symbols that the page describes.
 const notOnThePage = new Map([
   ["RAX_INSTANCE", "the Angular package's injection token, an exported identifier"],
+  ["RAX_MIGRATE_MAP_SOURCE", "MigrateTests' input (the rename plan's map), which the pin file of rax migrate's map names; no shipped code reads it"],
 ]);
 
 // The rax-app template's placeholders (__RAX_NPM_VERSION__ and the like), which `dotnet new` replaces.
