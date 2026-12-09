@@ -3,10 +3,10 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@runic-artifex/runic-app-starter-workspace",
+      "name": "@runic-artifex/rax-app-starter-workspace",
     },
-    "RunicCoreLibrary/Frontend": {
-      "name": "runic-library-starter",
+    "RaxCoreLibrary/Frontend": {
+      "name": "rax-library-starter",
       "version": "1.0.0",
       "devDependencies": {
         "@runic-artifex/views": "0.25.0",
@@ -16,17 +16,17 @@
         "@runic-artifex/views": "0.25.0",
       },
     },
-    "RunicWindowApp/Frontend": {
-      "name": "@runic-artifex/runic-app-starter",
+    "RaxWindowApp/Frontend": {
+      "name": "@runic-artifex/rax-app-starter",
       "dependencies": {
         "@runic-artifex/svelte": "0.25.0",
         "@runic-artifex/views": "0.25.0",
-        "runic-library-starter": "workspace:*",
+        "rax-library-starter": "workspace:*",
         "svelte": "5.60.2",
       },
       "devDependencies": {
         "@runic-artifex/sveltekit": "0.25.0",
-        "@runic-artifex/vite-plugin-runic": "0.25.0",
+        "@runic-artifex/vite-plugin-rax": "0.25.0",
         "@sveltejs/adapter-static": "4.0.1",
         "@sveltejs/kit": "3.5.0",
         "@sveltejs/vite-plugin-svelte": "7.3.3",
@@ -116,15 +116,15 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@runic-artifex/runic-app-starter": ["@runic-artifex/runic-app-starter@workspace:RunicWindowApp/Frontend"],
+    "@runic-artifex/rax-app-starter": ["@runic-artifex/rax-app-starter@workspace:RaxWindowApp/Frontend"],
 
-    "@runic-artifex/svelte": ["@runic-artifex/svelte@0.25.0", "", { "peerDependencies": { "@runic-artifex/views": "0.25.0", "svelte": ">=5.57.1 <6" } }, "sha512-Xj7CYif1P2lwo1oyOTuTCQF5yM7CdBsNDMMrabgvfnf0XgF0C8TWwWDTvrXIBZQ78exK+uCMD1MhOkMHxuO01g=="],
+    "@runic-artifex/svelte": ["@runic-artifex/svelte@0.25.0", "", { "peerDependencies": { "@runic-artifex/views": "0.25.0", "svelte": ">=5.57.1 <6" } }, "sha512-ht9hb4Z7SDURp/x8SgsR2/I8ou3PQInJuuY8vGiTqHeKh1IDeTrP5P7nbL2+116aPcrmW8aIVzRpwL7wWXG82Q=="],
 
-    "@runic-artifex/sveltekit": ["@runic-artifex/sveltekit@0.25.0", "", { "peerDependencies": { "@sveltejs/adapter-static": ">=4 <5", "@sveltejs/kit": ">=3 <4", "@sveltejs/vite-plugin-svelte": ">=7 <8", "svelte": ">=5.57.1 <6", "vite": ">=8.3.3 <9" } }, "sha512-yJNMpNzwx6FywWrWUfEydG9bNk48Kvk4LT3kvTqZB0HNQRlxh/a6a1r53KjuhHAjUYh5SS4onp2nGoAwoFos+w=="],
+    "@runic-artifex/sveltekit": ["@runic-artifex/sveltekit@0.25.0", "", { "peerDependencies": { "@sveltejs/adapter-static": ">=4 <5", "@sveltejs/kit": ">=3 <4", "@sveltejs/vite-plugin-svelte": ">=7 <8", "svelte": ">=5.57.1 <6", "vite": ">=8.3.3 <9" } }, "sha512-j7m43UIey7dezbnbSI9SzvBfV7gOci26o51EpyRpiw1bx8gQZeqrUzfoJkAWFBBA4AI2AMJhrnLpHccFBi9Yag=="],
 
-    "@runic-artifex/views": ["@runic-artifex/views@0.25.0", "", {}, "sha512-3ZxuQ8Qz1+8bVJKmaLnDMCwk4pzo+FSP+CB6u7I0Z/kT5l6N2uANm4LoUdd42TXAucsr/rY0QRhNSPSU/4A+SA=="],
+    "@runic-artifex/views": ["@runic-artifex/views@0.25.0", "", {}, "sha512-VdBJeH2Qv70LPutMiLcTssJzoaDlXUsgVxIgM/JlAn4oFyjB8ovVAPHWX1FYibpNChzuqWNsXtY8+Gq4+6Ntlw=="],
 
-    "@runic-artifex/vite-plugin-runic": ["@runic-artifex/vite-plugin-runic@0.25.0", "", { "dependencies": { "launch-editor": "2.14.2" }, "peerDependencies": { "@vitejs/devtools": "^0.7.6", "vite": ">=8.3.3 <9" }, "optionalPeers": ["@vitejs/devtools"] }, "sha512-/GxtW/a5Zki5PUTu+mC1Yi67Z6np8UeMhu1SdMrJp7AhhmtT09AbORbDrJUlvcfHKFS2HchG891VQO+fdEifjw=="],
+    "@runic-artifex/vite-plugin-rax": ["@runic-artifex/vite-plugin-rax@0.25.0", "", { "dependencies": { "launch-editor": "2.14.2" }, "peerDependencies": { "@vitejs/devtools": "^0.7.6", "vite": ">=8.3.3 <9" }, "optionalPeers": ["@vitejs/devtools"] }, "sha512-G3veb43hny2jZnmb5e1n4AEiS7FWxg+BOZWRil2VDNEQgszAauNoI3o8AVB4uEIIfpaRcl3JQvZecOHCe+jHfg=="],
 
     "@standard-schema/spec": ["@standard-schema/spec@1.1.0", "", {}, "sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w=="],
 
@@ -288,13 +288,13 @@
 
     "quansync": ["quansync@0.2.11", "", {}, "sha512-AifT7QEbW9Nri4tAwR5M/uzpBuqfZf+zwaEM/QkzEjj7NBuFD2rBuy0K3dE+8wltbezDV7JMA0WfnCPYRSYbXA=="],
 
+    "rax-library-starter": ["rax-library-starter@workspace:RaxCoreLibrary/Frontend"],
+
     "readdirp": ["readdirp@4.1.2", "", {}, "sha512-GDhwkLfywWL2s6vEjyhri+eXmfH6j1L7JE27WhqLeYzoh/A3DBaYGEj2H/HFZCn/kMfim73FXxEJTw06WtxQwg=="],
 
     "rolldown": ["rolldown@1.3.4", "", { "dependencies": { "@oxc-project/types": "=0.160.0", "@rolldown/pluginutils": "^1.0.0" }, "optionalDependencies": { "@rolldown/binding-android-arm-eabi": "1.3.4", "@rolldown/binding-android-arm64": "1.3.4", "@rolldown/binding-darwin-arm64": "1.3.4", "@rolldown/binding-darwin-x64": "1.3.4", "@rolldown/binding-freebsd-x64": "1.3.4", "@rolldown/binding-linux-arm-gnueabihf": "1.3.4", "@rolldown/binding-linux-arm64-gnu": "1.3.4", "@rolldown/binding-linux-arm64-musl": "1.3.4", "@rolldown/binding-linux-ppc64-gnu": "1.3.4", "@rolldown/binding-linux-s390x-gnu": "1.3.4", "@rolldown/binding-linux-x64-gnu": "1.3.4", "@rolldown/binding-linux-x64-musl": "1.3.4", "@rolldown/binding-openharmony-arm64": "1.3.4", "@rolldown/binding-wasm32-wasi": "1.3.4", "@rolldown/binding-win32-arm64-msvc": "1.3.4", "@rolldown/binding-win32-x64-msvc": "1.3.4" }, "bin": { "rolldown": "./bin/cli.mjs" } }, "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q=="],
 
     "rou3": ["rou3@1.0.0", "", {}, "sha512-ySeaQkSrua+ut9g+65I7FHqOFBaY8tV0FmccXItoq0q21se32Q3u4YiW7/RqXSosWgYJaaKwRHXy3BST9PeCNQ=="],
-
-    "runic-library-starter": ["runic-library-starter@workspace:RunicCoreLibrary/Frontend"],
 
     "sade": ["sade@1.8.1", "", { "dependencies": { "mri": "^1.1.0" } }, "sha512-xal3CZX1Xlo/k4ApwCFrHVACi9fBqJ7V+mwhBsuf/1IOKbBy098Fex+Wa/5QMubw09pSZ/u8EY8PWgevJsXp1A=="],
 

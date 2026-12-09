@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@runic-artifex/runic-app-starter",
+      "name": "@runic-artifex/rax-app-starter",
       "dependencies": {
         "@runic-artifex/react": "0.25.0",
         "@runic-artifex/views": "0.25.0",
@@ -11,8 +11,8 @@
         "react-dom": "19.3.1",
       },
       "devDependencies": {
-        "@runic-artifex/vite-plugin-runic": "0.25.0",
-        "@runic-artifex/vite-plugin-runic-translations": "0.16.0",
+        "@runic-artifex/vite-plugin-rax": "0.25.0",
+        "@runic-artifex/vite-plugin-rax-translations": "0.17.0",
         "@types/react": "19.3.3",
         "@types/react-dom": "19.3.0",
         "@vitejs/devtools": "0.7.6",
@@ -95,13 +95,13 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@runic-artifex/react": ["@runic-artifex/react@0.25.0", "", { "peerDependencies": { "@runic-artifex/views": "0.25.0", "react": ">=18.3.0 <20" } }, "sha512-BVi0sKxmfTUzvXxW8sC1Mo7CvLJmnUHTrPpZZOPR9gQ2ctQhZGB4ew+fkQ1YcqYdWaEWGpOWn2W56IXDbJHzlw=="],
+    "@runic-artifex/react": ["@runic-artifex/react@0.25.0", "", { "peerDependencies": { "@runic-artifex/views": "0.25.0", "react": ">=18.3.0 <20" } }, "sha512-bkJaX+qUDZhrryfslCTAmzRPXdTZOMW1tmrQSgOy5cBlTolYN4gto02KnG0eyHtlGwFBc1dcXBGfNGWKFWsxyQ=="],
 
-    "@runic-artifex/views": ["@runic-artifex/views@0.25.0", "", {}, "sha512-3ZxuQ8Qz1+8bVJKmaLnDMCwk4pzo+FSP+CB6u7I0Z/kT5l6N2uANm4LoUdd42TXAucsr/rY0QRhNSPSU/4A+SA=="],
+    "@runic-artifex/views": ["@runic-artifex/views@0.25.0", "", {}, "sha512-VdBJeH2Qv70LPutMiLcTssJzoaDlXUsgVxIgM/JlAn4oFyjB8ovVAPHWX1FYibpNChzuqWNsXtY8+Gq4+6Ntlw=="],
 
-    "@runic-artifex/vite-plugin-runic": ["@runic-artifex/vite-plugin-runic@0.25.0", "", { "dependencies": { "launch-editor": "2.14.2" }, "peerDependencies": { "@vitejs/devtools": "^0.7.6", "vite": ">=8.3.3 <9" }, "optionalPeers": ["@vitejs/devtools"] }, "sha512-/GxtW/a5Zki5PUTu+mC1Yi67Z6np8UeMhu1SdMrJp7AhhmtT09AbORbDrJUlvcfHKFS2HchG891VQO+fdEifjw=="],
+    "@runic-artifex/vite-plugin-rax": ["@runic-artifex/vite-plugin-rax@0.25.0", "", { "dependencies": { "launch-editor": "2.14.2" }, "peerDependencies": { "@vitejs/devtools": "^0.7.6", "vite": ">=8.3.3 <9" }, "optionalPeers": ["@vitejs/devtools"] }, "sha512-G3veb43hny2jZnmb5e1n4AEiS7FWxg+BOZWRil2VDNEQgszAauNoI3o8AVB4uEIIfpaRcl3JQvZecOHCe+jHfg=="],
 
-    "@runic-artifex/vite-plugin-runic-translations": ["@runic-artifex/vite-plugin-runic-translations@0.16.0", "", { "peerDependencies": { "vite": ">=8.3.3 <9" }, "optionalPeers": ["vite"] }, "sha512-n8tR4GUqnhjLCGvrPMCS7nO5US1URfv82qMiNeA/kMaGNNYKzlbjUcm3l0bduG5n2F48Fw3730MJimLMNyCXuw=="],
+    "@runic-artifex/vite-plugin-rax-translations": ["@runic-artifex/vite-plugin-rax-translations@0.17.0", "", { "peerDependencies": { "vite": ">=8.3.3 <9" }, "optionalPeers": ["vite"] }, "sha512-xQr7MBbJ2j63K3KOXO9hETxmmyoYKKIZ6/uiWqWzpbbkg8JjXEhkpesYKn64k9Tx347xBI4CrIgOXHPgesFohw=="],
 
     "@types/chai": ["@types/chai@5.2.3", "", { "dependencies": { "@types/deep-eql": "*", "assertion-error": "^2.0.1" } }, "sha512-Mw558oeA9fFbv65/y4mHtXDs9bPnFMZAL/jxdPFUpOHHIXX91mcgEHbS5Lahr+pwZFR8A7GQleRWeI6cGFC2UA=="],
 
