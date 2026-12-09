@@ -7,14 +7,14 @@ it in full; the defaults there are the reference. The
 names on this page: a removed or renamed one, or a changed default that breaks a
 build, is a breaking change.
 
-Not on this page, and not settings: names that start with `_Runic`, the
+Not on this page, and not settings: names that start with `_Rax`, the
 targets of the Runic packages, the Bridge generator's command line and the files
 it writes under `obj/`. A target's name and order are internal, so run your own
 targets around MSBuild's (`AfterTargets="Build"`), except for the three extension
 points that RunicArtifex.Application.Views documents, `RaxViewsGenerateBridge`,
 `RaxViewsBuildFrontend` and `RaxViewsCopyFrontend`
 ([Build properties](../packages/dotnet/RunicArtifex.Application.Views/README.md#build-properties)).
-Internal properties and items start with `_Runic`. Two exceptions predate that rule:
+Internal properties and items start with `_Rax`. Two exceptions predate that rule:
 RunicArtifex.Desktop still reads `RaxDesktopKestrelReferenced` and `RaxDesktopNativeServerReferenced`, the markers
 that the server packages of 0.20 and earlier set (since 0.21 they set `_RaxDesktopKestrelReferenced` and
 `_RaxDesktopNativeServerReferenced`); they are internal, not settings. The `RaxTranslationsGeneratedFile` item is

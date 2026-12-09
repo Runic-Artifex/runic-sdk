@@ -98,7 +98,7 @@
               "buildTarget": "angular-composed:build:development"
             },
             "rax": {
-              "buildTarget": "angular-composed:build:runic"
+              "buildTarget": "angular-composed:build:rax"
             }
           },
           "defaultConfiguration": "development"

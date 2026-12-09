@@ -26,7 +26,7 @@ internal sealed partial class CsWebUiBlobEndpointChecks
         $"http://localhost:{port}/_rax/",
         $"http://localhost:{port}/_rax/blobs/",
         $"http://localhost:{port}/_rax/upload/",
-        $"http://LOCALHOST:{port}/_RUNIC/",
+        $"http://LOCALHOST:{port}/_RAX/",
         $"http://+:{port}/_rax/",
         $"http://*:{port}/_rax/",
         $"http://127.0.0.1:{port}/_rax/",

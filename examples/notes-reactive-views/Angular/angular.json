@@ -99,7 +99,7 @@
               "buildTarget": "angular-reactive:build:development"
             },
             "rax": {
-              "buildTarget": "angular-reactive:build:runic"
+              "buildTarget": "angular-reactive:build:rax"
             }
           },
           "defaultConfiguration": "development"
