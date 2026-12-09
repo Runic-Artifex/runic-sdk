@@ -1688,7 +1688,7 @@ A second Ctrl+C (or SIGQUIT, SIGTERM) while a command is still stopping forces
 the exit with 130 (131, 143).
 
 **Variables of former names.** In 0.25 (D079.25: for one minor), a command fails before it starts
-with [`RAXBRIDGE086`](../../docs/diagnostics.md#raxbridge086), exit code 2, while
+with [`RAXBRIDGE086`](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#raxbridge086), exit code 2, while
 an environment variable that 0.24 read under its former name is set and its new
 `RAX_*` name is not (D079.25): 0.25 reads only the new name. The message names the
 new variable and `rax migrate --include-scripts`. `migrate` itself, `--help` and
