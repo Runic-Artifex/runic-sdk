@@ -93,7 +93,7 @@
           "ReactiveUI.Binding": "[12.2.0, 13.0.0)",
           "ReactiveUI.Disposables": "[10.4.1, 11.0.0)",
           "ReactiveUI.Primitives": "[10.4.1, 11.0.0)",
-          "RunicArtifex.Navigation": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )"
         }
       },
       "runicartifex.navigation.wpf": {
@@ -101,7 +101,7 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Navigation": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {

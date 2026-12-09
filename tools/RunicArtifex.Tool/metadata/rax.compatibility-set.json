@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "id": "rax-sdk-0.25.0",
-  "releaseTrainVersion": "0.25.0",
+  "id": "rax-sdk-0.26.0",
+  "releaseTrainVersion": "0.26.0",
   "toolchain": {
     "dotnetSdk": "10.0.404",
     "dotnetRuntime": "10.0.15",
@@ -17,252 +17,252 @@
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Administration.Windows",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Assets",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Assets.AspNetCore",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Assets.Desktop",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Navigation",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Navigation.ReactiveUI",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Navigation.ReactiveUI.Reactive",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Navigation.Wpf",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Views",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Testing",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Views.ReactiveUI",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Views.ReactiveUI.Reactive",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Views.CsWebUi",
-      "version": "0.25.0-preview.1"
+      "version": "0.26.0-preview.1"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Views.Desktop",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Views.Wpf",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Views.Translations",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Spelling",
-      "version": "0.25.0-preview.1"
+      "version": "0.26.0-preview.1"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Application.Templates",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Tool",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Create",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Runtime",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Windows",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Linux",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.MacOS",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.Gtk4",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.Kestrel",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer.Static.linux-x64",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer.Static.linux-arm64",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-x64",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer.Static.linux-musl-arm64",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer.Static.win-x64",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer.Static.win-arm64",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Desktop.NativeServer.Static.osx-arm64",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Linux.Portal",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Linux.Gtk4",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Linux.Polkit",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Linux.DBus",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "nuget",
       "identity": "RunicArtifex.Platform.Windows.Elevation",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/angular",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/vite-plugin-rax",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/svelte",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/sveltekit",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/views",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/views-effect",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/views-translations",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/react",
-      "version": "0.25.0"
+      "version": "0.26.0"
     },
     {
       "ecosystem": "npm",
       "identity": "@runic-artifex/vue",
-      "version": "0.25.0"
+      "version": "0.26.0"
     }
   ],
   "train": [

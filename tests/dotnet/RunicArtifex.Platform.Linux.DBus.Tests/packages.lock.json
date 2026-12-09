@@ -100,7 +100,7 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },

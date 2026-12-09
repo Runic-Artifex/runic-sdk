@@ -174,8 +174,8 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.application.views.analyzers": {
@@ -184,7 +184,7 @@
       "runicartifex.application.views.analyzers.codefixes": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Application.Views.Analyzers": "[0.25.0, )"
+          "RunicArtifex.Application.Views.Analyzers": "[0.26.0, )"
         }
       },
       "runicartifex.navigation": {

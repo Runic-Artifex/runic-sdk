@@ -1,2 +1,1 @@
 #nullable enable
-RunicArtifex.Desktop.DesktopDiagnosticSeverity.Information = 2 -> RunicArtifex.Desktop.DesktopDiagnosticSeverity

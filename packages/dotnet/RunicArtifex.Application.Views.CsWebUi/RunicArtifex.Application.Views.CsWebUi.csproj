@@ -8,7 +8,7 @@
     <!-- The preview package's own version (eng/Versions.props). -->
     <PackageVersion>$(RaxCsWebUiPackageVersion)</PackageVersion>
     <!-- Validated against its own last release, not the train's (eng/build/public-api.targets). -->
-    <PackageValidationBaselineVersion Condition="'$(RaxPackageValidationBaselineMissing)' != 'true'">$(RaxCsWebUiPackageValidationBaselineVersion)</PackageValidationBaselineVersion>
+    <PackageValidationBaselineVersion>$(RaxCsWebUiPackageValidationBaselineVersion)</PackageValidationBaselineVersion>
     <Description>CS-WebUI host adapter for Runic Artifex Window and View applications.</Description>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <!-- The macOS main run loop's wake source (CsWebUiMacMainQueue): a CoreFoundation callback and source context. -->

@@ -34,8 +34,8 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.assets": {
@@ -54,7 +54,7 @@
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "CsWebUi.Native": {
@@ -104,8 +104,8 @@
       "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.assets": {
@@ -120,7 +120,7 @@
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "CsWebUi.Native": {

@@ -615,7 +615,6 @@ RunicArtifex.Application.Views.IBridgeRequestHandler.ConnectionClosed(string! co
 RunicArtifex.Application.Views.IBridgeRequestHandler.HandleAsync(RunicArtifex.Application.Views.BridgeRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.ReadOnlyMemory<byte>>
 RunicArtifex.Application.Views.IBridgeTransport.BroadcastAsync(System.ReadOnlyMemory<byte> message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
 RunicArtifex.Application.Views.IBridgeTransport.Serve(RunicArtifex.Application.Views.IBridgeRequestHandler! handler) -> System.IDisposable!
-const RunicArtifex.Application.Views.Generated.BridgeProtocol.Version = 4 -> int
 RunicArtifex.Application.Views.RaxOperationProgress
 static RunicArtifex.Application.Views.RaxOperationProgress.Report(double fraction) -> void
 static RunicArtifex.Application.Views.Generated.BridgeValidation.Observe<T>(System.IObservable<T>! source, System.Action! changed) -> System.IDisposable?
@@ -1375,3 +1374,4 @@ RunicArtifex.Application.Views.RaxWindowOptions.MaximumPendingUploads.get -> int
 RunicArtifex.Application.Views.RaxWindowOptions.MaximumPendingUploads.init -> void
 RunicArtifex.Application.Views.WindowContentSessionOptions.MaximumPendingUploads.get -> int?
 RunicArtifex.Application.Views.WindowContentSessionOptions.MaximumPendingUploads.init -> void
+const RunicArtifex.Application.Views.Generated.BridgeProtocol.Version = 5 -> int

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "version": "0.25.0",
+  "version": "0.26.0",
   "dynamicData": {
     "repository": "Runic-Artifex/DynamicData",
     "forkRevision": "ed61abd3ab716dd2af8c51b11ef8b9246d979ee7",
@@ -99,7 +99,7 @@
     },
     {
       "name": "RunicArtifex.Application.Views.CsWebUi",
-      "version": "0.25.0-preview.1",
+      "version": "0.26.0-preview.1",
       "project": "packages/dotnet/RunicArtifex.Application.Views.CsWebUi/RunicArtifex.Application.Views.CsWebUi.csproj"
     },
     {
@@ -116,7 +116,7 @@
     },
     {
       "name": "RunicArtifex.Spelling",
-      "version": "0.25.0-preview.1",
+      "version": "0.26.0-preview.1",
       "project": "packages/dotnet/RunicArtifex.Spelling/RunicArtifex.Spelling.csproj"
     },
     {

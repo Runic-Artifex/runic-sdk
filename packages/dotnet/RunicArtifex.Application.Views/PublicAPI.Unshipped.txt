@@ -1,3 +1,1 @@
 #nullable enable
-*REMOVED*const RunicArtifex.Application.Views.Generated.BridgeProtocol.Version = 4 -> int
-const RunicArtifex.Application.Views.Generated.BridgeProtocol.Version = 5 -> int

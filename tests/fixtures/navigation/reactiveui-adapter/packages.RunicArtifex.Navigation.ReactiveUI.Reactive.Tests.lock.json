@@ -140,7 +140,7 @@
           "ReactiveUI.Binding.Reactive": "[12.2.0, 13.0.0)",
           "ReactiveUI.Primitives.Reactive": "[10.4.1, 11.0.0)",
           "ReactiveUI.Reactive": "[28.1.0, 29.0.0)",
-          "RunicArtifex.Navigation": "[0.25.0, )",
+          "RunicArtifex.Navigation": "[0.26.0, )",
           "System.Reactive": "[7.0.0, 8.0.0)"
         }
       },

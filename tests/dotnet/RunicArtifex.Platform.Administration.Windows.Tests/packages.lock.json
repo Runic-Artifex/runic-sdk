@@ -100,7 +100,7 @@
         "dependencies": {
           "RunicArtifex.CommandLine": "[0.16.0, )",
           "RunicArtifex.CommandLine.Spectre": "[0.16.0, )",
-          "RunicArtifex.Platform.Administration.Windows": "[0.25.0, )"
+          "RunicArtifex.Platform.Administration.Windows": "[0.26.0, )"
         }
       },
       "runicartifex.platform.administration.windows": {

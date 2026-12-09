@@ -7,7 +7,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@runic-artifex/views": "0.24.0"
+    "@runic-artifex/views": "0.25.0"
   },
   "devDependencies": {
     "vite": "8.4.1"
