@@ -680,7 +680,7 @@ inside the browser's own developer tools. It has no Chrome Web Store listing; yo
 **Where it is.** `dotnet rax dev` prints `[dev] DevTools extension: <folder>` when the page has a development
 server, and the [session file](../tools/RunicArtifex.Tool/README.md#session-file) has the same folder as
 `devtoolsExtension`. It is the `devtools-extension` folder beside the tool, for example
-`~/.nuget/packages/runicartifex.tool/0.21.0/tools/net10.0/any/devtools-extension` for the template's local tool. The folder
+`~/.nuget/packages/runicartifex.tool/0.25.0/tools/net10.0/any/devtools-extension` for the template's local tool. The folder
 changes with the tool's version.
 
 **Load it in Chrome or Edge:**

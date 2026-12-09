@@ -9,7 +9,7 @@ opt-in for an
 application that uses ASP.NET Core itself:
 
 ```xml
-<PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="0.15.0" />
+<PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="0.25.0" />
 ```
 
 Without either, the build fails with [`RAXDESK004`](../../../docs/diagnostics.md#RAXDESK004).

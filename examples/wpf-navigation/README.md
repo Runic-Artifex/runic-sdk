@@ -71,7 +71,7 @@ In your own project, replace the conditional references in
 packages; the example follows the current API.
 
 ```xml
-<PackageReference Include="RunicArtifex.Navigation.Wpf" Version="0.11.0" />
+<PackageReference Include="RunicArtifex.Navigation.Wpf" Version="0.25.0" />
 <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
 ```
@@ -122,8 +122,8 @@ dotnet run --project examples/wpf-navigation/Tests.ReactiveUI -c Release
 In your own project, reference the packages instead of the projects:
 
 ```xml
-<PackageReference Include="RunicArtifex.Navigation.Wpf" Version="0.11.0" />
-<PackageReference Include="RunicArtifex.Navigation.ReactiveUI" Version="0.11.0" />
+<PackageReference Include="RunicArtifex.Navigation.Wpf" Version="0.25.0" />
+<PackageReference Include="RunicArtifex.Navigation.ReactiveUI" Version="0.25.0" />
 <PackageReference Include="ReactiveUI.WPF" Version="26.0.1" />
 <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
 ```

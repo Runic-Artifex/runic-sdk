@@ -83,7 +83,7 @@ export async function downloadNupkg(id, version, directory, options = {}) {
 }
 
 // The version of a package that belongs to a release: the release itself, or the newest prerelease of it for a
-// package that ships on its own prerelease line (RunicArtifex.Application.Views.CsWebUi 0.17.1-preview.1).
+// package that ships on its own prerelease line (RunicArtifex.Application.Views.CsWebUi 0.25.1-preview.1).
 export function versionForRelease(versions, release) {
   if (versions.some(version => version.toLowerCase() === release.toLowerCase())) return versions.find(v => v.toLowerCase() === release.toLowerCase());
   const base = releaseOf(release);

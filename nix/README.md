@@ -29,8 +29,8 @@ git init && git add -A
 nix develop              # the .NET SDK, Node and the package manager, from the new flake
 ```
 
-The app runs RunicArtifex.Create of the tag's version (`v0.11.0` runs
-`RunicArtifex.Create@0.11.0`), which installs the template of the same version, whose
+The app runs RunicArtifex.Create of the tag's version (`v0.25.0` runs
+`RunicArtifex.Create@0.25.0`), which installs the template of the same version, whose
 flake uses the SDK flake of that tag. Without `--` arguments, or without
 `--yes`, it asks its questions as `dnx RunicArtifex.Create` does. It downloads
 RunicArtifex.Create and the template from nuget.org (`dotnet dnx`), so it needs the

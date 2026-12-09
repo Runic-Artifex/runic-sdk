@@ -24,7 +24,7 @@ public sealed class RaxBridgeContractException : InvalidOperationException
     /// <summary>Gets the simple name of the assembly whose generated Bridges must be rebuilt.</summary>
     public string AssemblyName { get; }
 
-    // The Runic Artifex release of the running RunicArtifex.Application.Views, such as 0.19.0.
+    // The Runic Artifex release of the running RunicArtifex.Application.Views, such as 0.25.0.
     internal static string RuntimeVersion => RaxReleaseLinks.Tag.TrimStart('v');
 
     internal static RaxBridgeContractException ForContract(string assemblyName, int contractVersion)

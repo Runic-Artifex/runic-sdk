@@ -1583,7 +1583,7 @@ same project write the same file; the later one wins. `--dry-run` writes none.
   ],
   // The unpacked Runic DevTools extension beside this tool, for Load unpacked or a browser's --load-extension;
   // null when the tool has none. Since 0.21.
-  "devtoolsExtension": "/home/me/.nuget/packages/runicartifex.tool/0.21.0/tools/net10.0/any/devtools-extension",
+  "devtoolsExtension": "/home/me/.nuget/packages/runicartifex.tool/0.25.0/tools/net10.0/any/devtools-extension",
   "devtoolsExtensionId": "cddbfcinbkaindmfgcfdgapddkjeadgh", // its fixed id, null without the extension; since 0.21
   // Since 0.24: the frontend packages that the page depends on, dependencies first (Library packages under dev).
   // Empty until dev has read them after the build, and for a page that imports none.
@@ -2294,7 +2294,7 @@ installs the Translations release of this compatibility set, with `--local`
 when a tool manifest exists, for example:
 
 ```text
-dotnet tool install RunicArtifex.Translations.Tool --version 0.16.0 --local
+dotnet tool install RunicArtifex.Translations.Tool --version 0.17.0 --local
 ```
 
 It never installs anything itself. `doctor` checks the version of the installed

@@ -9,7 +9,7 @@ script are in [comparison/](comparison/).
 
 | Library | Version | Packages used |
 | --- | --- | --- |
-| Runic Artifex | 0.7.0-preview.4 (RunicArtifex.Navigation.Wpf is available from this release) | RunicArtifex.Navigation.Wpf (with RunicArtifex.Navigation), CommunityToolkit.Mvvm 8.4.2, Microsoft.Extensions.DependencyInjection 10.0.12 |
+| Runic Artifex | 0.7.0-preview.4, the first release with the WPF navigation package (as `Runic.Navigation.Wpf`; the `RunicArtifex.*` IDs start with 0.25.0) <!-- rax-rename: keep --> | RunicArtifex.Navigation.Wpf (with RunicArtifex.Navigation), CommunityToolkit.Mvvm 8.4.2, Microsoft.Extensions.DependencyInjection 10.0.12 |
 | Runic Artifex with ReactiveUI | 0.7.0-preview.4 | RunicArtifex.Navigation.Wpf, RunicArtifex.Navigation.ReactiveUI, ReactiveUI.WPF 26.0.1, Microsoft.Extensions.DependencyInjection 10.0.12 |
 | Prism | 9.0.537 | Prism.DryIoc (with Prism.Wpf and Prism.Core) |
 | CrissCross | 5.0.0 | CrissCross.WPF (with ReactiveUI 26.0.1) |

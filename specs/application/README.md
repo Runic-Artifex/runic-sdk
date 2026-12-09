@@ -190,7 +190,7 @@ The first request on each connection is `hello`:
 
 ```json
 {"kind":"hello","protocol":5,"session":"6f1c2a9e-0d4b-4c51-9a83-5d2f7e1b0c44","client":{"name":"@runic-artifex/views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
-{"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.15.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
+{"ok":true,"protocol":5,"implementation":{"name":"RunicArtifex.Application.Views","version":"0.25.0"},"features":["text-splice/1","presentation-epoch/1","presented/1"]}
 ```
 
 | Member | Contract |

@@ -21,7 +21,7 @@ Each repository gets one input:
 | Input | Packages |
 | --- | --- |
 | `published` | The newest version on nuget.org (of `RunicArtifex.CommandLine`, `RunicArtifex.Translations`, `RunicArtifex.Application.Views`) |
-| `published:<version>` | That version on nuget.org. A package on its own prerelease line joins with its newest prerelease of that release (`RunicArtifex.Application.Views.CsWebUi` 0.17.1-preview.1 for 0.17.1). |
+| `published:<version>` | That version on nuget.org. A package on its own prerelease line joins with its newest prerelease of that release (`RunicArtifex.Application.Views.CsWebUi` 0.25.1-preview.1 for 0.25.1). |
 | `run@<commit>` | The package artifact of the newest successful `ci.yml` run on `main` at or after that commit (a full SHA); for Command Line and Translations a full run (below) |
 | `run:<ci run id>` | The package artifact of that successful `ci.yml` run |
 | `run` | The package artifact of the newest successful `ci.yml` run on `main`, whatever commit it built. Only for the nightly N-main row and custom runs: the rows T, P-tr and P-sdk refuse it. |
@@ -97,7 +97,7 @@ releases of that train, which are not on nuget.org yet (COMPATIBILITY.md 3.4). `
 - **`eng/ci/train-feed.mjs prepare`** (the `plan` job of `ci.yml`; `setup-sdk` with `train-feed: prepare` in
   `nix.yml` and `dependency-audit.yml`) checks nuget.org for each of the two versions. A version that nuget.org lacks
   names the upstream commit of the train candidate on its `PackageVersion`, after `Version`:
-  `<PackageVersion Include="RunicArtifex.Translations" Version="0.14.0" TrainCommit="<full SHA>" />` (only the anchor
+  `<PackageVersion Include="RunicArtifex.Translations" Version="0.18.0" TrainCommit="<full SHA>" />` (only the anchor
   package needs it). The feed downloads the package artifact of the newest successful `ci.yml` run on that
   repository's `main` **at or after that commit** with exactly that version ("Run selection by commit";
   `--cli run@<commit>|run:<id>`, `--translations run@<commit>|run:<id>` override it), with `GITHUB_TOKEN` as the

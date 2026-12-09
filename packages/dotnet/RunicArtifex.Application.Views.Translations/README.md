@@ -25,8 +25,8 @@ dotnet add package RunicArtifex.Application.Views.Translations
 npm install @runic-artifex/views-translations
 ```
 
-The package depends on `RunicArtifex.Translations` `[0.16.0, 0.17.0-0.0)` (before its
-1.0, a Translations minor may break), `RunicArtifex.Translations.Hosting` 0.16.0 or
+The package depends on `RunicArtifex.Translations` `[0.17.0, 0.18.0-0.0)` (before its
+1.0, a Translations minor may break), `RunicArtifex.Translations.Hosting` 0.17.0 or
 later, and the `RunicArtifex.Application.Views` of its release.
 
 **It has English and German only, so your language list shrinks to them.**

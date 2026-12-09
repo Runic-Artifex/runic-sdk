@@ -4116,8 +4116,8 @@ in the .NET project, which then gets the generated C# API for every message
 ([Strings outside the Views](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-desktop.md#strings-outside-the-views)):
 
 ```xml
-<PackageReference Include="RunicArtifex.Translations" Version="0.16.0" />
-<PackageReference Include="RunicArtifex.Translations.Build" Version="0.16.0" PrivateAssets="all" />
+<PackageReference Include="RunicArtifex.Translations" Version="0.17.0" />
+<PackageReference Include="RunicArtifex.Translations.Build" Version="0.17.0" PrivateAssets="all" />
 <RaxTranslationProject Include="Frontend/translations/rax.json" />
 ```
 

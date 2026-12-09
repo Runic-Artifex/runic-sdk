@@ -52,7 +52,7 @@ copies its own, of its own Runic Artifex release, as for a page it built itself.
 | Member | Content |
 | --- | --- |
 | `format` | `rax.web-bundle/1` |
-| `producer` | `{name, version}` of the build integration that wrote it, such as `RunicArtifex.Application.Views` `0.24.0` |
+| `producer` | `{name, version}` of the build integration that wrote it, such as `RunicArtifex.Application.Views` `0.25.0` |
 | `createdBy` | `os` (the runtime identifier of the writing machine, `linux-x64`), `dotnet` (the .NET SDK version) and `node` (the Node.js version on `PATH`, when there is one) |
 | `source` | The Git `commit` of the checkout and whether tracked files differed from it (`dirty`); absent outside a Git checkout |
 | `projects` | The entries, sorted by assembly name |
