@@ -130,6 +130,15 @@ the release notes, which give the full detail and the pull requests:
   [`dotnet runic dev` and the launch profile](../eng/release/notes/0.24.0.md#dotnet-runic-dev-uses-the-launch-profile-and-passes-the-projects-and-the-profiles-arguments),
   [Fixes](../eng/release/notes/0.24.0.md#fixes),
   [Known issues](../eng/release/notes/0.24.0.md#known-issues)
+- 0.25.0: [Upgrading from 0.24](../eng/release/notes/0.25.0.md#upgrading-from-024),
+  [Breaking changes](../eng/release/notes/0.25.0.md#breaking-changes),
+  [Behaviour and output changes](../eng/release/notes/0.25.0.md#behaviour-and-output-changes),
+  [The Runic Artifex rename](../eng/release/notes/0.25.0.md#the-runic-artifex-rename-1497-d079),
+  [`rax migrate`](../eng/release/notes/0.25.0.md#rax-migrate-moves-a-project-to-the-runic-artifex-names),
+  [`net11.0` applications](../eng/release/notes/0.25.0.md#net110-applications-1456-1457),
+  [`net11.0` builds with runtime async](../eng/release/notes/0.25.0.md#net110-builds-compiled-with-runtime-async-1460),
+  [Fixes](../eng/release/notes/0.25.0.md#fixes),
+  [Known issues](../eng/release/notes/0.25.0.md#known-issues)
 
 ## Before you start
 
