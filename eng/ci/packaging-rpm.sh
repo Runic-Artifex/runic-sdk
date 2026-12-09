@@ -5,7 +5,7 @@
 # download is time-limited and cached as in eng/ci/real-portal.sh (eng/ci/README.md, "Fedora packages"). Locally:
 #
 #   podman run --rm --init -v "$PWD:$PWD" -w "$PWD" <FEDORA_IMAGE from ci.yml> \
-#     bash eng/ci/packaging-rpm.sh artifacts/package/rpm/rax.packaging.probe-1.2.3-1.x86_64.rpm \
+#     bash eng/ci/packaging-rpm.sh artifacts/package/rpm/runicartifex.packaging.probe-1.2.3-1.x86_64.rpm \
 #     "rax-packaging-probe://receipt?path=$(node -p 'encodeURIComponent(process.argv[1])' "$PWD/receipt.json")"
 #
 # Usage: packaging-rpm.sh <rpm> <URL to open>
