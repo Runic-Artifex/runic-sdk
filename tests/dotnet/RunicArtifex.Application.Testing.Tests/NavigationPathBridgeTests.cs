@@ -82,7 +82,7 @@ internal sealed class NavigationPathBridgeTests
         using var sync = RaxPresentation.SyncNavigationPath(window.Shell.Main, window.Routes);
         host.Root.Snapshot();
         const string second = "connection-2";
-        var hello = await host.Transport.RequestAsync("""{"kind":"hello","protocol":4,"session":"second-session","client":{"name":"second","version":"1"},"features":["navigation-path/1"]}""", second)
+        var hello = await host.Transport.RequestAsync("""{"kind":"hello","protocol":5,"session":"second-session","client":{"name":"second","version":"1"},"features":["navigation-path/1"]}""", second)
             .AsTask().WaitScaledAsync(Timeout);
         Require(hello.Contains("\"navigationPath\":\"home\"", StringComparison.Ordinal), $"The second hello: {hello}");
 
@@ -106,7 +106,7 @@ internal sealed class NavigationPathBridgeTests
         host.Root.Snapshot();
         const string panel = "side-panel";
         host.Transport.MarkSidePanel(panel);
-        var hello = await host.Transport.RequestAsync("""{"kind":"hello","protocol":4,"session":"panel-session","client":{"name":"panel","version":"1"},"features":["navigation-path/1","hosted-regions/1"]}""", panel)
+        var hello = await host.Transport.RequestAsync("""{"kind":"hello","protocol":5,"session":"panel-session","client":{"name":"panel","version":"1"},"features":["navigation-path/1","hosted-regions/1"]}""", panel)
             .AsTask().WaitScaledAsync(Timeout);
         Require(!hello.Contains("navigation-path/1", StringComparison.Ordinal) && !hello.Contains("navigationPath", StringComparison.Ordinal)
                 && hello.Contains("hosted-regions/1", StringComparison.Ordinal),

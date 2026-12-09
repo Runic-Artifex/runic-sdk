@@ -9,7 +9,7 @@ using RunicArtifex.Application.Views;
 namespace RunicArtifex.Application.Testing;
 
 /// <summary>
-/// Sends the Views protocol 4 requests of one <typeparamref name="TModel"/> route by ViewModel member, as the generated
+/// Sends the Views protocol 5 requests of one <typeparamref name="TModel"/> route by ViewModel member, as the generated
 /// TypeScript client does, on the transport's test connection.
 /// </summary>
 /// <remarks>

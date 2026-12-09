@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "navigation.a-route-opens-in-the-path-region-and-its-path-is-pushed.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "navigation",
   "roles": ["producer"],
   "description": "The first documents region is the window's path region, whose page one has the route pages/one. The hello reply carries its path. Opening pages/four pushes a new page (operation push), opening pages/one goes back to it (operation back); each reply carries the Committed outcome and the path after it, and follows the frame of the region and the path push. The page's other route never opened, but the documents member is published. The window's Back then finds no region with history and is Rejected with NoHistory.",
@@ -18,8 +18,8 @@
   "arrange": {"model":{"path":true}},
   "steps": [
     {"connect":"c1"},
-    {"send":{"kind":"hello","protocol":4,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","navigation-path/1"]}},"id":"hello-c1"},
-    {"receive":{"ok":true,"protocol":4,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","navigation-path/1"]},"navigationPath":"pages/one"},"replyTo":"hello-c1"},
+    {"send":{"kind":"hello","protocol":5,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","navigation-path/1"]}},"id":"hello-c1"},
+    {"receive":{"ok":true,"protocol":5,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","navigation-path/1"]},"navigationPath":"pages/one"},"replyTo":"hello-c1"},
     {"send":{"kind":"navigation","action":"open","path":"pages/four"},"id":"open-four"},
     {"receive":{"kind":"frame","route":"tabs","baseRevision":0,"revision":{"$any":"number","default":2},"changes":[{"field":"documents","kind":"set","value":{"regions":[{"key":"1","content":{"kind":"page","id":"00000000000000000000000000000004"}},{"key":"2","content":{"kind":"page","id":"00000000000000000000000000000002"}},{"key":"3","content":{"kind":"page","id":"00000000000000000000000000000003"}}],"selected":0}}]}},
     {"receive":{"kind":"navigation-path","path":"pages/four","operation":"push"}},

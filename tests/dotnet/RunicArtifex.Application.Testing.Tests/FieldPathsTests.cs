@@ -362,7 +362,7 @@ internal sealed class FieldPathsTests
     }
 
     private static void Hello<T>(RaxWindowTestHost<T> host, string connection) where T : class =>
-        host.Transport.Request($$"""{"kind":"hello","protocol":4,"session":"{{connection}}-session","client":{"name":"probe","version":"1"},"features":["field-paths/1"]}""", connection);
+        host.Transport.Request($$"""{"kind":"hello","protocol":5,"session":"{{connection}}-session","client":{"name":"probe","version":"1"},"features":["field-paths/1"]}""", connection);
 
     private static string Write<T>(RaxWindowTestHost<T> host, string connection, string requestId, string key, string cell, long version,
         object expected, object value) where T : class =>

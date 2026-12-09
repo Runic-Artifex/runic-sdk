@@ -62,7 +62,7 @@
     <None Include="../../../specs/application/fixtures/collection-deltas/*.json" Link="fixtures/collection-deltas/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../../specs/application/fixtures/domain-failures/*.json" Link="fixtures/domain-failures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <!-- RFC 8785 canonical-form vectors (rax.views.vector/1): this suite's own, and the
-         protocol 4 conformance corpus's once it is on this branch. -->
+         protocol 5 conformance corpus's once it is on this branch. -->
     <None Include="vectors/canonical/*.json" Link="vectors/canonical/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../../specs/application/conformance/vectors/canonical/*.json" Link="vectors/canonical/conformance-%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

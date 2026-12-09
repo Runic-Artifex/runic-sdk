@@ -627,7 +627,7 @@ public sealed class TranslatedTextTests
         using var reply = JsonDocument.Parse(transport.Request(BridgeRequests.Json(writer =>
         {
             writer.WriteString("kind", "hello");
-            writer.WriteNumber("protocol", 4);
+            writer.WriteNumber("protocol", global::RunicArtifex.Application.Views.Generated.BridgeProtocol.Version);
             writer.WriteString("session", "s-1");
             writer.WriteStartObject("client");
             writer.WriteString("name", "test");

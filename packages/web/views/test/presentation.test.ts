@@ -43,7 +43,7 @@ function installBridge(features: readonly string[] = allFeatures) {
       if (message["kind"] === "hello") hello = session as string;
       else assert.equal(session, hello, `${String(message["kind"])} does not name the session of its hello`);
       switch (message["kind"]) {
-        case "hello": return Promise.resolve(JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features }));
+        case "hello": return Promise.resolve(JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features }));
         case "open": return Promise.resolve(JSON.stringify({ ok: true, presentation: "ok", revision, ...epoch(1), state: { page: 1, title: "start" } }));
         case "close": return Promise.resolve(JSON.stringify({ ok: true, presentation: "ok" }));
         default: return new Promise(resolve => { sent.push({ message, resolve: reply => resolve(JSON.stringify(reply)) }); });

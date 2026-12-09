@@ -14,7 +14,7 @@ const copy = mkdtempSync(join(tmpdir(), "rax-conformance-demo-"));
 const corpus = join(copy, "corpus");
 let failed = false;
 try {
-  cpSync(join(ROOT, corpora["views/4"].root), corpus, { recursive: true });
+  cpSync(join(ROOT, corpora["views/5"].root), corpus, { recursive: true });
   const read = (path: string) => JSON.parse(readFileSync(join(corpus, path), "utf8"));
   const write = (path: string, value: unknown) => writeFileSync(join(corpus, path), JSON.stringify(value, null, 2));
 

@@ -4,7 +4,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Testing.Tests;
 
-// Views protocol 4 (specs/application/README.md): the rejected replies of generated Bridges carry an open `reason` and
+// Views protocol 5 (specs/application/README.md): the rejected replies of generated Bridges carry an open `reason` and
 // no revision, because the request did not run. The protocol-3 wire fixtures these tests compared with
 // (specs/application/fixtures/{released,error-reasons}) are superseded by the conformance corpus
 // (specs/application/conformance/scenarios/errors and replies, run by Conformance/ProducerScenarioTests against the

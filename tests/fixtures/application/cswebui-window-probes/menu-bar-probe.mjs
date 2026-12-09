@@ -39,8 +39,8 @@ try {
     });
   })()`);
   const send = message => browser.evaluate(`(async () => JSON.parse(await window.__raxBridge.request(${JSON.stringify(JSON.stringify(message))})))()`);
-  const hello = await send({ kind: "hello", protocol: 4, session: randomUUID(), client: { name: "menu-bar-probe", version: "0" } });
-  check(hello.ok === true && hello.protocol === 4, "The hello", hello);
+  const hello = await send({ kind: "hello", protocol: 5, session: randomUUID(), client: { name: "menu-bar-probe", version: "0" } });
+  check(hello.ok === true && hello.protocol === 5, "The hello", hello);
   const request = async (kind, members = {}) => {
     const reply = await send({ kind, route: "rax.menu-bar", ...members });
     check(reply.ok === true, `The ${kind} request`, reply);
@@ -102,7 +102,7 @@ try {
   // A reload is a new connection: its receive loop starts again, a hello reusing the closed connection's session is
   // released, and the new connection's watch receives the next bar through its own mailbox.
   const session = randomUUID();
-  check((await send({ kind: "hello", protocol: 4, session: "probe-reload-check", client: { name: "menu-bar-probe", version: "0" } })).ok === false,
+  check((await send({ kind: "hello", protocol: 5, session: "probe-reload-check", client: { name: "menu-bar-probe", version: "0" } })).ok === false,
     "A second hello on the connection", state);
   await browser.evaluate("location.reload()").catch(() => undefined);
   await retry(() => browser.evaluate("window.__raxBridge?.isConnected() === true && window.__menuBarStates === undefined"),
@@ -114,7 +114,7 @@ try {
       if (message.kind === "menu-bar" && message.route === "rax.menu-bar") window.__menuBarStates.push(message.state);
     });
   })()`);
-  const reloaded = await send({ kind: "hello", protocol: 4, session, client: { name: "menu-bar-probe", version: "0" } });
+  const reloaded = await send({ kind: "hello", protocol: 5, session, client: { name: "menu-bar-probe", version: "0" } });
   check(reloaded.ok === true, "The reloaded page's hello", reloaded);
   state = (await request("menu-bar-watch")).state;
   check(await invoke(state, "Mode A") === "executed", "Invoking Mode A after the reload", state);

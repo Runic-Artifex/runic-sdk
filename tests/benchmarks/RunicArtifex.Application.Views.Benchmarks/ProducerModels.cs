@@ -217,7 +217,7 @@ public sealed class CountingTransport : IBridgeTransport, IDisposable
         {
             _greeted = true;
             await handler.HandleAsync(new BridgeRequest(
-                "{\"kind\":\"hello\",\"protocol\":4,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}}"u8.ToArray(),
+                "{\"kind\":\"hello\",\"protocol\":5,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}}"u8.ToArray(),
                 "benchmarks", "benchmarks"), CancellationToken.None).ConfigureAwait(false);
         }
         var reply = await handler.HandleAsync(new BridgeRequest(Encoding.UTF8.GetBytes(json), "benchmarks", "benchmarks"),

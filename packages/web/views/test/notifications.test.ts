@@ -25,7 +25,7 @@ function installBridge() {
     request(text) {
       const message = JSON.parse(text) as Record<string, unknown>;
       switch (message["kind"]) {
-        case "hello": return Promise.resolve(JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features: [] }));
+        case "hello": return Promise.resolve(JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features: [] }));
         case "open": return Promise.resolve(JSON.stringify({ ok: true, presentation: "ok", revision, state: { count: 0, title: "start" } }));
         case "command": return new Promise(resolve => { commandReplies.push(resolve); });
         case "set": return Promise.resolve(JSON.stringify({ ok: true, revision }));

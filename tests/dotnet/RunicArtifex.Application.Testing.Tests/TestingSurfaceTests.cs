@@ -10,7 +10,7 @@ internal sealed class TestingSurfaceTests
 {
     private static readonly Assembly Testing = typeof(RaxWindowTestHost).Assembly;
 
-    // D21 apptest-04: one transport named for the interface it implements, one publication type, one verb. Protocol 4:
+    // D21 apptest-04: one transport named for the interface it implements, one publication type, one verb. Protocol 5:
     // the transport sends requests and records pushes; the drivers take parsed publications.
     [Test]
     public void TransportUsesBridgeNamesAndOnePublicationType()
@@ -145,7 +145,7 @@ internal sealed class TestingSurfaceTests
             taken.AddRange(host.Root.TakePublications());
             if (!taken.Any(TotalIsFour)) await Task.Delay(10);
         }
-        // Protocol 4: changes after the first state are frames of set changes.
+        // Protocol 5: changes after the first state are frames of set changes.
         Require(taken.Any(TotalIsFour) && taken.All(publication => publication.Route == host.RootRoute && publication.Kind == RaxPublicationKind.Frame),
             $"The transport did not return parsed frames: {string.Join(", ", taken)}");
 

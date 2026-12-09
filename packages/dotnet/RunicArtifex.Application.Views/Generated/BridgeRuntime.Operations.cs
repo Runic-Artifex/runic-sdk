@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Windows.Input;
 namespace RunicArtifex.Application.Views.Generated;
 
-// The operation and interaction requests of a generated Bridge's route (Views protocol 4, specs/application/README.md,
+// The operation and interaction requests of a generated Bridge's route (Views protocol 5, specs/application/README.md,
 // "Operations" and "Interactions"): start, status, watch, unwatch, cancel, stream, interactions and interaction-reply.
 // BridgeRuntime.cs forwards those request kinds to HandleOperationAsync and calls RegisterOpenHandlers for the handlers
 // of an open.
@@ -161,7 +161,7 @@ public partial class ViewModelBridge
 
     private static string MemberOf(BridgeOperationAdmissionReply admission) => admission.Member ?? "";
 
-    // Admits a protocol-4 operation. admit runs only for a new operation id and returns why it cannot start (null
+    // Admits a protocol-5 operation. admit runs only for a new operation id and returns why it cannot start (null
     // when it can) and the command's parameter. The work runs in the invoking connection's interaction scope, and its
     // terminal status reads the route's revision in a turn once it ended.
     private BridgeOperationAdmissionReply Admit(WindowContentSession content, CommandDescriptor descriptor,

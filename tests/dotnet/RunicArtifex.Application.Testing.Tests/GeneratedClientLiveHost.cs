@@ -5,7 +5,7 @@ using RunicArtifex.Application.Testing;
 namespace RunicArtifex.Application.Testing.Tests;
 
 /// <summary>
-/// The host bridge of a generated-client harness: a Bun script whose generated clients talk Views protocol 4 to the
+/// The host bridge of a generated-client harness: a Bun script whose generated clients talk Views protocol 5 to the
 /// real generated bridges of the windows this test serves (GeneratedLiveBridge.ts is the script's side).
 /// </summary>
 /// <remarks>

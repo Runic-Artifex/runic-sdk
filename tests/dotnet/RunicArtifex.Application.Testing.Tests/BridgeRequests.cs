@@ -4,7 +4,7 @@ using RunicArtifex.Application.Views;
 
 namespace RunicArtifex.Application.Testing.Tests;
 
-// Views protocol 4 requests by route and member on an InMemoryBridgeTransport, for the tests that drive a Bridge
+// Views protocol 5 requests by route and member on an InMemoryBridgeTransport, for the tests that drive a Bridge
 // without a RaxViewDriver (specs/application/README.md, "Requests and replies"). Each request is sent after its
 // connection's hello; a connection that was closed sends a new hello with a new session. Values and inputs are wire
 // JSON.

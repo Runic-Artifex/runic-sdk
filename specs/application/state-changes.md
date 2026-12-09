@@ -1,4 +1,4 @@
-# Views protocol 4: state changes
+# Views protocol 5: state changes
 
 This document belongs to the [Runic Application Views protocol](README.md), version 4. It specifies frames, the
 changes they carry, how a producer produces them and a client applies them, and the delivery bounds and recovery. It

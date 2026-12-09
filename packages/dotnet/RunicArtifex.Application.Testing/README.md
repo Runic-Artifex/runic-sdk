@@ -235,7 +235,7 @@ interface, so one test drives every ViewModel that publishes it (since 0.17). A 
   such a command instead of blocking the test thread, which may own the fake clock
   or the model turn the resolver waits for. A reply has `Succeeded`, `ErrorKind`, `ErrorReason` (since 0.11:
   `unavailable`, `invalid-input` or `unresolved-key` for a `rejected` call),
-  `ErrorMessage`, `Revision`, `Released` and `Superseded`. A Views protocol 4
+  `ErrorMessage`, `Revision`, `Released` and `Superseded`. A Views protocol 5
   reply names the `revision` that includes the call's effects instead of
   carrying state, so the driver reads `State` with a `snapshot` request after
   the reply, when the reply has a revision. `Released` is `true` when the call
@@ -923,7 +923,7 @@ The test connection's `hello` lists `query-collections/1`.
 
 `host.Transport` is the `InMemoryBridgeTransport`, the window's
 `IBridgeConnectionTransport`.
-`Request(json)` and `RequestAsync(json)` send a Views protocol 4 request on a connection
+`Request(json)` and `RequestAsync(json)` send a Views protocol 5 request on a connection
 (`hello` first), `CloseConnection` closes it, and `Messages`/`TakeMessages()` list the
 pushes the window sent, such as
 `host.Transport.Request($$"""{"kind":"snapshot","route":"{{host.RootRoute}}"}""")` for

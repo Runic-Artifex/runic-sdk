@@ -12,7 +12,7 @@ using var modelLease = RaxModelContextRegistry.Shared.Bind(context, model);
 var transport = new AotTransport();
 using var content = new WindowContentSession(transport, new WindowContentSessionOptions { RootModel = model });
 using var bridge = new AotProofBridge(transport, model, content: content);
-Require(await transport.RequestAsync("""{"kind":"hello","protocol":4,"session":"aot","client":{"name":"aot-proof","version":"1.0.0"}}"""), "hello");
+Require(await transport.RequestAsync("""{"kind":"hello","protocol":5,"session":"aot","client":{"name":"aot-proof","version":"1.0.0"}}"""), "hello");
 using var snapshot = JsonDocument.Parse(Require(await transport.RequestAsync("""{"kind":"snapshot","route":"aotProof"}"""), "snapshot"));
 var state = snapshot.RootElement.GetProperty("state");
 if (state.GetProperty("exactId").GetString() != "9007199254740993"
@@ -52,7 +52,7 @@ using var rulesLease = RaxModelContextRegistry.Shared.Bind(context, rules);
 var rulesTransport = new AotTransport();
 using var rulesContent = new WindowContentSession(rulesTransport, new WindowContentSessionOptions { RootModel = rules });
 using var rulesBridge = new AotRulesBridge(rulesTransport, rules, content: rulesContent);
-Require(await rulesTransport.RequestAsync("""{"kind":"hello","protocol":4,"session":"aot-rules","client":{"name":"aot-proof","version":"1.0.0"}}"""), "hello");
+Require(await rulesTransport.RequestAsync("""{"kind":"hello","protocol":5,"session":"aot-rules","client":{"name":"aot-proof","version":"1.0.0"}}"""), "hello");
 using (var rulesSnapshot = JsonDocument.Parse(Require(await rulesTransport.RequestAsync("""{"kind":"snapshot","route":"aotRules"}"""), "snapshot")))
 {
     var errors = rulesSnapshot.RootElement.GetProperty("state").GetProperty("validation").GetProperty("errors");
@@ -76,7 +76,7 @@ using var onlyLease = RaxModelContextRegistry.Shared.Bind(context, only);
 var onlyTransport = new AotTransport();
 using var onlyContent = new WindowContentSession(onlyTransport, new WindowContentSessionOptions { RootModel = only });
 using var onlyBridge = new AotValidatableOnlyBridge(onlyTransport, only, content: onlyContent);
-Require(await onlyTransport.RequestAsync("""{"kind":"hello","protocol":4,"session":"aot-only","client":{"name":"aot-proof","version":"1.0.0"}}"""), "hello");
+Require(await onlyTransport.RequestAsync("""{"kind":"hello","protocol":5,"session":"aot-only","client":{"name":"aot-proof","version":"1.0.0"}}"""), "hello");
 using (var onlySnapshot = JsonDocument.Parse(Require(await onlyTransport.RequestAsync("""{"kind":"snapshot","route":"aotValidatableOnly"}"""), "snapshot")))
 {
     var validation = onlySnapshot.RootElement.GetProperty("state").GetProperty("validation");

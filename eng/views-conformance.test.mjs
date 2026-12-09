@@ -1,4 +1,4 @@
-// Checks the Views protocol 4 conformance corpus (specs/application/conformance):
+// Checks the Views protocol 5 conformance corpus (specs/application/conformance):
 // - every vector and scenario file against its JSON Schema;
 // - the canonical vectors against a reference RFC 8785 reader and writer, and the valid
 //   ones against JSON.stringify with sorted keys, which is the canonical form in JavaScript;
@@ -302,7 +302,7 @@ const requestRules = {
   start: identity, status: identity, watch: identity, unwatch: identity, cancel: identity,
   stream: m => identity(m) && isSafe(m.cursor),
   interactions: m => isRoute(m.route) && isIdentifier(m.presentation) && isSafe(m.generation) && isHandlers(m.handlers),
-  "interaction-reply": m => isRoute(m.route) && isIdentifier(m.presentation) && isIdentifier(m.requestId) && isSafe(m.ownerEpoch)
+  "interaction-reply": m => isRoute(m.route) && isIdentifier(m.presentation) && isIdentifier(m.requestId) && isSafe(m.ownerSequence)
     && isMember(m.name) && typeof m.contract === "string" && ["answered", "cancelled", "failed"].includes(m.outcome)
     && ((m.outcome === "answered") === ("output" in m)),
   receive: () => true,
@@ -380,10 +380,10 @@ const pushRules = {
   frame: validFrame,
   failure: m => isRoute(m.route) && isSafe(m.revision) && isObject(m.error) && typeof m.error.kind === "string" && typeof m.error.message === "string",
   operation: m => identity(m) && validStatus(m.status),
-  interaction: m => isRoute(m.route) && isIdentifier(m.presentation) && isIdentifier(m.requestId) && isSafe(m.ownerEpoch)
+  interaction: m => isRoute(m.route) && isIdentifier(m.presentation) && isIdentifier(m.requestId) && isSafe(m.ownerSequence)
     // open-ended-interactions/1: a request without a deadline has no expiresAt.
     && isMember(m.name) && typeof m.contract === "string" && (m.expiresAt === undefined || isOffsetDateTime(m.expiresAt)) && "input" in m,
-  "interaction-cancelled": m => isRoute(m.route) && isIdentifier(m.presentation) && isIdentifier(m.requestId) && isSafe(m.ownerEpoch) && typeof m.message === "string",
+  "interaction-cancelled": m => isRoute(m.route) && isIdentifier(m.presentation) && isIdentifier(m.requestId) && isSafe(m.ownerSequence) && typeof m.message === "string",
   // presented/1. closing is the first push without a route.
   present: m => isRoute(m.route) && isSafe(m.revision),
   closing: () => true,

@@ -16,7 +16,7 @@ globalThis.__raxBridge = {
       // without their literal text, which the test looks for in the bundle.
       case "hello":
         globalThis.productionTest.hello = message.features;
-        return reply({ ok: true, protocol: 4, implementation: { name: "test", version: "0" },
+        return reply({ ok: true, protocol: 5, implementation: { name: "test", version: "0" },
           features: ["trace-context", "handler-timing"].map(name => `${name}/1`) });
       case "open": return reply({ ok: true, presentation: "ok", revision, state: state(), fields: { step: { version: 1 } } });
       case "command": {

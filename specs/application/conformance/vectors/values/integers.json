@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "values.integers",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "values",
   "description": "Integer types: a JSON number whose value is an integer within the type's range.",
   "cases": [

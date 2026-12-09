@@ -73,7 +73,7 @@
       "required": ["id", "version"],
       "properties": {
         "id": { "const": "rax.views" },
-        "version": { "const": 4 }
+        "version": { "const": 5 }
       }
     },
     "token": {

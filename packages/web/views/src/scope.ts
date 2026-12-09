@@ -95,7 +95,7 @@ export interface RaxInstance {
 
 /** Options of {@link createRaxInstance}. */
 export interface RaxInstanceOptions {
-  /** The instance's Bridge to its .NET host (Views protocol 4, specs/application/README.md, "Host bridge (page)"). */
+  /** The instance's Bridge to its .NET host (Views protocol 5, specs/application/README.md, "Host bridge (page)"). */
   readonly bridge: RaxBridgeClient;
 }
 

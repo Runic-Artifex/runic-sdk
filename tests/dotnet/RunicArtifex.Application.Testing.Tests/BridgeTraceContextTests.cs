@@ -179,7 +179,7 @@ internal sealed class BridgeTraceContextTests
     }
 
     private static string Hello(params string[] features) =>
-        $$"""{"kind":"hello","protocol":4,"session":"traced-session","client":{"name":"test","version":"1"},"features":[{{string.Join(",", features.Select(feature => $"\"{feature}\""))}}]}""";
+        $$"""{"kind":"hello","protocol":5,"session":"traced-session","client":{"name":"test","version":"1"},"features":[{{string.Join(",", features.Select(feature => $"\"{feature}\""))}}]}""";
 
     private static HashSet<string> Features(string reply)
     {

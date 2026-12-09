@@ -115,7 +115,7 @@ internal sealed class HostedRegionBrowserHostTests
         var regions = BridgeDispatcher.For(transport).HostedRegions;
         foreach (var connection in new[] { "c1", "c2" })
         {
-            var hello = transport.Request($$"""{"kind":"hello","protocol":4,"session":"s-{{connection}}","client":{"name":"test-client","version":"1.0.0"},"features":["hosted-regions/1"]}""", connection);
+            var hello = transport.Request($$"""{"kind":"hello","protocol":5,"session":"s-{{connection}}","client":{"name":"test-client","version":"1.0.0"},"features":["hosted-regions/1"]}""", connection);
             Check(hello.StartsWith("""{"ok":true""", StringComparison.Ordinal), $"The hello was answered {hello}.");
         }
         Check(transport.Request("""{"kind":"hosted-region-declare","name":"check"}""", "c1") == """{"ok":true}""", "The declaration failed.");

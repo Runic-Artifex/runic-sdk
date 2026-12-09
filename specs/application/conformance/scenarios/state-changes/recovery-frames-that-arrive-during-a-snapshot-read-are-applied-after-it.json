@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "state-changes.recovery-frames-that-arrive-during-a-snapshot-read-are-applied-after-it.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "Recovery paths. A route retains at most 64 undelivered pushes or 1 MiB of them before a recovery state supersedes them; a client that misses a frame reads one snapshot, applies frames that arrive during the read after it, and retries a failed read. Case: frames that arrive during a snapshot read are applied after it.",
@@ -23,7 +23,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -33,7 +33,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
       },

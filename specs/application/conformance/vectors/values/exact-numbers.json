@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "values.exact-numbers",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "values",
   "description": "int64, uint64, big-integer and decimal travel as strings.",
   "cases": [

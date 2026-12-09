@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "state-changes.keys-a-duplicate-key-in-a-full-state.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "Invalid keys. The producer never publishes a state or frame whose collection has a null row or a missing, empty or duplicate key. A change publishes a failure notice instead, and nothing else until the keys are valid again; a snapshot read fails with state-withheld. Case: a duplicate key in a full state.",
@@ -21,7 +21,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -31,7 +31,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
       },

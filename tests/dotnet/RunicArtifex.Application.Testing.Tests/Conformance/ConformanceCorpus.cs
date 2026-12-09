@@ -3,7 +3,7 @@ using System.Text.Json.Nodes;
 
 namespace RunicArtifex.Application.Testing.Tests.Conformance;
 
-// The Views protocol 4 conformance corpus in specs/application/conformance (its README.md is normative): the
+// The Views protocol 5 conformance corpus in specs/application/conformance (its README.md is normative): the
 // scenarios of scenarios/<set>/*.json and the message vectors of vectors/messages/*.json, read from the repository
 // rather than copied to the output, so the runner always checks the corpus of the checkout.
 internal static class ConformanceCorpus

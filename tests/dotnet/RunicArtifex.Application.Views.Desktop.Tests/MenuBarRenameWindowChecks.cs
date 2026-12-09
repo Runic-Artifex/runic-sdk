@@ -34,7 +34,7 @@ internal sealed class MenuBarRenameWindowChecks
             NullLogger.Instance, window: session);
         routes.Attach(new WebUiMenuBarPageWindow(bar, commands), commands);
         foreach (var connection in new[] { "today", "renamed", "other" })
-            Send(transport, $$$"""{"kind":"hello","protocol":4,"session":"s-{{{connection}}}","client":{"name":"t","version":"1"}}""", connection);
+            Send(transport, $$$"""{"kind":"hello","protocol":5,"session":"s-{{{connection}}}","client":{"name":"t","version":"1"}}""", connection);
 
         var today = Send(transport, $$"""{"kind":"menu-bar-watch","route":"{{FormerRoute}}"}""", "today");
         var renamed = Send(transport, """{"kind":"menu-bar-watch","route":"rax.menu-bar"}""", "renamed");
@@ -78,7 +78,7 @@ internal sealed class MenuBarRenameWindowChecks
     {
         using var transport = new InMemoryBridgeTransport();
         using var session = new WindowContentSession(transport, new WindowContentSessionOptions { IncludeFailureDetail = false });
-        Send(transport, """{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"t","version":"1"}}""");
+        Send(transport, """{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"t","version":"1"}}""");
         foreach (var route in new[] { "runic.other", "rax.other", "rax.menu-bar" })  // rax-rename: keep
         {
             var reply = Send(transport, $$"""{"kind":"snapshot","route":"{{route}}"}""");

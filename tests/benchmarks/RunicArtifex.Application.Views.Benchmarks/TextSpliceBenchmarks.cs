@@ -35,7 +35,7 @@ public class TextSpliceBenchmarks
         _model = new TextModel { Body = _value };
         _host = new TextHost();
         _bridge = new TextBridge(_host, _model);
-        _host.Send(Encoding.UTF8.GetBytes("{\"kind\":\"hello\",\"protocol\":4,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}"
+        _host.Send(Encoding.UTF8.GetBytes("{\"kind\":\"hello\",\"protocol\":5,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}"
             + (Splices ? ",\"features\":[\"text-splice/1\"]}" : "}")));
         using var open = JsonDocument.Parse(_host.Send("{\"kind\":\"open\",\"route\":\"text\",\"presentation\":\"p-1\"}"u8.ToArray()));
         _revision = open.RootElement.GetProperty("revision").GetInt64();

@@ -29,7 +29,7 @@ internal sealed class MenuBarLeaseSpellingChecks
         using var routes = new WebUiMenuBarRoutes(bar, transport, NullLogger.Instance);
         using var commands = await WebUiMenuCommands.BindAsync(bar, session.ModelContext, _ => null, NullLogger.Instance, window: session);
         routes.Attach(new WebUiMenuBarPageWindow(bar, commands), commands);
-        Send(transport, """{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"t","version":"1"}}""");
+        Send(transport, """{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"t","version":"1"}}""");
 
         foreach (var route in new[] { FormerRoute, "rax.menu-bar" })
         {

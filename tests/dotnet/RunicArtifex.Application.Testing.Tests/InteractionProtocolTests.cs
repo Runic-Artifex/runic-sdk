@@ -7,7 +7,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Testing.Tests;
 
-// Views protocol 4 interactions of a window (specs/application/README.md, "Interactions"): registration with open and
+// Views protocol 5 interactions of a window (specs/application/README.md, "Interactions"): registration with open and
 // interactions, the interaction and interaction-cancelled pushes, and interaction-reply.
 public sealed class InteractionProtocolTests
 {
@@ -50,7 +50,7 @@ public sealed class InteractionProtocolTests
         var push = pushes[0];
         Require(push["kind"]!.GetValue<string>() == "interaction" && push["route"]!.GetValue<string>() == Route
             && push["presentation"]!.GetValue<string>() == "p-1" && push["name"]!.GetValue<string>() == "confirm"
-            && push["contract"]!.GetValue<string>() == Contract && push["ownerEpoch"]!.GetValue<long>() >= 1
+            && push["contract"]!.GetValue<string>() == Contract && push["ownerSequence"]!.GetValue<long>() >= 1
             && push["expiresAt"]!.GetValue<string>() == "2026-10-28T12:02:00Z"
             && push["input"]!.GetValue<string>() == "Clear all rows?",
             $"The interaction push is not the request: {push}");
@@ -77,7 +77,7 @@ public sealed class InteractionProtocolTests
         var cancelled = await window.PushesAsync();
         Require(cancelled.Count == 1 && cancelled[0]["kind"]!.GetValue<string>() == "interaction-cancelled"
             && cancelled[0]["requestId"]!.GetValue<string>() == push["requestId"]!.GetValue<string>()
-            && cancelled[0]["ownerEpoch"]!.GetValue<long>() == push["ownerEpoch"]!.GetValue<long>()
+            && cancelled[0]["ownerSequence"]!.GetValue<long>() == push["ownerSequence"]!.GetValue<long>()
             && cancelled[0]["presentation"]!.GetValue<string>() == "p-1"
             && cancelled[0]["message"]!.GetValue<string>().Length > 0 && cancelled[0]["reason"] is null,
             $"The timed-out interaction was not cancelled with a message: {Show(cancelled)}");
@@ -276,7 +276,7 @@ public sealed class InteractionProtocolTests
                 ["route"] = Route,
                 ["presentation"] = push["presentation"]!.GetValue<string>(),
                 ["requestId"] = push["requestId"]!.GetValue<string>(),
-                ["ownerEpoch"] = push["ownerEpoch"]!.GetValue<long>(),
+                ["ownerSequence"] = push["ownerSequence"]!.GetValue<long>(),
                 ["name"] = push["name"]!.GetValue<string>(),
                 ["contract"] = push["contract"]!.GetValue<string>(),
             };

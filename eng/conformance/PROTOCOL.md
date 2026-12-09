@@ -38,10 +38,10 @@ Adapters live in each repository's test tree and are never shipped (R7 T1-17).
 
 | op | args | ok |
 | --- | --- | --- |
-| `describe` | — | `{protocol, implementation: {id, name, version}, corpora: ["views/4", …], roles: [...], features: [...], capabilities: [...]}`. `features` are what the implementation lists in its own handshake, never a hand-kept list: a producer adapter reads its producer's `hello` reply to a client that lists every feature name, and a client adapter the `hello` its client sends. The driver reports a scenario that requires a feature not in this list `unsupported`. `capabilities` are the runner capabilities of the corpus's requirements, such as `virtual-clock` and `held-delivery`. The driver sends `describe` first and stops if `protocol` is not this protocol. |
+| `describe` | — | `{protocol, implementation: {id, name, version}, corpora: ["views/5", …], roles: [...], features: [...], capabilities: [...]}`. `features` are what the implementation lists in its own handshake, never a hand-kept list: a producer adapter reads its producer's `hello` reply to a client that lists every feature name, and a client adapter the `hello` its client sends. The driver reports a scenario that requires a feature not in this list `unsupported`. `capabilities` are the runner capabilities of the corpus's requirements, such as `virtual-clock` and `held-delivery`. The driver sends `describe` first and stops if `protocol` is not this protocol. |
 | `shutdown` | — | `{}`; the adapter exits after answering. |
 
-## Views protocol 4 (`views/4`)
+## Views protocol 5 (`views/5`)
 
 The corpus is [`specs/application/conformance`](../../specs/application/conformance/README.md).
 
@@ -142,7 +142,7 @@ The driver runs a client scenario as the README's client runner does:
 - **The end.** It requires that no connection has a request that no `send` step took.
 - **Ids.** A `wire` id that the client sends binds the first value the driver sees, as the README says. The driver
   writes the bound value after that. It writes a `provided` id that it must write before the client sent it as
-  `"provided:<name>"`, or as the number 1 when the name contains `epoch`. The test Views give the view requests'
+  `"provided:<name>"`, or as the number 1 for `ownerSequence`. The test Views give the view requests'
   contracts these values too.
 
 ## Assets (`assets/2`)

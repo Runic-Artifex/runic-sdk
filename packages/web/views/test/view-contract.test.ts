@@ -40,7 +40,7 @@ function installBridge(bridgeContract: string | undefined) {
       if (kind === "hello") {
         uses = bridgeContract !== undefined && (message["features"] as string[]).includes("view-contract/1");
         const features = bridgeContract === undefined ? ["request-session/1"] : ["request-session/1", "view-contract/1"];
-        return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features });
+        return JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features });
       }
       if (kind === "open")
         return JSON.stringify({ ok: true, presentation: "ok", revision: 1, state: { title: "a" }, ...uses ? { contract: bridgeContract } : {} });

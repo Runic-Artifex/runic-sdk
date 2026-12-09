@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "canonical.syntax",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "canonical",
   "description": "Whitespace, literals and inputs that are not JSON text (RFC 8259).",
   "roles": ["producer"],

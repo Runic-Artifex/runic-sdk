@@ -61,7 +61,7 @@ function installBridge(features: readonly string[]) {
       // request-session/1: every request names the session of its connection's hello.
       if (message["kind"] === "hello") hello = session as string;
       else assert.equal(session, hello, `${String(message["kind"])} does not name the session of its hello`);
-      if (message["kind"] === "hello") return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features });
+      if (message["kind"] === "hello") return JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features });
       if (message["kind"] === "client-error") { reports.push(message); return JSON.stringify({ ok: true }); }
       return JSON.stringify({ ok: false, error: { kind: "rejected", reason: "invalid-request", message: "unexpected" } });
     },

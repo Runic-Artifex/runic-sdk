@@ -1,10 +1,10 @@
 {
   "format": "rax.views.scenario/1",
   "id": "handshake.producer-refuses-another-protocol.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "handshake",
   "roles": ["producer"],
-  "description": "A hello with another protocol fails with protocol-mismatch and names protocol 4; a later request of the connection waits for a hello that succeeds, and after 5 seconds without one answers no-hello.",
+  "description": "A hello with another protocol fails with protocol-mismatch and names protocol 5; a later request of the connection waits for a hello that succeeds, and after 5 seconds without one answers no-hello.",
   "view": "notes",
   "requires": ["virtual-clock"],
   "ids": {
@@ -17,13 +17,13 @@
   "steps": [
     {"connect":"c1"},
     {
-      "send": {"kind":"hello","protocol":5,"session":{"$id":"session"},"client":{"name":"conformance-client","version":"5.0.0"}},
+      "send": {"kind":"hello","protocol":6,"session":{"$id":"session"},"client":{"name":"conformance-client","version":"5.0.0"}},
       "id": "hello-c1"
     },
     {
       "receive": {
         "ok": false,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string"},"version":{"$any":"string"}},
         "error": {"kind":"failed","reason":"protocol-mismatch","message":{"$any":"string"}}
       },

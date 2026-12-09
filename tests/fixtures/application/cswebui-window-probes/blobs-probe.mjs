@@ -115,7 +115,7 @@ try {
   await retry(() => browser.evaluate("window.__raxBridge?.isConnected() === true"), "the CS-WebUI connection");
   const send = message => browser.evaluate(`(async () => JSON.parse(await window.__raxBridge.request(${JSON.stringify(JSON.stringify(message))})))()`);
   step("hello");
-  const hello = await send({ kind: "hello", protocol: 4, session: randomUUID(), client: { name: "blobs-probe", version: "0" }, features: ["blobs/1"] });
+  const hello = await send({ kind: "hello", protocol: 5, session: randomUUID(), client: { name: "blobs-probe", version: "0" }, features: ["blobs/1"] });
   check(hello.ok === true && hello.features.includes("blobs/1") && hello.blobs?.token?.length === 32, "The hello's upload grant", hello);
   const page = new URL(url);
   const upload = new URL(hello.blobs.upload);

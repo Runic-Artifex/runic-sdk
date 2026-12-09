@@ -24,7 +24,7 @@ internal sealed class WindowViewHostTests
             using var initial = host.RawSnapshot();
             Require(initial.RootElement.GetProperty("state").GetProperty("count").GetInt32() == 0,
                 "The generated root snapshot did not include the initial count.");
-            // Protocol 4: the hello reply, not the snapshot, names the protocol and the implementation's version.
+            // Protocol 5: the hello reply, not the snapshot, names the protocol and the implementation's version.
             using var hello = JsonDocument.Parse(host.Transport.Request(BridgeRequests.Json(writer =>
             {
                 writer.WriteString("kind", "hello");
@@ -88,7 +88,7 @@ internal sealed class WindowViewHostTests
     {
         using (var transport = new InMemoryBridgeTransport())
         {
-            // Protocol 4: routes are served by the window's dispatcher; the transport carries their requests.
+            // Protocol 5: routes are served by the window's dispatcher; the transport carries their requests.
             var dispatcher = BridgeDispatcher.For(transport);
             var route = new AwaitingRoute();
             var binding = dispatcher.RegisterRoute("await", route);
@@ -145,7 +145,7 @@ internal sealed class WindowViewHostTests
             using var afterName = generatedReactiveHost.RawSnapshot();
             Require(afterName.RootElement.GetProperty("state").GetProperty("canSave").GetBoolean(),
                 "CanExecuteChanged from the generated ReactiveUI command did not reach the bridge state.");
-            // Protocol 4: the reply carries the revision; the state at it includes the command's effects.
+            // Protocol 5: the reply carries the revision; the state at it includes the command's effects.
             var saveReply = await driver.ExecuteAsync(vm => vm.SaveCommand);
             Require(saveReply.Succeeded && saveReply.State?.Read(vm => vm.SaveCount) == 1,
                 $"The generated asynchronous ReactiveUI command did not return its successful state: {saveReply}");

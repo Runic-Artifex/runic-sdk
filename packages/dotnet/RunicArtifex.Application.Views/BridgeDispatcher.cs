@@ -4,7 +4,7 @@ using Microsoft.Extensions.Logging;
 
 namespace RunicArtifex.Application.Views;
 
-// The Views protocol 4 producer's request dispatcher of one window (specs/application/README.md). It serves the
+// The Views protocol 5 producer's request dispatcher of one window (specs/application/README.md). It serves the
 // window's IBridgeTransport and owns what belongs to a connection rather than to a route:
 //
 // - the handshake: hello, the protocol and implementation check, the features each side implements, and the requests
@@ -23,7 +23,7 @@ namespace RunicArtifex.Application.Views;
 // Every bridge of a window shares the dispatcher of the window's transport (For).
 internal sealed partial class BridgeDispatcher : IBridgeRequestHandler
 {
-    internal const int ProtocolVersion = 4;
+    internal const int ProtocolVersion = 5;
     internal const string ImplementationName = "RunicArtifex.Application.Views";
     // A pending receive answers with an empty list after this long (specs/application/README.md, "receive").
     internal static readonly TimeSpan ReceiveTimeout = TimeSpan.FromSeconds(25);

@@ -1,7 +1,8 @@
-// Reading the messages of Views protocol 4 (specs/application/README.md, "Message catalogue"). The runtime parses
+// Reading the messages of Views protocol 5 (specs/application/README.md, "Message catalogue"). The runtime parses
 // each reply and push once here; members a message does not need are ignored, so producers may add members.
 import { BridgeError, decodeFailureDetail, type BridgeErrorKind, type BridgeErrorReason } from "./errors.js";
 import { hostedRegionPushKinds, invalidHostedRegionPush, type HostedRegionPush } from "./hosted-region-wire.js";
+import { bridgeProtocol } from "./version.js";
 
 export type Message = Readonly<Record<string, unknown>>;
 
@@ -67,11 +68,11 @@ export type Push =
   | Message & { readonly kind: "frame"; readonly route: string; readonly baseRevision: number; readonly revision: number; readonly changes: readonly Change[] }
   | Message & { readonly kind: "failure"; readonly route: string; readonly revision: number; readonly error: ReplyError }
   | Message & { readonly kind: "operation"; readonly route: string; readonly member: string; readonly operation: string; readonly contract: string; readonly status: Message }
-  | Message & { readonly kind: "interaction"; readonly route: string; readonly presentation: string; readonly requestId: string; readonly ownerEpoch: number;
+  | Message & { readonly kind: "interaction"; readonly route: string; readonly presentation: string; readonly requestId: string; readonly ownerSequence: number;
     /** Absent, with open-ended-interactions/1, for a request without a deadline. */
     readonly name: string; readonly contract: string; readonly expiresAt?: string; readonly input: unknown }
   | Message & { readonly kind: "interaction-cancelled"; readonly route: string; readonly presentation: string; readonly requestId: string;
-    readonly ownerEpoch: number; readonly message?: string }
+    readonly ownerSequence: number; readonly message?: string }
   | Message & { readonly kind: "menu-bar"; readonly route: string; readonly state: Message }
   /** view-requests/1: a one-way request for a presentation, handled once the page painted `route` at `revision`. */
   | Message & { readonly kind: "view-request"; readonly route: string; readonly presentation: string; readonly revision: number;
@@ -144,7 +145,7 @@ function validError(value: unknown): value is ReplyError {
 }
 
 const replyMembers: Readonly<Record<string, (reply: Message) => boolean>> = {
-  hello: reply => reply["protocol"] !== 4 || isObject(reply["implementation"]) && isString(reply["implementation"]["name"])
+  hello: reply => reply["protocol"] !== bridgeProtocol || isObject(reply["implementation"]) && isString(reply["implementation"]["name"])
     && isString(reply["implementation"]["version"])
     // `release` (since 0.24): the producer's Runic release, which the runtime compares with its own.
     && (reply["release"] === undefined || isString(reply["release"]))
@@ -310,13 +311,13 @@ export function readPush(text: unknown): PushReading {
         return invalid("The operation push is invalid.");
       break;
     case "interaction":
-      if (!isString(push["presentation"]) || !isString(push["requestId"]) || !isSafe(push["ownerEpoch"]) || !isString(push["name"])
+      if (!isString(push["presentation"]) || !isString(push["requestId"]) || !isSafe(push["ownerSequence"]) || !isString(push["name"])
         || !isString(push["contract"]) || push["expiresAt"] !== undefined && (!isString(push["expiresAt"]) || !offsetDateTime.test(push["expiresAt"]))
         || !has(push, "input"))
         return invalid("The interaction push is invalid.");
       break;
     case "interaction-cancelled":
-      if (!isString(push["presentation"]) || !isString(push["requestId"]) || !isSafe(push["ownerEpoch"])
+      if (!isString(push["presentation"]) || !isString(push["requestId"]) || !isSafe(push["ownerSequence"])
         || push["message"] !== undefined && !isString(push["message"])) return invalid("The interaction cancellation is invalid.");
       break;
     case "menu-bar":

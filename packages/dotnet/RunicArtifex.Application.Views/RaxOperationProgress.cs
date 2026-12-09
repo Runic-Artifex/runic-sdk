@@ -2,7 +2,7 @@ namespace RunicArtifex.Application.Views;
 
 /// <summary>
 /// Reports the progress of the operation whose command runs on the current asynchronous flow
-/// (Views protocol 4, "Progress").
+/// (Views protocol 5, "Progress").
 /// </summary>
 /// <remarks>
 /// <para>

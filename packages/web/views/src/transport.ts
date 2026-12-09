@@ -5,7 +5,7 @@ import { bridgeProtocol } from "./version.js";
 import { bridgeOf, currentSlots, isDisposedSlots, type Slots } from "./scope.js";
 
 /**
- * The host bridge a host script installs as `globalThis.__raxBridge` (Views protocol 4, specs/application,
+ * The host bridge a host script installs as `globalThis.__raxBridge` (Views protocol 5, specs/application,
  * "Host bridge"), or that `createRaxInstance` is given. Messages cross it as JSON text; the Views runtime parses each
  * one once.
  */
@@ -127,7 +127,7 @@ export function reportProtocolMismatch(slots: Slots, error: BridgeError, bridge:
   emitBridgeDiagnostic(slots, { kind: "error", code: "protocol", message: error.message, error, ...(error.route === undefined ? {} : { route: error.route }) });
 }
 
-/** The error of a host that speaks another protocol. `host` describes it, such as "uses Views protocol 5". */
+/** The error of a host that speaks another protocol. `host` describes it, such as "uses Views protocol 6". */
 export function protocolMismatchError(host: string): BridgeError {
   return new BridgeError("failed", `The .NET host ${host}, but this client implements protocol ${bridgeProtocol}, so the View ` +
     "cannot connect. Use RunicArtifex.Application.Views and @runic-artifex/views of one release, rebuild so the generated clients " +

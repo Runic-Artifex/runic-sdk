@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "state-changes.checked-field-version-counts-each-change.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "state-changes",
   "roles": ["producer"],
   "description": "A checked field's version counts the field's changes, not revisions: it starts at 0 and takes 1 more for each change the model announces, also of an equal value, and for each write the producer applies. Two announced changes in one unit publish one set with the version 2 more (state-changes.md, \"Members\").",
@@ -22,7 +22,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -32,7 +32,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {
           "name": {"$any":"string","default":"conformance-producer"},
           "version": {"$any":"string","default":"1.0.0"}

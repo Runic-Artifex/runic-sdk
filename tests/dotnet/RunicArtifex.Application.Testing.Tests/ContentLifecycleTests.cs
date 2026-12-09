@@ -34,7 +34,7 @@ public sealed class ContentLifecycleTests
         Require(views.Detached == 1, "Closing the former connection did not release its View.");
         Require(Open(transport, route, "page", "connection-two") == "ok" && views.Attached == 2,
             "The reconnected browser could not reopen its presentation.");
-        // Protocol 4: the session is in the hello, and a closed connection's session cannot greet again.
+        // Protocol 5: the session is in the hello, and a closed connection's session cannot greet again.
         Require(Hello(transport, "connection-one", "page-session-one") == "released",
             "The closed connection could resume its former browser session.");
     }

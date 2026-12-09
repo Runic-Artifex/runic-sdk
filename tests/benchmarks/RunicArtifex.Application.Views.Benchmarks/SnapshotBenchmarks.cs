@@ -156,7 +156,7 @@ public sealed class HostTransport : IBridgeTransport, IDisposable
         if (!_greeted)
         {
             _greeted = true;
-            _ = Send("{\"kind\":\"hello\",\"protocol\":4,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}}");
+            _ = Send("{\"kind\":\"hello\",\"protocol\":5,\"session\":\"benchmarks\",\"client\":{\"name\":\"benchmarks\",\"version\":\"1.0.0\"}}");
         }
         return Send(json);
     }

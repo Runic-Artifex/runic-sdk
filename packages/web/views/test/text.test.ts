@@ -158,7 +158,7 @@ test("without text-splice/1 checked writes send whole values", async () => {
   const bridge = fresh();
   bridge.view("doc", { state: { body: large, title: "t" }, texts: ["body", "title"], checkedFields: ["body"] });
   bridge.intercept(call => call.kind === "hello"
-    ? { ok: true, protocol: 4, implementation: { name: "RunicArtifex.Application.Views", version: "0.13.0" } } : undefined);
+    ? { ok: true, protocol: 5, implementation: { name: "RunicArtifex.Application.Views", version: "0.13.0" } } : undefined);
   const client = await connectView<State>({ contract: "Tests.Doc:fp", route: "doc", members, texts: ["body", "title"], checkedFields: ["body"] });
   await client.write("body", { requestId: "w-1", expectedVersion: 0, expectedValue: large, value: `${large}!` }, String);
   assert.equal(writes(bridge)[0]!["value"], `${large}!`);
@@ -169,7 +169,7 @@ test("without text-splice/1 setters send whole values", async () => {
   const bridge = fresh();
   document(bridge);
   bridge.intercept(call => call.kind === "hello"
-    ? { ok: true, protocol: 4, implementation: { name: "RunicArtifex.Application.Views", version: "0.13.0" } } : undefined);
+    ? { ok: true, protocol: 5, implementation: { name: "RunicArtifex.Application.Views", version: "0.13.0" } } : undefined);
   const client = await connect();
   await client.set("body", large + "!");
   assert.equal(sets(bridge)[0]!["value"], large + "!");

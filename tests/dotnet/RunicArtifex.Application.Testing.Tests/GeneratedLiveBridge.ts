@@ -1,6 +1,6 @@
 // The page bridge of a generated-client harness that GeneratedClientLiveHost.cs runs: requests and steps go to the
 // .NET test as marked lines on standard output, and its replies and pushes come back as lines on standard input. The
-// generated clients therefore talk Views protocol 4 to real generated bridges.
+// generated clients therefore talk Views protocol 5 to real generated bridges.
 import type { RaxBridgeClient } from "@runic-artifex/views";
 
 const marker = "\u0001runic-live ";

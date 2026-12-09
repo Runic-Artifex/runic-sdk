@@ -317,7 +317,7 @@ async function handle(op: string, args: any): Promise<unknown> {
       return {
         protocol: "rax.conformance-adapter/1",
         implementation: { id: "ts-client", name: packageJson.name, version: packageJson.version },
-        corpora: ["views/4"],
+        corpora: ["views/5"],
         roles: ["client"],
         features: await clientFeatures(),
         capabilities: ["virtual-clock"],

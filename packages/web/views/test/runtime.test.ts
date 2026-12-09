@@ -252,7 +252,7 @@ test("a runtime of another protocol or Bridge at the shared key is replaced", as
   const client = await connectCounter();
   const runtime = host[runtimeKey] as { protocol?: number; operations?: Map<string, unknown>; routes: Map<string, unknown> };
   assert.notEqual(runtime, legacy);
-  assert.equal(runtime.protocol, 4);
+  assert.equal(runtime.protocol, 5);
   assert.ok(runtime.operations instanceof Map);
   assert.ok(runtime.routes.has("counter"));
   assert.equal(legacy.routes.size, 0);

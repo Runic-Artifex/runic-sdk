@@ -92,7 +92,7 @@ internal sealed class ProofTransport : IBridgeTransport, IDisposable
         if (!_greeted)
         {
             _greeted = true;
-            await SendAsync("""{"kind":"hello","protocol":4,"session":"reactive","client":{"name":"reactive-proof","version":"1.0.0"}}""");
+            await SendAsync("""{"kind":"hello","protocol":5,"session":"reactive","client":{"name":"reactive-proof","version":"1.0.0"}}""");
         }
         return await SendAsync(json);
     }

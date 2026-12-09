@@ -35,7 +35,7 @@ function installHost(options: { features?: readonly string[]; stack?: (string | 
     async request(text) {
       const message = JSON.parse(text) as Record<string, unknown>;
       if (message["kind"] === "hello")
-        return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features,
+        return JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features,
           ...(features.includes("navigation-path/1") && pathAtHello ? { navigationPath: stack.at(-1) ?? null } : {}) });
       if (message["kind"] !== "navigation")
         return JSON.stringify({ ok: false, error: { kind: "rejected", reason: "invalid-request", message: "unexpected" } });

@@ -243,7 +243,7 @@ export class ApplicationRun {
     }
     const features: string[] = step.features ?? [];
     const hello = JSON.parse(
-      await transport.request(JSON.stringify({ kind: "hello", protocol: 4, session: randomUUID(), client: { name: "rax-conformance", version: "1.0.0" }, features }), this.waitMs),
+      await transport.request(JSON.stringify({ kind: "hello", protocol: 5, session: randomUUID(), client: { name: "rax-conformance", version: "1.0.0" }, features }), this.waitMs),
     );
     this.connections.set(name, { page, transport, hello });
     check(hello.ok === true, `the hello was answered ${show(hello)}`);

@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "handshake.second-hello.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "handshake",
   "roles": ["producer"],
   "description": "A second hello on a connection is rejected with invalid-request.",
@@ -19,7 +19,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -29,7 +29,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
       },
@@ -38,7 +38,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session2"},
         "client": {"name":"conformance-client","version":"1.0.0"}
       },
@@ -48,7 +48,7 @@
       "receive": {
         "ok": false,
         "error": {"kind":"rejected","reason":"invalid-request","message":{"$any":"string","default":"…"}},
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string"},"version":{"$any":"string"}}
       },
       "replyTo": "again"

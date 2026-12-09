@@ -1,6 +1,6 @@
 import type { BridgeErrorKind, BridgeErrorReason, BridgeFailureDetail } from "./errors.js";
 import type { RaxBridgeClient } from "./transport.js";
-import { viewsVersion } from "./version.js";
+import { bridgeProtocol, viewsVersion } from "./version.js";
 import { applySplice, producerSplices, textSpliceFeature } from "./text.js";
 import { insertRows } from "./collections.js";
 import { flushNotifications } from "./notifications.js";
@@ -461,7 +461,7 @@ export interface MockCall {
 export type MockInterceptor = (request: MockCall) =>
   Readonly<Record<string, unknown>> | undefined | Promise<Readonly<Record<string, unknown>> | undefined>;
 
-/** An in-memory `__raxBridge`: a Views protocol 4 producer for generated clients without .NET. */
+/** An in-memory `__raxBridge`: a Views protocol 5 producer for generated clients without .NET. */
 export interface MockBridge extends RaxBridgeClient {
   /** Every request in order, including `hello` and rejected ones. */
   readonly calls: readonly MockCall[];
@@ -1489,14 +1489,14 @@ export function createMockBridge(options: MockBridgeOptions = {}): MockBridge {
     view.requests.set(request.requestId, request);
     options.signal?.addEventListener("abort", () => {
       if (!view.requests.delete(request.requestId)) return;
-      pushMessage({ kind: "interaction-cancelled", route: view.route, presentation: presentation.id, requestId: request.requestId, ownerEpoch: 1,
+      pushMessage({ kind: "interaction-cancelled", route: view.route, presentation: presentation.id, requestId: request.requestId, ownerSequence: 1,
         message: "The interaction was cancelled." });
       request.reply.resolve({ kind: "cancelled" });
     }, { once: true });
     const timeout = options.timeout ?? defaultInteractionTimeout;
     const lifetime = Number.isFinite(timeout) ? timeout : connection.features.has(openEndedInteractionsFeature) ? undefined : maximumInteractionTimeout;
     pushMessage({
-      kind: "interaction", route: view.route, presentation: presentation.id, requestId: request.requestId, ownerEpoch: 1, name,
+      kind: "interaction", route: view.route, presentation: presentation.id, requestId: request.requestId, ownerSequence: 1, name,
       contract: handler.contract, ...(lifetime === undefined ? {} : { expiresAt: new Date(Date.now() + lifetime).toISOString().replace(/\.\d{3}Z$/, "Z") }),
       input,
     });
@@ -1696,9 +1696,9 @@ export function createMockBridge(options: MockBridgeOptions = {}): MockBridge {
     }
     const kind = call.kind;
     if (kind === "hello") {
-      const identity = { protocol: 4, implementation: mockImplementation };
-      if (message["protocol"] !== 4) return refuseHeld({ ok: false, ...identity, error: { kind: "failed", reason: "protocol-mismatch",
-        message: `The mock implements Views protocol 4, but the client sent protocol ${String(message["protocol"])}.` } });
+      const identity = { protocol: bridgeProtocol, implementation: mockImplementation };
+      if (message["protocol"] !== bridgeProtocol) return refuseHeld({ ok: false, ...identity, error: { kind: "failed", reason: "protocol-mismatch",
+        message: `The mock implements Views protocol ${String(bridgeProtocol)}, but the client sent protocol ${String(message["protocol"])}.` } });
       const client = message["client"];
       if (connection.session !== undefined || typeof message["session"] !== "string" || !isRecord(client)
         || typeof client["name"] !== "string" || client["name"].length < 1 || client["name"].length > 128

@@ -1,5 +1,5 @@
 // The Desktop surface serves webui.js; Views clients consume this small,
-// host-neutral Bridge client (Views protocol 4, specs/application/README.md,
+// host-neutral Bridge client (Views protocol 5, specs/application/README.md,
 // "Host bridge (page)") instead of the Desktop transport directly.
 (() => {
   // webui.js installs __raxDesktopViews before this script runs: the Views
@@ -26,16 +26,16 @@
   // A page of protocol 3 calls named functions instead; it gets a reply that
   // makes it report its protocol diagnostic, and nothing reaches the host.
   const releasedReply = '{"ok":false,"state":null,"error":{"kind":"released","message":"This View was released."}}';
-  const snapshotReply = '{"ok":true,"state":{"revision":0},"error":null,"protocol":4}';
+  const snapshotReply = '{"ok":true,"state":{"revision":0},"error":null,"protocol":5}';
   // A protocol-3 page, or a wrapper written for it, calls call(name) and sees only released Views: say why, once.
   let legacyCallReported = false;
   const legacyCall = name => {
     if (!legacyCallReported) {
       legacyCallReported = true;
       console.warn(`Runic: this page called __raxBridge.call(${JSON.stringify(String(name))}), the Views protocol 3 API. ` +
-        "This host speaks Views protocol 4 and answers call() only with a released View, so nothing reaches .NET. " +
+        "This host speaks Views protocol 5 and answers call() only with a released View, so nothing reaches .NET. " +
         "Rebuild the frontend with the matching @runic-artifex/views and reload; code that calls the host bridge itself " +
-        "sends protocol 4 messages with __raxBridge.request(message).");
+        "sends protocol 5 messages with __raxBridge.request(message).");
     }
     return Promise.resolve(typeof name === "string" && name.endsWith("Snapshot") ? snapshotReply : releasedReply);
   };

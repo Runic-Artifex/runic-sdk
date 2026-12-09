@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "edits.a-path-write-of-a-nested-field.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "edits",
   "roles": ["producer"],
   "requires": ["field-paths/1"],
@@ -21,8 +21,8 @@
   "arrange": {"model":{"billing":{"name":"Acme","address":{"street":"","city":"Bern"}}}},
   "steps": [
     {"connect":"c1"},
-    {"send":{"kind":"hello","protocol":4,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","field-paths/1"]}},"id":"hello-c1"},
-    {"receive":{"ok":true,"protocol":4,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","field-paths/1"]}},"replyTo":"hello-c1"},
+    {"send":{"kind":"hello","protocol":5,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","field-paths/1"]}},"id":"hello-c1"},
+    {"receive":{"ok":true,"protocol":5,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1","field-paths/1"]}},"replyTo":"hello-c1"},
     {"send":{"kind":"open","route":"invoice","presentation":{"$id":"presentation"}},"id":"open-invoice"},
     {"receive":{"ok":true,"revision":0,"state":{"address":{"street":"","city":""},"billing":{"name":"Acme","address":{"street":"","city":"Bern"}},"lines":[]},"fields":{"address":{"version":0},"billing":{"version":0}},"presentation":"ok"},"replyTo":"open-invoice"},
     {"send":{"kind":"write","route":"invoice","member":"billing","path":["address","street"],"requestId":{"$id":"streetId"},"expectedVersion":0,"expectedValue":"","value":"Main Street 1"},"id":"street"},

@@ -194,7 +194,7 @@ public sealed class TextSpliceTests
     private const string Open = """{"kind":"open","route":"splice","presentation":"p-1"}""";
 
     private static string Hello(string session, bool features = true) =>
-        """{"kind":"hello","protocol":4,"session":""" + "\"" + session + "\"" + ""","client":{"name":"test","version":"1.0.0"}"""
+        """{"kind":"hello","protocol":5,"session":""" + "\"" + session + "\"" + ""","client":{"name":"test","version":"1.0.0"}"""
         + (features ? ""","features":["text-splice/1"]""" : "") + "}";
 
     private static string SetSplice(string member, int edit, string splice) =>

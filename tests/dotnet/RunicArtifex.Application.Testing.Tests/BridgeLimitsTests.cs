@@ -61,7 +61,7 @@ internal sealed class BridgeLimitsTests
             writer.WriteString("route", route);
             writer.WriteString("presentation", "page-1");
             writer.WriteString("requestId", "unknown");
-            writer.WriteNumber("ownerEpoch", 1);
+            writer.WriteNumber("ownerSequence", 1);
             writer.WriteString("name", "confirm");
             writer.WriteString("contract", "c");
             writer.WriteString("outcome", "answered");
@@ -162,7 +162,7 @@ internal sealed class BridgeLimitsTests
         while (model.Held < 64 && DateTime.UtcNow < deadline) await Task.Delay(10);
         Require(model.Held == 64, $"Only {model.Held} awaited commands started.");
 
-        // Protocol 4 names the limit: rejected with the reason capacity.
+        // Protocol 5 names the limit: rejected with the reason capacity.
         RequireRejected(await host.Transport.CommandAsync(route, "hold"), "capacity", "A 65th awaited command was not rejected.");
         Require(model.Held == 64, "The 65th awaited command ran.");
         // Availability is checked before the capacity (#1370).

@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "state-changes.keys-a-withheld-publication-takes-a-revision.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "state-changes",
   "roles": ["producer"],
   "description": "A publication withheld for invalid keys takes the next revision, which its failure push carries, although no state or frame has it. Once the keys are valid again, the next publication takes a later revision: a frame on the last published revision whose collection is a set of its field (state-changes.md, \"Invalid keys\").",
@@ -20,7 +20,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -30,7 +30,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {
           "name": {"$any":"string","default":"conformance-producer"},
           "version": {"$any":"string","default":"1.0.0"}

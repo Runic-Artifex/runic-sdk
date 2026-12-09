@@ -300,7 +300,7 @@ public sealed class RaxTestPresentation<TModel> : IDisposable where TModel : cla
                 writer.WriteString("kind", "interaction-reply");
                 writer.WriteString("presentation", Id);
                 writer.WriteString("requestId", requestId);
-                writer.WriteNumber("ownerEpoch", request.GetProperty("ownerEpoch").GetInt64());
+                writer.WriteNumber("ownerSequence", request.GetProperty("ownerSequence").GetInt64());
                 writer.WriteString("name", name);
                 writer.WriteString("contract", request.GetProperty("contract").GetString());
                 writer.WriteString("outcome", outcome);

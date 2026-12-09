@@ -1,6 +1,6 @@
 {
   "format": "rax.conformance-status/1",
-  "corpus": {"id":"views/4"},
+  "corpus": {"id":"views/5"},
   "implementation": {"id":"dotnet-views","roles":["producer"],"maturity":"stable"},
   "cases": {
     "canonical.jcs-testdata.arrays": {"status":"pass"},

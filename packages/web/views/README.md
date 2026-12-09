@@ -1275,7 +1275,7 @@ specified in
 
 ## Developing without .NET
 
-`@runic-artifex/views/mock` provides an in-memory Bridge, a Views protocol 4
+`@runic-artifex/views/mock` provides an in-memory Bridge, a Views protocol 5
 producer. Install it before the first `connect<Name>()` call, for example in a
 Vite `mock` mode:
 
@@ -1519,7 +1519,7 @@ The mock follows the .NET producer where a client can observe it, and its
 replies and pushes are checked against the
 [conformance corpus](https://github.com/Runic-Artifex/sdk/tree/main/specs/application/conformance):
 
-- `hello` answers protocol 4 and the implementation `@runic-artifex/views/mock`;
+- `hello` answers protocol 5 and the implementation `@runic-artifex/views/mock`;
   a client of another protocol gets `protocol-mismatch`.
 - Replies name the revision that includes their effects, and the frame of that
   revision is pushed before the reply. Collection frames match the .NET producer

@@ -3,7 +3,7 @@
   "id": "query-collections.a-changed-row-raises-the-version-and-the-page-reloads-its-range.v1",
   "contract": {
     "id": "rax.views",
-    "version": 4
+    "version": 5
   },
   "set": "query-collections",
   "roles": [
@@ -65,7 +65,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {
           "$id": "session"
         },
@@ -92,7 +92,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {
           "name": {
             "$any": "string",

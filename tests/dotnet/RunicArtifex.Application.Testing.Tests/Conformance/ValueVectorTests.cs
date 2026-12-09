@@ -6,7 +6,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Testing.Tests.Conformance;
 
-// The value vectors of the Views protocol 4 conformance corpus (specs/application/conformance/vectors/values, README
+// The value vectors of the Views protocol 5 conformance corpus (specs/application/conformance/vectors/values, README
 // "Values") against BridgeWire, the readers and writers that generated codecs call. Each case decodes the input; a
 // valid input's encoding must be the normal form in `expect`, and an invalid one must fail as invalid input.
 public sealed class ValueVectorTests

@@ -1,4 +1,4 @@
-// The Views protocol 4 corpus (specs/application/conformance) as a list of cases: one per vector case and per
+// The Views protocol 5 corpus (specs/application/conformance) as a list of cases: one per vector case and per
 // scenario, in a stable order. A vector case has its file's roles, both when the file names none (README "Vectors");
 // a read-request case carries its file's hello, which is part of its hash, and a case may require features.
 import { createHash } from "node:crypto";

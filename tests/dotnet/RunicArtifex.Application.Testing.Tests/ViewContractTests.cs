@@ -23,7 +23,7 @@ internal sealed class ViewContractTests
         var contract = BridgeRequests.OperationContract<GeneratedInteractionViewModel>();
 
         using (var hello = JsonDocument.Parse(host.Transport.Request(
-            """{"kind":"hello","protocol":4,"session":"s-contract","client":{"name":"t","version":"1"},"features":["view-contract/1"]}""",
+            """{"kind":"hello","protocol":5,"session":"s-contract","client":{"name":"t","version":"1"},"features":["view-contract/1"]}""",
             "development", "development-client")))
             Require(hello.RootElement.GetProperty("features").EnumerateArray().Any(feature => feature.GetString() == "view-contract/1"),
                 $"The hello reply does not list view-contract/1: {hello.RootElement}");
@@ -33,7 +33,7 @@ internal sealed class ViewContractTests
                 $"The open reply does not name {contract}: {opened.RootElement}");
 
         Require(host.Transport.Request(
-            """{"kind":"hello","protocol":4,"session":"s-plain","client":{"name":"t","version":"1"},"features":[]}""",
+            """{"kind":"hello","protocol":5,"session":"s-plain","client":{"name":"t","version":"1"},"features":[]}""",
             "production", "production-client").StartsWith("{\"ok\":true", StringComparison.Ordinal), "The hello was refused.");
         using (var opened = JsonDocument.Parse(host.Transport.Open("generatedInteraction", "p-production", "production", "production-client")))
             Require(opened.RootElement.GetProperty("presentation").GetString() == "ok" && !opened.RootElement.TryGetProperty("contract", out _),

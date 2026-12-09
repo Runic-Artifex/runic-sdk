@@ -35,7 +35,7 @@ if (commandResult != 42) throw new InvalidOperationException("The Reactive flavo
 using (var transport = new InMemoryBridgeTransport())
 using (new FlavorModelBridge(transport, model))
 {
-    _ = await transport.RequestAsync("""{"kind":"hello","protocol":4,"session":"flavor","client":{"name":"flavor-proof","version":"1.0.0"}}""");
+    _ = await transport.RequestAsync("""{"kind":"hello","protocol":5,"session":"flavor","client":{"name":"flavor-proof","version":"1.0.0"}}""");
     for (var execution = 0; execution < 100; execution++)
     {
         var replyJson = await transport.RequestAsync(Command("count"));

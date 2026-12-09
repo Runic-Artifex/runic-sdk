@@ -49,7 +49,7 @@ internal sealed class InteractionFixture
                 "An already-cancelled command was delivered to an interaction handler.");
         }
 
-        // Protocol 4: the presentation registers its handlers with open (generation 0) or interactions; the producer
+        // Protocol 5: the presentation registers its handlers with open (generation 0) or interactions; the producer
         // pushes interaction requests to the presentation's connection, and the page answers with interaction-reply.
         var pushes = new Pushes(transport);
         RequireOpen(transport.Open(route, "present-a", "connection-a", "client-a", Handlers()),
@@ -183,7 +183,7 @@ internal sealed class InteractionFixture
         writer.WriteString("route", route);
         writer.WriteString("presentation", presentation);
         writer.WriteString("requestId", request.GetProperty("requestId").GetString());
-        writer.WriteNumber("ownerEpoch", request.GetProperty("ownerEpoch").GetInt64());
+        writer.WriteNumber("ownerSequence", request.GetProperty("ownerSequence").GetInt64());
         writer.WriteString("name", "confirmDelete");
         writer.WriteString("contract", "testing.confirmDelete.v1");
         writer.WriteString("outcome", "answered");

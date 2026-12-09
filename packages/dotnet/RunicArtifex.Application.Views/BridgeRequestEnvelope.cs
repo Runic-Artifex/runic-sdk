@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace RunicArtifex.Application.Views;
 
-// One Views protocol 4 request whose envelope was read and checked against the message catalogue
+// One Views protocol 5 request whose envelope was read and checked against the message catalogue
 // (specs/application/README.md, "Message catalogue"): the members each kind requires, their JSON types and the
 // identifier, integer, route and contract grammars. Whether a route or member exists is the route handler's question.
 // Handlers read the other members (value, input, handlers, output) from Root; a member the catalogue requires is
@@ -217,7 +217,7 @@ internal sealed class BridgeRequestEnvelope : IDisposable
             case "interaction-reply":
                 return Identifier(root, "presentation")
                     ?? Identifier(root, "requestId")
-                    ?? Integer(root, "ownerEpoch", minimum: 0)
+                    ?? Integer(root, "ownerSequence", minimum: 0)
                     ?? String(root, "name")
                     ?? String(root, "contract")
                     ?? Outcome(root);

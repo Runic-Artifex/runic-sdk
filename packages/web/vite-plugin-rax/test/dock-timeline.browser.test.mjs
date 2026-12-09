@@ -71,7 +71,7 @@ globalThis.__raxBridge = {
     const reply = value => Promise.resolve(JSON.stringify(value));
     switch (message.kind) {
       // A .NET host in Development measures each handler (handler-timing/1, #958).
-      case "hello": return reply({ ok: true, protocol: 4, implementation: { name: "test", version: "0" }, features: ["handler-timing/1"] });
+      case "hello": return reply({ ok: true, protocol: 5, implementation: { name: "test", version: "0" }, features: ["handler-timing/1"] });
       case "open": return reply({ ok: true, presentation: "ok", revision, state: { title: "" } });
       case "command": {
         saves++;

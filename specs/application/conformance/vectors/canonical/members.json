@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "canonical.members",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "canonical",
   "description": "Member order and duplicate member names.",
   "roles": ["producer"],

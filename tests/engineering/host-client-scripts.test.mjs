@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
 
-// The page-side host scripts of Views protocol 4 (specs/application/README.md,
+// The page-side host scripts of Views protocol 5 (specs/application/README.md,
 // "Host bridge (page)" and "receive"). Each runs in a vm context with fakes of
 // the host's own script.
 const root = resolve(import.meta.dir, "../..");
@@ -52,7 +52,7 @@ for (const script of scripts) {
     const context = load(script);
     context.webui = { isConnected: () => true, allowNavigation() {}, call: async name => { sent.push(name); return ""; } };
     const bridge = context.__raxBridge;
-    expect(await bridge.call("counterSnapshot")).toBe('{"ok":true,"state":{"revision":0},"error":null,"protocol":4}');
+    expect(await bridge.call("counterSnapshot")).toBe('{"ok":true,"state":{"revision":0},"error":null,"protocol":5}');
     expect(await bridge.call("counterIncrement", "{}")).toBe(
       '{"ok":false,"state":null,"error":{"kind":"released","message":"This View was released."}}');
     expect(await bridge.call("__raxOperationWait")).toBe(
@@ -122,7 +122,7 @@ test("rax-desktop-views.js sends a request on __raxViews and resolves with the r
     allowNavigation: status => { allowed = status; },
     call: async (name, ...args) => { calls.push([name, ...args, allowed]); return '{"ok":true}'; },
   });
-  const message = '{"kind":"hello","protocol":4,"session":"s","client":{"name":"c","version":"0"}}';
+  const message = '{"kind":"hello","protocol":5,"session":"s","client":{"name":"c","version":"0"}}';
   expect(await context.__raxBridge.request(message)).toBe('{"ok":true}');
   expect(calls).toEqual([["__raxViews", message, true]]);
 });
@@ -135,7 +135,7 @@ test("rax-desktop-views.js names the page's session in a request that has none",
   const context = loadDesktop(fakeDesktop(), { isConnected: () => true, call: async (name, message) => { sent.push(message); return '{"ok":true}'; } });
   const bridge = context.__raxBridge;
   await bridge.request('{"kind":"snapshot","route":"before"}');
-  await bridge.request('{"kind":"hello","protocol":4,"session":"s-page","client":{"name":"c","version":"0"}}');
+  await bridge.request('{"kind":"hello","protocol":5,"session":"s-page","client":{"name":"c","version":"0"}}');
   await bridge.request('{"kind":"snapshot","route":"raw"}');
   const own = '{"kind":"snapshot","route":"own","session":"s-page"}';
   await bridge.request(own);
@@ -500,7 +500,7 @@ test("rax-cswebui.js names the session of the page's hello in its receive", asyn
   const bridge = loadCsWebUi(webui).__raxBridge;
   const stop = bridge.onMessage(() => {});
   expect(webui.receives().length).toBe(1);
-  const hello = '{"kind":"hello","protocol":4,"session":"s-page","client":{"name":"t","version":"1"},"features":["request-session/1"]}';
+  const hello = '{"kind":"hello","protocol":5,"session":"s-page","client":{"name":"t","version":"1"},"features":["request-session/1"]}';
   const greeting = bridge.request(hello);
   webui.answer(webui.open(receiveRequest)[0], noHello);
   webui.answer(webui.open(hello)[0], '{"ok":true}');
@@ -528,7 +528,7 @@ test("rax-cswebui.js names the session of the page's hello in its receive", asyn
 test("rax-cswebui.js names the page's session in a request that has none", async () => {
   const webui = fakeCsWebUi();
   const bridge = loadCsWebUi(webui).__raxBridge;
-  const hello = '{"kind":"hello","protocol":4,"session":"s-page","client":{"name":"t","version":"1"}}';
+  const hello = '{"kind":"hello","protocol":5,"session":"s-page","client":{"name":"t","version":"1"}}';
   const greeting = bridge.request(hello);
   webui.answer(webui.open(hello)[0], '{"ok":true}');
   await greeting;
@@ -552,7 +552,7 @@ test("rax-cswebui.js pauses the mailbox until a request settles after no-hello",
 
   // The page's hello settles: the loop resumes.
   const hello = bridge.request('{"kind":"hello"}');
-  webui.answer(webui.open('{"kind":"hello"}')[0], '{"ok":true,"protocol":4}');
+  webui.answer(webui.open('{"kind":"hello"}')[0], '{"ok":true,"protocol":5}');
   await hello;
   await settle();
   expect(webui.receives().length).toBe(2);
@@ -561,7 +561,7 @@ test("rax-cswebui.js pauses the mailbox until a request settles after no-hello",
   expect(received).toEqual(['{"kind":"operation","route":"a"}']);
 });
 
-// Views protocol 4 lets a page send its first requests with the hello (specs/application/README.md, "Handshake"): the
+// Views protocol 5 lets a page send its first requests with the hello (specs/application/README.md, "Handshake"): the
 // script sends them at once, and the producer holds the open until the hello completed, even when WebUI's threads
 // deliver the open first.
 test("rax-cswebui.js sends an open with its hello and resumes the mailbox when the first of them settles", async () => {
@@ -574,7 +574,7 @@ test("rax-cswebui.js sends an open with its hello and resumes the mailbox when t
   const open = bridge.request('{"kind":"open","route":"a"}');
   expect(webui.calls.map(call => call.message).slice(-2)).toEqual(['{"kind":"hello"}', '{"kind":"open","route":"a"}']);
   expect(webui.receives().length).toBe(1);
-  webui.answer(webui.open('{"kind":"hello"}')[0], '{"ok":true,"protocol":4}');
+  webui.answer(webui.open('{"kind":"hello"}')[0], '{"ok":true,"protocol":5}');
   await hello;
   await settle();
   expect(webui.receives().length).toBe(2);
@@ -590,7 +590,7 @@ test("rax-cswebui.js resumes the mailbox at once when the hello settled before i
   bridge.onMessage(() => {});
   // The receive and the hello race; the hello's reply arrives first.
   const hello = bridge.request('{"kind":"hello"}');
-  webui.answer(webui.open('{"kind":"hello"}')[0], '{"ok":true,"protocol":4}');
+  webui.answer(webui.open('{"kind":"hello"}')[0], '{"ok":true,"protocol":5}');
   await hello;
   await settle();
   webui.answer(webui.open(receiveRequest)[0], noHello);

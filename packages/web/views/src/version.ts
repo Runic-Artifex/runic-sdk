@@ -4,7 +4,7 @@
 export const viewsVersion = "0.25.0";
 
 /** The Views protocol this runtime implements (specs/application/README.md). */
-export const bridgeProtocol = 4;
+export const bridgeProtocol = 5;
 
 /** The `client.name` this runtime sends in `hello`. */
 export const clientName = "@runic-artifex/views";

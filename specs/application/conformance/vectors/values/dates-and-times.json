@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "values.dates-and-times",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "values",
   "description": "local-date, local-time, date-time and offset-date-time.",
   "cases": [

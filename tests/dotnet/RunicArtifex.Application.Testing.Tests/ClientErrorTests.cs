@@ -13,8 +13,8 @@ namespace RunicArtifex.Application.Testing.Tests;
 // queries, with every stack line marked, and at most 10 per connection and 30 per window a minute.
 public sealed class ClientErrorTests
 {
-    private const string Hello = """{"kind":"hello","protocol":4,"session":"s-1","client":{"name":"@runic-artifex/views","version":"0.16.0"},"features":["client-errors/1"]}""";
-    private const string HelloWithout = """{"kind":"hello","protocol":4,"session":"s-2","client":{"name":"@runic-artifex/views","version":"0.15.0"},"features":["presented/1"]}""";
+    private const string Hello = """{"kind":"hello","protocol":5,"session":"s-1","client":{"name":"@runic-artifex/views","version":"0.16.0"},"features":["client-errors/1"]}""";
+    private const string HelloWithout = """{"kind":"hello","protocol":5,"session":"s-2","client":{"name":"@runic-artifex/views","version":"0.15.0"},"features":["presented/1"]}""";
 
     [Test]
     public void AReportIsLoggedInThePageCategory()

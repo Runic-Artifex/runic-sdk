@@ -6,7 +6,7 @@ namespace RunicArtifex.Application.Views;
 
 /// <summary>
 /// Renews and observes the presentations of a ViewModel in the pages of every window that presents it
-/// (Views protocol 4, features <c>presentation-epoch/1</c> and <c>presented/1</c>).
+/// (Views protocol 5, features <c>presentation-epoch/1</c> and <c>presented/1</c>).
 /// </summary>
 /// <remarks>
 /// A ViewModel calls these with itself, from any thread, and needs no reference to its window. Pages and hosts of

@@ -30,7 +30,7 @@ globalThis.__raxBridge = {
     const message = JSON.parse(text);
     requests.push(message);
     if (message.kind === "hello")
-      return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test-producer", version: "1.0.0" }, features: ${features} });
+      return JSON.stringify({ ok: true, protocol: 5, implementation: { name: "test-producer", version: "1.0.0" }, features: ${features} });
     return '{"ok":true}';
   },
   onMessage(listener) { listeners.add(listener); return () => listeners.delete(listener); },

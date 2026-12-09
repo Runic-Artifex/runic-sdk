@@ -90,7 +90,7 @@ internal sealed class PageRemovalTests
         Require(fixture.Diagnostics.IsEmpty, $"Late requests into a released tree reported diagnostics: {Describe(fixture)}");
     }
 
-    // Views protocol 4 over the Desktop wire (P3): the window's one request capability answers no-hello before the
+    // Views protocol 5 over the Desktop wire (P3): the window's one request capability answers no-hello before the
     // handshake, released for a route nothing serves, and refuses a session whose connection closed.
     [Test, NotInParallel(Order = 39)]
     public async Task ViewsRequestsReachTheWindowsDispatcher()
@@ -98,7 +98,7 @@ internal sealed class PageRemovalTests
         await using var fixture = await GuardFixture.OpenAsync<UnguardedWindow>();
         using var timeout = TestTimeouts.Cancellation(TimeSpan.FromSeconds(20));
         var cancellation = timeout.Token;
-        const string Hello = "{\"kind\":\"hello\",\"protocol\":4,\"session\":\"session-1\",\"client\":{\"name\":\"wire\",\"version\":\"0\"}}";
+        const string Hello = "{\"kind\":\"hello\",\"protocol\":5,\"session\":\"session-1\",\"client\":{\"name\":\"wire\",\"version\":\"0\"}}";
         using (var browser = await DesktopWireClient.ConnectAsync(fixture.Surface, cancellation))
         {
             var early = await browser.RequestAsync("{\"kind\":\"snapshot\",\"route\":\"guardedShell\"}", cancellation);

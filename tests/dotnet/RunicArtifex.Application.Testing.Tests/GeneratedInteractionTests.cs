@@ -69,7 +69,7 @@ internal sealed class GeneratedInteractionTests
                 writer.WriteString("route", route);
                 writer.WriteString("presentation", presentation);
                 writer.WriteString("requestId", root.GetProperty("requestId").GetString());
-                writer.WriteNumber("ownerEpoch", root.GetProperty("ownerEpoch").GetInt64());
+                writer.WriteNumber("ownerSequence", root.GetProperty("ownerSequence").GetInt64());
                 writer.WriteString("name", "confirm");
                 writer.WriteString("contract", InteractionContract());
                 writer.WriteString("outcome", "answered");
@@ -104,7 +104,7 @@ internal sealed class GeneratedInteractionTests
         const string connection = "generated-connection";
         var fingerprint = BridgeRequests.GeneratedFingerprint(typeof(GeneratedInteractionViewModel));
         // A current page's hello: BridgeRequests' own lists no features.
-        Require(host.Transport.Request($$"""{"kind":"hello","protocol":4,"session":"s-lifetimes","client":{"name":"t","version":"1"},"features":["open-ended-interactions/1"]}""",
+        Require(host.Transport.Request($$"""{"kind":"hello","protocol":5,"session":"s-lifetimes","client":{"name":"t","version":"1"},"features":["open-ended-interactions/1"]}""",
             connection, client).StartsWith("{\"ok\":true", StringComparison.Ordinal), "The hello was refused.");
         using (var opened = JsonDocument.Parse(host.Transport.Open(route, presentation, connection, client,
             $$"""[{"name":"confirmWithoutDeadline","contract":"{{fingerprint}}:interaction:ConfirmWithoutDeadline"},{"name":"confirmSlowly","contract":"{{fingerprint}}:interaction:ConfirmSlowly"}]""")))
@@ -123,7 +123,7 @@ internal sealed class GeneratedInteractionTests
                 writer.WriteString("route", route);
                 writer.WriteString("presentation", presentation);
                 writer.WriteString("requestId", root.GetProperty("requestId").GetString());
-                writer.WriteNumber("ownerEpoch", root.GetProperty("ownerEpoch").GetInt64());
+                writer.WriteNumber("ownerSequence", root.GetProperty("ownerSequence").GetInt64());
                 writer.WriteString("name", "confirmWithoutDeadline");
                 writer.WriteString("contract", $"{fingerprint}:interaction:ConfirmWithoutDeadline");
                 writer.WriteString("outcome", "answered");

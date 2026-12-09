@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "operations.the-33rd-terminal-operation-expires-the-one-that-ended-first.v1",
-  "contract": {"id": "rax.views", "version": 4},
+  "contract": {"id": "rax.views", "version": 5},
   "set": "operations",
   "roles": ["producer"],
   "requires": [],
@@ -11,8 +11,8 @@
   "arrange": {"model":{}},
   "steps": [
     {"connect":"c1"},
-    {"send":{"kind":"hello","protocol":4,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1"]}},"id":"hello-c1"},
-    {"receive":{"ok":true,"protocol":4,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1"]}},"replyTo":"hello-c1"},
+    {"send":{"kind":"hello","protocol":5,"session":{"$id":"session"},"client":{"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1"]}},"id":"hello-c1"},
+    {"receive":{"ok":true,"protocol":5,"implementation":{"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},"features":{"$any":"array","default":["text-splice/1"]}},"replyTo":"hello-c1"},
     {"send":{"kind":"open","route":"retention","presentation":{"$id":"presentation"}},"id":"open-retention"},
     {"receive":{"ok":true,"revision":0,"state":{"canHold":true},"presentation":"ok"},"replyTo":"open-retention"},
     {"send":{"kind":"start","route":"retention","member":"hold","operation":{"$id":"hold"},"contract":{"$id":"contract"}},"id":"start-hold"},

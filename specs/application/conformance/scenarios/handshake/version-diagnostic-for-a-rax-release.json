@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "handshake.version-diagnostic-for-a-rax-release.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "handshake",
   "roles": ["client"],
   "description": "A producer that names a Runic release other than the client's in its hello reply is reported once with the version diagnostic, whatever its implementation name, and the client keeps working.",
@@ -20,7 +20,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string"},"version":{"$any":"string"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -30,7 +30,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":"conformance-producer","version":"0.0.0-conformance"},
         "release": "0.0.0-conformance"
       },

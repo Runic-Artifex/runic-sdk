@@ -97,7 +97,7 @@ public sealed class WriteSpliceTests
     }
 
     private static string Hello(string session, bool features) =>
-        """{"kind":"hello","protocol":4,"session":""" + "\"" + session + "\"" + ""","client":{"name":"test","version":"1.0.0"}"""
+        """{"kind":"hello","protocol":5,"session":""" + "\"" + session + "\"" + ""","client":{"name":"test","version":"1.0.0"}"""
         + (features ? ""","features":["text-splice/1"]""" : "") + "}";
 
     private static string WriteSplice(string requestId, long expectedVersion, long length, long index, long delete, string text,

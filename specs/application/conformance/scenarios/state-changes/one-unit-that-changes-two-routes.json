@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "state-changes.one-unit-that-changes-two-routes.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "state-changes",
   "roles": ["producer"],
   "description": "One publication unit that changes two routes publishes one frame on each route, and each frame takes its own revision of the window's counter (state-changes.md, \"Publication units\"). The order of the two frames is the producer's.",
@@ -23,7 +23,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {
           "name": {"$any":"string","default":"conformance-client"},
@@ -36,7 +36,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {
           "name": {"$any":"string","default":"conformance-producer"},
           "version": {"$any":"string","default":"1.0.0"}

@@ -30,7 +30,7 @@ globalThis.__raxBridge = {
   onMessage(next) { listener = next; return () => { listener = undefined; }; },
   async request(text) {
     const message = JSON.parse(text);
-    if (message.kind === "hello") return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "bench", version: "0" }, features: [] });
+    if (message.kind === "hello") return JSON.stringify({ ok: true, protocol: 5, implementation: { name: "bench", version: "0" }, features: [] });
     if (message.kind === "open") return JSON.stringify({ ok: true, presentation: "ok", revision: 0, state: states.get(message.route) });
     if (message.kind === "close") return JSON.stringify({ ok: true });
     return JSON.stringify({ ok: false, error: { kind: "rejected", message: `unexpected ${message.kind}` } });

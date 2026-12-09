@@ -4,7 +4,7 @@ using RunicArtifex.Application.Views.Generated;
 namespace RunicArtifex.Application.Views;
 
 /// <summary>
-/// Where a <see cref="ViewRequest{T}"/> goes (Views protocol 4, feature <c>view-requests/1</c>, "View requests").
+/// Where a <see cref="ViewRequest{T}"/> goes (Views protocol 5, feature <c>view-requests/1</c>, "View requests").
 /// </summary>
 /// <remarks>
 /// <see cref="Drop"/> and <see cref="NextMounted"/> select one presentation by the scope of the code that raises the

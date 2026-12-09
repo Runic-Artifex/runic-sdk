@@ -4,7 +4,7 @@ namespace RunicArtifex.Application.Views;
 
 /// <summary>
 /// A file the page uploaded to the Window's host, which a command or setter receives as its input
-/// (Views protocol 4, feature <c>blobs/1</c>).
+/// (Views protocol 5, feature <c>blobs/1</c>).
 /// </summary>
 /// <remarks>
 /// <para>

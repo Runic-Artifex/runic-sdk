@@ -191,7 +191,7 @@ internal sealed class BlobTests
     {
         using var host = Host(new BlobViewModel());
         var hello = await host.Transport.RequestAsync(
-            """{"kind":"hello","protocol":4,"session":"s-blobs","client":{"name":"t","version":"1"},"features":["blobs/1"]}""",
+            """{"kind":"hello","protocol":5,"session":"s-blobs","client":{"name":"t","version":"1"},"features":["blobs/1"]}""",
             "connection-blobs");
         using var reply = JsonDocument.Parse(hello);
         var root = reply.RootElement;
@@ -201,7 +201,7 @@ internal sealed class BlobTests
             && blobs.GetProperty("maximumBytes").GetInt64() == 256L * 1_048_576, $"The grant is wrong: {blobs}");
 
         var plain = await host.Transport.RequestAsync(
-            """{"kind":"hello","protocol":4,"session":"s-plain","client":{"name":"t","version":"1"},"features":[]}""", "connection-plain");
+            """{"kind":"hello","protocol":5,"session":"s-plain","client":{"name":"t","version":"1"},"features":[]}""", "connection-plain");
         Require(!plain.Contains("\"blobs\"", StringComparison.Ordinal), $"A connection without blobs/1 got a grant: {plain}");
     }
 

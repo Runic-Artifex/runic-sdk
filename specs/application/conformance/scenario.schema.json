@@ -13,7 +13,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["id", "version"],
-      "properties": { "id": { "const": "rax.views" }, "version": { "const": 4 } }
+      "properties": { "id": { "const": "rax.views" }, "version": { "const": 5 } }
     },
     "set": { "enum": ["handshake", "state-changes", "replies", "edits", "operations", "presentations", "regions", "navigation", "interactions", "view-requests", "errors", "request-sessions", "query-collections", "blobs"] },
     "roles": {

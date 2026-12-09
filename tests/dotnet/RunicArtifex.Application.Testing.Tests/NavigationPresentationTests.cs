@@ -25,7 +25,7 @@ internal sealed class NavigationPresentationTests
         Exception? failure = null;
         try { window.Host.Root.Snapshot(); }
         catch (Exception error) { failure = error; }
-        // Protocol 4: the snapshot answers failed without the exception, which the window logs.
+        // Protocol 5: the snapshot answers failed without the exception, which the window logs.
         Require(failure is InvalidOperationException && failure.Message.Contains("\"kind\":\"failed\"", StringComparison.Ordinal),
             $"Presenting a ViewModel without a View did not fail the snapshot: {failure}");
         var logged = logs.Errors.SelectMany(Chain).ToArray();
@@ -442,7 +442,7 @@ internal sealed class NavigationPresentationTests
         Require(Shown() == 1, $"The snapshot presents tab {Shown()}, not 1.");
 
         // A frontend selects through a command that returns the request's outcome.
-        // Protocol 4: the reply carries the revision; the state at it includes the selection.
+        // Protocol 5: the reply carries the revision; the state at it includes the selection.
         var reply = await host.Root.ExecuteAsync(vm => vm.SelectTabCommand, "0").WaitScaledAsync(Timeout);
         Require(reply.Succeeded && reply.State?.Get(vm => vm.Tabs).GetInt32() == 0 && tabs.Tabs.SelectedIndex == 0,
             $"The select command did not select the first tab: {reply}");

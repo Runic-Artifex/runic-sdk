@@ -69,7 +69,7 @@ internal static class ConformanceViews
     internal static IConformanceViews Producer { get; } = new DotNetConformanceViews();
 }
 
-// The .NET producer's test Views. The Bridges are written by hand against the generated-code API of protocol 4
+// The .NET producer's test Views. The Bridges are written by hand against the generated-code API of protocol 5
 // (BridgeStateMember, JsonElement setters, ReadInput), so the scenarios fix the members each View has exactly. Their
 // contracts come from the test Views' contract IR (ConformanceContracts), which ConformanceContractTests checks against
 // them.

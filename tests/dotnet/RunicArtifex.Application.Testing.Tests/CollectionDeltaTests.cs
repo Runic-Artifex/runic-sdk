@@ -41,7 +41,7 @@ internal sealed class CollectionDeltaTests
             "The next frame did not continue the previous frame.");
         Require(changes.All(change => change.GetProperty("field").GetString() == "rows"), "A collection-only edit published unrelated state.");
 
-        // Protocol 4: state and collection changes of one unit are one frame, a set of the member beside the add.
+        // Protocol 5: state and collection changes of one unit are one frame, a set of the member beside the add.
         using (BridgeSnapshotBatch.Begin(model)) { model.Items.Add(new(100, "new")); model.Title = "mixed"; }
         using var mixed = await NextAsync(transport, "rows");
         var mixedChanges = Changes(mixed);

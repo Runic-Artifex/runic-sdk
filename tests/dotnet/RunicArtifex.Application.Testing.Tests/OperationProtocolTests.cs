@@ -10,7 +10,7 @@ using TUnit.Core;
 
 namespace RunicArtifex.Application.Testing.Tests;
 
-// Views protocol 4 operations of a window (specs/application/README.md, "Operations"): start, status, watch with
+// Views protocol 5 operations of a window (specs/application/README.md, "Operations"): start, status, watch with
 // throttled progress, the terminal status with its revision, cancel, stream, identity and window close. The
 // conformance scenarios cover the same rules with the test Views; these cases also cover what the scenarios do not.
 public sealed class OperationProtocolTests

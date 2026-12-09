@@ -288,7 +288,7 @@ internal sealed class FormsTests
             await host.Root.SetAsync(vm => vm.UserName, "typed before leaving");
         };
         // The page connects; its hello lists field-flush/1, which the window lists too.
-        using (var hello = JsonDocument.Parse(host.Transport.Request("""{"kind":"hello","protocol":4,"session":"probe","client":{"name":"probe","version":"1"},"features":["field-flush/1"]}""", "probe-connection")))
+        using (var hello = JsonDocument.Parse(host.Transport.Request("""{"kind":"hello","protocol":5,"session":"probe","client":{"name":"probe","version":"1"},"features":["field-flush/1"]}""", "probe-connection")))
             Require(hello.RootElement.GetProperty("features").EnumerateArray().Any(feature => feature.GetString() == "field-flush/1"),
                 "The window does not list field-flush/1.");
         host.Transport.CloseConnection("probe-connection");

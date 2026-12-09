@@ -66,7 +66,7 @@ internal sealed class DataShapeTests
         model.Items.Remove(item);
         Require(await PublishedAsync(host.Root, publication => publication.Sets.Any(set => set.Field == "items" && set.Value.GetArrayLength() == 0)),
             "Removing the item did not publish the new collection.");
-        // Protocol 4 compares members at publication, so a removed item's change publishes nothing either way; the
+        // Protocol 5 compares members at publication, so a removed item's change publishes nothing either way; the
         // revision stays and no frame follows.
         using var beforeRemovedChange = host.RawSnapshot();
         item.Name = "removed";

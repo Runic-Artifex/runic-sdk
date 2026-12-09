@@ -1,7 +1,7 @@
 {
   "format": "rax.views.scenario/1",
   "id": "replies.revision-timeout.v1",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "set": "replies",
   "roles": ["client"],
   "description": "If the route has not reached a reply's revision 5 seconds after the reply, the client reads a snapshot, resolves the call after it and reports revision-timeout.",
@@ -24,7 +24,7 @@
     {
       "send": {
         "kind": "hello",
-        "protocol": 4,
+        "protocol": 5,
         "session": {"$id":"session"},
         "client": {"name":{"$any":"string","default":"conformance-client"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
@@ -34,7 +34,7 @@
     {
       "receive": {
         "ok": true,
-        "protocol": 4,
+        "protocol": 5,
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["text-splice/1"]}
       },

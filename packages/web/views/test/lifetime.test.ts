@@ -31,7 +31,7 @@ const opened = { ok: true, revision: 1, state: { count: 1 }, presentation: "ok" 
 
 interface Held { readonly kind: string; readonly message: Record<string, unknown>; resolve(reply: object): void }
 
-// A protocol-4 host bridge whose replies the test releases one at a time. It answers `hello` itself.
+// A protocol-5 host bridge whose replies the test releases one at a time. It answers `hello` itself.
 function heldBridge(connected = true) {
   const requests: Held[] = [];
   const messageListeners = new Set<(message: string) => void>();
@@ -41,7 +41,7 @@ function heldBridge(connected = true) {
     request(text) {
       const message = JSON.parse(text) as Record<string, unknown>;
       if (message["kind"] === "hello")
-        return Promise.resolve(JSON.stringify({ ok: true, protocol: 4, implementation: { name: "Tests.Host", version: "1.0.0" } }));
+        return Promise.resolve(JSON.stringify({ ok: true, protocol: 5, implementation: { name: "Tests.Host", version: "1.0.0" } }));
       return new Promise<string>(resolve => {
         requests.push({ kind: message["kind"] as string, message, resolve: reply => resolve(JSON.stringify(reply)) });
       });

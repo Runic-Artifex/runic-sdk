@@ -71,7 +71,7 @@ internal static class AdapterProgram
                         ["id"] = "dotnet-views", ["name"] = "RunicArtifex.Application.Views",
                         ["version"] = typeof(WindowContentSession).Assembly.GetName().Version?.ToString(),
                     },
-                    ["corpora"] = new JsonArray("views/4"),
+                    ["corpora"] = new JsonArray("views/5"),
                     ["roles"] = new JsonArray("producer"),
                     ["features"] = ProducerFeatures(),
                     ["capabilities"] = new JsonArray([.. Capabilities.Select(capability => (JsonNode)capability)]),

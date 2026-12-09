@@ -1,7 +1,7 @@
 {
   "format": "rax.views.vector/1",
   "id": "values.uuids",
-  "contract": {"id":"rax.views","version":4},
+  "contract": {"id":"rax.views","version":5},
   "area": "values",
   "description": "uuid: 8-4-4-4-12 hexadecimal digits, normal form lowercase.",
   "cases": [

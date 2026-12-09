@@ -432,7 +432,7 @@ internal sealed class QueryCollectionTests
     // Sends a connection's hello, which the drivers send only for the connections they use.
     private static async Task GreetAsync(InMemoryBridgeTransport transport, string connection)
     {
-        var reply = await transport.RequestAsync($$"""{"kind":"hello","protocol":4,"session":"{{connection}}-raw","client":{"name":"test","version":"1"},"features":["query-collections/1"]}""", connection);
+        var reply = await transport.RequestAsync($$"""{"kind":"hello","protocol":5,"session":"{{connection}}-raw","client":{"name":"test","version":"1"},"features":["query-collections/1"]}""", connection);
         Require(reply.StartsWith("{\"ok\":true", StringComparison.Ordinal), $"The hello of {connection} failed: {reply}");
     }
 
