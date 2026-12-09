@@ -370,7 +370,7 @@ test("vite build output is byte-identical with and without Runic Inspect and its
     assert.deepEqual(builds.inspect, builds["without-client"]);
     assert.deepEqual(builds.inspect, builds.remote, "the allow list changes nothing in a build");
     const text = Object.values(builds.inspect).map((content) => content.toString("utf8")).join("\n");
-    assert.doesNotMatch(text, /rax\.vite\.inspect|rax-inspect|Runic Inspect|__open-in-editor|__rax\/|rax\.translations\.text|__rax-translations|\u2063/u);
+    assert.doesNotMatch(text, /rax\.vite\.inspect|rax-inspect|Runic Artifex Inspect|__open-in-editor|__rax\/|rax\.translations\.text|__rax-translations|\u2063/u);
     // The translation editor (#957) and the allow list.
     assert.doesNotMatch(text, /expectedHash|Reapply my text|MF2 source|RAX_DEV_ALLOW|100\.64\.0\.0|192\.168\.1\.20|loopback-only/u);
   } finally {

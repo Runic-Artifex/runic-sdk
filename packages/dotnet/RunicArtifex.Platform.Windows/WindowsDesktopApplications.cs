@@ -282,7 +282,7 @@ internal sealed unsafe class WindowsDesktopApplications(IWindowsClasses classes)
         {
             try { completion.TrySetResult(WindowsSupport.IsAvailable ? Apartment(work) : throw new PlatformNotSupportedException()); }
             catch (Exception error) { completion.TrySetException(error); }
-        }) { IsBackground = true, Name = "Runic desktop applications" };
+        }) { IsBackground = true, Name = "Runic Artifex desktop applications" };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();
         return new(completion.Task);

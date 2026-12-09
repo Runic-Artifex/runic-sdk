@@ -10,7 +10,7 @@ here has one classification:
 | --- | --- | --- |
 | 8-byte packet header, token command, binding discovery, calls, results, raw bytes, and `MULTI` reassembly | Retained compatibility behavior | The internal `webui-compat/52f9e75` profile and codec tests preserve page interoperability. |
 | Embedded HTML, explicit files/folders, MIME selection, redirects, and bridge route priority | Retained compatibility behavior | Behavioral tests remain differential evidence behind the public API. |
-| Installed-browser discovery and platform WebView hosting | Retained compatibility behavior | Observable presentation behavior is retained through Runic-owned host adapters. |
+| Installed-browser discovery and platform WebView hosting | Retained compatibility behavior | Observable presentation behavior is retained through the host adapters of Runic Artifex. |
 | One server and mutable configuration per `WebUiWindow` | Intentional divergence | `DesktopHost` owns listeners; isolated `DesktopSurface` instances share by default and immutable options define boundaries. |
 | Process-global wait, client, cookie, root, browser-folder, and embedded-factory configuration | Intentional divergence | The public path has no mutable process globals; host and surface options own configuration and disposal. |
 | 32-bit WebUI packet token as the only browser admission check | Intentional divergence | Desktop uses canonical origin validation and a 256-bit surface-scoped credential before the compatibility token exchange. |

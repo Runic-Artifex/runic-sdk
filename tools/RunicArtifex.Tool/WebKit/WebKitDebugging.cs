@@ -103,7 +103,7 @@ internal static class WebKitDebugging
             var hints = new List<string>
             {
                 $"[dev] Debugging: WebKit's Web Inspector at http://{http}/ ({InspectorHttpServerVariable} is set). WebKit then " +
-                $"ignores {InspectorServerVariable}, so JavaScript debuggers cannot attach through Runic's CDP adapter.",
+                $"ignores {InspectorServerVariable}, so JavaScript debuggers cannot attach through Runic Artifex's CDP adapter.",
             };
             Version? version = webKitVersion();
             if (!HttpInspectorIsFixed(version))
@@ -124,7 +124,7 @@ internal static class WebKitDebugging
             if (!TrySplitLoopback(chosen, out string host, out int port))
             {
                 return new Plan(false, null, 0, [], [new(Engine, RemoteInspectorProtocol, $"inspector://{chosen}")],
-                    [$"[dev] Debugging: {InspectorServerVariable}={chosen} is not a loopback address with a port, so Runic's CDP " +
+                    [$"[dev] Debugging: {InspectorServerVariable}={chosen} is not a loopback address with a port, so Runic Artifex's CDP " +
                      "adapter does not attach to it.", NotLoopbackWarning(InspectorServerVariable, chosen)]);
             }
             return new Plan(true, host, port, [], [new(Engine, RemoteInspectorProtocol, $"inspector://{chosen}")], []);
@@ -210,12 +210,12 @@ internal static class WebKitDebugging
         var hints = new List<string>
         {
             $"[dev] Debugging: JavaScript debuggers attach to the Window at http://127.0.0.1:{text}/ " +
-            $"(WebKitGTK through Runic's CDP adapter; in VS Code an attach configuration with \"port\": {text}).{movedText}{inspector}",
+            $"(WebKitGTK through Runic Artifex's CDP adapter; in VS Code an attach configuration with \"port\": {text}).{movedText}{inspector}",
         };
         if (foreign)
         {
             hints.Add($"[dev] Warning: port {defaultText} belongs to another user " +
-                $"(uid {taken!.Owner!.Value.ToString(CultureInfo.InvariantCulture)}), so Runic's CDP adapter listens on {text}. Set \"port\": {text} in " +
+                $"(uid {taken!.Owner!.Value.ToString(CultureInfo.InvariantCulture)}), so Runic Artifex's CDP adapter listens on {text}. Set \"port\": {text} in " +
                 $"your attach configuration: one that attaches to {defaultText} would hand " +
                 "your debugger to that user's process.");
         }
@@ -240,9 +240,9 @@ internal static class WebKitDebugging
         string address = $"{host}:{port.ToString(CultureInfo.InvariantCulture)}";
         return owner is { } uid
             ? $"[dev] Warning: WebKit's inspector port {address} belongs to another user (uid {uid.ToString(CultureInfo.InvariantCulture)}), " +
-              $"so the Window cannot open it and Runic's CDP adapter does not connect to it. Choose another port with " +
+              $"so the Window cannot open it and Runic Artifex's CDP adapter does not connect to it. Choose another port with " +
               $"-e {InspectorServerVariable}=127.0.0.1:<port>, and the same in the IDE's launch configuration when it starts the Window."
-            : $"[dev] Warning: the owner of WebKit's inspector port {address} could not be read from /proc/net/tcp, so Runic's CDP " +
+            : $"[dev] Warning: the owner of WebKit's inspector port {address} could not be read from /proc/net/tcp, so Runic Artifex's CDP " +
               "adapter does not connect to it.";
     }
 
@@ -263,13 +263,13 @@ internal static class WebKitDebugging
                 ? $"{holder} holds it"
                 : "another process holds it, such as another dotnet rax dev session or a browser with remote debugging";
         string stop = owner is null && holder is not null ? $"Stop {holder}" : "Stop that process";
-        return $"--no-window needs port {port} for Runic's CDP adapter, which the IDE's attach configuration names, but " +
+        return $"--no-window needs port {port} for Runic Artifex's CDP adapter, which the IDE's attach configuration names, but " +
             $"{held}. {stop}, or run dotnet rax dev without --no-window, which moves the adapter to a " +
             "free port and names it, or with --no-debug-endpoint.";
     }
 
     internal const string CdpUnavailableHint =
-        "[dev] Debugging: no loopback port for Runic's CDP adapter could be opened, so JavaScript debuggers cannot attach.";
+        "[dev] Debugging: no loopback port for Runic Artifex's CDP adapter could be opened, so JavaScript debuggers cannot attach.";
 
     /// <summary>A loopback IP literal and a port, as WEBKIT_INSPECTOR_SERVER takes them.</summary>
     internal static bool TrySplitLoopback(string address, out string host, out int port)

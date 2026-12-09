@@ -32,7 +32,7 @@ internal static class DesktopMenuRules
             throw new ArgumentException($"The {kind} '{value}' of {what} is not valid: {CommandIdRule}");
         if (value.StartsWith(ReservedPrefix, StringComparison.OrdinalIgnoreCase) &&
             !(standardCommands && string.Equals(value, DesktopMenuItem.OpenDevToolsCommandId, StringComparison.Ordinal)))
-            throw new ArgumentException($"The {kind} '{value}' of {what} starts with '{ReservedPrefix}', which is reserved for Runic's standard commands.");
+            throw new ArgumentException($"The {kind} '{value}' of {what} starts with '{ReservedPrefix}', which is reserved for Runic Artifex's standard commands.");
     }
 
     internal const int MaximumCommandParameterLength = 1024;

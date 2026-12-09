@@ -77,9 +77,9 @@ public sealed class HostedCounterTests
             Launch = _ => new PlatformResult<PlatformUnit>.Failed(PlatformFailureCode.PermissionDenied),
         });
         var window = await host.WaitForWindowAsync(nameof(CounterWindow), Wait);
-        await WaitForMenuAsync(window, "Help", "Runic documentation");
+        await WaitForMenuAsync(window, "Help", "Runic Artifex documentation");
 
-        await window.InvokeMenuItemAsync(window.FindMenuItem("Help", "Runic documentation")!);
+        await window.InvokeMenuItemAsync(window.FindMenuItem("Help", "Runic Artifex documentation")!);
 
         using var timeout = new CancellationTokenSource(Wait);
         while (window.LaunchRequests.Count == 0) await Task.Delay(50, timeout.Token);

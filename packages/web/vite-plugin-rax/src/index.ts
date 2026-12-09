@@ -351,7 +351,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
       // same-origin page of this machine. They then check Host themselves: IP literals, localhost and the allow list's names.
       const checkHost = viteServer.config?.server?.allowedHosts === true;
       if (checkHost) {
-        viteServer.config?.logger?.info("[rax] server.allowedHosts is true; Runic's endpoints and HMR events still answer only " +
+        viteServer.config?.logger?.info("[rax] server.allowedHosts is true; Runic Artifex's endpoints and HMR events still answer only " +
           `IP addresses, localhost and the host names of rax({ allow }) and ${allowVariable}`, { timestamp: true });
       }
       const trustedHost = (request: IncomingMessage): boolean => !checkHost || isTrustedHost(requestHost(request), access);
@@ -410,7 +410,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
         answerClientMessage(request, response, deliver, access).catch(next);
       });
       if (access.remote && (options.sourceMap !== false || (client && options.inspect !== false))) {
-        viteServer.config?.logger?.info(`[rax] Runic's development data (/__rax/state, /__rax/sources, /__rax/handlers, HMR events) accepts requests from loopback and ${
+        viteServer.config?.logger?.info(`[rax] Runic Artifex's development data (/__rax/state, /__rax/sources, /__rax/handlers, HMR events) accepts requests from loopback and ${
           access.rules.map((rule) => rule.text).join(", ")} (rax({ allow }), ${allowVariable}); /__rax/open stays loopback-only`, { timestamp: true });
       }
       if (options.sourceMap !== false) {
@@ -494,7 +494,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
         jsonRenderer = renderer;
         context.docks.register({
           id: "rax:overview",
-          title: "Runic",
+          title: "Runic Artifex",
           icon: "ph:diamond-duotone",
           type: "json-render",
           view: renderer.view,
@@ -517,7 +517,7 @@ export function rax(options: RaxViteOptions = {}): RaxVitePlugin {
         });
         context.commands.register({
           id: "rax:copy-diagnostic-state",
-          title: "Runic: Copy sanitized diagnostic state",
+          title: "Runic Artifex: Copy sanitized diagnostic state",
           handler: () => JSON.stringify(withoutFailures(timeline.state), null, 2),
         });
       },
@@ -629,7 +629,7 @@ function createDevtoolsSpec(current: RaxDevelopmentState, map?: RaxSourceMap): J
         props: { direction: "column", gap: 12 },
         children: ["heading", "connection", "contract", "calls", "views", "superseded", "failure", "timeline"],
       },
-      heading: { type: "Text", props: { text: "Runic", variant: "heading" } },
+      heading: { type: "Text", props: { text: "Runic Artifex", variant: "heading" } },
       ...section("connection", "Connection", {
         State: current.connection.state === "unknown" ? "no View connected" : current.connection.state,
       }),

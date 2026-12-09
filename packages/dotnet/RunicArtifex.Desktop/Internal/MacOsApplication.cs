@@ -79,7 +79,7 @@ internal static unsafe partial class MacOsApplication
         if (Volatile.Read(ref s_delegate) == 0)
         {
             var type = DelegateClass.Value;
-            if (type == 0) throw new InvalidOperationException("The Objective-C runtime could not create the Runic application delegate.");
+            if (type == 0) throw new InvalidOperationException("The Objective-C runtime could not create the Runic Artifex application delegate.");
             // NSApplication does not retain its delegate; this one lives for the process.
             Volatile.Write(ref s_delegate, Send(Send(type, Sel("alloc")), Sel("init")));
         }

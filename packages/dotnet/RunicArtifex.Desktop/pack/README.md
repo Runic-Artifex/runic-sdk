@@ -53,8 +53,8 @@ await using var surface = await host.CreateSurfaceAsync(new DesktopSurfaceOption
     Content = new DesktopContent.Html("""
     <!doctype html>
     <html>
-    <head><script src="webui.js"></script><title>Runic</title></head>
-    <body><h1>Hello from Runic Desktop</h1></body>
+    <head><script src="webui.js"></script><title>Runic Artifex</title></head>
+    <body><h1>Hello from Runic Artifex Desktop</h1></body>
     </html>
     """),
 });

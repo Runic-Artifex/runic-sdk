@@ -19,7 +19,7 @@ public enum NavigationOutcomeKind
 
 /// <summary>
 /// A summary of a <see cref="NavigationResult{TContent}"/> without its .NET content and exception, so a ViewModel
-/// can return it to a Runic View, for example as the output of a back command.
+/// can return it to a Runic Artifex View, for example as the output of a back command.
 /// </summary>
 /// <param name="Kind">How the request ended.</param>
 /// <param name="Rejection">Why the request was rejected, for <see cref="NavigationOutcomeKind.Rejected"/>; otherwise <see langword="null"/>.</param>

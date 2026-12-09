@@ -59,7 +59,7 @@ fails until you restore again on purpose, for example with
 <!--#if (angularCli) -->
 The Angular CLI runs no Vite plugins, so this project has no Vite DevTools
 dock. A project created with `--angular-build vite` builds with Vite and has
-it on by default: its Runic panel lists each Bridge call with the C# handler
+it on by default: its Runic Artifex panel lists each Bridge call with the C# handler
 that ran and opens it in your editor. Here, Views failures with their .NET
 stack appear in the `ng serve` output (see `Frontend/proxy.conf.mjs` below),
 and the browser's own developer tools (F12, or right-click ▸ Inspect, in
@@ -67,7 +67,7 @@ Development) work as with any page.
 <!--#else -->
 Under `dotnet rax dev` the page shows the Vite DevTools dock, a small bar at
 the edge of the window (`DevTools()` in `Frontend/vite.config.ts`). Its
-**Runic** panel lists each call the page makes to the .NET Window, with the C#
+**Runic Artifex** panel lists each call the page makes to the .NET Window, with the C#
 that ran for it and how long it took:
 
 <!--#if (viewModels == "toolkit") -->

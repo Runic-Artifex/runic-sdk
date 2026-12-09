@@ -1,7 +1,7 @@
 // Runic Artifex Inspect's page snapshot: the page's Views with their states and C# ViewModels, and its recent Bridge calls with
 // their timing, outcome and C# handler. Inspect keeps the records from the same development channels as the
 // overview (`rax.views.inspector`, `rax.views.calls`); `snapshot()` on its API assembles them with the development
-// source map, so the Runic DevTools extension's panel (tools/RunicArtifex.Tool/devtools-extension) and agents read one JSON
+// source map, so the Runic Artifex DevTools extension's panel (tools/RunicArtifex.Tool/devtools-extension) and agents read one JSON
 // value. No DOM access here, so the assembly is testable on its own.
 
 import type { RaxSourceMap } from "./sources.js";

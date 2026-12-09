@@ -113,7 +113,7 @@ internal static class BridgeSourceMap
         // The map is a development convenience: an unwritable map must not fail the build.
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {
-            Console.WriteLine($"Runic Bridge: the development source map {path} could not be written: {error.Message}");
+            Console.WriteLine($"Runic Artifex Bridge: the development source map {path} could not be written: {error.Message}");
         }
     }
 

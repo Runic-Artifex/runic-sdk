@@ -1,4 +1,4 @@
-// Writes the Runic Assets archive vectors (README.md in this directory): crafted.json, archives that this script builds
+// Writes the Runic Artifex Assets archive vectors (README.md in this directory): crafted.json, archives that this script builds
 // byte by byte, one broken rule each, and packer.json, the archives in packer/ that the .NET packer wrote. `--check`
 // compares instead of writing and exits 1 when a file is stale.
 //

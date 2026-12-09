@@ -14,7 +14,7 @@
     <Version>1.0.0</Version>
 <!--#if (packaging) -->
     <!-- dotnet rax package reads these too. The summary software centers and the Start menu show. -->
-    <Description>A Runic desktop application</Description>
+    <Description>A Runic Artifex desktop application</Description>
     <PackageProjectUrl>https://example.com</PackageProjectUrl>
     <!-- The MSIX package's publisher: the subject of the certificate that signs it. -->
     <RaxApplicationPublisher>CN=Example</RaxApplicationPublisher>

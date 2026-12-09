@@ -154,7 +154,7 @@ public static partial class PolkitHelper
         })
         {
             IsBackground = true,
-            Name = "Runic privileged input",
+            Name = "Runic Artifex privileged input",
         };
         thread.Start();
         return source.Token;

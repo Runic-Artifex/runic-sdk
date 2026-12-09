@@ -109,7 +109,7 @@ menu {
   bring_all_to_front = Alle nach vorne bringen
 }
 bridge {
-  unavailable = Diese Seite läuft nicht in einem Runic-Host und kann die Anwendung daher nicht erreichen.
+  unavailable = Diese Seite läuft nicht in einem Runic-Artifex-Host und kann die Anwendung daher nicht erreichen.
   timeout = Die Anwendung hat nicht rechtzeitig geantwortet.
   disconnected = Die Verbindung zur Anwendung wurde unterbrochen. Sie wird automatisch wiederhergestellt.
   released = Diese Ansicht wurde geschlossen oder ersetzt.
@@ -120,7 +120,7 @@ bridge {
   busy = Die Anwendung ist ausgelastet. Versuchen Sie es gleich noch einmal.
   invalid_input = Die Eingabe ist ungültig.
   item_not_found = Das Element ist nicht mehr vorhanden.
-  protocol_mismatch = Diese Seite und die Anwendung verwenden unterschiedliche Runic-Versionen. Erstellen Sie das Frontend neu.
+  protocol_mismatch = Diese Seite und die Anwendung verwenden unterschiedliche Runic-Artifex-Versionen. Erstellen Sie das Frontend neu.
   state_withheld = Die Änderung wurde ausgeführt, kann auf der Seite aber noch nicht angezeigt werden.
   outcome_unknown = Es ist nicht bekannt, ob der Vorgang abgeschlossen wurde. Prüfen Sie das Ergebnis, bevor Sie es erneut versuchen.
   value_not_saved = Der Wert wurde nicht gespeichert.

@@ -18,7 +18,7 @@ internal sealed class WindowsApplicationThread : INativeWindowOwner
 {
     private const string ClassName = "RaxApplicationThread";
     private const uint WorkMessage = PInvoke.WM_APP + 0x52, StopMessage = PInvoke.WM_APP + 0x53;
-    private static readonly Lazy<WindowsApplicationThread> Instance = new(static () => new WindowsApplicationThread("Runic application UI"));
+    private static readonly Lazy<WindowsApplicationThread> Instance = new(static () => new WindowsApplicationThread("Runic Artifex application UI"));
     // The window class every thread's message-only window uses, registered once per process.
     private static readonly Lazy<bool> ClassRegistered = new(RegisterClass);
     // The instance whose message loop runs on this thread, for the window procedure.
@@ -43,7 +43,7 @@ internal sealed class WindowsApplicationThread : INativeWindowOwner
     internal static WindowsApplicationThread Shared => Instance.Value;
 
     // A thread of its own for one dialog; Stop ends it once the dialog is done.
-    internal static WindowsApplicationThread StartDialog(Action<string>? trace = null) => new("Runic unowned dialog", trace);
+    internal static WindowsApplicationThread StartDialog(Action<string>? trace = null) => new("Runic Artifex unowned dialog", trace);
 
     // Ends the thread's message loop after the work queued before it; the thread then releases its window and COM.
     internal void Stop()

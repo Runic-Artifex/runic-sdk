@@ -1309,7 +1309,7 @@ internal sealed partial class LinuxWebKitGtkHost : IWebUiEmbeddedHost
             var thread = new Thread(Run)
             {
                 IsBackground = true,
-                Name = "Runic Desktop WebKitGTK",
+                Name = "Runic Artifex Desktop WebKitGTK",
             };
             thread.Start();
         }

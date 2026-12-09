@@ -205,7 +205,7 @@
           Condition="('@(_RaxSdkRenamedName)' != '' or '@(_RaxSdkRenamedEnvironmentVariable)' != '') and '$(DesignTimeBuild)' != 'true' and '$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true'">
     <Error Code="RAXBRIDGE017" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge017" ContinueOnError="ErrorAndContinue"
            Condition="'@(_RaxSdkRenamedName)' != ''"
-           Text="The Runic build %(_RaxSdkRenamedName.Kind) %(_RaxSdkRenamedName.Identity) is renamed to %(_RaxSdkRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
+           Text="The Runic Artifex build %(_RaxSdkRenamedName.Kind) %(_RaxSdkRenamedName.Identity) is renamed to %(_RaxSdkRenamedName.NewName). The old name no longer applies; rename it in $(MSBuildProjectFile), its imports or the command line." />
     <Error Code="RAXBRIDGE086" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge086" ContinueOnError="ErrorAndContinue"
            Condition="'@(_RaxSdkRenamedEnvironmentVariable)' != ''"
            Text="The environment variable %(_RaxSdkRenamedEnvironmentVariable.Identity) is renamed to %(_RaxSdkRenamedEnvironmentVariable.NewName). The old name no longer applies; set %(_RaxSdkRenamedEnvironmentVariable.NewName) instead and remove %(_RaxSdkRenamedEnvironmentVariable.Identity) from the environment." />

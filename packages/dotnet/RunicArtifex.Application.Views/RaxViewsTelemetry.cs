@@ -377,7 +377,7 @@ internal static partial class ViewsLog
 
     // Views protocol 5 dispatcher (BridgeDispatcher): logged once per connection.
     [LoggerMessage(EventId = 1018, EventName = "BridgeProtocolMismatch", Level = LogLevel.Warning,
-        Message = "A page on connection {Connection} implements Views protocol {ClientProtocol}, and this host implements protocol {HostProtocol}; the page was refused. Use the Runic packages of one release and rebuild the frontend.")]
+        Message = "A page on connection {Connection} implements Views protocol {ClientProtocol}, and this host implements protocol {HostProtocol}; the page was refused. Use the Runic Artifex packages of one release and rebuild the frontend.")]
     internal static partial void ProtocolMismatch(ILogger logger, long clientProtocol, int hostProtocol, string connection);
 
     [LoggerMessage(EventId = 1019, EventName = "BridgeRequestBeforeHello", Level = LogLevel.Debug,
@@ -404,11 +404,11 @@ internal static partial class ViewsLog
     internal static partial void ReplyWaitExceeded(ILogger logger, string route, double limitSeconds, string pending);
 
     [LoggerMessage(EventId = 1020, EventName = "ViewMountFailed", Level = LogLevel.Error,
-        Message = "Runic View mount on route {Route} failed with {ErrorType}.")]
+        Message = "Runic Artifex View mount on route {Route} failed with {ErrorType}.")]
     internal static partial void MountFailed(ILogger logger, Exception? exception, string route, string errorType);
 
     [LoggerMessage(EventId = 1021, EventName = "ViewRemountFailed", Level = LogLevel.Error,
-        Message = "Runic View remount on route {Route} failed with {ErrorType}.")]
+        Message = "Runic Artifex View remount on route {Route} failed with {ErrorType}.")]
     internal static partial void RemountFailed(ILogger logger, Exception? exception, string route, string errorType);
 
     // A window session's own model context failed to shut down in the background.

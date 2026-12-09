@@ -52,7 +52,7 @@ internal sealed class ReactiveUICodegenConvention : MvvmCodegenConvention
         if (ReactiveCommandInspector.InspectContract(command, Flavor) is not { } contract) return null;
         if (_noAdapter)
             throw new BridgeDiagnosticException(BridgeDiagnosticCodes.ReactiveUiAdapter,
-                $"{command.ReflectedType?.Name}.{command.Name} is a ReactiveUI command, but the project references no Runic ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI, or RunicArtifex.Application.Views.ReactiveUI.Reactive for ReactiveUI's System.Reactive flavor.",
+                $"{command.ReflectedType?.Name}.{command.Name} is a ReactiveUI command, but the project references no Runic Artifex ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI, or RunicArtifex.Application.Views.ReactiveUI.Reactive for ReactiveUI's System.Reactive flavor.",
                 command);
         return new Command(contract);
     }
@@ -62,7 +62,7 @@ internal sealed class ReactiveUICodegenConvention : MvvmCodegenConvention
         if (ReactiveInteractionInspector.InspectContract(property) is not { } contract) return null;
         if (_noAdapter)
             throw new BridgeDiagnosticException(BridgeDiagnosticCodes.ReactiveUiAdapter,
-                $"{property.ReflectedType?.Name}.{property.Name} is a ReactiveUI interaction, but the project references no Runic ReactiveUI adapter, whose helpers the generated Bridge calls. Reference {AdapterFor(contract.Flavor)}.",
+                $"{property.ReflectedType?.Name}.{property.Name} is a ReactiveUI interaction, but the project references no Runic Artifex ReactiveUI adapter, whose helpers the generated Bridge calls. Reference {AdapterFor(contract.Flavor)}.",
                 property);
         if (_declared && contract.Flavor != Flavor)
             throw new BridgeDiagnosticException(BridgeDiagnosticCodes.ReactiveUiAdapter,

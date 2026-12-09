@@ -137,7 +137,7 @@ public sealed class RaxModelContextRegistry
     /// <summary>Gets the registered context for a model identity.</summary>
     public IRaxModelContext GetRequired(object model) => TryGet(model, out var context)
         ? context!
-        : throw new InvalidOperationException("The model has no registered Runic model context.");
+        : throw new InvalidOperationException("The model has no registered Runic Artifex model context.");
 
     private Lease BindCore(IRaxModelContext context, bool ownsContext, object[] models)
     {
@@ -170,7 +170,7 @@ public sealed class RaxModelContextRegistry
             if (!_registrations.TryGetValue(model, out var candidate)) continue;
             if (registration is not null && !ReferenceEquals(registration, candidate))
                 throw new InvalidOperationException(
-                    $"{bound!.GetType().FullName} and {model.GetType().FullName} are bound to different Runic model contexts. "
+                    $"{bound!.GetType().FullName} and {model.GetType().FullName} are bound to different Runic Artifex model contexts. "
                     + "Bind them in separate calls, or to one context.");
             registration = candidate;
             bound = model;
@@ -217,7 +217,7 @@ public sealed class RaxModelContextRegistry
     // Names the type: a window, navigator or bridge reports this for a ViewModel
     // the application bound elsewhere, often far from the failing call.
     private static InvalidOperationException OwnedByOtherContext(object model) => new(
-        $"{model.GetType().FullName} is already bound to a different Runic model context. A ViewModel has one model "
+        $"{model.GetType().FullName} is already bound to a different Runic Artifex model context. A ViewModel has one model "
         + "context: present it only in windows and navigators that use that IRaxModelContext, or dispose the lease "
         + "that bound it first.");
 

@@ -150,7 +150,7 @@ test("RAXBRIDGE037: no ESM to copy, and a directory with other files", () => {
   let result = build(noEsm, ["RaxTranslationsEmitEsm=false", "RaxTranslationsEmitJson=true"]);
   assert.notEqual(result.status, 0);
   assert.equal(result.errors.length, 1, result.output);
-  assert.match(result.errors[0], /error RAXBRIDGE037: RaxApplicationFrontendTranslations is true, but the build wrote no Runic Translations ESM/);
+  assert.match(result.errors[0], /error RAXBRIDGE037: RaxApplicationFrontendTranslations is true, but the build wrote no Runic Artifex Translations ESM/);
   assert.deepEqual(files(noEsm.page), []);
 
   const occupied = fixture("occupied", { properties: "    <RaxApplicationFrontendTranslationsDirectory>frontend/src</RaxApplicationFrontendTranslationsDirectory>\n" });
@@ -158,7 +158,7 @@ test("RAXBRIDGE037: no ESM to copy, and a directory with other files", () => {
   writeFileSync(join(occupied.project, "frontend/src/main.ts"), "export {};");
   result = build(occupied);
   assert.notEqual(result.status, 0);
-  assert.match(result.errors.join("\n"), /error RAXBRIDGE037: RaxApplicationFrontendTranslationsDirectory .*frontend\/src\/ holds files but no Runic Translations ESM/);
+  assert.match(result.errors.join("\n"), /error RAXBRIDGE037: RaxApplicationFrontendTranslationsDirectory .*frontend\/src\/ holds files but no Runic Artifex Translations ESM/);
   assert.equal(readFileSync(join(occupied.project, "frontend/src/main.ts"), "utf8"), "export {};", "Nothing is deleted.");
 });
 
@@ -226,5 +226,5 @@ test("RAXBRIDGE097: a failed restore of the Translations tool names dotnet tool 
   assert.notEqual(result.status, 0);
   assert.match(result.output, /Version 0\.0\.999 of package RunicArtifex.Translations.Tool is not found/);
   assert.equal(result.errors.length, 1, result.output);
-  assert.match(result.errors[0], /error RAXBRIDGE097: The Runic Translations build runs the RunicArtifex.Translations.Tool tool of .*dotnet-tools\.json, and 'dotnet tool restore', which installs it, exited with code 1\. .*Run 'dotnet tool restore' in /);
+  assert.match(result.errors[0], /error RAXBRIDGE097: The Runic Artifex Translations build runs the RunicArtifex.Translations.Tool tool of .*dotnet-tools\.json, and 'dotnet tool restore', which installs it, exited with code 1\. .*Run 'dotnet tool restore' in /);
 });

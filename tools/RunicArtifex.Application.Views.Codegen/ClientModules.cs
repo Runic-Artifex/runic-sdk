@@ -93,7 +93,7 @@ internal static class ClientModules
                 if (views.Count == 0)
                 {
                     Diagnostics.Warn(BridgeDiagnosticCodes.ClientModuleEmpty,
-                        $"{mapping.Assembly} is mapped to {mapping.Specifier} by RaxApplicationFrontendClientModule, but declares no Runic Window or View, so the mapping imports nothing. Declare the Views of its ViewModels in {mapping.Assembly}, or remove the item.",
+                        $"{mapping.Assembly} is mapped to {mapping.Specifier} by RaxApplicationFrontendClientModule, but declares no Runic Artifex Window or View, so the mapping imports nothing. Declare the Views of its ViewModels in {mapping.Assembly}, or remove the item.",
                         null);
                     continue;
                 }

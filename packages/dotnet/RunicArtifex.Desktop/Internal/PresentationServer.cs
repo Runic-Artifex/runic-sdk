@@ -46,8 +46,8 @@ internal static class PresentationServers
     internal static IPresentationServer Create(Action<IServiceCollection>? configureServices)
     {
         if (!HasServer)
-            throw Unavailable("Runic Desktop has no presentation server: the application sets RaxDesktopServer to None, " +
-                "which declares that it opens no Runic Desktop window. Set it to Native or Kestrel, or remove it (docs/migration-1.0.md).");
+            throw Unavailable("Runic Artifex Desktop has no presentation server: the application sets RaxDesktopServer to None, " +
+                "which declares that it opens no Runic Artifex Desktop window. Set it to Native or Kestrel, or remove it (docs/migration-1.0.md).");
         var server = UseNativeServer
             ? new NativePresentationServer(configureServices)
             : CreateKestrel(configureServices);
@@ -79,7 +79,7 @@ internal static class PresentationServers
         if (type is null || Activator.CreateInstance(type) is not PresentationServerFactory factory)
         {
             throw Unavailable(
-                "Runic Desktop has no presentation server. Reference the RunicArtifex.Desktop.Kestrel package (ASP.NET Core Kestrel) " +
+                "Runic Artifex Desktop has no presentation server. Reference the RunicArtifex.Desktop.Kestrel package (ASP.NET Core Kestrel) " +
                 "or the RunicArtifex.Desktop.NativeServer package in the application (docs/migration-1.0.md).");
         }
         return factory.Create(configureServices);

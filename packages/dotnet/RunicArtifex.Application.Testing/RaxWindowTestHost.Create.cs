@@ -149,7 +149,7 @@ public static class RaxWindowTestHost
         var attach = services.GetService<Func<IBridgeTransport, WindowContentSession, TViewModel, IDisposable>>()
             ?? throw new InvalidOperationException(
                 $"No generated Bridge is registered for {typeof(TViewModel).FullName}. Call the application's " +
-                "generated AddRaxViews() on the services, and declare a Runic Window for the ViewModel.");
+                "generated AddRaxViews() on the services, and declare a Runic Artifex Window for the ViewModel.");
         // RaxWindowTestHostOptions.ApplicationLocale: the registered application locale before the window opens, as the
         // application sets it at start; Dispose sets it back. Without one, the host's own starts in it.
         (IRaxApplicationLocale Locale, string? Previous)? restore = null;

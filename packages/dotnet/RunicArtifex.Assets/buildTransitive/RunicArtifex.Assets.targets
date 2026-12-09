@@ -38,7 +38,7 @@
            Text="The RaxAssetsDist directory '$(RaxAssetsDist)' does not exist. Build the web UI before compiling this project." />
     <Error Code="RAXAS2003" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2003"
            Condition="!Exists('$(RaxAssetsPackerPath)')"
-           Text="The Runic Assets packer '$(RaxAssetsPackerPath)' does not exist. Restore the project again; the RunicArtifex.Assets package may be incomplete." />
+           Text="The Runic Artifex Assets packer '$(RaxAssetsPackerPath)' does not exist. Restore the project again; the RunicArtifex.Assets package may be incomplete." />
 
     <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_RaxAssetsGeneratedArchive)'))" />
     <Exec Command="&quot;$(_RaxAssetsDotNetHost)&quot; &quot;$(RaxAssetsPackerPath)&quot; &quot;$(_RaxAssetsDistArgument)&quot; &quot;$(_RaxAssetsGeneratedArchive)&quot; --entry-point &quot;$(RaxAssetsEntryPoint)&quot; $(_RaxAssetsPackerOptions)"
@@ -53,7 +53,7 @@
          It reports its RAXAS1xxx error above; this names the build step instead of MSB3073. -->
     <Error Code="RAXAS2005" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2005"
            Condition="'$(_RaxAssetsPackerExitCode)' != '' and '$(_RaxAssetsPackerExitCode)' != '0'"
-           Text="The Runic Assets packer could not pack '$(RaxAssetsDist)' and exited with code $(_RaxAssetsPackerExitCode). Its error is above." />
+           Text="The Runic Artifex Assets packer could not pack '$(RaxAssetsDist)' and exited with code $(_RaxAssetsPackerExitCode). Its error is above." />
   </Target>
 
   <!-- AssetArchive.ReadEmbedded does not check the SHA-256 digests of an embedded archive at run time (since 0.15):
@@ -68,13 +68,13 @@
     </PropertyGroup>
     <Error Code="RAXAS2003" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2003"
            Condition="!Exists('$(RaxAssetsPackerPath)')"
-           Text="The Runic Assets packer '$(RaxAssetsPackerPath)' does not exist. Restore the project again; the RunicArtifex.Assets package may be incomplete." />
+           Text="The Runic Artifex Assets packer '$(RaxAssetsPackerPath)' does not exist. Restore the project again; the RunicArtifex.Assets package may be incomplete." />
     <Exec Command="&quot;$(_RaxAssetsDotNetHost)&quot; &quot;$(RaxAssetsPackerPath)&quot; verify &quot;$(RaxAssetsEmbeddedArchive)&quot;" IgnoreExitCode="true">
       <Output TaskParameter="ExitCode" PropertyName="_RaxAssetsVerifierExitCode" />
     </Exec>
     <Error Code="RAXAS2006" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxas2006"
            Condition="'$(_RaxAssetsVerifierExitCode)' != '0'"
-           Text="The RaxAssetsEmbeddedArchive file '$(RaxAssetsEmbeddedArchive)' is not a valid Runic Assets archive, or an asset does not match its digest (the packer exited with code $(_RaxAssetsVerifierExitCode)). Its error is above; pack the archive again." />
+           Text="The RaxAssetsEmbeddedArchive file '$(RaxAssetsEmbeddedArchive)' is not a valid Runic Artifex Assets archive, or an asset does not match its digest (the packer exited with code $(_RaxAssetsVerifierExitCode)). Its error is above; pack the archive again." />
     <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_RaxAssetsVerifiedStamp)'))" />
     <Touch Files="$(_RaxAssetsVerifiedStamp)" AlwaysCreate="true" />
     <ItemGroup>

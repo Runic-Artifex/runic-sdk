@@ -23,7 +23,7 @@ export default function App() {
   const error = navigate.error ?? connectError;
 
   return <main>
-    <header><h1>Runic Views</h1><p>Window/View starter · React</p></header>
+    <header><h1>Runic Artifex Views</h1><p>Window/View starter · React</p></header>
     {connection === "reconnecting" && <p role="status">Reconnecting to the .NET Window…</p>}
     {connection === "lost" && <p role="alert">The connection to the .NET Window was lost. The page reconnects when the application is back.</p>}
     <nav aria-label="Main navigation">

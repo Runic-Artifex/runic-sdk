@@ -1,7 +1,7 @@
-welcome_greeting = Deine erste Runic View ist bereit.
+welcome_greeting = Deine erste Runic Artifex View ist bereit.
 
 app {
-  title = Runic Views
+  title = Runic Artifex Views
   subtitle = Window/View-Vorlage · {$frontend}
   language = Sprache
   loading = Verbindung zum Fenster wird hergestellt …

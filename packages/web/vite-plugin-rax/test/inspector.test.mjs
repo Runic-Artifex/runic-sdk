@@ -274,17 +274,17 @@ process.stdout.write(JSON.stringify({ requested: calls.requested, listeners: cal
   assert.equal(result.trace, "undefined");
   assert.deepEqual(result.measures, [
     { name: "EditorViewModel.save #7", options: { start: 10, end: 22.5, detail: { devtools: {
-      dataType: "track-entry", track: "Bridge calls", trackGroup: "Runic", color: "primary",
+      dataType: "track-entry", track: "Bridge calls", trackGroup: "Runic Artifex", color: "primary",
       properties: [["Kind", "command"], ["Route", "editor"], ["Contract", "Demo.EditorViewModel:ABC"], ["Request id", "7"], ["Outcome", "ok"], ["Revision", "4"],
         ["C# handler", "Demo.EditorViewModel.SaveAsync() (8.00 ms)"]],
       tooltipText: "command EditorViewModel.save: ok, 12.5 ms",
     } } } },
     { name: "Demo.EditorViewModel.SaveAsync() #7", options: { start: 12, end: 20, detail: { devtools: {
-      dataType: "track-entry", track: "C# handlers", trackGroup: "Runic", color: "secondary",
+      dataType: "track-entry", track: "C# handlers", trackGroup: "Runic Artifex", color: "secondary",
       properties: [["Request id", "7"], ["Route", "editor"], ["Member", "save"]],
     } } } },
     { name: "EditorViewModel.save #8", options: { start: 10, end: 30, detail: { devtools: {
-      dataType: "track-entry", track: "Bridge calls", trackGroup: "Runic", color: "error",
+      dataType: "track-entry", track: "Bridge calls", trackGroup: "Runic Artifex", color: "error",
       properties: [["Kind", "command"], ["Route", "editor"], ["Contract", "Demo.EditorViewModel:ABC"], ["Request id", "8"], ["Outcome", "error (domain-failed)"]],
       tooltipText: "command EditorViewModel.save: error, 20.0 ms",
     } } } },

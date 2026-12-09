@@ -51,5 +51,5 @@ Next, by hand:
   - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
   - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
   - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.
-  - Runic DevKit: update it, and rename editor settings that its release notes list as moved.
+  - Runic Artifex DevKit: update it, and rename editor settings that its release notes list as moved.
   - Documentation and the prose of comments are not rewritten: rename the old product, package and command names in them by hand.

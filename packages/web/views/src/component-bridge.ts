@@ -65,7 +65,7 @@ export function connectComponentBridge(endpoint: RaxComponentEndpoint): RaxCompo
     if (now === connected) return;
     connected = now;
     for (const listener of [...connectionListeners]) {
-      try { listener(now); } catch (error) { console.error("Runic connection listener failed", error); }
+      try { listener(now); } catch (error) { console.error("Runic Artifex connection listener failed", error); }
     }
   };
 
@@ -123,7 +123,7 @@ export function connectComponentBridge(endpoint: RaxComponentEndpoint): RaxCompo
         if (decoder.decode(bytes.subarray(headerSize, separator)) !== viewsPush) return;
         const message = decoder.decode(bytes.subarray(separator + 1, Math.max(separator + 1, bytes.length - 1)));
         for (const listener of [...messageListeners]) {
-          try { listener(message); } catch (error) { console.error("Runic Views message listener failed", error); }
+          try { listener(message); } catch (error) { console.error("Runic Artifex Views message listener failed", error); }
         }
         return;
       }
@@ -219,7 +219,7 @@ export function connectComponentBridge(endpoint: RaxComponentEndpoint): RaxCompo
         listener(now);
       };
       connectionListeners.add(entry);
-      try { entry(connected); } catch (error) { console.error("Runic connection listener failed", error); }
+      try { entry(connected); } catch (error) { console.error("Runic Artifex connection listener failed", error); }
       return () => { active = false; connectionListeners.delete(entry); };
     },
     close: () => stop("The component's connection was closed."),

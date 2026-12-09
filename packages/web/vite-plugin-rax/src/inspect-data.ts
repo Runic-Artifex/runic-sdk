@@ -595,7 +595,7 @@ export function assembleDescription(input: InspectInput): RaxInspectDescription 
   }
 
   const notes: string[] = [];
-  const allowHint = "to use Runic Inspect from another machine, list it or its network in rax({ allow }) or RAX_DEV_ALLOW on the development server.";
+  const allowHint = "to use Runic Artifex Inspect from another machine, list it or its network in rax({ allow }) or RAX_DEV_ALLOW on the development server.";
   if (input.sourceMapStatus === "missing") {
     notes.push("No Bridge source map, so no C# locations: build the .NET project (`dotnet rax dev` passes the map to Vite), or check rax({ sourceMap }).");
   } else if (input.sourceMapStatus === "unavailable") {
@@ -614,9 +614,9 @@ export function assembleDescription(input: InspectInput): RaxInspectDescription 
   if (input.element.interactive && input.learned.length === 0 && sourceCommands.length === 0) {
     if (external.length > 0) {
       notes.push(`Its handler uses ${external.slice(0, 3).map((entry) => `${entry.name} from ${entry.source}`).join(", ")}: `
-        + "a command reached through another file is learned on first click. Use it once outside Runic Inspect.");
+        + "a command reached through another file is learned on first click. Use it once outside Runic Artifex Inspect.");
     } else {
-      notes.push("No Bridge call from this element yet: use it once outside Runic Inspect, and the overview shows the command or setter it calls.");
+      notes.push("No Bridge call from this element yet: use it once outside Runic Artifex Inspect, and the overview shows the command or setter it calls.");
     }
   } else if (sourceCommands.length > 0 && input.learned.length === 0) {
     notes.push("Commands found in the component's source before any click; calls through other files are learned on first click.");

@@ -179,7 +179,7 @@ public sealed class BridgeShapeAnalyzerTests
             public abstract class ShellView<T> : RaxView<T> where T : class;
             """));
         Require(diagnostics.Select(Message).Order(StringComparer.Ordinal).SequenceEqual([
-                "App.HiddenView: a Runic Window or View must be a public, top-level concrete class.",
+                "App.HiddenView: a Runic Artifex Window or View must be a public, top-level concrete class.",
                 "SideView: a View contract must contain only letters and digits and start with a letter.",
             ]) && diagnostics.All(diagnostic => diagnostic.Id == "RAXBRIDGE006"),
             Describe(diagnostics));

@@ -10,7 +10,7 @@ using RunicArtifex.Application.Views;
 namespace RunicArtifex.Application.Views.Generated;
 
 /// <summary>
-/// A generated, typed JSON value codec for a Runic bridge contract.
+/// A generated, typed JSON value codec for a Runic Artifex bridge contract.
 /// </summary>
 /// <remarks>
 /// Generated bridge code supplies direct readers and writers for every member.

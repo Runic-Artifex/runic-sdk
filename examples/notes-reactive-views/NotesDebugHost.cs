@@ -55,7 +55,7 @@ internal sealed class NotesDebugHost : IDisposable
         if (openWindow)
         {
             Directory.CreateDirectory(profilePath);
-            window.NativeWindow.SetProfile("Runic Notes IDE", profilePath);
+            window.NativeWindow.SetProfile("Runic Artifex Notes IDE", profilePath);
         }
         // WebUI reports a localhost URL but listens on IPv4 loopback only. Windows
         // waits about two seconds on the refused ::1 attempt, so proxy to 127.0.0.1.

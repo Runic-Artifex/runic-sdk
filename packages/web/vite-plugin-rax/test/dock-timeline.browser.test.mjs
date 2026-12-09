@@ -147,7 +147,7 @@ test("vite dev: a click's command is a dock row with its C# handler, and its but
     await new Promise((resolve) => host.listen(0, "127.0.0.1", resolve));
     await page.goto(`http://127.0.0.1:${host.address().port}/`);
     await page.waitForFunction(() => globalThis.dockTest === true, null, { timeout: scaled(20_000) });
-    await page.locator('button[aria-label="Runic"]').waitFor({ state: "attached", timeout: scaled(10_000) });
+    await page.locator('button[aria-label="Runic Artifex"]').waitFor({ state: "attached", timeout: scaled(10_000) });
     // The development client loaded the dock from Vite's origin.
     assert.equal(await page.locator(`script[src="${vite}/__devtools/embedded.js"]`).count(), 1);
     context.docks.activate("rax:overview");

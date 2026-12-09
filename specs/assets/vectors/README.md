@@ -1,4 +1,4 @@
-# Runic Assets archive vectors
+# Runic Artifex Assets archive vectors
 
 Portable vectors for the [reader rules](../archive-v1.md#reader-rules) of `rax.assets.archive/1` and `/2`. They are
 normative. An implementation in any language checks its reader with them and reports, for each case id, its own

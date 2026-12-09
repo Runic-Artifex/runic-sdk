@@ -30,7 +30,7 @@ Choose **Open the counter**. The counter's window opens with its **Counter**
 and **Help** menus. Switch the shell to Deutsch: the counter's menus and page
 switch with it. Switch the theme: the counter's page follows. **Reset…** shows
 the counter's message box, titled `Counter: …` by the shell's policy, over the
-counter's window. **Runic documentation** opens the documentation in the
+counter's window. **Runic Artifex documentation** opens the documentation in the
 browser. A link to any other site would be refused, and the counter would show
 that on its page. Closing the counter's window ends the counter. Closing the
 shell's window ends both.

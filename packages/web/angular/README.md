@@ -40,7 +40,7 @@ export default defineConfig({
 ```
 
 That adds the Translations development loop (an edited message reaches the
-page without a build), the Runic DevTools dock and the
+page without a build), the Runic Artifex DevTools dock and the
 [component build target](../vite-plugin-rax/README.md#component-build-target-experimental),
 which the Angular CLI cannot build ([components](#components-experimental)). `vite build` checks no types: run
 `ngc -p tsconfig.app.json --noEmit` for that, as the template's `build` and

@@ -120,8 +120,8 @@ public sealed class BridgeApplicationAnalyzerTests
             [RaxViewContract("Side")] public sealed partial class SideBasePageView : RaxView<BasePageViewModel>;
             """));
         Require(diagnostics.Select(Message).Order(StringComparer.Ordinal).SequenceEqual([
-                "MainViewModel.Content: App.OrphanViewModel is assignable to IPage but has no Runic View, so pushing it to this navigation region throws NotSupportedException at runtime. Add 'public sealed partial class OrphanView : RaxView<OrphanViewModel>;', or suppress RAXBRIDGE013 with NoWarn if it is never presented here.",
-                "MainViewModel.Side: App.OrphanViewModel is assignable to IPage but has no Runic View with contract 'Side', so presenting it in this slot throws NotSupportedException at runtime. Add 'public sealed partial class OrphanView : RaxView<OrphanViewModel>;' with [RaxViewContract(\"Side\")], or suppress RAXBRIDGE013 with NoWarn if it is never presented here.",
+                "MainViewModel.Content: App.OrphanViewModel is assignable to IPage but has no Runic Artifex View, so pushing it to this navigation region throws NotSupportedException at runtime. Add 'public sealed partial class OrphanView : RaxView<OrphanViewModel>;', or suppress RAXBRIDGE013 with NoWarn if it is never presented here.",
+                "MainViewModel.Side: App.OrphanViewModel is assignable to IPage but has no Runic Artifex View with contract 'Side', so presenting it in this slot throws NotSupportedException at runtime. Add 'public sealed partial class OrphanView : RaxView<OrphanViewModel>;' with [RaxViewContract(\"Side\")], or suppress RAXBRIDGE013 with NoWarn if it is never presented here.",
             ]) && diagnostics.All(diagnostic => diagnostic.Id == "RAXBRIDGE013" && diagnostic.Severity == DiagnosticSeverity.Warning
                 && diagnostic.Location.SourceTree!.GetText().ToString().Substring(diagnostic.Location.SourceSpan.Start).StartsWith("OrphanViewModel", StringComparison.Ordinal)),
             Describe(diagnostics));
@@ -164,8 +164,8 @@ public sealed class BridgeApplicationAnalyzerTests
             """;
         var none = await AnalyzeAsync(AppSource(members), adapter: null);
         Require(none.Select(Message).Order(StringComparer.Ordinal).SequenceEqual([
-                "MainViewModel.Confirm is a ReactiveUI interaction, but the project references no Runic ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI.Reactive.",
-                "MainViewModel.SaveCommand is a ReactiveUI command, but the project references no Runic ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI, or RunicArtifex.Application.Views.ReactiveUI.Reactive for ReactiveUI's System.Reactive flavor.",
+                "MainViewModel.Confirm is a ReactiveUI interaction, but the project references no Runic Artifex ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI.Reactive.",
+                "MainViewModel.SaveCommand is a ReactiveUI command, but the project references no Runic Artifex ReactiveUI adapter, whose helpers the generated Bridge calls. Reference RunicArtifex.Application.Views.ReactiveUI, or RunicArtifex.Application.Views.ReactiveUI.Reactive for ReactiveUI's System.Reactive flavor.",
             ]) && none.All(diagnostic => diagnostic.Id == "RAXBRIDGE025" && diagnostic.Severity == DiagnosticSeverity.Error),
             Describe(none));
         var other = await AnalyzeAsync(AppSource(members));
@@ -184,8 +184,8 @@ public sealed class BridgeApplicationAnalyzerTests
             public sealed partial class OtherPageView : RaxView<PageViewModel>;
             """));
         Require(diagnostics.Select(Message).Order(StringComparer.Ordinal).SequenceEqual([
-                "App.OtherPageView: App.PageViewModel already has a Runic View with contract 'default'.",
-                "App.SmallPageView: App.PageViewModel already has a Runic View with contract 'compact'.",
+                "App.OtherPageView: App.PageViewModel already has a Runic Artifex View with contract 'default'.",
+                "App.SmallPageView: App.PageViewModel already has a Runic Artifex View with contract 'compact'.",
             ]) && diagnostics.All(diagnostic => diagnostic.Id == "RAXBRIDGE006"),
             Describe(diagnostics));
     }

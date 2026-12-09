@@ -38,7 +38,7 @@ if (args is ["hosted"])
     catch (RaxHostedApplicationException error)
     {
         // Started with `hosted` but not by a Runic Artifex host, such as from a terminal.
-        Console.Error.WriteLine($"The check runs hosted only when a Runic application starts it ({error.Code}): {error.Message}");
+        Console.Error.WriteLine($"The check runs hosted only when a Runic Artifex application starts it ({error.Code}): {error.Message}");
         return 1;
     }
 }

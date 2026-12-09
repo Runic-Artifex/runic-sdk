@@ -268,12 +268,12 @@ internal static class WebBundle
             throw Unusable($"{manifestPath} is not a valid web bundle manifest: {error.Message}");
         }
         if ((string?)manifest["format"] != Format)
-            throw Unusable($"{manifestPath} has the format '{(string?)manifest["format"]}', which this release does not read; it reads {Format}. Write the bundle with the same Runic release as this build.");
+            throw Unusable($"{manifestPath} has the format '{(string?)manifest["format"]}', which this release does not read; it reads {Format}. Write the bundle with the same Runic Artifex release as this build.");
 
         var entries = manifest["projects"]?.AsArray().OfType<JsonObject>().ToArray() ?? [];
         var entry = entries.FirstOrDefault(candidate => (string?)candidate["assembly"] == assembly);
         if (entry is null)
-            throw Unusable($"The web bundle in {bundle} has no entry for {assembly}, which declares Runic Views; it has {(entries.Length == 0 ? "none" : string.Join(", ", entries.Select(candidate => (string?)candidate["assembly"])))}. Write the bundle with a build of the solution or project that builds {assembly}.");
+            throw Unusable($"The web bundle in {bundle} has no entry for {assembly}, which declares Runic Artifex Views; it has {(entries.Length == 0 ? "none" : string.Join(", ", entries.Select(candidate => (string?)candidate["assembly"])))}. Write the bundle with a build of the solution or project that builds {assembly}.");
 
         // The page: the files that the writer recorded, so that a truncated or edited download does not publish.
         if ((string?)entry["www"] is { } www)

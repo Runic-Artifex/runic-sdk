@@ -1,4 +1,4 @@
-// The "Runic" panel: the inspected page's Views with their states and C# ViewModels, and its recent Bridge calls with
+// The "Runic Artifex" panel: the inspected page's Views with their states and C# ViewModels, and its recent Bridge calls with
 // timing, outcome and C# handler, from Runic Artifex Inspect's `snapshot()`. It refreshes every second while visible.
 import { createEvaluator, devtoolsEvaluate } from "./page.js";
 import { callRows, statusMessage, viewRows } from "./model.js";

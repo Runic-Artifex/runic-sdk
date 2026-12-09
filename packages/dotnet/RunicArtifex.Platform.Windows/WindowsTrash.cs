@@ -19,26 +19,26 @@ internal sealed class WindowsTrash : IDesktopTrash
     {
         path = DesktopServiceValidation.ItemPath(path);
         cancellationToken.ThrowIfCancellationRequested();
-        return OnApartment("Runic Recycle Bin", () => Recycle(path));
+        return OnApartment("Runic Artifex Recycle Bin", () => Recycle(path));
     }
 
     public ValueTask<PlatformResult<ImmutableArray<DesktopTrashItem>>> ListAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return OnApartment("Runic Recycle Bin list", WindowsRecycleBin.List, static () => new PlatformResult<ImmutableArray<DesktopTrashItem>>.Unavailable(PlatformUnavailableReason.BackendUnavailable));
+        return OnApartment("Runic Artifex Recycle Bin list", WindowsRecycleBin.List, static () => new PlatformResult<ImmutableArray<DesktopTrashItem>>.Unavailable(PlatformUnavailableReason.BackendUnavailable));
     }
 
     public ValueTask<PlatformResult<PlatformUnit>> RestoreAsync(string itemId, CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrEmpty(itemId);
         cancellationToken.ThrowIfCancellationRequested();
-        return OnApartment("Runic Recycle Bin restore", () => WindowsRecycleBin.Restore(itemId));
+        return OnApartment("Runic Artifex Recycle Bin restore", () => WindowsRecycleBin.Restore(itemId));
     }
 
     public ValueTask<PlatformResult<PlatformUnit>> EmptyAsync(CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();
-        return OnApartment("Runic Recycle Bin empty", WindowsRecycleBin.Empty);
+        return OnApartment("Runic Artifex Recycle Bin empty", WindowsRecycleBin.Empty);
     }
 
     private static ValueTask<PlatformResult<PlatformUnit>> OnApartment(string name, Func<PlatformResult<PlatformUnit>> work) =>

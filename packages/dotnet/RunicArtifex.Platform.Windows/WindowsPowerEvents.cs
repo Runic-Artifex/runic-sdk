@@ -43,7 +43,7 @@ internal sealed partial class WindowsPowerEvents : IPowerEventSource
         cancellationToken.ThrowIfCancellationRequested();
         var watch = new Watch(report);
         var ready = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
-        new Thread(() => watch.Run(ready)) { IsBackground = true, Name = "Runic power events" }.Start();
+        new Thread(() => watch.Run(ready)) { IsBackground = true, Name = "Runic Artifex power events" }.Start();
         if (!await ready.Task.ConfigureAwait(false)) throw new NativeBackendUnavailableException("The power events window could not start.");
         return watch;
     }

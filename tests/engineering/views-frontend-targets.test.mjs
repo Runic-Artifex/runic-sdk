@@ -604,7 +604,7 @@ test("an old property name no longer applies and fails with RAXBRIDGE017", () =>
   assert.ok(reported.some(line => /RunicBridgeBuildFrontend is renamed to RaxApplicationFrontendBuildEnabled/.test(line)), output);
   assert.ok(reported.some(line => /property RunicApplicationId is renamed to ApplicationId/.test(line)), output);
   // I-004: the ReactiveUI flavor property is removed; the build infers the flavor from the referenced adapter.
-  assert.ok(reported.some(line => /property RunicApplicationFrontendReactiveUiFlavor is removed\. The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter; remove the property/.test(line)), output);
+  assert.ok(reported.some(line => /property RunicApplicationFrontendReactiveUiFlavor is removed\. The ReactiveUI flavor is now inferred from the referenced Runic Artifex ReactiveUI adapter; remove the property/.test(line)), output);
   // RunicApplicationName is left alone next to ApplicationTitle, as a project may keep its own name.
   assert.ok(!reported.some(line => /RunicApplicationName/.test(line)), output);
 });
@@ -1276,7 +1276,7 @@ test("the referenced host copies its Views client as rax-views.js", () => {
   assert.equal(result.status, 0, result.output);
   assert.equal(result.views, undefined, "With two hosts, neither is chosen silently.");
   assert.equal(result.warnings.length, 1, result.output);
-  assert.match(result.warnings[0], /references more than one Runic host \(desktop, cswebui\), and its page index\.html loads rax-views\.js/);
+  assert.match(result.warnings[0], /references more than one Runic Artifex host \(desktop, cswebui\), and its page index\.html loads rax-views\.js/);
 
   for (const [host, name] of [["desktop", "Desktop"], ["cswebui", "CsWebUi"]]) {
     result = copyHost(both, host);
@@ -1301,7 +1301,7 @@ test("a rax-views.js that no host copies any more is deleted, on build and publi
     assert.equal(result.views, undefined, `An unknown host leaves no client behind (publish: ${publish}).`);
     if (!publish) {
       assert.equal(result.warnings.length, 1, result.output);
-      assert.match(result.warnings[0], /RaxApplicationHost is 'wpf', but App references no such Runic host/);
+      assert.match(result.warnings[0], /RaxApplicationHost is 'wpf', but App references no such Runic Artifex host/);
     }
   }
 });
@@ -1316,7 +1316,7 @@ test("RAXBRIDGE019: a page that loads a removed host-named client", () => {
     assert.equal(result.status, 0, result.output);
     assert.equal(existsSync(join(project, `bin/www/${script}`)), false, result.output);
     assert.equal(result.warnings.length, 1, result.output);
-    assert.ok(result.warnings[0].includes("The page index.html of App loads runic-desktop-views.js or runic-cswebui.js, which Runic 0.23 no longer copies to www/, so the page gets no Bridge. Load rax-views.js instead"), result.output);  // rax-rename: keep
+    assert.ok(result.warnings[0].includes("The page index.html of App loads runic-desktop-views.js or runic-cswebui.js, which Runic Artifex 0.23 no longer copies to www/, so the page gets no Bridge. Load rax-views.js instead"), result.output);  // rax-rename: keep
 
     writeFileSync(join(project, `frontend/dist/${script}`), "// the application's own copy\n");
     result = copyHost(project);
@@ -1787,7 +1787,7 @@ test("RaxApplicationFrontendDelivery=Embedded stages the CS-WebUI client", () =>
 test("RAXBRIDGE030: an unknown value, no single host and an own RaxAssetsDist build as Files", () => {
   const cases = [
     ["unknown", ["Desktop"], "<RaxApplicationFrontendDelivery>Inline</RaxApplicationFrontendDelivery>", [], /RaxApplicationFrontendDelivery is 'Inline', which is not Files or Embedded/],
-    ["both-unchosen", ["Desktop", "CsWebUi"], "<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>", [], /runs on neither the Runic Desktop host .* nor the CS-WebUI host/],
+    ["both-unchosen", ["Desktop", "CsWebUi"], "<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery>", [], /runs on neither the Runic Artifex Desktop host .* nor the CS-WebUI host/],
     ["own-dist", ["Desktop"], "<RaxApplicationFrontendDelivery>Embedded</RaxApplicationFrontendDelivery><RaxAssetsDist>$(MSBuildProjectDirectory)/frontend/dist</RaxAssetsDist>", [], /sets RaxAssetsDist or RaxAssetsEmbeddedArchive itself/],
   ];
   for (const [name, hosts, properties, extra, message] of cases) {

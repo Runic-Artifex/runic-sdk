@@ -117,13 +117,13 @@ try
                 if (model is null) continue;
                 if (!type.IsClass || !type.IsPublic || type.IsNested)
                     throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                        $"{type.FullName}: a Runic Window or View must be a public, top-level concrete class.", type);
+                        $"{type.FullName}: a Runic Artifex Window or View must be a public, top-level concrete class.", type);
                 if (!viewTypes.TryGetValue(model, out var variants))
                     viewTypes.Add(model, variants = []);
                 var contract = ContractFor(type);
                 if (variants.Any(existing => string.Equals(ContractFor(existing), contract, StringComparison.OrdinalIgnoreCase)))
                     throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                        $"{type.FullName}: {model.FullName} already has a Runic View with contract '{contract ?? "default"}'.", type);
+                        $"{type.FullName}: {model.FullName} already has a Runic Artifex View with contract '{contract ?? "default"}'.", type);
                 variants.Add(type);
             }
             catch (Exception error) when (Diagnostics.IsReportable(error))
@@ -143,7 +143,7 @@ try
         // when types were skipped for a missing assembly: they may be the Views.
         if (models.Length == 0 && optional && BridgeLoading.SkippedFor.Count > 0)
             throw new BridgeDiagnosticException(BridgeDiagnosticCodes.AssemblyLoad,
-                $"{assembly.GetName().Name}: no Runic Window/View classes were found, but types were skipped because {string.Join(", ", BridgeLoading.SkippedFor)} could not be loaded, so the generated output is kept. Make the assembly available in the build output.");
+                $"{assembly.GetName().Name}: no Runic Artifex Window/View classes were found, but types were skipped because {string.Join(", ", BridgeLoading.SkippedFor)} could not be loaded, so the generated output is kept. Make the assembly available in the build output.");
         if (models.Length == 0 && optional)
         {
             // Bridge generation was on by default, not requested: an assembly
@@ -159,12 +159,12 @@ try
             BridgeSourceMap.Remove(positional[2]);
             ContractIr.Remove(positional[2]);
             ClientSymbols.Remove(positional[2]);
-            Console.WriteLine($"{assembly.GetName().Name}: no Runic Window/View classes found; skipping Bridge generation.");
+            Console.WriteLine($"{assembly.GetName().Name}: no Runic Artifex Window/View classes found; skipping Bridge generation.");
             return;
         }
         if (models.Length == 0)
             throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-                $"{assembly.GetName().Name}: no Runic Window/View classes found, but Bridge generation is required here. " +
+                $"{assembly.GetName().Name}: no Runic Artifex Window/View classes found, but Bridge generation is required here. " +
                 "Declare a Window (public sealed partial class MainWindow : RaxWindow<MainViewModel>). A project that only uses " +
                 "another project's generated Bridges, such as a test project, sets RaxApplicationFrontendGenerationEnabled=false.");
         foreach (var group in models.GroupBy(entry => entry.Name, StringComparer.OrdinalIgnoreCase).Where(group => group.Count() > 1))
@@ -360,7 +360,7 @@ static string UnregisteredContentMessage(Type model, PropertyInfo property, bool
 {
     var contract = ContractFor(property);
     var slot = region ? $"navigation region {model.Name}.{property.Name}" : $"{model.Name}.{property.Name}";
-    return $"$\"The {slot} cannot present {{unregistered.GetType().FullName}}: the Bridge generator found no Runic View"
+    return $"$\"The {slot} cannot present {{unregistered.GetType().FullName}}: the Bridge generator found no Runic Artifex View"
         + (contract is null ? "" : $" with contract '{contract}'")
         + " for it. Declare one in the project that generates this Bridge, for example"
         + " 'public sealed partial class {(unregistered.GetType().Name.EndsWith(\"ViewModel\", global::System.StringComparison.Ordinal) ? unregistered.GetType().Name[..^9] : unregistered.GetType().Name)}View : RaxView<{unregistered.GetType().Name}>;'"
@@ -552,7 +552,7 @@ static void WarnContentWithoutView(Type model, IReadOnlyDictionary<PropertyInfo,
         var slot = regionSlots.Contains(property) ? "pushing it to this navigation region" : "presenting it in this slot";
         foreach (var candidate in missing)
             Diagnostics.Warn(BridgeDiagnosticCodes.MissingView,
-                $"{model.Name}.{property.Name}: {candidate.FullName} is assignable to {slotType.Name} but has no Runic View"
+                $"{model.Name}.{property.Name}: {candidate.FullName} is assignable to {slotType.Name} but has no Runic Artifex View"
                 + (contract is null ? "" : $" with contract '{contract}'")
                 + $", so {slot} throws NotSupportedException at runtime. Add"
                 + $" 'public sealed partial class {PublicName(candidate)}View : RaxView<{candidate.Name}>;'"
@@ -573,7 +573,7 @@ static void GenerateViewPartial(string path, Type view, Type model, string short
 {
     if (view.ContainsGenericParameters)
         throw new BridgeDiagnosticException(BridgeDiagnosticCodes.View,
-            $"{view.FullName}: a Runic View must be a closed, named class.", view);
+            $"{view.FullName}: a Runic Artifex View must be a closed, named class.", view);
     var cs = new StringBuilder();
     cs.AppendLine("// <auto-generated />");
     cs.AppendLine("#nullable enable");
@@ -610,7 +610,7 @@ static void GenerateCompositionRegistration(string path, string compositionType,
     cs.AppendLine("using Microsoft.Extensions.DependencyInjection.Extensions;");
     cs.AppendLine("using RunicArtifex.Application.Views;");
     cs.AppendLine($"namespace {string.Join('.', parts[..^1])};");
-    cs.AppendLine("/// <summary>Registers this project's generated Runic Views for dependency injection.</summary>");
+    cs.AppendLine("/// <summary>Registers this project's generated Runic Artifex Views for dependency injection.</summary>");
     AppendGeneratedCodeAttributes(cs, "");
     cs.AppendLine($"public static class {parts[^1]}");
     cs.AppendLine("{");
@@ -670,7 +670,7 @@ static void GenerateCompositionStub(string path, string compositionType, string?
     {
         File.Delete(path);
         WriteIfChanged(marker, declaringAssembly + "\n");
-        Console.WriteLine($"Runic Bridge: the referenced assembly {declaringAssembly} declares {compositionType}; no stub composition is generated.");
+        Console.WriteLine($"Runic Artifex Bridge: the referenced assembly {declaringAssembly} declares {compositionType}; no stub composition is generated.");
         return;
     }
     File.Delete(marker);
@@ -2164,7 +2164,7 @@ static class BridgeDiagnosticCodes
         (Aot, "error", "A CommunityToolkit ObservableValidator ViewModel in a Native AOT publish"),
         (ValueType, "error", "A value type that is not a supported bridge value"),
         (NameCollision, "error", "Two generated names collide, or a command's client member is reserved in TypeScript"),
-        (AssemblyLoad, "error", "An assembly, a Runic View or a bridged member's type could not be loaded"),
+        (AssemblyLoad, "error", "An assembly, a Runic Artifex View or a bridged member's type could not be loaded"),
         (View, "error", "No Window or View class, or an invalid class or View contract"),
         (ViewModel, "error", "A ViewModel class has an unsupported shape"),
         (State, "error", "A state property, ViewModel content member or append-only text has an unsupported shape"),
@@ -2182,9 +2182,9 @@ static class BridgeDiagnosticCodes
         (SkippedTypes, "warning", "Types were skipped because an assembly they need could not be loaded"),
         (NodeModulesLink, "error", "The external node_modules could not be linked"),
         (NoBuildReuse, "error", "NoBuild=true finds no generated Bridge code to reuse"),
-        (ReactiveUiFlavors, "error", "The application references Runic ReactiveUI adapters of both ReactiveUI flavors"),
+        (ReactiveUiFlavors, "error", "The application references Runic Artifex ReactiveUI adapters of both ReactiveUI flavors"),
         (Internal, "error", "An internal generator error"),
-        (ReactiveUiAdapter, "error", "A ReactiveUI command or interaction without the Runic ReactiveUI adapter of its flavor"),
+        (ReactiveUiAdapter, "error", "A ReactiveUI command or interaction without the Runic Artifex ReactiveUI adapter of its flavor"),
         (FrontendLock, "error", "The frontend, or its JavaScript workspace, declares dependencies but has no lock file for the default install"),
         (CommandKey, "error", "A [RaxCommandKey] declaration is misplaced, or its resolver is missing or has an unsupported shape"),
         (OperationRetirement, "warning", "A [RaxOperationRetirement] declaration reaches no operation"),
@@ -2196,8 +2196,8 @@ static class BridgeDiagnosticCodes
         (PresentationScoped, "warning", "A [RaxPresentationScoped] declaration reaches no Bridge command"),
         (ViewMember, "error", "A ViewRequest or ViewQuestion member is not a get-only property"),
         (SharedClient, "error", "A ViewModel does not publish a member of a [RaxSharedClient] interface alike, or the interface cannot have a shared client"),
-        (FrontendTranslations, "error", "The build has no Runic Translations ESM for the page, or its directory holds other files"),
-        (ContractMismatch, "error", "Generated Bridges were built against another Runic release than the running runtime"),
+        (FrontendTranslations, "error", "The build has no Runic Artifex Translations ESM for the page, or its directory holds other files"),
+        (ContractMismatch, "error", "Generated Bridges were built against another Runic Artifex release than the running runtime"),
         (OperationClose, "warning", "A [RaxOperationClose] declaration reaches no operation"),
         (RowEditor, "error", "A [RaxRowEditor] method matches no single keyed collection or has an unsupported signature"),
         (RowEditors, "error", "A keyed collection has more than one [RaxRowEditor] method"),
@@ -2232,7 +2232,7 @@ static class BridgeDiagnosticCodes
         (WebBundleContract, "error", "A prebuilt frontend was built from other Views than the build's"),
         (WebBundleHost, "error", "A prebuilt frontend was built for another host"),
         (WebBundleDevelopment, "warning", "An optimized build takes a development build of a prebuilt frontend"),
-        (TranslationsToolRestore, "error", "dotnet tool restore failed for the Runic Translations tool"),
+        (TranslationsToolRestore, "error", "dotnet tool restore failed for the Runic Artifex Translations tool"),
     ];
 
     // Schema version 1: { schemaVersion, diagnostics: [{ id, severity: "error" | "warning", title }] }. A later

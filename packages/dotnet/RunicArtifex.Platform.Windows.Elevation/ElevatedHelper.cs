@@ -379,7 +379,7 @@ public static class ElevatedHelper
                 })
                 {
                     IsBackground = true,
-                    Name = type == ElevationProtocol.StandardOutput ? "Runic elevated output" : "Runic elevated error",
+                    Name = type == ElevationProtocol.StandardOutput ? "Runic Artifex elevated output" : "Runic Artifex elevated error",
                 };
                 thread.Start();
                 _pumps.Add(thread);

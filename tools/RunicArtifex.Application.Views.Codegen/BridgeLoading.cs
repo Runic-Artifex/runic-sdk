@@ -129,18 +129,18 @@ static class BridgeLoading
             var because = $"because {(missing.Length == 1 ? "the assembly" : "the assemblies")} {string.Join(", ", missing)} could not be loaded";
             if (views.Length > 0)
                 throw new BridgeDiagnosticException(BridgeDiagnosticCodes.AssemblyLoad,
-                    $"{assembly.GetName().Name}: the Runic {(views.Length == 1 ? "View" : "Views")} {string.Join(", ", views)} could not be loaded {because}.{WindowsDesktopHint(missing)}");
+                    $"{assembly.GetName().Name}: the Runic Artifex {(views.Length == 1 ? "View" : "Views")} {string.Join(", ", views)} could not be loaded {because}.{WindowsDesktopHint(missing)}");
             if (possibleViews.Length > 0)
                 throw new BridgeDiagnosticException(BridgeDiagnosticCodes.AssemblyLoad,
-                    $"{assembly.GetName().Name}: {string.Join(", ", possibleViews)} could not be loaded {because}, and {(possibleViews.Length == 1 ? "its base class is" : "their base classes are")} in an assembly that could not be loaded, so the generator cannot tell whether {(possibleViews.Length == 1 ? "it is a Runic View" : "they are Runic Views")}. Make the assembly available in the build output.");
+                    $"{assembly.GetName().Name}: {string.Join(", ", possibleViews)} could not be loaded {because}, and {(possibleViews.Length == 1 ? "its base class is" : "their base classes are")} in an assembly that could not be loaded, so the generator cannot tell whether {(possibleViews.Length == 1 ? "it is a Runic Artifex View" : "they are Runic Artifex Views")}. Make the assembly available in the build output.");
             var skipped = error.Types.Count(type => type is null);
             var others = missing.Where(name => !IsWindowsDesktopAssembly(name)).ToArray();
             SkippedFor = others;
             if (others.Length == 0)
-                Console.WriteLine($"{assembly.GetName().Name}: skipped {skipped} types that depend on {string.Join(", ", missing)}. Runic Views and ViewModels cannot depend on Windows Desktop framework types.");
+                Console.WriteLine($"{assembly.GetName().Name}: skipped {skipped} types that depend on {string.Join(", ", missing)}. Runic Artifex Views and ViewModels cannot depend on Windows Desktop framework types.");
             else
                 Diagnostics.Warn(BridgeDiagnosticCodes.SkippedTypes,
-                    $"{assembly.GetName().Name}: skipped {skipped} types that depend on {string.Join(", ", missing)}, which the Bridge generator could not load. None of them is a Runic View, but a missing {string.Join(", ", others)} may also be missing at run time. Reference the shared framework that contains it, or make it available in the build output.",
+                    $"{assembly.GetName().Name}: skipped {skipped} types that depend on {string.Join(", ", missing)}, which the Bridge generator could not load. None of them is a Runic Artifex View, but a missing {string.Join(", ", others)} may also be missing at run time. Reference the shared framework that contains it, or make it available in the build output.",
                     null);
             return loaded;
         }
@@ -158,7 +158,7 @@ static class BridgeLoading
             || name.StartsWith("System.Windows.", StringComparison.Ordinal));
 
     internal static string WindowsDesktopHint(IEnumerable<string?> assemblies) => assemblies.Any(IsWindowsDesktopAssembly)
-        ? " Runic Views and ViewModels cannot depend on Windows Desktop (WPF or Windows Forms) types."
+        ? " Runic Artifex Views and ViewModels cannot depend on Windows Desktop (WPF or Windows Forms) types."
         : "";
 
     // The full names of the types that did not load and are Views, found

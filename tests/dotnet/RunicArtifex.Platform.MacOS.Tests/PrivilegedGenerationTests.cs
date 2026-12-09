@@ -116,7 +116,7 @@ internal sealed class PrivilegedGenerationTests
         using var project = new FixtureProject(Items, Properties + "<RunicMacLaunchDaemonPlist>false</RunicMacLaunchDaemonPlist>");
         var (exit, output) = await project.BuildAsync();
         var errors = output.Split('\n').Where(l => l.Contains("error RAXPA108", StringComparison.Ordinal)).Select(l => l.Trim()).Distinct().ToList();
-        Check(exit != 0 && errors.Count == 1 && errors[0].StartsWith(project.File + " : error RAXPA108: The Runic build property RunicMacLaunchDaemonPlist is renamed to RaxMacLaunchDaemonPlistCopyEnabled. Rename it in fixture.proj, its imports or the command line.", StringComparison.Ordinal), output);
+        Check(exit != 0 && errors.Count == 1 && errors[0].StartsWith(project.File + " : error RAXPA108: The Runic Artifex build property RunicMacLaunchDaemonPlist is renamed to RaxMacLaunchDaemonPlistCopyEnabled. Rename it in fixture.proj, its imports or the command line.", StringComparison.Ordinal), output);
 
         (exit, output) = await project.BuildAsync("-p:DesignTimeBuild=true", "-getItem:None");
         Check(exit == 0 && !output.Contains("RAXPA108", StringComparison.Ordinal), $"design-time builds skip the check: {output}");

@@ -189,7 +189,7 @@ internal sealed partial class CodegenDiagnosticsTests
                 public sealed class NotesViewModel : FixtureModel { public string Text => ""; }
                 public sealed partial class NotesView : RaxView<NotesViewModel>;
                 """, wpf).ConfigureAwait(false);
-            Require(viewExit != 0 && viewOutput.Contains("error RAXBRIDGE005: FixtureWpfView: the Runic View Fixture.DialogView could not be loaded because the assembly PresentationFramework could not be loaded.", StringComparison.Ordinal),
+            Require(viewExit != 0 && viewOutput.Contains("error RAXBRIDGE005: FixtureWpfView: the Runic Artifex View Fixture.DialogView could not be loaded because the assembly PresentationFramework could not be loaded.", StringComparison.Ordinal),
                 $"A View that needs WPF was not reported by name.\n{viewOutput}");
 
             // A type whose base class is in a missing assembly that may declare a
@@ -202,7 +202,7 @@ internal sealed partial class CodegenDiagnosticsTests
                 public sealed partial class NotesView : RaxView<NotesViewModel>;
                 """, [shared]).ConfigureAwait(false);
             Require(possibleExit != 0 && possibleOutput.Contains("error RAXBRIDGE005: FixturePossibleView: Fixture.SettingsPage could not be loaded because the assembly Fixture.Shared could not be loaded", StringComparison.Ordinal)
-                    && possibleOutput.Contains("cannot tell whether it is a Runic View", StringComparison.Ordinal),
+                    && possibleOutput.Contains("cannot tell whether it is a Runic Artifex View", StringComparison.Ordinal),
                 $"A type whose base class could not be loaded was skipped.\n{possibleOutput}");
 
         }
@@ -275,7 +275,7 @@ internal sealed partial class CodegenDiagnosticsTests
                 "HostedServiceWithoutFramework", Preamble + Hosted + View, aspNetCore).ConfigureAwait(false);
             // It is a warning: the assembly may be missing at run time too.
             Require(unresolvedExit == 0
-                    && unresolvedOutput.Split('\n').Any(line => line.StartsWith($"warning RAXBRIDGE020: FixtureHostedServiceWithoutFramework: skipped {unloaded.Length} types that depend on {string.Join(", ", unloaded)}, which the Bridge generator could not load. None of them is a Runic View", StringComparison.Ordinal)
+                    && unresolvedOutput.Split('\n').Any(line => line.StartsWith($"warning RAXBRIDGE020: FixtureHostedServiceWithoutFramework: skipped {unloaded.Length} types that depend on {string.Join(", ", unloaded)}, which the Bridge generator could not load. None of them is a Runic Artifex View", StringComparison.Ordinal)
                         && line.TrimEnd().EndsWith($" See {HelpLink("RAXBRIDGE020")}", StringComparison.Ordinal))
                     && File.Exists(Path.Combine(unresolvedDirectory, "cs", "Fixture.StatusViewModel.Bridge.g.cs")),
                 $"On .NET {major}, a type that needs a framework the generator lacks failed the generation or was not reported as RAXBRIDGE020 for {string.Join(", ", unloaded)}.\n{unresolvedOutput}");
@@ -283,7 +283,7 @@ internal sealed partial class CodegenDiagnosticsTests
             // types were skipped: they may have been the Views.
             var (optionalExit, optionalOutput, optionalDirectory) = await RunGeneratorFixtureOnRuntimeAsync(netCoreDirectory, generator, temporaryRoot,
                 "HostedServiceWithoutFramework", Preamble + Hosted, aspNetCore, "--optional").ConfigureAwait(false);
-            Require(optionalExit != 0 && optionalOutput.Contains($"error RAXBRIDGE005: FixtureHostedServiceWithoutFramework: no Runic Window/View classes were found, but types were skipped because {string.Join(", ", unloaded)} could not be loaded", StringComparison.Ordinal)
+            Require(optionalExit != 0 && optionalOutput.Contains($"error RAXBRIDGE005: FixtureHostedServiceWithoutFramework: no Runic Artifex Window/View classes were found, but types were skipped because {string.Join(", ", unloaded)} could not be loaded", StringComparison.Ordinal)
                     && File.Exists(Path.Combine(optionalDirectory, "cs", "Fixture.StatusViewModel.Bridge.g.cs"))
                     && !File.Exists(Path.Combine(optionalDirectory, "cs", "RaxBridge.NoViews.marker")),
                 $"Optional generation removed the output of an assembly whose types were skipped.\n{optionalOutput}");

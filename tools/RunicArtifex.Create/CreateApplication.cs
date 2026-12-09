@@ -61,7 +61,7 @@ internal static partial class CreateApplication
         }
         if (interactive && (explicitChoices.Count < model.Options.Count || !model.Toggles.All(Given)))
         {
-            await prompts.IntroAsync($"Create a Runic application · {version}", cancellationToken).ConfigureAwait(false);
+            await prompts.IntroAsync($"Create a Runic Artifex application · {version}", cancellationToken).ConfigureAwait(false);
         }
         var selections = new List<OptionSelection>();
         foreach (TemplateOption option in model.Options)

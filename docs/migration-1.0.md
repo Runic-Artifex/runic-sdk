@@ -1894,6 +1894,13 @@ Then take the steps that `migrate` leaves to you; its report ends with them too:
 - **Runic Artifex DevKit's settings** in VS Code and Visual Studio follow its release after 0.25.
 - **Your own names.** `migrate` changes only the names the packages declared: your own types, namespaces and
   properties that start with `Runic` stay yours, and it reports a `Runic*` name it does not know.
+- **Tests and scripts that match the text the software shows (D100).** Labels and messages name the products as
+  Runic Artifex: the Vite DevTools dock's button and panel (`aria-label="Runic Artifex"`), the DevTools extension
+  (Runic Artifex DevTools) with its panel and Elements pane, the Vue DevTools inspector and timeline layer
+  (`Runic Artifex Views`, `Runic Artifex Bridge calls`), the Performance track group and the async stack segments
+  (`Runic Artifex command …`), Inspect's bar and card (`Runic Artifex Inspect`), the new templates' page heading and
+  greeting, and the diagnostics, log messages and `rax` output. A UI test, log filter or script that finds them by
+  the 0.24 text needs the new one; `migrate` does not rewrite them.
 
 ### What was renamed
 

@@ -154,7 +154,7 @@ internal sealed partial class WindowsWebView2Host
         {
             // The next run cannot tell which extensions Runic Artifex installed, so it removes none of them.
             ReportDevTools(options, DevToolsExtensionFailedCode,
-                $"Runic could not record its DevTools extensions in the user data folder: {error.Message}",
+                $"Runic Artifex could not record its DevTools extensions in the user data folder: {error.Message}",
                 "Check that the application can write to its WebView2 user data folder.", "DesktopHostOptions.DevToolsExtensions");
         }
     }

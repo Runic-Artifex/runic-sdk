@@ -603,7 +603,7 @@ internal sealed partial class UnixGuestProcess : GuestProcess
         _output = new FileStream(output, FileAccess.Read, bufferSize: 0);
         _errors = new FileStream(errors, FileAccess.Read, bufferSize: 0);
         lock (RunningGate) Running.Add(pid);
-        new Thread(Wait) { IsBackground = true, Name = "Runic hosted application wait" }.Start();
+        new Thread(Wait) { IsBackground = true, Name = "Runic Artifex hosted application wait" }.Start();
     }
 
     internal static GuestProcess Start(RaxGuestStartInfo startInfo, Dictionary<string, string> environment)

@@ -1,4 +1,4 @@
-// How the Runic DevTools extension reads the inspected page: through `chrome.devtools.inspectedWindow.eval` of Runic Artifex
+// How the Runic Artifex DevTools extension reads the inspected page: through `chrome.devtools.inspectedWindow.eval` of Runic Artifex
 // Inspect's development API, `globalThis[Symbol.for("rax.vite.inspect")]`, which vite-plugin-rax's development
 // client installs under `vite dev` (a production build has none). Its methods return promises and `eval` returns only
 // plain values, so a call starts in the page and keeps its JSON result on a registered symbol until the extension

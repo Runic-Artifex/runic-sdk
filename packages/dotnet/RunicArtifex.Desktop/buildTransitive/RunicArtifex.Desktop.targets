@@ -54,7 +54,7 @@
     <!-- Every Desktop window is served; an executable without a server would fail at its first window. -->
     <Error Code="RAXDESK004" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk004"
            Condition="'$(RaxDesktopServer)' == '' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(IsTestProject)' != 'true'"
-           Text="Runic Desktop has no presentation server since 0.15. Add a PackageReference to RunicArtifex.Desktop.NativeServer (the native server, without ASP.NET Core; new applications use it) or to RunicArtifex.Desktop.Kestrel (ASP.NET Core Kestrel, the server of 0.14), or set RaxDesktopServer to None if the executable opens no Runic Desktop window." />
+           Text="Runic Artifex Desktop has no presentation server since 0.15. Add a PackageReference to RunicArtifex.Desktop.NativeServer (the native server, without ASP.NET Core; new applications use it) or to RunicArtifex.Desktop.Kestrel (ASP.NET Core Kestrel, the server of 0.14), or set RaxDesktopServer to None if the executable opens no Runic Artifex Desktop window." />
     <Error Code="RAXDESK004" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk004"
            Condition="'$(RaxDesktopServer)' == 'Kestrel' and '$(_RaxDesktopKestrelReferenced)' != 'true'"
            Text="RaxDesktopServer is Kestrel, but the project does not reference RunicArtifex.Desktop.Kestrel." />
@@ -64,7 +64,7 @@
     <!-- None keeps neither server (RunicArtifex.Desktop.PresentationServer=false), so a referenced server package is unused. -->
     <Warning Code="RAXDESK007" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk007"
              Condition="'$(RaxDesktopServer)' == 'None' and ('$(_RaxDesktopKestrelReferenced)' == 'true' or '$(_RaxDesktopNativeServerReferenced)' == 'true')"
-             Text="RaxDesktopServer is None, but the project references a presentation server package (RunicArtifex.Desktop.Kestrel or RunicArtifex.Desktop.NativeServer). None uses no server: the package is unused, and a Runic Desktop window would fail with presentation-server-unavailable. Remove RaxDesktopServer to use the referenced server, or remove the package." />
+             Text="RaxDesktopServer is None, but the project references a presentation server package (RunicArtifex.Desktop.Kestrel or RunicArtifex.Desktop.NativeServer). None uses no server: the package is unused, and a Runic Artifex Desktop window would fail with presentation-server-unavailable. Remove RaxDesktopServer to use the referenced server, or remove the package." />
   </Target>
   <Target Name="RaxDesktopLinkWebView2Loader" AfterTargets="ResolvePackageAssets"
           Condition="'$(PublishAot)' == 'true' and ('$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'win-arm64')">
@@ -79,7 +79,7 @@
     </ItemGroup>
     <Error Code="RAXDESK002" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk002"
            Condition="'@(_RaxWebView2Static)' != '' and !Exists('%(_RaxWebView2Static.Identity)')"
-           Text="Runic Desktop could not find the restored WebView2 static loader: %(_RaxWebView2Static.Identity). Restore the Microsoft.Web.WebView2 native SDK assets before publishing." />
+           Text="Runic Artifex Desktop could not find the restored WebView2 static loader: %(_RaxWebView2Static.Identity). Restore the Microsoft.Web.WebView2 native SDK assets before publishing." />
   </Target>
   <Target Name="RaxDesktopRemoveLinkedWebView2Loader" AfterTargets="ComputeFilesToPublish"
           Condition="'@(_RaxWebView2Static)' != ''">

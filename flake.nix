@@ -1,5 +1,5 @@
 {
-  description = "Runic SDK development environment";
+  description = "Runic Artifex SDK development environment";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -31,7 +31,7 @@
         create = {
           type = "app";
           program = nixpkgs.lib.getExe self.packages.${system}.create;
-          meta.description = "Create a Runic application with RunicArtifex.Create";
+          meta.description = "Create a Runic Artifex application with RunicArtifex.Create";
         };
       });
       overlays.default = final: prev: {

@@ -1,7 +1,7 @@
 // Bridge calls in Chromium's developer tools under `vite dev`: the injected development client listens to the
 // Bridge-call channel of @runic-artifex/views, so a click's command is an entry of the "Bridge calls" track in the
-// "Runic" group of a Performance recording, and a breakpoint in the state subscriber the reply notifies has a
-// "Runic command …" async stack segment that leads to the click. The page's Bridge answers over a MessageChannel, as
+// "Runic Artifex" group of a Performance recording, and a breakpoint in the state subscriber the reply notifies has a
+// "Runic Artifex command …" async stack segment that leads to the click. The page's Bridge answers over a MessageChannel, as
 // a host transport does.
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, writeFile, rm, symlink } from "node:fs/promises";
@@ -97,11 +97,11 @@ test("vite dev: a click's command is a Runic Performance track entry, and the re
     const entries = trace.traceEvents.filter(event => event.name === "CounterViewModel.increment #1");
     assert.ok(entries.length > 0, "the trace has no Bridge call entry");
     const args = JSON.stringify(entries.map(event => event.args));
-    for (const expected of ["track-entry", "Bridge calls", "Runic", "Request id"]) assert.ok(args.includes(expected), `${expected} is not in ${args}`);
+    for (const expected of ["track-entry", "Bridge calls", "Runic Artifex", "Request id"]) assert.ok(args.includes(expected), `${expected} is not in ${args}`);
     const { measures, seen } = await page.evaluate(() => globalThis.callsTest);
     assert.deepEqual(seen, [1]);
     assert.deepEqual(measures.map(entry => [entry.name, entry.detail.devtools.track, entry.detail.devtools.trackGroup, entry.detail.devtools.color]),
-      [["CounterViewModel.increment #1", "Bridge calls", "Runic", "primary"]]);
+      [["CounterViewModel.increment #1", "Bridge calls", "Runic Artifex", "primary"]]);
     // The entry does not stay in the page's timeline buffer.
     assert.equal(await page.evaluate(() => performance.getEntriesByType("measure").length), 0);
 
@@ -117,7 +117,7 @@ test("vite dev: a click's command is a Runic Performance track entry, and the re
     const chain = [];
     for (let stack = (await paused).asyncStackTrace; stack !== undefined; stack = stack.parent)
       chain.push({ description: stack.description, functions: stack.callFrames.map(frame => frame.functionName) });
-    const task = chain.find(segment => segment.description === "Runic command CounterViewModel.increment");
+    const task = chain.find(segment => segment.description === "Runic Artifex command CounterViewModel.increment");
     assert.ok(task?.functions.includes("onIncrementClick"), `no Runic task that leads to the click in ${JSON.stringify(chain)}`);
     await cdp.detach();
     assert.deepEqual(errors, []);

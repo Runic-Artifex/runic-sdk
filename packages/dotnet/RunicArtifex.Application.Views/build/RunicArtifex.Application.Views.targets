@@ -54,8 +54,8 @@
   <ItemGroup>
     <!-- Removed properties whose value the build now infers. The ReactiveUI flavor of the generated code is the
          flavor of the Runic Artifex ReactiveUI adapter the project references (see _RaxViewsReactiveUiFlavor). -->
-    <_RaxApplicationFrontendRemovedName Include="RunicApplicationFrontendReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicApplicationFrontendReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
-    <_RaxApplicationFrontendRemovedName Include="RunicBridgeReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicBridgeReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
+    <_RaxApplicationFrontendRemovedName Include="RunicApplicationFrontendReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic Artifex ReactiveUI adapter" Condition="'$(RunicApplicationFrontendReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
+    <_RaxApplicationFrontendRemovedName Include="RunicBridgeReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic Artifex ReactiveUI adapter" Condition="'$(RunicBridgeReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
   </ItemGroup>
   <PropertyGroup>
     <_RaxBridgeNoViewsMarker>RaxBridge.NoViews.marker</_RaxBridgeNoViewsMarker>
@@ -332,7 +332,7 @@
     <RaxViewsFindBlobUse Assemblies="@(_RaxViewsBlobCandidate)">
       <Output TaskParameter="UsedBy" PropertyName="_RaxViewsBlobsUsedBy" />
     </RaxViewsFindBlobUse>
-    <Message Importance="low" Condition="'$(_RaxViewsBlobsUsedBy)' != ''" Text="Runic Bridge: $(_RaxViewsBlobsUsedBy) uses blobs or uploads, so blobs/1 stays in the publish." />
+    <Message Importance="low" Condition="'$(_RaxViewsBlobsUsedBy)' != ''" Text="Runic Artifex Bridge: $(_RaxViewsBlobsUsedBy) uses blobs or uploads, so blobs/1 stays in the publish." />
     <ItemGroup Condition="'$(_RaxViewsBlobsUsedBy)' == ''">
       <RuntimeHostConfigurationOption Include="RunicArtifex.Application.Views.Blobs" Value="false" Trim="true" />
     </ItemGroup>
@@ -831,7 +831,7 @@
     <!-- ErrorAndContinue reports every old name, not only the first. -->
     <Error Code="RAXBRIDGE017" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge017" ContinueOnError="ErrorAndContinue"
            Condition="'@(_RaxApplicationFrontendRemovedName)' != ''"
-           Text="The Runic build property %(_RaxApplicationFrontendRemovedName.Identity) is removed. %(_RaxApplicationFrontendRemovedName.Reason); remove the property from $(MSBuildProjectFile), its imports or the command line." />
+           Text="The Runic Artifex build property %(_RaxApplicationFrontendRemovedName.Identity) is removed. %(_RaxApplicationFrontendRemovedName.Reason); remove the property from $(MSBuildProjectFile), its imports or the command line." />
   </Target>
 
   <!-- RAXBRIDGE029: a RaxApplicationFrontendPackageManager other than npm, pnpm or bun (compared without case,
@@ -872,7 +872,7 @@
     </PropertyGroup>
     <Warning Code="RAXBRIDGE033" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge033"
              Condition="'$(_RaxDotNetSdkTooOld)' == 'true'"
-             Text=".NET SDK $(NETCoreSdkVersion) has runtime $(BundledNETCoreAppPackageVersion), older than $(_RaxMinimumDotNetRuntimeVersion), the oldest .NET runtime that this Runic release supports; 'dotnet rax doctor' rejects it. Install a .NET $(_RaxDotNetRuntimeFloorMajor) SDK with runtime $(_RaxMinimumDotNetRuntimeVersion) or later: $(_RaxMinimumDotNetSdks), or the .NET $([MSBuild]::Add($(_RaxDotNetRuntimeFloorMajor), 1)) SDK, and rebuild self-contained and NativeAOT packages, which embed its runtime." />
+             Text=".NET SDK $(NETCoreSdkVersion) has runtime $(BundledNETCoreAppPackageVersion), older than $(_RaxMinimumDotNetRuntimeVersion), the oldest .NET runtime that this Runic Artifex release supports; 'dotnet rax doctor' rejects it. Install a .NET $(_RaxDotNetRuntimeFloorMajor) SDK with runtime $(_RaxMinimumDotNetRuntimeVersion) or later: $(_RaxMinimumDotNetSdks), or the .NET $([MSBuild]::Add($(_RaxDotNetRuntimeFloorMajor), 1)) SDK, and rebuild self-contained and NativeAOT packages, which embed its runtime." />
   </Target>
 
   <!-- Generation turns on for a project that references RunicArtifex.Application.Views
@@ -940,7 +940,7 @@
     </ItemGroup>
     <Warning Code="RAXBRIDGE015" Condition="'@(_RaxBridgeViewSource)' != ''"
              File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge015"
-             Text="$(AssemblyName) declares a Runic Window or View (@(_RaxBridgeViewSource->'%(Filename)%(Extension)', ', ')), but Bridge generation is off because the project references no host adapter (RunicArtifex.Application.Views.Desktop, RunicArtifex.Application.Views.CsWebUi or RunicArtifex.Application.Views.Wpf) and not RunicArtifex.Application.Views directly. No bridge, AddRaxViews() or TypeScript client is generated. Set RaxApplicationFrontendGenerationEnabled=true to generate them here, or false when another project generates them." />
+             Text="$(AssemblyName) declares a Runic Artifex Window or View (@(_RaxBridgeViewSource->'%(Filename)%(Extension)', ', ')), but Bridge generation is off because the project references no host adapter (RunicArtifex.Application.Views.Desktop, RunicArtifex.Application.Views.CsWebUi or RunicArtifex.Application.Views.Wpf) and not RunicArtifex.Application.Views directly. No bridge, AddRaxViews() or TypeScript client is generated. Set RaxApplicationFrontendGenerationEnabled=true to generate them here, or false when another project generates them." />
   </Target>
 
   <Target Name="RaxViewsDesignTimeComposition" BeforeTargets="CoreCompile"
@@ -1074,7 +1074,7 @@
     </PropertyGroup>
     <Error Code="RAXBRIDGE001" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge001"
            Condition="!Exists('$(_RaxBridgeCodegenDll)') and '$(_RaxBridgeReuseGenerated)' != 'true'"
-           Text="The Runic Bridge code generator was not found at $(_RaxBridgeCodegenDll). Restore the project again; the RunicArtifex.Application.Views package may be incomplete." />
+           Text="The Runic Artifex Bridge code generator was not found at $(_RaxBridgeCodegenDll). Restore the project again; the RunicArtifex.Application.Views package may be incomplete." />
     <PropertyGroup>
       <_RaxBridgeOptionalArgument Condition="'$(_RaxBridgeOptional)' == 'true'">--optional</_RaxBridgeOptionalArgument>
       <_RaxBridgeClientLibraryArgument Condition="'$(RaxApplicationFrontendClientLibrary)' == 'true'">--client-library</_RaxBridgeClientLibraryArgument>
@@ -1173,7 +1173,7 @@
     <RaxViewsReportCommandResult Condition="'$(_RaxBridgeReuseGenerated)' != 'true' and ('$(_RaxBridgeCodegenExitCode)' != '0' or '$(_RaxBridgeCodegenDiagnostics)' == 'true')"
         Lines="@(_RaxBridgeCodegenOutputLine)" ExitCode="$(_RaxBridgeCodegenExitCode)"
         FailureCode="RAXBRIDGE024" FailureFile="$(MSBuildProjectFullPath)"
-        FailureText="The Runic Bridge generator exited with code $(_RaxBridgeCodegenExitCode) without reporting an error while inspecting $(_RaxBridgeInputAssembly), an internal generator error. Its output is above; include it when you report the problem." />
+        FailureText="The Runic Artifex Bridge generator exited with code $(_RaxBridgeCodegenExitCode) without reporting an error while inspecting $(_RaxBridgeInputAssembly), an internal generator error. Its output is above; include it when you report the problem." />
     <PropertyGroup>
       <_RaxBridgeSkipped Condition="Exists('$(_RaxBridgeGeneratedDir)$(_RaxBridgeNoViewsMarker)')">true</_RaxBridgeSkipped>
     </PropertyGroup>
@@ -1182,9 +1182,9 @@
     </ItemGroup>
     <Error Code="RAXBRIDGE022" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge022"
            Condition="'$(_RaxBridgeReuseGenerated)' == 'true' and '$(_RaxBridgeSkipped)' != 'true' and ('@(_RaxBridgeGeneratedSource)' == '' or ('$(RaxApplicationFrontendCompositionType)' != '' and !Exists('$(_RaxBridgeGeneratedDir)RaxBridgeComposition.g.cs')))"
-           Text="$(AssemblyName) is built with NoBuild=true, as by dotnet publish --no-build, but $([System.IO.Path]::GetFullPath('$(_RaxBridgeGeneratedDir)')) has no Runic Bridge code from an earlier build, and NoBuild does not run the generator. Build the project with the same Configuration, TargetFramework, RuntimeIdentifier and PublishAot first, or publish without --no-build." />
+           Text="$(AssemblyName) is built with NoBuild=true, as by dotnet publish --no-build, but $([System.IO.Path]::GetFullPath('$(_RaxBridgeGeneratedDir)')) has no Runic Artifex Bridge code from an earlier build, and NoBuild does not run the generator. Build the project with the same Configuration, TargetFramework, RuntimeIdentifier and PublishAot first, or publish without --no-build." />
     <Message Importance="normal" Condition="'$(_RaxBridgeSkipped)' == 'true'"
-             Text="Runic Bridge: $(AssemblyName) declares no Runic Window or View, so no bridge code or frontend build is generated. Set RaxApplicationFrontendGenerationEnabled=true to require them, or false to skip the bootstrap build entirely." />
+             Text="Runic Artifex Bridge: $(AssemblyName) declares no Runic Artifex Window or View, so no bridge code or frontend build is generated. Set RaxApplicationFrontendGenerationEnabled=true to require them, or false to skip the bootstrap build entirely." />
     <ItemGroup Condition="'$(_RaxBridgeSkipped)' == 'true'">
       <FileWrites Include="$(_RaxBridgeGeneratedDir)$(_RaxBridgeNoViewsMarker)" />
     </ItemGroup>
@@ -1197,7 +1197,7 @@
     </PropertyGroup>
     <Error Code="RAXBRIDGE018" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge018"
            Condition="'$(RaxApplicationFrontendCompositionType)' != '' and '$(_RaxBridgeSkipped)' != 'true' and '$(_RaxBridgeCompositionDeclaredBy)' != ''"
-           Text="$(AssemblyName) declares Runic Views and generates the composition $(RaxApplicationFrontendCompositionType), but the referenced assembly $(_RaxBridgeCompositionDeclaredBy) already declares that type, so AddRaxViews() would be ambiguous. Set RaxApplicationFrontendCompositionType to another type name in $(MSBuildProjectFile) or in the project that builds $(_RaxBridgeCompositionDeclaredBy)." />
+           Text="$(AssemblyName) declares Runic Artifex Views and generates the composition $(RaxApplicationFrontendCompositionType), but the referenced assembly $(_RaxBridgeCompositionDeclaredBy) already declares that type, so AddRaxViews() would be ambiguous. Set RaxApplicationFrontendCompositionType to another type name in $(MSBuildProjectFile) or in the project that builds $(_RaxBridgeCompositionDeclaredBy)." />
     <MakeDir Directories="$([System.IO.Path]::GetDirectoryName('$(_RaxBridgeGeneratedDirRecord)'))" Condition="'$(UseWPF)' == 'true'" />
     <WriteLinesToFile File="$(_RaxBridgeGeneratedDirRecord)" Lines="$(_RaxBridgeGeneratedDir)" Overwrite="true" WriteOnlyWhenDifferent="true"
                       Condition="'$(UseWPF)' == 'true'" />
@@ -1327,10 +1327,10 @@
     </PropertyGroup>
     <Error Code="RAXBRIDGE084" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge084"
            Condition="'$(_RaxViewsCodegenRuntime)' == '' and '$(RaxApplicationFrontendCodegenRuntime)' != ''"
-           Text="RaxApplicationFrontendCodegenRuntime is '$(RaxApplicationFrontendCodegenRuntime)', which does not run ('$(RaxApplicationFrontendCodegenRuntime) --version' failed). $(AssemblyName) declares Runic Views, and Node.js or Bun runs the TypeScript emitter that generates their clients. Set it to a Node.js or Bun executable, or remove it to use node or bun from PATH." />
+           Text="RaxApplicationFrontendCodegenRuntime is '$(RaxApplicationFrontendCodegenRuntime)', which does not run ('$(RaxApplicationFrontendCodegenRuntime) --version' failed). $(AssemblyName) declares Runic Artifex Views, and Node.js or Bun runs the TypeScript emitter that generates their clients. Set it to a Node.js or Bun executable, or remove it to use node or bun from PATH." />
     <Error Code="RAXBRIDGE084" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge084"
            Condition="'$(_RaxViewsCodegenRuntime)' == '' and '$(RaxApplicationFrontendCodegenRuntime)' == ''"
-           Text="$(AssemblyName) declares Runic Views, whose TypeScript clients the Views emitter (@runic-artifex/views/codegen) generates with Node.js or Bun, but neither node nor bun is on PATH. Install Node.js or Bun, set RaxApplicationFrontendCodegenRuntime to one of them, or set RaxApplicationFrontendGenerationEnabled=false when another project generates the Bridges." />
+           Text="$(AssemblyName) declares Runic Artifex Views, whose TypeScript clients the Views emitter (@runic-artifex/views/codegen) generates with Node.js or Bun, but neither node nor bun is on PATH. Install Node.js or Bun, set RaxApplicationFrontendCodegenRuntime to one of them, or set RaxApplicationFrontendGenerationEnabled=false when another project generates the Bridges." />
     <PropertyGroup>
       <_RaxViewsSymbolsArgument Condition="Exists('$(_RaxBridgeGeneratedDir)client-symbols.json')">--symbols &quot;$(_RaxBridgeGeneratedDir)client-symbols.json&quot;</_RaxViewsSymbolsArgument>
     </PropertyGroup>
@@ -1345,11 +1345,11 @@
     <RaxViewsReportCommandResult Condition="'$(_RaxViewsEmitterExitCode)' != '0' or '$(_RaxViewsEmitterDiagnostics)' == 'true'"
         Lines="@(_RaxViewsEmitterOutputLine)" ExitCode="$(_RaxViewsEmitterExitCode)"
         FailureCode="RAXBRIDGE024" FailureFile="$(MSBuildProjectFullPath)"
-        FailureText="The Runic Views TypeScript emitter exited with code $(_RaxViewsEmitterExitCode) without reporting an error while generating the clients of $(AssemblyName), an internal error. Its output is above; include it when you report the problem." />
+        FailureText="The Runic Artifex Views TypeScript emitter exited with code $(_RaxViewsEmitterExitCode) without reporting an error while generating the clients of $(AssemblyName), an internal error. Its output is above; include it when you report the problem." />
     <!-- The launcher records what it wrote; a run that exits without the record wrote no clients. -->
     <Error Code="RAXBRIDGE024" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge024"
            Condition="'$(_RaxViewsEmitterExitCode)' == '0' and !Exists('$(_RaxViewsClientsOutputs)')"
-           Text="The Runic Views TypeScript emitter exited without writing the clients of $(AssemblyName) or its record $(_RaxViewsClientsOutputs), an internal error. Its output is above; include it when you report the problem." />
+           Text="The Runic Artifex Views TypeScript emitter exited without writing the clients of $(AssemblyName) or its record $(_RaxViewsClientsOutputs), an internal error. Its output is above; include it when you report the problem." />
     <Touch Files="$(_RaxViewsClientsStamp)" AlwaysCreate="true" Condition="'$(_RaxViewsEmitterExitCode)' == '0'" />
   </Target>
 
@@ -1421,7 +1421,7 @@
     </Exec>
     <RaxViewsReportCommandResult Lines="@(_RaxFrontendBundleOutputLine)" ExitCode="$(_RaxFrontendBundleExitCode)"
         FailureCode="RAXBRIDGE024" FailureFile="$(MSBuildProjectFullPath)"
-        FailureText="The Runic generator exited with code $(_RaxFrontendBundleExitCode) without reporting an error while writing the web bundle entry of $(MSBuildProjectName) to $(_RaxFrontendBundleRoot), an internal error. Its output is above; include it when you report the problem." />
+        FailureText="The Runic Artifex generator exited with code $(_RaxFrontendBundleExitCode) without reporting an error while writing the web bundle entry of $(MSBuildProjectName) to $(_RaxFrontendBundleRoot), an internal error. Its output is above; include it when you report the problem." />
   </Target>
 
   <!-- RaxApplicationFrontendPrebuiltDirectory: right after the generator has written this build's contract IR, and
@@ -1456,7 +1456,7 @@
     </Exec>
     <RaxViewsReportCommandResult Lines="@(_RaxFrontendPrebuiltOutputLine)" ExitCode="$(_RaxFrontendPrebuiltExitCode)"
         FailureCode="RAXBRIDGE024" FailureFile="$(MSBuildProjectFullPath)"
-        FailureText="The Runic generator exited with code $(_RaxFrontendPrebuiltExitCode) without reporting an error while checking the prebuilt frontend of $(MSBuildProjectName) in $(_RaxFrontendPrebuiltRoot), an internal error. Its output is above; include it when you report the problem." />
+        FailureText="The Runic Artifex generator exited with code $(_RaxFrontendPrebuiltExitCode) without reporting an error while checking the prebuilt frontend of $(MSBuildProjectName) in $(_RaxFrontendPrebuiltRoot), an internal error. Its output is above; include it when you report the problem." />
   </Target>
 
   <!-- WPF's temporary markup project is a copy of the project file, so it
@@ -1508,7 +1508,7 @@
          own client chooses its host at run time. -->
     <Warning Code="RAXBRIDGE019" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge019"
              Condition="'$(_RaxApplicationHostApplication)' == 'true' and '$(_RaxApplicationHostRequested)' != '' and '@(_RaxApplicationHostRequestedName)' == '' and '@(_RaxApplicationHostName)' != ''"
-             Text="RaxApplicationHost is '$(_RaxApplicationHostRequested)', but $(AssemblyName) references no such Runic host, so the build copies no www/rax-views.js. Set it to one of the referenced hosts: @(_RaxApplicationHostName, ', ')." />
+             Text="RaxApplicationHost is '$(_RaxApplicationHostRequested)', but $(AssemblyName) references no such Runic Artifex host, so the build copies no www/rax-views.js. Set it to one of the referenced hosts: @(_RaxApplicationHostName, ', ')." />
   </Target>
 
   <!-- I-027: RaxApplicationFrontendDelivery=Embedded composes the tree that Files copies to www/ (the frontends of
@@ -1526,13 +1526,13 @@
       <_RaxApplicationFrontendDeliveryValue>$(RaxApplicationFrontendDelivery.Trim())</_RaxApplicationFrontendDeliveryValue>
       <_RaxApplicationFrontendEmbeddedRequested Condition="'$(_RaxApplicationFrontendDeliveryValue)' == 'Embedded' and '$(OutputType)' != 'Library'">true</_RaxApplicationFrontendEmbeddedRequested>
       <_RaxApplicationFrontendDeliveryProblem Condition="'$(_RaxApplicationFrontendDeliveryValue)' != 'Files' and '$(_RaxApplicationFrontendDeliveryValue)' != 'Embedded'">RaxApplicationFrontendDelivery is '$(RaxApplicationFrontendDelivery)', which is not Files or Embedded</_RaxApplicationFrontendDeliveryProblem>
-      <_RaxApplicationFrontendDeliveryProblem Condition="'$(_RaxApplicationFrontendEmbeddedRequested)' == 'true' and '$(_RaxApplicationFrontendDeliveryProblem)' == '' and '$(RaxApplicationHost)' != 'desktop' and '$(RaxApplicationHost)' != 'cswebui'">RaxApplicationFrontendDelivery is Embedded, but $(AssemblyName) runs on neither the Runic Desktop host (RunicArtifex.Application.Views.Desktop) nor the CS-WebUI host (RunicArtifex.Application.Views.CsWebUi); set RaxApplicationHost to desktop or cswebui when it references several hosts</_RaxApplicationFrontendDeliveryProblem>
+      <_RaxApplicationFrontendDeliveryProblem Condition="'$(_RaxApplicationFrontendEmbeddedRequested)' == 'true' and '$(_RaxApplicationFrontendDeliveryProblem)' == '' and '$(RaxApplicationHost)' != 'desktop' and '$(RaxApplicationHost)' != 'cswebui'">RaxApplicationFrontendDelivery is Embedded, but $(AssemblyName) runs on neither the Runic Artifex Desktop host (RunicArtifex.Application.Views.Desktop) nor the CS-WebUI host (RunicArtifex.Application.Views.CsWebUi); set RaxApplicationHost to desktop or cswebui when it references several hosts</_RaxApplicationFrontendDeliveryProblem>
       <_RaxApplicationFrontendDeliveryProblem Condition="'$(_RaxApplicationFrontendEmbeddedRequested)' == 'true' and '$(_RaxApplicationFrontendDeliveryProblem)' == '' and ('$(RaxAssetsDist)' != '' or '$(RaxAssetsEmbeddedArchive)' != '')">RaxApplicationFrontendDelivery is Embedded, but $(MSBuildProjectFile) sets RaxAssetsDist or RaxAssetsEmbeddedArchive itself</_RaxApplicationFrontendDeliveryProblem>
       <_RaxApplicationFrontendEmbedded Condition="'$(_RaxApplicationFrontendEmbeddedRequested)' == 'true' and '$(_RaxApplicationFrontendDeliveryProblem)' == '' and '$(RaxApplicationFrontendCopyEnabled)' != 'false'">true</_RaxApplicationFrontendEmbedded>
     </PropertyGroup>
     <Warning Code="RAXBRIDGE030" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge030"
              Condition="'$(_RaxApplicationFrontendDeliveryProblem)' != ''"
-             Text="$(_RaxApplicationFrontendDeliveryProblem), so the build copies the frontend to $(_RaxApplicationFrontendWebRoot)/ (Files). Use Embedded only with the Runic Desktop or CS-WebUI host and without RaxAssetsDist or RaxAssetsEmbeddedArchive in the project." />
+             Text="$(_RaxApplicationFrontendDeliveryProblem), so the build copies the frontend to $(_RaxApplicationFrontendWebRoot)/ (Files). Use Embedded only with the Runic Artifex Desktop or CS-WebUI host and without RaxAssetsDist or RaxAssetsEmbeddedArchive in the project." />
     <PropertyGroup Condition="'$(_RaxApplicationFrontendEmbedded)' == 'true'">
       <_RaxApplicationFrontendEmbeddedRoot>$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'rax-www'))</_RaxApplicationFrontendEmbeddedRoot>
       <RaxAssetsDist>$(_RaxApplicationFrontendEmbeddedRoot)</RaxAssetsDist>
@@ -1595,10 +1595,10 @@
     </PropertyGroup>
     <Error Code="RAXBRIDGE037" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge037"
            Condition="'@(_RaxFrontendTranslationsManifest)' == '' and '$(_RaxFrontendTranslationsWaits)' != 'true'"
-           Text="RaxApplicationFrontendTranslations is true, but the build wrote no Runic Translations ESM to copy to $(_RaxFrontendTranslationsRoot), so the page would import a missing or older catalog. Reference RunicArtifex.Translations.Build, declare one RaxTranslationProject and set RaxTranslationsEmitEsm=true; or remove RaxApplicationFrontendTranslations when the Translations Vite plugin serves the catalog." />
+           Text="RaxApplicationFrontendTranslations is true, but the build wrote no Runic Artifex Translations ESM to copy to $(_RaxFrontendTranslationsRoot), so the page would import a missing or older catalog. Reference RunicArtifex.Translations.Build, declare one RaxTranslationProject and set RaxTranslationsEmitEsm=true; or remove RaxApplicationFrontendTranslations when the Translations Vite plugin serves the catalog." />
     <Error Code="RAXBRIDGE037" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge037"
            Condition="'@(_RaxFrontendTranslationsManifest->Count())' &gt; '1'"
-           Text="RaxApplicationFrontendTranslations copies one catalog's ESM, but the Runic Translations build wrote several: @(_RaxFrontendTranslationsManifest->'%(RootDir)%(Directory)', ', ')." />
+           Text="RaxApplicationFrontendTranslations copies one catalog's ESM, but the Runic Artifex Translations build wrote several: @(_RaxFrontendTranslationsManifest->'%(RootDir)%(Directory)', ', ')." />
     <ItemGroup Condition="'$(_RaxFrontendTranslationsSource)' != ''">
       <_RaxFrontendTranslationsFile Include="@(RaxTranslationsGeneratedFile->'%(FullPath)')"
           Condition="$([System.String]::Copy('%(RaxTranslationsGeneratedFile.FullPath)').StartsWith('$(_RaxFrontendTranslationsSource)'))" />
@@ -1612,7 +1612,7 @@
     </ItemGroup>
     <Error Code="RAXBRIDGE037" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge037"
            Condition="'$(_RaxFrontendTranslationsSource)' != '' and '@(_RaxFrontendTranslationsExisting)' != '' and '@(_RaxFrontendTranslationsMirrored)' == ''"
-           Text="RaxApplicationFrontendTranslationsDirectory $(_RaxFrontendTranslationsRoot) holds files but no Runic Translations ESM. The build keeps that directory equal to the catalog's ESM and would delete them; point RaxApplicationFrontendTranslationsDirectory at a directory of its own." />
+           Text="RaxApplicationFrontendTranslationsDirectory $(_RaxFrontendTranslationsRoot) holds files but no Runic Artifex Translations ESM. The build keeps that directory equal to the catalog's ESM and would delete them; point RaxApplicationFrontendTranslationsDirectory at a directory of its own." />
     <Delete Files="@(_RaxFrontendTranslationsStale)" Condition="'$(_RaxFrontendTranslationsSource)' != ''" />
     <Copy SourceFiles="@(_RaxFrontendTranslationsFile)" DestinationFiles="@(_RaxFrontendTranslationsFile->'%(_RaxDestination)')"
           SkipUnchangedFiles="true" Condition="'$(_RaxFrontendTranslationsSource)' != ''" />
@@ -1654,7 +1654,7 @@
     <Message Importance="high" Condition="'$(_RaxToolRestoreExitCode)' != '0'" Text="%(_RaxToolRestoreOutputLine.Identity)" />
     <Error Code="RAXBRIDGE097" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge097"
            Condition="'$(_RaxToolRestoreExitCode)' != '0'"
-           Text="The Runic Translations build runs the RunicArtifex.Translations.Tool tool of $(_RaxToolManifest), and 'dotnet tool restore', which installs it, exited with code $(_RaxToolRestoreExitCode). Its output is above. Run 'dotnet tool restore' in $(MSBuildProjectDirectory), then build again; or set RaxApplicationToolRestoreEnabled=false to restore the tools yourself." />
+           Text="The Runic Artifex Translations build runs the RunicArtifex.Translations.Tool tool of $(_RaxToolManifest), and 'dotnet tool restore', which installs it, exited with code $(_RaxToolRestoreExitCode). Its output is above. Run 'dotnet tool restore' in $(MSBuildProjectDirectory), then build again; or set RaxApplicationToolRestoreEnabled=false to restore the tools yourself." />
   </Target>
 
   <!-- The frontend build runs when one of its inputs is newer than the stamp,
@@ -1684,7 +1684,7 @@
           Condition="'$(RaxApplicationFrontendGenerationEnabled)' == 'true' and '$(_RaxBridgeSkipped)' != 'true' and '$(DesignTimeBuild)' != 'true' and '$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true' and '$(RaxApplicationFrontendBuildEnabled)' != 'false'">
     <Error Code="RAXBRIDGE014" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge014"
            Condition="!Exists('$(RaxApplicationFrontendDirectory)') or ('$(RaxApplicationFrontendBuildCommand)' == '$(_RaxBridgeDefaultFrontendBuildCommand)' and !Exists('$(RaxApplicationFrontendDirectory)/package.json'))"
-           Text="$(AssemblyName) declares Runic Views, but the frontend directory $([System.IO.Path]::GetFullPath('$(RaxApplicationFrontendDirectory)')) has no package.json to build the generated client in $([System.IO.Path]::GetFullPath('$(RaxApplicationFrontendGeneratedDirectory)')). Create the frontend there, set RaxApplicationFrontendDirectory to your frontend package directory, or set RaxApplicationFrontendBuildEnabled=false when another tool builds it." />
+           Text="$(AssemblyName) declares Runic Artifex Views, but the frontend directory $([System.IO.Path]::GetFullPath('$(RaxApplicationFrontendDirectory)')) has no package.json to build the generated client in $([System.IO.Path]::GetFullPath('$(RaxApplicationFrontendGeneratedDirectory)')). Create the frontend there, set RaxApplicationFrontendDirectory to your frontend package directory, or set RaxApplicationFrontendBuildEnabled=false when another tool builds it." />
     <!-- A target that ran before generation may still add the old item name;
          items the project declared were reported before the build. -->
     <ItemGroup>
@@ -2513,7 +2513,7 @@ public class RaxViewsInstallFrontendOnce : Task, ICancelableTask
            Text="The $(_RaxFrontendInstallScope) uses $(RaxApplicationFrontendPackageManager) ($(_RaxFrontendPackageManagerSource)), but '$(_RaxFrontendProbeCommand)' failed with exit code $(_RaxBridgeFrontendInstallExitCode): $(RaxApplicationFrontendPackageManager) is not on PATH or does not run. Install $(_RaxFrontendPackageManagerName), or set RaxApplicationFrontendPackageManager." />
     <Warning Code="RAXBRIDGE033" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge033"
              Condition="'$(_RaxBunVersion)' != '' and $([MSBuild]::VersionLessThan('$(_RaxBunVersion)', '$(_RaxMinimumBunVersion)'))"
-             Text="Bun $(_RaxBunVersion) is older than $(_RaxMinimumBunVersion), the oldest Bun that this Runic release supports; 'dotnet rax doctor' rejects it. Install Bun $(_RaxMinimumBunVersion) or a newer 1.x release." />
+             Text="Bun $(_RaxBunVersion) is older than $(_RaxMinimumBunVersion), the oldest Bun that this Runic Artifex release supports; 'dotnet rax doctor' rejects it. Install Bun $(_RaxMinimumBunVersion) or a newer 1.x release." />
     <PropertyGroup>
       <_RaxBridgeFrontendInstallDiagnostics Condition="'$(_RaxBridgeFrontendInstalled)' == 'true' and $([System.Text.RegularExpressions.Regex]::IsMatch('%(_RaxBridgeFrontendInstallOutputLine.Identity)', '$(_RaxBridgeCanonicalDiagnostic)'))">true</_RaxBridgeFrontendInstallDiagnostics>
     </PropertyGroup>
@@ -2546,7 +2546,7 @@ public class RaxViewsInstallFrontendOnce : Task, ICancelableTask
     </PropertyGroup>
     <Warning Code="RAXBRIDGE033" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge033"
              Condition="'$(_RaxBunVersion)' != '' and $([MSBuild]::VersionLessThan('$(_RaxBunVersion)', '$(_RaxMinimumBunVersion)'))"
-             Text="Bun $(_RaxBunVersion) is older than $(_RaxMinimumBunVersion), the oldest Bun that this Runic release supports; 'dotnet rax doctor' rejects it. Install Bun $(_RaxMinimumBunVersion) or a newer 1.x release." />
+             Text="Bun $(_RaxBunVersion) is older than $(_RaxMinimumBunVersion), the oldest Bun that this Runic Artifex release supports; 'dotnet rax doctor' rejects it. Install Bun $(_RaxMinimumBunVersion) or a newer 1.x release." />
     <Exec Command="$(RaxApplicationFrontendBuildCommand)" WorkingDirectory="$(RaxApplicationFrontendDirectory)"
           EnvironmentVariables="$(_RaxBridgeFrontendExecEnvironment)"
           ConsoleToMSBuild="true" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true">
@@ -2735,7 +2735,7 @@ public class RaxViewsInstallFrontendOnce : Task, ICancelableTask
     </ItemGroup>
     <Warning Code="RAXBRIDGE019" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge019"
              Condition="'@(_RaxBridgeHostNeutralPage)' != ''"
-             Text="$(AssemblyName) references more than one Runic host ($(_RaxApplicationHostNamesText)), and its page @(_RaxBridgeHostNeutralPage->'%(Filename)%(Extension)', ', ') loads rax-views.js, but the build copies no www/rax-views.js, so the page gets no Bridge. Set RaxApplicationHost in $(MSBuildProjectFile) or on the command line (-p:RaxApplicationHost=...) to the host the application runs on." />
+             Text="$(AssemblyName) references more than one Runic Artifex host ($(_RaxApplicationHostNamesText)), and its page @(_RaxBridgeHostNeutralPage->'%(Filename)%(Extension)', ', ') loads rax-views.js, but the build copies no www/rax-views.js, so the page gets no Bridge. Set RaxApplicationHost in $(MSBuildProjectFile) or on the command line (-p:RaxApplicationHost=...) to the host the application runs on." />
     <!-- 0.23 removed the host-named copies of the client (D072.11): a page that still loads one by that name, which
          its frontend does not supply itself, gets a 404 and no Bridge. -->
     <ItemGroup>
@@ -2755,7 +2755,7 @@ public class RaxViewsInstallFrontendOnce : Task, ICancelableTask
     </ItemGroup>
     <Warning Code="RAXBRIDGE019" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge019"
              Condition="'@(_RaxBridgeHostNamedPage)' != ''"
-             Text="The page @(_RaxBridgeHostNamedPage->'%(Filename)%(Extension)', ', ') of $(AssemblyName) loads runic-desktop-views.js or runic-cswebui.js, which Runic 0.23 no longer copies to www/, so the page gets no Bridge. Load rax-views.js instead (&lt;script src=&quot;rax-views.js&quot;&gt;&lt;/script&gt; after webui.js)." /> <!-- rax-rename: keep -->
+             Text="The page @(_RaxBridgeHostNamedPage->'%(Filename)%(Extension)', ', ') of $(AssemblyName) loads runic-desktop-views.js or runic-cswebui.js, which Runic Artifex 0.23 no longer copies to www/, so the page gets no Bridge. Load rax-views.js instead (&lt;script src=&quot;rax-views.js&quot;&gt;&lt;/script&gt; after webui.js)." /> <!-- rax-rename: keep -->
     <!-- Each record line is "<last write time>|<path>". A recorded file is
          deleted only when its time is unchanged, so a file that someone else
          wrote there since (an operator's config.json, for example) stays. -->

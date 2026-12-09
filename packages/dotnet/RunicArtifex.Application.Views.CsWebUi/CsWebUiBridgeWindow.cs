@@ -109,7 +109,7 @@ public sealed class CsWebUiBridgeWindow<TViewModel> : IBridgeWindow, ICsWebUiNat
         {
             if (Console.In.ReadLine() is not null) CsWebUiServeOnlyStop.Request();
         })
-        { IsBackground = true, Name = "Runic serve-only input" }.Start();
+        { IsBackground = true, Name = "Runic Artifex serve-only input" }.Start();
         return true;
     }
 

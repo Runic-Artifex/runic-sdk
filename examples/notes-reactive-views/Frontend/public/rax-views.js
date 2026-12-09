@@ -55,7 +55,7 @@
       if (event === (reporting.event?.CONNECTED ?? 0) && wasConnected) connectionLost();
       watchConnection();
     } catch (error) {
-      console.error("Runic connection event failed", error);
+      console.error("Runic Artifex connection event failed", error);
     }
     if (typeof applicationCallback === "function") applicationCallback.call(this, event);
   }
@@ -74,7 +74,7 @@
     if (now === reported || connectionListeners.size === 0) return;
     reported = now;
     for (const listener of [...connectionListeners]) {
-      try { listener(now); } catch (error) { console.error("Runic connection listener failed", error); }
+      try { listener(now); } catch (error) { console.error("Runic Artifex connection listener failed", error); }
     }
   }
   function connectionLost() {
@@ -183,7 +183,7 @@
 
   function deliver(message) {
     for (const listener of [...messageListeners]) {
-      try { listener(message); } catch (error) { console.error("Runic message listener failed", error); }
+      try { listener(message); } catch (error) { console.error("Runic Artifex message listener failed", error); }
     }
   }
 
@@ -404,7 +404,7 @@
   const legacyCall = name => {
     if (!legacyCallReported) {
       legacyCallReported = true;
-      console.warn(`Runic: this page called __raxBridge.call(${JSON.stringify(String(name))}), the Views protocol 3 API. ` +
+      console.warn(`Runic Artifex: this page called __raxBridge.call(${JSON.stringify(String(name))}), the Views protocol 3 API. ` +
         "This host speaks Views protocol 5 and answers call() only with a released View, so nothing reaches .NET. " +
         "Rebuild the frontend with the matching @runic-artifex/views and reload; code that calls the host bridge itself " +
         "sends protocol 5 messages with __raxBridge.request(message).");
@@ -448,7 +448,7 @@
       else watchConnection();
       connectionListeners.add(listener);
       startWatching();
-      try { listener(reported); } catch (error) { console.error("Runic connection listener failed", error); }
+      try { listener(reported); } catch (error) { console.error("Runic Artifex connection listener failed", error); }
       return () => {
         connectionListeners.delete(listener);
         if (idle()) stopWatching();

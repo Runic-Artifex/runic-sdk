@@ -283,7 +283,7 @@ internal sealed class PolicyGenerationTests
         var lines = output.Split('\n').Where(l => l.Contains("error RAXPA108", StringComparison.Ordinal)).Select(l => l.Trim()).Distinct().ToList();
         foreach (var expected in new[]
         {
-            "The Runic build property RunicPolkitPolicy is renamed to RaxPolkitPolicyCopyEnabled. Rename it in fixture.proj, its imports or the command line.",
+            "The Runic Artifex build property RunicPolkitPolicy is renamed to RaxPolkitPolicyCopyEnabled. Rename it in fixture.proj, its imports or the command line.",
             "The RaxPrivilegedAction metadata AllowAny on 'org.example.app.activate' is renamed to PolkitAllowAny. Rename it in fixture.proj or its imports.",
             "The RaxPrivilegedAction metadata AllowInactive on 'org.example.app.activate' is renamed to PolkitAllowInactive.",
             "The RaxPrivilegedAction metadata AllowActive on 'org.example.app.activate' is renamed to PolkitAllowActive.",

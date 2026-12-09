@@ -57,7 +57,7 @@ serves and tests the same Angular frontend with Vite instead, through the Analog
 Angular plugin (`@analogjs/vite-plugin-angular`) and the Runic Artifex Vite plugin,
 which adds what the other frontends have: with `--translations`, the
 Translations Vite plugin, so an edited message reaches the page under
-`dotnet rax dev` without a build; the Runic DevTools dock of
+`dotnet rax dev` without a build; the Runic Artifex DevTools dock of
 `@vitejs/devtools`; and the component build target of trusted component mode.
 `vite build` checks no types, so the frontend's `build` and `typecheck` scripts
 run `ngc --noEmit`, and its test runs on Vitest with the same plugin. The Analog

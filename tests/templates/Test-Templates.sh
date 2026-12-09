@@ -718,7 +718,7 @@ verify_template() {
   "$tool_directory/rax" dev \
     --project "$output/$project_name.csproj" \
     --dry-run > "$output/dotnet-rax-dev-plan.txt"
-  grep -Fq 'Runic Views Window project' "$output/dotnet-rax-dev-plan.txt"
+  grep -Fq 'Runic Artifex Views Window project' "$output/dotnet-rax-dev-plan.txt"
 
   if ! (cd "$output" && dotnet rax doctor) > "$output/doctor.txt"; then
     cat "$output/doctor.txt" >&2
@@ -817,9 +817,9 @@ verify_template() {
     test -f "$output/Frontend/.rax/translations/virtual.d.ts"
     local catalog="$output/Frontend/translations/en.ramf2"
     cp "$catalog" "$output/en.ramf2.kept"
-    sed -i 's/^  title = Runic Views$/  title = Runic Views, rebuilt/' "$catalog"
+    sed -i 's/^  title = Runic Artifex Views$/  title = Runic Artifex Views, rebuilt/' "$catalog"
     dotnet build "$output/$project_name.csproj" --configuration Release --no-restore > "$output/rebuild-translations.log"
-    if ! grep -rFq 'Runic Views, rebuilt' "$output/bin/Release/net10.0/www"; then
+    if ! grep -rFq 'Runic Artifex Views, rebuilt' "$output/bin/Release/net10.0/www"; then
       echo "An edited message did not rebuild the $framework page." >&2
       exit 1
     fi
@@ -1095,7 +1095,7 @@ run_dock_dev_check() {
   local log="$output/dock-dev-check.log"
   if ! bun "$script_directory/check-template-dock.mjs" --host "$host" --project "$output" -- \
     env -C "$output" dotnet rax dev > "$log" 2>&1; then
-    echo "The $framework $host page did not show its command in the Runic dock or Runic Inspect under dotnet rax dev." >&2
+    echo "The $framework $host page did not show its command in the Runic Artifex dock or Runic Artifex Inspect under dotnet rax dev." >&2
     cat "$log" >&2
     exit 1
   fi
