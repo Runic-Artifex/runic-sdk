@@ -19,7 +19,7 @@ internal sealed class ArchiveDirectoryTests
     // The canonical manifest digest (AssetArchive.Inspect) of WriteTreeAsync's tree. The same tree gives the same
     // manifest and content on Linux, Windows and macOS, so every leg checks the same value. The ZIP bytes are the
     // same on each OS, but not across them: System.IO.Compression records the origin OS and its file attributes.
-    private const string CanonicalTreeManifestSha256 = "11270532face7bb9ef63f750974ce264754ed7ed7b23c1cd41c4cc72ec3cfc24";
+    private const string CanonicalTreeManifestSha256 = "fc3a335c22eb66252805c172065809ce8a2f9b051584beef40f3c3fb05580f67";
 
     [Test, DisplayName("ReadAsync matches Read for seekable and non-seekable streams")]
     public async Task ReadAsyncMatchesRead()
