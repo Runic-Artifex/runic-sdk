@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { gunzipSync, gzipSync } from 'node:zlib';
-import { PACKAGE_REPOSITORY } from './artifacts.mjs';
+import { REPOSITORY } from './artifacts.mjs';
 import { assertReleaseLinks, releaseLinks } from './readme-links.mjs';
 
 const npmArchiveName = (name, version) => `${name.replace('@', '').replace('/', '-')}-${version}.tgz`;
@@ -20,7 +20,7 @@ export function packNpm(directory, destination, source) {
   const archive = join(destination, npmArchiveName(manifest.name, manifest.version));
   // Bun's summary would report the integrity of the unstamped archive.
   execFileSync('bun', ['pm', 'pack', '--quiet', '--destination', destination], { cwd: directory, stdio: ['ignore', 'ignore', 'inherit'] });
-  const links = { repository: PACKAGE_REPOSITORY, tag: `v${manifest.version}`, directory: relative(root, directory) };
+  const links = { repository: REPOSITORY, tag: `v${manifest.version}`, directory: relative(root, directory) };
   stampArchive(archive, {
     'package/package.json': text => {
       const packed = JSON.parse(text);
