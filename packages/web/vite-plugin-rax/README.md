@@ -19,7 +19,7 @@ omit the plugin entirely. A Runic Artifex Views frontend needs neither: its page
 `base: "./"` builds one page for Desktop and CS-WebUI. The Views build
 passes the host it builds for as `RAX_APPLICATION_HOST` for a configuration
 that still differs per host. The optional
-`@vitejs/devtools` peer enables the Runic panel of the Vite DevTools dock (in
+`@vitejs/devtools` peer enables the Runic Artifex panel of the Vite DevTools dock (in
 this README, "the dock"; not the browser's own developer tools, which open with
 F12 or Inspect): register `DevTools()` in your Vite configuration, as the
 `rax-app` template's Vite starters do. The plugin runs on Node 24.18 or later
@@ -35,7 +35,7 @@ export default defineConfig({ plugins: [rax(), DevTools()] });
 
 `devtools` takes `true`, `false` or `"auto"`. `"auto"` is the default and the
 same as omitting the option: the development client is injected while serving,
-and the Runic dock appears when `DevTools()` is registered. `true` also requires
+and the Runic Artifex dock appears when `DevTools()` is registered. `true` also requires
 `DevTools()`: serving without it fails with
 [`RAXVITE007`](https://github.com/Runic-Artifex/sdk/blob/main/docs/diagnostics.md#raxvite007).
 `false` turns off both the dock and the development client.
@@ -127,7 +127,7 @@ The inspector runs only where the development client does: never in a build.
 
 With `@runic-artifex/views` 0.20 or later the development client also listens
 to the Bridge-call channel (`rax.views.calls`). It draws each settled call
-on a **Bridge calls** track in a **Runic** track group of a Chromium engine's
+on a **Bridge calls** track in a **Runic Artifex** track group of a Chromium engine's
 Performance recording (turn on "Show custom tracks"), and its listening turns
 on the async stack segments that lead from a reply back to the click that made
 the call. See
@@ -460,7 +460,7 @@ overview cannot tell, such as a missing source map. `snapshot()` (since 0.21,
 ViewModels and its recent Bridge calls with their C# members from the source
 map and, from a .NET host in Development, their C# handlers' names and
 durations; the
-[Runic DevTools extension](https://github.com/Runic-Artifex/sdk/blob/main/docs/debugging.md#the-rax-devtools-extension)
+[Runic Artifex DevTools extension](https://github.com/Runic-Artifex/sdk/blob/main/docs/debugging.md#the-runic-artifex-devtools-extension)
 reads it and `describe($0)`. `messages` is filled only
 while select mode is on: call `toggle(true)` and let the page render once
 before `describe`. With `chrome-devtools-mcp` or Playwright, evaluate it in
@@ -651,7 +651,7 @@ family `RAXDESK103`), it is experimental
 ([docs/experimental.md](../../../docs/experimental.md#npm-packages)): only the
 `rax` of `@runic-artifex/vite-plugin-rax/experimental` takes the option, with
 `RaxExperimentalViteOptions` and `RaxComponentOptions`, and the root entry's
-`runic` throws for it. Until 0.20 the root entry took it.
+`rax` throws for it. Until 0.20 the root entry took it.
 
 ```ts
 // vite.config.ts

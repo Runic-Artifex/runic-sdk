@@ -983,10 +983,10 @@ as React Developer Tools or Vue.js devtools, that WebView2 windows load in
 Development, so their panels appear in the DevTools window. The
 `RAX_DESKTOP_DEVTOOLS_EXTENSIONS` variable adds folders for one session,
 separated by `;`, for example with `dotnet rax dev -e`. `dotnet rax dev`
-also appends the Runic DevTools extension that it ships (a **Runic** panel with
+also appends the Runic Artifex DevTools extension that it ships (a **Runic Artifex** panel with
 the page's Views and Bridge calls) to that variable in Development, unless you
 pass `--no-devtools-extension`; see the
-[RunicArtifex.Tool README](../../../tools/RunicArtifex.Tool/README.md#the-runic-devtools-extension).
+[RunicArtifex.Tool README](../../../tools/RunicArtifex.Tool/README.md#the-runic-artifex-devtools-extension).
 
 ```csharp
 await using var host = await DesktopHost.StartAsync(new DesktopHostOptions

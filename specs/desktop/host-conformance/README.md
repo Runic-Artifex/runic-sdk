@@ -57,7 +57,7 @@ to the surface's own page transport, which this corpus does not define. The adap
 | `webui-compat/52f9e75` ([wire profile](../wire-profile.md), private to `RunicArtifex.Desktop`) | `webui.js`; a bootstrap with `const SESSION_CREDENTIAL="` carries a credential | `_webui_ws_connect` | The token check: a binary message of 9 bytes, `0xDD`, the bootstrap's `const TOKEN=<n>;` as a little-endian 32-bit number (0 for a component), two zero bytes, `0xF5` and a zero byte |
 
 A guest without a profile the driver knows reports the `frame` and `component` requests, and the `component-url` secret,
-`unsupported`. A Runic-owned page transport for regions would be a new profile with its own vectors
+`unsupported`. A page transport of Runic Artifex for regions would be a new profile with its own vectors
 ([wire profile](../wire-profile.md)).
 
 The [application scenarios](#application-scenarios) speak the Views protocol over the window's page transport, as its

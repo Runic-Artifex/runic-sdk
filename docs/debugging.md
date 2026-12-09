@@ -12,9 +12,9 @@ Each section links the README that describes its tool in full.
 | Inspect the page's DOM, console, network, and scripts | [The browser's developer tools](#the-browsers-developer-tools-per-engine) |
 | Stop on C# and `Frontend/src` breakpoints in one Visual Studio session | [Runic Artifex DevKit's Debug the Window](#visual-studio) |
 | Stop on a breakpoint in the frontend's sources from your IDE, on any OS | [The page in Chrome](#the-page-in-chrome-dotnet-rax-dev---browser) |
-| See each Bridge call with the C# that ran and open it in the editor | [The Runic dock](#the-runic-dock) |
+| See each Bridge call with the C# that ran and open it in the editor | [The Runic Artifex dock](#the-runic-artifex-dock) |
 | Click an element and see its commands, state, and texts | [Runic Artifex Inspect](#runic-artifex-inspect) |
-| See the same in Chrome's or Edge's own developer tools: a Runic panel and an Elements pane | [The Runic DevTools extension](#the-runic-devtools-extension) |
+| See the same in Chrome's or Edge's own developer tools: a Runic Artifex panel and an Elements pane | [The Runic Artifex DevTools extension](#the-runic-artifex-devtools-extension) |
 | See View clients, states and field states readably in the console | [Custom object formatters](#custom-object-formatters) |
 | See a component's View, field state and operation status in React DevTools or Vue DevTools | [Framework DevTools](#react-devtools-and-vue-devtools) |
 | Time C# handlers, or follow a click into the ViewModel's HTTP and database calls | [Performance panel and traces](#performance-panel-async-stacks-and-traces) |
@@ -22,7 +22,7 @@ Each section links the README that describes its tool in full.
 
 **"DevTools" means two things.** This guide, like the SDK's READMEs, says **the browser's developer tools** for the
 engine's own tools (F12, Inspect, Safari's Web Inspector) and **the dock** for the Vite DevTools dock
-(`DevTools()` from `@vitejs/devtools`) with its Runic panel. They are separate: the dock is part of the page under
+(`DevTools()` from `@vitejs/devtools`) with its Runic Artifex panel. They are separate: the dock is part of the page under
 `vite dev`, and the browser's developer tools are the engine's.
 
 Everything here is for development and costs nothing in production; see [In production](#in-production).
@@ -543,14 +543,14 @@ Some things stay true while it is on:
 
 What the endpoint exposes is in the [security guide](security.md#development-server).
 
-## The Runic dock
+## The Runic Artifex dock
 
 Under `dotnet rax dev`, a page built with Vite shows the Vite DevTools dock, a small bar at the edge of the window,
 when `Frontend/vite.config.ts` registers `DevTools()`. `dotnet new rax-app` registers it for React, Vue, Svelte,
 SvelteKit, and Angular with `--angular-build vite`; the Angular CLI runs no Vite plugins and has no dock. To turn it
 off, delete the `DevTools(),` line.
 
-Its **Runic** panel shows:
+Its **Runic Artifex** panel shows:
 
 - **Bridge calls**, newest first, with the C# that ran and how long the page waited:
 
@@ -626,9 +626,9 @@ The development builds of the framework bindings show Runic Artifex's state in t
   field's state (`title = "Draft" · editing · 1 error`), `useCommand` its status (`idle`, `running`, `failed: …`),
   `useOperation` and `useLatestOperation` the operation's (`starting`, `running 40%`, `cancelling`, `succeeded`), and
   `useBridgeConnection` the connection. React computes a label only while React DevTools shows the component.
-- **Vue DevTools.** A **Runic Views** inspector lists the page's Views by view model and route, with each View's
+- **Vue DevTools.** A **Runic Artifex Views** inspector lists the page's Views by view model and route, with each View's
   revision, presentations, state and its last 20 calls (outcome, duration, C# handler, error). The timeline has a
-  **Runic Bridge calls** layer with the start and end of each call. It needs `@vue/devtools-api` 8, an optional peer
+  **Runic Artifex Bridge calls** layer with the start and end of each call. It needs `@vue/devtools-api` 8, an optional peer
   dependency of `@runic-artifex/vue`: install it in the application (`npm install -D @vue/devtools-api`). Without
   it, or without Vue DevTools on the page (the browser extension, or `vite-plugin-vue-devtools`), nothing loads.
 
@@ -663,17 +663,17 @@ WebKit's Web Inspector (WKWebView, WebKitGTK, Safari) has no custom formatters a
 production build of views contains no formatter and does not touch `window.devtoolsFormatters`. See
 [Custom object formatters](../packages/web/views/README.md#custom-object-formatters).
 
-## The Runic DevTools extension
+## The Runic Artifex DevTools extension
 
 Since 0.21, `RunicArtifex.Tool` ships an unpacked Chrome DevTools extension (Manifest V3) that shows Inspect's data
 inside the browser's own developer tools. It has no Chrome Web Store listing; you load it from the tool's folder.
 
-- The **Runic** panel (a tab next to Elements and Console) lists the page's **Views**: each route with its C#
+- The **Runic Artifex** panel (a tab next to Elements and Console) lists the page's **Views**: each route with its C#
   ViewModel, revision and state, and its **recent Bridge calls** (the last 50): kind, outcome, time, revision, the C#
   member from the development source map, and the C# handler's name and duration when a .NET host in Development
   reports them. It refreshes every second while it is visible; **Pause** stops that. A C# location opens in the
   editor through the development server, as Inspect's links do.
-- The **Runic** pane of the Elements panel (next to Styles) describes the **selected element** (`$0`) as Inspect
+- The **Runic Artifex** pane of the Elements panel (next to Styles) describes the **selected element** (`$0`) as Inspect
   does: its component, ViewModels, bound members with their values, the commands it calls with their C# handlers,
   its recent calls, texts and messages, and what it cannot tell.
 
@@ -688,7 +688,7 @@ changes with the tool's version.
 1. Open `chrome://extensions` (Edge: `edge://extensions`).
 2. Turn on **Developer mode**.
 3. Choose **Load unpacked** and select the folder that `dev` printed.
-4. Open the page's developer tools (F12, or Inspect) and choose the **Runic** panel, or the **Runic** pane in
+4. Open the page's developer tools (F12, or Inspect) and choose the **Runic Artifex** panel, or the **Runic Artifex** pane in
    Elements. Reopen developer tools that were open before you loaded it.
 
 Its id is always `cddbfcinbkaindmfgcfdgapddkjeadgh` (the manifest's public `key` fixes it, whatever folder you
@@ -704,7 +704,7 @@ Chrome, whose branded builds ignore the switch since Chrome 137) and automation 
 **In the Window on Windows.** `dotnet rax dev` loads the extension into the Window's WebView2 by default: in
 Development it appends the folder to the Window's `RAX_DESKTOP_DEVTOOLS_EXTENSIONS`, after any folders you listed
 there with `-e` or in your environment, and only when the folder is not listed already. Open the Window's DevTools
-(F12, or **Open DevTools** in its system menu) and choose the **Runic** panel. `dotnet rax dev --no-devtools-extension`
+(F12, or **Open DevTools** in its system menu) and choose the **Runic Artifex** panel. `dotnet rax dev --no-devtools-extension`
 leaves it out; with `--no-window` the session file's `window.environment` carries the variable for your IDE's launch.
 `dev` never sets it outside Development, and the host ignores it there. If WebView2 rejects the folder, the Window
 reports `devtools-extension-failed` and opens without it. WKWebView and WebKitGTK have no extension support: use
@@ -737,10 +737,10 @@ Inspect's rules.
 The [tracing guide](tracing.md) covers these in full:
 
 - **Performance panel.** In a Chromium engine (WebView2, Chrome, Edge), record with "Show custom tracks" on. The
-  **Runic** track group has a **Bridge calls** track and, under `dotnet rax dev`, a **C# handlers** track with the
+  **Runic Artifex** track group has a **Bridge calls** track and, under `dotnet rax dev`, a **C# handlers** track with the
   handler's duration measured in .NET. Other engines list the same calls in the dock without the tracks.
 - **Async stacks.** A breakpoint after a reply, such as in a state subscriber, shows a
-  `Runic command EditorViewModel.save` async stack segment back to the click that made the call (Chromium).
+  `Runic Artifex command EditorViewModel.save` async stack segment back to the click that made the call (Chromium).
 - **One trace from the page to .NET.** With `OTEL_EXPORTER_OTLP_ENDPOINT` set in the shell that runs
   `dotnet rax dev`, the page's span for a call, the `rax.bridge.*` span, and the ViewModel's own spans form one
   trace in a local OTLP viewer such as the Aspire dashboard. `dev` starts no container or viewer: start the one you

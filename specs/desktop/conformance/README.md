@@ -107,7 +107,7 @@ canonical value or one contract error with category, code, safe message, and
 retryability.
 
 Wire-profile vectors may describe `webui-compat/52f9e75` without making that
-profile the Runic Artifex Desktop product contract. Any additional Runic-owned profile
+profile the Runic Artifex Desktop product contract. Any additional profile of Runic Artifex
 requires its own vectors and version.
 
 ## Evidence separation
