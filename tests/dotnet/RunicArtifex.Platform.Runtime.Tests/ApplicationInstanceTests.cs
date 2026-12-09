@@ -430,6 +430,53 @@ internal sealed class ApplicationInstanceTests
         finally { System.IO.Directory.Delete(directory, recursive: true); }
     }
 
+    // #1503: cancelling a read closes the connection, and a socket read the runtime was already retrying then ends at the
+    // end of the stream instead of with cancellation. Under load, about one cancelled read in 2,000 ended that way. Here
+    // the connection's reads always end that way, so that order happens every time.
+    [Test, DisplayName("INSTANCE: a cancelled read is cancelled even when closing the connection ends it at the end of the stream")]
+    public async Task CancelledReadAtTheEndOfTheStreamAsync()
+    {
+        using var socket = new System.Net.Sockets.Socket(System.Net.Sockets.AddressFamily.Unix, System.Net.Sockets.SocketType.Stream, System.Net.Sockets.ProtocolType.Unspecified);
+        var connection = new EndsWhenClosed();
+        await using var reply = new ApplicationInstance.ForwardedLaunchReply(socket, connection);
+        using var stop = new CancellationTokenSource();
+        await using var messages = reply.ReadMessagesAsync(stop.Token).GetAsyncEnumerator();
+        var next = messages.MoveNextAsync().AsTask();
+        Check(!next.IsCompleted, "the read waits for the running instance");
+        await stop.CancelAsync();
+        try { await Within(next, "the cancelled read ends"); throw new InvalidOperationException("the cancelled read ends as cancelled, not as the end of the reply"); }
+        catch (OperationCanceledException) { }
+        Check(connection.Closed, "cancelling closes the connection");
+        Check(await Within(reply.WaitForExitAsync().AsTask(), "the result of a cancelled reply") is PlatformResult<int>.Failed { Code: PlatformFailureCode.IOError },
+            "a cancelled reply has no exit status");
+    }
+
+    // A connection whose reads ignore cancellation and end at the end of the stream once it is closed.
+    private sealed class EndsWhenClosed : Stream
+    {
+        private readonly TaskCompletionSource<int> _closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        public bool Closed => _closed.Task.IsCompleted;
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+
+        public override ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default) => new(_closed.Task);
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override void Flush() { }
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+
+        protected override void Dispose(bool disposing)
+        {
+            _closed.TrySetResult(0);
+            base.Dispose(disposing);
+        }
+    }
+
     // #400: on Windows, a receive posted while the other end closes may never complete. The running instance missed
     // one in 50 to 200 launches that left right after their first message (under JIT and NativeAOT, on x64 and
     // arm64), and its later writes still succeeded.
