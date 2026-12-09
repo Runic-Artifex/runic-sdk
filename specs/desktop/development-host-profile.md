@@ -95,13 +95,9 @@ and the application's own browser arguments do not name `--remote-debugging-port
 `packages/dotnet/RunicArtifex.Desktop/Internal/WebUiRemoteDebugging.cs:7-56`. A host without installed-browser windows ignores
 it.
 
-The tool also sets `RUNIC_APPLICATION_VITE_ENTRY`, `RUNIC_APPLICATION_VITE_PACKAGE_DIRECTORY`,
-`RUNIC_APPLICATION_FRONTEND_DEV_SERVER_KIND`, `RUNIC_APPLICATION_FRONTEND_COMPILER_DIAGNOSTICS` and
-`RUNIC_APPLICATION_FRONTEND_COMPILER_HOT_RELOAD` for the Window process (0.25 removes them rather than renaming them,
-since nothing reads them),
-and clears them when no development server runs (`tools/RunicArtifex.Tool/ViteDevelopmentServer.cs:61-70`,
-`tools/RunicArtifex.Tool/AngularDevelopmentServer.cs:26-31`, `tools/RunicArtifex.Tool/HostProcessController.cs:333-348`). A host
-does not read them.
+Until 0.24 the tool also set five variables for the Window process that nothing read (the Vite entry and package
+directory, the Angular server's kind and the frontend compiler's diagnostics and hot reload files); 0.25 removes them
+rather than renaming them (D085.5). A host reads none of them.
 
 ## Serve-only and automation variables
 

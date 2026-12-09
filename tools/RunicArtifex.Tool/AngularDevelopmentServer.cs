@@ -12,8 +12,6 @@ internal sealed class AngularDevelopmentServer : IFrontendDevelopmentServer
 {
     internal const string ServerEnvironmentVariable =
         "RAX_APPLICATION_FRONTEND_DEV_SERVER";
-    internal const string KindEnvironmentVariable =
-        "RUNIC_APPLICATION_FRONTEND_DEV_SERVER_KIND";
 
     private readonly RunningProcess _process;
 
@@ -26,7 +24,6 @@ internal sealed class AngularDevelopmentServer : IFrontendDevelopmentServer
         HostEnvironment = new Dictionary<string, string?>(StringComparer.Ordinal)
         {
             [ServerEnvironmentVariable] = origin.AbsoluteUri,
-            [KindEnvironmentVariable] = "angular",
         };
     }
 
