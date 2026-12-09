@@ -10,7 +10,7 @@
       "id": "HostedShell.ShellViewModel",
       "name": "Shell",
       "route": "shell",
-      "fingerprint": "427060DB915C5747297AF2A095C102FA101A95AEB9A842E24173542678B7598E",
+      "fingerprint": "279896D1F8937152FCCFD4B24EDB24A75A38E5FBA5C53CFF29376073ABECD53C",
       "kinds": [
         "shell"
       ],

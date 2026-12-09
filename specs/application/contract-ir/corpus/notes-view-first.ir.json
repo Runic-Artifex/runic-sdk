@@ -10,7 +10,7 @@
       "id": "NotesWindowViews.ShellViewModel",
       "name": "Shell",
       "route": "shell",
-      "fingerprint": "26D9AD8C50AB2E08E6429F66A83C23B687DBECB76614383891D0CA33F8CBC9F7",
+      "fingerprint": "4E00C8B26161A1A7B4A0DE173FC4C3AE92CA1B7B3562719CD14FE910C67DAFCD",
       "kinds": [
         "shell"
       ],
@@ -67,7 +67,7 @@
       "id": "NotesWindowViews.SidebarViewModel",
       "name": "Sidebar",
       "route": "sidebar",
-      "fingerprint": "76FB7D1FEC29F45E82831C2D1D1F586704E3856CB7E6C9C3F1207E240C430A87",
+      "fingerprint": "91334DF01CB85BD49934E9359363948591495F61B95C8288821C00E4628FAE13",
       "kinds": [
         "sidebar"
       ],
@@ -104,7 +104,7 @@
       "id": "NotesWindowViews.HomeViewModel",
       "name": "Home",
       "route": "home",
-      "fingerprint": "EEBA37723FB5418D70BEEB05FB9CB841A42F92C03D2221BF2B2C31E7680DC64E",
+      "fingerprint": "F53EFE4218B94BAA199B2A20539FCC5DB148AD9AB383CAE64E5FBE1B1DDFA385",
       "kinds": [
         "home"
       ],
@@ -145,7 +145,7 @@
       "id": "NotesWindowViews.DocumentViewModel",
       "name": "Document",
       "route": "document",
-      "fingerprint": "C7DA9229D669BE0224BC595AD5B39D3B32429AAD3E13CBE7C228C622BE4A22E2",
+      "fingerprint": "885ACAE4D2BCE1BF2BACDD2408C8522B9D005B38EEB4BE62F9C26C6757D76DF2",
       "kinds": [
         "document"
       ],
@@ -202,7 +202,7 @@
       "id": "NotesWindowViews.EditorViewModel",
       "name": "Editor",
       "route": "editor",
-      "fingerprint": "9CFA827CD622A829D2535D72EC4F52350409FD89C122425F53EEAE14C93577A8",
+      "fingerprint": "258860A83C7AE8F2593A35EC4780E6C580F0A5C5918899D687106C439466A5E1",
       "kinds": [
         "editor"
       ],
@@ -282,7 +282,7 @@
       "id": "NotesWindowViews.PreviewViewModel",
       "name": "Preview",
       "route": "preview",
-      "fingerprint": "509F3DEB37CF6110D0D426310C1DE68636CD2F927B1A4E037FC6252B19C079D5",
+      "fingerprint": "6D6CA8D29FEE73597DECC7B7EC69B58A70A2ADD68F5F1DE5E95B5F130A81EFC8",
       "kinds": [
         "preview"
       ],
@@ -318,7 +318,7 @@
       "id": "NotesWindowViews.ConfirmNavigationViewModel",
       "name": "ConfirmNavigation",
       "route": "confirmNavigation",
-      "fingerprint": "E98F128D2EDFC0470871AEFE9771573346C654BB114D191973F20A1F7E3D00AF",
+      "fingerprint": "02B944EF26F5BCDC48CC92A852F566EA35F479643EC26C571E35CD30219C1EE8",
       "kinds": [
         "confirmNavigation"
       ],

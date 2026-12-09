@@ -10,7 +10,7 @@
       "id": "CounterTool.CounterViewModel",
       "name": "Counter",
       "route": "counter",
-      "fingerprint": "F28B03851430FD59F25B4D9AE84DFAFB8396F7E77EAB21D1945939152BE42E59",
+      "fingerprint": "0CFDB35E5E667E351E643093F264970BFCEB9E2B93B79CBD25E5B6F6A25B4681",
       "kinds": [
         "counter"
       ],

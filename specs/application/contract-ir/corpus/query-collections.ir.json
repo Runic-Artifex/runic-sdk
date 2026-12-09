@@ -10,7 +10,7 @@
       "id": "QueryCollectionsExample.CatalogViewModel",
       "name": "Catalog",
       "route": "catalog",
-      "fingerprint": "2B7A99767FCCE9AE5C4AC78515DA9C6A617675401817344D619FCA1C8DBE6D65",
+      "fingerprint": "979B854EEEF8EA09938A34C910977DA8F3C6AA0B1055F3046295968FB8CEE580",
       "kinds": [
         "catalog"
       ],
@@ -119,7 +119,7 @@
     "QueryCollectionsExample.CatalogViewModel/state/products": {
       "file": "../../../../examples/query-collections/CatalogViewModel.cs",
       "line": 74,
-      "column": 47
+      "column": 45
     },
     "QueryCollectionsExample.CatalogViewModel/command/add": {
       "file": "../../../../examples/query-collections/CatalogViewModel.cs",
