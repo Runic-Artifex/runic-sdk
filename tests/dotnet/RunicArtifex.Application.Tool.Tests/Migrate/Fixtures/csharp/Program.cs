@@ -16,10 +16,11 @@ Runic.Desktop.DesktopHostOptions qualified = new();
 var locale = System.Environment.GetEnvironmentVariable("RUNIC_LOCALE");
 var helper = new RunicHelper();
 var log = "Runic.Desktop";
+var frame = new System.Uri("http://127.0.0.1/_runic_frame/token").AbsolutePath.StartsWith("/_runic_frame/", System.StringComparison.Ordinal);
 var running = System.Diagnostics.Process.GetProcessesByName("dotnet-runic");
 var pattern = new System.Text.RegularExpressions.Regex("Runic(Window|View)");
 const string Banner = "RUNIC.DESKTOP"; // a user constant in upper case
-System.Console.WriteLine($"{options} {window} {qualified} {locale} {helper} {log} {running} {pattern} {Banner}");
+System.Console.WriteLine($"{options} {window} {qualified} {locale} {helper} {log} {running} {pattern} {Banner} {frame}");
 #pragma warning restore RUNICBRIDGE017
 
 namespace Runic.MyCompany.Tools

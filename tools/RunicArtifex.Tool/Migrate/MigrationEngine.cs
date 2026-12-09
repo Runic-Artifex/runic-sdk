@@ -122,10 +122,13 @@ internal static class MigrationEngine
                 if (!directoryMoves.Any(move => move.From == from)) directoryMoves.Add((from, to));
             }
             string name = segments[^1];
+            int dot = name.IndexOf('.', StringComparison.Ordinal);
             string? file = name == MigrationRules.FormerProjectFileName && projectFiles.Contains(relative) ? MigrationRules.ProjectFileName
                 : name.EndsWith(MigrationRules.FormerCatalogExtension, StringComparison.OrdinalIgnoreCase)
                     ? name[..^MigrationRules.FormerCatalogExtension.Length] + MigrationRules.CatalogExtension
-                    : null;
+                // A generated client kept in the repository, which the rewritten imports now name by its new name.
+                : dot > 0 && map.GeneratedFiles.TryGetValue(name[..dot], out string? generated) ? generated + name[dot..]
+                : null;
             if (file is null) continue;
             string folder = string.Join('/', segments.Take(segments.Length - 1).Select((_, at) => Renamed(segments, at, map)));
             fileMoves.Add((Join(folder, name), Join(folder, file)));

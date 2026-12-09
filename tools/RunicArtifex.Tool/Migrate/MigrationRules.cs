@@ -245,6 +245,7 @@ internal sealed partial class MigrationRules
         file.Replace(Identifier(), map.CSharpNames, "csharp");
         file.Replace(DiagnosticToken(), map.Diagnostics, "diagnostic");
         file.Replace(HeaderToken(), map.Headers, "header");
+        file.Replace(HostSegment(), _ => "_" + MigrationMap.CoreCommand, "path");
         bool[] spans = SourceSpans.CommentsAndStrings(file.Text, xml: xaml);
         ReportEnvironment(file, CodeEnvironmentReason, spans);
         ReportUnknown(file, spans);
@@ -458,6 +459,8 @@ internal sealed partial class MigrationRules
         file.Replace(CatalogFile(), _ => CatalogExtension, "path", start, end);
         file.Replace(IntermediateSegment(), _ => MigrationMap.CoreCommand, "path", start, end);
         file.Replace(OverridesSegment(), map.Catalogs, "path", start, end);
+        // The hosts' own URLs (/_runic/bridge.js, /_runic/upload, /_runic_frame/; D085.10 and D089.2: no alias).
+        file.Replace(HostSegment(), _ => "_" + MigrationMap.CoreCommand, "path", start, end);
     }
 
     // ---- versions (PLAN §4.2: "IDs and versions, to the rename minor's versions")
@@ -654,6 +657,9 @@ internal sealed partial class MigrationRules
 
     [GeneratedRegex(@"(?<=(?<![A-Za-z0-9_.-])obj[/\\])runic(?=[/\\])")] // rax-rename: keep
     private static partial Regex IntermediateSegment();
+
+    [GeneratedRegex(@"(?<=/)_runic(?=/|_[a-z]+/)")] // rax-rename: keep
+    private static partial Regex HostSegment();
 
     [GeneratedRegex(@"(?<=(?<![A-Za-z0-9_.-])overrides[/\\])[a-z][a-z0-9.-]*(?=[/\\])")]
     private static partial Regex OverridesSegment();

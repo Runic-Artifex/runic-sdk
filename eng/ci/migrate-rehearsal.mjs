@@ -185,6 +185,25 @@ async function templates(packageDirectory) {
   }
 }
 
+// The examples build inside this repository, with switches of its own build that a project copied out of it does not
+// have (RunicImportDesktopTargets: import the Desktop targets that a package reference would bring). They are internal
+// names, which migrate rightly leaves; the rehearsal renames the ones this checkout's build reads by their new name.
+function repositorySwitches(examples) {
+  const build = ["Directory.Build.props", "Directory.Build.targets", ...readdirSync(resolve(root, "eng/build")).map(name => `eng/build/${name}`)]
+    .filter(path => /\.(props|targets)$/.test(path)).map(path => readFileSync(resolve(root, path), "utf8")).join("\n");
+  const former = /(?<![A-Za-z0-9_])(_?)Runic([A-Z][A-Za-z0-9_]*)/g; // rax-rename: keep
+  for (const file of git(examples, "ls-files", "*.csproj", "*.props", "*.targets").split("\n").filter(Boolean)) {
+    const path = join(examples, file);
+    const text = readFileSync(path, "utf8");
+    const renamed = text.replace(former, (name, underscore, rest) => {
+      if (!new RegExp(`(?<![A-Za-z0-9_])${underscore}Rax${rest}(?![A-Za-z0-9_])`).test(build)) return name;
+      console.log(`[rehearsal] ${file}: the repository's build switch ${name} -> ${underscore}Rax${rest}`);
+      return `${underscore}Rax${rest}`;
+    });
+    if (renamed !== text) writeFileSync(path, renamed);
+  }
+}
+
 function examples() {
   if (spawnSync("git", ["rev-parse", "-q", "--verify", `refs/tags/v${PREVIOUS}`], { cwd: root }).status !== 0)
     step(`fetch v${PREVIOUS}`, "git", ["fetch", "--no-tags", "--depth=1", "origin", `+refs/tags/v${PREVIOUS}:refs/tags/v${PREVIOUS}`], { cwd: root });
@@ -198,6 +217,7 @@ function examples() {
     commit(previous, `${PREVIOUS} examples`);
     const tool = ["dotnet", "run", "--project", resolve(root, "tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj"), "-c", "Release", "--"];
     migrate(tool, join(previous, "examples"));
+    repositorySwitches(join(previous, "examples"));
     rmSync(resolve(root, "examples"), { recursive: true, force: true });
     cpSync(join(previous, "examples"), resolve(root, "examples"), { recursive: true });
     for (const suite of exampleSuites) {

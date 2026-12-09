@@ -78,11 +78,12 @@ internal sealed partial class MigrationMap
     internal static readonly string[] CatalogIds = ["rax-views", "rax-command-line"];
 
     /// <summary>
-    /// The files the Views generator writes and the hosts serve, which a page or a library package names by path
-    /// (<c>./generated/rax-clients.js</c>, a package's <c>exports</c>), by their new spelling without the extension.
+    /// The files the Views generator writes beside a page's own sources, which the page or a library package names by
+    /// path (<c>./generated/rax-clients.js</c>, a package's <c>exports</c>), by their new spelling without the extension.
+    /// The page scripts the hosts serve are not among them: an application that keeps a copy of one under the old name
+    /// keeps it (the rehearsal of 0.24.0's examples found one).
     /// </summary>
-    internal static readonly string[] GeneratedFileNames =
-        ["rax-clients", "rax-mocks", "rax-client-modules", "rax-views", "rax-desktop", "rax-cswebui", "rax-desktop-views", "rax-component-meta"];
+    internal static readonly string[] GeneratedFileNames = ["rax-clients", "rax-mocks", "rax-client-modules"];
 
     /// <summary>The template short names (D079.30), by their new spelling.</summary>
     internal static readonly string[] TemplateShortNames = ["rax-app", "rax-view"];
