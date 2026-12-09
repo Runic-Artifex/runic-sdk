@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    rax-sdk = {
+    runic-artifex-sdk = {
       url = "github:Runic-Artifex/sdk/v__RAX_NUGET_VERSION__";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -13,7 +13,7 @@
     {
       self,
       nixpkgs,
-      rax-sdk,
+      runic-artifex-sdk,
     }:
     let
       system = "x86_64-linux";
@@ -23,7 +23,7 @@
       # the frontend's dependencies from its lock file.
       application =
         { nativeAot }:
-        rax-sdk.lib.buildRunicArtifexApplication pkgs {
+        runic-artifex-sdk.lib.buildRunicArtifexApplication pkgs {
           pname = "RaxWindowApp";
           version = "0.1.0";
           src = lib.fileset.toSource {
@@ -93,7 +93,7 @@
       # nix flake check builds the application, which runs the tests.
       checks.${system}.default = self.packages.${system}.default;
 #endif
-      devShells.${system}.default = rax-sdk.lib.mkDevShell pkgs {
+      devShells.${system}.default = runic-artifex-sdk.lib.mkDevShell pkgs {
         hosts = [ "__RAX_HOST__" ];
         packageManagers = [ "__PACKAGE_MANAGER_NAME__" ];
       };

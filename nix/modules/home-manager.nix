@@ -1,7 +1,7 @@
 # Home Manager module: programs.runic-artifex.applications.<name> installs a Runic Artifex application for one user and,
 # optionally, starts it in the graphical session.
 #
-#   imports = [ rax-sdk.homeManagerModules.rax-applications ];
+#   imports = [ runic-artifex-sdk.homeManagerModules.runic-artifex-applications ];
 #   programs.runic-artifex.applications.my-app = {
 #     package = my-app.packages.${pkgs.system}.default;
 #     userService.enable = true;
@@ -20,6 +20,11 @@ let
   services = lib.filterAttrs (_: application: application.userService.enable) enabled;
 in
 {
+  # D079.32: 0.24's option path, for one minor; setting it sets the new one and warns.
+  imports = [
+    (lib.mkRenamedOptionModule [ "programs" "runic" "applications" ] [ "programs" "runic-artifex" "applications" ]) # rax-rename: keep
+  ];
+
   options.programs.runic-artifex.applications = lib.mkOption {
     type = lib.types.attrsOf (
       lib.types.submodule [

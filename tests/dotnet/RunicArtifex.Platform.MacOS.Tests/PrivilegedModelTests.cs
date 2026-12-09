@@ -257,7 +257,7 @@ internal sealed class PrivilegedModelTests
             ["LC_TIME"] = "",
             ["RAX_SECRET"] = "secret",
         });
-        Check(environment.SequenceEqual(["PATH=/usr/bin:/bin:/usr/sbin:/sbin", "HOME=/var/root", "USER=root", "LOGNAME=root", "RAX_CALLER_UID=501", "LANG=de_DE.UTF-8"]),
+        Check(environment.SequenceEqual(["PATH=/usr/bin:/bin:/usr/sbin:/sbin", "HOME=/var/root", "USER=root", "LOGNAME=root", "RAX_CALLER_UID=501", MacPrivilegedProtocol.FormerCallerUserIdVariable + "=501", "LANG=de_DE.UTF-8"]),
             string.Join(", ", environment));
     }
 

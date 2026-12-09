@@ -18,7 +18,7 @@ pkgs.testers.runNixOSTest {
   nodes.machine = {
     imports = [
       (pkgs.path + "/nixos/tests/common/user-account.nix")
-      self.nixosModules.rax-applications
+      self.nixosModules.runic-artifex-applications
     ];
     virtualisation.memorySize = 2048;
     services.xserver.enable = true;

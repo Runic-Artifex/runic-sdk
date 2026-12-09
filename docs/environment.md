@@ -55,9 +55,20 @@ replace the `RAX_APPLICATION_VITE_*`, `RAX_APPLICATION_FRONTEND_*`,
 | `RAX_APPLICATION_HOST` | RunicArtifex.Application.Views build | The frontend build command | The project's `RaxApplicationHost`. | No |
 | `RAX_WEBUI_ORIGIN`, `RAX_DEV_ORIGIN` | RunicArtifex.Application.Views.Dev (`rax-dev`) | The frontend development server's configuration | The serve-only backend's origin and the development coordinator's. | Yes |
 | `RAX_APPLICATION_EXECUTABLE` | A package's launcher (the Nix builder's wrapper) | RunicArtifex.Platform.Linux.Portal | The wrapper that starts the program, so the portal registers it rather than the program behind it. Read once and removed from the environment. | No |
-| `RAX_CALLER_UID` | RunicArtifex.Platform.MacOS | The elevated program it starts | The user ID of the application's process. | No |
+| `RAX_CALLER_UID` | RunicArtifex.Platform.MacOS | The elevated program it starts | The user ID of the application's process. Through 1.0.x also set as `RUNIC_CALLER_UID` <!-- rax-rename: keep -->, its 0.24 name, for programs written for 0.24 (D099.2). | No |
 | `RAX_APPLICATION_SERVE_ORIGIN` | `dotnet rax dev --browser` | RunicArtifex.Application.Views.Desktop, RunicArtifex.Application.Views.CsWebUi | The session's own address, `http://<label>.localhost:<port>`, through which `dev` serves the Window's pages to the browser: the Window admits it as an origin of its pages, and the Desktop page's Bridge connects to its port. Read only with `RAX_APPLICATION_SERVE_ONLY=1`, and not by a hosted guest. Accepted only as `http://localhost:<port>` or `http://<label>.localhost:<port>`, where `<label>` is one DNS label (1 to 63 letters, digits and inner hyphens), with an explicit port and nothing after it: no user information, path, query or fragment. Any other value, such as an IP address, `a.b.localhost` or `localhost.example`, is ignored, and the Window serves as without it ([security guide](security.md#development-server)). | No |
 | `RAX_BATCH_COMMAND_LINE` | `dotnet rax dev` (Windows) | `cmd.exe` | The command line of a batch file (`.cmd`, `.bat`) that `dev` starts, such as a package manager's, which `cmd.exe` runs as `/d /v:off /s /c "%RAX_BATCH_COMMAND_LINE%"` so its arguments are not expanded a second time. | Yes |
+
+## Former names
+
+0.25 renamed the `RUNIC_*` variables to `RAX_*` (D079.25) and reads only the new <!-- rax-rename: keep -->
+names. For one minor, a variable of a former name that 0.24 read, set while its new
+name is not, is reported as [`RAXBRIDGE086`](diagnostics.md#raxbridge086): the
+build fails, `rax` fails every command but `migrate` (exit code 2), and the
+Desktop and CS-WebUI hosts log it once as an error and start anyway. Rename it
+where it is set; `rax migrate --include-scripts` does so in a project's scripts,
+launch settings and CI workflows. The list, and the names left out of it, are in
+[the old-name guards' README](../packages/dotnet/RunicArtifex.Application.Views/rename/README.md#the-environment-at-run-time).
 
 ## Names that are not environment variables
 

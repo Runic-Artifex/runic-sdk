@@ -1870,12 +1870,17 @@ Then take the steps that `migrate` leaves to you; its report ends with them too:
   variables are `RAX_*`, `dnx Runic.Create` is `dnx RunicArtifex.Create`, `dotnet new runic-app` is
   `dotnet new rax-app`), and move CI caches whose keys name former paths or files. A `nuget.config` mapping for
   `Runic.*`, and Dependabot or Renovate groups, need `RunicArtifex.*`.
-- **Variables outside the project.** 0.25 reads only the `RAX_*` spellings, and no build error reports a `RUNIC_*`
-  variable that a shell profile, the machine or a CI secret still sets. Set the new name. Five variables of
-  `dotnet runic dev` had no reader and are gone with no successor (the 0.25.0 notes list them).
-- **Nix.** `buildRunicApplication` is `buildRunicArtifexApplication`, the modules are
-  `nixosModules.rax-applications` and `homeManagerModules.rax-applications`, and their options are under
-  `programs.runic-artifex.applications`. Point the flake input at `github:Runic-Artifex/sdk/v0.25.0`
+- **Variables outside the project.** 0.25 reads only the `RAX_*` spellings. A `RUNIC_*` variable that 0.24 read and
+  that a shell profile, the machine or a CI secret still sets is [`RAXBRIDGE086`](diagnostics.md#raxbridge086) while
+  its new name is unset: the build fails, `rax` exits 2 for every command but `migrate`, and the application logs it as
+  an error at startup and runs without it. Set the new name and remove the former one
+  ([former names](environment.md#former-names)). Five variables of `dotnet runic dev` had no reader and are gone with
+  no successor (the 0.25.0 notes list them); nothing reports them.
+- **Nix (D079.32).** `buildRunicApplication` is `buildRunicArtifexApplication`, its `runicServer` argument is
+  `runicArtifexServer`, the modules are `nixosModules.runic-artifex-applications` and
+  `homeManagerModules.runic-artifex-applications`, their options are under `programs.runic-artifex.applications`, and
+  the package `runic-server` is `runic-artifex-server`. 0.24's names still evaluate, with a warning, for one minor. Point
+  the flake input at `github:Runic-Artifex/sdk/v0.25.0`; the template names it `runic-artifex-sdk`
   ([Nix](../nix/README.md)).
 - **Runic Artifex DevKit's settings** in VS Code and Visual Studio follow its release after 0.25.
 - **Your own names.** `migrate` changes only the names the packages declared: your own types, namespaces and
@@ -1900,7 +1905,7 @@ Then take the steps that `migrate` leaves to you; its report ends with them too:
 | Views protocol 4, producer `Runic.Application.Views`, the interaction member `ownerEpoch` | Views protocol 5, producer `RunicArtifex.Application.Views`, `ownerSequence` ([Versions and compatibility](../specs/application/README.md#versions-and-compatibility)) |
 | JSON contracts `runic.*/n` (`runic.application.tool.doctor/1`, `runic.create/2`, …) | `rax.*/n` (`rax.application.tool.doctor/1`, …), with the same versions |
 | Linux entry markers `X-Runic-Registered`, `X-Runic-Application` | `X-Rax-Registered`, `X-Rax-Application` |
-| Nix `buildRunicApplication`, `nixosModules.runic-applications`, `programs.runic` | `buildRunicArtifexApplication`, `nixosModules.rax-applications`, `programs.runic-artifex` |
+| Nix `buildRunicApplication` (`runicServer`), `nixosModules.runic-applications`, `homeManagerModules.runic-applications`, `programs.runic`, `packages.<system>.runic-server` | `buildRunicArtifexApplication` (`runicArtifexServer`), `nixosModules.runic-artifex-applications`, `homeManagerModules.runic-artifex-applications`, `programs.runic-artifex`, `runic-artifex-server`; the former names warn for one minor |
 
 Views protocol 5 is the protocol's one change: the producer's name, the `rax.` routes and `ownerSequence`. A client and a
 producer of different protocol versions don't connect, as before, so the page's npm packages and the host's NuGet
@@ -1912,8 +1917,8 @@ packages move together. A test or tool that writes Views messages itself, such a
 - **Old-name guards (D079.11).** A package of a former ID in the package graph is error
   [`RAXBRIDGE085`](diagnostics.md#raxbridge085), and a former public build property or item that the project still
   sets is [`RAXBRIDGE017`](diagnostics.md#raxbridge017). Each message names the replacement, and the package error
-  names `rax migrate`. The guards are reported through 1.0.x and removed in 2.0. Environment variables are not guarded
-  (see above).
+  names `rax migrate`. The guards are reported through 1.0.x and removed in 2.0. A former environment variable is
+  [`RAXBRIDGE086`](diagnostics.md#raxbridge086) for one minor (D079.25; see above).
 - **Desktop and autostart entries that 0.24 wrote on Linux (D098.1).** A 0.25 application writes the `X-Rax-*`
   markers and still recognises an entry that a 0.24 application marked `X-Runic-Registered` or `X-Runic-Application`
   as its own: registering or enabling again replaces it, and unregistering or disabling removes it

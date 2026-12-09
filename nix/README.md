@@ -43,18 +43,18 @@ network, and installs the template into `~/.templateengine`, as
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    rax-sdk = {
+    runic-artifex-sdk = {
       url = "github:Runic-Artifex/sdk/v0.24.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
-  outputs = { self, nixpkgs, rax-sdk }:
+  outputs = { self, nixpkgs, runic-artifex-sdk }:
     let
       pkgs = nixpkgs.legacyPackages.x86_64-linux;
     in
     {
-      packages.x86_64-linux.default = rax-sdk.lib.buildRunicArtifexApplication pkgs {
+      packages.x86_64-linux.default = runic-artifex-sdk.lib.buildRunicArtifexApplication pkgs {
         pname = "my-app";
         version = "1.0.0";
         src = ./.;
@@ -92,9 +92,25 @@ fetches: the two kinds of input lock different `narHash` values. The same
 prerelease (checked for `v0.8.0-preview.6` and `v0.13.0`), so either kind of
 input works; keep the one the lock file was written with.
 
-Every function of `rax-sdk.lib` takes the consumer's nixpkgs first.
+Every function of `runic-artifex-sdk.lib` takes the consumer's nixpkgs first.
 `overlays.default` adds `pkgs.buildRunicArtifexApplication` for package files that
 `callPackage` loads.
+
+### Names of 0.24
+
+0.25 gives the flake's attributes and options the long form (D079.32). For one minor, 0.24's names still evaluate to
+the new ones and print a warning (`lib.warn`; the option path warns through the configuration's `warnings`):
+
+| 0.24 | 0.25 |
+| --- | --- |
+| `lib.buildRunicApplication`, `pkgs.buildRunicApplication` (overlay) <!-- rax-rename: keep --> | `lib.buildRunicArtifexApplication`, `pkgs.buildRunicArtifexApplication` |
+| its argument `runicServer` <!-- rax-rename: keep --> | `runicArtifexServer` |
+| `nixosModules.runic-applications`, `homeManagerModules.runic-applications` <!-- rax-rename: keep --> | `nixosModules.runic-artifex-applications`, `homeManagerModules.runic-artifex-applications` |
+| the options `programs.runic.applications.<name>` <!-- rax-rename: keep --> | `programs.runic-artifex.applications.<name>` |
+| `packages.<system>.runic-server` <!-- rax-rename: keep --> | `packages.<system>.runic-artifex-server` |
+
+The `rax-app` template's flake names its input `runic-artifex-sdk`; an input's name is the consumer's own, so a
+flake that calls it something else keeps working. `rax migrate` reports Nix files for a rename by hand.
 
 ## buildRunicArtifexApplication
 
@@ -438,7 +454,7 @@ word is marked. `spellingDictionaries` adds the share directories of the given
 packages to the wrapper's `XDG_DATA_DIRS`, ahead of the user's:
 
 ```nix
-rax-sdk.lib.buildRunicArtifexApplication pkgs {
+runic-artifex-sdk.lib.buildRunicArtifexApplication pkgs {
   # ...
   host = "desktop-gtk4";
   spellingDictionaries = with pkgs.hunspellDicts; [ de_CH en_US ];
@@ -566,7 +582,7 @@ and `buildRunicArtifexApplication` follows it with the library it builds from so
 
 ```nix
 {
-  imports = [ rax-sdk.nixosModules.rax-applications ];
+  imports = [ runic-artifex-sdk.nixosModules.runic-artifex-applications ];
   programs.runic-artifex.applications.my-app = {
     package = my-app.packages.x86_64-linux.default;
     userService = {
@@ -590,7 +606,7 @@ and `buildRunicArtifexApplication` follows it with the library it builds from so
 The NixOS module adds the package to `environment.systemPackages`, which links
 its policy into the actions directory that polkitd reads, and enables Polkit and
 the setuid pkexec wrapper. The Home Manager module
-(`rax-sdk.homeManagerModules.rax-applications`) has the same options and
+(`runic-artifex-sdk.homeManagerModules.runic-artifex-applications`) has the same options and
 adds the package to `home.packages`. polkitd reads only the system's policies,
 so an application with privileged actions also needs the package in the system
 profile.
@@ -602,7 +618,7 @@ instance when the application claims a single instance
 ## Development shell
 
 ```nix
-devShells.x86_64-linux.default = rax-sdk.lib.mkDevShell pkgs {
+devShells.x86_64-linux.default = runic-artifex-sdk.lib.mkDevShell pkgs {
   hosts = [ "desktop" ];
   packageManagers = [ "bun" ];
 };

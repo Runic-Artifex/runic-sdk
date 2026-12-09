@@ -24,7 +24,8 @@ namespace RunicArtifex.Platform.MacOS;
 /// disk and again in the started, still suspended process before it runs.
 /// </para>
 /// <para>
-/// The program receives <c>RAX_CALLER_UID</c>, the user ID of the application's process. Standard input reaches its
+/// The program receives <c>RAX_CALLER_UID</c>, the user ID of the application's process (through 1.0.x also under its 0.24
+/// name, for programs written for 0.24). Standard input reaches its
 /// end when the application cancels the run or disconnects; standard output and error go to the application line by
 /// line, and the daemon reads no further output until the application took a line.
 /// </para>
