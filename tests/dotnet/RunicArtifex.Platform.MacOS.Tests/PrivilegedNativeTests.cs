@@ -29,7 +29,7 @@ internal sealed class PrivilegedNativeTests
         Environment.SetEnvironmentVariable("RAX_TEST_SECRET", "secret");
         result = await daemon.Provider.RunAsync(new(Env, []) { Output = lines.Add });
         Check(result is PlatformResult<PrivilegedActionCompletion>.Success { Value.ExitCode: 0 }, Describe(result));
-        var expected = new[] { "PATH=/usr/bin:/bin:/usr/sbin:/sbin", "HOME=/var/root", "USER=root", "LOGNAME=root", $"RAX_CALLER_UID={MacProcess.GetEffectiveUserId()}", "LANG=en_US.UTF-8" };
+        var expected = new[] { "PATH=/usr/bin:/bin:/usr/sbin:/sbin", "HOME=/var/root", "USER=root", "LOGNAME=root", $"RAX_CALLER_UID={MacProcess.GetEffectiveUserId()}", $"{MacPrivilegedProtocol.FormerCallerUserIdVariable}={MacProcess.GetEffectiveUserId()}", "LANG=en_US.UTF-8" };
         Check(lines.Select(l => l.Text).Order().SequenceEqual(expected.Order()), "exactly the daemon's environment: " + Dump(lines));
 
         lines.Clear();

@@ -874,7 +874,7 @@ service, and untrusted input that reaches the application.
   caller chooses none of it. The program gets `/` as working directory, umask
   022, default dispositions for every signal, an empty signal mask, no inherited
   files but its three pipes (`POSIX_SPAWN_CLOEXEC_DEFAULT`), and only `PATH`,
-  `HOME`, `USER`, `LOGNAME`, `RAX_CALLER_UID` and locale variables whose values
+  `HOME`, `USER`, `LOGNAME`, `RAX_CALLER_UID` (through 1.0.x also `RUNIC_CALLER_UID`, D099.2) and locale variables whose values <!-- rax-rename: keep -->
   are letters, digits and `_.@-`. No `DYLD_` variable reaches it.
 - **Replay.** The external form is a handle to the run's authorization in
   authd. libxpc checks the daemon's requirement on what the daemon sends back,

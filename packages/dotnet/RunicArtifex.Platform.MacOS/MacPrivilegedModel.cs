@@ -23,6 +23,10 @@ internal static class MacPrivilegedProtocol
     /// <summary>The variable that carries the user ID of the application's process to the program.</summary>
     internal const string CallerUserIdVariable = "RAX_CALLER_UID";
 
+    /// <summary>The same variable as 0.24 named it: a program written for 0.24 reads it, so it is set as well, with the same
+    /// value, through 1.0.x (D099.2, D090.1's pattern).</summary>
+    internal const string FormerCallerUserIdVariable = "RUNIC_CALLER_UID";  // rax-rename: keep
+
     internal const string ProgramPath = "/usr/bin:/bin:/usr/sbin:/sbin";
 
     internal static bool IsPassedValue(string value) =>
@@ -38,6 +42,7 @@ internal static class MacPrivilegedProtocol
             "USER=root",
             "LOGNAME=root",
             CallerUserIdVariable + "=" + callerUserId.ToString(CultureInfo.InvariantCulture),
+            FormerCallerUserIdVariable + "=" + callerUserId.ToString(CultureInfo.InvariantCulture),
         };
         foreach (var name in PassedVariables)
             if (passed.TryGetValue(name, out var value) && IsPassedValue(value)) environment.Add(name + "=" + value);

@@ -485,8 +485,9 @@ arguments within its declaration, checks the right without interaction and
 starts the program with `posix_spawn`: the argument vector, `/` as working
 directory, umask 022, default signal dispositions, an empty signal mask, no
 open files but the three pipes, and only `PATH`, `HOME`, `USER`, `LOGNAME`,
-`RAX_CALLER_UID` (the user ID of the application's process) and the locale
-variables. A program whose path only root can change (such as `/usr/bin` or
+`RAX_CALLER_UID` (the user ID of the application's process; through 1.0.x also
+as `RUNIC_CALLER_UID`, its 0.24 name, for programs written for 0.24) and the <!-- rax-rename: keep -->
+locale variables. A program whose path only root can change (such as `/usr/bin` or
 `/usr/libexec`, with no ACL that lets anyone else change them) runs directly;
 any other, including one in the bundle, must satisfy `ProgramRequirement` (by
 default the Team ID and the distribution certificate) with its

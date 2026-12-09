@@ -85,7 +85,7 @@ internal sealed class PrivilegedRootTests
             lines.Clear();
             Environment.SetEnvironmentVariable("RAX_TEST_SECRET", "secret");
             result = await provider.RunAsync(new(RootEnv, []) { Output = l => lines.Add(l.Text) }).AsTask().WaitScaledAsync(TimeSpan.FromMinutes(2));
-            string[] environment = ["PATH=/usr/bin:/bin:/usr/sbin:/sbin", "HOME=/var/root", "USER=root", "LOGNAME=root", $"RAX_CALLER_UID={MacProcess.GetEffectiveUserId()}"];
+            string[] environment = ["PATH=/usr/bin:/bin:/usr/sbin:/sbin", "HOME=/var/root", "USER=root", "LOGNAME=root", $"RAX_CALLER_UID={MacProcess.GetEffectiveUserId()}", $"{MacPrivilegedProtocol.FormerCallerUserIdVariable}={MacProcess.GetEffectiveUserId()}"];
             Check(result is PlatformResult<PrivilegedActionCompletion>.Success { Value.ExitCode: 0 } && lines.Order().SequenceEqual(environment.Order()), "environment: " + string.Join(",", lines));
 
             lines.Clear();
