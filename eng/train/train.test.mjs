@@ -40,9 +40,9 @@ test('package ids map to their repository by the longest source-mapping pattern'
   const config = nugetConfig({ cli: '/feeds/cli', translations: null, sdk: '/feeds/sdk' });
   expect(config).toContain('<add key="train-cli" value="/feeds/cli" />');
   expect(config).not.toContain('train-translations');
-  // Translations is published: its patterns map to nuget.org explicitly, so the SDK feed's Runic.* cannot claim them.
+  // Translations is published: its patterns map to nuget.org explicitly, so the SDK feed's RunicArtifex.* cannot claim them.
   expect(config).toMatch(/<packageSource key="nuget.org">\s*<package pattern="\*" \/>\s*<package pattern="RunicArtifex.Translations" \/>/);
-  expect(config).toMatch(/<packageSource key="train-sdk">\s*<package pattern="Runic.\*" \/>/);
+  expect(config).toMatch(/<packageSource key="train-sdk">\s*<package pattern="RunicArtifex\.\*" \/>/);
 });
 
 test('inputs are published[:version], run[:id] or local:<dir>, and a release includes its own prerelease line', () => {
