@@ -25,9 +25,9 @@ const members: BridgeMemberDecoders<EditorState> = {
   canDiscard: (wire: unknown) => bridgeWire.boolean(wire),
   isDiscardExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "NotesReactiveViews.EditorViewModel:1A4F66EED25E319E609D11F39D02A83DC157F1E08643C17BF6F874A996290473";
+const bridgeContract = "NotesReactiveViews.EditorViewModel:7DF8035A71056AB493B029A33E2116ACE2577FFDD6E9EF3B36DBCDF216FC3C51";
 const interactionDefinitions = defineInteractions({
-  confirmDiscard: { contract: "1A4F66EED25E319E609D11F39D02A83DC157F1E08643C17BF6F874A996290473:interaction:ConfirmDiscard", decodeInput: (value: unknown) => bridgeWire.object<DiscardNoteRequest>(value, value => ({ title: bridgeWire.string(value["title"]), bodyLength: bridgeWire.integer(value["bodyLength"], -2147483648, 2147483647)})), encodeOutput: (value: unknown) => (value as boolean) },
+  confirmDiscard: { contract: "7DF8035A71056AB493B029A33E2116ACE2577FFDD6E9EF3B36DBCDF216FC3C51:interaction:ConfirmDiscard", decodeInput: (value: unknown) => bridgeWire.object<DiscardNoteRequest>(value, value => ({ title: bridgeWire.string(value["title"]), bodyLength: bridgeWire.integer(value["bodyLength"], -2147483648, 2147483647)})), encodeOutput: (value: unknown) => (value as boolean) },
 });
 const checkedFieldNames = ["title", "body"];
 const saveOperation: BridgeOperationCodec<void, SaveFailure> = { decode: value => undefined, decodeFailure: value => ((): SaveFailure => { const bridgeDecodedUnion0: any = bridgeWire.union(value); switch (bridgeDecodedUnion0.$case) { case "titleRequired": return { $case: "titleRequired" }; case "titleTooLong": return { $case: "titleTooLong", maximumLength: bridgeWire.integer(bridgeDecodedUnion0["maximumLength"], -2147483648, 2147483647) }; default: throw new RangeError("Unknown union case."); } })() };

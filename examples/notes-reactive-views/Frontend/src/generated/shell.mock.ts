@@ -39,7 +39,7 @@ export interface ShellMock extends MockTypedView<ShellMockState, ShellClient, "s
 const spec: MockTypedViewSpec = {
   kind: "shell",
   route: "shell",
-  contract: "NotesReactiveViews.ShellViewModel:95972AC7429F155F27626B22C15A70F6E548C5FC40F4331917162D468EDD27BD",
+  contract: "NotesReactiveViews.ShellViewModel:F9A36679136243438F40857CB121E14F331F69F2BFD007C7DA0D026656D3A686",
   fields: {},
   defaults: { canOpenHome: true, isOpenHomeExecuting: false, canOpenDocument: true, isOpenDocumentExecuting: false, canSwapPinned: true, isSwapPinnedExecuting: false, canRemovePinned: true, isRemovePinnedExecuting: false, canRestorePinned: true, isRestorePinnedExecuting: false },
   commands: {

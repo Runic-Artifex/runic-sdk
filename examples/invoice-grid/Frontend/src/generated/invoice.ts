@@ -17,7 +17,7 @@ const members: BridgeMemberDecoders<InvoiceState> = {
   total: (wire: unknown) => bridgeWire.string(wire),
   canAddLine: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "InvoiceGrid.InvoiceViewModel:D607D48AEAEEAD6D46DD2A49CC6C7E9768FAD6CC33CAB19FB5FB9934278B7EAE";
+const bridgeContract = "InvoiceGrid.InvoiceViewModel:F1040C868E21FAD3C63AE6D4693B89AFB2B67F68EC315CBB97DE50CAD4A27B1F";
 const checkedFieldNames = ["address"];
 
 const collectionDefinitions = defineCollections({

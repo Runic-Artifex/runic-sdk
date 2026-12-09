@@ -15,7 +15,7 @@ const members: BridgeMemberDecoders<CounterState> = {
   canHide: (wire: unknown) => bridgeWire.boolean(wire),
   isHideExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "StatusIconSample.CounterViewModel:152184C280701C29DF506FB648E3FC12C80481480B39D6AC76CD3176912B64F0";
+const bridgeContract = "StatusIconSample.CounterViewModel:816716CA624B000006A31B8F80AC07E5ABF3E74F8DCC57B37BD347268A08C939";
 const incrementOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const hideOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

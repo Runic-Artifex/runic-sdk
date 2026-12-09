@@ -18,7 +18,7 @@ export interface PinnedNoteMock extends MockTypedView<PinnedNoteMockState, Pinne
 const spec: MockTypedViewSpec = {
   kind: "pinnedNote",
   route: "pinnedNote",
-  contract: "NotesReactiveViews.PinnedNoteViewModel:EC2211058D9F966C59049A3CCBB2C855AEA26DFFC0A8166F154A135F1A6A171D",
+  contract: "NotesReactiveViews.PinnedNoteViewModel:FCD47A0CC3234DC0B54AC67B72046CC809A23F64DC9AD3D94A454C11122BCCF6",
   fields: {
     label: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
   },

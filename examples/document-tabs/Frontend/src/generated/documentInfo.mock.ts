@@ -27,7 +27,7 @@ export interface DocumentInfoMock extends MockTypedView<DocumentInfoMockState, D
 const spec: MockTypedViewSpec = {
   kind: "documentInfo",
   route: "documentInfo",
-  contract: "DocumentTabs.DocumentInfoViewModel:B6F21A043D03A798769DA1E8F8A764928E0F10A389D671552856FCDC44DA086E",
+  contract: "DocumentTabs.DocumentInfoViewModel:653420E42A16FE753F65BE1BC5AD33E5D8405968F091B78D4CB3A40DAF871EF0",
   fields: {
     title: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     words: { encode: (value: unknown) => { const typed = value as number; return typed; }, decode: (wire: unknown) => bridgeWire.integer(wire, -2147483648, 2147483647) },

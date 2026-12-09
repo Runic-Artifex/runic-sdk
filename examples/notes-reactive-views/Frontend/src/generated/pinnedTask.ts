@@ -11,7 +11,7 @@ export function pagePinnedTask(id: string): PinnedTaskPageReference { return pag
 const members: BridgeMemberDecoders<PinnedTaskState> = {
   priority: (wire: unknown) => bridgeWire.string(wire),
 };
-const bridgeContract = "NotesReactiveViews.PinnedTaskViewModel:0F6B3548B78DEA08D2A455908298BEC310A757522DD6A3EC712D94C98748CFAB";
+const bridgeContract = "NotesReactiveViews.PinnedTaskViewModel:22CEC305A5E5D329068422719C9F41908A647A4584D29C086D9AA8FB93E202A8";
 
 /**
  * Connects a PinnedTask client. It waits up to `options.timeout` milliseconds (default 5000) for the

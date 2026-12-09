@@ -38,7 +38,7 @@ export interface ShellMock extends MockTypedView<ShellMockState, ShellClient, "s
 const spec: MockTypedViewSpec = {
   kind: "shell",
   route: "shell",
-  contract: "HostedShell.ShellViewModel:427060DB915C5747297AF2A095C102FA101A95AEB9A842E24173542678B7598E",
+  contract: "HostedShell.ShellViewModel:279896D1F8937152FCCFD4B24EDB24A75A38E5FBA5C53CFF29376073ABECD53C",
   fields: {
     language: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     theme: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

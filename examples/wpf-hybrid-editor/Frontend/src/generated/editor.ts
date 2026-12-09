@@ -19,7 +19,7 @@ const members: BridgeMemberDecoders<EditorState> = {
   isSaveExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   canSaveCancel: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "HybridNotes.EditorViewModel:15D3738DB7E351E8964194F85EC4852712A11FB2F6D6F906BC21A90ED4F880D0";
+const bridgeContract = "HybridNotes.EditorViewModel:8649EF78FC353E1AB0A7C526FD46F498EC0C5EBFE9D2A27BCDE62C4A857E787F";
 const checkedFieldNames = ["title", "body"];
 const saveOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

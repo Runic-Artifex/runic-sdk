@@ -20,7 +20,7 @@ const members: BridgeMemberDecoders<CheckState> = {
   isRunExecuting: (wire: unknown) => bridgeWire.boolean(wire),
   isReportAppearanceExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "CheckTool.CheckViewModel:2589F8E1D2CF0497687996D644787484E26CD79D66C71E28341DFD30900A9360";
+const bridgeContract = "CheckTool.CheckViewModel:8B6A6847ABA4ED14B14B4F76B55CEB2FD3187B29AD6A92483B2E8F9F87E361C9";
 const runOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const reportAppearanceOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

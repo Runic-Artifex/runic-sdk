@@ -32,7 +32,7 @@ export interface DocumentsMock extends MockTypedView<DocumentsMockState, Documen
 const spec: MockTypedViewSpec = {
   kind: "documents",
   route: "documents",
-  contract: "DocumentTabs.DocumentsViewModel:C66AE96C9F5114086269605D5B5F8C87C7CD1A9A46E96B891E5C116EB9478CBE",
+  contract: "DocumentTabs.DocumentsViewModel:8F5A7D7137E4EFFC1C2CFB84D532CD71B2614996E1F60411F0E6DBCC2B5B29BC",
   fields: {},
   defaults: { canNewDocument: true, isNewDocumentExecuting: false },
   regions: { documents: { close: true } },

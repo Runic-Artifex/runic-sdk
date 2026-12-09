@@ -16,7 +16,7 @@ const members: BridgeMemberDecoders<WidgetState> = {
   canPing: (wire: unknown) => bridgeWire.boolean(wire),
   isPingExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "WidgetTool.WidgetViewModel:A96BA96D3910F8471340B59BC0ECCB157A8B2D5E9CEEE0E05D6030CDB2DBD359";
+const bridgeContract = "WidgetTool.WidgetViewModel:C061EF5B2CBB67FFB6A0C80B7AC558CCBEC769CAEDABFA51D2CA4265F338E740";
 const pingOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 
 /**

@@ -29,7 +29,7 @@ export interface ConfirmNavigationMock extends MockTypedView<ConfirmNavigationMo
 const spec: MockTypedViewSpec = {
   kind: "confirmNavigation",
   route: "confirmNavigation",
-  contract: "NotesWindowViews.ConfirmNavigationViewModel:E98F128D2EDFC0470871AEFE9771573346C654BB114D191973F20A1F7E3D00AF",
+  contract: "NotesWindowViews.ConfirmNavigationViewModel:02B944EF26F5BCDC48CC92A852F566EA35F479643EC26C571E35CD30219C1EE8",
   fields: {
     message: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
   },

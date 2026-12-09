@@ -33,7 +33,7 @@ const members: BridgeMemberDecoders<ProjectState> = {
   canChooseAccount: (wire: unknown) => bridgeWire.boolean(wire),
   isChooseAccountExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "MultiWindow.ProjectViewModel:A78CC1928F70569A1AE74680DB48F11DC4574EACA71A8734EB13687A437DC6F7";
+const bridgeContract = "MultiWindow.ProjectViewModel:CF95FEDA52CF95DC576045B446649116604596D91FC376CB03D5043B3E0AEEFB";
 const checkedFieldNames = ["draft"];
 const renameOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const newWindowOperation: BridgeOperationCodec<void> = { decode: value => undefined };

@@ -48,7 +48,7 @@ export interface ProjectMock extends MockTypedView<ProjectMockState, ProjectClie
 const spec: MockTypedViewSpec = {
   kind: "project",
   route: "project",
-  contract: "MultiWindow.ProjectViewModel:A78CC1928F70569A1AE74680DB48F11DC4574EACA71A8734EB13687A437DC6F7",
+  contract: "MultiWindow.ProjectViewModel:CF95FEDA52CF95DC576045B446649116604596D91FC376CB03D5043B3E0AEEFB",
   fields: {
     title: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     theme: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

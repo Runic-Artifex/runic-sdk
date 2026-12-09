@@ -24,7 +24,7 @@ const members: BridgeMemberDecoders<DocumentState> = {
   canShowPreview: (wire: unknown) => bridgeWire.boolean(wire),
   isShowPreviewExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "NotesWindowViews.DocumentViewModel:C7DA9229D669BE0224BC595AD5B39D3B32429AAD3E13CBE7C228C622BE4A22E2";
+const bridgeContract = "NotesWindowViews.DocumentViewModel:885ACAE4D2BCE1BF2BACDD2408C8522B9D005B38EEB4BE62F9C26C6757D76DF2";
 const showEditorOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const showPreviewOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

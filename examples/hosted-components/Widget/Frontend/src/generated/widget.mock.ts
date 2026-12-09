@@ -27,7 +27,7 @@ export interface WidgetMock extends MockTypedView<WidgetMockState, WidgetClient,
 const spec: MockTypedViewSpec = {
   kind: "widget",
   route: "widget",
-  contract: "WidgetTool.WidgetViewModel:A96BA96D3910F8471340B59BC0ECCB157A8B2D5E9CEEE0E05D6030CDB2DBD359",
+  contract: "WidgetTool.WidgetViewModel:C061EF5B2CBB67FFB6A0C80B7AC558CCBEC769CAEDABFA51D2CA4265F338E740",
   fields: {
     name: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     processId: { encode: (value: unknown) => { const typed = value as number; return typed; }, decode: (wire: unknown) => bridgeWire.integer(wire, -2147483648, 2147483647) },

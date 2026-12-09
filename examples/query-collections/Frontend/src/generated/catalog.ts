@@ -16,7 +16,7 @@ const members: BridgeMemberDecoders<CatalogState> = {
   canAdd: (wire: unknown) => bridgeWire.boolean(wire),
   isAddExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "QueryCollectionsExample.CatalogViewModel:2B7A99767FCCE9AE5C4AC78515DA9C6A617675401817344D619FCA1C8DBE6D65";
+const bridgeContract = "QueryCollectionsExample.CatalogViewModel:979B854EEEF8EA09938A34C910977DA8F3C6AA0B1055F3046295968FB8CEE580";
 const restockOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const addOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

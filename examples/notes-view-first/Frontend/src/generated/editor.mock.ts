@@ -34,7 +34,7 @@ export interface EditorMock extends MockTypedView<EditorMockState, EditorClient,
 const spec: MockTypedViewSpec = {
   kind: "editor",
   route: "editor",
-  contract: "NotesWindowViews.EditorViewModel:9CFA827CD622A829D2535D72EC4F52350409FD89C122425F53EEAE14C93577A8",
+  contract: "NotesWindowViews.EditorViewModel:258860A83C7AE8F2593A35EC4780E6C580F0A5C5918899D687106C439466A5E1",
   fields: {
     isDirty: { encode: (value: unknown) => { const typed = value as boolean; return typed; }, decode: (wire: unknown) => bridgeWire.boolean(wire) },
     savedMessage: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

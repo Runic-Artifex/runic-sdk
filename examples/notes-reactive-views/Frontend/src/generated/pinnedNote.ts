@@ -11,7 +11,7 @@ export function pagePinnedNote(id: string): PinnedNotePageReference { return pag
 const members: BridgeMemberDecoders<PinnedNoteState> = {
   label: (wire: unknown) => bridgeWire.string(wire),
 };
-const bridgeContract = "NotesReactiveViews.PinnedNoteViewModel:EC2211058D9F966C59049A3CCBB2C855AEA26DFFC0A8166F154A135F1A6A171D";
+const bridgeContract = "NotesReactiveViews.PinnedNoteViewModel:FCD47A0CC3234DC0B54AC67B72046CC809A23F64DC9AD3D94A454C11122BCCF6";
 
 /**
  * Connects a PinnedNote client. It waits up to `options.timeout` milliseconds (default 5000) for the

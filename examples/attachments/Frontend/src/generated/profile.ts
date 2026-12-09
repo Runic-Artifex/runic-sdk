@@ -16,7 +16,7 @@ const members: BridgeMemberDecoders<ProfileState> = {
   canRedraw: (wire: unknown) => bridgeWire.boolean(wire),
   isAttachExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "Attachments.ProfileViewModel:6E013BC67B51DC41D4FE0922EFC728D72757872F9B2FADBC37EA4143A5B44B9E";
+const bridgeContract = "Attachments.ProfileViewModel:4AFE9A7318D65553CD03B59A63EEFF449843FF5993D03890B6795C57C08CA4EA";
 const attachOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 
 /**

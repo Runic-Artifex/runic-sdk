@@ -12,7 +12,7 @@ const members: BridgeMemberDecoders<PreviewState> = {
   heading: (wire: unknown) => bridgeWire.string(wire),
   body: (wire: unknown) => bridgeWire.string(wire),
 };
-const bridgeContract = "NotesReactiveViews.PreviewViewModel:AFA3B0E370F04854948C5124324EB3374E419A4AD032252903B0672B09C55853";
+const bridgeContract = "NotesReactiveViews.PreviewViewModel:8F1885D44F7C2AD8E213D32DFB24FF35211165F1A4722678B13EAE973F5A0B7D";
 
 /**
  * Connects a Preview client. It waits up to `options.timeout` milliseconds (default 5000) for the

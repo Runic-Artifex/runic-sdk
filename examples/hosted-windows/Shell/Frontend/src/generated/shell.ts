@@ -19,7 +19,7 @@ const members: BridgeMemberDecoders<ShellState> = {
   canStopCounter: (wire: unknown) => bridgeWire.boolean(wire),
   isStopCounterExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "HostedShell.ShellViewModel:427060DB915C5747297AF2A095C102FA101A95AEB9A842E24173542678B7598E";
+const bridgeContract = "HostedShell.ShellViewModel:279896D1F8937152FCCFD4B24EDB24A75A38E5FBA5C53CFF29376073ABECD53C";
 const chooseLanguageOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const chooseThemeOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const openCounterOperation: BridgeOperationCodec<void> = { decode: value => undefined };

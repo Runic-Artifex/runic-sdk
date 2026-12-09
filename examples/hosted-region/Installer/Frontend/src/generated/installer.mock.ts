@@ -37,7 +37,7 @@ export interface InstallerMock extends MockTypedView<InstallerMockState, Install
 const spec: MockTypedViewSpec = {
   kind: "installer",
   route: "installer",
-  contract: "HostedInstaller.InstallerViewModel:85C584E4B356B6CD3D79ED42AF5DDAD740FF7C1A944E7ECD62F9DD907EEF750D",
+  contract: "HostedInstaller.InstallerViewModel:C520E63A922A973972B689CEBB7E93EC64DEE229796928157980FA53D16E30E3",
   fields: {
     design: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },
     step: { encode: (value: unknown) => { const typed = value as string; return typed; }, decode: (wire: unknown) => bridgeWire.string(wire) },

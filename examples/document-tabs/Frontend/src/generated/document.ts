@@ -19,7 +19,7 @@ const members: BridgeMemberDecoders<DocumentState> = {
   canShowDetails: (wire: unknown) => bridgeWire.boolean(wire),
   isShowDetailsExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "DocumentTabs.DocumentViewModel:605BFB3E839F9488947D7DFE86E76C4F046663DA41A8545D9879B8A4529392DE";
+const bridgeContract = "DocumentTabs.DocumentViewModel:F6D84987CD943B2CD84E3506C9527FB04C9D7A8D28454736AF6FE0AF177CA312";
 const checkedFieldNames = ["title", "body"];
 const showDetailsOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

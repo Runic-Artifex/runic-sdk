@@ -15,7 +15,7 @@ const members: BridgeMemberDecoders<SidebarState> = {
   canOpenNotes: (wire: unknown) => bridgeWire.boolean(wire),
   isOpenNotesExecuting: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "NotesWindowViews.SidebarViewModel:76FB7D1FEC29F45E82831C2D1D1F586704E3856CB7E6C9C3F1207E240C430A87";
+const bridgeContract = "NotesWindowViews.SidebarViewModel:91334DF01CB85BD49934E9359363948591495F61B95C8288821C00E4628FAE13";
 const openHomeOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 const openNotesOperation: BridgeOperationCodec<void> = { decode: value => undefined };
 

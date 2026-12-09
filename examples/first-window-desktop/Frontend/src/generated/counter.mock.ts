@@ -27,7 +27,7 @@ export interface CounterMock extends MockTypedView<CounterMockState, CounterClie
 const spec: MockTypedViewSpec = {
   kind: "counter",
   route: "counter",
-  contract: "FirstWindowDesktop.CounterViewModel:89136ED44101BD0CBCB4957425172A395354FF440BA5E81C144EB024D05E470E",
+  contract: "FirstWindowDesktop.CounterViewModel:5C14EC7D1B220B01CFD56815D9CE13F892AF1ACBFF1F1BEFC21EB9D5A0D82911",
   fields: {
     count: { encode: (value: unknown) => { const typed = value as number; return typed; }, decode: (wire: unknown) => bridgeWire.integer(wire, -2147483648, 2147483647) },
   },

@@ -12,7 +12,7 @@ const members: BridgeMemberDecoders<SupportState> = {
   reportsSent: (wire: unknown) => bridgeWire.integer(wire, -2147483648, 2147483647),
   canReportProblem: (wire: unknown) => bridgeWire.boolean(wire),
 };
-const bridgeContract = "SharedUi.SupportViewModel:62C6585AA56B889E10B9B0D69FF89D4D62ECC940429BC3D488A9BD7B2A697503";
+const bridgeContract = "SharedUi.SupportViewModel:22C2E5BFC6A0FF21E3DEB69B0FF2E37C041553D34ADE628E0ED115EDD4617C84";
 
 /**
  * Connects a Support client. It waits up to `options.timeout` milliseconds (default 5000) for the

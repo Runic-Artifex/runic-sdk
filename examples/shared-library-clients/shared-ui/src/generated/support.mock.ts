@@ -21,7 +21,7 @@ export interface SupportMock extends MockTypedView<SupportMockState, SupportClie
 const spec: MockTypedViewSpec = {
   kind: "support",
   route: "support",
-  contract: "SharedUi.SupportViewModel:62C6585AA56B889E10B9B0D69FF89D4D62ECC940429BC3D488A9BD7B2A697503",
+  contract: "SharedUi.SupportViewModel:22C2E5BFC6A0FF21E3DEB69B0FF2E37C041553D34ADE628E0ED115EDD4617C84",
   fields: {
     reportsSent: { encode: (value: unknown) => { const typed = value as number; return typed; }, decode: (wire: unknown) => bridgeWire.integer(wire, -2147483648, 2147483647) },
   },
