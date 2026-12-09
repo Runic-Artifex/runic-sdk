@@ -90,8 +90,8 @@
        (the messages, the References factories for ViewModels and AppTextCatalog.Registration) and checks every
        translation. https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/docs/guides/translations/runic-views.md -->
   <ItemGroup>
-    <PackageReference Include="RunicArtifex.Translations" Version="0.16.0" />
-    <PackageReference Include="RunicArtifex.Translations.Build" Version="0.16.0" PrivateAssets="all" />
+    <PackageReference Include="RunicArtifex.Translations" Version="0.17.0" />
+    <PackageReference Include="RunicArtifex.Translations.Build" Version="0.17.0" PrivateAssets="all" />
     <RaxTranslationProject Include="Frontend/translations/rax.json" />
   </ItemGroup>
 <!--#if (translationsVitePlugin) -->
