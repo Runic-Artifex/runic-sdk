@@ -222,7 +222,7 @@ nuget.org by the hash of its `.nupkg`;
 ```nix
 dotnetTools = {
   manifest = "MyApp/.config/dotnet-tools.json";
-  hashes.dotnet-rax-translations = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
+  hashes."RunicArtifex.Translations.Tool" = "sha256-3hnqyktFvimKZrZBa8tFQaAg1Mn/rIVCmyiYCkqivLs=";
 };
 ```
 
@@ -237,7 +237,7 @@ derivation, set `manifest` to a path, which is read and restored from as it is:
 ```nix
 dotnetTools = {
   manifest = ./MyApp/.config/dotnet-tools.json;
-  hashes.dotnet-rax-translations = "sha256-/sG0ngRIx6fh0LLQzBNvpCk6N1kYB1NYhhKpI6NjDPY=";
+  hashes."RunicArtifex.Translations.Tool" = "sha256-3hnqyktFvimKZrZBa8tFQaAg1Mn/rIVCmyiYCkqivLs=";
 };
 ```
 
@@ -324,8 +324,8 @@ frontend.hash = {
   x86_64-linux = "sha256-rOMt1nJourAtS+2P0D+OWVjpgiuRrN+dRGRem85YmsQ=";
 };
 dotnetTools.hashes = {
-  RunicArtifex.Tool = "sha256-SRL48V4APy3qpzjP44yqJgjunh6A7w9+Y4qK6JiHHNc=";
-  RunicArtifex.Translations.Tool = "sha256-rqTx4tM5QGkbR7psgzoU0agznrFVc0fe+IM5R1gmge0=";
+  "RunicArtifex.Tool" = "sha256-SRL48V4APy3qpzjP44yqJgjunh6A7w9+Y4qK6JiHHNc=";
+  "RunicArtifex.Translations.Tool" = "sha256-rqTx4tM5QGkbR7psgzoU0agznrFVc0fe+IM5R1gmge0=";
 };
 ```
 
