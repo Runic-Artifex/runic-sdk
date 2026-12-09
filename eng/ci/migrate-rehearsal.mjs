@@ -22,7 +22,6 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { fetchRegistry } from "../release/registry.mjs";
 import { root, workspace } from "../run.mjs";
 
 const PREVIOUS = "0.24.0";
@@ -116,12 +115,21 @@ function install(frontend, env) {
 // the former IDs (D079.34), and `dotnet new install <id>::<version>` finds a version through nuget.org's search, which
 // leaves unlisted versions out. The flat container still serves the file; the registration's catalog entry holds
 // nuget.org's SHA-512 of it, which the download must match.
-export async function previousTemplates(directory, options = {}) {
+// It retries a dropped request, a 429 and a 5xx a few times itself: importing eng/release/registry.mjs's fetchRegistry
+// would make the release tooling an input of the views job, which runs this script's `examples` (eng/ci/plan.mjs).
+export async function previousTemplates(directory, { fetchImpl = fetch, sleep = Bun.sleep, attempts = 5 } = {}) {
   const id = PREVIOUS_TEMPLATES.toLowerCase();
   const read = async url => {
-    const response = await fetchRegistry(url, options);
-    if (!response.ok) throw new Error(`GET ${url}: HTTP ${response.status}`);
-    return response;
+    for (let attempt = 1; ; attempt++) {
+      let response;
+      try { response = await fetchImpl(url, { signal: AbortSignal.timeout(30000) }); }
+      catch (error) { if (attempt >= attempts) throw error; }
+      if (response && (response.ok || (response.status !== 429 && response.status < 500) || attempt >= attempts)) {
+        if (!response.ok) throw new Error(`GET ${url}: HTTP ${response.status}`);
+        return response;
+      }
+      await sleep(Math.min(15000, 1000 * 2 ** attempt));
+    }
   };
   const leaf = await (await read(`${REGISTRATION}/${id}/${PREVIOUS}.json`)).json();
   const catalog = typeof leaf.catalogEntry === "string" ? leaf.catalogEntry : leaf.catalogEntry?.["@id"];
