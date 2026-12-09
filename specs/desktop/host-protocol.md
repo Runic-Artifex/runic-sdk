@@ -272,7 +272,7 @@ the channel line, in base64url without padding (43 characters):
 For example, `proof` in `hello` is `base64url(HMAC-SHA256(nonce, "rax-host/1 host " + key))`. With the nonce
 bytes 0 to 31 (`AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8`) and the key of bytes 32 to 63
 (`ICEiIyQlJicoKSorLC0uLzAxMjM0NTY3ODk6Ozw9Pj8`), the host proof is
-`yimS5xcNM_YD_FItXRTnVjS5J28tOoyGrJDDyVNWtLc` and the guest proof `_GCMgx2rs30ncRjekFxud93sLUfLdj2fZ08dXHOFyOI`.
+`y4vjRWnbQAyKbWTt8X3g1UNn-1mvWOvPW_0AUbMrM44` and the guest proof `Dhj4WkXGClWrpeYrhXRjv7AZhTv_qQjb3YCHkn6cVY0`.
 
 - The **key** proves to the guest that the connection comes from the process that read its standard output, and the
   **host proof** that it comes from the process that wrote the offer: both are the parent that started it. A local

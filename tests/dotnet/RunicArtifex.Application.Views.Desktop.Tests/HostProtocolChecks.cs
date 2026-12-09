@@ -13,8 +13,8 @@ internal sealed class HostProtocolChecks
     public void ProofsMatchTheSpecificationsExample()
     {
         var nonce = Enumerable.Range(0, 32).Select(static i => (byte)i).ToArray();
-        Check(HostProtocol.Proof(nonce, HostProtocol.HostProofLabel, Key) == "yimS5xcNM_YD_FItXRTnVjS5J28tOoyGrJDDyVNWtLc", "host proof");
-        Check(HostProtocol.Proof(nonce, HostProtocol.GuestProofLabel, Key) == "_GCMgx2rs30ncRjekFxud93sLUfLdj2fZ08dXHOFyOI", "guest proof");
+        Check(HostProtocol.Proof(nonce, HostProtocol.HostProofLabel, Key) == "y4vjRWnbQAyKbWTt8X3g1UNn-1mvWOvPW_0AUbMrM44", "host proof");
+        Check(HostProtocol.Proof(nonce, HostProtocol.GuestProofLabel, Key) == "Dhj4WkXGClWrpeYrhXRjv7AZhTv_qQjb3YCHkn6cVY0", "guest proof");
         Check(HostProtocol.DecodeSecret(HostProtocol.NewSecret()) is { Length: 32 }, "a new secret is 32 bytes in base64url");
     }
 
