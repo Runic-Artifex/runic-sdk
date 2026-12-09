@@ -24,6 +24,15 @@ namespace RunicArtifex.Application.Tool.Tests;
 /// </summary>
 internal sealed class MigrateTests
 {
+    // migrate writes the compatibility set's versions; the goldens were made with 0.25.0's (SDK 0.25.0, previews
+    // 0.25.0-preview.1, Translations 0.17.0, Command Line 0.16.0), so the tests pin those: a version bump changes no golden.
+    static MigrateTests() => MigrationEngine.PinnedVersions = static (id, version) =>
+        id.StartsWith("RunicArtifex.CommandLine", StringComparison.OrdinalIgnoreCase) ? "0.16.0"
+        : id.StartsWith("RunicArtifex.Translations", StringComparison.OrdinalIgnoreCase)
+            || (id.Contains("translations", StringComparison.Ordinal) && !id.EndsWith("/views-translations", StringComparison.Ordinal)) ? "0.17.0"
+        : version.Contains('-', StringComparison.Ordinal) ? "0.25.0-preview.1"
+        : "0.25.0";
+
     private static readonly string Repository = RepositoryRoot();
     private static readonly string TestDirectory = Path.Combine(Repository, "tests", "dotnet", "RunicArtifex.Application.Tool.Tests", "Migrate");
     private static readonly string Fixtures = Path.Combine(TestDirectory, "Fixtures");

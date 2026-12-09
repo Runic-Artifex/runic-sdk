@@ -200,20 +200,28 @@ internal static class MigrationEngine
             new MigrationMapInfo(map.FormatVersion, map.Sha256, map.NameCount));
     }
 
+    /// <summary>
+    /// Tests pin the versions migrate writes, given a package and its real version, so that the goldens do not change
+    /// with each release's version bump. Null outside tests.
+    /// </summary>
+    internal static Func<string, string, string>? PinnedVersions { get; set; }
+
     /// <summary>The version of this release for a NuGet package (the compatibility set, D060), or null for another package.</summary>
     internal static string? NuGetVersion(string id)
     {
         CompatibilitySetAuthority set = CompatibilitySetAuthority.Current;
         if (!id.StartsWith(MigrationMap.DottedRoot, StringComparison.OrdinalIgnoreCase)) return null;
-        return set.NuGetPackages.TryGetValue(id, out CompatibilityPackage? package) ? package.Version
+        string? version = set.NuGetPackages.TryGetValue(id, out CompatibilityPackage? package) ? package.Version
             : set.TrainRepositoryOfNuGetPackage(id)?.Version;
+        return version is not null && PinnedVersions is { } pinned ? pinned(id, version) : version;
     }
 
     internal static string? NpmVersion(string name)
     {
         CompatibilitySetAuthority set = CompatibilitySetAuthority.Current;
-        return set.NpmPackages.TryGetValue(name, out CompatibilityPackage? package) ? package.Version
+        string? version = set.NpmPackages.TryGetValue(name, out CompatibilityPackage? package) ? package.Version
             : set.TrainRepositoryOfNpmPackage(name)?.Version;
+        return version is not null && PinnedVersions is { } pinned ? pinned(name, version) : version;
     }
 
     private static List<string> ManualSteps(
