@@ -86,7 +86,7 @@ assert !evaluates [ locks.both ];
 assert !evaluates { linux-arm64 = [ locks.linux-arm64 ]; };
 assert !evaluates { linux-x64 = [ locks.linux-arm64 ]; };
 assert installName "current" != installName "changed";
-assert lib.hasPrefix "rax-frontend-lock-fixture-frontend-node-modules-" (installName "current");
+assert lib.hasPrefix "runic-artifex-frontend-lock-fixture-frontend-node-modules-" (installName "current");
 pkgs.runCommand "rax-builder-locks" { } ''
   grep -q 'frontend.hash is out of date' ${stale}/testBuildFailure.log
   test -d ${current}/node_modules/is-number
