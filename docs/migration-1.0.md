@@ -1813,50 +1813,72 @@ published. The GitHub repositories moved too: `Runic-Artifex/runic-sdk` is `Runi
 
 ### Move a project with `rax migrate`
 
-`migrate`, a command of the core tool, makes the rename in a project. The steps:
+`migrate`, a command of the core tool, makes the rename in a project. The tool's README describes every file kind it
+rewrites, its options and its report, in the section "Migrate a project to the Runic Artifex names". The steps:
 
-1. Commit your work first. `migrate` refuses a Git working tree with uncommitted changes unless you pass `--force`, and
-   it moves files with `git mv`, so the diff shows each move.
+1. Commit your work first. `migrate` refuses a Git working tree with uncommitted changes, and a folder outside Git,
+   unless you pass `--force` (`RAXTOOL1015`, `RAXTOOL1016`); `--dry-run` refuses them too, so use `--force --dry-run`
+   to preview a dirty tree. It moves files with `git mv`, so the diff shows each move.
 2. From the solution or project root, run it through `dnx`, since the tool manifest still names `dotnet-runic`:
 
    ```sh
-   dnx RunicArtifex.Tool@0.25.0 migrate --dry-run   # prints the plan: each file's renames and moves
+   dnx RunicArtifex.Tool@0.25.0 migrate --dry-run   # prints the plan, line by line
    dnx RunicArtifex.Tool@0.25.0 migrate
    ```
 
-   Once the manifest names `RunicArtifex.Tool`, the same command is `dotnet rax migrate`, or `rax migrate` with the
-   tool installed globally. A second run reports that there is nothing to do.
-3. `migrate` rewrites the names that 0.25 renamed and only those. It covers package references and versions, the tool
-   manifest (`dotnet-runic` becomes `RunicArtifex.Tool` with the command `rax`, and `dotnet-runic-translations` becomes
-   `RunicArtifex.Translations.Tool` with `rax-translations`), `using` directives and qualified names, the public type
-   and member names, build properties, items and targets, and diagnostic codes in `NoWarn`, `#pragma` and
-   `.editorconfig`. It also rewrites `package.json`, the Vite configuration, Translations' catalogs and the renamed
-   files and directories. It deletes `packages.lock.json` files, which the next restore writes again. It reports
-   scripts and CI workflows without changing them unless you pass `--include-scripts`. It ends with a report of what
-   it left for you, and exits with code 2 when that list is not empty. <!-- TODO(migrate-docs-link): link the migrate command's own documentation (every file kind, the options and the report) once the migrate PR lands -->
-4. Restore and build: `dotnet tool restore`, `dotnet restore --force-evaluate`, `dotnet build`. Commit the regenerated
-   clients and the new lock files with the rewritten sources.
+   Add `--include-scripts` to rewrite scripts as well (below). Once the manifest names `RunicArtifex.Tool`, the same
+   command is `dotnet rax migrate`, or `rax migrate` with the tool installed globally; a second run has nothing to do.
+3. `migrate` rewrites the names that 0.25 renamed and only those:
+   - package references and versions, which it sets to this release's (0.25.0, Command Line 0.16.0, Translations
+     0.17.0), and the tool manifest (`dotnet-runic` becomes `RunicArtifex.Tool` with the command `rax`, and
+     `dotnet-runic-translations` becomes `RunicArtifex.Translations.Tool` with `rax-translations`);
+   - `using` directives and qualified names, the packages' public types and members, build properties, items and
+     targets, and diagnostic codes in `NoWarn`, `WarningsAsErrors`, `#pragma` and `.editorconfig`;
+   - Translations' catalogs (`runic.json` to `rax.json`, `*.rmf2` to `*.ramf2`, the `runic:` markup and function
+     names; it never changes message text), the `.runic` folders and `.gitignore`;
+   - `package.json` (the Vite plugins, and every `@runic-artifex/*` version raised to this release's), the Vite
+     configuration (`rax()`), and the names your TypeScript, Svelte, Vue and HTML files import from the packages;
+   - with `--include-scripts`, also scripts, CI workflows, `.env`, `launchSettings.json`, `package.json` scripts and
+     `.vscode/*.json`: `dotnet runic`, `RUNIC_*` variables, task labels, `dnx` and `dotnet new` lines.
 
-Then take the steps that `migrate` leaves to you:
+   It deletes a `packages.lock.json` that locks a former ID, which the next restore writes again.
+4. **Review its report.** It lists what it rewrote, moved and deleted, and what it found but only reports, because a
+   rewrite could be wrong: scripts without `--include-scripts`, environment variable names inside C# and TypeScript
+   code (such as the template's `RUNIC_LOCALE`), versions that come from an MSBuild property, `.nix` files, upper-case
+   `RUNIC.` and `RUNIC-`, names split inside a regular expression (`Runic(Window|View)`), a bare `dotnet-runic` that
+   could be the command or the package, `nuget.config` package source mappings, Dependabot and Renovate groups,
+   `Runic*` names it does not know, a `runic:` left in a catalog, and the variables 0.25 removed. It neither rewrites
+   nor scans Markdown. It exits with code 0 when it rewrote everything, 2 when something is only reported, and 1 when
+   it refused to run.
+5. Restore, build and commit: `dotnet tool restore`, `dotnet restore --force-evaluate` and `dotnet build`, then commit
+   the regenerated clients and the new lock files with the rewritten sources.
 
-- **Templates.** `dotnet new uninstall Runic.Application.Templates`, then
-  `dotnet new install RunicArtifex.Application.Templates::0.25.0`. The short names are `rax-app` and `rax-view`, and
-  the creator is `dnx RunicArtifex.Create`.
-- **Scripts and CI.** Without `--include-scripts`, `migrate` only lists what scripts, CI workflows and `package.json`
-  scripts still name: `dotnet runic` (now `dotnet rax`), `RUNIC_*` variables (now `RAX_*`),
-  `dnx Runic.Create`, `dotnet new runic-app` and `runic-translations`. Rename them, and move CI caches whose keys
-  name old paths or files.
+Then take the steps that `migrate` leaves to you; its report ends with them too:
+
+- **Microsoft.Extensions.DependencyInjection.** The 0.24 template pins it at 10.0.14, and 0.25's packages need
+  10.0.15 or later, so the restore fails with `NU1605` until you raise the reference that the error names. `migrate`
+  doesn't change third-party versions.
+- **npm lock files.** After `migrate` changed `package.json`, install once without a frozen lock file (`npm install`,
+  `pnpm install` or `bun install`, not `npm ci`), so `package-lock.json`, `pnpm-lock.yaml` or `bun.lock` names the
+  renamed packages, and commit it.
+- **Templates and global tools.** `dotnet new uninstall Runic.Application.Templates`, then
+  `dotnet new install RunicArtifex.Application.Templates::0.25.0`; the short names are `rax-app` and `rax-view`, and
+  the creator is `dnx RunicArtifex.Create`. For a global tool, `dotnet tool uninstall --global dotnet-runic`, then
+  `dotnet tool install --global RunicArtifex.Tool`.
+- **What the report lists.** Rename what it found in scripts and CI (`dotnet runic` is now `dotnet rax`, `RUNIC_*`
+  variables are `RAX_*`, `dnx Runic.Create` is `dnx RunicArtifex.Create`, `dotnet new runic-app` is
+  `dotnet new rax-app`), and move CI caches whose keys name former paths or files. A `nuget.config` mapping for
+  `Runic.*`, and Dependabot or Renovate groups, need `RunicArtifex.*`.
 - **Variables outside the project.** 0.25 reads only the `RAX_*` spellings, and no build error reports a `RUNIC_*`
   variable that a shell profile, the machine or a CI secret still sets. Set the new name. Five variables of
   `dotnet runic dev` had no reader and are gone with no successor (the 0.25.0 notes list them).
-- **Package sources and update bots.** A `nuget.config` package source mapping for `Runic.*`, and Dependabot or
-  Renovate groups by package name, need `RunicArtifex.*`. `migrate` reports them.
 - **Nix.** `buildRunicApplication` is `buildRunicArtifexApplication`, the modules are
   `nixosModules.rax-applications` and `homeManagerModules.rax-applications`, and their options are under
   `programs.runic-artifex.applications`. Point the flake input at `github:Runic-Artifex/sdk/v0.25.0`
   ([Nix](../nix/README.md)).
-- **Your own names.** `migrate` changes only the names the packages declared. Your own types, namespaces and
-  properties that start with `Runic` stay yours.
+- **Runic Artifex DevKit's settings** in VS Code and Visual Studio follow its release after 0.25.
+- **Your own names.** `migrate` changes only the names the packages declared: your own types, namespaces and
+  properties that start with `Runic` stay yours, and it reports a `Runic*` name it does not know.
 
 ### What was renamed
 
