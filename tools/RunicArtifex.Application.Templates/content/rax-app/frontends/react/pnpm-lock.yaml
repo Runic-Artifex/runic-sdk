@@ -179,7 +179,7 @@ importers:
         specifier: 19.3.1
         version: 19.3.1(react@19.3.1)
     devDependencies:
-      '@runic-artifex/vite-plugin-runic':
+      '@runic-artifex/vite-plugin-rax':
         specifier: 0.25.0
         version: 0.25.0(@vitejs/devtools@0.7.6)(vite@8.4.1)
       '@types/react':
@@ -448,16 +448,16 @@ packages:
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
   '@runic-artifex/react@0.25.0':
-    resolution: {integrity: sha512-BVi0sKxmfTUzvXxW8sC1Mo7CvLJmnUHTrPpZZOPR9gQ2ctQhZGB4ew+fkQ1YcqYdWaEWGpOWn2W56IXDbJHzlw==}
+    resolution: {integrity: sha512-bkJaX+qUDZhrryfslCTAmzRPXdTZOMW1tmrQSgOy5cBlTolYN4gto02KnG0eyHtlGwFBc1dcXBGfNGWKFWsxyQ==}
     peerDependencies:
       '@runic-artifex/views': 0.25.0
       react: '>=18.3.0 <20'
 
   '@runic-artifex/views@0.25.0':
-    resolution: {integrity: sha512-3ZxuQ8Qz1+8bVJKmaLnDMCwk4pzo+FSP+CB6u7I0Z/kT5l6N2uANm4LoUdd42TXAucsr/rY0QRhNSPSU/4A+SA==}
+    resolution: {integrity: sha512-VdBJeH2Qv70LPutMiLcTssJzoaDlXUsgVxIgM/JlAn4oFyjB8ovVAPHWX1FYibpNChzuqWNsXtY8+Gq4+6Ntlw==}
 
-  '@runic-artifex/vite-plugin-runic@0.25.0':
-    resolution: {integrity: sha512-/GxtW/a5Zki5PUTu+mC1Yi67Z6np8UeMhu1SdMrJp7AhhmtT09AbORbDrJUlvcfHKFS2HchG891VQO+fdEifjw==}
+  '@runic-artifex/vite-plugin-rax@0.25.0':
+    resolution: {integrity: sha512-G3veb43hny2jZnmb5e1n4AEiS7FWxg+BOZWRil2VDNEQgszAauNoI3o8AVB4uEIIfpaRcl3JQvZecOHCe+jHfg==}
     engines: {node: ^24.18.0 || ^26.0.0}
     peerDependencies:
       '@vitejs/devtools': ^0.7.6
@@ -1174,7 +1174,7 @@ snapshots:
 
   '@runic-artifex/views@0.25.0': {}
 
-  '@runic-artifex/vite-plugin-runic@0.25.0(@vitejs/devtools@0.7.6)(vite@8.4.1)':
+  '@runic-artifex/vite-plugin-rax@0.25.0(@vitejs/devtools@0.7.6)(vite@8.4.1)':
     dependencies:
       launch-editor: 2.14.2
       vite: 8.4.1(@types/node@26.6.11)(@vitejs/devtools@0.7.6)

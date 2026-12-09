@@ -3,14 +3,14 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "@runic-artifex/runic-app-starter",
+      "name": "@runic-artifex/rax-app-starter",
       "dependencies": {
         "@runic-artifex/svelte": "0.25.0",
         "@runic-artifex/views": "0.25.0",
         "svelte": "5.60.2",
       },
       "devDependencies": {
-        "@runic-artifex/vite-plugin-runic": "0.25.0",
+        "@runic-artifex/vite-plugin-rax": "0.25.0",
         "@sveltejs/vite-plugin-svelte": "7.3.3",
         "@vitejs/devtools": "0.7.6",
         "happy-dom": "21.0.4",
@@ -96,11 +96,11 @@
 
     "@rolldown/pluginutils": ["@rolldown/pluginutils@1.1.1", "", {}, "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA=="],
 
-    "@runic-artifex/svelte": ["@runic-artifex/svelte@0.25.0", "", { "peerDependencies": { "@runic-artifex/views": "0.25.0", "svelte": ">=5.57.1 <6" } }, "sha512-Xj7CYif1P2lwo1oyOTuTCQF5yM7CdBsNDMMrabgvfnf0XgF0C8TWwWDTvrXIBZQ78exK+uCMD1MhOkMHxuO01g=="],
+    "@runic-artifex/svelte": ["@runic-artifex/svelte@0.25.0", "", { "peerDependencies": { "@runic-artifex/views": "0.25.0", "svelte": ">=5.57.1 <6" } }, "sha512-ht9hb4Z7SDURp/x8SgsR2/I8ou3PQInJuuY8vGiTqHeKh1IDeTrP5P7nbL2+116aPcrmW8aIVzRpwL7wWXG82Q=="],
 
-    "@runic-artifex/views": ["@runic-artifex/views@0.25.0", "", {}, "sha512-3ZxuQ8Qz1+8bVJKmaLnDMCwk4pzo+FSP+CB6u7I0Z/kT5l6N2uANm4LoUdd42TXAucsr/rY0QRhNSPSU/4A+SA=="],
+    "@runic-artifex/views": ["@runic-artifex/views@0.25.0", "", {}, "sha512-VdBJeH2Qv70LPutMiLcTssJzoaDlXUsgVxIgM/JlAn4oFyjB8ovVAPHWX1FYibpNChzuqWNsXtY8+Gq4+6Ntlw=="],
 
-    "@runic-artifex/vite-plugin-runic": ["@runic-artifex/vite-plugin-runic@0.25.0", "", { "dependencies": { "launch-editor": "2.14.2" }, "peerDependencies": { "@vitejs/devtools": "^0.7.6", "vite": ">=8.3.3 <9" }, "optionalPeers": ["@vitejs/devtools"] }, "sha512-/GxtW/a5Zki5PUTu+mC1Yi67Z6np8UeMhu1SdMrJp7AhhmtT09AbORbDrJUlvcfHKFS2HchG891VQO+fdEifjw=="],
+    "@runic-artifex/vite-plugin-rax": ["@runic-artifex/vite-plugin-rax@0.25.0", "", { "dependencies": { "launch-editor": "2.14.2" }, "peerDependencies": { "@vitejs/devtools": "^0.7.6", "vite": ">=8.3.3 <9" }, "optionalPeers": ["@vitejs/devtools"] }, "sha512-G3veb43hny2jZnmb5e1n4AEiS7FWxg+BOZWRil2VDNEQgszAauNoI3o8AVB4uEIIfpaRcl3JQvZecOHCe+jHfg=="],
 
     "@sveltejs/acorn-typescript": ["@sveltejs/acorn-typescript@1.0.13", "", { "peerDependencies": { "acorn": "^8.9.0" } }, "sha512-wgKggnhZVL9Bfx1OaKKTrYY9BFRk6C8UAkQNUcIv1+llzYrIqy+RZm5HPKzn0NpEBvTVhTqB4kQyllZywsRBRQ=="],
 
