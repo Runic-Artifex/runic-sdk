@@ -108,8 +108,8 @@ example `known-failure` with the issue of the follow-up pull request, or `unsupp
 
 | Path | Content |
 | --- | --- |
-| [`cli.ts`](cli.ts) | the command's entry point, which registers rax-sdk's corpus modules |
-| [`core/`](core/README.md) | the parts every corpus and repository shares: the command (runs, receipts, the status check, `cases`, `lint`), the adapter process client, cases, outcomes, status files and their comparison, the format names. rax-cli-sdk and rax-translations-sdk vendor it unchanged |
+| [`cli.ts`](cli.ts) | the command's entry point, which registers sdk's corpus modules |
+| [`core/`](core/README.md) | the parts every corpus and repository shares: the command (runs, receipts, the status check, `cases`, `lint`), the adapter process client, cases, outcomes, status files and their comparison, the format names. Command Line and Translations vendor it unchanged |
 | [`views/`](views) | the Views protocol 5 module: corpus loading, message writing and matching, producer steps, client steps, vectors |
 | [`assets/`](assets) | the Assets archive module: corpus loading and the `assets.read` comparison |
 | [`server/`](server) | the Desktop server module: corpus loading, and the client that runs a case's steps over sockets and checks the server's responses and frames |

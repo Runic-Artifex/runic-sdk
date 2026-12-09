@@ -119,7 +119,7 @@ Studio's JavaScript debugger to the page, so C# and page breakpoints stop in
 one session. With Runic DevKit, F5 also asks whether to start
 `dotnet rax dev --no-window` when it does not run (step 1 below). Install it
 from the Visual Studio Marketplace (Extensions > Manage Extensions, "Runic
-DevKit") or from the [rax-editors releases](https://github.com/Runic-Artifex/editors/releases).
+DevKit") or from the [editors releases](https://github.com/Runic-Artifex/editors/releases).
 
 `.vsconfig` names the Visual Studio components that debugging needs: the .NET
 desktop development workload and JavaScript diagnostics, the optional component

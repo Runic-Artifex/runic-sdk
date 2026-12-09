@@ -1,14 +1,14 @@
 # Documentation ownership
 
 The shared Runic documentation portal and portal guides now live in
-[rax-site/docs](https://github.com/Runic-Artifex/site/tree/main/docs),
+[site/docs](https://github.com/Runic-Artifex/site/tree/main/docs),
 published at [docs.runic-artifex.eu](https://docs.runic-artifex.eu/).
 
 Develop and update the portal in that repository. SDK package READMEs and
 specifications remain in this repository; the portal imports a small pinned
 template snapshot rather than building from SDK source. Runic Translations
 maintains its canonical consumer guides in
-[rax-translations-sdk](https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations).
+[its repository](https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations).
 
 Historical SDK tags retain their original documentation and URLs. Existing
 public portal routes and canonical apex schema URLs remain unchanged.

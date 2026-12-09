@@ -655,7 +655,7 @@ internal static class DoctorChecks
                 "Run 'dotnet rax dev' or 'dotnet restore', then rerun doctor to check package versions."));
             return;
         }
-        // The set defines the train's packages: rax-sdk's exactly, and those of the train's Command Line and
+        // The set defines the train's packages: sdk's exactly, and those of the train's Command Line and
         // Translations repositories by its patterns. Any other package, Runic-named or not, is not checked (#1087).
         var mismatches = new List<string>();
         var drift = new List<string>();
@@ -730,7 +730,7 @@ internal static class DoctorChecks
             return;
         }
         // Command Line and Translations release on their own between trains, and an application may use them without
-        // a rax-sdk package that depends on them, so a version of another line only warns.
+        // an sdk package that depends on them, so a version of another line only warns.
         if (drift.Count != 0)
         {
             checks.Add(Warn("compatibility-set", $"{Authority.Id} was tested with {DescribeTrain()}, and the project uses {string.Join("; ", drift)}.",

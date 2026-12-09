@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Resolves a frontend's JavaScript workspace (rax.frontend-graph/1, rax-sdk devtools-library-dx §2). One copy ships in
+// Resolves a frontend's JavaScript workspace (rax.frontend-graph/1, sdk devtools-library-dx §2). One copy ships in
 // the RunicArtifex.Application.Views NuGet package (buildTransitive/rax-frontend-graph.mjs), whose targets run it, and the
 // same file ships in @runic-artifex/views as the `./frontend-graph` export, so that other build systems resolve a
 // workspace the way MSBuild does. Both come from one commit and carry one version. It needs Node.js 20 or Bun and no

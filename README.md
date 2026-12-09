@@ -112,7 +112,7 @@ set `CONFIGURATION=Release` for release builds.
 | `examples` | First Window and Notes application examples |
 | `tests` | Managed/native suites, package/template consumers and required fixtures |
 | `specs` | Shared protocols, schemas and conformance corpora |
-| `docs` | Link to the shared portal in rax-site |
+| `docs` | Link to the shared portal in the site repository |
 | `eng` | Shared build policy, focused checks, package inventory and release tooling |
 
 Source dependencies use explicit `ProjectReference` and `workspace:*` links.

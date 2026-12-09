@@ -163,9 +163,9 @@ internal sealed class CompatibilitySetAuthority
     internal SupportMatrix Support { get; }
 
     /// <summary>
-    /// The train repository that owns a NuGet package other than rax-sdk's own, or null for a package outside the
-    /// train. rax-sdk's packages are <see cref="NuGetPackages"/> exactly, so a package id they list never belongs to
-    /// another repository (<c>RunicArtifex.Application.Views.Translations</c> is rax-sdk's).
+    /// The train repository that owns a NuGet package other than sdk's own, or null for a package outside the
+    /// train. sdk's packages are <see cref="NuGetPackages"/> exactly, so a package id they list never belongs to
+    /// another repository (<c>RunicArtifex.Application.Views.Translations</c> is sdk's).
     /// </summary>
     internal TrainRepository? TrainRepositoryOfNuGetPackage(string identity) =>
         NuGetPackages.ContainsKey(identity) ? null : Train.FirstOrDefault(repository => repository.OwnsNuGetPackage(identity));

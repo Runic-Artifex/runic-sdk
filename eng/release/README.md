@@ -117,8 +117,8 @@ nonblocking limitations as issues rather than introducing custom waiver formats.
 
 ### The editors checklist on the candidate
 
-rax-editors releases last in a train, and its Windows checklist (Visual Studio and VS Code,
-rax-editors `eng/release/README.md`, "Checklist on the rax-sdk candidate") needs this
+editors releases last in a train, and its Windows checklist (Visual Studio and VS Code,
+editors `eng/release/README.md`, "Checklist on the sdk candidate") needs this
 release's template, `RunicArtifex.Tool` and npm packages. It runs against the release candidate,
 not after the publish (D077.24): the package artifact of the release commit's passed CI run,
 which is exactly what step 5 publishes. `eng/ci/candidate-feed.mjs` serves it to the Windows
@@ -137,12 +137,12 @@ bun eng/ci/candidate-feed.mjs clean      # after the checklist
   exactly when the publish would. `--run <id>` takes a given successful run instead and says
   whether the publish would take it (for trying the procedure on an ordinary `main` run).
   `--editors-run`/`--editors-commit` add the `vscode-vsix` and `visualstudio-vsix` files of a
-  rax-editors CI run. Everything lands in `artifacts/candidate-feed` with `candidate.json`
+  editors CI run. Everything lands in `artifacts/candidate-feed` with `candidate.json`
   (runs, artifact ids, SHA-256 and npm integrity of each file).
 - **push** copies the NuGet packages, VSIX files and the scripts of `eng/ci/candidate-feed/`
   to `rax-candidate` in the SSH user's home (`--remote`), replacing an earlier push and
   refusing any other existing folder. It writes `NuGet.config` there (the candidate folder
-  and nuget.org for rax-sdk's ids, nuget.org for everything else, and its own
+  and nuget.org for sdk's ids, nuget.org for everything else, and its own
   `globalPackagesFolder`), `candidate.npmrc` (the `@runic-artifex` scope from
   `http://127.0.0.1:<port>/`, default 48731, npm's cache in the folder) and `bunfig.toml`
   (Bun's cache in the folder). Nothing global on the machine changes: a candidate never lands
@@ -287,7 +287,7 @@ package artifact of a CI run.
 2. After Command Line is published, Translations refreshes its lock files and runs
    row **P-tr** (`cli=published:<version>`, `translations=run:<id>`, `sdk=run`)
    before it publishes.
-3. After Translations is published, refresh rax-sdk's lock files against nuget.org
+3. After Translations is published, refresh sdk's lock files against nuget.org
    (eng/train/README.md, "Train feed") and merge that. Publish preview then runs row
    **P-sdk** (`cli=published:<version>`, `translations=published:<version>`,
    `sdk=run:<the CI run it publishes>`) in its `train` job, and publishes only after
@@ -498,7 +498,7 @@ nuget.org trusted-publishing policy of the `runic-artifex` account. The key can 
 only IDs that match one of the policy's package globs, a new ID only if the policy
 may push new packages, and an existing ID only if `runic-artifex` owns it. Otherwise
 nuget.org answers 403 during `dotnet nuget push`, after earlier packages of the
-release may already be published (rax-translations-sdk 0.6.0-preview.6 stopped
+release may already be published (Translations 0.6.0-preview.6 stopped
 that way).
 
 [`nuget-policy.json`](nuget-policy.json) mirrors the policy: the owner, its package

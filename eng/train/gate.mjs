@@ -115,7 +115,7 @@ export async function runGate(values) {
       npm: source.npm.map(({ name, version, sha256 }) => ({ name, version, sha256 })) };
   console.log(Object.values(sources).map(source => `${repos[source.repo].title}: ${source.input} -> ${source.version}${source.run ? ` (run ${source.run.id})` : ''}`).join('\n'));
 
-  // H5: an upstream candidate must be the one rax-sdk's run built against through its train feed (I4). Checked
+  // H5: an upstream candidate must be the one sdk's run built against through its train feed (I4). Checked
   // before any consumer builds, so a moved upstream main fails in seconds.
   if (sources.sdk.run) {
     let feed;
@@ -164,7 +164,7 @@ export async function runGate(values) {
     packageFile: (repo, id) => packageFile(sources[repo], id, join(work, 'candidates'), {}),
   };
   context.run = createRunner(context);
-  // D077.23: an upstream patch is bound into the scratch template applications instead of rax-sdk main pinning it.
+  // D077.23: an upstream patch is bound into the scratch template applications instead of sdk main pinning it.
   try {
     context.binding = result.patchBinding = await bindingFor(context, values.row);
   } catch (error) {
@@ -172,7 +172,7 @@ export async function runGate(values) {
     context.binding = null;
   }
   for (const line of describeBinding(context.binding ?? {})) console.log(`Patch path (D077.23): ${line}`);
-  // The registry serves rax-sdk's npm candidates and, while Translations is a candidate too, its npm packages: a
+  // The registry serves sdk's npm candidates and, while Translations is a candidate too, its npm packages: a
   // --translations template locks the Translations Vite plugin of the train, which is not on npm before its release.
   const npmArchives = [sources.sdk, sources.translations].filter(source => source.kind !== 'published').flatMap(source => source.npm.map(item => item.file));
   if (sources.sdk.kind !== 'published') context.npmRegistry = await startNpmRegistry(context, npmArchives);

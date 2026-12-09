@@ -1,9 +1,9 @@
-// rax-sdk's check of the split CI example against this checkout's packed packages (the package-consumers job, D082):
+// sdk's check of the split CI example against this checkout's packed packages (the package-consumers job, D082):
 // it copies the example, points its NuGet.config at the candidate feed and its frontend's .npmrc at a registry that
 // serves the candidate npm archives, moves the example's Runic version to the candidates' when they differ, and runs
 // ci/local-run.sh there: the tests and the web bundle as the Linux job, then a win-x64 publish from the bundle with
 // neither Node.js nor Bun on PATH, and a publish after a ViewModel change that must stop with RAXBRIDGE094.
-// A copy of the example outside rax-sdk does not need this file.
+// A copy of the example outside sdk does not need this file.
 //
 // Usage: bun examples/split-ci/package-smoke.mjs [packages-directory] [--package deb] [--keep]
 // The packages directory has nuget/ and npm/ (`bun run pack` writes artifacts/packages).

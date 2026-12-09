@@ -599,7 +599,7 @@ the publish checks them (`RAXBRIDGE094`).
 #### `compatibility-set`
 
 Once the project is restored, checks the packages of the release train that
-the compatibility set records: rax-sdk's own NuGet and npm packages, which
+the compatibility set records: the SDK's own NuGet and npm packages, which
 must have the exact versions of the set, and the packages of the train's
 Runic Command Line and Runic Translations releases (`RunicArtifex.CommandLine`,
 `RunicArtifex.CommandLine.*`, `RunicArtifex.Translations`, `RunicArtifex.Translations.*`,

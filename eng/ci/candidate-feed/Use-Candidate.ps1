@@ -1,4 +1,4 @@
-# Points a project at the rax-sdk release candidate in this folder (eng/ci/candidate-feed.mjs in rax-sdk, D077.24).
+# Points a project at the sdk release candidate in this folder (eng/ci/candidate-feed.mjs in sdk, D077.24).
 #
 #   Use-Candidate.ps1 -New <name> [-TemplateArguments '--frontend','react','--package-manager','bun']
 #     creates apps\<name> with the candidate's RunicArtifex.Application.Templates (installed into this folder's own template
@@ -64,4 +64,4 @@ foreach ($frontend in $frontends.FullName) {
     if (Test-Path -LiteralPath $lock) { & node (Join-Path $root 'bind-npm-lock.mjs') $lock | Out-Host; Assert-Exit 'bind-npm-lock.mjs' }
     "npm: $frontend"
 }
-"$Path uses rax-sdk $($candidate.sdk.version) from run $($candidate.sdk.run.id) ($($candidate.sdk.run.headSha)); npm registry http://127.0.0.1:$($candidate.machine.port)/"
+"$Path uses sdk $($candidate.sdk.version) from run $($candidate.sdk.run.id) ($($candidate.sdk.run.headSha)); npm registry http://127.0.0.1:$($candidate.machine.port)/"

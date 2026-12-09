@@ -110,7 +110,7 @@ one.
 ### Size and cost of each publish mode
 
 Each mode trades size for something else. The sizes below were measured on
-2026-11-18 on rax-sdk `main` at 2a2aee3f, the 0.22 development line (.NET SDK
+2026-11-18 on sdk `main` at 2a2aee3f, the 0.22 development line (.NET SDK
 10.0.403, Release, `linux-x64` unless noted; `win-x64` and `osx-arm64`
 cross-published from Linux), for applications created with
 `dotnet new rax-app` from packages: the Runic Desktop template with its

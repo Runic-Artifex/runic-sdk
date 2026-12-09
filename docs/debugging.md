@@ -62,8 +62,8 @@ the Start button:
 **Runic DevKit for Visual Studio** (`runic-artifex.runic-devkit-vs`, Visual Studio 2026 on Windows x64; see its
 [README](https://github.com/Runic-Artifex/editors/blob/main/visualstudio/README.md)) adds the `dotnet rax dev`
 loop to Visual Studio. Install it from the Visual Studio Marketplace (Extensions > Manage Extensions, search for
-"Runic DevKit"; from rax-editors 0.22.0), or install `runic-devkit-vs.vsix` from the
-[rax-editors releases](https://github.com/Runic-Artifex/editors/releases). Its commands are in Tools > Runic
+"Runic DevKit"; from editors 0.22.0), or install `runic-devkit-vs.vsix` from the
+[editors releases](https://github.com/Runic-Artifex/editors/releases). Its commands are in Tools > Runic
 and in the Runic tool window (View > Other Windows > Runic):
 
 - **Debug the Window** debugs the C# code and the page in one session, with breakpoints in `Frontend/src` and in your
@@ -134,16 +134,16 @@ Run Task or DevKit started the task. Without DevKit the failure stays in the tas
 vendors, such as VSCodium, cannot run Microsoft's .NET debugger; use netcoredbg there.
 
 **Runic DevKit for VS Code** (`runic-artifex.runic-devkit`, from
-[rax-editors](https://github.com/Runic-Artifex/editors/blob/main/vscode/README.md)) adds a Dev Session view
+[editors](https://github.com/Runic-Artifex/editors/blob/main/vscode/README.md)) adds a Dev Session view
 that follows `dotnet rax dev`, F5 of the Window without a `launch.json`, doctor results, and a ViewModels tree that
-opens the C# members. Install it from the VS Code Marketplace (from rax-editors 0.22.0):
+opens the C# members. Install it from the VS Code Marketplace (from editors 0.22.0):
 
 ```sh
 code --install-extension runic-artifex.runic-devkit
 ```
 
 VSCodium, Cursor and other editors that use Open VSX install `runic-devkit.vsix` from the
-[rax-editors releases](https://github.com/Runic-Artifex/editors/releases) instead
+[editors releases](https://github.com/Runic-Artifex/editors/releases) instead
 (`code --install-extension runic-devkit.vsix`, or the editor's own command); it is not on Open VSX.
 
 It replaces the Runic MF2 Translations extension and the extension of the 0.20 and 0.21 VSIX files, whose ID was
@@ -217,8 +217,8 @@ applied by `dotnet run` or `dev`.
 | `dotnet rax dev` | ✓, through `dotnet run` and `dotnet watch run` | the first profile, as `dotnet run` (since 0.24), `--launch-profile <name>`, or none with `--no-launch-profile` | both, the project's first, with a warning (`RAXDEV1020`, since 0.24) |
 | `dotnet rax dev --no-window`, the Window from the IDE | — | — | the IDE's rule below |
 | Visual Studio, F5 | ✓ | the active profile (the toolbar) | both, the project's first |
-| Runic DevKit for Visual Studio, Debug the Window | ✓ | the active profile, from the release after rax-editors 0.23.1 ([editors#79](https://github.com/Runic-Artifex/editors/pull/79)); none before | both, the project's first |
-| Runic DevKit for VS Code, the `runic` launch | ✓ | the first profile, the one `launchProfile` names, or none with `null`, from the release after rax-editors 0.23.1 ([editors#80](https://github.com/Runic-Artifex/editors/pull/80)) | both, the project's first, then the configuration's `args` |
+| Runic DevKit for Visual Studio, Debug the Window | ✓ | the active profile, from the release after editors 0.23.1 ([editors#79](https://github.com/Runic-Artifex/editors/pull/79)); none before | both, the project's first |
+| Runic DevKit for VS Code, the `runic` launch | ✓ | the first profile, the one `launchProfile` names, or none with `null`, from the release after editors 0.23.1 ([editors#80](https://github.com/Runic-Artifex/editors/pull/80)) | both, the project's first, then the configuration's `args` |
 | VS Code, the template's `coreclr` `Window` configuration | ✗: a plain `coreclr` launch reads no MSBuild, so put `/mock` in its `args` | the first profile, applied by the C# debugger, or `launchSettingsProfile` | `args` replaces the profile's arguments |
 
 In Runic DevKit for VS Code 0.23.1 and earlier, the `runic` launch passes only `RunArguments` and drops the
@@ -238,7 +238,7 @@ Window the same way.
 - **Slash arguments with quoted values** stay one argument: `/config:"C:\Program Files\Acme\dev.json"` reaches the
   application as `/config:C:\Program Files\Acme\dev.json`. `dotnet run` splits `RunArguments` with .NET's
   `ProcessStartInfo.Arguments` rules on every operating system, and Runic DevKit does the same from the release
-  after rax-editors 0.23.1.
+  after editors 0.23.1.
 - **MSBuild expands `$(…)` and `%XX`** in `StartArguments`. Write a literal `$` as `%24` and `%` as `%25`.
 
 ## The browser's developer tools per engine

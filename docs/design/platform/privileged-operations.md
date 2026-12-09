@@ -164,7 +164,7 @@ The provider reads standard output and standard error into UTF-8 lines (16 KiB
 parts at most) and calls the request's `Output` callback one line at a time.
 The program blocks while the callback runs, which bounds memory. After the
 program exits, output still held open by a process it started is read for at
-most five seconds. This is a small internal pump; rax-cli-sdk W300-006 adds
+most five seconds. This is a small internal pump; Command Line W300-006 adds
 live output to `ProcessRunner`, and the provider should move to it once that
 ships in a released Command Line package (follow-up below).
 
@@ -938,7 +938,7 @@ Cancellation matches Linux as far as macOS allows:
   polkitd's actions directory through `environment.systemPackages`), build with
   `Program` pointing into `$out`, and enable `security.polkit.enable` with the
   pkexec wrapper in the NixOS module.
-- **Align with rax-cli-sdk W300-006**: once `ProcessRunner` with live output
+- **Align with Command Line W300-006**: once `ProcessRunner` with live output
   ships in a released Command Line package, replace the internal line pump and
   use its documented ordering and backpressure.
 - **Windows**: an Authenticode-signed helper in an MSI or MSIX package, checked

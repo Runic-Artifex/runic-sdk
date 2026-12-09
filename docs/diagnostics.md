@@ -1432,7 +1432,7 @@ unexpected internal failure reports `RAXCLI5000`, exits with code 3 and prints t
 exception to standard error; include it when you report the problem. See
 [Output and exit codes](../tools/RunicArtifex.Tool/README.md#output-and-exit-codes).
 `dotnet rax support` moved to `rax-translations support` in 0.9; its
-`RAXSUP` codes are in the rax-translations-sdk catalog as `RAXTRSUP`.
+`RAXSUP` codes are in the Translations catalog as `RAXTRSUP`.
 
 ### RAXBUNDLE1001
 

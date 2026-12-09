@@ -986,7 +986,7 @@ internal sealed partial class ToolTests
         }
     }
 
-    // #1087: the compatibility set defines the train's packages: rax-sdk's exactly, and the Command Line and
+    // #1087: the compatibility set defines the train's packages: sdk's exactly, and the Command Line and
     // Translations packages by the train gate's patterns. Other packages, RunicArtifex forks included, are not checked.
     [Test, DisplayName("doctor checks exactly the release train's packages")]
     public void DoctorChecksTrainPackagesOnly()
@@ -1034,7 +1034,7 @@ internal sealed partial class ToolTests
         Equal(DoctorStatus.Pass, forks.Status);
         Contains(forks.Message, $"match {authority.Id}");
 
-        // rax-sdk's packages need the exact version, RunicArtifex.Application.Views.Translations included.
+        // sdk's packages need the exact version, RunicArtifex.Application.Views.Translations included.
         DoctorCheck sdk = Inspect(new() { ["RunicArtifex.Application.Views.Translations"] = "0.1.0", ["RunicArtifex.DynamicData"] = "10.0.0" });
         Equal(DoctorStatus.Failure, sdk.Status);
         Contains(sdk.Message, "RunicArtifex.Application.Views.Translations 0.1.0 (expected");
@@ -1063,7 +1063,7 @@ internal sealed partial class ToolTests
         Equal(Train(authority, "Translations"), authority.TrainRepositoryOfNuGetPackage("RunicArtifex.Translations.Tool"));
         Equal(Train(authority, "Translations"), authority.TrainRepositoryOfNpmPackage("@runic-artifex/vite-plugin-rax-translations"));
         Equal(Train(authority, "Command Line"), authority.TrainRepositoryOfNuGetPackage("RunicArtifex.CommandLine"));
-        // rax-sdk's own package, although its id contains Translations.
+        // sdk's own package, although its id contains Translations.
         Equal<TrainRepository?>(null, authority.TrainRepositoryOfNuGetPackage("RunicArtifex.Application.Views.Translations"));
         foreach (string other in new[] { "RunicArtifex.DynamicData", "RunicArtifex.ReactiveUI.Validation", "RunicArtifex.TranslationsExtra", "RunicArtifex.Unrelated", "Runic" })
             Equal<TrainRepository?>(null, authority.TrainRepositoryOfNuGetPackage(other));

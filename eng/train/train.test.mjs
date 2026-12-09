@@ -332,7 +332,7 @@ test('a Command Line or Translations input takes only a full run: marked, or eve
   expect(error.message).toContain('30 (a10000000, push, completed/success): not a full run (no ci-full-run artifact; managed-macos skipped, native-aot-macos skipped)');
   expect(error.message).toContain('Only a full run counts for Command Line');
   expect(error.message).toContain('gh workflow run ci.yml -R Runic-Artifex/command-line --ref main');
-  // rax-sdk's own runs are not checked.
+  // sdk's own runs are not checked.
   const sdk = fakeGitHub({ ahead: {}, runs: [{ id: 20, head_sha: pinned, status: 'completed', conclusion: 'success' }] });
   expect((await selectRunAtOrAfter(sdk.repo, pinned, { fetchImpl: sdk.fetchImpl })).id).toBe(20);
   expect(sdk.requests.some(url => url.includes('/jobs') || url.includes(FULL_RUN_ARTIFACT))).toBe(false);
@@ -366,7 +366,7 @@ test('a passed merge queue run of a commit on main counts as its main run', asyn
   expect(isNamedCiRun(named({ path: '.github/workflows/nix.yml' }), repo)).toBe(false);
 });
 
-test('an upstream candidate must be the commit, or the same bytes, that rax-sdk\'s train feed served', () => {
+test('an upstream candidate must be the commit, or the same bytes, that sdk\'s train feed served', () => {
   const feed = { upstreams: { translations: { repository: 'Runic-Artifex/translations', version: '0.14.0', run: { id: 7, headSha: sha('a1') },
     packages: [{ id: 'RunicArtifex.Translations', version: '0.14.0', sha256: 'n1' }],
     npm: [{ name: '@runic-artifex/vite-plugin-rax-translations', version: '0.14.0', sha256: 'p1' }] } } };
@@ -378,7 +378,7 @@ test('an upstream candidate must be the commit, or the same bytes, that rax-sdk\
   // Main moved by a commit that changed no package (reproducible archives, H1).
   expect(upstreamMovement(feed, candidate(sha('b2'))).checked[0]).toContain('every package is byte-identical');
   const moved = upstreamMovement(feed, candidate(sha('b2'), 'n1', 'p2'));
-  expect(moved.problems[0]).toContain('Runic-Artifex/translations main moved since rax-sdk\'s train candidate used it');
+  expect(moved.problems[0]).toContain('Runic-Artifex/translations main moved since sdk\'s train candidate used it');
   expect(moved.problems[0]).toContain('npm:@runic-artifex/vite-plugin-rax-translations@0.14.0');
   // No train feed, another version, or a published input: nothing to compare.
   expect(upstreamMovement(null, candidate(sha('b2')))).toEqual({ checked: [], problems: [] });

@@ -392,7 +392,7 @@ public sealed class RaxWritePrivilegedActionDeclarations : Task
   </Target>
 
   <!-- The same selection for project references (sdk#1151), which the one above does not see: an application built
-       inside the rax-sdk repository reaches the RunicArtifex.Platform providers through ProjectReference items, whose files
+       inside the sdk repository reaches the RunicArtifex.Platform providers through ProjectReference items, whose files
        (the assembly, its PDB and XML doc) are ReferenceCopyLocalPaths items. They are matched by assembly name, the
        providers' package IDs. The build output keeps them; only the publish leaves them out, below.
        ResolveAssemblyReferences runs after ResolvePackageAssets, so the selection above has run. -->

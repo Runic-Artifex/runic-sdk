@@ -1,5 +1,5 @@
 // Binds a frontend's package-lock.json to the candidate npm registry (Use-Candidate.ps1; eng/ci/candidate-feed.mjs in
-// rax-sdk). npm refuses a locked @runic-artifex package whose `resolved` is registry.npmjs.org once the scope has
+// sdk). npm refuses a locked @runic-artifex package whose `resolved` is registry.npmjs.org once the scope has
 // another registry (EALLOWREMOTE), so each such entry points at the forwarded registry instead, which serves the
 // candidates and passes Runic packages released elsewhere (Translations) through to npm. A candidate's locked version
 // and integrity must be the candidate's: the template's locks were written against the bytes the publish ships. An entry

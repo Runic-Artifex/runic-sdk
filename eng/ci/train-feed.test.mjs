@@ -250,7 +250,7 @@ test('exit.json and pr-body.md record the exit, and a dry run leaves the checkou
     assert.equal(record.edits[0].after, '<PackageVersion Include="RunicArtifex.Translations" Version="0.15.0" />');
     assert.equal(record.locks, null);
     const body = exited.read('out/pr-body.md');
-    assert.ok(body.startsWith(`${record.marker}\nCommand Line 0.14.0 and Translations 0.15.0 are on nuget.org and npm, so rax-sdk leaves the train feed`));
+    assert.ok(body.startsWith(`${record.marker}\nCommand Line 0.14.0 and Translations 0.15.0 are on nuget.org and npm, so sdk leaves the train feed`));
     for (const text of [
       `- \`Directory.Packages.props\` drops the \`TrainCommit\` of RunicArtifex.CommandLine 0.14.0 (\`${cliCommit}\`).`,
       '- Lock files (`bun run lock:nuget` without `RAX_TRAIN_FEED`, NuGet cache filled only from nuget.org): not rewritten yet',

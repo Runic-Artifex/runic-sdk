@@ -1,6 +1,6 @@
 // The driver command, for any repository: runs, receipts, the status check, `cases`, `lint` and `list`
 // (eng/conformance/README.md). A repository's own eng/conformance/cli.ts registers its corpus modules and calls main();
-// the core never names a module, so it can be vendored unchanged into rax-cli-sdk and rax-translations-sdk
+// the core never names a module, so it can be vendored unchanged into Command Line and Translations
 // (core/README.md).
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";

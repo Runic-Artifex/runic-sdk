@@ -51,5 +51,5 @@ The input, version 1:
 Package IDs compare without case. A family may list the old IDs of another family's
 packages that its own packages cannot work beside.
 
-The same `old-names.mjs` is in rax-translations-sdk and rax-cli-sdk (`eng/rename/`), with each repository's family
+The same `old-names.mjs` is in Translations and Command Line (`eng/rename/`), with each repository's family
 settings in its input; keep the copies identical.

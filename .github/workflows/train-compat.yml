@@ -1,6 +1,6 @@
 name: Train compatibility
 # The cross-repository compatibility gate of a release train (eng/train/README.md, D061.11-D061.20): restores,
-# builds and runs consumers of one combination of Command Line, Translations and rax-sdk packages with warnings
+# builds and runs consumers of one combination of Command Line, Translations and sdk packages with warnings
 # as errors. Each input is published, published:<version>, run@<commit> (the newest successful ci.yml run on main at
 # or after that commit), run:<ci run id>, or run (the newest successful main run; the nightly N-main row only: the
 # rows T, P-tr and P-sdk refuse it).
@@ -8,15 +8,15 @@ on:
   workflow_dispatch:
     inputs:
       cli:
-        description: 'rax-cli-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
+        description: 'Command Line: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
         type: string
         default: published
       translations:
-        description: 'rax-translations-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
+        description: 'Translations: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
         type: string
         default: published
       sdk:
-        description: 'rax-sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
+        description: 'sdk: published, published:<version>, run@<commit>, run:<ci run id> or run (custom and N-main rows only)'
         type: string
         default: published
       row:
@@ -39,7 +39,7 @@ on:
         type: string
         default: custom
       gate-ref:
-        description: The rax-sdk commit whose gate runs; pass the SHA of the uses line (and sdk run@<the same SHA>). Defaults to the caller's commit in rax-sdk and to main elsewhere.
+        description: The sdk commit whose gate runs; pass the SHA of the uses line (and sdk run@<the same SHA>). Defaults to the caller's commit in sdk and to main elsewhere.
         type: string
         default: ''
     secrets:
@@ -85,7 +85,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Runic-Artifex/sdk
-          # Called from another repository: the gate-ref commit (main without one); in rax-sdk: the event's commit.
+          # Called from another repository: the gate-ref commit (main without one); in sdk: the event's commit.
           ref: ${{ inputs.gate-ref || (github.repository != 'Runic-Artifex/sdk' && 'main' || '') }}
           persist-credentials: false
       # The gate's scripts use only built-in modules; the consumers bring their own dependencies.

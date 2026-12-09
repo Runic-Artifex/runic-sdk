@@ -9,7 +9,7 @@ Prints, across the four main repositories:
 Exit code 0: room to open a PR (and a PR with N macOS jobs if the count plus N stays within the cap); 1: hold new PRs.
 
   python3 eng/ci/runner-wait.py [--hours 2] [--macos-jobs N] [--cap-only] [--wait-minutes M [--interval S]]
---macos-jobs: the macOS jobs the new PR's plan has (`node eng/ci/plan.mjs --files ...` in rax-sdk: Native /
+--macos-jobs: the macOS jobs the new PR's plan has (`node eng/ci/plan.mjs --files ...` in sdk: Native /
 osx-arm64 and Packaging / macos count one each per shard); exit 1 when they would not fit.
 --cap-only: check only the cap, not the alarm (train-feed-exit.yml, before its pull request opens).
 --wait-minutes: with --macos-jobs, poll every --interval seconds (default 120) until they fit, for up to M minutes.

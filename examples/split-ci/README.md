@@ -19,7 +19,7 @@ workflow runs as it is.
 | [`ci/check-workflows.mjs`](ci/check-workflows.mjs) | Checks that the two workflow files differ only where they must, then runs `actionlint` if it is installed |
 | [`ci/local-run.sh`](ci/local-run.sh) | Runs both halves on one Linux machine |
 | [`Directory.Build.props`](Directory.Build.props), [`Directory.Packages.props`](Directory.Packages.props), [`global.json`](global.json), [`.config/dotnet-tools.json`](.config/dotnet-tools.json) | The build settings, the package versions (one `RaxVersion`), the .NET SDK and the pinned `RunicArtifex.Tool` |
-| `package-smoke.mjs` | rax-sdk's own test of the example against its packed packages; delete it from a copy |
+| `package-smoke.mjs` | The sdk repository's own test of the example against its packed packages; delete it from a copy |
 
 ## When this helps
 
@@ -238,7 +238,7 @@ The example names one Runic release: `RaxVersion` in `Directory.Packages.props`,
 the `RunicArtifex.Tool` version in `.config/dotnet-tools.json` and
 `@runic-artifex/views` in `Frontend/package.json`. Update the three together.
 The third-party npm packages in `Frontend/package-lock.json` have their hashes.
-The `@runic-artifex/views` entry doesn't, because rax-sdk tests the example
+The `@runic-artifex/views` entry doesn't, because the sdk repository tests the example
 with unpublished candidates of that version; `npm ci` takes it from the
 registry. In your copy, run `npm install` once in `src/Acme.App/Frontend` to
 record its hash. Commit NuGet lock files too
@@ -258,7 +258,7 @@ dotnet publish -c Release -r win-x64 -p:RaxApplicationFrontendBuildEnabled=false
 A page built from older ViewModels then publishes silently and fails only at
 run time. 0.24's bundle and its fingerprint check close that gap.
 
-## In rax-sdk
+## In the sdk repository
 
 The package consumers job runs this example against the packed
 packages on every package pull request (`package-smoke.mjs`). The engineering

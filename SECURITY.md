@@ -34,9 +34,9 @@ This repository covers the `RunicArtifex.*` NuGet packages, the `@runic-artifex/
 packages, the `dotnet rax` tool and the project templates published from it.
 Report issues in Runic CommandLine, Runic Translations or the website to their
 own repositories:
-[rax-cli-sdk](https://github.com/Runic-Artifex/command-line/security),
-[rax-translations-sdk](https://github.com/Runic-Artifex/translations/security) and
-[rax-site](https://github.com/Runic-Artifex/site/security).
+[command-line](https://github.com/Runic-Artifex/command-line/security),
+[translations](https://github.com/Runic-Artifex/translations/security) and
+[site](https://github.com/Runic-Artifex/site/security).
 
 ## Verifying releases
 

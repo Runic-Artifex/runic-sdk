@@ -1,5 +1,5 @@
 // The driver core's export manifest: everything a repository's eng/conformance/cli.ts and its corpus modules use.
-// rax-cli-sdk and rax-translations-sdk vendor this directory unchanged (core/README.md), so a change here is a
+// Command Line and Translations vendor this directory unchanged (core/README.md), so a change here is a
 // change to their API too.
 export { Adapter, AdapterError, type AdapterSpec } from "./adapter";
 export { caseHash, formatCases, slashPath, type Case } from "./cases";

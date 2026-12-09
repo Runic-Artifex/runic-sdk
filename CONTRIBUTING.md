@@ -30,7 +30,7 @@ The compiler tests require a C++20-capable `clang++`.
 | Required consumer inputs and invalid-data fixtures | `tests/fixtures` |
 | Shared contracts, schemas and conformance data | `specs/<component>` |
 | Package guidance and product specifications | Package READMEs, `specs` |
-| Shared portal and portal guides | [rax-site/docs](https://github.com/Runic-Artifex/site/tree/main/docs) |
+| Shared portal and portal guides | [site/docs](https://github.com/Runic-Artifex/site/tree/main/docs) |
 | Build, CI and release tooling | `eng` |
 
 Update `eng/workspace.json` when adding an artifact or changing ownership.
