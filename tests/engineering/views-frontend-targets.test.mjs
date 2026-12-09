@@ -1309,14 +1309,14 @@ test("a rax-views.js that no host copies any more is deleted, on build and publi
 // D072.11: 0.23 copies no host-named client, so a page that still loads one gets no Bridge and RAXBRIDGE019 names the
 // fix, with one host or several; a frontend that supplies its own copy under that name is left alone.
 test("RAXBRIDGE019: a page that loads a removed host-named client", () => {
-  for (const [script, hosts] of [["rax-cswebui.js", ["CsWebUi"]], ["rax-desktop-views.js", ["Desktop"]],
-    ["rax-desktop-views.js", ["Desktop", "CsWebUi"]]]) {
+  for (const [script, hosts] of [["runic-cswebui.js", ["CsWebUi"]], ["runic-desktop-views.js", ["Desktop"]],  // rax-rename: keep
+    ["runic-desktop-views.js", ["Desktop", "CsWebUi"]]]) {  // rax-rename: keep
     const project = hostProject(`host-named-${hosts.length}-${script}`, hosts, script);
     let result = copyHost(project);
     assert.equal(result.status, 0, result.output);
     assert.equal(existsSync(join(project, `bin/www/${script}`)), false, result.output);
     assert.equal(result.warnings.length, 1, result.output);
-    assert.match(result.warnings[0], /The page index\.html of App loads rax-desktop-views\.js or rax-cswebui\.js, which Runic 0\.23 no longer copies to www\/, so the page gets no Bridge\. Load rax-views\.js instead/);
+    assert.ok(result.warnings[0].includes("The page index.html of App loads runic-desktop-views.js or runic-cswebui.js, which Runic 0.23 no longer copies to www/, so the page gets no Bridge. Load rax-views.js instead"), result.output);  // rax-rename: keep
 
     writeFileSync(join(project, `frontend/dist/${script}`), "// the application's own copy\n");
     result = copyHost(project);

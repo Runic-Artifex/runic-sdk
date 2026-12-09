@@ -2740,8 +2740,8 @@ public class RaxViewsInstallFrontendOnce : Task, ICancelableTask
          its frontend does not supply itself, gets a 404 and no Bridge. -->
     <ItemGroup>
       <_RaxBridgeFrontendFileName Include="@(_RaxBridgeWwwFile->'%(Filename)%(Extension)')" />
-      <_RaxBridgeOwnDesktopClient Include="@(_RaxBridgeFrontendFileName)" Condition="'%(Identity)' == 'rax-desktop-views.js'" />
-      <_RaxBridgeOwnCsWebUiClient Include="@(_RaxBridgeFrontendFileName)" Condition="'%(Identity)' == 'rax-cswebui.js'" />
+      <_RaxBridgeOwnDesktopClient Include="@(_RaxBridgeFrontendFileName)" Condition="'%(Identity)' == 'runic-desktop-views.js'" /> <!-- rax-rename: keep -->
+      <_RaxBridgeOwnCsWebUiClient Include="@(_RaxBridgeFrontendFileName)" Condition="'%(Identity)' == 'runic-cswebui.js'" /> <!-- rax-rename: keep -->
     </ItemGroup>
     <PropertyGroup>
       <_RaxBridgeHostNamedPattern></_RaxBridgeHostNamedPattern>
@@ -2751,11 +2751,11 @@ public class RaxViewsInstallFrontendOnce : Task, ICancelableTask
     </PropertyGroup>
     <ItemGroup Condition="'$(_RaxBridgeHostNamedPattern)' != ''">
       <_RaxBridgeHostNamedPage Include="@(_RaxBridgeWwwFile->'%(FullPath)')"
-          Condition="'%(Extension)' == '.html' and Exists('%(FullPath)') and $([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(FullPath)')), '(^|[^\w.-])rax-($(_RaxBridgeHostNamedPattern))\.js'))" />
+          Condition="'%(Extension)' == '.html' and Exists('%(FullPath)') and $([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(FullPath)')), '(^|[^\w.-])runic-($(_RaxBridgeHostNamedPattern))\.js'))" /> <!-- rax-rename: keep -->
     </ItemGroup>
     <Warning Code="RAXBRIDGE019" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge019"
              Condition="'@(_RaxBridgeHostNamedPage)' != ''"
-             Text="The page @(_RaxBridgeHostNamedPage->'%(Filename)%(Extension)', ', ') of $(AssemblyName) loads rax-desktop-views.js or rax-cswebui.js, which Runic 0.23 no longer copies to www/, so the page gets no Bridge. Load rax-views.js instead (&lt;script src=&quot;rax-views.js&quot;&gt;&lt;/script&gt; after webui.js)." />
+             Text="The page @(_RaxBridgeHostNamedPage->'%(Filename)%(Extension)', ', ') of $(AssemblyName) loads runic-desktop-views.js or runic-cswebui.js, which Runic 0.23 no longer copies to www/, so the page gets no Bridge. Load rax-views.js instead (&lt;script src=&quot;rax-views.js&quot;&gt;&lt;/script&gt; after webui.js)." /> <!-- rax-rename: keep -->
     <!-- Each record line is "<last write time>|<path>". A recorded file is
          deleted only when its time is unchanged, so a file that someone else
          wrote there since (an operator's config.json, for example) stays. -->
