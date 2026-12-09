@@ -1,0 +1,13 @@
+bin/
+obj/
+TestResults/
+node_modules/
+Frontend/dist/
+Frontend/.angular/
+Frontend/.svelte-kit/
+# Typed View clients; dotnet build and dotnet runic dev regenerate them.
+Frontend/src/generated/
+# The translation catalog's ESM and types for the page; the build and the development server regenerate them.
+Frontend/.rax/
+# dotnet runic package output
+/artifacts/

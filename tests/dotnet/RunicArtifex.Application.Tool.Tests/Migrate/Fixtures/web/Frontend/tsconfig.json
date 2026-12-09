@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "types": ["vite/client"] },
+  "include": ["src", ".runic/translations/virtual.d.ts"]
+}

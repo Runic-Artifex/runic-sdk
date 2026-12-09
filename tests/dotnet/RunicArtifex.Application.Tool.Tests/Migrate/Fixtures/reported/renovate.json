@@ -1,0 +1,1 @@
+{ "packageRules": [{ "matchPackagePatterns": ["^Runic\\."], "groupName": "Runic" }] }

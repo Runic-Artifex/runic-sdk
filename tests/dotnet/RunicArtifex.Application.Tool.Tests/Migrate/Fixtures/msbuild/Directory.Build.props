@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <!-- RUNICBRIDGE017 is the renamed-property warning; RAPPDEV1007 the dev readiness code. -->
+    <NoWarn>$(NoWarn);RUNICBRIDGE017;RUNICDESK001</NoWarn>
+    <WarningsAsErrors>$(WarningsAsErrors);RAV1003;RTR0010</WarningsAsErrors>
+    <WarningsNotAsErrors>RCLI1005</WarningsNotAsErrors>
+    <RunicApplicationFrontendPackageManager>pnpm</RunicApplicationFrontendPackageManager>
+    <RunicDesktopServer>native</RunicDesktopServer>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="Runic.Application.Views" />
+    <Using Include="Runic.Desktop" Alias="Desktop" />
+  </ItemGroup>
+</Project>

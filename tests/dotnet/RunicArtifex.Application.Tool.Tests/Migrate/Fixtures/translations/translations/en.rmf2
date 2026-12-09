@@ -1,0 +1,5 @@
+# The shop's messages. runic.json lists the locales.
+welcome = Welcome to {#runic:bold}Acme{/runic:bold}.
+help = Read {#runic:link href=|https://example.com|}the guide{/runic:link}.
+sparkle = A {#runic:sparkle}new{/runic:sparkle} name the map does not list.
+price = {$amount :number style=currency currency=EUR runic:notation=compact}

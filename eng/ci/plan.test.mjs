@@ -20,6 +20,9 @@ import { incomplete, platformSummary } from './gate.mjs';
 const workflow = Bun.YAML.parse(readFileSync(resolve(root, '.github/workflows/ci.yml'), 'utf8'));
 const tracked = (...patterns) => execFileSync('git', ['ls-files', ...patterns], { cwd: root, encoding: 'utf8' }).trim().split('\n').filter(Boolean);
 const runs = (result, job) => !result.skip.includes(job);
+// rax migrate's fixture projects and goldens (tests/dotnet/RunicArtifex.Application.Tool.Tests/Migrate) are MigrateTests' data,
+// 0.24 projects that no build reads, so the project graph's checks leave them out.
+const migrateData = path => /(^|\/)Migrate\/(?:Fixtures|Goldens)\//.test(path);
 const everything = plan(null);
 const cli = (args, input = '', env = {}) => {
   const result = spawnSync(process.execPath, [resolve(root, 'eng/ci/plan.mjs'), ...args], { cwd: root, input, encoding: 'utf8',
@@ -297,7 +300,7 @@ const closure = name => {
 
 test('component dependencies cover every project reference and workspace npm dependency', () => {
   const npm = new Map(workspace.npm.map(item => [item.name, item.path]));
-  for (const file of tracked('*.csproj', '*/package.json')) {
+  for (const file of tracked('*.csproj', '*/package.json').filter(file => !migrateData(file))) {
     const owner = owners(file);
     assert.equal(owner.length, 1, `${file} is owned by ${owner.join(', ') || 'no component'}`);
     const text = readFileSync(resolve(root, file), 'utf8');
@@ -322,7 +325,7 @@ test('component dependencies cover every project reference and workspace npm dep
 const unresolvable = /^(?:@\(|\$\((?:NuGetPackageRoot|_RaxDesktopApplicationIcon|AotSizeModelsDirectory|DynamicDataForkRoot|CsWebUiRepository|RaxPolicyIcon|RaxPackagingProbeExtraFiles\w*|TemplatePackContentRoot|_?RaxBridge\w*|_?RaxAssets\w*|_?RaxDevTools\w*|_?RaxPrivileged\w*|_?RaxDesktopNativeServer\w*|_?RaxNativeServer\w*)\))/;
 
 test('component dependencies cover MSBuild imports and cross-directory items', () => {
-  for (const file of tracked('*.csproj', '*.props', '*.targets')) {
+  for (const file of tracked('*.csproj', '*.props', '*.targets').filter(file => !migrateData(file))) {
     const [owner] = owners(file);
     // A change to an unowned file already runs everything. Its imports of owned
     // files reach projects through their own references (eng/desktop-targets.test.mjs).
@@ -357,7 +360,7 @@ test('every core solution project commits a NuGet lock file and no other lock fi
   // The Nix builder's fixtures are independent consumers outside the solution, restored for linux-x64 with their own
   // lock files, which buildRunicArtifexApplication reads (nix/tests).
   // The Flathub fixture is one too: dotnet rax package flathub generates its sources from its NativeAOT lock file.
-  const independent = path => path.startsWith('tests/fixtures/nix/') || path.startsWith('tests/fixtures/flathub/');
+  const independent = path => path.startsWith('tests/fixtures/nix/') || path.startsWith('tests/fixtures/flathub/') || migrateData(path);
   assert.deepEqual(tracked('*packages.lock.json', '*packages.*.lock.json').filter(path => !independent(path)).sort(), expected);
 });
 

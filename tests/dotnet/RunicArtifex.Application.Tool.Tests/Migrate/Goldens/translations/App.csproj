@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="RunicArtifex.Translations" Version="0.17.0" />
+    <PackageReference Include="RunicArtifex.Translations.Build" Version="0.17.0" PrivateAssets="all" />
+    <RaxTranslationProject Include="translations/rax.json" />
+    <RaxTranslationMf2 Include="translations/**/*.ramf2" />
+  </ItemGroup>
+</Project>

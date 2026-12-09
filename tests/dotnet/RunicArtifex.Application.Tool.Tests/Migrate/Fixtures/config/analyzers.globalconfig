@@ -1,0 +1,2 @@
+is_global = true
+dotnet_diagnostic.RUNICPA108.severity = error

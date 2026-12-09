@@ -1,0 +1,4 @@
+steps:
+  - script: dotnet rax doctor --fail-on warn
+    env:
+      RAX_COMMANDLINE_OUTPUT: json

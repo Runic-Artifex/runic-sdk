@@ -1,0 +1,4 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:runic="using:Runic.Application.Views"
+             x:Class="App.App">
+</Application>

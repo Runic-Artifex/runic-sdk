@@ -1,0 +1,4 @@
+[*.cs]
+dotnet_diagnostic.RAXBRIDGE017.severity = none
+dotnet_diagnostic.RAXVIEWS1003.severity = warning
+dotnet_diagnostic.CA1000.severity = none

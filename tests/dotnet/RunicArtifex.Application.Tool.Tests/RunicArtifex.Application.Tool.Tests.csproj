@@ -24,5 +24,12 @@
     <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
     <ProjectReference Include="../../../tools/RunicArtifex.Tool/RunicArtifex.Application.Tool.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <!-- rax migrate's fixture projects and goldens (MigrateTests) are data with the old names, not sources of this project. -->
+    <Compile Remove="Migrate/**" />
+    <None Remove="Migrate/**" />
+    <Content Remove="Migrate/**" />
+    <EmbeddedResource Remove="Migrate/**" />
+  </ItemGroup>
   <Import Project="../../../eng/build/application.targets" />
 </Project>

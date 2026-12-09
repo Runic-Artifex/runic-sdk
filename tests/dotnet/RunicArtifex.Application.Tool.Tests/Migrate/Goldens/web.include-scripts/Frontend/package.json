@@ -1,0 +1,27 @@
+{
+  "name": "@acme/shop",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./generated": { "types": "./dist/generated/rax-clients.d.ts", "default": "./dist/generated/rax-clients.js" },
+    "./generated/mocks": { "types": "./dist/generated/rax-mocks.d.ts", "default": "./dist/generated/rax-mocks.js" }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "start": "dotnet rax dev --project ../App.csproj",
+    "e2e": "RAX_APPLICATION_SERVE_ONLY=1 node e2e.mjs"
+  },
+  "dependencies": {
+    "@runic-artifex/views": "0.25.0",
+    "@runic-artifex/react": "^0.25.0",
+    "@runic-artifex/views-translations": "0.25.0",
+    "@runic-artifex/shared": "file:../shared"
+  },
+  "devDependencies": {
+    "@runic-artifex/vite-plugin-rax": "0.25.0",
+    "@runic-artifex/vite-plugin-rax-translations": "~0.17.0",
+    "vite": "8.3.4"
+  },
+  "raxTranslations": { "catalog": "rax-views", "project": "./translations/rax.json" }
+}

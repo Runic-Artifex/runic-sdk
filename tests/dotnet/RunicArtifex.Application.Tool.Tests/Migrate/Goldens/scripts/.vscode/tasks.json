@@ -1,0 +1,12 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "runic: dev",
+      "detail": "dotnet runic dev",
+      "type": "process",
+      "command": "dotnet",
+      "args": ["runic", "dev"]
+    }
+  ]
+}

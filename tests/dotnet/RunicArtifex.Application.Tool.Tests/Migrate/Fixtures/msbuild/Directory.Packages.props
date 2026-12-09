@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <RunicVersion>0.24.0</RunicVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Runic.Application.Views.Desktop" Version="0.24.0" />
+    <PackageVersion Include="Runic.Application.Views.CsWebUi" Version="0.24.0-preview.1" />
+    <PackageVersion Include="Runic.Desktop.Gtk4" Version="$(RunicVersion)" />
+    <PackageVersion Include="Runic.Translations" Version="0.16.0" />
+    <PackageVersion Include="Runic.CommandLine" Version="0.15.0" />
+    <PackageVersion Include="Runic.Spelling" Version="0.25.1" />
+    <PackageVersion Include="Runic.Platform" Version="[0.24.0, )" />
+    <PackageVersion Include="Acme.Runic.Helpers" Version="2.0.0" />
+  </ItemGroup>
+</Project>

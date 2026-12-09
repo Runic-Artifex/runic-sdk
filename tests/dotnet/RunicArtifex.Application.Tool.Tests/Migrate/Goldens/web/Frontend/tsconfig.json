@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "types": ["vite/client"] },
+  "include": ["src", ".rax/translations/virtual.d.ts"]
+}

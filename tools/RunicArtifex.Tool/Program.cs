@@ -60,7 +60,7 @@ internal static partial class Program
                 return await ToolExtensions.RunAsync(resolved, [.. leading, .. rest], Environment.CurrentDirectory).ConfigureAwait(false);
             arguments = [.. leading, extension!.Name];
         }
-        arguments = RewritePropertyArguments(arguments);
+        arguments = RewriteMigrateJson(RewritePropertyArguments(arguments));
         // Command Line handles Ctrl+C, SIGTERM and SIGQUIT and reports 0, 1, 2, 3 and 130 as every Runic tool does;
         // dev protects its cleanup from a repeated signal with CommandExecutionContext.ProtectShutdown.
         return await new CommandApp(CreateCatalog())

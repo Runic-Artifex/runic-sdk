@@ -16,6 +16,7 @@ const page = readFileSync(resolve(root, "docs/environment.md"), "utf8");
 // Names in shipped code that are neither variables nor line prefixes nor symbols that the page describes.
 const notOnThePage = new Map([
   ["RAX_INSTANCE", "the Angular package's injection token, an exported identifier"],
+  ["RAX_MIGRATE_MAP_SOURCE", "MigrateTests' input (the rename plan's map), which the pin file of rax migrate's map names; no shipped code reads it"],
 ]);
 
 // The rax-app template's placeholders (__RAX_NPM_VERSION__ and the like), which `dotnet new` replaces.
@@ -36,7 +37,9 @@ function shippedSources() {
     .split("\0")
     .filter(Boolean)
     .filter(file => !/(^|\/)(tests?|__tests__)\//.test(file) && !/\.(test|spec)\.[^/]+$/.test(file))
-    .filter(file => !/\.(md|png|ico|icns|jpg|gif|webp|svg|woff2?|ttf|dll|so|dylib|nupkg|zip)$/i.test(file));
+    .filter(file => !/\.(md|png|ico|icns|jpg|gif|webp|svg|woff2?|ttf|dll|so|dylib|nupkg|zip)$/i.test(file))
+    // rax migrate's embedded rename map lists every renamed name of every Runic repository, as data.
+    .filter(file => !/(^|\/)Migrate\/rax-map\.json$/.test(file));
 }
 
 test("docs/environment.md names every RAX_* name that the shipped sources use", () => {

@@ -1,0 +1,55 @@
+rax migrate: <project>
+Rewrote 5 files:
+  App.axaml (1 change)
+    2: Runic.Application.Views -> RunicArtifex.Application.Views
+  MainWindow.xaml (4 changes)
+    4: Runic.Application.Views.Wpf -> RunicArtifex.Application.Views.Wpf
+    4: Runic.Application.Views.Wpf -> RunicArtifex.Application.Views.Wpf
+    5: Runic.Navigation.Wpf -> RunicArtifex.Navigation.Wpf
+    5: Runic.Navigation.Wpf -> RunicArtifex.Navigation.Wpf
+  Pages/Index.razor (2 changes)
+    2: Runic.Application.Views -> RunicArtifex.Application.Views
+    3: IRunicModelContext -> IRaxModelContext
+  Program.cs (22 changes)
+    2: Runic.Application.Views -> RunicArtifex.Application.Views
+    3: Runic.Application.Views.Desktop -> RunicArtifex.Application.Views.Desktop
+    4: Runic.Desktop.DesktopMenuItem -> RunicArtifex.Desktop.DesktopMenuItem
+    5: Runic.Desktop -> RunicArtifex.Desktop
+    9: RUNICBRIDGE017 -> RAXBRIDGE017
+    9: RUNICDESK001 -> RAXDESK001
+    10: RAV1003 -> RAXVIEWS1003
+    12: AddRunicViews -> AddRaxViews
+    12: AddRunicPlatformServices -> AddRaxPlatformServices
+    13: RunicDesktopHostOptions -> RaxDesktopHostOptions
+    14: Runic.Application.Views.RunicWindowOptions -> RunicArtifex.Application.Views.RunicWindowOptions
+    14: RunicWindowOptions -> RaxWindowOptions
+    15: Runic.Desktop.DesktopHostOptions -> RunicArtifex.Desktop.DesktopHostOptions
+    18: Runic.Desktop -> RunicArtifex.Desktop
+    19: _runic -> _rax
+    19: _runic -> _rax
+    24: RUNICBRIDGE017 -> RAXBRIDGE017
+    32: RunicUnion -> RaxUnion
+    35: RunicUnionAttribute -> RaxUnionAttribute
+    38: RunicWindow -> RaxWindow
+    39: ReactiveRunicView -> ReactiveRaxView
+    40: IRunicWindowHost -> IRaxWindowHost
+  Views/Home.cshtml (2 changes)
+    1: Runic.Translations -> RunicArtifex.Translations
+    2: RunicWindowOptions -> RaxWindowOptions
+Reported but not changed (5):
+  an environment variable in code: rename it by hand where it is a Runic Artifex variable:
+    Program.cs:16: RUNIC_LOCALE -> RAX_LOCALE
+  a name with the old prefix that the rename's map does not list: rename it by hand if it is a Runic Artifex name:
+    Program.cs:17: RunicHelper
+  the former tool's name, which was its package, assembly and command at once: rax as a command, RunicArtifex.Tool as a package ID:
+    Program.cs:20: dotnet-runic -> rax or RunicArtifex.Tool
+  a name with the old prefix split in a pattern or an expression, which migrate cannot rename by its parts: rename it by hand:
+    Program.cs:21: Runic
+  the old prefix in upper case, which the rename's map has only for RUNIC_ variables and diagnostic IDs: rename it by hand if it is a Runic Artifex name:
+    Program.cs:22: RUNIC.DESKTOP
+Next, by hand:
+  - Replace the project templates: dotnet new uninstall Runic.Application.Templates, then dotnet new install RunicArtifex.Application.Templates (short names rax-app and rax-view).
+  - Replace a global install of the tool: dotnet tool uninstall --global dotnet-runic, then dotnet tool install --global RunicArtifex.Tool.
+  - Rename CI cache keys and paths that name the old package IDs or the obj/runic and .runic folders; those caches start empty once.
+  - Runic DevKit: update it, and rename editor settings that its release notes list as moved.
+  - Documentation and the prose of comments are not rewritten: rename the old product, package and command names in them by hand.
