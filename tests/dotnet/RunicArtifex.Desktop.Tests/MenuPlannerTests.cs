@@ -333,7 +333,7 @@ public sealed class MenuCommandChainTests
         DesktopMenuBar.Check([new("View", [item])], macOS: true);
         // Other rax. ids stay reserved everywhere, and context menus refuse this one too.
         Assert.Throws<ArgumentException>(() => DesktopMenuBar.Check([new("View", [new DesktopMenuItem("X", "rax.devtools.close")])], macOS: false));
-        Assert.Throws<ArgumentException>(() => DesktopMenuBar.Check([new("View", [new DesktopMenuItem("X", "RUNIC.DEVTOOLS.OPEN")])], macOS: false));
+        Assert.Throws<ArgumentException>(() => DesktopMenuBar.Check([new("View", [new DesktopMenuItem("X", "RAX.DEVTOOLS.OPEN")])], macOS: false));
         Assert.Throws<ArgumentException>(() => WindowPlatformServices.Unavailable(PlatformUnavailableReason.OwnerUnavailable)
             .ShowContextMenuAsync([item]).AsTask().GetAwaiter().GetResult());
     }
