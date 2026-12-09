@@ -89,7 +89,7 @@ test("vite dev: a click's command is a Runic Performance track entry, and the re
     // The injected client listens to the channel.
     assert.equal(await page.evaluate(() => globalThis[Symbol.for("rax.views.calls")]?.requested), true);
 
-    // A Performance recording has the call on the Runic Artifex track.
+    // A Performance recording has the call on the Runic track.
     await browser.startTracing(page, { categories: ["blink.user_timing", "devtools.timeline"] });
     await page.click("#increment");
     await page.waitForFunction(() => globalThis.callsTest.measures.length === 1, null, { timeout: scaled(10_000) });

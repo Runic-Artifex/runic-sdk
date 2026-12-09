@@ -67,7 +67,7 @@ Development) work as with any page.
 <!--#else -->
 Under `dotnet rax dev` the page shows the Vite DevTools dock, a small bar at
 the edge of the window (`DevTools()` in `Frontend/vite.config.ts`). Its
-**Runic Artifex** panel lists each call the page makes to the .NET Window, with the C#
+**Runic** panel lists each call the page makes to the .NET Window, with the C#
 that ran for it and how long it took:
 
 <!--#if (viewModels == "toolkit") -->
@@ -112,7 +112,7 @@ the first one:
 <!--#endif -->
 
 To stop at breakpoints in `Frontend/src` in Visual Studio, use **Debug the
-Window** of [DevKit for Visual Studio](https://github.com/Runic-Artifex/editors/blob/main/visualstudio/README.md)
+Window** of [Runic Artifex DevKit for Visual Studio](https://github.com/Runic-Artifex/editors/blob/main/visualstudio/README.md)
 (Tools > Runic). It starts `dotnet rax dev --no-window`, starts the Window
 under the .NET debugger with a DevTools Protocol port, and attaches Visual
 Studio's JavaScript debugger to the page, so C# and page breakpoints stop in

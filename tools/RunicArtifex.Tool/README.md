@@ -1278,9 +1278,9 @@ Since 0.21 the tool ships an unpacked Chrome DevTools extension (Manifest V3) in
 its `devtools-extension` folder, beside its assembly:
 `tools/net10.0/any/devtools-extension` in the package, so
 `~/.nuget/packages/runicartifex.tool/<version>/tools/net10.0/any/devtools-extension`
-for a local tool. It adds a **Runic Artifex** panel (the page's Views with their state
+for a local tool. It adds a **Runic** panel (the page's Views with their state
 and C# ViewModels, and the recent Bridge calls with timing, outcome and C#
-handler) and a **Runic Artifex** pane in the Elements panel (the selected element's
+handler) and a **Runic** pane in the Elements panel (the selected element's
 bindings and commands, as Runic Artifex Inspect shows them). It reads Inspect's
 development API on the page (`snapshot()` and `describe($0)` on
 `globalThis[Symbol.for("rax.vite.inspect")]`), so it works on pages that
@@ -1302,7 +1302,7 @@ Chrome 137. There is no Chrome Web Store listing.
   WebView2: in `Development` it appends the folder to the Window's
   `RAX_DESKTOP_DEVTOOLS_EXTENSIONS`, after the folders you set there, once,
   and prints `[dev] DevTools extension: the Window's WebView2 loads it …`. Open
-  the Window's DevTools and choose the **Runic Artifex** panel.
+  the Window's DevTools and choose the **Runic** panel.
   `--no-devtools-extension` leaves it out. With `--no-window`, the session
   file's `window.environment` has the variable for the IDE's launch. Outside
   `Development` `dev` sets nothing and the host loads no extensions.

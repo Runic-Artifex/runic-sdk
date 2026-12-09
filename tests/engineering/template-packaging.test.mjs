@@ -811,7 +811,7 @@ test("--editor vscode adds VS Code tasks and launch configurations; every projec
     for (const readme of [plain["README.md"], cswebui["README.md"]]) assert.doesNotMatch(readme, /WebView2 script debugging|jsWebView2Debugging/);
     // DevKit's Debug the Window debugs both hosts' pages (WebView2, and CS-WebUI's Chromium on port 9225).
     for (const readme of [plain["README.md"], cswebui["README.md"]])
-      assert.match(readme, /\*\*Debug the\s+Window\*\* of \[Runic DevKit for Visual Studio\]/);
+      assert.match(readme, /\*\*Debug the\s+Window\*\* of \[Runic Artifex DevKit for Visual Studio\]/);
     // Its page in Chrome or Edge (dotnet rax dev --browser) uses Visual Studio's JavaScript debugger too.
     assert.equal(cswebui[".vsconfig"], plain[".vsconfig"]);
     const cswebuiLaunch = parseJsonc(cswebui[".vscode/launch.json"]);

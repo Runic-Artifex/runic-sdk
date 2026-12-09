@@ -45,7 +45,7 @@ test("the .NET runtime, the npm runtime and the specification name one protocol 
   const dotnet = readFileSync(resolve(root, "packages/dotnet/RunicArtifex.Application.Views/Generated/BridgeRuntime.cs"), "utf8")
     .match(/public const int Version = (\d+);/)?.[1];
   const npm = readFileSync(resolve(root, "packages/web/views/src/version.ts"), "utf8").match(/export const bridgeProtocol = (\d+);/)?.[1];
-  const spec = readFileSync(resolve(root, "specs/application/README.md"), "utf8").match(/This is the Runic Application Views protocol, version (\d+),/)?.[1];
+  const spec = readFileSync(resolve(root, "specs/application/README.md"), "utf8").match(/This is the Runic Artifex Application Views protocol, version (\d+),/)?.[1];
   assert.ok(dotnet, "BridgeProtocol.Version not found");
   assert.ok(npm, "bridgeProtocol not found");
   assert.ok(spec, "the specification's version not found");

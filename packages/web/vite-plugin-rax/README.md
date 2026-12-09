@@ -127,7 +127,7 @@ The inspector runs only where the development client does: never in a build.
 
 With `@runic-artifex/views` 0.20 or later the development client also listens
 to the Bridge-call channel (`rax.views.calls`). It draws each settled call
-on a **Bridge calls** track in a **Runic Artifex** track group of a Chromium engine's
+on a **Bridge calls** track in a **Runic** track group of a Chromium engine's
 Performance recording (turn on "Show custom tracks"), and its listening turns
 on the async stack segments that lead from a reply back to the click that made
 the call. See

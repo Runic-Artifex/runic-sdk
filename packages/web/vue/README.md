@@ -647,7 +647,7 @@ In development, with [Vue DevTools](https://devtools.vuejs.org/) on the page (th
 - a **Views** inspector that lists the page's Views by view model and route, closed ones last. Selecting one
   shows its route, contract, revision, epoch and presentations, its state, and its last 20 calls with their outcome,
   duration, revision, C# handler and error;
-- a **Runic Artifex Bridge calls** timeline layer with the start and the end of each call of a generated client, grouped by
+- a **Runic Bridge calls** timeline layer with the start and the end of each call of a generated client, grouped by
   call, and failed calls marked as errors.
 
 The plugin needs `@vue/devtools-api` 8, an optional peer dependency. Install it in the application:
