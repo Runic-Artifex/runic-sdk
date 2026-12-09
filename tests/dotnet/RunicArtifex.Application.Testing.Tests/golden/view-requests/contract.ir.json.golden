@@ -196,7 +196,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "What a discard question shows.",
@@ -218,7 +218,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "The field a page focuses.",

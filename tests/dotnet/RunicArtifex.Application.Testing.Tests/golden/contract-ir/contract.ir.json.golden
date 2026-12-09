@@ -1674,7 +1674,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1701,7 +1701,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1734,7 +1734,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1761,7 +1761,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1783,7 +1783,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1806,7 +1806,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1846,7 +1846,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1873,7 +1873,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "cases": [
@@ -1900,7 +1900,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -1964,7 +1964,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2032,7 +2032,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2053,7 +2053,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2078,7 +2078,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2113,7 +2113,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "cases": [
@@ -2136,7 +2136,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2157,7 +2157,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2184,7 +2184,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "cases": [
@@ -2215,7 +2215,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2242,7 +2242,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "A link or button of a result page.",
@@ -2270,7 +2270,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "A computed, read-only result page.",
@@ -2302,7 +2302,7 @@
           "Tests",
           "Testing",
           "Application",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "members": [
@@ -2335,7 +2335,7 @@
         "base": "NavigationArrivalState",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "How the arrival hooks of a committed transition ended (`Arrival`).",
@@ -2369,7 +2369,7 @@
         "base": "NavigationOutcome",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "A summary of a `NavigationResult` without its .NET content and exception, so a ViewModel can return it to a Runic View, for example as the output of a back command.",
@@ -2409,7 +2409,7 @@
         "base": "NavigationOutcomeKind",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "How a navigation request ended, as reported by `Kind`.",
@@ -2443,7 +2443,7 @@
         "base": "NavigationRejection",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "Why a navigation request was rejected.",
