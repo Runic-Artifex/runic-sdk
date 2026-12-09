@@ -902,7 +902,7 @@
     </PropertyGroup>
     <ItemGroup Condition="'$(_RaxBridgeTestProject)' == 'true'">
       <_RaxBridgeTestViewSource Include="@(Compile)"
-        Condition="Exists('%(Compile.FullPath)') and $([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(Compile.FullPath)')), ':\s*(global::)?(RunicArtifex\.Application\.Views\.)?Runic(Window|View)\s*&lt;'))" />
+        Condition="Exists('%(Compile.FullPath)') and $([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(Compile.FullPath)')), ':\s*(global::)?(RunicArtifex\.Application\.Views\.)?Rax(Window|View)\s*&lt;'))" />
     </ItemGroup>
     <PropertyGroup Condition="'$(_RaxBridgeTestProject)' == 'true' and '@(_RaxBridgeTestViewSource)' == ''">
       <RaxApplicationFrontendGenerationEnabled>false</RaxApplicationFrontendGenerationEnabled>
@@ -936,7 +936,7 @@
           Condition="'$(DesignTimeBuild)' != 'true' and '$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxBridgeMarkupTemporary)' != 'true'">
     <ItemGroup Condition="'$(_RaxBridgeDefaultedOff)' == 'true'">
       <_RaxBridgeViewSource Include="@(Compile)"
-        Condition="Exists('%(Compile.FullPath)') and $([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(Compile.FullPath)')), ':\s*(global::)?(RunicArtifex\.Application\.Views\.)?Runic(Window|View)\s*&lt;'))" />
+        Condition="Exists('%(Compile.FullPath)') and $([System.Text.RegularExpressions.Regex]::IsMatch($([System.IO.File]::ReadAllText('%(Compile.FullPath)')), ':\s*(global::)?(RunicArtifex\.Application\.Views\.)?Rax(Window|View)\s*&lt;'))" />
     </ItemGroup>
     <Warning Code="RAXBRIDGE015" Condition="'@(_RaxBridgeViewSource)' != ''"
              File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxbridge015"
