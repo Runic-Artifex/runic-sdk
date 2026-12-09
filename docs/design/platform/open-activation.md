@@ -146,7 +146,9 @@ when the user agrees, and never makes the application the default.
   `update-desktop-database` where installed. An entry of the ID in
   `XDG_DATA_DIRS`, or one without the marker, is the package's: `Conflict`
   with `open-registration-foreign-entry`. A registration replaces the
-  application's earlier one. Flatpak and Snap: `Unavailable`.
+  application's earlier one, also one that a 0.24 application marked with the
+  former spelling `X-Runic-Registered`, which is recognised through 1.0.x <!-- rax-rename: keep -->
+  (D098.1). Flatpak and Snap: `Unavailable`.
 
 ### D-Bus activation
 

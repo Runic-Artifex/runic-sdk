@@ -126,8 +126,8 @@ internal sealed partial class ToolTests
         Equal("RAPPDEV1005", rejected.Code);
         Equal(Runic.CommandLine.CommandExitCategory.CommandFailure, rejected.Category);
         string arguments = string.Join(" ", DevProjectConfiguration.CreateEvaluationArguments(former, "Debug"));
-        foreach (string removed in new[] { "RunicViewsWindowProject", "RunicBridgeFrontendDir", "RunicAssetsFrontendDirectory", "RunicAssetsDist",
-            "RunicApplicationFrontendPackageDirectory", "RunicApplicationFrontendViteDevServerEnabled", ",RunicApplicationFrontendCompiler" })
+        foreach (string removed in new[] { "RunicViewsWindowProject", "RunicBridgeFrontendDir", "RunicAssetsFrontendDirectory", "RunicAssetsDist",  // rax-rename: keep
+            "RunicApplicationFrontendPackageDirectory", "RunicApplicationFrontendViteDevServerEnabled", ",RunicApplicationFrontendCompiler" })  // rax-rename: keep
         {
             DoesNotContain(arguments, removed);
         }
@@ -836,7 +836,7 @@ internal sealed partial class ToolTests
         True(server.ContainsKey(HostProcessController.DevelopmentAssetsVariable), "Mode 1 did not clear the variable.");
         Equal(null, server[HostProcessController.DevelopmentAssetsVariable]);
         // The development document of earlier releases is no longer passed.
-        True(!server.ContainsKey("RUNIC_APPLICATION_DEVELOPMENT_DOCUMENT"), "RUNIC_APPLICATION_DEVELOPMENT_DOCUMENT is still set.");
+        True(!server.ContainsKey("RUNIC_APPLICATION_DEVELOPMENT_DOCUMENT"), "RUNIC_APPLICATION_DEVELOPMENT_DOCUMENT is still set.");  // rax-rename: keep
         Equal("[dev] Assets: " + configuration.FrontendOutputDirectory,
             DevApplication.DescribeAssets(configuration, new DevOptions(null, "Debug", true, true, true, false, [])));
 

@@ -326,6 +326,9 @@ XDG desktop reads at login, and marks it with `X-Runic-Application`. It never
 changes or removes an entry it did not write, and an entry the user turned off
 (`Hidden=true` or `X-GNOME-Autostart-enabled=false`) stays off: enabling reports
 `PermissionDenied`. Disabling removes the entry, and with it the user's choice.
+An entry that a 0.24 application wrote, marked with the former spelling
+`X-Runic-Application`, is the application's own as well, through 1.0.x: <!-- rax-rename: keep -->
+enabling replaces it with an entry in the current form, and disabling removes it.
 
 Inside Flatpak or Snap the entry is out of reach, so `EnableAsync` and
 `DisableAsync` ask the Background portal, which may ask the user and passes the
@@ -351,7 +354,11 @@ the extension's glob in `$XDG_DATA_HOME/mime/packages/<applicationId>.xml`.
 `update-mime-database` and `update-desktop-database` run when they are
 installed; GIO also watches the directories. A file type without a `MimeType`
 uses the database's type for its extension. A registration replaces the
-application's earlier one and never sets a default (`mimeapps.list`).
+application's earlier one and never sets a default (`mimeapps.list`). An entry
+or definition that a 0.24 application wrote, marked with the former spelling
+`X-Runic-Registered`, is the application's own as well, through 1.0.x: <!-- rax-rename: keep -->
+registering replaces it with one in the current form, and unregistering removes
+it.
 
 An entry of the same ID that the application's package installed in
 `XDG_DATA_DIRS`, or one in `XDG_DATA_HOME` without the marker, is refused with

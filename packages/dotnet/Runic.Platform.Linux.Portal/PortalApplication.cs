@@ -69,8 +69,11 @@ public sealed class PortalApplication
     /// </remarks>
     public IDesktopGlobalShortcuts CreateGlobalShortcuts() => new PortalGlobalShortcuts(this);
     /// <summary>Creates login startup for this application. Nothing is registered until it is enabled.</summary>
-    /// <remarks>Outside a sandbox it writes <c>~/.config/autostart/&lt;application ID&gt;.desktop</c>, so it needs the
-    /// application ID; inside Flatpak or Snap it asks the Background portal, which may ask the user.</remarks>
+    /// <remarks>Outside a sandbox it writes <c>~/.config/autostart/&lt;application ID&gt;.desktop</c>, marked
+    /// <c>X-Runic-Application</c>, so it needs the application ID; inside Flatpak or Snap it asks the Background portal,
+    /// which may ask the user. An entry that a 0.24 application wrote carries the marker's spelling from before the
+    /// rename of 0.25; through 1.0.x it is the application's own as well, replaced when enabled and removed when
+    /// disabled.</remarks>
     public IDesktopLoginStartup CreateLoginStartup() => new LinuxLoginStartup(this);
     /// <summary>Creates secret storage in the desktop's Secret Service, such as GNOME Keyring or KeePassXC, or inside a
     /// sandbox without access to it in a file the Secret portal's secret encrypts.</summary>
@@ -170,6 +173,9 @@ public sealed class PortalApplication
     /// then runs <c>update-mime-database</c> and <c>update-desktop-database</c> where they are installed. A registration
     /// replaces the application's earlier one. A file type without a MIME type uses the database's type for its
     /// extension, <see cref="PlatformFailureCode.InvalidData"/> when it has none.</para>
+    /// <para>An entry or definition that a 0.24 application wrote carries the marker's spelling from before the rename of
+    /// 0.25. Through 1.0.x it is the application's own as well: registering replaces it with one that carries the marker
+    /// above, and unregistering removes it.</para>
     /// <para>An entry of this ID that the application's package installed in <c>XDG_DATA_DIRS</c>, or one in
     /// <c>XDG_DATA_HOME</c> without the marker, is <see cref="PlatformFailureCode.Conflict"/> and reports
     /// <c>open-registration-foreign-entry</c>; nothing is written. Inside Flatpak or Snap, whose manifest exports the

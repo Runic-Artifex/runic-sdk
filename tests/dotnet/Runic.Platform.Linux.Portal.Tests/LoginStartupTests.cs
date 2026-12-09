@@ -47,6 +47,44 @@ internal sealed class LoginStartupTests
         finally { if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true); }
     }
 
+    // D098.1: a 0.24 application marked its autostart entry with the marker's former spelling, which the rename of 0.25
+    // keeps here and in LinuxLoginStartup.FormerMarker while it renames LinuxLoginStartup.Marker.
+    private const string FormerApplicationMarker = "X-Runic-Application";  // rax-rename: keep
+
+    [Test, DisplayName("login startup: the autostart entry a 0.24 application wrote is its own, replaced and removed (D098.1)")]
+    public async Task FormerEntryAsync()
+    {
+        string directory = Path.Combine(Path.GetTempPath(), "runic-autostart-" + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            var startup = new LinuxLoginStartup(new PortalApplication("org.example.App"), directory, sandboxed: false);
+            string path = Path.Combine(directory, "org.example.App.desktop");
+            string former = $"[Desktop Entry]\nType=Application\nName=org.example.App\nExec=/opt/app-0.24/app\nX-GNOME-Autostart-enabled=true\n{FormerApplicationMarker}=org.example.App\n";
+            Directory.CreateDirectory(directory);
+
+            // Enabling replaces 0.24's entry with one that carries only the marker of this release.
+            File.WriteAllText(path, former);
+            Check(await startup.IsEnabledAsync() is PlatformResult<bool>.Success { Value: true }, "0.24's entry is on");
+            Check(await startup.EnableAsync(new LoginStartupRequest(["--background"])) is PlatformResult<PlatformUnit>.Success, "enable over 0.24's entry");
+            string entry = File.ReadAllText(path);
+            string[] markers = [.. entry.Split('\n').Where(static line => line.StartsWith("X-", StringComparison.Ordinal) && !line.StartsWith("X-GNOME-", StringComparison.Ordinal))];
+            Check(markers.SequenceEqual([LinuxLoginStartup.Marker + "=org.example.App"]) && !entry.Contains("/opt/app-0.24/app", StringComparison.Ordinal)
+                && entry.Contains(" --background\n", StringComparison.Ordinal), $"replaced by an entry with this release's marker: {entry}");
+            Check(Directory.GetFiles(directory).Length == 1, "no second entry is left");
+
+            // 0.24's entry that the user turned off stays off, as this release's would.
+            File.WriteAllText(path, former.Replace("X-GNOME-Autostart-enabled=true", "X-GNOME-Autostart-enabled=false", StringComparison.Ordinal));
+            Check(await startup.IsEnabledAsync() is PlatformResult<bool>.Success { Value: false }, "0.24's entry is off");
+            Check(await startup.EnableAsync(new LoginStartupRequest([])) is PlatformResult<PlatformUnit>.Failed { Code: PlatformFailureCode.PermissionDenied },
+                "the user's choice in 0.24's entry is not overridden");
+
+            // Disabling removes 0.24's entry.
+            File.WriteAllText(path, former);
+            Check(await startup.DisableAsync() is PlatformResult<PlatformUnit>.Success && !File.Exists(path), "disable removes 0.24's entry");
+        }
+        finally { if (Directory.Exists(directory)) Directory.Delete(directory, recursive: true); }
+    }
+
     [Test, NotInParallel("RUNIC_APPLICATION_EXECUTABLE"), DisplayName("login startup: the entry starts the package's wrapper that RUNIC_APPLICATION_EXECUTABLE names")]
     public async Task WrapperEntryAsync()
     {

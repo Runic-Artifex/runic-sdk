@@ -85,6 +85,63 @@ internal sealed class ActivationTests
         catch (InvalidOperationException error) when (error.Message.Contains("application's ID", StringComparison.Ordinal)) { }
     }
 
+    // D098.1: a 0.24 application marked its entry and MIME definition with the marker's former spelling, which the rename
+    // of 0.25 keeps here and in LinuxOpenRegistration.FormerMarker while it renames LinuxOpenRegistration.Marker.
+    private const string FormerRegisteredMarker = "X-Runic-Registered";  // rax-rename: keep
+
+    [Test, DisplayName("open registration: the entry and MIME definition a 0.24 application wrote are its own, replaced and removed (D098.1)")]
+    public async Task ReplacesAndRemovesFormerEntriesAsync()
+    {
+        using var fixture = new DesktopApplicationsFixture();
+        var tools = new List<string>();
+        var diagnostics = new List<PortalDiagnostic>();
+        var registration = new LinuxOpenRegistration(new PortalApplication(Id, diagnostics.Add), Id, fixture.Options(),
+            (tool, _) => { tools.Add(tool); return true; });
+        var notes = new DesktopOpenRegistration("Notes")
+        {
+            UrlSchemes = ["org.example.notes"], FileTypes = [new(".notes") { MimeType = "application/x-example-notes" }], Executable = "/opt/notes",
+        };
+        string entryPath = Path.Combine(fixture.DataHome, "applications", Id + ".desktop");
+        string mimePath = Path.Combine(fixture.DataHome, "mime", "packages", Id + ".xml");
+
+        // Registering again replaces 0.24's entry and definition with ones that carry only the marker of this release.
+        DesktopApplicationsFixture.Write(entryPath, NotesEntry("Notes 0.24", FormerRegisteredMarker));
+        DesktopApplicationsFixture.Write(mimePath, NotesDefinition(FormerRegisteredMarker));
+        Check(await registration.IsRegisteredAsync(notes) is PlatformResult<bool>.Success { Value: true }, "0.24's entry is the registration");
+        Check(await registration.RegisterAsync(notes) is PlatformResult<PlatformUnit>.Success, "register over 0.24's entry");
+        string entry = File.ReadAllText(entryPath);
+        Check(entry == NotesEntry("Notes", LinuxOpenRegistration.Marker), "one entry, with this release's marker: " + entry);
+        string xml = File.ReadAllText(mimePath);
+        Check(xml == NotesDefinition(LinuxOpenRegistration.Marker), "one definition, with this release's marker: " + xml);
+        Check(Directory.GetFiles(Path.GetDirectoryName(entryPath)!).Length == 1 && Directory.GetFiles(Path.GetDirectoryName(mimePath)!).Length == 1,
+            "no second entry or definition is left");
+        Check(await registration.IsRegisteredAsync(notes) is PlatformResult<bool>.Success { Value: true }, "registered");
+
+        // A definition 0.24 left without an entry goes when the registration defines no type.
+        File.Delete(entryPath);
+        DesktopApplicationsFixture.Write(mimePath, NotesDefinition(FormerRegisteredMarker));
+        var schemes = notes with { FileTypes = [] };
+        Check(await registration.RegisterAsync(schemes) is PlatformResult<PlatformUnit>.Success && !File.Exists(mimePath), "0.24's definition is replaced by none");
+
+        // Unregistering removes 0.24's entry and definition.
+        DesktopApplicationsFixture.Write(entryPath, NotesEntry("Notes 0.24", FormerRegisteredMarker));
+        DesktopApplicationsFixture.Write(mimePath, NotesDefinition(FormerRegisteredMarker));
+        tools.Clear();
+        Check(await registration.UnregisterAsync(notes) is PlatformResult<bool>.Success { Value: true }, "unregister 0.24's entry");
+        Check(!File.Exists(entryPath) && !File.Exists(mimePath), "0.24's entry and definition are removed");
+        Check(tools.SequenceEqual(["update-mime-database", "update-desktop-database"]), "the caches are refreshed: " + string.Join(" | ", tools));
+        Check(diagnostics.Count == 0, "no conflict is reported: " + string.Join(" | ", diagnostics.Select(static diagnostic => diagnostic.Code)));
+    }
+
+    // The entry and the MIME definition RegisterAsync writes for ReplacesAndRemovesFormerEntriesAsync's registration.
+    private static string NotesEntry(string name, string marker) =>
+        $"[Desktop Entry]\nType=Application\nName={name}\nExec=/opt/notes %U\nTerminal=false\n"
+        + $"MimeType=x-scheme-handler/org.example.notes;application/x-example-notes;\n{marker}=true\n";
+
+    private static string NotesDefinition(string marker) =>
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<mime-info xmlns=\"http://www.freedesktop.org/standards/shared-mime-info\">\n"
+        + $"  <!-- {marker}: {Id} -->\n  <mime-type type=\"application/x-example-notes\">\n    <glob pattern=\"*.notes\"/>\n  </mime-type>\n</mime-info>\n";
+
     [Test, DisplayName("D-Bus activation: ActivateAction maps to the Exec arguments of the entry's action")]
     public void MapsDesktopActions()
     {
