@@ -32,7 +32,7 @@ function buildFiles() {
 
 // A former name: an item of the Views targets' rename and removal tables, or the subject of a RAXPA108 rename error.
 const formerNamePatterns = [
-  /<_Runic\w*(?:Renamed|Removed)Name\s+Include="(Runic\w+)"/g,
+  /<_Rax\w*(?:Renamed|Removed)Name\s+Include="(Runic\w+)"/g,
   /The Runic build property (Runic\w+) is renamed/g,
 ];
 
@@ -44,7 +44,7 @@ test("docs/msbuild.md names every public property and item the build files read"
   for (const file of files) {
     const text = readFileSync(file, "utf8");
     // $(Name) reads a property, @(Name) an item; %(Name) is item metadata, which the page lists only for D-Bus.
-    for (const [, name] of text.matchAll(/[$@]\((Runic[A-Za-z0-9]+)/g)) {
+    for (const [, name] of text.matchAll(/[$@]\((Rax[A-Za-z0-9]+)/g)) {
       if (!reads.has(name)) reads.set(name, new Set());
       reads.get(name).add(relative(root, file));
     }
@@ -53,5 +53,5 @@ test("docs/msbuild.md names every public property and item the build files read"
   const missing = [...reads]
     .filter(([name]) => !former.has(name) && !page.includes(`\`${name}\``))
     .map(([name, where]) => `${name} (${[...where].join(", ")})`);
-  assert.deepEqual(missing, [], "add these names to docs/msbuild.md, or start an internal one with _Runic");
+  assert.deepEqual(missing, [], "add these names to docs/msbuild.md, or start an internal one with _Rax");
 });
