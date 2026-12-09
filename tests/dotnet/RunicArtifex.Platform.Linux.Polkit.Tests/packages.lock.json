@@ -84,7 +84,7 @@
       "runicartifex.platform.linux.polkit": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       }
     },
@@ -171,7 +171,7 @@
       "runicartifex.platform.linux.polkit": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       }
     }

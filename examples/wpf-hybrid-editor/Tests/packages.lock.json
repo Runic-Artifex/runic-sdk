@@ -75,14 +75,14 @@
         "dependencies": {
           "CommunityToolkit.Mvvm": "[8.4.2, )",
           "Microsoft.Extensions.DependencyInjection": "[10.0.15, )",
-          "RunicArtifex.Application.Views": "[0.25.0, )"
+          "RunicArtifex.Application.Views": "[0.26.0, )"
         }
       },
       "runicartifex.application.testing": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.TimeProvider.Testing": "[10.11.1, 11.0.0)",
-          "RunicArtifex.Application.Views": "[0.25.0, )"
+          "RunicArtifex.Application.Views": "[0.26.0, )"
         }
       },
       "runicartifex.application.views": {
@@ -90,8 +90,8 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.navigation": {

@@ -25,8 +25,8 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.assets": {
@@ -35,8 +35,8 @@
       "runicartifex.assets.desktop": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )",
-          "RunicArtifex.Desktop": "[0.25.0, )"
+          "RunicArtifex.Assets": "[0.26.0, )",
+          "RunicArtifex.Desktop": "[0.26.0, )"
         }
       },
       "runicartifex.desktop": {
@@ -45,8 +45,8 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
           "Microsoft.Web.WebView2": "[1.0.4370.26, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )",
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )"
         }
       },
       "runicartifex.navigation": {
@@ -62,47 +62,47 @@
       "runicartifex.platform.linux": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Linux.Portal": "[0.25.0, )",
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Linux.Portal": "[0.26.0, )",
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
       "runicartifex.platform.linux.gtk4": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.linux.portal": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )",
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )",
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.macos": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.platform.windows": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "Microsoft.Extensions.Logging.Abstractions": {
@@ -151,8 +151,8 @@
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.assets": {
@@ -161,8 +161,8 @@
       "runicartifex.assets.desktop": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )",
-          "RunicArtifex.Desktop": "[0.25.0, )"
+          "RunicArtifex.Assets": "[0.26.0, )",
+          "RunicArtifex.Desktop": "[0.26.0, )"
         }
       },
       "runicartifex.desktop": {
@@ -171,8 +171,8 @@
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
           "Microsoft.Extensions.Logging.Abstractions": "[10.0.15, )",
           "Microsoft.Web.WebView2": "[1.0.4370.26, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )",
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )"
         }
       },
       "runicartifex.navigation": {
@@ -189,20 +189,20 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.platform.windows": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "Microsoft.Extensions.Logging.Abstractions": {
@@ -249,8 +249,8 @@
       "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.assets": {
@@ -259,16 +259,16 @@
       "runicartifex.assets.desktop": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )",
-          "RunicArtifex.Desktop": "[0.25.0, )"
+          "RunicArtifex.Assets": "[0.26.0, )",
+          "RunicArtifex.Desktop": "[0.26.0, )"
         }
       },
       "runicartifex.desktop": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Web.WebView2": "[1.0.4370.26, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )",
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )"
         }
       },
       "runicartifex.navigation": {
@@ -280,46 +280,46 @@
       "runicartifex.platform.linux": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Linux.Portal": "[0.25.0, )",
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Linux.Portal": "[0.26.0, )",
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
       "runicartifex.platform.linux.gtk4": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.linux.portal": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )",
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )",
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.macos": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.platform.windows": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "Microsoft.Web.WebView2": {
@@ -357,8 +357,8 @@
       "runicartifex.application.views": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Navigation": "[0.25.0, )",
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Navigation": "[0.26.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.assets": {
@@ -367,16 +367,16 @@
       "runicartifex.assets.desktop": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )",
-          "RunicArtifex.Desktop": "[0.25.0, )"
+          "RunicArtifex.Assets": "[0.26.0, )",
+          "RunicArtifex.Desktop": "[0.26.0, )"
         }
       },
       "runicartifex.desktop": {
         "type": "Project",
         "dependencies": {
           "Microsoft.Web.WebView2": "[1.0.4370.26, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )",
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )"
         }
       },
       "runicartifex.navigation": {
@@ -388,20 +388,20 @@
       "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "runicartifex.platform.windows": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "Microsoft.Web.WebView2": {

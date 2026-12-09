@@ -1,6 +1,6 @@
 {
   "name": "@runic-artifex/sveltekit",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "SvelteKit adapter for Runic Artifex Desktop applications",
   "homepage": "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/sveltekit#readme",
   "bugs": {

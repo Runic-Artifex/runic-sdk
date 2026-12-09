@@ -1,6 +1,6 @@
 {
   "name": "@runic-artifex/vite-plugin-rax",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Vite 8 development and DevTools integration for Runic Artifex applications",
   "license": "MIT",
   "type": "module",

@@ -1,19 +1,19 @@
 <Project>
   <PropertyGroup>
-    <RaxSdkVersion>0.25.0</RaxSdkVersion>
+    <RaxSdkVersion>0.26.0</RaxSdkVersion>
     <!-- Last published release; package validation compares shipping libraries with it. -->
     <RaxPackageValidationBaselineVersion>0.25.0</RaxPackageValidationBaselineVersion>
     <!-- RunicArtifex.Application.Views.CsWebUi is the preview package. It depends on the prerelease CsWebUi, so from 1.0
          it ships on a prerelease version of its own; the package, central package management and the rax-app
          template's cswebui host read it here. eng/workspace.json owns it ("version" on the package's entry);
          this is a copy that `bun eng/version.mjs check` compares and `bump` rewrites. -->
-    <RaxCsWebUiPackageVersion Condition="'$(RaxCsWebUiPackageVersion)' == ''">0.25.0-preview.1</RaxCsWebUiPackageVersion>
+    <RaxCsWebUiPackageVersion Condition="'$(RaxCsWebUiPackageVersion)' == ''">0.26.0-preview.1</RaxCsWebUiPackageVersion>
     <!-- Last published RunicArtifex.Application.Views.CsWebUi, its package validation baseline (0.25.0 shipped it as 0.25.0-preview.1).
          Update it with RaxPackageValidationBaselineVersion after each release. -->
     <RaxCsWebUiPackageValidationBaselineVersion>0.25.0-preview.1</RaxCsWebUiPackageValidationBaselineVersion>
     <!-- RunicArtifex.Spelling, an application's own spell checker (D074.10), is a preview package outside the 1.0 promise like
          CsWebUi, on a version of its own; eng/workspace.json owns it ("version" on the package's entry). -->
-    <RaxSpellingPackageVersion Condition="'$(RaxSpellingPackageVersion)' == ''">0.25.0-preview.1</RaxSpellingPackageVersion>
+    <RaxSpellingPackageVersion Condition="'$(RaxSpellingPackageVersion)' == ''">0.26.0-preview.1</RaxSpellingPackageVersion>
     <!-- Last published RunicArtifex.Spelling, its package validation baseline (0.25.0 shipped it as 0.25.0-preview.1).
          Update it with RaxPackageValidationBaselineVersion after each release. -->
     <RaxSpellingPackageValidationBaselineVersion>0.25.0-preview.1</RaxSpellingPackageValidationBaselineVersion>

@@ -178,7 +178,7 @@
       "runicartifex.platform.analyzers.codefixes": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Analyzers": "[0.25.0, )"
+          "RunicArtifex.Platform.Analyzers": "[0.26.0, )"
         }
       },
       "Microsoft.CodeAnalysis.CSharp": {

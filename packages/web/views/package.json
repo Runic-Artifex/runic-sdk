@@ -1,6 +1,6 @@
 {
   "name": "@runic-artifex/views",
-  "version": "0.25.0",
+  "version": "0.26.0",
   "description": "Shared browser runtime for generated Runic Artifex Views clients",
   "license": "MIT",
   "type": "module",

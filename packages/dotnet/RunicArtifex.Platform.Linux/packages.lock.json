@@ -21,21 +21,21 @@
         "type": "Project",
         "dependencies": {
           "Microsoft.Extensions.DependencyInjection.Abstractions": "[10.0.15, )",
-          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
       "runicartifex.platform.linux.portal": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )",
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )",
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "Microsoft.Extensions.DependencyInjection.Abstractions": {
@@ -70,21 +70,21 @@
       "runicartifex.platform.linux.dbus": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )",
+          "RunicArtifex.Platform": "[0.26.0, )",
           "Tmds.DBus.Protocol": "[0.95.2, )"
         }
       },
       "runicartifex.platform.linux.portal": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform.Linux.DBus": "[0.25.0, )",
-          "RunicArtifex.Platform.Runtime": "[0.25.0, )"
+          "RunicArtifex.Platform.Linux.DBus": "[0.26.0, )",
+          "RunicArtifex.Platform.Runtime": "[0.26.0, )"
         }
       },
       "runicartifex.platform.runtime": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Platform": "[0.25.0, )"
+          "RunicArtifex.Platform": "[0.26.0, )"
         }
       },
       "Tmds.DBus.Protocol": {

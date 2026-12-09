@@ -89,13 +89,13 @@
       "runicartifex.assets.aspnetcore": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )"
+          "RunicArtifex.Assets": "[0.26.0, )"
         }
       },
       "runicartifex.assets.packer": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )",
+          "RunicArtifex.Assets": "[0.26.0, )",
           "RunicArtifex.CommandLine": "[0.16.0, )",
           "RunicArtifex.CommandLine.Spectre": "[0.16.0, )"
         }
@@ -214,13 +214,13 @@
       "runicartifex.assets.aspnetcore": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )"
+          "RunicArtifex.Assets": "[0.26.0, )"
         }
       },
       "runicartifex.assets.packer": {
         "type": "Project",
         "dependencies": {
-          "RunicArtifex.Assets": "[0.25.0, )",
+          "RunicArtifex.Assets": "[0.26.0, )",
           "RunicArtifex.CommandLine": "[0.16.0, )",
           "RunicArtifex.CommandLine.Spectre": "[0.16.0, )"
         }
