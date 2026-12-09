@@ -481,8 +481,9 @@ public static class ApplicationInstance
         return new ApplicationLaunch([.. arguments], directory) { PlatformContext = context };
     }
 
-    // The launching process's side of one reply.
-    private sealed class ForwardedLaunchReply(Socket socket, NetworkStream stream) : IForwardedLaunchReply
+    // The launching process's side of one reply. Internal so a test can give it a connection whose reads end as a
+    // socket's may when cancelling closes it (#1503).
+    internal sealed class ForwardedLaunchReply(Socket socket, Stream stream) : IForwardedLaunchReply
     {
         private readonly byte[] _header = new byte[FrameHeader];
         private byte[] _payload = new byte[4096];
@@ -516,7 +517,12 @@ public static class ApplicationInstance
             {
                 switch (await ReadFrameAsync(stream, _header, cancellationToken).ConfigureAwait(false))
                 {
-                    case null: return End(new PlatformResult<int>.Failed(PlatformFailureCode.IOError));
+                    case null:
+                        // Cancelling closes the connection, and a read the socket was already retrying, after a readiness
+                        // notification, then ends at the end of the stream instead of with cancellation (#1503). It was
+                        // cancelled, not ended by the running instance.
+                        cancellationToken.ThrowIfCancellationRequested();
+                        return End(new PlatformResult<int>.Failed(PlatformFailureCode.IOError));
                     case { Type: Message, Length: >= 0 and <= MaxMessage } frame:
                         if (_payload.Length < frame.Length) _payload = new byte[Math.Max(frame.Length, Math.Min(_payload.Length * 2, MaxMessage))];
                         await stream.ReadExactlyAsync(_payload.AsMemory(0, frame.Length), cancellationToken).ConfigureAwait(false);
