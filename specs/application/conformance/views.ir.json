@@ -10,7 +10,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.ListViewModel",
       "name": "List",
       "route": "list",
-      "fingerprint": "F3CC35D9464624C45EC688FA6CF19B7A053DD6562E0D4B64B8924B6D18140DF6",
+      "fingerprint": "29E47ED42833B0DB01B43A49B666443871124C134CF7CF414B90C5A8E3B8C84D",
       "kinds": [
         "list"
       ],
@@ -52,7 +52,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.LogViewModel",
       "name": "Log",
       "route": "log",
-      "fingerprint": "85230C7766F132DEE257879CE19046FF5978F816FCBB97081E8AF86964CF515A",
+      "fingerprint": "D1599AAECCE5FF3FAFF0F2F668BBBBEFF8D86B54027B70E4B62EC9A2BB8D42F4",
       "kinds": [
         "log"
       ],
@@ -91,7 +91,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.NotesViewModel",
       "name": "Notes",
       "route": "notes",
-      "fingerprint": "08582D6B9897E42B12A7BD6A7131C765F247FCE1D9642149E668D16A9789E383",
+      "fingerprint": "BC2720A234959D92C62E86FB548124522DBBEDC3AACDBFFE5EC90E529A3E878B",
       "kinds": [
         "notes"
       ],
@@ -311,7 +311,7 @@
         {
           "name": "Confirm",
           "wire": "confirm",
-          "contract": "08582D6B9897E42B12A7BD6A7131C765F247FCE1D9642149E668D16A9789E383:interaction:Confirm",
+          "contract": "BC2720A234959D92C62E86FB548124522DBBEDC3AACDBFFE5EC90E529A3E878B:interaction:Confirm",
           "input": {
             "direction": "to-page",
             "type": {
@@ -332,7 +332,7 @@
         {
           "name": "Focus",
           "wire": "focus",
-          "contract": "08582D6B9897E42B12A7BD6A7131C765F247FCE1D9642149E668D16A9789E383:request:Focus",
+          "contract": "BC2720A234959D92C62E86FB548124522DBBEDC3AACDBFFE5EC90E529A3E878B:request:Focus",
           "input": {
             "direction": "to-page",
             "type": {
@@ -344,7 +344,7 @@
         {
           "name": "Reveal",
           "wire": "reveal",
-          "contract": "08582D6B9897E42B12A7BD6A7131C765F247FCE1D9642149E668D16A9789E383:request:Reveal",
+          "contract": "BC2720A234959D92C62E86FB548124522DBBEDC3AACDBFFE5EC90E529A3E878B:request:Reveal",
           "input": {
             "direction": "to-page",
             "type": {
@@ -356,7 +356,7 @@
         {
           "name": "Toast",
           "wire": "toast",
-          "contract": "08582D6B9897E42B12A7BD6A7131C765F247FCE1D9642149E668D16A9789E383:request:Toast",
+          "contract": "BC2720A234959D92C62E86FB548124522DBBEDC3AACDBFFE5EC90E529A3E878B:request:Toast",
           "input": {
             "direction": "to-page",
             "type": {
@@ -371,7 +371,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.DetailViewModel",
       "name": "Detail",
       "route": "detail",
-      "fingerprint": "3A750E08D33528FA0D2C24D62BF22C4A0ADB572C971DC23995991083D5CB9C8B",
+      "fingerprint": "837832AC6C6B0C68E86749B8E635FF3AAE13B416185D86FC3409B4DF1D8D668E",
       "kinds": [
         "detail"
       ],
@@ -400,7 +400,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.FormViewModel",
       "name": "Form",
       "route": "form",
-      "fingerprint": "A1268F1C9EDD87BD36C6A6A68E975526B3E4784FFE37169304A578807DA335C1",
+      "fingerprint": "81B5CB36740AACFCF84DE97B627229ED60F0D99ABEC60FBB091F41D7B0F9C7EF",
       "kinds": [
         "form"
       ],
@@ -428,7 +428,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.WizardViewModel",
       "name": "Wizard",
       "route": "wizard",
-      "fingerprint": "453813A8D57E33990D2EBDFA359EB1B2456B7E34777F1734DB74E2EDBCEA916E",
+      "fingerprint": "54AE515A1588A7A66455B59540345FD3BC992128AF64DF9F1B88BCBC866AADFD",
       "kinds": [
         "wizard"
       ],
@@ -466,7 +466,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.InvoiceViewModel",
       "name": "Invoice",
       "route": "invoice",
-      "fingerprint": "40CBE2F282118BD3A9168B59EE41AD6C8740F4FEB9CE6EC8225E1224FBA67C3E",
+      "fingerprint": "DB45253B51E4F5E99C13532966A3610226644F8B9E0FB39589A0285A1B075178",
       "kinds": [
         "invoice"
       ],
@@ -574,7 +574,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.TabsViewModel",
       "name": "Tabs",
       "route": "tabs",
-      "fingerprint": "FA1407D7714F9C446AE2070EEF2B204F1F4F9F620F776D7955CF6F79D4E2498B",
+      "fingerprint": "C172DB0DBDDD5B5253E622BCD4C99003FAFAD64AD84C05AC62F98ADE610B9D57",
       "kinds": [
         "tabs"
       ],
@@ -612,7 +612,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.TabsPageViewModel",
       "name": "Page",
       "route": "page",
-      "fingerprint": "ABE27AD34F9D8D9EB08CB0038AC8691D05B337A55E4A77F1D400AD1B7A28DE63",
+      "fingerprint": "26C40411B5D2D2FD0F5B86A80488CAAE4E81DBF8E30DB09393DFC9D4D2C732AF",
       "kinds": [
         "page"
       ],
@@ -636,7 +636,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.FilesViewModel",
       "name": "Files",
       "route": "files",
-      "fingerprint": "15EE4120814011D209F5D0E19523DD9917AB8EB1FD4E37A30D29F3A31050417F",
+      "fingerprint": "D9C996A428F3EF6A0F49919F1DB545AC0DB55403F8AC5B2EE799D150FB7737D3",
       "kinds": [
         "files"
       ],
@@ -716,7 +716,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.CatalogConformanceViewModel",
       "name": "Catalog",
       "route": "catalog",
-      "fingerprint": "CE79EF2160B2E3F96B231891AB3FF0B547F88C396513BBA9EC62E520E16E1422",
+      "fingerprint": "807138CFB5931D7D585F47E6B4CF46583C5B3133145C9E5A1D6289CE71A8C9E2",
       "kinds": [
         "catalog"
       ],
@@ -744,7 +744,7 @@
       "id": "RunicArtifex.Application.Testing.Tests.Conformance.RetentionViewModel",
       "name": "Retention",
       "route": "retention",
-      "fingerprint": "A33CB37E43A0AA7115DC6558129D83D9E0207985D11B60C883CE085E23214178",
+      "fingerprint": "F81B7D775ED4BC926AEE3BC4F21654B60DC9A63EB049C028F66F8D56C01666D6",
       "kinds": [
         "retention"
       ],

@@ -10,7 +10,7 @@
       "id": "DocumentTabs.DocumentsViewModel",
       "name": "Documents",
       "route": "documents",
-      "fingerprint": "C66AE96C9F5114086269605D5B5F8C87C7CD1A9A46E96B891E5C116EB9478CBE",
+      "fingerprint": "8F5A7D7137E4EFFC1C2CFB84D532CD71B2614996E1F60411F0E6DBCC2B5B29BC",
       "kinds": [
         "documents"
       ],
@@ -50,7 +50,7 @@
       "id": "DocumentTabs.DocumentViewModel",
       "name": "Document",
       "route": "document",
-      "fingerprint": "605BFB3E839F9488947D7DFE86E76C4F046663DA41A8545D9879B8A4529392DE",
+      "fingerprint": "F6D84987CD943B2CD84E3506C9527FB04C9D7A8D28454736AF6FE0AF177CA312",
       "kinds": [
         "document"
       ],
@@ -146,7 +146,7 @@
       "id": "DocumentTabs.DocumentInfoViewModel",
       "name": "DocumentInfo",
       "route": "documentInfo",
-      "fingerprint": "B6F21A043D03A798769DA1E8F8A764928E0F10A389D671552856FCDC44DA086E",
+      "fingerprint": "653420E42A16FE753F65BE1BC5AD33E5D8405968F091B78D4CB3A40DAF871EF0",
       "kinds": [
         "documentInfo"
       ],

@@ -10,7 +10,7 @@
       "id": "MultiWindow.AccountViewModel",
       "name": "Account",
       "route": "account",
-      "fingerprint": "83B16F0DEAEB6321DD543ABE914A54DA44FE9477523EFDD54C9163D5846664A6",
+      "fingerprint": "8FDF1D8DE3516E9539D2E0534DB2E5F104EFE1E720077AE16462263CA8D525E6",
       "kinds": [
         "account"
       ],
@@ -68,7 +68,7 @@
       "id": "MultiWindow.DocumentViewModel",
       "name": "Document",
       "route": "document",
-      "fingerprint": "51CD18A466BC35A16E398B5AE4D0C48FE4F4F452C91A83DB3336829853D66B5A",
+      "fingerprint": "174DDFF3B5DC27796499809B65C58556700F169D6DE623791E0EB95FF8214882",
       "kinds": [
         "document"
       ],
@@ -111,7 +111,7 @@
       "id": "MultiWindow.ProjectViewModel",
       "name": "Project",
       "route": "project",
-      "fingerprint": "A78CC1928F70569A1AE74680DB48F11DC4574EACA71A8734EB13687A437DC6F7",
+      "fingerprint": "CF95FEDA52CF95DC576045B446649116604596D91FC376CB03D5043B3E0AEEFB",
       "kinds": [
         "project"
       ],

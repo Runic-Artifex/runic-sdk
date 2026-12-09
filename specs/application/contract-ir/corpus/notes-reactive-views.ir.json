@@ -10,7 +10,7 @@
       "id": "NotesReactiveViews.ShellViewModel",
       "name": "Shell",
       "route": "shell",
-      "fingerprint": "95972AC7429F155F27626B22C15A70F6E548C5FC40F4331917162D468EDD27BD",
+      "fingerprint": "F9A36679136243438F40857CB121E14F331F69F2BFD007C7DA0D026656D3A686",
       "kinds": [
         "shell"
       ],
@@ -96,7 +96,7 @@
       "id": "NotesReactiveViews.HomeViewModel",
       "name": "Home",
       "route": "home",
-      "fingerprint": "29F1DAF179A1759C31B67D136289887135C4EA8DFE32E14ABEE9DD78CC35C51B",
+      "fingerprint": "4D2816087F348388B62B1DA55A61E5C82E60B40BE832C80853B94B49B0292D5A",
       "kinds": [
         "home"
       ],
@@ -133,7 +133,7 @@
       "id": "NotesReactiveViews.DocumentViewModel",
       "name": "Document",
       "route": "document",
-      "fingerprint": "1819B07C0DD286376A084F1330BA43FC262942C0F2BA8775AA155EAFB85F7480",
+      "fingerprint": "B0BA8CF97AB789B9365346605DCF914C1CE470F383C0BE422017317AB8B750F4",
       "kinds": [
         "document"
       ],
@@ -248,7 +248,7 @@
         {
           "name": "ConfirmLeave",
           "wire": "confirmLeave",
-          "contract": "1819B07C0DD286376A084F1330BA43FC262942C0F2BA8775AA155EAFB85F7480:interaction:ConfirmLeave",
+          "contract": "B0BA8CF97AB789B9365346605DCF914C1CE470F383C0BE422017317AB8B750F4:interaction:ConfirmLeave",
           "input": {
             "direction": "to-page",
             "type": {
@@ -269,7 +269,7 @@
       "id": "NotesReactiveViews.EditorViewModel",
       "name": "Editor",
       "route": "editor",
-      "fingerprint": "1A4F66EED25E319E609D11F39D02A83DC157F1E08643C17BF6F874A996290473",
+      "fingerprint": "7DF8035A71056AB493B029A33E2116ACE2577FFDD6E9EF3B36DBCDF216FC3C51",
       "kinds": [
         "editor",
         "editorCompact"
@@ -378,7 +378,7 @@
         {
           "name": "ConfirmDiscard",
           "wire": "confirmDiscard",
-          "contract": "1A4F66EED25E319E609D11F39D02A83DC157F1E08643C17BF6F874A996290473:interaction:ConfirmDiscard",
+          "contract": "7DF8035A71056AB493B029A33E2116ACE2577FFDD6E9EF3B36DBCDF216FC3C51:interaction:ConfirmDiscard",
           "input": {
             "direction": "to-page",
             "type": {
@@ -399,7 +399,7 @@
       "id": "NotesReactiveViews.PreviewViewModel",
       "name": "Preview",
       "route": "preview",
-      "fingerprint": "AFA3B0E370F04854948C5124324EB3374E419A4AD032252903B0672B09C55853",
+      "fingerprint": "8F1885D44F7C2AD8E213D32DFB24FF35211165F1A4722678B13EAE973F5A0B7D",
       "kinds": [
         "preview"
       ],
@@ -435,7 +435,7 @@
       "id": "NotesReactiveViews.PinnedNoteViewModel",
       "name": "PinnedNote",
       "route": "pinnedNote",
-      "fingerprint": "EC2211058D9F966C59049A3CCBB2C855AEA26DFFC0A8166F154A135F1A6A171D",
+      "fingerprint": "FCD47A0CC3234DC0B54AC67B72046CC809A23F64DC9AD3D94A454C11122BCCF6",
       "kinds": [
         "pinnedNote"
       ],
@@ -459,7 +459,7 @@
       "id": "NotesReactiveViews.PinnedTaskViewModel",
       "name": "PinnedTask",
       "route": "pinnedTask",
-      "fingerprint": "0F6B3548B78DEA08D2A455908298BEC310A757522DD6A3EC712D94C98748CFAB",
+      "fingerprint": "22CEC305A5E5D329068422719C9F41908A647A4584D29C086D9AA8FB93E202A8",
       "kinds": [
         "pinnedTask"
       ],
@@ -575,7 +575,7 @@
         "base": "NavigationArrivalState",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "How the arrival hooks of a committed transition ended (`Arrival`).",
@@ -609,7 +609,7 @@
         "base": "NavigationOutcome",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "A summary of a `NavigationResult` without its .NET content and exception, so a ViewModel can return it to a Runic View, for example as the output of a back command.",
@@ -649,7 +649,7 @@
         "base": "NavigationOutcomeKind",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "How a navigation request ended, as reported by `Kind`.",
@@ -683,7 +683,7 @@
         "base": "NavigationRejection",
         "qualifiers": [
           "Navigation",
-          "Runic"
+          "RunicArtifex"
         ]
       },
       "doc": "Why a navigation request was rejected.",

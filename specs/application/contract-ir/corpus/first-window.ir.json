@@ -10,7 +10,7 @@
       "id": "FirstWindow.CounterViewModel",
       "name": "Counter",
       "route": "counter",
-      "fingerprint": "30290E998AE62616763B2E6C6BFBD3047E5432B62B7D7EF4391417129987F188",
+      "fingerprint": "4D68B0AB6F0908CEA5492001104AA5EB7251CCB96132F23AB0960B870AF00801",
       "kinds": [
         "counter"
       ],

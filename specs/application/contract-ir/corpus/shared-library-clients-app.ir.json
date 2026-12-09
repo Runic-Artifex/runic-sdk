@@ -16,7 +16,7 @@
       "id": "SharedLibraryApp.ShellViewModel",
       "name": "Shell",
       "route": "shell",
-      "fingerprint": "00F58C3DA87D2ED1DD235CE4F19A4981AC50B16108AFADCFB589C96F93830FB1",
+      "fingerprint": "2911FB3B51E31CC34E16E2CCEF60C261889745002A122641B82E084D85B810D4",
       "kinds": [
         "shell"
       ],
@@ -68,7 +68,7 @@
       "id": "SharedUi.AboutViewModel",
       "name": "About",
       "route": "about",
-      "fingerprint": "59BD262627E77B57D380E9F40FFCFBAE605054B146F527F8551AD7D68AFAAF32",
+      "fingerprint": "DFE80135947EFF5C8503C2BB0B40B7AF28EA80583BDC4D61EFBF734B8D698B67",
       "kinds": [
         "about"
       ],
@@ -137,7 +137,7 @@
       "id": "SharedUi.SupportViewModel",
       "name": "Support",
       "route": "support",
-      "fingerprint": "62C6585AA56B889E10B9B0D69FF89D4D62ECC940429BC3D488A9BD7B2A697503",
+      "fingerprint": "22C2E5BFC6A0FF21E3DEB69B0FF2E37C041553D34ADE628E0ED115EDD4617C84",
       "kinds": [
         "support"
       ],
