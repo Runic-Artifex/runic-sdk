@@ -269,7 +269,7 @@
     {
       "name": "Command Line",
       "repository": "Runic-Artifex/command-line",
-      "version": "0.15.0",
+      "version": "0.16.0",
       "nuget": [
         "RunicArtifex.CommandLine",
         "RunicArtifex.CommandLine.*"
@@ -279,7 +279,7 @@
     {
       "name": "Translations",
       "repository": "Runic-Artifex/translations",
-      "version": "0.16.0",
+      "version": "0.17.0",
       "nuget": [
         "RunicArtifex.Translations",
         "RunicArtifex.Translations.*",
