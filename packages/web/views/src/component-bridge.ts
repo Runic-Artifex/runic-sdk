@@ -1,21 +1,21 @@
 // Trusted component mode (host-protocol.md, `region-component/1`): the Bridge of a component, a WebSocket from the host
 // page's document to the guest's surface. The guest admits the upgrade only with the component token as its subprotocol
-// (`runic-desktop.<token>`) and with the host page's origin as `Origin`; no cookie takes part. Over the socket it speaks
+// (`rax-desktop.<token>`) and with the host page's origin as `Origin`; no cookie takes part. Over the socket it speaks
 // the same wire as the guest's own page (Runic Desktop's webui.js): binary packets with an 8-byte header, Views
-// requests as calls of `__runicViews`, and Views pushes as raw data for `__runicViewsPush`. A component never runs
+// requests as calls of `__raxViews`, and Views pushes as raw data for `__raxViewsPush`. A component never runs
 // script that the guest sends and never navigates the host page.
-import type { RunicBridgeClient } from "./transport.js";
+import type { RaxBridgeClient } from "./transport.js";
 
 /** Where a component's Bridge connects: the guest's surface and the component token (`region-component/1`). */
-export interface RunicComponentEndpoint {
+export interface RaxComponentEndpoint {
   /** The WebSocket address of the guest's surface, `ws://` on a loopback address. */
   readonly url: string;
   /** The component token, a bearer credential of the guest. */
   readonly token: string;
 }
 
-/** The Bridge of a component: a {@link RunicBridgeClient} that the element closes when it ends. */
-export interface RunicComponentBridge extends RunicBridgeClient {
+/** The Bridge of a component: a {@link RaxBridgeClient} that the element closes when it ends. */
+export interface RaxComponentBridge extends RaxBridgeClient {
   /** Closes the connection for good: pending requests reject, and it does not connect again. */
   close(): void;
 }
@@ -29,8 +29,8 @@ const commandMulti = 0xF6;
 const commandCheckToken = 0xF5;
 const headerSize = 8;
 const multiChunkSize = 65_500;
-const viewsFunction = "__runicViews";
-const viewsPush = "__runicViewsPush";
+const viewsFunction = "__raxViews";
+const viewsPush = "__raxViewsPush";
 const pingInterval = 20_000;
 const firstRetry = 500;
 const lastRetry = 5_000;
@@ -38,11 +38,11 @@ const lastRetry = 5_000;
 /**
  * Connects a component to its guest with the endpoint that the host page received for it (`hosted-region-content` with
  * the embedding `component`). The connection opens at once and opens again after a loss, until {@link
- * RunicComponentBridge.close} or until the guest refuses the token, as it does once the region was detached.
+ * RaxComponentBridge.close} or until the guest refuses the token, as it does once the region was detached.
  *
  * @throws TypeError when `url` is not a `ws:` or `wss:` address or `token` is empty.
  */
-export function connectComponentBridge(endpoint: RunicComponentEndpoint): RunicComponentBridge {
+export function connectComponentBridge(endpoint: RaxComponentEndpoint): RaxComponentBridge {
   const url = new URL(endpoint?.url ?? "");
   if (url.protocol !== "ws:" && url.protocol !== "wss:") throw new TypeError("A component connects to a ws: or wss: address.");
   const token = endpoint.token;
@@ -148,7 +148,7 @@ export function connectComponentBridge(endpoint: RunicComponentEndpoint): RunicC
   const connect = () => {
     retryTimer = undefined;
     if (closed) return;
-    const current = new WebSocket(url, `runic-desktop.${token}`);
+    const current = new WebSocket(url, `rax-desktop.${token}`);
     current.binaryType = "arraybuffer";
     socket = current;
     current.addEventListener("open", () => {

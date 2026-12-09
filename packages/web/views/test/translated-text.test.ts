@@ -120,7 +120,7 @@ test("a configured runtime formats references in its locale, and a locale switch
 // plugin's development client creates it when it loads, or keeps the one a listener created first, and an in-place
 // update increments `revision` and calls every listener. The channel is followed in a browser only, and by the
 // development build only (README, "Development build").
-const textChannelKey = Symbol.for("runic.translations.text");
+const textChannelKey = Symbol.for("rax.translations.text");
 type TextChannel = { version: number; revision: number; listeners: Set<() => void> };
 function inBrowser(): void {
   const root = globalThis as { window?: unknown };

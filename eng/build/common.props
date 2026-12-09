@@ -1,22 +1,22 @@
 <Project>
   <!--
     Shared managed policy, imported by the component wrappers in this directory.
-    Before importing, a wrapper sets RunicBuildMode from its own build-mode
-    property (named by RunicBuildModeProperty), PackageTags and RunicPolicyIcon.
+    Before importing, a wrapper sets RaxBuildMode from its own build-mode
+    property (named by RaxBuildModeProperty), PackageTags and RaxPolicyIcon.
     Development is the approachable inner loop; CI selects Verification for
     release-grade analysis.
   -->
   <PropertyGroup>
-    <RunicBuildMode Condition="'$(RunicBuildMode)' == '' and '$(CI)' == 'true'">Verification</RunicBuildMode>
-    <RunicBuildMode Condition="'$(RunicBuildMode)' == ''">Development</RunicBuildMode>
-    <RunicVerificationBuild Condition="'$(RunicBuildMode)' == 'Verification'">true</RunicVerificationBuild>
-    <RunicVerificationBuild Condition="'$(RunicVerificationBuild)' == ''">false</RunicVerificationBuild>
-    <RunicTargetFramework>net10.0</RunicTargetFramework>
+    <RaxBuildMode Condition="'$(RaxBuildMode)' == '' and '$(CI)' == 'true'">Verification</RaxBuildMode>
+    <RaxBuildMode Condition="'$(RaxBuildMode)' == ''">Development</RaxBuildMode>
+    <RaxVerificationBuild Condition="'$(RaxBuildMode)' == 'Verification'">true</RaxVerificationBuild>
+    <RaxVerificationBuild Condition="'$(RaxVerificationBuild)' == ''">false</RaxVerificationBuild>
+    <RaxTargetFramework>net10.0</RaxTargetFramework>
 
     <LangVersion>14.0</LangVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <TreatWarningsAsErrors Condition="'$(RunicVerificationBuild)' == 'true'">true</TreatWarningsAsErrors>
+    <TreatWarningsAsErrors Condition="'$(RaxVerificationBuild)' == 'true'">true</TreatWarningsAsErrors>
     <TreatWarningsAsErrors Condition="'$(TreatWarningsAsErrors)' == ''">false</TreatWarningsAsErrors>
     <AnalysisLevel>latest-recommended</AnalysisLevel>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
@@ -34,7 +34,7 @@
     <PackageIcon>icon.png</PackageIcon>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <!-- Libraries leave dependency resolution to their consuming applications. -->
-    <NuGetAudit Condition="'$(RunicVerificationBuild)' == 'true'">true</NuGetAudit>
+    <NuGetAudit Condition="'$(RaxVerificationBuild)' == 'true'">true</NuGetAudit>
     <NuGetAudit Condition="'$(NuGetAudit)' == ''">false</NuGetAudit>
     <!-- NU1900 says the vulnerability data could not be read, as in a locked offline restore; it reports no
          vulnerability, so it stays a warning. Known vulnerabilities (NU1901-NU1904) still fail a verification
@@ -44,6 +44,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <None Include="$(RunicPolicyIcon)" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="$(RaxPolicyIcon)" Pack="true" PackagePath="\" Visible="false" />
   </ItemGroup>
 </Project>

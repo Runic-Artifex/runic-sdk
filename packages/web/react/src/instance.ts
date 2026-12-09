@@ -1,13 +1,13 @@
 import { createContext, createElement, useContext, type ReactNode } from "react";
-import { defaultInstance, type RunicInstance } from "@runic-artifex/views";
+import { defaultInstance, type RaxInstance } from "@runic-artifex/views";
 
-// The Runic instance of a subtree (`createRunicInstance` in @runic-artifex/views). Without a provider it is the page
-// instance, on `globalThis.__runicBridge`, as before instances existed.
-const RunicInstanceContext = createContext<RunicInstance | undefined>(undefined);
+// The Runic instance of a subtree (`createRaxInstance` in @runic-artifex/views). Without a provider it is the page
+// instance, on `globalThis.__raxBridge`, as before instances existed.
+const RaxInstanceContext = createContext<RaxInstance | undefined>(undefined);
 
-export interface RunicInstanceProviderProps {
+export interface RaxInstanceProviderProps {
   /** The instance whose Views, connection state, text and appearance the subtree's hooks use. */
-  readonly instance: RunicInstance;
+  readonly instance: RaxInstance;
   readonly children?: ReactNode;
 }
 
@@ -17,15 +17,15 @@ export interface RunicInstanceProviderProps {
  * renders inside another page, such as an embedded component, wraps its root in it.
  *
  * ```tsx
- * const instance = createRunicInstance({ bridge });
- * root.render(<RunicInstanceProvider instance={instance}><App /></RunicInstanceProvider>);
+ * const instance = createRaxInstance({ bridge });
+ * root.render(<RaxInstanceProvider instance={instance}><App /></RaxInstanceProvider>);
  * ```
  */
-export function RunicInstanceProvider({ instance, children }: RunicInstanceProviderProps): ReactNode {
-  return createElement(RunicInstanceContext.Provider, { value: instance }, children);
+export function RaxInstanceProvider({ instance, children }: RaxInstanceProviderProps): ReactNode {
+  return createElement(RaxInstanceContext.Provider, { value: instance }, children);
 }
 
-/** The Runic instance of the calling component: that of the nearest `RunicInstanceProvider`, or the default instance (`defaultInstance()`): the page instance, or in a component bundle its element's. */
-export function useRunicInstance(): RunicInstance {
-  return useContext(RunicInstanceContext) ?? defaultInstance();
+/** The Runic instance of the calling component: that of the nearest `RaxInstanceProvider`, or the default instance (`defaultInstance()`): the page instance, or in a component bundle its element's. */
+export function useRaxInstance(): RaxInstance {
+  return useContext(RaxInstanceContext) ?? defaultInstance();
 }

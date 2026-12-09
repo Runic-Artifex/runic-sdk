@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.overflow-4097-changes-become-a-set-of-the-field.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "A frame carries at most 4,096 changes. A unit with more replaces the indexed changes of the collection with one set.",

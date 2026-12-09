@@ -2,7 +2,7 @@ import { appearance, onAppearance } from "@runic-artifex/views";
 import { defineHostedRegion } from "@runic-artifex/views/experimental";
 import { connectInstaller } from "./generated/installer";
 
-// <runic-hosted-region>: it reports its size, visibility and focus to the installer's backend over this page's Bridge,
+// <rax-hosted-region>: it reports its size, visibility and focus to the installer's backend over this page's Bridge,
 // and shows the frame or the content for its state.
 defineHostedRegion();
 
@@ -54,8 +54,8 @@ element("restart-check").addEventListener("click", async () => { await installer
 
 // The element's own events: its state, as the page shows it, and the guest page's title, which also names the frame
 // (its accessible name) unless the element has a label.
-const region = document.querySelector("runic-hosted-region")!;
-region.addEventListener("runicregionstatechange", event => {
+const region = document.querySelector("rax-hosted-region")!;
+region.addEventListener("raxregionstatechange", event => {
   const { state, previous } = (event as CustomEvent<{ state: string; previous: string }>).detail;
   console.debug(`check region: ${previous} → ${state}`);
 });

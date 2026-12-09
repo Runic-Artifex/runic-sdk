@@ -25,7 +25,7 @@ const compactViews = { editorCompact: CompactComponent } satisfies ViewRegistry<
             <button data-pane="editor" [attr.aria-current]="state.activePane === 'Editor' ? 'page' : null" (click)="show.run('showEditor')">Editor</button>
             <button data-pane="preview" [attr.aria-current]="state.activePane === 'Preview' ? 'page' : null" (click)="show.run('showPreview')">Preview</button>
           </div>
-          <section id="document-pane" class="card"><runic-view-outlet [content]="state.currentPane" [registry]="paneViews" /></section>
+          <section id="document-pane" class="card"><rax-view-outlet [content]="state.currentPane" [registry]="paneViews" /></section>
           <div class="tabs">
             <button data-save-close (click)="saveAndClose.run()">Save and close</button>
             <button data-close (click)="close.run()">Close</button>
@@ -34,9 +34,9 @@ const compactViews = { editorCompact: CompactComponent } satisfies ViewRegistry<
           @if (saveAndClose.failure(); as failure) { <p data-close-failure role="alert">{{ describeSaveFailure(failure) }}</p> }
         </div>
         @if (state.currentPane?.kind === "editor") {
-          <aside id="same-reference-editor" class="card"><runic-view-outlet [content]="state.currentPane" [registry]="mirrorViews" /></aside>
+          <aside id="same-reference-editor" class="card"><rax-view-outlet [content]="state.currentPane" [registry]="mirrorViews" /></aside>
         }
-        <aside id="compact-pane" class="card"><runic-view-outlet [content]="state.compactNote" [registry]="compactViews" /></aside>
+        <aside id="compact-pane" class="card"><rax-view-outlet [content]="state.compactNote" [registry]="compactViews" /></aside>
       </div>
     } @else { <p>Connecting…</p> }
     @if (show.error() ?? close.error() ?? saveAndClose.error() ?? document.error(); as issue) { <p role="alert">{{ issue }}</p> }

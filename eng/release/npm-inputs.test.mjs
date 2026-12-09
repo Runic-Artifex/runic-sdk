@@ -12,12 +12,12 @@ const workspace = JSON.parse(readFileSync(join(root, 'eng/workspace.json'), 'utf
 
 // A repository with a shared build input and two packages: app depends on lib.
 function repository(callback) {
-  const directory = mkdtempSync(join(tmpdir(), 'runic-npm-inputs-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-npm-inputs-test-'));
   const git = (...args) => execFileSync('git', ['-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', '-c', 'commit.gpgsign=false', ...args],
     { cwd: directory, encoding: 'utf8' }).trim();
   const write = (path, text) => { mkdirSync(dirname(join(directory, path)), { recursive: true }); writeFileSync(join(directory, path), text); };
   const commit = (path, text) => { write(path, text); git('add', '--', path); git('commit', '-q', '-m', `change ${path}`); return git('rev-parse', 'HEAD'); };
-  const manifest = (name, dependencies = {}) => JSON.stringify({ name, version: '1.0.0', repository: 'https://github.com/Runic-Artifex/runic-sdk',
+  const manifest = (name, dependencies = {}) => JSON.stringify({ name, version: '1.0.0', repository: 'https://github.com/Runic-Artifex/sdk',
     files: ['dist'], peerDependencies: dependencies }, null, 2) + '\n';
   const local = { npm: [{ name: '@runic-artifex/app', path: 'packages/web/app' }, { name: '@runic-artifex/lib', path: 'packages/web/lib' }] };
   try {
@@ -49,7 +49,7 @@ test('the real input sets name existing paths and cover what each package\'s bui
   for (const name of Object.keys(extraNpmInputs)) expect(workspace.npm.map(p => p.name)).toContain(name);
   expect(npmInputs('@runic-artifex/react', { root, workspace })).toContain('packages/web/views');
   expect(npmInputs('@runic-artifex/views-translations', { root, workspace }))
-    .toContain('packages/dotnet/Runic.Application.Views.Translations/translations');
+    .toContain('packages/dotnet/RunicArtifex.Application.Views.Translations/translations');
   // tsconfig bases and build-script imports that leave the package directory.
   for (const { name, path } of workspace.npm) {
     const inputs = npmInputs(name, { root, workspace });

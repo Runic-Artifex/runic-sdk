@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <!-- dotnet restore writes packages.lock.json with the exact version and content hash of every NuGet package. -->
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+<!--#if (withNix) -->
+    <!-- flake.nix restores the tests from it in locked mode for linux-x64 and runs them (doCheck). They run under
+         the JIT, also in the NativeAOT package. -->
+    <RuntimeIdentifiers>linux-x64</RuntimeIdentifiers>
+<!--#endif -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit" Version="1.90.6" />
+    <PackageReference Include="RunicArtifex.Application.Testing" Version="__RAX_NUGET_VERSION__" />
+  </ItemGroup>
+  <ItemGroup>
+<!--#if (hasLibrary) -->
+    <!-- The solution builds the application with its frontend. A reference with other properties, such as
+         RaxApplicationFrontendBuildEnabled=false, would build the application a second time, at the same time and
+         into the same folders. The frontend build skips an unchanged frontend. -->
+    <ProjectReference Include="../RaxWindowApp/RaxWindowApp.csproj" />
+<!--#else -->
+    <!-- The tests need the application's assembly, not its built frontend. -->
+    <ProjectReference Include="../RaxWindowApp.csproj" AdditionalProperties="RaxApplicationFrontendBuildEnabled=false" />
+<!--#endif -->
+  </ItemGroup>
+</Project>

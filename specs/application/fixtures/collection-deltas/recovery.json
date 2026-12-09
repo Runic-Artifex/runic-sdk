@@ -7,9 +7,9 @@
       "initial": { "revision": 0, "rows": [], "title": "rows" },
       "steps": [{ "each": [{ "op": "appendRows", "start": 0, "count": 67 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [0, 1] }] },
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [0, 1] }] },
         { "revision": 66, "rows": [{ "$rows": [0, 66] }], "title": "rows" },
-        { "__runicDelta": 1, "baseRevision": 66, "revision": 67, "changes": [{ "$adds": [66, 1] }] }
+        { "__raxDelta": 1, "baseRevision": 66, "revision": 67, "changes": [{ "$adds": [66, 1] }] }
       ],
       "expected": { "revision": 67, "rows": [{ "$rows": [0, 67] }], "title": "rows" }
     },
@@ -19,7 +19,7 @@
       "initial": { "revision": 0, "rows": [], "title": "rows" },
       "steps": [{ "each": [{ "op": "appendRows", "start": 0, "count": 18, "width": 65536 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [0, 1, 65536] }] },
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [0, 1, 65536] }] },
         { "revision": 18, "rows": [{ "$rows": [0, 18, 65536] }], "title": "rows" }
       ],
       "expected": { "revision": 18, "rows": [{ "$rows": [0, 18, 65536] }], "title": "rows" }
@@ -33,13 +33,13 @@
         { "batch": [{ "op": "removeAt", "index": 0 }] }
       ],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
           { "field": "rows", "kind": "add", "index": 1, "oldIndex": -1, "keys": ["2"], "items": [{ "id": 2, "label": "two" }] }
         ] },
-        { "__runicDelta": 1, "baseRevision": 1, "revision": 2, "changes": [
+        { "__raxDelta": 1, "baseRevision": 1, "revision": 2, "changes": [
           { "field": "rows", "kind": "add", "index": 2, "oldIndex": -1, "keys": ["3"], "items": [{ "id": 3, "label": "three" }] }
         ] },
-        { "__runicDelta": 1, "baseRevision": 2, "revision": 3, "changes": [
+        { "__raxDelta": 1, "baseRevision": 2, "revision": 3, "changes": [
           { "field": "rows", "kind": "remove", "index": 0, "oldIndex": 0, "keys": ["1"], "items": [] }
         ] }
       ],
@@ -52,10 +52,10 @@
       "initial": { "revision": 0, "rows": [{ "$rows": [0, 1] }], "title": "rows" },
       "steps": [{ "each": [{ "op": "appendRows", "start": 1, "count": 4 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [1, 1] }] },
-        { "__runicDelta": 1, "baseRevision": 1, "revision": 2, "changes": [{ "$adds": [2, 1] }] },
-        { "__runicDelta": 1, "baseRevision": 2, "revision": 3, "changes": [{ "$adds": [3, 1] }] },
-        { "__runicDelta": 1, "baseRevision": 3, "revision": 4, "changes": [{ "$adds": [4, 1] }] }
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [1, 1] }] },
+        { "__raxDelta": 1, "baseRevision": 1, "revision": 2, "changes": [{ "$adds": [2, 1] }] },
+        { "__raxDelta": 1, "baseRevision": 2, "revision": 3, "changes": [{ "$adds": [3, 1] }] },
+        { "__raxDelta": 1, "baseRevision": 3, "revision": 4, "changes": [{ "$adds": [4, 1] }] }
       ],
       "dropped": [1],
       "recovery": { "revision": 3, "rows": [{ "$rows": [0, 4] }], "title": "rows" },
@@ -67,9 +67,9 @@
       "initial": { "revision": 0, "rows": [{ "$rows": [0, 1] }], "title": "rows" },
       "steps": [{ "each": [{ "op": "appendRows", "start": 1, "count": 3 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [1, 1] }] },
-        { "__runicDelta": 1, "baseRevision": 1, "revision": 2, "changes": [{ "$adds": [2, 1] }] },
-        { "__runicDelta": 1, "baseRevision": 2, "revision": 3, "changes": [{ "$adds": [3, 1] }] }
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [{ "$adds": [1, 1] }] },
+        { "__raxDelta": 1, "baseRevision": 1, "revision": 2, "changes": [{ "$adds": [2, 1] }] },
+        { "__raxDelta": 1, "baseRevision": 2, "revision": 3, "changes": [{ "$adds": [3, 1] }] }
       ],
       "dropped": [1],
       "failedReads": 1,

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.a-normalizing-setter-is-the-base-of-the-next-splice.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer","client"],
   "description": "The notes View's title setter trims whitespace. A trailing space typed at the end changes nothing; once its edit settled, the next keystroke is a splice against the producer's normalized value at the route's revision.",

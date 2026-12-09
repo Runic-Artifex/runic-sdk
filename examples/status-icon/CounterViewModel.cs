@@ -1,8 +1,8 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
 
 namespace StatusIconSample;
 
@@ -13,10 +13,10 @@ public sealed class CounterViewModel : ReactiveObject, IDisposable
 
     public static int Disposals => Volatile.Read(ref _disposals);
 
-    // No scheduler argument: AddRunicReactiveModelContext makes ReactiveUI deliver the
-    // command's notifications on the window's model context. IRunicWindowPresentation is this Window as it appears on
+    // No scheduler argument: AddRaxReactiveModelContext makes ReactiveUI deliver the
+    // command's notifications on the window's model context. IRaxWindowPresentation is this Window as it appears on
     // the desktop, on every host: hiding it leaves the application in the status area, and the icon presents it again.
-    public CounterViewModel(IRunicWindowPresentation window)
+    public CounterViewModel(IRaxWindowPresentation window)
     {
         IncrementCommand = ReactiveCommand.Create(() => { Count++; });
         HideCommand = ReactiveCommand.CreateFromTask(async token => { await window.SetVisibleAsync(false, token); });

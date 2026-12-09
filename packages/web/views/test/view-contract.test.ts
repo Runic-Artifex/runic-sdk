@@ -4,11 +4,11 @@
 // 0.24 names no contract, and the production build neither lists the feature nor checks a contract it receives.
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import type { BridgeDiagnostic, RunicBridgeClient } from "../dist/index.js";
+import type { BridgeDiagnostic, RaxBridgeClient } from "../dist/index.js";
 import * as production from "../dist/generated.js";
 import { development, developmentGenerated, developmentWire as bridgeWire } from "./support/development.js";
 
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const pageContract = "Demo.EditorViewModel:PAGE1";
 type State = { readonly title: string };
@@ -17,7 +17,7 @@ const members = { title: bridgeWire.string };
 function reset(): void {
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  delete host["__runicBridge"];
+  delete host["__raxBridge"];
 }
 
 afterEach(reset);
@@ -29,7 +29,7 @@ afterEach(reset);
 function installBridge(bridgeContract: string | undefined) {
   const requests: Record<string, unknown>[] = [];
   let uses = false;
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => true,
     onConnectionChange(report) { report(true); return () => {}; },
     onMessage() { return () => {}; },
@@ -47,7 +47,7 @@ function installBridge(bridgeContract: string | undefined) {
       return JSON.stringify({ ok: true, revision: 1 });
     },
   };
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   return {
     requests,
     hello: () => requests.find(request => request["kind"] === "hello")!,
@@ -121,8 +121,8 @@ test("a Bridge before 0.24, which names no contract, does not trip the check", a
 test("the production build lists no view-contract/1 and does not compare contracts", async () => {
   const bridge = installBridge("Demo.EditorViewModel:APP22");
   // A producer that sent a contract anyway: the production build ignores the member.
-  const request = (host["__runicBridge"] as RunicBridgeClient).request;
-  (host["__runicBridge"] as { request: RunicBridgeClient["request"] }).request = async text => {
+  const request = (host["__raxBridge"] as RaxBridgeClient).request;
+  (host["__raxBridge"] as { request: RaxBridgeClient["request"] }).request = async text => {
     const reply = await request(text);
     return (JSON.parse(text) as { kind: string }).kind !== "open" ? reply
       : JSON.stringify({ ...JSON.parse(reply) as object, contract: "Demo.EditorViewModel:APP22" });

@@ -11,9 +11,9 @@ import { root } from '../run.mjs';
 const workflow = Bun.YAML.parse(readFileSync(resolve(root, '.github/workflows/train-feed-exit.yml'), 'utf8'));
 const [apply, push] = ['Apply the checked patch', 'Push the branch and open or update the pull request']
   .map(name => workflow.jobs.open.steps.find(step => step.name === name).run);
-const REPOSITORY = 'Runic-Artifex/runic-sdk';
+const REPOSITORY = 'Runic-Artifex/sdk';
 const marker = `<!-- train-handoff: feed-exit translations=0.15.0@${'e'.repeat(40)} -->`;
-const props = attribute => `<Project>\n  <PackageVersion Include="Runic.Translations" Version="0.15.0"${attribute} />\n</Project>\n`;
+const props = attribute => `<Project>\n  <PackageVersion Include="RunicArtifex.Translations" Version="0.15.0"${attribute} />\n</Project>\n`;
 
 const STUB = `#!/usr/bin/env bash
 # gh api <path> [--jq <filter>], gh pr list|create|edit, answered from $STUB_DIR.
@@ -115,7 +115,7 @@ test('a real run pushes the branch as the App\'s bot and opens the pull request'
     assert.equal(run.git(run.origin, 'show', '-s', '--format=%an <%ae>|%P|%s', pushed),
       `runic-artifex-train[bot] <42+runic-artifex-train[bot]@users.noreply.github.com>|${run.base}|Train feed exit: Translations 0.15.0 from nuget.org`);
     assert.equal(run.git(run.origin, 'show', `${pushed}:Directory.Packages.props`), props('').trim());
-    assert.match(run.calls(), /^pr create --repo Runic-Artifex\/runic-sdk --base main --head train-bot\/feed-exit --title Train feed exit: Translations 0\.15\.0 from nuget\.org --body-file /);
+    assert.match(run.calls(), /^pr create --repo Runic-Artifex\/sdk --base main --head train-bot\/feed-exit --title Train feed exit: Translations 0\.15\.0 from nuget\.org --body-file /);
   } finally {
     run.done();
   }
@@ -129,7 +129,7 @@ test('an open pull request whose branch has the same tree only gets its body ref
     assert.equal(result.status, 0, result.stderr);
     assert.match(result.stdout, /Leave train-bot\/feed-exit at [0-9a-f]{40} \(the same tree\), then update #5\./);
     assert.equal(run.remote(), before);
-    assert.match(run.calls(), /^pr edit 5 --repo Runic-Artifex\/runic-sdk --title /);
+    assert.match(run.calls(), /^pr edit 5 --repo Runic-Artifex\/sdk --title /);
   } finally {
     run.done();
   }

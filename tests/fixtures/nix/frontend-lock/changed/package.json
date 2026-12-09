@@ -1,5 +1,5 @@
 {
-  "name": "runic-frontend-lock-fixture",
+  "name": "runic-artifex-frontend-lock-fixture",
   "private": true,
   "dependencies": {
     "is-number": "6.0.0"

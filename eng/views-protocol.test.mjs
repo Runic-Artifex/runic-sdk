@@ -7,17 +7,17 @@ import { root } from "./run.mjs";
 // Since Views protocol 3, .NET answers a released View `released`.
 // `disconnected` is client-only (the Bridge is not connected), so no .NET wire code sends it.
 const wirePackages = [
-  "Runic.Application.Views",
-  "Runic.Application.Views.CsWebUi",
-  "Runic.Application.Views.Desktop",
-  "Runic.Application.Views.Wpf",
-  "Runic.Desktop",
+  "RunicArtifex.Application.Views",
+  "RunicArtifex.Application.Views.CsWebUi",
+  "RunicArtifex.Application.Views.Desktop",
+  "RunicArtifex.Application.Views.Wpf",
+  "RunicArtifex.Desktop",
 ];
 
 function* sources(directory) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (entry.name === "bin" || entry.name === "obj") continue;
-    // The Runic host protocol (Runic.Application.Views.Desktop/Hosting) is another protocol, whose region-page push
+    // The Runic host protocol (RunicArtifex.Application.Views.Desktop/Hosting) is another protocol, whose region-page push
     // names a page as disconnected (specs/desktop/host-protocol.md, region-page).
     if (entry.name === "Hosting") continue;
     const path = join(directory, entry.name);
@@ -42,7 +42,7 @@ test("no .NET Views, Desktop or CS-WebUI code sends the wire token disconnected"
 // The .NET producer and the npm client speak the specification's version; the engineering job fails when one of
 // them moves without the other.
 test("the .NET runtime, the npm runtime and the specification name one protocol version", () => {
-  const dotnet = readFileSync(resolve(root, "packages/dotnet/Runic.Application.Views/Generated/BridgeRuntime.cs"), "utf8")
+  const dotnet = readFileSync(resolve(root, "packages/dotnet/RunicArtifex.Application.Views/Generated/BridgeRuntime.cs"), "utf8")
     .match(/public const int Version = (\d+);/)?.[1];
   const npm = readFileSync(resolve(root, "packages/web/views/src/version.ts"), "utf8").match(/export const bridgeProtocol = (\d+);/)?.[1];
   const spec = readFileSync(resolve(root, "specs/application/README.md"), "utf8").match(/This is the Runic Application Views protocol, version (\d+),/)?.[1];
@@ -67,7 +67,7 @@ test("the specification's appearance override members are the npm store's", () =
 });
 
 // hosted-regions/1's `colorScheme` (0.19): both content rows and the update row carry it, with the values the
-// <runic-hosted-region> client reads.
+// <rax-hosted-region> client reads.
 test("the specification's hosted region colorScheme is in the content and update pushes the client reads", () => {
   const spec = readFileSync(resolve(root, "specs/application/README.md"), "utf8").split("\n");
   const rows = spec.filter(line => /^\| `hosted-region-(content|update)` \|/.test(line));

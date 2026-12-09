@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "presentations.a-first-close-without-a-timeout-with-presented-pages-is-unacknowledged.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "presentations",
   "roles": ["producer"],
   "description": "A first close without a timeout (timeout 0) pushes closing to a connection that uses presented/1 and waits neither for its reply nor for the work, so it reports the close unacknowledged (D089.29; README, \"Window close\"). A close that pushed closing to no connection is acknowledged; this one pushed it.",

@@ -1,0 +1,1117 @@
+#nullable enable
+override RunicArtifex.Desktop.DesktopAvailabilityResult.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopAvailabilityResult.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopAvailabilityResult.ToString() -> string!
+override RunicArtifex.Desktop.DesktopDiagnostic.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopDiagnostic.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopDiagnostic.ToString() -> string!
+override RunicArtifex.Desktop.DesktopHostOptions.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopHostOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopHostOptions.ToString() -> string!
+override RunicArtifex.Desktop.DesktopPresentationAvailability.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopPresentationAvailability.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopPresentationAvailability.ToString() -> string!
+override RunicArtifex.Desktop.DesktopPresentationPreflight.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopPresentationPreflight.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopPresentationPreflight.ToString() -> string!
+override RunicArtifex.Desktop.DesktopSecurityPolicy.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopSecurityPolicy.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopSecurityPolicy.ToString() -> string!
+override RunicArtifex.Desktop.DesktopSurfaceOptions.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopSurfaceOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopSurfaceOptions.ToString() -> string!
+override RunicArtifex.Desktop.DesktopWindowOptions.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopWindowOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopWindowOptions.ToString() -> string!
+override RunicArtifex.Desktop.LinuxDesktopOptions.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.LinuxDesktopOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.LinuxDesktopOptions.ToString() -> string!
+override RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.GetHashCode() -> int
+override RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.ToString() -> string!
+RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Any = 0 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Brave = 7 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Chrome = 1 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Chromium = 5 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.ChromiumBased = 11 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Edge = 3 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Embedded = 12 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Epic = 9 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Firefox = 2 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Opera = 6 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Safari = 4 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Vivaldi = 8 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.BrowserKind.Yandex = 10 -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.ContentHandler
+RunicArtifex.Desktop.ContentRequest
+RunicArtifex.Desktop.ContentRequest.CancellationReason.get -> RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.ContentRequest.Headers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RunicArtifex.Desktop.ContentRequest.Method.get -> string!
+RunicArtifex.Desktop.ContentRequest.Path.get -> string!
+RunicArtifex.Desktop.ContentRequest.Services.get -> System.IServiceProvider!
+RunicArtifex.Desktop.ContentResponse
+RunicArtifex.Desktop.ContentResponse.Body.get -> System.ReadOnlyMemory<byte>
+RunicArtifex.Desktop.ContentResponse.ContentLength.get -> long?
+RunicArtifex.Desktop.ContentResponse.ContentResponse(System.ReadOnlyMemory<byte> body, string? contentType = null, int statusCode = 200, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? headers = null) -> void
+RunicArtifex.Desktop.ContentResponse.ContentType.get -> string?
+RunicArtifex.Desktop.ContentResponse.Headers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>?
+RunicArtifex.Desktop.ContentResponse.IsStreaming.get -> bool
+RunicArtifex.Desktop.ContentResponse.StatusCode.get -> int
+RunicArtifex.Desktop.ContentStreamFactory
+RunicArtifex.Desktop.DesktopAvailabilityResult
+RunicArtifex.Desktop.DesktopAvailabilityResult.<Clone>$() -> RunicArtifex.Desktop.DesktopAvailabilityResult!
+RunicArtifex.Desktop.DesktopAvailabilityResult.Deconstruct(out string! Platform, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopPresentationAvailability!>! Presentations) -> void
+RunicArtifex.Desktop.DesktopAvailabilityResult.DesktopAvailabilityResult(string! Platform, System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopPresentationAvailability!>! Presentations) -> void
+RunicArtifex.Desktop.DesktopAvailabilityResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.DesktopAvailabilityResult.Equals(RunicArtifex.Desktop.DesktopAvailabilityResult? other) -> bool
+RunicArtifex.Desktop.DesktopAvailabilityResult.IsReady.get -> bool
+RunicArtifex.Desktop.DesktopAvailabilityResult.Platform.get -> string!
+RunicArtifex.Desktop.DesktopAvailabilityResult.Platform.init -> void
+RunicArtifex.Desktop.DesktopAvailabilityResult.Presentations.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopPresentationAvailability!>!
+RunicArtifex.Desktop.DesktopAvailabilityResult.Presentations.init -> void
+RunicArtifex.Desktop.DesktopClientAdmission
+RunicArtifex.Desktop.DesktopClientAdmission.Multiple = 1 -> RunicArtifex.Desktop.DesktopClientAdmission
+RunicArtifex.Desktop.DesktopClientAdmission.Single = 0 -> RunicArtifex.Desktop.DesktopClientAdmission
+RunicArtifex.Desktop.DesktopDiagnostic
+RunicArtifex.Desktop.DesktopDiagnostic.<Clone>$() -> RunicArtifex.Desktop.DesktopDiagnostic!
+RunicArtifex.Desktop.DesktopDiagnostic.Category.get -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopDiagnostic.Category.init -> void
+RunicArtifex.Desktop.DesktopDiagnostic.Code.get -> string!
+RunicArtifex.Desktop.DesktopDiagnostic.Code.init -> void
+RunicArtifex.Desktop.DesktopDiagnostic.CorrelationId.get -> string!
+RunicArtifex.Desktop.DesktopDiagnostic.CorrelationId.init -> void
+RunicArtifex.Desktop.DesktopDiagnostic.Deconstruct(out RunicArtifex.Desktop.DesktopErrorCategory Category, out string! Code, out string! Message, out bool Retryable, out string! CorrelationId, out string? Remediation) -> void
+RunicArtifex.Desktop.DesktopDiagnostic.DesktopDiagnostic(RunicArtifex.Desktop.DesktopErrorCategory Category, string! Code, string! Message, bool Retryable, string! CorrelationId = "", string? Remediation = null) -> void
+RunicArtifex.Desktop.DesktopDiagnostic.Equals(RunicArtifex.Desktop.DesktopDiagnostic? other) -> bool
+RunicArtifex.Desktop.DesktopDiagnostic.Message.get -> string!
+RunicArtifex.Desktop.DesktopDiagnostic.Message.init -> void
+RunicArtifex.Desktop.DesktopDiagnostic.Remediation.get -> string?
+RunicArtifex.Desktop.DesktopDiagnostic.Remediation.init -> void
+RunicArtifex.Desktop.DesktopDiagnostic.Retryable.get -> bool
+RunicArtifex.Desktop.DesktopDiagnostic.Retryable.init -> void
+RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.AuthenticationDenied = 4 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.Cancelled = 9 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.CapabilityDenied = 6 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.Conflict = 8 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.HostStopping = 12 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.InvalidArgument = 0 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.InvalidFrame = 2 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.InvalidState = 1 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.LimitExceeded = 3 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.NotFound = 7 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.OperationFailed = 14 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.OriginDenied = 5 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.TimedOut = 10 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.TransportClosed = 11 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopErrorCategory.Unavailable = 13 -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopEventLoop
+RunicArtifex.Desktop.DesktopException
+RunicArtifex.Desktop.DesktopException.Category.get -> RunicArtifex.Desktop.DesktopErrorCategory
+RunicArtifex.Desktop.DesktopException.Code.get -> string!
+RunicArtifex.Desktop.DesktopException.CorrelationId.get -> string!
+RunicArtifex.Desktop.DesktopException.DesktopException(RunicArtifex.Desktop.DesktopErrorCategory category, string! code, string! message, bool retryable = false, System.Exception? innerException = null, string? correlationId = null) -> void
+RunicArtifex.Desktop.DesktopException.Retryable.get -> bool
+RunicArtifex.Desktop.DesktopHost
+RunicArtifex.Desktop.DesktopHost.CreateSurfaceAsync(RunicArtifex.Desktop.DesktopSurfaceOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Desktop.DesktopSurface!>
+RunicArtifex.Desktop.DesktopHost.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopHost.GetPresentationPreflight(RunicArtifex.Desktop.DesktopWindowOptions? options = null) -> RunicArtifex.Desktop.DesktopPresentationPreflight!
+RunicArtifex.Desktop.DesktopHost.Port.get -> int
+RunicArtifex.Desktop.DesktopHostOptions
+RunicArtifex.Desktop.DesktopHostOptions.<Clone>$() -> RunicArtifex.Desktop.DesktopHostOptions!
+RunicArtifex.Desktop.DesktopHostOptions.BrowserFolder.get -> string?
+RunicArtifex.Desktop.DesktopHostOptions.BrowserFolder.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.ConfigureServices.get -> System.Action<Microsoft.Extensions.DependencyInjection.IServiceCollection!>?
+RunicArtifex.Desktop.DesktopHostOptions.ConfigureServices.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.ConnectionTimeout.get -> System.TimeSpan
+RunicArtifex.Desktop.DesktopHostOptions.ConnectionTimeout.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.DesktopHostOptions() -> void
+RunicArtifex.Desktop.DesktopHostOptions.DiagnosticSink.get -> System.Action<RunicArtifex.Desktop.DesktopDiagnostic!>?
+RunicArtifex.Desktop.DesktopHostOptions.DiagnosticSink.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.Equals(RunicArtifex.Desktop.DesktopHostOptions? other) -> bool
+RunicArtifex.Desktop.DesktopHostOptions.Linux.get -> RunicArtifex.Desktop.LinuxDesktopOptions!
+RunicArtifex.Desktop.DesktopHostOptions.Linux.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.NetworkExposure.get -> RunicArtifex.Desktop.DesktopNetworkExposure
+RunicArtifex.Desktop.DesktopHostOptions.NetworkExposure.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.Port.get -> int
+RunicArtifex.Desktop.DesktopHostOptions.Port.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.Security.get -> RunicArtifex.Desktop.DesktopSecurityPolicy!
+RunicArtifex.Desktop.DesktopHostOptions.Security.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.WaitForConnection.get -> bool
+RunicArtifex.Desktop.DesktopHostOptions.WaitForConnection.init -> void
+RunicArtifex.Desktop.DesktopNetworkExposure
+RunicArtifex.Desktop.DesktopNetworkExposure.AllInterfaces = 1 -> RunicArtifex.Desktop.DesktopNetworkExposure
+RunicArtifex.Desktop.DesktopNetworkExposure.Loopback = 0 -> RunicArtifex.Desktop.DesktopNetworkExposure
+RunicArtifex.Desktop.DesktopPermissionGrant
+RunicArtifex.Desktop.DesktopPermissionGrant.MediaCapture = 1 -> RunicArtifex.Desktop.DesktopPermissionGrant
+RunicArtifex.Desktop.DesktopPermissionGrant.None = 0 -> RunicArtifex.Desktop.DesktopPermissionGrant
+RunicArtifex.Desktop.DesktopPlatform
+RunicArtifex.Desktop.DesktopPresentationAvailability
+RunicArtifex.Desktop.DesktopPresentationAvailability.<Clone>$() -> RunicArtifex.Desktop.DesktopPresentationAvailability!
+RunicArtifex.Desktop.DesktopPresentationAvailability.Browser.get -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.DesktopPresentationAvailability.Browser.init -> void
+RunicArtifex.Desktop.DesktopPresentationAvailability.Capabilities.get -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopPresentationAvailability.Capabilities.init -> void
+RunicArtifex.Desktop.DesktopPresentationAvailability.Equals(RunicArtifex.Desktop.DesktopPresentationAvailability? other) -> bool
+RunicArtifex.Desktop.DesktopPresentationAvailability.ExecutablePath.get -> string?
+RunicArtifex.Desktop.DesktopPresentationAvailability.ExecutablePath.init -> void
+RunicArtifex.Desktop.DesktopPresentationAvailability.IsAvailable.get -> bool
+RunicArtifex.Desktop.DesktopPresentationAvailability.IsAvailable.init -> void
+RunicArtifex.Desktop.DesktopPresentationPolicy
+RunicArtifex.Desktop.DesktopPresentationPolicy.EmbeddedThenBrowser = 1 -> RunicArtifex.Desktop.DesktopPresentationPolicy
+RunicArtifex.Desktop.DesktopPresentationPolicy.RequestedOnly = 0 -> RunicArtifex.Desktop.DesktopPresentationPolicy
+RunicArtifex.Desktop.DesktopPresentationPreflight
+RunicArtifex.Desktop.DesktopPresentationPreflight.<Clone>$() -> RunicArtifex.Desktop.DesktopPresentationPreflight!
+RunicArtifex.Desktop.DesktopPresentationPreflight.Deconstruct(out RunicArtifex.Desktop.BrowserKind RequestedBrowser, out RunicArtifex.Desktop.DesktopPresentationPolicy PresentationPolicy, out RunicArtifex.Desktop.DesktopPresentationAvailability! Preferred, out RunicArtifex.Desktop.DesktopPresentationAvailability? Fallback) -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.DesktopPresentationPreflight(RunicArtifex.Desktop.BrowserKind RequestedBrowser, RunicArtifex.Desktop.DesktopPresentationPolicy PresentationPolicy, RunicArtifex.Desktop.DesktopPresentationAvailability! Preferred, RunicArtifex.Desktop.DesktopPresentationAvailability? Fallback) -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.Equals(RunicArtifex.Desktop.DesktopPresentationPreflight? other) -> bool
+RunicArtifex.Desktop.DesktopPresentationPreflight.Fallback.get -> RunicArtifex.Desktop.DesktopPresentationAvailability?
+RunicArtifex.Desktop.DesktopPresentationPreflight.Fallback.init -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.IsAvailable.get -> bool
+RunicArtifex.Desktop.DesktopPresentationPreflight.IsPreferredAvailable.get -> bool
+RunicArtifex.Desktop.DesktopPresentationPreflight.Preferred.get -> RunicArtifex.Desktop.DesktopPresentationAvailability!
+RunicArtifex.Desktop.DesktopPresentationPreflight.Preferred.init -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.PresentationPolicy.get -> RunicArtifex.Desktop.DesktopPresentationPolicy
+RunicArtifex.Desktop.DesktopPresentationPreflight.PresentationPolicy.init -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.RequestedBrowser.get -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.DesktopPresentationPreflight.RequestedBrowser.init -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.WouldFallBack.get -> bool
+RunicArtifex.Desktop.DesktopSecurityPolicy
+RunicArtifex.Desktop.DesktopSecurityPolicy.<Clone>$() -> RunicArtifex.Desktop.DesktopSecurityPolicy!
+RunicArtifex.Desktop.DesktopSecurityPolicy.AdditionalOrigins.get -> System.Collections.Generic.IReadOnlyList<System.Uri!>!
+RunicArtifex.Desktop.DesktopSecurityPolicy.AdditionalOrigins.init -> void
+RunicArtifex.Desktop.DesktopSecurityPolicy.AllowMissingOrigin.get -> bool
+RunicArtifex.Desktop.DesktopSecurityPolicy.AllowMissingOrigin.init -> void
+RunicArtifex.Desktop.DesktopSecurityPolicy.ClientAdmission.get -> RunicArtifex.Desktop.DesktopClientAdmission
+RunicArtifex.Desktop.DesktopSecurityPolicy.ClientAdmission.init -> void
+RunicArtifex.Desktop.DesktopSecurityPolicy.DesktopSecurityPolicy() -> void
+RunicArtifex.Desktop.DesktopSecurityPolicy.Equals(RunicArtifex.Desktop.DesktopSecurityPolicy? other) -> bool
+RunicArtifex.Desktop.DesktopSecurityPolicy.RequireSessionCredential.get -> bool
+RunicArtifex.Desktop.DesktopSecurityPolicy.RequireSessionCredential.init -> void
+RunicArtifex.Desktop.DesktopSurface
+RunicArtifex.Desktop.DesktopSurface.CloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopSurface.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopSurface.OpenWindowAsync(RunicArtifex.Desktop.DesktopWindowOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Desktop.DesktopWindow!>
+RunicArtifex.Desktop.DesktopSurface.Url.get -> System.Uri!
+RunicArtifex.Desktop.DesktopSurfaceOptions
+RunicArtifex.Desktop.DesktopSurfaceOptions.<Clone>$() -> RunicArtifex.Desktop.DesktopSurfaceOptions!
+RunicArtifex.Desktop.DesktopSurfaceOptions.Content.init -> void
+RunicArtifex.Desktop.DesktopSurfaceOptions.DesktopSurfaceOptions() -> void
+RunicArtifex.Desktop.DesktopSurfaceOptions.Equals(RunicArtifex.Desktop.DesktopSurfaceOptions? other) -> bool
+RunicArtifex.Desktop.DesktopSurfaceOptions.Path.get -> string?
+RunicArtifex.Desktop.DesktopSurfaceOptions.Path.init -> void
+RunicArtifex.Desktop.DesktopSurfaceOptions.Security.get -> RunicArtifex.Desktop.DesktopSecurityPolicy?
+RunicArtifex.Desktop.DesktopSurfaceOptions.Security.init -> void
+RunicArtifex.Desktop.DesktopSurfaceOptions.UseIsolatedListener.get -> bool
+RunicArtifex.Desktop.DesktopSurfaceOptions.UseIsolatedListener.init -> void
+RunicArtifex.Desktop.DesktopWindow
+RunicArtifex.Desktop.DesktopWindow.Browser.get -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.DesktopWindow.Capabilities.get -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindow.CheckNativeAccess() -> bool
+RunicArtifex.Desktop.DesktopWindow.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.IsOpen.get -> bool
+RunicArtifex.Desktop.DesktopWindow.NativeHandle.get -> nint
+RunicArtifex.Desktop.DesktopWindow.RequestCloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Desktop.DesktopWindow.RequestedBrowser.get -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.DesktopWindow.SupportsNativeDispatch.get -> bool
+RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.CloseConfirmation = 64 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.Focus = 2 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.Maximize = 8 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.Minimize = 4 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.Move = 32 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.NativeHandle = 1 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.None = 0 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.Resize = 16 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowOptions
+RunicArtifex.Desktop.DesktopWindowOptions.<Clone>$() -> RunicArtifex.Desktop.DesktopWindowOptions!
+RunicArtifex.Desktop.DesktopWindowOptions.AllowedPermissions.get -> RunicArtifex.Desktop.DesktopPermissionGrant
+RunicArtifex.Desktop.DesktopWindowOptions.AllowedPermissions.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Browser.get -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.DesktopWindowOptions.Browser.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.BrowserArguments.get -> string?
+RunicArtifex.Desktop.DesktopWindowOptions.BrowserArguments.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Centered.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.Centered.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.ConfirmCloseAsync.get -> System.Func<System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>?
+RunicArtifex.Desktop.DesktopWindowOptions.ConfirmCloseAsync.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.DesktopWindowOptions() -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Equals(RunicArtifex.Desktop.DesktopWindowOptions? other) -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.Frameless.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.Frameless.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Height.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Hidden.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.Hidden.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.HighContrast.get -> bool?
+RunicArtifex.Desktop.DesktopWindowOptions.HighContrast.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.IconFile.get -> string?
+RunicArtifex.Desktop.DesktopWindowOptions.IconFile.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Kiosk.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.Kiosk.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.MinimumHeight.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.MinimumWidth.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.PresentationPolicy.get -> RunicArtifex.Desktop.DesktopPresentationPolicy
+RunicArtifex.Desktop.DesktopWindowOptions.PresentationPolicy.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.ProfileName.get -> string?
+RunicArtifex.Desktop.DesktopWindowOptions.ProfileName.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.ProfilePath.get -> string?
+RunicArtifex.Desktop.DesktopWindowOptions.ProfilePath.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.ProxyServer.get -> string?
+RunicArtifex.Desktop.DesktopWindowOptions.ProxyServer.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Resizable.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.Resizable.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Transparent.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.Transparent.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Width.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.X.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Y.init -> void
+RunicArtifex.Desktop.LinuxDesktopOptions
+RunicArtifex.Desktop.LinuxDesktopOptions.<Clone>$() -> RunicArtifex.Desktop.LinuxDesktopOptions!
+RunicArtifex.Desktop.LinuxDesktopOptions.EmbeddedBackend.get -> RunicArtifex.Desktop.LinuxEmbeddedBackend?
+RunicArtifex.Desktop.LinuxDesktopOptions.EmbeddedBackend.init -> void
+RunicArtifex.Desktop.LinuxDesktopOptions.Equals(RunicArtifex.Desktop.LinuxDesktopOptions? other) -> bool
+RunicArtifex.Desktop.LinuxDesktopOptions.LinuxDesktopOptions() -> void
+RunicArtifex.Desktop.LinuxDesktopRuntime
+RunicArtifex.Desktop.LinuxEmbeddedBackend
+RunicArtifex.Desktop.LinuxEmbeddedBackend.Gtk3WebKit41 = 0 -> RunicArtifex.Desktop.LinuxEmbeddedBackend
+RunicArtifex.Desktop.LinuxEmbeddedBackend.Gtk4WebKit6 = 1 -> RunicArtifex.Desktop.LinuxEmbeddedBackend
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.<Clone>$() -> RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability!
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.Backend.get -> RunicArtifex.Desktop.LinuxEmbeddedBackend
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.Backend.init -> void
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.Equals(RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability? other) -> bool
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.LibrariesDiscovered.get -> bool
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.LibrariesDiscovered.init -> void
+RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.RequestCancellationReason.CallerCancelled = 1 -> RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.RequestCancellationReason.DeadlineExceeded = 3 -> RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.RequestCancellationReason.HostStopping = 6 -> RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.RequestCancellationReason.None = 0 -> RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.RequestCancellationReason.RequesterDisconnected = 2 -> RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.RequestCancellationReason.SessionClosed = 4 -> RunicArtifex.Desktop.RequestCancellationReason
+RunicArtifex.Desktop.RequestCancellationReason.SurfaceClosing = 5 -> RunicArtifex.Desktop.RequestCancellationReason
+static RunicArtifex.Desktop.ContentResponse.Stream(RunicArtifex.Desktop.ContentStreamFactory! streamFactory, string? contentType = null, int statusCode = 200, long? contentLength = null, System.Collections.Generic.IReadOnlyDictionary<string!, string!>? headers = null) -> RunicArtifex.Desktop.ContentResponse!
+static RunicArtifex.Desktop.ContentResponse.Text(string! text, string! contentType = "text/html; charset=utf-8", int statusCode = 200) -> RunicArtifex.Desktop.ContentResponse!
+static RunicArtifex.Desktop.DesktopAvailabilityResult.operator !=(RunicArtifex.Desktop.DesktopAvailabilityResult? left, RunicArtifex.Desktop.DesktopAvailabilityResult? right) -> bool
+static RunicArtifex.Desktop.DesktopAvailabilityResult.operator ==(RunicArtifex.Desktop.DesktopAvailabilityResult? left, RunicArtifex.Desktop.DesktopAvailabilityResult? right) -> bool
+static RunicArtifex.Desktop.DesktopDiagnostic.operator !=(RunicArtifex.Desktop.DesktopDiagnostic? left, RunicArtifex.Desktop.DesktopDiagnostic? right) -> bool
+static RunicArtifex.Desktop.DesktopDiagnostic.operator ==(RunicArtifex.Desktop.DesktopDiagnostic? left, RunicArtifex.Desktop.DesktopDiagnostic? right) -> bool
+static RunicArtifex.Desktop.DesktopEventLoop.Run(System.Func<System.Threading.Tasks.Task!>! application) -> void
+static RunicArtifex.Desktop.DesktopHost.StartAsync(RunicArtifex.Desktop.DesktopHostOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Desktop.DesktopHost!>
+static RunicArtifex.Desktop.DesktopHostOptions.operator !=(RunicArtifex.Desktop.DesktopHostOptions? left, RunicArtifex.Desktop.DesktopHostOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopHostOptions.operator ==(RunicArtifex.Desktop.DesktopHostOptions? left, RunicArtifex.Desktop.DesktopHostOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopPlatform.IsHighContrast.get -> bool
+static RunicArtifex.Desktop.DesktopPresentationAvailability.operator !=(RunicArtifex.Desktop.DesktopPresentationAvailability? left, RunicArtifex.Desktop.DesktopPresentationAvailability? right) -> bool
+static RunicArtifex.Desktop.DesktopPresentationAvailability.operator ==(RunicArtifex.Desktop.DesktopPresentationAvailability? left, RunicArtifex.Desktop.DesktopPresentationAvailability? right) -> bool
+static RunicArtifex.Desktop.DesktopPresentationPreflight.operator !=(RunicArtifex.Desktop.DesktopPresentationPreflight? left, RunicArtifex.Desktop.DesktopPresentationPreflight? right) -> bool
+static RunicArtifex.Desktop.DesktopPresentationPreflight.operator ==(RunicArtifex.Desktop.DesktopPresentationPreflight? left, RunicArtifex.Desktop.DesktopPresentationPreflight? right) -> bool
+static RunicArtifex.Desktop.DesktopSecurityPolicy.Default.get -> RunicArtifex.Desktop.DesktopSecurityPolicy!
+static RunicArtifex.Desktop.DesktopSecurityPolicy.operator !=(RunicArtifex.Desktop.DesktopSecurityPolicy? left, RunicArtifex.Desktop.DesktopSecurityPolicy? right) -> bool
+static RunicArtifex.Desktop.DesktopSecurityPolicy.operator ==(RunicArtifex.Desktop.DesktopSecurityPolicy? left, RunicArtifex.Desktop.DesktopSecurityPolicy? right) -> bool
+static RunicArtifex.Desktop.DesktopSurfaceOptions.operator !=(RunicArtifex.Desktop.DesktopSurfaceOptions? left, RunicArtifex.Desktop.DesktopSurfaceOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopSurfaceOptions.operator ==(RunicArtifex.Desktop.DesktopSurfaceOptions? left, RunicArtifex.Desktop.DesktopSurfaceOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowOptions.operator !=(RunicArtifex.Desktop.DesktopWindowOptions? left, RunicArtifex.Desktop.DesktopWindowOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowOptions.operator ==(RunicArtifex.Desktop.DesktopWindowOptions? left, RunicArtifex.Desktop.DesktopWindowOptions? right) -> bool
+static RunicArtifex.Desktop.LinuxDesktopOptions.operator !=(RunicArtifex.Desktop.LinuxDesktopOptions? left, RunicArtifex.Desktop.LinuxDesktopOptions? right) -> bool
+static RunicArtifex.Desktop.LinuxDesktopOptions.operator ==(RunicArtifex.Desktop.LinuxDesktopOptions? left, RunicArtifex.Desktop.LinuxDesktopOptions? right) -> bool
+static RunicArtifex.Desktop.LinuxDesktopRuntime.CanUse(RunicArtifex.Desktop.LinuxEmbeddedBackend backend) -> bool
+static RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.operator !=(RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability? left, RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability? right) -> bool
+static RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.operator ==(RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability? left, RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability? right) -> bool
+virtual RunicArtifex.Desktop.ContentHandler.Invoke(RunicArtifex.Desktop.ContentRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Desktop.ContentResponse?>
+virtual RunicArtifex.Desktop.ContentStreamFactory.Invoke(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.IO.Stream!>
+RunicArtifex.Desktop.DesktopHostOptions.LoggerFactory.get -> Microsoft.Extensions.Logging.ILoggerFactory?
+RunicArtifex.Desktop.DesktopHostOptions.LoggerFactory.init -> void
+const RunicArtifex.Desktop.DesktopConfigurationException.ConfigurationInvalidCode = "desktop-configuration-invalid" -> string!
+override RunicArtifex.Desktop.DesktopValidationResult.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopValidationResult.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopValidationResult.ToString() -> string!
+RunicArtifex.Desktop.DesktopConfigurationException
+RunicArtifex.Desktop.DesktopConfigurationException.DesktopConfigurationException(System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>! diagnostics) -> void
+RunicArtifex.Desktop.DesktopConfigurationException.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.DesktopDiagnostic.Option.get -> string?
+RunicArtifex.Desktop.DesktopDiagnostic.Option.init -> void
+RunicArtifex.Desktop.DesktopDiagnosticSeverity
+RunicArtifex.Desktop.DesktopDiagnosticSeverity.Error = 0 -> RunicArtifex.Desktop.DesktopDiagnosticSeverity
+RunicArtifex.Desktop.DesktopDiagnostic.Severity.get -> RunicArtifex.Desktop.DesktopDiagnosticSeverity
+RunicArtifex.Desktop.DesktopDiagnostic.Severity.init -> void
+RunicArtifex.Desktop.DesktopDiagnosticSeverity.Warning = 1 -> RunicArtifex.Desktop.DesktopDiagnosticSeverity
+RunicArtifex.Desktop.DesktopHost.Validate(RunicArtifex.Desktop.DesktopWindowOptions? options = null) -> RunicArtifex.Desktop.DesktopValidationResult!
+RunicArtifex.Desktop.DesktopPresentationPreflight.OptionDiagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.DesktopPresentationPreflight.OptionDiagnostics.init -> void
+RunicArtifex.Desktop.DesktopValidationResult
+RunicArtifex.Desktop.DesktopValidationResult.<Clone>$() -> RunicArtifex.Desktop.DesktopValidationResult!
+RunicArtifex.Desktop.DesktopValidationResult.Deconstruct(out System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>! Diagnostics) -> void
+RunicArtifex.Desktop.DesktopValidationResult.DesktopValidationResult(System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>! Diagnostics) -> void
+RunicArtifex.Desktop.DesktopValidationResult.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.DesktopValidationResult.Diagnostics.init -> void
+RunicArtifex.Desktop.DesktopValidationResult.Equals(RunicArtifex.Desktop.DesktopValidationResult? other) -> bool
+RunicArtifex.Desktop.DesktopValidationResult.Errors.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.DesktopValidationResult.IsValid.get -> bool
+RunicArtifex.Desktop.DesktopValidationResult.ThrowIfInvalid() -> void
+RunicArtifex.Desktop.DesktopValidationResult.Warnings.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+static RunicArtifex.Desktop.DesktopValidationResult.operator !=(RunicArtifex.Desktop.DesktopValidationResult? left, RunicArtifex.Desktop.DesktopValidationResult? right) -> bool
+static RunicArtifex.Desktop.DesktopValidationResult.operator ==(RunicArtifex.Desktop.DesktopValidationResult? left, RunicArtifex.Desktop.DesktopValidationResult? right) -> bool
+abstract RunicArtifex.Desktop.DesktopContent.<Clone>$() -> RunicArtifex.Desktop.DesktopContent!
+override RunicArtifex.Desktop.DesktopContent.Directory.<Clone>$() -> RunicArtifex.Desktop.DesktopContent.Directory!
+override RunicArtifex.Desktop.DesktopContent.Directory.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopContent.Directory.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopContent.Directory.ToString() -> string!
+override RunicArtifex.Desktop.DesktopContent.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopContent.ExternalUrl.<Clone>$() -> RunicArtifex.Desktop.DesktopContent.ExternalUrl!
+override RunicArtifex.Desktop.DesktopContent.ExternalUrl.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopContent.ExternalUrl.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopContent.ExternalUrl.ToString() -> string!
+override RunicArtifex.Desktop.DesktopContent.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopContent.Handler.<Clone>$() -> RunicArtifex.Desktop.DesktopContent.Handler!
+override RunicArtifex.Desktop.DesktopContent.Handler.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopContent.Handler.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopContent.Handler.ToString() -> string!
+override RunicArtifex.Desktop.DesktopContent.Html.<Clone>$() -> RunicArtifex.Desktop.DesktopContent.Html!
+override RunicArtifex.Desktop.DesktopContent.Html.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopContent.Html.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopContent.Html.ToString() -> string!
+override RunicArtifex.Desktop.DesktopContent.ToString() -> string!
+override sealed RunicArtifex.Desktop.DesktopContent.Directory.Equals(RunicArtifex.Desktop.DesktopContent? other) -> bool
+override sealed RunicArtifex.Desktop.DesktopContent.ExternalUrl.Equals(RunicArtifex.Desktop.DesktopContent? other) -> bool
+override sealed RunicArtifex.Desktop.DesktopContent.Handler.Equals(RunicArtifex.Desktop.DesktopContent? other) -> bool
+override sealed RunicArtifex.Desktop.DesktopContent.Html.Equals(RunicArtifex.Desktop.DesktopContent? other) -> bool
+RunicArtifex.Desktop.DesktopContent
+RunicArtifex.Desktop.DesktopContent.DesktopContent(RunicArtifex.Desktop.DesktopContent! original) -> void
+RunicArtifex.Desktop.DesktopContent.Directory
+RunicArtifex.Desktop.DesktopContent.Directory.Deconstruct(out string! Root, out string? Entry) -> void
+RunicArtifex.Desktop.DesktopContent.Directory.Directory(string! Root, string? Entry = null) -> void
+RunicArtifex.Desktop.DesktopContent.Directory.Entry.get -> string?
+RunicArtifex.Desktop.DesktopContent.Directory.Entry.init -> void
+RunicArtifex.Desktop.DesktopContent.Directory.Equals(RunicArtifex.Desktop.DesktopContent.Directory? other) -> bool
+RunicArtifex.Desktop.DesktopContent.Directory.Root.get -> string!
+RunicArtifex.Desktop.DesktopContent.Directory.Root.init -> void
+RunicArtifex.Desktop.DesktopContent.ExternalUrl
+RunicArtifex.Desktop.DesktopContent.ExternalUrl.Deconstruct(out System.Uri! Url) -> void
+RunicArtifex.Desktop.DesktopContent.ExternalUrl.Equals(RunicArtifex.Desktop.DesktopContent.ExternalUrl? other) -> bool
+RunicArtifex.Desktop.DesktopContent.ExternalUrl.ExternalUrl(System.Uri! Url) -> void
+RunicArtifex.Desktop.DesktopContent.ExternalUrl.Url.get -> System.Uri!
+RunicArtifex.Desktop.DesktopContent.ExternalUrl.Url.init -> void
+RunicArtifex.Desktop.DesktopContent.Handler
+RunicArtifex.Desktop.DesktopContent.Handler.Deconstruct(out RunicArtifex.Desktop.ContentHandler! Resolve) -> void
+RunicArtifex.Desktop.DesktopContent.Handler.Equals(RunicArtifex.Desktop.DesktopContent.Handler? other) -> bool
+RunicArtifex.Desktop.DesktopContent.Handler.Handler(RunicArtifex.Desktop.ContentHandler! Resolve) -> void
+RunicArtifex.Desktop.DesktopContent.Handler.Resolve.get -> RunicArtifex.Desktop.ContentHandler!
+RunicArtifex.Desktop.DesktopContent.Handler.Resolve.init -> void
+RunicArtifex.Desktop.DesktopContent.Html
+RunicArtifex.Desktop.DesktopContent.Html.Deconstruct(out string! Document) -> void
+RunicArtifex.Desktop.DesktopContent.Html.Document.get -> string!
+RunicArtifex.Desktop.DesktopContent.Html.Document.init -> void
+RunicArtifex.Desktop.DesktopContent.Html.Equals(RunicArtifex.Desktop.DesktopContent.Html? other) -> bool
+RunicArtifex.Desktop.DesktopContent.Html.Html(string! Document) -> void
+RunicArtifex.Desktop.DesktopSurfaceOptions.Content.get -> RunicArtifex.Desktop.DesktopContent!
+static RunicArtifex.Desktop.DesktopContent.Directory.operator !=(RunicArtifex.Desktop.DesktopContent.Directory? left, RunicArtifex.Desktop.DesktopContent.Directory? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.Directory.operator ==(RunicArtifex.Desktop.DesktopContent.Directory? left, RunicArtifex.Desktop.DesktopContent.Directory? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.ExternalUrl.operator !=(RunicArtifex.Desktop.DesktopContent.ExternalUrl? left, RunicArtifex.Desktop.DesktopContent.ExternalUrl? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.ExternalUrl.operator ==(RunicArtifex.Desktop.DesktopContent.ExternalUrl? left, RunicArtifex.Desktop.DesktopContent.ExternalUrl? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.Handler.operator !=(RunicArtifex.Desktop.DesktopContent.Handler? left, RunicArtifex.Desktop.DesktopContent.Handler? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.Handler.operator ==(RunicArtifex.Desktop.DesktopContent.Handler? left, RunicArtifex.Desktop.DesktopContent.Handler? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.Html.operator !=(RunicArtifex.Desktop.DesktopContent.Html? left, RunicArtifex.Desktop.DesktopContent.Html? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.Html.operator ==(RunicArtifex.Desktop.DesktopContent.Html? left, RunicArtifex.Desktop.DesktopContent.Html? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.operator !=(RunicArtifex.Desktop.DesktopContent? left, RunicArtifex.Desktop.DesktopContent? right) -> bool
+static RunicArtifex.Desktop.DesktopContent.operator ==(RunicArtifex.Desktop.DesktopContent? left, RunicArtifex.Desktop.DesktopContent? right) -> bool
+virtual RunicArtifex.Desktop.DesktopContent.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Desktop.DesktopContent.Equals(RunicArtifex.Desktop.DesktopContent? other) -> bool
+virtual RunicArtifex.Desktop.DesktopContent.PrintMembers(System.Text.StringBuilder! builder) -> bool
+RunicArtifex.Desktop.DesktopHostOptions.BrowserLaunchAttempts.get -> int
+RunicArtifex.Desktop.DesktopHostOptions.BrowserLaunchAttempts.init -> void
+RunicArtifex.Desktop.DesktopPresentationAvailability.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.DesktopPresentationAvailability.Diagnostics.init -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+static RunicArtifex.Desktop.DesktopEventLoop.Run(RunicArtifex.Desktop.DesktopHostOptions! options, System.Func<RunicArtifex.Desktop.DesktopHost!, System.Threading.Tasks.Task<int>!>! application) -> int
+RunicArtifex.Desktop.DesktopHost.ShutdownRequested.get -> System.Threading.CancellationToken
+RunicArtifex.Desktop.DesktopHostOptions.HandleShutdownSignals.get -> bool
+RunicArtifex.Desktop.DesktopHostOptions.HandleShutdownSignals.init -> void
+RunicArtifex.Desktop.DesktopWindow.CloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.FocusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.MinimizeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.MoveAsync(int x, int y, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.ToggleMaximizedAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.WaitForCloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowOptions.X.get -> int?
+RunicArtifex.Desktop.DesktopWindowOptions.Y.get -> int?
+RunicArtifex.Desktop.DesktopHostOptions.HandlesShutdownWithoutWindow.get -> bool
+RunicArtifex.Desktop.DesktopHostOptions.HandlesShutdownWithoutWindow.init -> void
+RunicArtifex.Desktop.DesktopSurfaceOptions.Resources.get -> RunicArtifex.Desktop.ContentHandler?
+RunicArtifex.Desktop.DesktopSurfaceOptions.Resources.init -> void
+RunicArtifex.Desktop.DesktopAnnouncementPriority
+RunicArtifex.Desktop.DesktopAnnouncementPriority.Assertive = 1 -> RunicArtifex.Desktop.DesktopAnnouncementPriority
+RunicArtifex.Desktop.DesktopAnnouncementPriority.Polite = 0 -> RunicArtifex.Desktop.DesktopAnnouncementPriority
+RunicArtifex.Desktop.DesktopWindow.AnnounceAsync(string! message, RunicArtifex.Desktop.DesktopAnnouncementPriority priority = RunicArtifex.Desktop.DesktopAnnouncementPriority.Polite, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowCapabilities.Announcements = 128 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+override RunicArtifex.Desktop.DesktopWindowPlacement.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopWindowPlacement.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopWindowPlacement.ToString() -> string!
+override RunicArtifex.Desktop.DesktopWindowState.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopWindowState.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopWindowState.ToString() -> string!
+RunicArtifex.Desktop.DesktopWindowCapabilities.State = 256 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowOptions.Placement.get -> RunicArtifex.Desktop.DesktopWindowPlacement?
+RunicArtifex.Desktop.DesktopWindowOptions.Placement.init -> void
+RunicArtifex.Desktop.DesktopWindowPlacement
+RunicArtifex.Desktop.DesktopWindowPlacement.<Clone>$() -> RunicArtifex.Desktop.DesktopWindowPlacement!
+RunicArtifex.Desktop.DesktopWindowPlacement.DesktopWindowPlacement() -> void
+RunicArtifex.Desktop.DesktopWindowPlacement.Equals(RunicArtifex.Desktop.DesktopWindowPlacement? other) -> bool
+RunicArtifex.Desktop.DesktopWindowPlacement.Height.init -> void
+RunicArtifex.Desktop.DesktopWindowPlacement.Maximized.get -> bool
+RunicArtifex.Desktop.DesktopWindowPlacement.Maximized.init -> void
+RunicArtifex.Desktop.DesktopWindowPlacement.Width.init -> void
+RunicArtifex.Desktop.DesktopWindowPlacement.X.get -> int?
+RunicArtifex.Desktop.DesktopWindowPlacement.X.init -> void
+RunicArtifex.Desktop.DesktopWindowPlacement.Y.get -> int?
+RunicArtifex.Desktop.DesktopWindowPlacement.Y.init -> void
+RunicArtifex.Desktop.DesktopWindowState
+RunicArtifex.Desktop.DesktopWindowStateChangedEventArgs
+RunicArtifex.Desktop.DesktopWindowStateChangedEventArgs.DesktopWindowStateChangedEventArgs(RunicArtifex.Desktop.DesktopWindowState! state) -> void
+RunicArtifex.Desktop.DesktopWindowStateChangedEventArgs.State.get -> RunicArtifex.Desktop.DesktopWindowState!
+RunicArtifex.Desktop.DesktopWindow.StateChanged -> System.EventHandler<RunicArtifex.Desktop.DesktopWindowStateChangedEventArgs!>?
+RunicArtifex.Desktop.DesktopWindowState.<Clone>$() -> RunicArtifex.Desktop.DesktopWindowState!
+RunicArtifex.Desktop.DesktopWindowState.DesktopWindowState() -> void
+RunicArtifex.Desktop.DesktopWindowState.Equals(RunicArtifex.Desktop.DesktopWindowState? other) -> bool
+RunicArtifex.Desktop.DesktopWindow.State.get -> RunicArtifex.Desktop.DesktopWindowState?
+RunicArtifex.Desktop.DesktopWindowState.Height.init -> void
+RunicArtifex.Desktop.DesktopWindowState.IsFullScreen.get -> bool
+RunicArtifex.Desktop.DesktopWindowState.IsFullScreen.init -> void
+RunicArtifex.Desktop.DesktopWindowState.IsMaximized.get -> bool
+RunicArtifex.Desktop.DesktopWindowState.IsMaximized.init -> void
+RunicArtifex.Desktop.DesktopWindowState.Placement.get -> RunicArtifex.Desktop.DesktopWindowPlacement!
+RunicArtifex.Desktop.DesktopWindowState.Placement.init -> void
+RunicArtifex.Desktop.DesktopWindowState.Width.init -> void
+RunicArtifex.Desktop.DesktopWindowState.X.get -> int?
+RunicArtifex.Desktop.DesktopWindowState.X.init -> void
+RunicArtifex.Desktop.DesktopWindowState.Y.get -> int?
+RunicArtifex.Desktop.DesktopWindowState.Y.init -> void
+static RunicArtifex.Desktop.DesktopWindowPlacement.operator !=(RunicArtifex.Desktop.DesktopWindowPlacement? left, RunicArtifex.Desktop.DesktopWindowPlacement? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowPlacement.operator ==(RunicArtifex.Desktop.DesktopWindowPlacement? left, RunicArtifex.Desktop.DesktopWindowPlacement? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowState.operator !=(RunicArtifex.Desktop.DesktopWindowState? left, RunicArtifex.Desktop.DesktopWindowState? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowState.operator ==(RunicArtifex.Desktop.DesktopWindowState? left, RunicArtifex.Desktop.DesktopWindowState? right) -> bool
+RunicArtifex.Desktop.DesktopFileDropEventArgs
+RunicArtifex.Desktop.DesktopFileDropEventArgs.DesktopFileDropEventArgs(System.Collections.Generic.IReadOnlyList<string!>! paths, string? target = null) -> void
+RunicArtifex.Desktop.DesktopFileDropEventArgs.Paths.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Desktop.DesktopFileDropEventArgs.Target.get -> string?
+RunicArtifex.Desktop.DesktopWindowCapabilities.FileDrop = 512 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindow.FilesDropped -> System.EventHandler<RunicArtifex.Desktop.DesktopFileDropEventArgs!>?
+RunicArtifex.Desktop.DesktopHost.MenuBarChanged -> System.EventHandler?
+RunicArtifex.Desktop.DesktopHost.MenuCommands.get -> RunicArtifex.Desktop.IDesktopMenuCommandTarget?
+RunicArtifex.Desktop.DesktopHost.MenuCommands.set -> void
+RunicArtifex.Desktop.DesktopHostOptions.MenuBar.init -> void
+RunicArtifex.Desktop.DesktopWindow.MenuCommands.get -> RunicArtifex.Desktop.IDesktopMenuCommandTarget?
+RunicArtifex.Desktop.DesktopWindow.MenuCommands.set -> void
+RunicArtifex.Desktop.IDesktopMenuCommandTarget
+RunicArtifex.Desktop.DesktopWindow.InvokeNativeAsync(System.Action<nint>! action, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.Deconstruct(out RunicArtifex.Desktop.LinuxEmbeddedBackend Backend, out bool LibrariesDiscovered, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>! Diagnostics) -> void
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.Diagnostics.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.Diagnostics.init -> void
+RunicArtifex.Desktop.DesktopPresentationAvailability.Deconstruct(out RunicArtifex.Desktop.BrowserKind Browser, out bool IsAvailable, out string? ExecutablePath, out RunicArtifex.Desktop.DesktopWindowCapabilities Capabilities, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>! Diagnostics) -> void
+RunicArtifex.Desktop.IDesktopNativeDispatchWindowHost
+RunicArtifex.Desktop.IDesktopFileDropWindowHost.FilesDropped -> System.EventHandler<RunicArtifex.Desktop.DesktopFileDropEventArgs!>?
+RunicArtifex.Desktop.IDesktopFileDropWindowHost
+RunicArtifex.Desktop.IDesktopWindowHostFactory
+RunicArtifex.Desktop.IDesktopWindowStateHost.StateChanged -> System.EventHandler?
+RunicArtifex.Desktop.IDesktopWindowStateHost
+RunicArtifex.Desktop.IDesktopEventLoopWindowHostFactory
+RunicArtifex.Desktop.ILinuxDesktopWindowHostFactory
+RunicArtifex.Desktop.IDesktopWindowHost.Closed -> System.EventHandler?
+RunicArtifex.Desktop.IDesktopWindowHost
+RunicArtifex.Desktop.DesktopWindowHostOptions
+override RunicArtifex.Desktop.DesktopWindowHostOptions.ToString() -> string!
+static RunicArtifex.Desktop.DesktopWindowHostOptions.operator !=(RunicArtifex.Desktop.DesktopWindowHostOptions? left, RunicArtifex.Desktop.DesktopWindowHostOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowHostOptions.operator ==(RunicArtifex.Desktop.DesktopWindowHostOptions? left, RunicArtifex.Desktop.DesktopWindowHostOptions? right) -> bool
+override RunicArtifex.Desktop.DesktopWindowHostOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopWindowHostOptions.Equals(object? obj) -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.Equals(RunicArtifex.Desktop.DesktopWindowHostOptions? other) -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.<Clone>$() -> RunicArtifex.Desktop.DesktopWindowHostOptions!
+RunicArtifex.Desktop.DesktopWindowHostOptions.DesktopWindowHostOptions() -> void
+RunicArtifex.Desktop.DesktopPresentationAvailability.DesktopPresentationAvailability(RunicArtifex.Desktop.BrowserKind Browser, bool IsAvailable, string? ExecutablePath, RunicArtifex.Desktop.DesktopWindowCapabilities Capabilities, System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>! Diagnostics) -> void
+RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability.LinuxEmbeddedBackendAvailability(RunicArtifex.Desktop.LinuxEmbeddedBackend Backend, bool LibrariesDiscovered, System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>! Diagnostics) -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Width.get -> int
+RunicArtifex.Desktop.DesktopWindowOptions.Height.get -> int
+RunicArtifex.Desktop.DesktopWindowOptions.MinimumWidth.get -> int?
+RunicArtifex.Desktop.DesktopHostOptions.WindowHostFactory.get -> RunicArtifex.Desktop.IDesktopWindowHostFactory?
+RunicArtifex.Desktop.DesktopWindowOptions.MinimumHeight.get -> int?
+RunicArtifex.Desktop.IDesktopWindowHostFactory.IsSupported.get -> bool
+RunicArtifex.Desktop.IDesktopEventLoopWindowHostFactory.RunEventLoop(System.Func<System.Threading.Tasks.Task<int>!>! application) -> int
+RunicArtifex.Desktop.IDesktopNativeDispatchWindowHost.SupportsNativeDispatch.get -> bool
+RunicArtifex.Desktop.IDesktopWindowStateHost.State.get -> RunicArtifex.Desktop.DesktopWindowState?
+RunicArtifex.Desktop.IDesktopNativeDispatchWindowHost.InvokeNativeAsync(System.Action! action, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopEventLoopWindowHostFactory.PrepareEventLoop() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.DesktopHostOptions.WindowHostFactory.init -> void
+RunicArtifex.Desktop.IDesktopWindowHostFactory.Capabilities.get -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.IDesktopWindowHostFactory.Create() -> RunicArtifex.Desktop.IDesktopWindowHost!
+RunicArtifex.Desktop.IDesktopWindowHostFactory.ValidateOptions(RunicArtifex.Desktop.DesktopWindowHostOptions! options) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.IDesktopWindowHostFactory.GetAvailabilityDiagnostics() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.IDesktopWindowHost.SupportsDocumentStartScript.get -> bool
+RunicArtifex.Desktop.IDesktopWindowHost.SupportsCloseConfirmation.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.CloseRequested.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Width.get -> int
+RunicArtifex.Desktop.DesktopWindowHostOptions.Width.init -> void
+RunicArtifex.Desktop.IDesktopNativeDispatchWindowHost.CheckNativeAccess() -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.Height.get -> int
+RunicArtifex.Desktop.DesktopWindowHostOptions.MinimumWidth.get -> int?
+RunicArtifex.Desktop.DesktopWindowHostOptions.Height.init -> void
+RunicArtifex.Desktop.IDesktopWindowHost.Capabilities.get -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowHostOptions.MinimumWidth.init -> void
+RunicArtifex.Desktop.IDesktopWindowHost.IsOpen.get -> bool
+RunicArtifex.Desktop.IDesktopWindowHost.NativeHandle.get -> nint
+RunicArtifex.Desktop.DesktopWindowHostOptions.MinimumHeight.get -> int?
+RunicArtifex.Desktop.IDesktopWindowHost.OpenAsync(System.Uri! url, RunicArtifex.Desktop.DesktopWindowHostOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.CloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.MinimizeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.FocusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.ToggleMaximizedAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.ResizeAsync(int width, int height, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.MoveAsync(int x, int y, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.BeginMoveAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHost.SetVisibleAsync(bool visible, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowHostOptions.MinimumHeight.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.X.get -> int?
+RunicArtifex.Desktop.DesktopWindowHostOptions.X.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Centered.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.Y.get -> int?
+RunicArtifex.Desktop.DesktopWindowHostOptions.Y.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Centered.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Placement.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Placement.get -> RunicArtifex.Desktop.DesktopWindowPlacement?
+RunicArtifex.Desktop.DesktopWindowHostOptions.Resizable.get -> bool
+RunicArtifex.Desktop.IDesktopWindowHost.AnnounceAsync(string! message, RunicArtifex.Desktop.DesktopAnnouncementPriority priority, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowHostOptions.CloseRequested.get -> System.Action?
+RunicArtifex.Desktop.DesktopWindowState.Width.get -> int
+RunicArtifex.Desktop.DesktopWindowState.Height.get -> int
+RunicArtifex.Desktop.IDesktopWindowHost.NavigateAsync(System.Uri! url, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.ILinuxDesktopWindowHostFactory.Backend.get -> RunicArtifex.Desktop.LinuxEmbeddedBackend
+RunicArtifex.Desktop.DesktopWindowPlacement.Width.get -> int
+RunicArtifex.Desktop.DesktopSurface.ConnectionCount.get -> int
+RunicArtifex.Desktop.DesktopWindowPlacement.Height.get -> int
+RunicArtifex.Desktop.DesktopWindowHostOptions.Resizable.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Frameless.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.Frameless.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Transparent.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.Transparent.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Hidden.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.Hidden.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.Kiosk.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.HighContrast.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.Kiosk.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.HighContrast.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.IconFile.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.IconFile.get -> string?
+RunicArtifex.Desktop.DesktopWindowHostOptions.ProfilePath.get -> string?
+RunicArtifex.Desktop.DesktopWindowHostOptions.ProfilePath.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.BrowserArguments.get -> string?
+RunicArtifex.Desktop.DesktopWindowHostOptions.AllowedPermissions.get -> RunicArtifex.Desktop.DesktopPermissionGrant
+RunicArtifex.Desktop.DesktopWindowHostOptions.BrowserArguments.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.DocumentStartScript.get -> string?
+RunicArtifex.Desktop.DesktopWindowHostOptions.DiagnosticSink.get -> System.Action<RunicArtifex.Desktop.DesktopDiagnostic!>?
+RunicArtifex.Desktop.DesktopWindowHostOptions.DocumentStartScript.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.AllowedPermissions.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.DiagnosticSink.init -> void
+static RunicArtifex.Desktop.LinuxDesktopRuntime.IsLibraryAvailable(string! libraryName) -> bool
+static RunicArtifex.Desktop.LinuxDesktopRuntime.ClaimBackend(RunicArtifex.Desktop.LinuxEmbeddedBackend backend) -> void
+RunicArtifex.Desktop.DesktopWindow.IsFallback.get -> bool
+RunicArtifex.Desktop.DesktopWindow.ProcessId.get -> int
+RunicArtifex.Desktop.DesktopWindow.ResizeAsync(int width, int height, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopAvailabilityResult.Embedded.get -> RunicArtifex.Desktop.DesktopPresentationAvailability!
+RunicArtifex.Desktop.DesktopAvailabilityResult.GetPresentation(RunicArtifex.Desktop.BrowserKind browser) -> RunicArtifex.Desktop.DesktopPresentationAvailability!
+RunicArtifex.Desktop.DesktopAvailabilityResult.LinuxBackends.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.LinuxEmbeddedBackendAvailability!>!
+RunicArtifex.Desktop.DesktopAvailabilityResult.LinuxBackends.init -> void
+static RunicArtifex.Desktop.DesktopPlatform.GetAvailability(RunicArtifex.Desktop.DesktopHostOptions? options = null) -> RunicArtifex.Desktop.DesktopAvailabilityResult!
+RunicArtifex.Desktop.DesktopConnectionEvent
+RunicArtifex.Desktop.DesktopConnectionEvent.Kind.get -> RunicArtifex.Desktop.DesktopConnectionEventKind
+RunicArtifex.Desktop.DesktopConnectionEvent.Surface.get -> RunicArtifex.Desktop.DesktopSurface!
+RunicArtifex.Desktop.DesktopConnectionEventKind
+RunicArtifex.Desktop.DesktopConnectionEventKind.Connected = 1 -> RunicArtifex.Desktop.DesktopConnectionEventKind
+RunicArtifex.Desktop.DesktopConnectionEventKind.Disconnected = 0 -> RunicArtifex.Desktop.DesktopConnectionEventKind
+RunicArtifex.Desktop.DesktopSurface.ExecuteJavaScriptAsync(string! script, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<string!>
+RunicArtifex.Desktop.DesktopSurface.SubscribeConnectionEvents(System.Action<RunicArtifex.Desktop.DesktopConnectionEvent!>! handler) -> System.IDisposable!
+RunicArtifex.Desktop.DesktopHost.MenuBar.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>!
+RunicArtifex.Desktop.DesktopHost.SetMenuBar(System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>! menus) -> void
+RunicArtifex.Desktop.DesktopHostOptions.MenuBar.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>!
+RunicArtifex.Desktop.IDesktopMenuCommandTarget.CanExecute(RunicArtifex.Platform.DesktopMenuItem! item) -> bool
+RunicArtifex.Desktop.IDesktopMenuCommandTarget.Execute(RunicArtifex.Platform.DesktopMenuItem! item) -> void
+RunicArtifex.Desktop.DesktopExternalNavigation
+RunicArtifex.Desktop.DesktopExternalNavigation.AllowInWindow = 2 -> RunicArtifex.Desktop.DesktopExternalNavigation
+RunicArtifex.Desktop.DesktopExternalNavigation.Block = 1 -> RunicArtifex.Desktop.DesktopExternalNavigation
+RunicArtifex.Desktop.DesktopExternalNavigation.OpenInBrowser = 0 -> RunicArtifex.Desktop.DesktopExternalNavigation
+RunicArtifex.Desktop.DesktopWebContentPolicy
+RunicArtifex.Desktop.DesktopWebContentPolicy.AllowDownloads.get -> bool
+RunicArtifex.Desktop.DesktopWebContentPolicy.AllowDownloads.init -> void
+RunicArtifex.Desktop.DesktopWebContentPolicy.DesktopWebContentPolicy() -> void
+RunicArtifex.Desktop.DesktopWebContentPolicy.DevTools.get -> bool?
+RunicArtifex.Desktop.DesktopWebContentPolicy.DevTools.init -> void
+RunicArtifex.Desktop.DesktopWebContentPolicy.ExternalNavigation.get -> RunicArtifex.Desktop.DesktopExternalNavigation
+RunicArtifex.Desktop.DesktopWebContentPolicy.ExternalNavigation.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.AdditionalOrigins.get -> System.Collections.Generic.IReadOnlyList<System.Uri!>!
+RunicArtifex.Desktop.DesktopWindowHostOptions.AdditionalOrigins.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.WebContent.get -> RunicArtifex.Desktop.DesktopWebContentPolicy!
+RunicArtifex.Desktop.DesktopWindowHostOptions.WebContent.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.WebContent.get -> RunicArtifex.Desktop.DesktopWebContentPolicy!
+RunicArtifex.Desktop.DesktopWindowOptions.WebContent.init -> void
+static RunicArtifex.Desktop.DesktopWebContentPolicy.Default.get -> RunicArtifex.Desktop.DesktopWebContentPolicy!
+override RunicArtifex.Desktop.DesktopWebContentPolicy.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopWebContentPolicy.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopWebContentPolicy.ToString() -> string!
+RunicArtifex.Desktop.DesktopWebContentPolicy.<Clone>$() -> RunicArtifex.Desktop.DesktopWebContentPolicy!
+RunicArtifex.Desktop.DesktopWebContentPolicy.Equals(RunicArtifex.Desktop.DesktopWebContentPolicy? other) -> bool
+static RunicArtifex.Desktop.DesktopWebContentPolicy.operator !=(RunicArtifex.Desktop.DesktopWebContentPolicy? left, RunicArtifex.Desktop.DesktopWebContentPolicy? right) -> bool
+static RunicArtifex.Desktop.DesktopWebContentPolicy.operator ==(RunicArtifex.Desktop.DesktopWebContentPolicy? left, RunicArtifex.Desktop.DesktopWebContentPolicy? right) -> bool
+RunicArtifex.Desktop.DesktopWindow.Closed -> System.EventHandler?
+RunicArtifex.Desktop.DesktopWindow.HideAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.ShowAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.SetVisibleAsync(bool visible, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowCapabilities.Visibility = 1024 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopMenuBarPlacement
+RunicArtifex.Desktop.DesktopMenuBarPlacement.Global = 2 -> RunicArtifex.Desktop.DesktopMenuBarPlacement
+RunicArtifex.Desktop.DesktopMenuBarPlacement.None = 0 -> RunicArtifex.Desktop.DesktopMenuBarPlacement
+RunicArtifex.Desktop.DesktopMenuBarPlacement.Page = 3 -> RunicArtifex.Desktop.DesktopMenuBarPlacement
+RunicArtifex.Desktop.DesktopMenuBarPlacement.Window = 1 -> RunicArtifex.Desktop.DesktopMenuBarPlacement
+RunicArtifex.Desktop.DesktopMenuBarPresentation
+RunicArtifex.Desktop.DesktopMenuBarPresentation.Native = 0 -> RunicArtifex.Desktop.DesktopMenuBarPresentation
+RunicArtifex.Desktop.DesktopMenuBarPresentation.None = 2 -> RunicArtifex.Desktop.DesktopMenuBarPresentation
+RunicArtifex.Desktop.DesktopMenuBarPresentation.Page = 1 -> RunicArtifex.Desktop.DesktopMenuBarPresentation
+RunicArtifex.Desktop.DesktopWindow.MenuBarPlacement.get -> RunicArtifex.Desktop.DesktopMenuBarPlacement
+RunicArtifex.Desktop.DesktopWindow.MenuBarPlacementChanged -> System.EventHandler?
+RunicArtifex.Desktop.DesktopWindow.ShowContextMenuAsync(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> items, RunicArtifex.Platform.DesktopContextMenuOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.DesktopMenuItem?>
+RunicArtifex.Desktop.DesktopWindow.TryExecuteMenuItemAsync(RunicArtifex.Platform.DesktopMenuItem! item, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Desktop.DesktopWindowCapabilities.ContextMenu = 4096 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.MenuBar = 2048 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowHostOptions.MenuBarPresentation.get -> RunicArtifex.Desktop.DesktopMenuBarPresentation
+RunicArtifex.Desktop.DesktopWindowHostOptions.MenuBarPresentation.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.MenuBarPresentation.get -> RunicArtifex.Desktop.DesktopMenuBarPresentation
+RunicArtifex.Desktop.DesktopWindowOptions.MenuBarPresentation.init -> void
+RunicArtifex.Desktop.IDesktopMenuWindowHost
+RunicArtifex.Desktop.IDesktopMenuWindowHost.MenuBarPlacement.get -> RunicArtifex.Desktop.DesktopMenuBarPlacement
+RunicArtifex.Desktop.IDesktopMenuWindowHost.MenuBarPlacementChanged -> System.EventHandler?
+RunicArtifex.Desktop.IDesktopMenuWindowHost.MenuCommands.get -> RunicArtifex.Desktop.IDesktopMenuCommandTarget?
+RunicArtifex.Desktop.IDesktopMenuWindowHost.MenuCommands.set -> void
+RunicArtifex.Desktop.IDesktopMenuWindowHost.SetMenuBarAsync(System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>! menus, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopMenuWindowHost.ShowContextMenuAsync(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> items, RunicArtifex.Platform.DesktopContextMenuOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.DesktopMenuItem?>
+RunicArtifex.Desktop.LinuxDesktopOptions.GlobalMenu.get -> bool
+RunicArtifex.Desktop.LinuxDesktopOptions.GlobalMenu.init -> void
+RunicArtifex.Desktop.DesktopHost.Monitors.get -> RunicArtifex.Platform.IDesktopMonitors!
+RunicArtifex.Desktop.DesktopHostOptions.StandardMenuTitles.get -> RunicArtifex.Desktop.DesktopStandardMenuTitles?
+RunicArtifex.Desktop.DesktopHostOptions.StandardMenuTitles.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles
+RunicArtifex.Desktop.DesktopStandardMenuTitles.<Clone>$() -> RunicArtifex.Desktop.DesktopStandardMenuTitles!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.About.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.About.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ActualSize.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ActualSize.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.BringAllToFront.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.BringAllToFront.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Close.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Close.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Copy.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Copy.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Cut.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Cut.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.DesktopStandardMenuTitles() -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Edit.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Edit.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Equals(RunicArtifex.Desktop.DesktopStandardMenuTitles? other) -> bool
+RunicArtifex.Desktop.DesktopStandardMenuTitles.File.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.File.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Hide.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Hide.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.HideOthers.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.HideOthers.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Minimize.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Minimize.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Paste.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Paste.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Quit.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Quit.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Redo.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Redo.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.SelectAll.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.SelectAll.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ShowAll.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ShowAll.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Undo.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Undo.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.View.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.View.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Window.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Window.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Zoom.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.Zoom.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ZoomIn.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ZoomIn.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ZoomOut.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ZoomOut.init -> void
+RunicArtifex.Desktop.DesktopWindow.MoveToMonitorAsync(string! monitorId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.SetFullScreenAsync(bool fullScreen, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowCapabilities.FullScreen = 8192 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.MonitorPlacement = 16384 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowHostOptions.Language.get -> string?
+RunicArtifex.Desktop.DesktopWindowHostOptions.Language.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.LayoutDirection.get -> RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Desktop.DesktopWindowHostOptions.LayoutDirection.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.MonitorId.get -> string?
+RunicArtifex.Desktop.DesktopWindowHostOptions.MonitorId.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Language.get -> string?
+RunicArtifex.Desktop.DesktopWindowOptions.Language.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.LayoutDirection.get -> RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Desktop.DesktopWindowOptions.LayoutDirection.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.MonitorId.get -> string?
+RunicArtifex.Desktop.DesktopWindowOptions.MonitorId.init -> void
+RunicArtifex.Desktop.DesktopWindowPlacement.FullScreen.get -> bool
+RunicArtifex.Desktop.DesktopWindowPlacement.FullScreen.init -> void
+RunicArtifex.Desktop.DesktopWindowState.MonitorId.get -> string?
+RunicArtifex.Desktop.DesktopWindowState.MonitorId.init -> void
+RunicArtifex.Desktop.IDesktopPlacementWindowHost
+RunicArtifex.Desktop.IDesktopPlacementWindowHost.MoveToMonitorAsync(string! monitorId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopPlacementWindowHost.SetFullScreenAsync(bool fullScreen, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopWindowHostFactory.Monitors.get -> RunicArtifex.Platform.IDesktopMonitors!
+override RunicArtifex.Desktop.DesktopStandardMenuTitles.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopStandardMenuTitles.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopStandardMenuTitles.ToString() -> string!
+static RunicArtifex.Desktop.DesktopStandardMenuTitles.operator !=(RunicArtifex.Desktop.DesktopStandardMenuTitles? left, RunicArtifex.Desktop.DesktopStandardMenuTitles? right) -> bool
+static RunicArtifex.Desktop.DesktopStandardMenuTitles.operator ==(RunicArtifex.Desktop.DesktopStandardMenuTitles? left, RunicArtifex.Desktop.DesktopStandardMenuTitles? right) -> bool
+RunicArtifex.Desktop.DesktopSurfaceOptions.ContentSecurityPolicy.get -> string?
+RunicArtifex.Desktop.DesktopSurfaceOptions.ContentSecurityPolicy.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.GlobalMenu.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.GlobalMenu.init -> void
+RunicArtifex.Desktop.DesktopFileDropEventArgs.DesktopFileDropEventArgs(System.Collections.Generic.IReadOnlyList<string!>! paths, System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.IReadFileLease!>! promisedFiles, string? target) -> void
+RunicArtifex.Desktop.DesktopFileDropEventArgs.Effect.get -> RunicArtifex.Platform.DesktopDragEffects
+RunicArtifex.Desktop.DesktopFileDropEventArgs.Effect.init -> void
+RunicArtifex.Desktop.DesktopFileDropEventArgs.PromisedFiles.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.IReadFileLease!>!
+RunicArtifex.Desktop.DesktopWindow.StartDragAsync(RunicArtifex.Platform.DesktopDragData! data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.DesktopDragEffects>
+RunicArtifex.Desktop.DesktopWindowCapabilities.FileDrag = 32768 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.IDesktopDragSourceWindowHost
+RunicArtifex.Desktop.IDesktopDragSourceWindowHost.StartDragAsync(RunicArtifex.Platform.DesktopDragData! data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.DesktopDragEffects>
+override RunicArtifex.Desktop.DesktopQuitRequest.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopQuitRequest.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopQuitRequest.ToString() -> string!
+override RunicArtifex.Desktop.MacOSDesktopOptions.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.MacOSDesktopOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.MacOSDesktopOptions.ToString() -> string!
+override RunicArtifex.Desktop.MacOSWindowOptions.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.MacOSWindowOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.MacOSWindowOptions.ToString() -> string!
+RunicArtifex.Desktop.DesktopHostOptions.ConfirmQuitAsync.get -> System.Func<RunicArtifex.Desktop.DesktopQuitRequest!, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>?
+RunicArtifex.Desktop.DesktopHostOptions.ConfirmQuitAsync.init -> void
+RunicArtifex.Desktop.DesktopHostOptions.MacOS.get -> RunicArtifex.Desktop.MacOSDesktopOptions!
+RunicArtifex.Desktop.DesktopHostOptions.MacOS.init -> void
+RunicArtifex.Desktop.DesktopHost.ReopenRequested -> System.EventHandler<RunicArtifex.Desktop.DesktopReopenEventArgs!>?
+RunicArtifex.Desktop.DesktopQuitRequest
+RunicArtifex.Desktop.DesktopQuitRequest.<Clone>$() -> RunicArtifex.Desktop.DesktopQuitRequest!
+RunicArtifex.Desktop.DesktopQuitRequest.Deconstruct(out RunicArtifex.Desktop.DesktopQuitSource Source) -> void
+RunicArtifex.Desktop.DesktopQuitRequest.DesktopQuitRequest(RunicArtifex.Desktop.DesktopQuitSource Source) -> void
+RunicArtifex.Desktop.DesktopQuitRequest.Equals(RunicArtifex.Desktop.DesktopQuitRequest? other) -> bool
+RunicArtifex.Desktop.DesktopQuitRequest.Source.get -> RunicArtifex.Desktop.DesktopQuitSource
+RunicArtifex.Desktop.DesktopQuitRequest.Source.init -> void
+RunicArtifex.Desktop.DesktopQuitSource
+RunicArtifex.Desktop.DesktopQuitSource.Dock = 1 -> RunicArtifex.Desktop.DesktopQuitSource
+RunicArtifex.Desktop.DesktopQuitSource.Menu = 0 -> RunicArtifex.Desktop.DesktopQuitSource
+RunicArtifex.Desktop.DesktopQuitSource.Signal = 3 -> RunicArtifex.Desktop.DesktopQuitSource
+RunicArtifex.Desktop.DesktopQuitSource.System = 2 -> RunicArtifex.Desktop.DesktopQuitSource
+RunicArtifex.Desktop.DesktopReopenEventArgs
+RunicArtifex.Desktop.DesktopReopenEventArgs.DesktopReopenEventArgs(bool hasVisibleWindows) -> void
+RunicArtifex.Desktop.DesktopReopenEventArgs.HasVisibleWindows.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.MacOS.get -> RunicArtifex.Desktop.MacOSWindowOptions!
+RunicArtifex.Desktop.DesktopWindowOptions.MacOS.init -> void
+RunicArtifex.Desktop.MacOSDesktopOptions
+RunicArtifex.Desktop.MacOSDesktopOptions.<Clone>$() -> RunicArtifex.Desktop.MacOSDesktopOptions!
+RunicArtifex.Desktop.MacOSDesktopOptions.DockMenu.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenuEntry!>!
+RunicArtifex.Desktop.MacOSDesktopOptions.DockMenu.init -> void
+RunicArtifex.Desktop.MacOSDesktopOptions.Equals(RunicArtifex.Desktop.MacOSDesktopOptions? other) -> bool
+RunicArtifex.Desktop.MacOSDesktopOptions.ForwardingApplicationDelegate.get -> nint
+RunicArtifex.Desktop.MacOSDesktopOptions.ForwardingApplicationDelegate.init -> void
+RunicArtifex.Desktop.MacOSDesktopOptions.MacOSDesktopOptions() -> void
+RunicArtifex.Desktop.MacOSTitleBarStyle
+RunicArtifex.Desktop.MacOSTitleBarStyle.Default = 0 -> RunicArtifex.Desktop.MacOSTitleBarStyle
+RunicArtifex.Desktop.MacOSTitleBarStyle.Hidden = 1 -> RunicArtifex.Desktop.MacOSTitleBarStyle
+RunicArtifex.Desktop.MacOSTitleBarStyle.Transparent = 2 -> RunicArtifex.Desktop.MacOSTitleBarStyle
+RunicArtifex.Desktop.MacOSWindowOptions
+RunicArtifex.Desktop.MacOSWindowOptions.<Clone>$() -> RunicArtifex.Desktop.MacOSWindowOptions!
+RunicArtifex.Desktop.MacOSWindowOptions.Equals(RunicArtifex.Desktop.MacOSWindowOptions? other) -> bool
+RunicArtifex.Desktop.MacOSWindowOptions.MacOSWindowOptions() -> void
+RunicArtifex.Desktop.MacOSWindowOptions.TitleBar.get -> RunicArtifex.Desktop.MacOSTitleBarStyle
+RunicArtifex.Desktop.MacOSWindowOptions.TitleBar.init -> void
+RunicArtifex.Desktop.MacOSWindowOptions.TrafficLightPosition.get -> System.Drawing.Point?
+RunicArtifex.Desktop.MacOSWindowOptions.TrafficLightPosition.init -> void
+static RunicArtifex.Desktop.DesktopQuitRequest.operator !=(RunicArtifex.Desktop.DesktopQuitRequest? left, RunicArtifex.Desktop.DesktopQuitRequest? right) -> bool
+static RunicArtifex.Desktop.DesktopQuitRequest.operator ==(RunicArtifex.Desktop.DesktopQuitRequest? left, RunicArtifex.Desktop.DesktopQuitRequest? right) -> bool
+static RunicArtifex.Desktop.MacOSDesktopOptions.operator !=(RunicArtifex.Desktop.MacOSDesktopOptions? left, RunicArtifex.Desktop.MacOSDesktopOptions? right) -> bool
+static RunicArtifex.Desktop.MacOSDesktopOptions.operator ==(RunicArtifex.Desktop.MacOSDesktopOptions? left, RunicArtifex.Desktop.MacOSDesktopOptions? right) -> bool
+RunicArtifex.Desktop.DesktopHost.ClearRecentDocumentsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ClearMenu.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.ClearMenu.init -> void
+RunicArtifex.Desktop.DesktopStandardMenuTitles.OpenRecent.get -> string!
+RunicArtifex.Desktop.DesktopStandardMenuTitles.OpenRecent.init -> void
+RunicArtifex.Desktop.DesktopWindow.SetDocumentEditedAsync(bool edited, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.SetRepresentedFileAsync(string? path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.MacOSDesktopOptions.OpenRecentMenu.get -> bool
+RunicArtifex.Desktop.MacOSDesktopOptions.OpenRecentMenu.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Desktop.DesktopWindowHostOptions.ColorScheme.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Desktop.DesktopWindowOptions.ColorScheme.init -> void
+static RunicArtifex.Desktop.MacOSWindowOptions.operator !=(RunicArtifex.Desktop.MacOSWindowOptions? left, RunicArtifex.Desktop.MacOSWindowOptions? right) -> bool
+static RunicArtifex.Desktop.MacOSWindowOptions.operator ==(RunicArtifex.Desktop.MacOSWindowOptions? left, RunicArtifex.Desktop.MacOSWindowOptions? right) -> bool
+RunicArtifex.Desktop.DesktopCoordinateOrigin
+RunicArtifex.Desktop.DesktopCoordinateOrigin.BottomLeft = 1 -> RunicArtifex.Desktop.DesktopCoordinateOrigin
+RunicArtifex.Desktop.DesktopCoordinateOrigin.TopLeft = 0 -> RunicArtifex.Desktop.DesktopCoordinateOrigin
+RunicArtifex.Desktop.DesktopWindowPlacement.Origin.get -> RunicArtifex.Desktop.DesktopCoordinateOrigin?
+RunicArtifex.Desktop.DesktopWindowPlacement.Origin.init -> void
+static RunicArtifex.Desktop.DesktopEventLoop.InvokeOnMainThreadAsync(System.Action! action, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.Desktop.DesktopEventLoop.InvokeOnMainThreadAsync<T>(System.Func<T>! func, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<T>
+RunicArtifex.Desktop.DesktopHost.SetSpellCheckingLanguagesAsync(System.Collections.Generic.IReadOnlyList<string!>! languages, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopHost.SpellCheckingLanguages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Desktop.DesktopHostOptions.SpellCheckingLanguages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Desktop.DesktopHostOptions.SpellCheckingLanguages.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.SpellChecking.get -> bool
+RunicArtifex.Desktop.DesktopWindowHostOptions.SpellChecking.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.SpellCheckingLanguages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Desktop.DesktopWindowHostOptions.SpellCheckingLanguages.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.SpellChecking.get -> bool
+RunicArtifex.Desktop.DesktopWindowOptions.SpellChecking.init -> void
+RunicArtifex.Desktop.IDesktopSpellCheckingWindowHost
+RunicArtifex.Desktop.IDesktopSpellCheckingWindowHost.SetSpellCheckingLanguagesAsync(System.Collections.Generic.IReadOnlyList<string!>! languages, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+override RunicArtifex.Desktop.DesktopPresentationAttempt.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopPresentationAttempt.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopPresentationAttempt.ToString() -> string!
+RunicArtifex.Desktop.DesktopPresentationAttempt
+RunicArtifex.Desktop.DesktopPresentationAttempt.Browser.get -> RunicArtifex.Desktop.BrowserKind
+RunicArtifex.Desktop.DesktopPresentationAttempt.Browser.init -> void
+RunicArtifex.Desktop.DesktopPresentationAttempt.<Clone>$() -> RunicArtifex.Desktop.DesktopPresentationAttempt!
+RunicArtifex.Desktop.DesktopPresentationAttempt.Deconstruct(out RunicArtifex.Desktop.BrowserKind Browser, out RunicArtifex.Desktop.DesktopException! Failure) -> void
+RunicArtifex.Desktop.DesktopPresentationAttempt.DesktopPresentationAttempt(RunicArtifex.Desktop.BrowserKind Browser, RunicArtifex.Desktop.DesktopException! Failure) -> void
+RunicArtifex.Desktop.DesktopPresentationAttempt.Equals(RunicArtifex.Desktop.DesktopPresentationAttempt? other) -> bool
+RunicArtifex.Desktop.DesktopPresentationAttempt.Failure.get -> RunicArtifex.Desktop.DesktopException!
+RunicArtifex.Desktop.DesktopPresentationAttempt.Failure.init -> void
+RunicArtifex.Desktop.DesktopPresentationException
+RunicArtifex.Desktop.DesktopPresentationException.Attempts.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopPresentationAttempt!>!
+RunicArtifex.Desktop.DesktopPresentationException.DesktopPresentationException(System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopPresentationAttempt!>! attempts) -> void
+RunicArtifex.Desktop.DesktopPresentationPreflight.Fallbacks.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopPresentationAvailability!>!
+RunicArtifex.Desktop.DesktopPresentationPreflight.Fallbacks.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Fallbacks.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.BrowserKind>!
+RunicArtifex.Desktop.DesktopWindowOptions.Fallbacks.init -> void
+static RunicArtifex.Desktop.DesktopPresentationAttempt.operator !=(RunicArtifex.Desktop.DesktopPresentationAttempt? left, RunicArtifex.Desktop.DesktopPresentationAttempt? right) -> bool
+static RunicArtifex.Desktop.DesktopPresentationAttempt.operator ==(RunicArtifex.Desktop.DesktopPresentationAttempt? left, RunicArtifex.Desktop.DesktopPresentationAttempt? right) -> bool
+RunicArtifex.Desktop.DesktopHost.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Desktop.DesktopHost.SetColorSchemeAsync(RunicArtifex.Platform.DesktopColorScheme colorScheme, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.Activity.get -> RunicArtifex.Desktop.DesktopWindowActivity?
+RunicArtifex.Desktop.DesktopWindow.ActivityChanged -> System.EventHandler<RunicArtifex.Desktop.DesktopWindowActivityChangedEventArgs!>?
+RunicArtifex.Desktop.DesktopWindow.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Desktop.DesktopWindow.SetColorSchemeAsync(RunicArtifex.Platform.DesktopColorScheme colorScheme, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowActivity
+RunicArtifex.Desktop.DesktopWindowActivity.<Clone>$() -> RunicArtifex.Desktop.DesktopWindowActivity!
+RunicArtifex.Desktop.DesktopWindowActivity.DesktopWindowActivity() -> void
+RunicArtifex.Desktop.DesktopWindowActivity.Equals(RunicArtifex.Desktop.DesktopWindowActivity? other) -> bool
+override RunicArtifex.Desktop.DesktopWindowActivity.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopWindowActivity.GetHashCode() -> int
+RunicArtifex.Desktop.DesktopWindowActivity.IsActive.get -> bool
+RunicArtifex.Desktop.DesktopWindowActivity.IsActive.init -> void
+RunicArtifex.Desktop.DesktopWindowActivity.IsMinimized.get -> bool
+RunicArtifex.Desktop.DesktopWindowActivity.IsMinimized.init -> void
+RunicArtifex.Desktop.DesktopWindowActivity.IsVisible.get -> bool
+RunicArtifex.Desktop.DesktopWindowActivity.IsVisible.init -> void
+override RunicArtifex.Desktop.DesktopWindowActivity.ToString() -> string!
+static RunicArtifex.Desktop.DesktopWindowActivity.operator !=(RunicArtifex.Desktop.DesktopWindowActivity? left, RunicArtifex.Desktop.DesktopWindowActivity? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowActivity.operator ==(RunicArtifex.Desktop.DesktopWindowActivity? left, RunicArtifex.Desktop.DesktopWindowActivity? right) -> bool
+RunicArtifex.Desktop.DesktopWindowActivityChangedEventArgs
+RunicArtifex.Desktop.DesktopWindowActivityChangedEventArgs.Activity.get -> RunicArtifex.Desktop.DesktopWindowActivity!
+RunicArtifex.Desktop.DesktopWindowActivityChangedEventArgs.DesktopWindowActivityChangedEventArgs(RunicArtifex.Desktop.DesktopWindowActivity! activity) -> void
+RunicArtifex.Desktop.DesktopWindowCapabilities.Activity = 65536 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.ColorScheme = 131072 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.PerWindowColorScheme = 262144 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.IDesktopActivityWindowHost
+RunicArtifex.Desktop.IDesktopActivityWindowHost.Activity.get -> RunicArtifex.Desktop.DesktopWindowActivity?
+RunicArtifex.Desktop.IDesktopActivityWindowHost.ActivityChanged -> System.EventHandler?
+RunicArtifex.Desktop.IDesktopColorSchemeWindowHost
+RunicArtifex.Desktop.IDesktopColorSchemeWindowHost.SetColorSchemeAsync(RunicArtifex.Platform.DesktopColorScheme colorScheme, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowCapabilities.Ownership = 524288 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowHostOptions.Modality.get -> RunicArtifex.Desktop.DesktopWindowModality
+RunicArtifex.Desktop.DesktopWindowHostOptions.Modality.init -> void
+RunicArtifex.Desktop.DesktopWindowHostOptions.OwnerHandle.get -> nint
+RunicArtifex.Desktop.DesktopWindowHostOptions.OwnerHandle.init -> void
+RunicArtifex.Desktop.DesktopWindowModality
+RunicArtifex.Desktop.DesktopWindow.Modality.get -> RunicArtifex.Desktop.DesktopWindowModality
+RunicArtifex.Desktop.DesktopWindowModality.None = 0 -> RunicArtifex.Desktop.DesktopWindowModality
+RunicArtifex.Desktop.DesktopWindowModality.Window = 1 -> RunicArtifex.Desktop.DesktopWindowModality
+RunicArtifex.Desktop.DesktopWindowOptions.Modality.get -> RunicArtifex.Desktop.DesktopWindowModality
+RunicArtifex.Desktop.DesktopWindowOptions.Modality.init -> void
+RunicArtifex.Desktop.DesktopWindowOptions.Owner.get -> RunicArtifex.Desktop.DesktopWindowOwner?
+RunicArtifex.Desktop.DesktopWindowOptions.Owner.init -> void
+RunicArtifex.Desktop.DesktopWindow.OwnedWindows.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopWindow!>!
+RunicArtifex.Desktop.DesktopWindowOwner
+RunicArtifex.Desktop.DesktopWindow.Owner.get -> RunicArtifex.Desktop.DesktopWindowOwner?
+RunicArtifex.Desktop.DesktopWindowOwner.Window.get -> RunicArtifex.Desktop.DesktopWindow?
+static RunicArtifex.Desktop.DesktopWindowOwner.FromNativeHandle(nint handle) -> RunicArtifex.Desktop.DesktopWindowOwner!
+static RunicArtifex.Desktop.DesktopWindowOwner.FromWindow(RunicArtifex.Desktop.DesktopWindow! window) -> RunicArtifex.Desktop.DesktopWindowOwner!
+RunicArtifex.Desktop.IDesktopMenuCommandTarget.IsChecked(RunicArtifex.Platform.DesktopMenuItem! item) -> bool?
+RunicArtifex.Desktop.DesktopWindow.LayoutDirection.get -> RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Desktop.DesktopWindow.SetLayoutDirectionAsync(RunicArtifex.Platform.DesktopLayoutDirection layoutDirection, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowCapabilities.LayoutDirection = 1048576 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.IDesktopLayoutDirectionWindowHost
+RunicArtifex.Desktop.IDesktopLayoutDirectionWindowHost.SetLayoutDirectionAsync(RunicArtifex.Platform.DesktopLayoutDirection layoutDirection, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopHost.SetStandardMenuTitles(RunicArtifex.Desktop.DesktopStandardMenuTitles? titles) -> void
+[RAXDESK103]RunicArtifex.Desktop.DesktopWindowHostOptions.EphemeralDataStore.get -> string?
+[RAXDESK103]RunicArtifex.Desktop.DesktopWindowHostOptions.EphemeralDataStore.init -> void
+[RAXDESK103]RunicArtifex.Desktop.IDesktopEphemeralDataStoreWindowHost
+override RunicArtifex.Desktop.DesktopWindowBounds.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopWindowBounds.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopWindowBounds.ToString() -> string!
+RunicArtifex.Desktop.DesktopWindowBounds
+RunicArtifex.Desktop.DesktopWindowBounds.<Clone>$() -> RunicArtifex.Desktop.DesktopWindowBounds!
+RunicArtifex.Desktop.DesktopWindowBounds.DesktopWindowBounds() -> void
+RunicArtifex.Desktop.DesktopWindowBounds.Equals(RunicArtifex.Desktop.DesktopWindowBounds? other) -> bool
+RunicArtifex.Desktop.DesktopWindowBounds.Expand(RunicArtifex.Desktop.DesktopWindowEdge edge, double length, RunicArtifex.Platform.DesktopLayoutDirection layoutDirection = RunicArtifex.Platform.DesktopLayoutDirection.Default) -> RunicArtifex.Desktop.DesktopWindowBounds!
+RunicArtifex.Desktop.DesktopWindowBounds.Height.get -> int
+RunicArtifex.Desktop.DesktopWindowBounds.Height.init -> void
+RunicArtifex.Desktop.DesktopWindowBounds.Scale.get -> double
+RunicArtifex.Desktop.DesktopWindowBounds.Scale.init -> void
+RunicArtifex.Desktop.DesktopWindowBounds.Width.get -> int
+RunicArtifex.Desktop.DesktopWindowBounds.Width.init -> void
+RunicArtifex.Desktop.DesktopWindowBounds.X.get -> int?
+RunicArtifex.Desktop.DesktopWindowBounds.X.init -> void
+RunicArtifex.Desktop.DesktopWindowBounds.Y.get -> int?
+RunicArtifex.Desktop.DesktopWindowBounds.Y.init -> void
+RunicArtifex.Desktop.DesktopWindowCapabilities.Bounds = 2097152 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowCapabilities.MinimumSize = 4194304 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.DesktopWindowEdge
+RunicArtifex.Desktop.DesktopWindowEdge.End = 3 -> RunicArtifex.Desktop.DesktopWindowEdge
+RunicArtifex.Desktop.DesktopWindowEdge.Left = 0 -> RunicArtifex.Desktop.DesktopWindowEdge
+RunicArtifex.Desktop.DesktopWindowEdge.Right = 1 -> RunicArtifex.Desktop.DesktopWindowEdge
+RunicArtifex.Desktop.DesktopWindowEdge.Start = 2 -> RunicArtifex.Desktop.DesktopWindowEdge
+RunicArtifex.Desktop.DesktopWindow.SetBoundsAsync(RunicArtifex.Desktop.DesktopWindowBounds! bounds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.SetMinimumSizeAsync(int width, int height, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindowState.Bounds.get -> RunicArtifex.Desktop.DesktopWindowBounds?
+RunicArtifex.Desktop.DesktopWindowState.Bounds.init -> void
+RunicArtifex.Desktop.DesktopWindowState.IsSnapped.get -> bool
+RunicArtifex.Desktop.DesktopWindowState.IsSnapped.init -> void
+RunicArtifex.Desktop.DesktopWindowState.VisibleBounds.get -> RunicArtifex.Desktop.DesktopWindowBounds?
+RunicArtifex.Desktop.DesktopWindowState.VisibleBounds.init -> void
+static RunicArtifex.Desktop.DesktopWindowBounds.operator !=(RunicArtifex.Desktop.DesktopWindowBounds? left, RunicArtifex.Desktop.DesktopWindowBounds? right) -> bool
+static RunicArtifex.Desktop.DesktopWindowBounds.operator ==(RunicArtifex.Desktop.DesktopWindowBounds? left, RunicArtifex.Desktop.DesktopWindowBounds? right) -> bool
+RunicArtifex.Desktop.DesktopWindow.MaximizeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.RestoreAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopWindow.SetPlacementAsync(RunicArtifex.Desktop.DesktopWindowPlacement! placement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopHost.AddRecentDocumentAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopHostOptions.DevToolsExtensions.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Desktop.DesktopHostOptions.DevToolsExtensions.init -> void
+RunicArtifex.Desktop.DesktopWindow.OpenDevToolsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Desktop.DesktopWindowCapabilities.Placement = 8388608 -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.IDesktopBoundsWindowHost
+RunicArtifex.Desktop.IDesktopBoundsWindowHost.SetBoundsAsync(RunicArtifex.Desktop.DesktopWindowBounds! bounds, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopBoundsWindowHost.SetMinimumSizeAsync(int width, int height, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopShowStateWindowHost
+RunicArtifex.Desktop.IDesktopShowStateWindowHost.MaximizeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopShowStateWindowHost.RestoreAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.IDesktopShowStateWindowHost.SetPlacementAsync(RunicArtifex.Desktop.DesktopWindowPlacement! placement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopCloseDrainContext
+RunicArtifex.Desktop.DesktopCloseDrainContext.<Clone>$() -> RunicArtifex.Desktop.DesktopCloseDrainContext!
+RunicArtifex.Desktop.DesktopCloseDrainContext.Deconstruct(out RunicArtifex.Desktop.DesktopCloseReason Reason) -> void
+RunicArtifex.Desktop.DesktopCloseDrainContext.DesktopCloseDrainContext(RunicArtifex.Desktop.DesktopCloseReason Reason) -> void
+RunicArtifex.Desktop.DesktopCloseDrainContext.Equals(RunicArtifex.Desktop.DesktopCloseDrainContext? other) -> bool
+RunicArtifex.Desktop.DesktopCloseDrainContext.Reason.get -> RunicArtifex.Desktop.DesktopCloseReason
+RunicArtifex.Desktop.DesktopCloseDrainContext.Reason.init -> void
+RunicArtifex.Desktop.DesktopCloseReason
+RunicArtifex.Desktop.DesktopCloseReason.Quit = 2 -> RunicArtifex.Desktop.DesktopCloseReason
+RunicArtifex.Desktop.DesktopCloseReason.Request = 1 -> RunicArtifex.Desktop.DesktopCloseReason
+RunicArtifex.Desktop.DesktopCloseReason.Shutdown = 3 -> RunicArtifex.Desktop.DesktopCloseReason
+RunicArtifex.Desktop.DesktopCloseReason.User = 0 -> RunicArtifex.Desktop.DesktopCloseReason
+RunicArtifex.Desktop.DesktopHost.ShutdownStarting.get -> System.Threading.CancellationToken
+RunicArtifex.Desktop.DesktopHostOptions.ShutdownDrainTimeout.get -> System.TimeSpan
+RunicArtifex.Desktop.DesktopHostOptions.ShutdownDrainTimeout.init -> void
+RunicArtifex.Desktop.DesktopSidePanel
+RunicArtifex.Desktop.DesktopSidePanel.CloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopSidePanel.Closed -> System.EventHandler<RunicArtifex.Desktop.DesktopSidePanelClosedEventArgs!>?
+RunicArtifex.Desktop.DesktopSidePanel.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopSidePanel.Edge.get -> RunicArtifex.Desktop.DesktopWindowEdge
+RunicArtifex.Desktop.DesktopSidePanel.FocusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Desktop.DesktopSidePanel.IsOpen.get -> bool
+RunicArtifex.Desktop.DesktopSidePanel.MoveToEdgeAsync(RunicArtifex.Desktop.DesktopWindowEdge edge, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Desktop.DesktopSidePanelRefusal?>
+RunicArtifex.Desktop.DesktopSidePanel.SetWidthAsync(int width, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Desktop.DesktopSidePanelRefusal?>
+RunicArtifex.Desktop.DesktopSidePanel.Width.get -> int
+RunicArtifex.Desktop.DesktopSidePanelCloseReason
+RunicArtifex.Desktop.DesktopSidePanelCloseReason.Closed = 0 -> RunicArtifex.Desktop.DesktopSidePanelCloseReason
+RunicArtifex.Desktop.DesktopSidePanelCloseReason.Crashed = 2 -> RunicArtifex.Desktop.DesktopSidePanelCloseReason
+RunicArtifex.Desktop.DesktopSidePanelCloseReason.WindowClosed = 1 -> RunicArtifex.Desktop.DesktopSidePanelCloseReason
+RunicArtifex.Desktop.DesktopSidePanelClosedEventArgs
+RunicArtifex.Desktop.DesktopSidePanelClosedEventArgs.DesktopSidePanelClosedEventArgs(RunicArtifex.Desktop.DesktopSidePanelCloseReason reason) -> void
+RunicArtifex.Desktop.DesktopSidePanelClosedEventArgs.Reason.get -> RunicArtifex.Desktop.DesktopSidePanelCloseReason
+RunicArtifex.Desktop.DesktopSidePanelOptions
+RunicArtifex.Desktop.DesktopSidePanelOptions.<Clone>$() -> RunicArtifex.Desktop.DesktopSidePanelOptions!
+RunicArtifex.Desktop.DesktopSidePanelOptions.DesktopSidePanelOptions() -> void
+RunicArtifex.Desktop.DesktopSidePanelOptions.Edge.get -> RunicArtifex.Desktop.DesktopWindowEdge
+RunicArtifex.Desktop.DesktopSidePanelOptions.Edge.init -> void
+RunicArtifex.Desktop.DesktopSidePanelOptions.Equals(RunicArtifex.Desktop.DesktopSidePanelOptions? other) -> bool
+RunicArtifex.Desktop.DesktopSidePanelOptions.LoadTimeout.get -> System.TimeSpan
+RunicArtifex.Desktop.DesktopSidePanelOptions.LoadTimeout.init -> void
+RunicArtifex.Desktop.DesktopSidePanelOptions.Path.get -> string!
+RunicArtifex.Desktop.DesktopSidePanelOptions.Path.init -> void
+RunicArtifex.Desktop.DesktopSidePanelOptions.Width.get -> int
+RunicArtifex.Desktop.DesktopSidePanelOptions.Width.init -> void
+RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.AlreadyOpen = 7 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.Closed = 9 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.FullScreen = 2 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.LoadFailed = 8 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.Maximized = 1 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.Minimized = 4 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.NoRoom = 5 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.PositionUnavailable = 6 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.Snapped = 3 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelRefusal.Unsupported = 0 -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelResult
+RunicArtifex.Desktop.DesktopSidePanelResult.DesktopSidePanelResult(RunicArtifex.Desktop.DesktopSidePanelResult! original) -> void
+RunicArtifex.Desktop.DesktopSidePanelResult.Opened
+RunicArtifex.Desktop.DesktopSidePanelResult.Opened.Deconstruct(out RunicArtifex.Desktop.DesktopSidePanel! Panel) -> void
+RunicArtifex.Desktop.DesktopSidePanelResult.Opened.Equals(RunicArtifex.Desktop.DesktopSidePanelResult.Opened? other) -> bool
+RunicArtifex.Desktop.DesktopSidePanelResult.Opened.Opened(RunicArtifex.Desktop.DesktopSidePanel! Panel) -> void
+RunicArtifex.Desktop.DesktopSidePanelResult.Opened.Panel.get -> RunicArtifex.Desktop.DesktopSidePanel!
+RunicArtifex.Desktop.DesktopSidePanelResult.Opened.Panel.init -> void
+RunicArtifex.Desktop.DesktopSidePanelResult.Refused
+RunicArtifex.Desktop.DesktopSidePanelResult.Refused.Deconstruct(out RunicArtifex.Desktop.DesktopSidePanelRefusal Reason) -> void
+RunicArtifex.Desktop.DesktopSidePanelResult.Refused.Equals(RunicArtifex.Desktop.DesktopSidePanelResult.Refused? other) -> bool
+RunicArtifex.Desktop.DesktopSidePanelResult.Refused.Reason.get -> RunicArtifex.Desktop.DesktopSidePanelRefusal
+RunicArtifex.Desktop.DesktopSidePanelResult.Refused.Reason.init -> void
+RunicArtifex.Desktop.DesktopSidePanelResult.Refused.Refused(RunicArtifex.Desktop.DesktopSidePanelRefusal Reason) -> void
+RunicArtifex.Desktop.DesktopWindow.CheckSidePanel(RunicArtifex.Desktop.DesktopWindowEdge edge, int width) -> RunicArtifex.Desktop.DesktopSidePanelRefusal?
+RunicArtifex.Desktop.DesktopWindow.OpenSidePanelAsync(RunicArtifex.Desktop.DesktopSidePanelOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Desktop.DesktopSidePanelResult!>
+RunicArtifex.Desktop.DesktopWindow.SidePanel.get -> RunicArtifex.Desktop.DesktopSidePanel?
+RunicArtifex.Desktop.DesktopWindowOptions.CloseDrainAsync.get -> System.Func<RunicArtifex.Desktop.DesktopCloseDrainContext!, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask>?
+RunicArtifex.Desktop.DesktopWindowOptions.CloseDrainAsync.init -> void
+abstract RunicArtifex.Desktop.DesktopSidePanelResult.<Clone>$() -> RunicArtifex.Desktop.DesktopSidePanelResult!
+const RunicArtifex.Desktop.DesktopSidePanelOptions.MinimumWidth = 120 -> int
+override RunicArtifex.Desktop.DesktopCloseDrainContext.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopCloseDrainContext.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopCloseDrainContext.ToString() -> string!
+override RunicArtifex.Desktop.DesktopSidePanelOptions.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopSidePanelOptions.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopSidePanelOptions.ToString() -> string!
+override RunicArtifex.Desktop.DesktopSidePanelResult.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopSidePanelResult.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopSidePanelResult.Opened.<Clone>$() -> RunicArtifex.Desktop.DesktopSidePanelResult.Opened!
+override RunicArtifex.Desktop.DesktopSidePanelResult.Opened.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopSidePanelResult.Opened.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopSidePanelResult.Opened.ToString() -> string!
+override RunicArtifex.Desktop.DesktopSidePanelResult.Refused.<Clone>$() -> RunicArtifex.Desktop.DesktopSidePanelResult.Refused!
+override RunicArtifex.Desktop.DesktopSidePanelResult.Refused.Equals(object? obj) -> bool
+override RunicArtifex.Desktop.DesktopSidePanelResult.Refused.GetHashCode() -> int
+override RunicArtifex.Desktop.DesktopSidePanelResult.Refused.ToString() -> string!
+override RunicArtifex.Desktop.DesktopSidePanelResult.ToString() -> string!
+override sealed RunicArtifex.Desktop.DesktopSidePanelResult.Opened.Equals(RunicArtifex.Desktop.DesktopSidePanelResult? other) -> bool
+override sealed RunicArtifex.Desktop.DesktopSidePanelResult.Refused.Equals(RunicArtifex.Desktop.DesktopSidePanelResult? other) -> bool
+static RunicArtifex.Desktop.DesktopCloseDrainContext.operator !=(RunicArtifex.Desktop.DesktopCloseDrainContext? left, RunicArtifex.Desktop.DesktopCloseDrainContext? right) -> bool
+static RunicArtifex.Desktop.DesktopCloseDrainContext.operator ==(RunicArtifex.Desktop.DesktopCloseDrainContext? left, RunicArtifex.Desktop.DesktopCloseDrainContext? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelOptions.operator !=(RunicArtifex.Desktop.DesktopSidePanelOptions? left, RunicArtifex.Desktop.DesktopSidePanelOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelOptions.operator ==(RunicArtifex.Desktop.DesktopSidePanelOptions? left, RunicArtifex.Desktop.DesktopSidePanelOptions? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelResult.Opened.operator !=(RunicArtifex.Desktop.DesktopSidePanelResult.Opened? left, RunicArtifex.Desktop.DesktopSidePanelResult.Opened? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelResult.Opened.operator ==(RunicArtifex.Desktop.DesktopSidePanelResult.Opened? left, RunicArtifex.Desktop.DesktopSidePanelResult.Opened? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelResult.Refused.operator !=(RunicArtifex.Desktop.DesktopSidePanelResult.Refused? left, RunicArtifex.Desktop.DesktopSidePanelResult.Refused? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelResult.Refused.operator ==(RunicArtifex.Desktop.DesktopSidePanelResult.Refused? left, RunicArtifex.Desktop.DesktopSidePanelResult.Refused? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelResult.operator !=(RunicArtifex.Desktop.DesktopSidePanelResult? left, RunicArtifex.Desktop.DesktopSidePanelResult? right) -> bool
+static RunicArtifex.Desktop.DesktopSidePanelResult.operator ==(RunicArtifex.Desktop.DesktopSidePanelResult? left, RunicArtifex.Desktop.DesktopSidePanelResult? right) -> bool
+virtual RunicArtifex.Desktop.DesktopSidePanelResult.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Desktop.DesktopSidePanelResult.Equals(RunicArtifex.Desktop.DesktopSidePanelResult? other) -> bool
+virtual RunicArtifex.Desktop.DesktopSidePanelResult.PrintMembers(System.Text.StringBuilder! builder) -> bool
+RunicArtifex.Desktop.DesktopFileDropEventArgs.InSidePanel.get -> bool
+RunicArtifex.Desktop.DesktopFileDropEventArgs.InSidePanel.init -> void

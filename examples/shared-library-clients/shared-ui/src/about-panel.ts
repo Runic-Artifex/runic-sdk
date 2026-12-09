@@ -1,6 +1,6 @@
 // The about panel, shared by every application that presents SharedUi's AboutViewModel. It types the connection with
 // the client that the SharedUi build generated into this package, so a changed ViewModel is a type error here.
-import { UpdateChannelValues, type AboutClient, type AboutState } from "./generated/runic-clients.js";
+import { UpdateChannelValues, type AboutClient, type AboutState } from "./generated/rax-clients.js";
 
 /** Renders the about panel into `host` and returns its cleanup, which disposes `about`. */
 export function mountAboutPanel(host: HTMLElement, about: AboutClient): () => void {

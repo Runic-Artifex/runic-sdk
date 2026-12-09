@@ -1,12 +1,12 @@
 // The patch path (D077.23; eng/train/README.md, "Patch releases"): an upstream patch release (Translations or Command
-// Line x.y.z with z > 0) passes the gate against a runic-sdk whose template still pins an earlier patch of the same
-// line. Instead of requiring runic-sdk main to pin the candidate first (R5), the gate binds the candidate into the
-// template application it generates, in its own scratch directory: the Runic.Translations pins of the project files,
-// the dotnet-runic-translations tool of .config/dotnet-tools.json and the Translations npm packages of the frontend's
-// package.json and package-lock.json, as runic-sdk's template tests bind the npm integrities of its own candidates.
+// Line x.y.z with z > 0) passes the gate against a rax-sdk whose template still pins an earlier patch of the same
+// line. Instead of requiring rax-sdk main to pin the candidate first (R5), the gate binds the candidate into the
+// template application it generates, in its own scratch directory: the RunicArtifex.Translations pins of the project files,
+// the RunicArtifex.Translations.Tool tool of .config/dotnet-tools.json and the Translations npm packages of the frontend's
+// package.json and package-lock.json, as rax-sdk's template tests bind the npm integrities of its own candidates.
 // Every scenario still runs, with the candidate. A Command Line patch has no template pin: the tools that bundle
-// Runic.CommandLine privately keep an earlier patch of its line, which S6 accepts. runic-sdk adopts the patch in an
-// ordinary pull request afterwards, where its own CI checks R5 again. Row P-sdk (runic-sdk's own publish) keeps R5
+// RunicArtifex.CommandLine privately keep an earlier patch of its line, which S6 accepts. rax-sdk adopts the patch in an
+// ordinary pull request afterwards, where its own CI checks R5 again. Row P-sdk (rax-sdk's own publish) keeps R5
 // as it is: its template must pin what its Directory.Packages.props builds against.
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { compareVersions, parseVersion, sameLine } from './versions.mjs';
 import { npmRepoOf } from './nuget.mjs';
 
-// The rows that publish the upstream release under test; runic-sdk's own publish (P-sdk) is not one.
+// The rows that publish the upstream release under test; rax-sdk's own publish (P-sdk) is not one.
 export const PATCH_ROWS_EXCLUDED = ['P-sdk'];
 
 const isPatch = version => {
@@ -43,13 +43,13 @@ export function patchBinding({ row, versions, templatePins = [], bundled = [] })
 
 export const describeBinding = binding => [
   binding.translations && `the template's Translations pins ${binding.translations.from.join(', ')} are bound to the candidate ${binding.translations.to} in the gate's scratch template applications`,
-  binding.cli && `tools that bundle Runic.CommandLine ${binding.cli.from.join(', ')} keep it; the candidate ${binding.cli.to} is a patch of that line`,
+  binding.cli && `tools that bundle RunicArtifex.CommandLine ${binding.cli.from.join(', ')} keep it; the candidate ${binding.cli.to} is a patch of that line`,
 ].filter(Boolean);
 
 const translationsNpm = name => npmRepoOf(name) === 'translations';
 
-// Rewrites a generated template application (`output`) to the candidate: every project file's Runic.Translations*
-// PackageReference and the dotnet-runic-translations tool on a `from` version, and the Translations npm packages of
+// Rewrites a generated template application (`output`) to the candidate: every project file's RunicArtifex.Translations*
+// PackageReference and the RunicArtifex.Translations.Tool tool on a `from` version, and the Translations npm packages of
 // Frontend/package.json and package-lock.json. `integrityOf(name, version)` gives the candidate archive's integrity.
 // Returns the files it changed. A lock entry it cannot bind fails, so a template change cannot silently test the pin.
 export async function bindTemplateApplication(output, { from, to }, integrityOf) {
@@ -58,13 +58,13 @@ export async function bindTemplateApplication(output, { from, to }, integrityOf)
   const old = new Set(from);
   for (const file of projectFiles(output)) {
     const text = readFileSync(file, 'utf8');
-    update(file, text.replace(/(<PackageReference\s+Include="Runic\.Translations(?:\.[A-Za-z]+)?"\s+Version=")([^"]+)(")/g,
+    update(file, text.replace(/(<PackageReference\s+Include="RunicArtifex\.Translations(?:\.[A-Za-z]+)?"\s+Version=")([^"]+)(")/g,
       (match, prefix, version, suffix) => old.has(version) ? `${prefix}${to}${suffix}` : match));
   }
   const tools = join(output, '.config/dotnet-tools.json');
   if (existsSync(tools)) {
     const text = readFileSync(tools, 'utf8');
-    update(tools, text.replace(/("dotnet-runic-translations"\s*:\s*\{\s*"version"\s*:\s*")([^"]+)(")/g,
+    update(tools, text.replace(/("RunicArtifex.Translations.Tool"\s*:\s*\{\s*"version"\s*:\s*")([^"]+)(")/g,
       (match, prefix, version, suffix) => old.has(version) ? `${prefix}${to}${suffix}` : match));
   }
   const manifest = join(output, 'Frontend/package.json');

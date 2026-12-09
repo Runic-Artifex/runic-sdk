@@ -1,14 +1,14 @@
 // Checks the development loop of a generated --translations project whose page compiles its catalog with the
-// Translations Vite plugin (#944): under `dotnet runic dev`, an edited, an added and a removed message reach the page
+// Translations Vite plugin (#944): under `dotnet rax dev`, an edited, an added and a removed message reach the page
 // without a build.
 //
 //   bun check-template-translations-dev.mjs --host desktop|cswebui --project <directory> -- <command>...
 //
-// The command (dotnet runic dev) starts the application with RUNIC_APPLICATION_SERVE_ONLY=1, as check-template-page.mjs
-// does. The check opens the page in Chromium, waits for the Bridge, then edits the title in Frontend/translations/en.rmf2
-// and waits for the page's heading to show it in place: the template's plugin (0.12, runic-translations-sdk#179) updates
+// The command (dotnet rax dev) starts the application with RAX_APPLICATION_SERVE_ONLY=1, as check-template-page.mjs
+// does. The check opens the page in Chromium, waits for the Bridge, then edits the title in Frontend/translations/en.ramf2
+// and waits for the page's heading to show it in place: the template's plugin (0.12, translations#179) updates
 // an edited message without reloading the page, and configureTranslatedText renders it again. It then adds a message to
-// every locale's file and waits until the development server's virtual:runic-translations/app module exports it, and
+// every locale's file and waits until the development server's virtual:rax-translations/app module exports it, and
 // removes it again and waits until the module no longer has it (an added or removed message may reload the page). It
 // restores the catalog's files in every case.
 import { spawn } from "node:child_process";
@@ -17,13 +17,13 @@ import { join } from "node:path";
 import { chromium } from "playwright-core";
 import { scaled } from "../support/timeouts.mjs";
 
-// dotnet runic dev installs the frontend dependencies and builds before the application reports its URL.
+// dotnet rax dev installs the frontend dependencies and builds before the application reports its URL.
 const startTimeout = scaled(900_000);
 const timeout = scaled(60_000);
 const tail = text => text.split("\n").slice(-60).join("\n");
 
 function startApplication(command, noDisplay) {
-  const env = { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" };
+  const env = { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" };
   if (noDisplay) { delete env.DISPLAY; delete env.WAYLAND_DISPLAY; }
   // Its own process group, so stopping it ends the development server and everything it started.
   const child = spawn(command[0], command.slice(1), { env, detached: true, stdio: ["ignore", "pipe", "pipe"] });
@@ -42,13 +42,13 @@ async function waitForOutput(application, pattern) {
     if (application.exited) break;
     await new Promise(resolve => setTimeout(resolve, 200));
   }
-  throw new Error(`dotnet runic dev did not print ${pattern}.`);
+  throw new Error(`dotnet rax dev did not print ${pattern}.`);
 }
 
 async function stopApplication(application) {
   if (application.exited) return;
   const stopping = Date.now();
-  // dotnet runic dev stops its development server and host on SIGTERM.
+  // dotnet rax dev stops its development server and host on SIGTERM.
   try { process.kill(-application.child.pid, "SIGTERM"); } catch { /* already gone */ }
   let timer;
   const stopped = await Promise.race([application.exit, new Promise(resolve => { timer = setTimeout(resolve, scaled(30_000), null); })]);
@@ -63,7 +63,7 @@ async function stopApplication(application) {
 }
 
 async function check(url, viteOrigin, catalog) {
-  const files = { en: join(catalog, "en.rmf2"), de: join(catalog, "de.rmf2") };
+  const files = { en: join(catalog, "en.ramf2"), de: join(catalog, "de.ramf2") };
   const originals = Object.fromEntries(Object.entries(files).map(([locale, path]) => [locale, readFileSync(path, "utf8")]));
   const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH, headless: true, timeout });
   try {
@@ -73,21 +73,21 @@ async function check(url, viteOrigin, catalog) {
     await page.getByRole("heading", { level: 1, name: "Runic Views", exact: true }).waitFor({ timeout });
 
     // An edited message: the page shows the new text in place. A reload would lose this marker.
-    await page.evaluate(() => { window.__runicTemplateCheck = "before the edit"; });
+    await page.evaluate(() => { window.__raxTemplateCheck = "before the edit"; });
     const edited = originals.en.replace(/^  title = Runic Views$/m, "  title = Runic Views, edited in development");
     if (edited === originals.en) throw new Error(`${files.en} has no "  title = Runic Views" line to edit.`);
     const started = Date.now();
     writeFileSync(files.en, edited);
     await page.getByRole("heading", { level: 1, name: "Runic Views, edited in development", exact: true }).waitFor({ timeout });
     const editMs = Date.now() - started;
-    if (await page.evaluate(() => window.__runicTemplateCheck) !== "before the edit")
+    if (await page.evaluate(() => window.__raxTemplateCheck) !== "before the edit")
       throw new Error("The page reloaded for an edited message; the Translations Vite plugin 0.12 updates it in place.");
 
-    // An added and a removed message: every locale translates it, else the catalog does not compile (RTR0010). The page
+    // An added and a removed message: every locale translates it, else the catalog does not compile (RAXTR0010). The page
     // renders no new message, so the check reads the development server's module, as an import of it would.
     const note = () => page.evaluate(async origin => {
       // t is the timestamp that Vite's HMR client adds; Vite drops it before resolving the module.
-      const module = await import(`${origin}/@id/virtual:runic-translations/app?t=${Date.now()}`);
+      const module = await import(`${origin}/@id/virtual:rax-translations/app?t=${Date.now()}`);
       return typeof module.m.template_check === "function" ? module.m.template_check() : null;
     }, viteOrigin);
     // Between the two writes the catalog does not compile, and the browser keeps an import that failed then for the
@@ -125,11 +125,11 @@ async function main(args) {
   const application = startApplication(args.slice(separator + 1), host === "desktop");
   try {
     const viteOrigin = new URL(await waitForOutput(application, /Vite development server ready at (http:\/\/127\.0\.0\.1:\d+)\//)).origin;
-    const url = await waitForOutput(application, /RUNIC_APPLICATION_URL=(\S+)/);
+    const url = await waitForOutput(application, /RAX_APPLICATION_URL=(\S+)/);
     const editMs = await check(url, viteOrigin, join(project, "Frontend/translations"));
     console.log(`TRANSLATIONS_DEV_OK|edited message shown in place after ${editMs} ms|added and removed message served`);
   } catch (error) {
-    error.message += `\ndotnet runic dev output:\n${tail(application.output)}`;
+    error.message += `\ndotnet rax dev output:\n${tail(application.output)}`;
     throw error;
   } finally {
     await stopApplication(application);

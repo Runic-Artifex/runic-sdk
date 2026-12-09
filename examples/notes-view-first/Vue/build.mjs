@@ -17,7 +17,7 @@ const result = await Bun.build({
   format: "esm",
   naming: "app.js",
   // The binding's source names the development-build constant that its own build replaces (eng/web/development-build.mjs).
-  define: { "process.env.NODE_ENV": JSON.stringify("production"), __RUNIC_DEVELOPMENT__: "false" },
+  define: { "process.env.NODE_ENV": JSON.stringify("production"), __RAX_DEVELOPMENT__: "false" },
   plugins: [{
     name: "vue-editor",
     setup(build) {
@@ -36,4 +36,4 @@ if (!result.success) {
 await mkdir("dist", { recursive: true });
 const html = await readFile(`${frontend}index.html`, "utf8");
 await writeFile("dist/index.html", html.replace('src="/src/app.ts"', 'src="/app.js"').replace("Plain web component", "Vue component"));
-await copyFile(`${frontend}public/runic-views.js`, "dist/runic-views.js");
+await copyFile(`${frontend}public/rax-views.js`, "dist/rax-views.js");

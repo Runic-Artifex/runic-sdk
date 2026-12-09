@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "navigation.a-route-opens-in-the-path-region-and-its-path-is-pushed.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "navigation",
   "roles": ["producer"],
   "description": "The first documents region is the window's path region, whose page one has the route pages/one. The hello reply carries its path. Opening pages/four pushes a new page (operation push), opening pages/one goes back to it (operation back); each reply carries the Committed outcome and the path after it, and follows the frame of the region and the path push. The page's other route never opened, but the documents member is published. The window's Back then finds no region with history and is Rejected with NoHistory.",

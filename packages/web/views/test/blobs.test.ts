@@ -2,16 +2,16 @@
 // Bridge and over XMLHttpRequest, and mockBlob.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BridgeError, upload, type BlobRef, type RunicBridgeClient } from "../dist/index.js";
+import { BridgeError, upload, type BlobRef, type RaxBridgeClient } from "../dist/index.js";
 import { connectView } from "../dist/generated.js";
 import * as bridgeWire from "../dist/wire.js";
 import { createMockBridge, installMockBridge, mockBlob } from "../dist/mock.js";
 
-const host = globalThis as unknown as { __runicBridge?: RunicBridgeClient; XMLHttpRequest?: unknown };
+const host = globalThis as unknown as { __raxBridge?: RaxBridgeClient; XMLHttpRequest?: unknown };
 
 test("a blob decodes to {url, type, size, name} and an upload to its reference", () => {
-  assert.deepEqual(bridgeWire.blob({ url: "http://h/_runic/blobs/t", type: "image/png", size: 3, name: "a.png", extra: 1 }),
-    { url: "http://h/_runic/blobs/t", type: "image/png", size: 3, name: "a.png" });
+  assert.deepEqual(bridgeWire.blob({ url: "http://h/_rax/blobs/t", type: "image/png", size: 3, name: "a.png", extra: 1 }),
+    { url: "http://h/_rax/blobs/t", type: "image/png", size: 3, name: "a.png" });
   assert.deepEqual(bridgeWire.blob({ url: "", type: "text/csv", size: null, name: null }), { url: "", type: "text/csv", size: null, name: null });
   for (const invalid of [null, "url", { url: 1, type: "a/b", size: 1, name: null }, { url: "u", type: "a/b", size: -1, name: null },
     { url: "u", type: "a/b", size: 1.5, name: null }, { url: "u", type: "a/b", size: 1, name: 3 }])
@@ -64,18 +64,18 @@ test("upload rejects without a grant, over the limit, at capacity and when abort
 
 test("without a host upload, upload POSTs the file with the connection's token and reports progress", async () => {
   // A host bridge that grants uploads in its hello but sends none itself, as Runic Desktop and CS-WebUI.
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => true,
     request: async text => {
       const message = JSON.parse(text) as { kind: string };
       if (message.kind !== "hello") return JSON.stringify({ ok: true, revision: 0 });
       return JSON.stringify({ ok: true, protocol: 4, implementation: { name: "test-host", version: "1" }, features: ["blobs/1"],
-        blobs: { upload: "http://127.0.0.1:9/_runic/upload", token: "connection-token", maximumBytes: 1000 } });
+        blobs: { upload: "http://127.0.0.1:9/_rax/upload", token: "connection-token", maximumBytes: 1000 } });
     },
     onMessage: () => () => {},
     onConnectionChange: listener => { listener(true); return () => {}; },
   };
-  host.__runicBridge = bridge;
+  host.__raxBridge = bridge;
   const sent: { method?: string; url?: string; headers: Record<string, string>; body?: unknown; credentials?: boolean } = { headers: {} };
   class FakeRequest {
     status = 0;
@@ -107,14 +107,14 @@ test("without a host upload, upload POSTs the file with the connection's token a
     const ref = await upload(file, { onProgress: ({ loaded }) => progress.push(loaded) });
     assert.deepEqual(ref, { id: "u1", name: "ä b.txt", type: "text/plain", size: 4 });
     assert.equal(sent.method, "POST");
-    assert.equal(sent.url, "http://127.0.0.1:9/_runic/upload");
-    assert.deepEqual(sent.headers, { "X-Runic-Upload-Token": "connection-token", "X-Runic-Upload-Name": "%C3%A4%20b.txt", "Content-Type": file.type });
+    assert.equal(sent.url, "http://127.0.0.1:9/_rax/upload");
+    assert.deepEqual(sent.headers, { "X-Rax-Upload-Token": "connection-token", "X-Rax-Upload-Name": "%C3%A4%20b.txt", "Content-Type": file.type });
     assert.equal(sent.body, file);
     assert.equal(sent.credentials, true);
     assert.deepEqual(progress, [2, 4]);
   } finally {
     host.XMLHttpRequest = previous;
-    delete host.__runicBridge;
+    delete host.__raxBridge;
   }
 });
 

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.features-are-listed-both-ways.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer"],
   "description": "A hello lists the features each side implements. A feature the producer does not implement, and a string that is not a feature name, are ignored; text-splice/1 is in use because both sides list it, so a change of a long text member is a splice.",

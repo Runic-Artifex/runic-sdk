@@ -1,7 +1,7 @@
 # WPF navigation
 
 A plain WPF notes app that navigates with
-[Runic.Navigation.Wpf](../../packages/dotnet/Runic.Navigation.Wpf/README.md)
+[RunicArtifex.Navigation.Wpf](../../packages/dotnet/RunicArtifex.Navigation.Wpf/README.md)
 and nothing else from Runic: no Views, web View, generator or build assets.
 Its other packages are CommunityToolkit.Mvvm, used without its source
 generators, and Microsoft.Extensions.DependencyInjection.
@@ -24,11 +24,11 @@ It covers four scenarios, each in its own folder:
   while a Back is in flight.
 
 [NotesNavigation.ReactiveUI](#the-reactiveui-variant) is the same app with
-ReactiveUI ViewModels and the Runic.Navigation.ReactiveUI adapter.
+ReactiveUI ViewModels and the RunicArtifex.Navigation.ReactiveUI adapter.
 
 [COMPARISON.md](COMPARISON.md) measures the same app written with Prism,
 ReactiveUI and CrissCross: lines, concepts, and what each does when Back is
-pressed twice. The [Runic.Navigation.Wpf quick start](../../packages/dotnet/Runic.Navigation.Wpf/README.md#quick-start)
+pressed twice. The [RunicArtifex.Navigation.Wpf quick start](../../packages/dotnet/RunicArtifex.Navigation.Wpf/README.md#quick-start)
 walks through the same code.
 
 ## Run it
@@ -65,13 +65,13 @@ bun examples/wpf-navigation/package-smoke.mjs
 
 ## Copy it into your own project
 
-Inside this repository the app references Runic.Navigation.Wpf as a project.
+Inside this repository the app references RunicArtifex.Navigation.Wpf as a project.
 In your own project, replace the conditional references in
 `NotesNavigation.csproj` with the following, at the version of your other Runic
 packages; the example follows the current API.
 
 ```xml
-<PackageReference Include="Runic.Navigation.Wpf" Version="0.11.0" />
+<PackageReference Include="RunicArtifex.Navigation.Wpf" Version="0.11.0" />
 <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
 <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
 ```
@@ -83,7 +83,7 @@ stands in for your own model.
 
 [NotesNavigation.ReactiveUI/](NotesNavigation.ReactiveUI/) is the same app
 for a ReactiveUI team. It uses the same regions and hosts, and
-[Runic.Navigation.ReactiveUI](../../packages/dotnet/Runic.Navigation.ReactiveUI/README.md)
+[RunicArtifex.Navigation.ReactiveUI](../../packages/dotnet/RunicArtifex.Navigation.ReactiveUI/README.md)
 where ReactiveUI has its own idiom:
 
 - **The leave guard asks through an `Interaction`.** `NoteDetailViewModel`
@@ -107,8 +107,8 @@ The files that don't depend on the MVVM library are linked from
 `NotesNavigation/` rather than copied: the domain, `Shell/`, `ConfirmView`
 and the settings Views. The two apps differ only where the libraries do.
 `NoteDetailView` derives from a one-line `NoteDetailViewBase`. XAML in a
-`Runic.Navigation.*` namespace resolves `ReactiveUI` to
-`Runic.Navigation.ReactiveUI`, so it can't name `ReactiveUserControl<T>`.
+`RunicArtifex.Navigation.*` namespace resolves `ReactiveUI` to
+`RunicArtifex.Navigation.ReactiveUI`, so it can't name `ReactiveUserControl<T>`.
 
 [Tests.ReactiveUI/](Tests.ReactiveUI/) reuses the harness in `Tests/` and
 answers the interaction with its own handler. CI runs it on Windows from
@@ -122,8 +122,8 @@ dotnet run --project examples/wpf-navigation/Tests.ReactiveUI -c Release
 In your own project, reference the packages instead of the projects:
 
 ```xml
-<PackageReference Include="Runic.Navigation.Wpf" Version="0.11.0" />
-<PackageReference Include="Runic.Navigation.ReactiveUI" Version="0.11.0" />
+<PackageReference Include="RunicArtifex.Navigation.Wpf" Version="0.11.0" />
+<PackageReference Include="RunicArtifex.Navigation.ReactiveUI" Version="0.11.0" />
 <PackageReference Include="ReactiveUI.WPF" Version="26.0.1" />
 <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
 ```

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "values.dates-and-times",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "values",
   "description": "local-date, local-time, date-time and offset-date-time.",
   "cases": [

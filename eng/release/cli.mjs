@@ -21,7 +21,7 @@ if (command === 'prepare') {
   // This inventory records its downloaded packages, without a second acceptance policy.
   const [directory, source, ciRunId, output] = args;
   assert.match(source, /^[a-f0-9]{40}$/); assert.match(ciRunId, /^[1-9][0-9]*$/);
-  const body = {schema: 'runic.preview/1', version: VERSION, repository: REPOSITORY,
+  const body = {schema: 'rax.preview/1', version: VERSION, repository: REPOSITORY,
     source, ciRunId, packages: scan(directory, authority(json(join(root, 'eng/workspace.json'))), source)};
   const candidate = {...body, digest: sha256(JSON.stringify(body))};
   verify(directory, candidate);

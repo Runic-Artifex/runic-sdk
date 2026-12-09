@@ -1,6 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Runic.Platform;
+using RunicArtifex.Platform;
 
 namespace MultiWindow;
 
@@ -30,7 +30,7 @@ public sealed class SettingsStore(string path)
 
     // The per-user application data folder, in a folder named after the app.
     public static string DefaultPath { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RunicMultiWindow", "settings.json");
+        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "RaxMultiWindow", "settings.json");
 
     public AppSettings Load()
     {

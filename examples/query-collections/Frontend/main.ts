@@ -1,4 +1,4 @@
-import { createQueryViewportController, type RunicFilter, type RunicQuery } from "@runic-artifex/views";
+import { createQueryViewportController, type RaxFilter, type RaxQuery } from "@runic-artifex/views";
 import { connectCatalog } from "./src/generated/catalog.js";
 
 const catalog = await connectCatalog();
@@ -51,8 +51,8 @@ viewport.attach(scroll);
 render();
 
 // The query is ViewModel state: another page of the window sees the same sort and filter.
-function query(): RunicQuery {
-  const filters: RunicFilter[] = [];
+function query(): RaxQuery {
+  const filters: RaxFilter[] = [];
   if (search.value.trim()) filters.push({ field: "name", op: "contains", value: search.value.trim() });
   if (inStock.checked) filters.push({ field: "inStock", op: "custom" });
   const key = sort.value;

@@ -5,22 +5,22 @@
 // `check` compares and `bump` rewrites, as do the version constant that
 // @runic-artifex/views compares with the .NET Views version it connects to and
 // the native server's Cargo workspace version and the Cargo.lock entries of its crates.
-// Directory.Packages.props and the template package read RunicSdkVersion, the
+// Directory.Packages.props and the template package read RaxSdkVersion, the
 // CLI compatibility metadata is regenerated, and template locks are stamped
-// from the packed archives. Runic.CommandLine is released independently.
+// from the packed archives. RunicArtifex.CommandLine is released independently.
 //
 // A NuGet package listed in `separateVersions` may ship on a version of its own:
 // its eng/workspace.json entry has a "version" right after "name" (absent means
 // the train version), and eng/Versions.props carries a literal copy in the listed
 // property. `packageVersion` gives the version of any package. Such a version is
-// `<train major.minor.patch>-preview.N`: Runic.Application.Views.CsWebUi stays a
+// `<train major.minor.patch>-preview.N`: RunicArtifex.Application.Views.CsWebUi stays a
 // prerelease (D026.4) and keeps its own counter through 1.0.0-rc.N and 1.0.0
 // (D043.6), because `1.0.0-preview.N` would sort below `1.0.0-rc.N`.
 // `bump <version>` advances it to the next `-preview.N` of the new train version
 // (`-preview.1` on a new major.minor.patch); `bump <version> --cswebui
 // <cswebui-version>` sets it explicitly.
 //
-// From 1.0 (including 1.0.0-rc.N) RunicPackageValidationBaselineVersion is a stable
+// From 1.0 (including 1.0.0-rc.N) RaxPackageValidationBaselineVersion is a stable
 // version: package validation compares with the latest stable release, never a
 // prerelease (eng/release/README.md, Enforcement).
 import assert from "node:assert/strict";
@@ -33,11 +33,11 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const versionPattern = /^\d+\.\d+\.\d+(?:-[0-9A-Za-z]+(?:\.[0-9A-Za-z]+)*)?$/;
 const workspaceVersion = /^(  "version": ")([^"]*)(",?)$/m;
 const manifestVersion = /^(  "version": ")([^"]*)(",?)$/m;
-const sdkVersion = /(<RunicSdkVersion>)([^<]*)(<\/RunicSdkVersion>)/;
-// The browser runtime reports a .NET Runic.Application.Views of another release (D02).
+const sdkVersion = /(<RaxSdkVersion>)([^<]*)(<\/RaxSdkVersion>)/;
+// The browser runtime reports a .NET RunicArtifex.Application.Views of another release (D02).
 const viewsVersionFile = "packages/web/views/src/version.ts";
 const viewsVersion = /^(export const viewsVersion = ")([^"]*)(";)$/m;
-// The native Desktop server (Runic.Desktop.NativeServer) builds the runic-artifex-server crate (native/runic-server).
+// The native Desktop server (RunicArtifex.Desktop.NativeServer) builds the runic-artifex-server crate (native/runic-artifex-server).
 const cargoCopies = {
   "native/Cargo.toml": [/^(\[workspace\.package\]\nversion = ")([^"]*)(")$/m, "[workspace.package] version"],
 };
@@ -49,10 +49,10 @@ const cargoLockMembers = text => [...text.matchAll(cargoLockMember)].map(match =
 const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\/]/g, match => `\\${match}`);
 // The eng/Versions.props property that carries each separately versioned package's version.
 export const separateVersions = {
-  "Runic.Application.Views.CsWebUi": "RunicCsWebUiPackageVersion",
-  "Runic.Spelling": "RunicSpellingPackageVersion",
+  "RunicArtifex.Application.Views.CsWebUi": "RaxCsWebUiPackageVersion",
+  "RunicArtifex.Spelling": "RaxSpellingPackageVersion",
 };
-const baselineVersion = /(<RunicPackageValidationBaselineVersion>)([^<]*)(<\/RunicPackageValidationBaselineVersion>)/;
+const baselineVersion = /(<RaxPackageValidationBaselineVersion>)([^<]*)(<\/RaxPackageValidationBaselineVersion>)/;
 const core = version => version.split(/[-+]/)[0];
 const ownVersion = train => new RegExp(`^${escapeRegExp(core(train))}-preview\\.[1-9][0-9]*$`);
 // The next -preview.N of a separately versioned package for a new train version.
@@ -115,7 +115,7 @@ export function versionCopies(files) {
   const train = value => ({ value, expected: workspace.version });
   const copies = {
     "eng/workspace.json": train(single(files["eng/workspace.json"], workspaceVersion, "workspace version")),
-    "eng/Versions.props": train(single(files["eng/Versions.props"], sdkVersion, "RunicSdkVersion")),
+    "eng/Versions.props": train(single(files["eng/Versions.props"], sdkVersion, "RaxSdkVersion")),
   };
   for (const [name, property] of Object.entries(separateVersions))
     if (findEntry(workspace, name)) copies[`eng/Versions.props ${property}`] = {
@@ -162,7 +162,7 @@ export function checkVersions(files) {
   // From 1.0 package validation compares with a stable release, never a prerelease such as 1.0.0-rc.1.
   const baseline = /^0\./.test(authority) ? undefined : files["eng/Versions.props"].match(baselineVersion)?.[2];
   if (baseline !== undefined)
-    assert.doesNotMatch(baseline, /-/, `RunicPackageValidationBaselineVersion ${baseline} is a prerelease; from 1.0 it stays at the latest stable release`);
+    assert.doesNotMatch(baseline, /-/, `RaxPackageValidationBaselineVersion ${baseline} is a prerelease; from 1.0 it stays at the latest stable release`);
   for (const [path, { value, expected }] of Object.entries(versionCopies(files)))
     assert.equal(value, expected, `${path} has ${value}; eng/workspace.json has ${expected}. Run ${isNugetLock(path.split(" ")[0]) ? "bun run lock:nuget" : `bun run version:bump ${authority}`}`);
   return authority;
@@ -223,18 +223,18 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log(`Release-train version ${train} is consistent${separate}.`);
   } else if (command === "bump") {
     if (options.length && (options.length !== 2 || options[0] !== "--cswebui")) throw new Error(usage);
-    const packageVersions = options.length ? { "Runic.Application.Views.CsWebUi": options[1] } : {};
+    const packageVersions = options.length ? { "RunicArtifex.Application.Views.CsWebUi": options[1] } : {};
     const files = readVersionFiles();
     for (const [path, text] of Object.entries(bumpVersionFiles(files, version, packageVersions)))
       if (text !== files[path]) writeFileSync(resolve(root, path), text);
     // Let Bun normalize the lockfile, then confirm it still agrees.
     execFileSync(process.execPath, ["install", "--lockfile-only"], { cwd: root, stdio: "inherit" });
     assert.equal(checkVersions(readVersionFiles()), version, "bun install --lockfile-only changed a version copy");
-    execFileSync(process.execPath, [resolve(root, "tools/dotnet-runic/metadata/generate.mjs"), "--write"], { stdio: "inherit" });
+    execFileSync(process.execPath, [resolve(root, "tools/RunicArtifex.Tool/metadata/generate.mjs"), "--write"], { stdio: "inherit" });
     const workspace = JSON.parse(readFileSync(resolve(root, "eng/workspace.json"), "utf8"));
     const separate = Object.keys(separateVersions).filter(name => packageVersion(workspace, name) !== version)
       .map(name => ` ${name} is ${packageVersion(workspace, name)}.`).join("");
-    console.log(`Set the release-train version to ${version}.${separate} Record user-facing changes as fragments in eng/release/notes/${version}/ (eng/release/README.md, "Release notes"); RunicPackageValidationBaselineVersion stays at the last published release (from 1.0, the last stable one).`);
+    console.log(`Set the release-train version to ${version}.${separate} Record user-facing changes as fragments in eng/release/notes/${version}/ (eng/release/README.md, "Release notes"); RaxPackageValidationBaselineVersion stays at the last published release (from 1.0, the last stable one).`);
   } else {
     throw new Error(usage);
   }

@@ -24,7 +24,7 @@ runs:
         PACKAGES: ${{ inputs.packages }}
         RECOMMENDS: ${{ inputs.install-recommends }}
       run: |
-        archives=/var/cache/runic-apt
+        archives=/var/cache/rax-apt
         sudo install -d -o "$(id -u)" -g "$(id -g)" "$archives"
         . /etc/os-release
         # shellcheck disable=SC2086 # one package per word
@@ -55,7 +55,7 @@ runs:
     - uses: ./.github/actions/dependency-cache
       id: cache
       with:
-        path: /var/cache/runic-apt/*.deb
+        path: /var/cache/rax-apt/*.deb
         key: ${{ steps.apt.outputs.prefix }}${{ steps.apt.outputs.image }}-${{ steps.resolve.outputs.versions || 'unresolved' }}
         restore-keys: |
           ${{ steps.apt.outputs.prefix }}${{ steps.apt.outputs.image }}-
@@ -81,6 +81,6 @@ runs:
     - uses: ./.github/actions/dependency-cache
       if: steps.cache.outputs.cache-hit != 'true' && steps.install.outputs.archives != '0' && steps.resolve.outputs.versions != ''
       with:
-        path: /var/cache/runic-apt/*.deb
+        path: /var/cache/rax-apt/*.deb
         key: ${{ steps.apt.outputs.prefix }}${{ steps.apt.outputs.image }}-${{ steps.resolve.outputs.versions || 'unresolved' }}
         save-now: "true"

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Application.Views.Translations</PackageId>
+    <Description>Optional English and German text for Runic's own messages (validation, field errors, error sentences and shortcut labels of the page, dialog titles, error pages, standard menus), as a Runic Translations library catalog that follows the application's locale.</Description>
+    <PackageTags>runic-artifex;application;i18n;localization;translations;dotnet;nativeaot</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Packs rax/rax-views/ (rax.json, sources, contract.json) and buildTransitive/RunicArtifex.Application.Views.Translations.props,
+         so an application overrides single messages in its rax.json:
+         "overrides": [{ "catalog": "rax-views", "from": ["RunicArtifex.Application.Views.Translations", "@runic-artifex/views-translations"] }]. -->
+    <RaxTranslationsPackCatalog>true</RaxTranslationsPackCatalog>
+    <!-- The generated catalog classes are internal (translations/rax.json), as in RunicArtifex.Translations.CommandLine: their
+         shape belongs to the Translations generator, not to Runic's public API. RaxViewsTranslations exposes what
+         applications use. Packing stamps the RunicArtifex.Translations dependency [0.16.0, 0.17.0-0.0) after NuGet's pack checks. -->
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="RunicArtifex.Translations" />
+    <PackageReference Include="RunicArtifex.Translations.Hosting" />
+    <PackageReference Include="RunicArtifex.Translations.Build" PrivateAssets="all" />
+    <ProjectReference Include="../RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Translations.Tests" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

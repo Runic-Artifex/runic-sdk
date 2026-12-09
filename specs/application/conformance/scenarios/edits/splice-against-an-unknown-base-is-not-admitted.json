@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.splice-against-an-unknown-base-is-not-admitted.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer"],
   "description": "A splice against an edit the producer does not hold is rejected with splice-base and is not admitted: an earlier edit number that arrives later still applies.",

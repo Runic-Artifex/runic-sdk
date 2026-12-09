@@ -1,5 +1,5 @@
 let current: number | undefined;
-const events = new EventSource("/__runic_dev/events");
+const events = new EventSource("/__rax_dev/events");
 events.onmessage = ({ data }) => {
   const generation = Number(data);
   if (!Number.isSafeInteger(generation)) return;

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.splice-a-deletion-is-a-splice-without-text.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "Deleting a word from a long text member is a splice that deletes it and inserts nothing.",

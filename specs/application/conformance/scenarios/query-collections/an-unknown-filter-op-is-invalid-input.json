@@ -1,8 +1,8 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "query-collections.an-unknown-filter-op-is-invalid-input.v1",
   "contract": {
-    "id": "runic.views",
+    "id": "rax.views",
     "version": 4
   },
   "set": "query-collections",

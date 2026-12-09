@@ -2,9 +2,9 @@ import {
   appearance, onAppearance, type Appearance,
   isBridgeOutcome, onBridgeConnection, resolveText, subscribeText, textLocale, type BridgeConnectionOptions, type BridgeConnectionState, type BridgeOperation, type BridgeOperationStatusOf, type BridgeOutcome, type BridgeOutcomeFailure, type FieldError, type TextReference,
   type CollectionViewport, type CollectionViewportController, type ViewClient, type ViewConnector,
-  type QueryCollection, type QueryCollectionSnapshot, type QueryViewport, type QueryViewportController, type RunicQuery,
+  type QueryCollection, type QueryCollectionSnapshot, type QueryViewport, type QueryViewportController, type RaxQuery,
   upload as uploadBlob, type BlobRef, type UploadOptions,
-  defaultInstance, type RunicInstance,
+  defaultInstance, type RaxInstance,
 } from "@runic-artifex/views";
 // `translationsTextRevision`: the revision of the Runic Translations text-change channel, which the Translations Vite
 // plugin increments during development when it updates an edited message in place; always 0 in the production build of
@@ -40,12 +40,12 @@ function attempt<A, E>(run: () => PromiseLike<A>, map: (cause: unknown) => E | u
  * its own:
  *
  * ```ts
- * const instance = createRunicInstance({ bridge });
- * program.pipe(Effect.provideService(CurrentRunicInstance, instance));
+ * const instance = createRaxInstance({ bridge });
+ * program.pipe(Effect.provideService(CurrentRaxInstance, instance));
  * ```
  */
-export const CurrentRunicInstance: Context.Reference<RunicInstance> =
-  Context.Reference<RunicInstance>("@runic-artifex/views-effect/CurrentRunicInstance", { defaultValue: () => defaultInstance() });
+export const CurrentRaxInstance: Context.Reference<RaxInstance> =
+  Context.Reference<RaxInstance>("@runic-artifex/views-effect/CurrentRaxInstance", { defaultValue: () => defaultInstance() });
 
 const viewFailure = (cause: unknown): ViewError | undefined => {
   const failure = bridgeFailure(cause);
@@ -63,7 +63,7 @@ const viewFailure = (cause: unknown): ViewError | undefined => {
  */
 export function connect<C extends ViewClient>(source: ViewConnector<C> | (() => PromiseLike<C>)): Effect.Effect<C, ViewError, Scope.Scope> {
   const open = typeof source === "function" ? source : () => source.connect();
-  return Effect.flatMap(CurrentRunicInstance, instance =>
+  return Effect.flatMap(CurrentRaxInstance, instance =>
     Effect.acquireRelease(attempt(() => instance.run(open), viewFailure), client => Effect.sync(() => client.dispose())));
 }
 
@@ -116,7 +116,7 @@ export function states<S>(client: ViewClient<S>, options: StatesOptions = {}): S
  * ```
  */
 export function connectionStates(options: BridgeConnectionOptions = {}): Stream.Stream<BridgeConnectionState> {
-  return Stream.callback<BridgeConnectionState>(queue => Effect.flatMap(CurrentRunicInstance, instance => Effect.acquireRelease(
+  return Stream.callback<BridgeConnectionState>(queue => Effect.flatMap(CurrentRaxInstance, instance => Effect.acquireRelease(
     Effect.sync(() => instance.run(() => onBridgeConnection(state => { Queue.offerUnsafe(queue, state); }, options))),
     unsubscribe => Effect.sync(unsubscribe),
   )), { bufferSize: 1, strategy: "sliding" });
@@ -128,7 +128,7 @@ export function connectionStates(options: BridgeConnectionOptions = {}): Stream.
  * latest change. It never ends on its own; interrupting it unsubscribes.
  */
 export function textChanges(): Stream.Stream<void> {
-  return Stream.callback<void>(queue => Effect.flatMap(CurrentRunicInstance, instance => Effect.acquireRelease(
+  return Stream.callback<void>(queue => Effect.flatMap(CurrentRaxInstance, instance => Effect.acquireRelease(
     Effect.sync(() => instance.run(() => subscribeText(() => { Queue.offerUnsafe(queue, undefined); }))),
     unsubscribe => Effect.sync(unsubscribe),
   )), { bufferSize: 1, strategy: "sliding" });
@@ -147,7 +147,7 @@ export function textChanges(): Stream.Stream<void> {
  * ```
  */
 export function appearances(): Stream.Stream<Appearance> {
-  return Stream.callback<Appearance>(queue => Effect.flatMap(CurrentRunicInstance, instance => Effect.acquireRelease(
+  return Stream.callback<Appearance>(queue => Effect.flatMap(CurrentRaxInstance, instance => Effect.acquireRelease(
     Effect.sync(() => instance.run(() => {
       const stop = onAppearance(next => { Queue.offerUnsafe(queue, next); });
       Queue.offerUnsafe(queue, appearance());
@@ -169,7 +169,7 @@ export function appearances(): Stream.Stream<Appearance> {
  * ```
  */
 export function textLocales(): Stream.Stream<string | undefined> {
-  return Stream.unwrap(Effect.map(CurrentRunicInstance, instance =>
+  return Stream.unwrap(Effect.map(CurrentRaxInstance, instance =>
     textNowAndChanges(instance).pipe(
       Stream.map(() => ({ locale: instance.run(textLocale), revision: translationsTextRevision() })),
       Stream.changesWith((left, right) => left.locale === right.locale && left.revision === right.revision),
@@ -179,7 +179,7 @@ export function textLocales(): Stream.Stream<string | undefined> {
 
 // One signal now, then one for each change. It subscribes before the first signal, so a switch while the consumer
 // handles that signal is not lost; a slow consumer skips to the latest change, and each reads the language when pulled.
-function textNowAndChanges(instance: RunicInstance): Stream.Stream<void> {
+function textNowAndChanges(instance: RaxInstance): Stream.Stream<void> {
   return Stream.callback<void>(queue => Effect.acquireRelease(
     Effect.sync(() => {
       const unsubscribe = instance.run(() => subscribeText(() => { Queue.offerUnsafe(queue, undefined); }));
@@ -200,7 +200,7 @@ function textNowAndChanges(instance: RunicInstance): Stream.Stream<void> {
  * ```
  */
 export function texts(value: TextReference | FieldError | string | null | undefined, fallback?: string): Stream.Stream<string> {
-  return Stream.unwrap(Effect.map(CurrentRunicInstance, instance =>
+  return Stream.unwrap(Effect.map(CurrentRaxInstance, instance =>
     textNowAndChanges(instance).pipe(Stream.map(() => instance.run(() => resolveText(value, fallback))))));
 }
 
@@ -234,7 +234,7 @@ export function command<A>(run: () => PromiseLike<A>):
 }
 
 /**
- * Uploads a file to the window's .NET host (blobs/1) and succeeds with the reference that a command's `RunicUpload`
+ * Uploads a file to the window's .NET host (blobs/1) and succeeds with the reference that a command's `RaxUpload`
  * input takes. Interruption aborts the upload, and the host deletes what it received. Bridge failures become tagged
  * errors: `ViewUnavailable` when the host takes no uploads, `ViewRejected` at the window's limits.
  *
@@ -244,7 +244,7 @@ export function command<A>(run: () => PromiseLike<A>):
  * ```
  */
 export function upload(content: Blob, options: Omit<UploadOptions, "signal"> = {}): Effect.Effect<BlobRef, ViewError> {
-  return Effect.flatMap(CurrentRunicInstance, instance =>
+  return Effect.flatMap(CurrentRaxInstance, instance =>
     Effect.tryPromise({ try: signal => instance.run(() => uploadBlob(content, { ...options, signal })), catch: cause => cause })).pipe(
     Effect.catch(cause => {
       const failure = viewFailure(cause);
@@ -485,7 +485,7 @@ export function queryViewportChanges<TRow>(controller: QueryViewportController<T
  * Changes a query collection's sort and filter, which every presentation of the ViewModel shares. Fails with a
  * `ViewError`, such as `ViewRejected` (reason `invalid-input`) for a query .NET rejects.
  */
-export function setQuery<TRow>(collection: QueryCollection<TRow>, query: RunicQuery): Effect.Effect<void, ViewError> {
+export function setQuery<TRow>(collection: QueryCollection<TRow>, query: RaxQuery): Effect.Effect<void, ViewError> {
   return attempt(() => collection.setQuery(query), viewFailure);
 }
 

@@ -30,7 +30,7 @@ function buildFiles() {
   return files;
 }
 
-// A former name: an item of the Views targets' rename and removal tables, or the subject of a RUNICPA108 rename error.
+// A former name: an item of the Views targets' rename and removal tables, or the subject of a RAXPA108 rename error.
 const formerNamePatterns = [
   /<_Runic\w*(?:Renamed|Removed)Name\s+Include="(Runic\w+)"/g,
   /The Runic build property (Runic\w+) is renamed/g,

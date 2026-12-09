@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Spelling</PackageId>
+    <!-- A preview package outside the 1.0 promise, like CsWebUi (D074.10): its own version (eng/Versions.props). -->
+    <PackageVersion>$(RaxSpellingPackageVersion)</PackageVersion>
+    <!-- Validated against its own last release, not the train's (eng/build/public-api.targets). -->
+    <PackageValidationBaselineVersion>$(RaxSpellingPackageValidationBaselineVersion)</PackageValidationBaselineVersion>
+    <Description>An application's own spell checker: Hunspell dictionaries (English bundled, the system's, others downloaded on request) and a checker that skips the ranges an application names.</Description>
+    <PackageTags>runic-artifex;spelling;spell-checker;hunspell;dotnet;nativeaot</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Hunspell ported to managed code, used unchanged under its MPL 1.1 (README.md, "Licences"); no native library,
+         so it reads dictionaries under NativeAOT. No public signature exposes its types. -->
+    <PackageReference Include="WeCantSpell.Hunspell" />
+    <!-- Tags are parsed and matched to dictionary names as RunicArtifex.Desktop does for the platform checkers (D051.5), from
+         the same source, without a reference to RunicArtifex.Desktop. -->
+    <Compile Include="../RunicArtifex.Desktop/Internal/SpellingDictionaryNames.cs" Link="Shared/SpellingDictionaryNames.cs" />
+    <EmbeddedResource Include="catalogue/catalogue.json" LogicalName="RunicArtifex.Spelling.catalogue.json" />
+    <InternalsVisibleTo Include="RunicArtifex.Spelling.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="buildTransitive/RunicArtifex.Spelling.targets" Pack="true" PackagePath="buildTransitive/RunicArtifex.Spelling.targets" />
+    <!-- The bundled English dictionaries and their licences; the targets copy them into the application (dictionaries/README.md). -->
+    <None Include="dictionaries/*" Exclude="dictionaries/README.md" Pack="true" PackagePath="dictionaries/" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

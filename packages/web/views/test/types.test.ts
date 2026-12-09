@@ -101,7 +101,7 @@ test("generated clients connect with member decoders and structured calls", asyn
   void [partial, options, legacy, calls, spec, routed];
 });
 
-// The close drain's flag graduated to the root entry in 0.22 (RUNICDESK105); 0.23 removed the deprecated ./experimental
+// The close drain's flag graduated to the root entry in 0.22 (RAXDESK105); 0.23 removed the deprecated ./experimental
 // re-export that 0.22 kept for one minor (D069.3, #1166).
 test("onBridgeDraining is a root export only", async () => {
   const { readFileSync } = await import("node:fs");

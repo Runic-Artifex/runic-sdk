@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { artifactHashes } from './run.mjs';
 test('spawn failure produces a failed receipt without unhandled rejection', {skip:process.platform==='win32'},()=>{
- const directory=mkdtempSync(join(tmpdir(),'runic-reliability-test-'));
+ const directory=mkdtempSync(join(tmpdir(),'rax-reliability-test-'));
  try {
   const artifacts=join(directory,'published');mkdirSync(artifacts);const executable=join(artifacts,'app');writeFileSync(executable,'not executable');chmodSync(executable,0o600);
   const provenance=join(directory,'provenance.json');writeFileSync(provenance,JSON.stringify({sourceRevision:'a'.repeat(40),artifacts:artifactHashes(artifacts)}));
@@ -18,7 +18,7 @@ test('spawn failure produces a failed receipt without unhandled rejection', {ski
  }finally{rmSync(directory,{recursive:true,force:true});}
 });
 test('soak retains cycle, shutdown, and assessment failures together',()=>{
- const directory=mkdtempSync(join(tmpdir(),'runic-reliability-errors-'));
+ const directory=mkdtempSync(join(tmpdir(),'rax-reliability-errors-'));
  try{
   const artifacts=join(directory,'published');mkdirSync(artifacts);const executable=join(artifacts,'app');writeFileSync(executable,'fixture');
   const provenance=join(directory,'provenance.json');writeFileSync(provenance,JSON.stringify({sourceRevision:'a'.repeat(40),artifacts:artifactHashes(artifacts)}));

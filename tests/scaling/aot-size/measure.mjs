@@ -1,6 +1,6 @@
 // The size budgets (tests/scaling/README.md, "NativeAOT size" and "Framework-dependent size"): publishes the fixtures
 // for linux-x64 with NativeAOT and an mstat file — the CS-WebUI fixture (Fixture/AotSize.csproj) with no fixture
-// ViewModel and at each size of its aot/ budget entries, the Runic.Desktop host (DesktopFixture) and the CS-WebUI
+// ViewModel and at each size of its aot/ budget entries, the RunicArtifex.Desktop host (DesktopFixture) and the CS-WebUI
 // fixture with Translations (TranslationsFixture) with none — reads each mstat with MstatReader, then publishes the
 // CS-WebUI and Desktop fixtures framework-dependent (-r linux-x64 --self-contained false) and attributes their files,
 // and checks the aot/ and fdd/ entries of tests/scaling/budgets.json.
@@ -28,14 +28,14 @@ const gatedRid = "linux-x64";
 const ridIndex = process.argv.indexOf("--rid");
 const rid = ridIndex >= 0 ? process.argv[ridIndex + 1] : gatedRid;
 
-// Runic's publish feature switches (#1456): every trimmed or NativeAOT publish of a Runic.Desktop application turns them
-// off, in Release (RunicDevelopmentOnlyViews=auto). ILC must receive each as a --feature: line of its response file.
+// Runic's publish feature switches (#1456): every trimmed or NativeAOT publish of a RunicArtifex.Desktop application turns them
+// off, in Release (RaxDevelopmentOnlyViews=auto). ILC must receive each as a --feature: line of its response file.
 export const publishFeatureSwitches = [
-  "Runic.Application.Views.Blobs=false",
-  "Runic.Application.Views.Desktop.DevelopmentAssets=false",
-  "Runic.Application.DevelopmentServerForwarding=false",
-  "Runic.Desktop.WebUiRemoteDebugging=false",
-  "Runic.Application.Views.DevelopmentOnlyViews=false",
+  "RunicArtifex.Application.Views.Blobs=false",
+  "RunicArtifex.Application.Views.Desktop.DevelopmentAssets=false",
+  "RunicArtifex.Application.DevelopmentServerForwarding=false",
+  "RunicArtifex.Desktop.WebUiRemoteDebugging=false",
+  "RunicArtifex.Application.Views.DevelopmentOnlyViews=false",
 ];
 
 // The published fixtures: each metric names one. All share the ViewModels that fixture.mjs writes. A fixture with
@@ -50,13 +50,13 @@ export const fixtures = {
 };
 
 // The Runic --feature: lines of an ILC response file.
-export const runicFeatures = rsp => rsp.split(/\r?\n/).filter(line => line.startsWith("--feature:Runic.")).map(line => line.slice("--feature:".length));
+export const raxFeatures = rsp => rsp.split(/\r?\n/).filter(line => line.startsWith("--feature:RunicArtifex.")).map(line => line.slice("--feature:".length));
 
 // What a fixture's publish lacks: its features in the ILC response file, its generated Bridges, and for #1457 the
 // .NET runtime that must be installed beside the one the application targets. Each problem is one message.
 export function publishProblems(name, { features = [], bridges = [], beside }, { rsp, generated, runtimes }) {
   const problems = [];
-  const present = new Set(runicFeatures(rsp ?? ""));
+  const present = new Set(raxFeatures(rsp ?? ""));
   const missing = features.filter(feature => !present.has(feature));
   if (rsp === null && features.length) problems.push(`${name}: ILC wrote no response file.`);
   else if (missing.length) problems.push(`${name}: ILC's response file lacks the feature switches ${missing.join(", ")} (#1456).`);
@@ -76,7 +76,7 @@ const improvementShare = 0.75;
 const viewModel = /\bAotSize\.Models\.Vm\d+(?!\w)/;
 // The generated Bridge of a fixture ViewModel and its nested types (D072.15): its methods are the per-ViewModel code.
 const viewModelBridge = /\bGenerated\.Bridges\.Vm\d+Bridge(?!\w)/;
-const generatedGeneric = /Runic\.Application\.Views\.Generated\.[\w.+]*<[^\t]*\bAotSize\.Models\.Vm\d+(?!\w)/;
+const generatedGeneric = /RunicArtifex\.Application\.Views\.Generated\.[\w.+]*<[^\t]*\bAotSize\.Models\.Vm\d+(?!\w)/;
 
 // Runic's async state machines (#1460): the compiler-generated state machine types (`<Method>d__N`) of a Runic assembly
 // that an async method builder or state machine box is instantiated over. With runtime async, which the packages'
@@ -92,8 +92,8 @@ const ownedKinds = new Set(["Methods", "Types", "FrozenObjects", "RvaFields"]);
 // The measurements of one build from its executable size and its mstat records (MstatReader: kind, size, owner, name).
 // assemblyBytes sums the owned records per owner assembly; a generic instantiation belongs to its definition's.
 export function measurement(executableBytes, records) {
-  const result = { executableBytes, viewModelTypes: 0, viewModelTypeBytes: 0, generatedGenericTypes: 0, viewModelMethodBytes: 0, viewModelBridgeMethods: 0, types: 0, runicAsyncStateMachines: 0, assemblyBytes: {} };
-  const runicStateMachines = new Set();
+  const result = { executableBytes, viewModelTypes: 0, viewModelTypeBytes: 0, generatedGenericTypes: 0, viewModelMethodBytes: 0, viewModelBridgeMethods: 0, types: 0, raxAsyncStateMachines: 0, assemblyBytes: {} };
+  const raxStateMachines = new Set();
   const machinery = [];
   for (const line of records.split("\n")) {
     const [kind, size, owner, name] = line.split("\t");
@@ -101,7 +101,7 @@ export function measurement(executableBytes, records) {
     if (name && asyncMachinery.test(name)) machinery.push(name);
     if (kind === "Types") {
       result.types++;
-      if (owner?.startsWith("Runic.") && stateMachineType.test(name)) runicStateMachines.add(name);
+      if (owner?.startsWith("RunicArtifex.") && stateMachineType.test(name)) raxStateMachines.add(name);
       if (viewModel.test(name)) {
         result.viewModelTypes++;
         result.viewModelTypeBytes += Number(size);
@@ -112,8 +112,8 @@ export function measurement(executableBytes, records) {
       if (viewModelBridge.test(name)) result.viewModelBridgeMethods++;
     }
   }
-  for (const stateMachine of runicStateMachines)
-    if (machinery.some(name => name.includes(stateMachine))) result.runicAsyncStateMachines++;
+  for (const stateMachine of raxStateMachines)
+    if (machinery.some(name => name.includes(stateMachine))) result.raxAsyncStateMachines++;
   return result;
 }
 
@@ -121,7 +121,7 @@ export function measurement(executableBytes, records) {
 // that HttpListener and HttpClient brought in. Their budgets have limit 0 and name the regression at once.
 export const frameworkSentinels = ["System.Net.Http", "System.Net.Security"];
 // The Runic assemblies of the CS-WebUI fixture with a budget of their own, so that a regression names its package.
-export const runicAssemblies = ["Runic.Application.Views", "Runic.Navigation", "Runic.Application.Views.CsWebUi", "Runic.Assets"];
+export const raxAssemblies = ["RunicArtifex.Application.Views", "RunicArtifex.Navigation", "RunicArtifex.Application.Views.CsWebUi", "RunicArtifex.Assets"];
 
 const owned = assembly => build => build.assemblyBytes[assembly] ?? 0;
 
@@ -135,12 +135,12 @@ export const metrics = {
   "aot/bridge/view-model-methods": { fixture: "views", value: build => build.viewModelBridgeMethods },
   "aot/executable-bytes": { fixture: "views", value: build => build.executableBytes },
   ...Object.fromEntries(frameworkSentinels.map(assembly => [`aot/framework/${assembly}`, { fixture: "views", value: owned(assembly) }])),
-  ...Object.fromEntries(runicAssemblies.map(assembly => [`aot/assembly/${assembly}`, { fixture: "views", value: owned(assembly) }])),
+  ...Object.fromEntries(raxAssemblies.map(assembly => [`aot/assembly/${assembly}`, { fixture: "views", value: owned(assembly) }])),
   "aot/desktop/executable-bytes": { fixture: "desktop", value: build => build.executableBytes },
   "aot/desktop-net11/executable-bytes": { fixture: "desktop-net11", value: build => build.executableBytes },
   // Runic's async state machines in a net11.0 application, whose net11.0 package assets are compiled with runtime async
   // (#1460): only the async iterators' remain.
-  "aot/desktop-net11/runic-async-state-machines": { fixture: "desktop-net11", value: build => build.runicAsyncStateMachines },
+  "aot/desktop-net11/rax-async-state-machines": { fixture: "desktop-net11", value: build => build.raxAsyncStateMachines },
   ...Object.fromEntries(frameworkSentinels.map(assembly => [`aot/desktop/framework/${assembly}`, { fixture: "desktop", value: owned(assembly) }])),
   "aot/views-translations/executable-bytes": { fixture: "views-translations", value: build => build.executableBytes },
   // Framework-dependent (publish "fdd"): the files each metric counts, and their bytes are its value. The whole folder,
@@ -164,15 +164,15 @@ export function category(path, assembly, native = false) {
   if (name === assembly || name === `${assembly}.exe`) return "apphost";
   if (name === `${assembly}.dll`) return "app";
   if (native || /^runtimes\//.test(path)) return "native";
-  if (/^(Runic|RunicToolkit)\./.test(name)) return "runic";
+  if (/^(Runic|RaxToolkit)\./.test(name)) return "rax";
   if (/^(Microsoft|System)\./.test(name)) return "ms-extensions";
   if (/\.dll$/i.test(name)) return "third-party";
   return "other";
 }
 
 // The operating system that a file belongs to, or null for a file every one needs (offos.py, narrowed to what FD1
-// guarantees today). A RID-specific publish leaves out the other operating systems' Runic.Platform providers, and on
-// Windows and macOS the Linux-only Tmds.DBus.Protocol and GirCore bindings (Runic.Platform.targets). Runic.Desktop.Gtk4
+// guarantees today). A RID-specific publish leaves out the other operating systems' RunicArtifex.Platform providers, and on
+// Windows and macOS the Linux-only Tmds.DBus.Protocol and GirCore bindings (RunicArtifex.Platform.targets). RunicArtifex.Desktop.Gtk4
 // is not counted as Linux-only: FD1 still copies it everywhere (sdk#1150). Native files of another runtime: those
 // under runtimes/<rid>/, Mach-O libraries (.dylib), native PE images (.dll, .exe) and ELF libraries (.so).
 const ridOs = rid => ({ win: "windows", osx: "macos", linux: "linux" })[rid.split(/[-.]/)[0]] ?? null;
@@ -180,9 +180,9 @@ export function fileOs(file) {
   const parts = file.path.split("/");
   const name = parts.at(-1);
   if (parts[0] === "runtimes" && parts.length > 2) return ridOs(parts[1]);
-  if (/^Runic\.Platform\.Windows(\..*)?\.dll$/.test(name)) return "windows";
-  if (/^Runic\.Platform\.MacOS(\..*)?\.dll$/.test(name)) return "macos";
-  if (/^(Runic\.Platform\.Linux(\..*)?|Tmds\.DBus\.Protocol|GirCore\..*)\.dll$/.test(name)) return "linux";
+  if (/^RunicArtifex\.Platform\.Windows(\..*)?\.dll$/.test(name)) return "windows";
+  if (/^RunicArtifex\.Platform\.MacOS(\..*)?\.dll$/.test(name)) return "macos";
+  if (/^(RunicArtifex\.Platform\.Linux(\..*)?|Tmds\.DBus\.Protocol|GirCore\..*)\.dll$/.test(name)) return "linux";
   if (/\.dylib$/.test(name)) return "macos";
   if (/\.so(\.\d+)*$/.test(name)) return "linux";
   if (file.native === "pe") return "windows";
@@ -343,7 +343,7 @@ function publish(name, count, keep) {
     { cwd: root, encoding: "utf8", maxBuffer: 1 << 28 });
   if (records.status !== 0) throw new Error(`MstatReader failed on ${mstat}: ${records.stderr}`);
   const build = { ...measurement(statSync(resolve(directory, "bin", executable)).size, records.stdout), publishSeconds: Math.round(milliseconds / 1000) };
-  const generatedDirectory = resolve(intermediate, "runic-bridge");
+  const generatedDirectory = resolve(intermediate, "rax-bridge");
   build.problems = publishProblems(name, fixtures[name], {
     rsp: existsSync(rspFile) ? readFileSync(rspFile, "utf8") : null,
     generated: existsSync(generatedDirectory) ? readdirSync(generatedDirectory) : [],

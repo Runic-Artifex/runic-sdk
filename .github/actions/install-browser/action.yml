@@ -54,7 +54,7 @@ runs:
         # download takes under a minute, so each attempt is time-limited.
         eng/ci/retry.sh 3 300 bunx --bun playwright-core install chromium
         bun -e 'import {chromium} from "playwright-core"; const path = chromium.executablePath(); console.log("PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=" + path)' >> "$GITHUB_ENV"
-    # The component browser test of vite-plugin-runic also runs in WebKit, whose custom element registry differs.
+    # The component browser test of vite-plugin-rax also runs in WebKit, whose custom element registry differs.
     - name: Download WebKit
       if: inputs.webkit == 'true'
       shell: bash

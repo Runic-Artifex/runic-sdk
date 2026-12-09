@@ -19,7 +19,7 @@ export const onBlur: FieldHandle<string> = injectField(page, EditorFields.title,
 export const mode: "input" | "pause" | "change" = onBlur.field.commitMode;
 // @ts-expect-error Only the three modes exist.
 injectField(page, EditorFields.title, { injector, commit: "blur" });
-// `[runicField]` takes any field.
+// `[raxField]` takes any field.
 export const any: FieldHandle<unknown> = title;
 // @ts-expect-error A field of another View's client does not fit.
 injectField(page, {} as BridgeField<ViewClient<{ readonly other: string }>, { readonly other: string }, string>, { injector });

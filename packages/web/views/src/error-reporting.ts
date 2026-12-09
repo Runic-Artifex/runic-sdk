@@ -52,7 +52,7 @@ const maximumQueued = 10;
 const retryInterval = 500;
 // A URL's query and fragment can carry tokens; reports keep the scheme, host and path, and a stack frame's line and
 // column after them.
-const urlWithQuery = /\b((?:https?|file|wss?|app|runic|tauri):\/\/[^\s?#"'<>()]*)[?#][^\s"'<>()]*?((?::\d+){1,2})?(?=[\s"'<>()]|$)/gi;
+const urlWithQuery = /\b((?:https?|file|wss?|app|rax|tauri):\/\/[^\s?#"'<>()]*)[?#][^\s"'<>()]*?((?::\d+){1,2})?(?=[\s"'<>()]|$)/gi;
 
 /** Removes the query and fragment of every URL in `text`. */
 export function redactUrls(text: string): string {
@@ -61,7 +61,7 @@ export function redactUrls(text: string): string {
 
 /**
  * Reports the page's uncaught errors, unhandled promise rejections and the errors the Views runtime catches to the
- * .NET host, which logs them through `ILogger` in the category `Runic.Application.Views.Page` (event 1150).
+ * .NET host, which logs them through `ILogger` in the category `RunicArtifex.Application.Views.Page` (event 1150).
  *
  * Reports are bounded and redacted before they leave the page: the message and stack are trimmed, URLs lose their
  * query and fragment, and `options.redact` can remove more. At most `maxReportsPerMinute` reports go out per minute,
@@ -188,7 +188,7 @@ export function installErrorReporting(options: ErrorReportingOptions = {}): () =
   return uninstall;
 }
 
-const uninstallKey = Symbol.for("runic.views.client-error-reporter");
+const uninstallKey = Symbol.for("rax.views.client-error-reporter");
 
 function positive(value: number | undefined, fallback: number): number {
   return typeof value === "number" && Number.isFinite(value) && value >= 1 ? Math.floor(value) : fallback;

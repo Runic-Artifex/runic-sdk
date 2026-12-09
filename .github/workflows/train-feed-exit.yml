@@ -77,7 +77,7 @@ jobs:
           echo "tree=$tree" >> "$GITHUB_OUTPUT"
           echo "base-sha=$(git -C "$tree" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       # nuget: none restores no NuGet cache, so every package comes from nuget.org (NuGet.config), and without
-      # train-feed no RUNIC_TRAIN_FEED adds the candidates.
+      # train-feed no RAX_TRAIN_FEED adds the candidates.
       - uses: ./.github/actions/setup-sdk
         with:
           nuget: none
@@ -89,7 +89,7 @@ jobs:
       - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
         if: inputs.from != ''
         env:
-          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/runic-dotnet
+          DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/rax-dotnet
         with:
           global-json-file: ${{ steps.tree.outputs.tree }}/global.json
       - name: Compute the feed exit
@@ -103,8 +103,8 @@ jobs:
         if: steps.exit.outputs.exit == 'true'
         working-directory: ${{ steps.tree.outputs.tree }}
         run: |
-          if [ -n "${RUNIC_TRAIN_FEED:-}" ]; then
-            echo "::error title=Feed exit::RUNIC_TRAIN_FEED is set; the lock files must hash nuget.org's packages"
+          if [ -n "${RAX_TRAIN_FEED:-}" ]; then
+            echo "::error title=Feed exit::RAX_TRAIN_FEED is set; the lock files must hash nuget.org's packages"
             exit 1
           fi
           bun run lock:nuget

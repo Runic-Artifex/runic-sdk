@@ -18,7 +18,7 @@ export function defineCollection<T>(decode: (wire: unknown) => T, key: (item: T)
 }
 
 /**
- * An append-only text field, such as a C# `[RunicAppendOnlyText]` string: its frames drop
+ * An append-only text field, such as a C# `[RaxAppendOnlyText]` string: its frames drop
  * characters from its start and append text, instead of resending it.
  */
 export function defineText(nullable = false): BridgeCollectionDefinition {
@@ -66,7 +66,7 @@ export function defineCollections(definitions: Readonly<Record<string, BridgeCol
     },
     validate(field, value) {
       const found = definition(field);
-      // A development-only member ([RunicDevelopmentOnly]) is absent from the state of a trimmed or NativeAOT publish;
+      // A development-only member ([RaxDevelopmentOnly]) is absent from the state of a trimmed or NativeAOT publish;
       // its decoder already accepted that, and every other member's decoder rejects a missing value.
       if (!found || value === undefined) return;
       if (found.text) {

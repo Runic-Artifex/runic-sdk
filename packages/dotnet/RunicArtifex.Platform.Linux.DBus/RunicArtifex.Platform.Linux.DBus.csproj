@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Platform.Linux.DBus</PackageId>
+    <Description>D-Bus client and service API for Runic applications on Linux: connections, typed values, proxies, exported objects, signals and properties.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Platform/RunicArtifex.Platform.csproj" />
+    <!-- The wire implementation. No Tmds.DBus type appears in this package's public API. -->
+    <PackageReference Include="Tmds.DBus.Protocol" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <InternalsVisibleTo Include="RunicArtifex.Platform.Linux.DBus.Tests" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="NOTICE" Pack="true" PackagePath="" />
+    <None Include="licenses/Tmds.DBus-LICENSE.txt" Pack="true" PackagePath="licenses/" />
+    <None Include="buildTransitive/RunicArtifex.Platform.Linux.DBus.props" Pack="true" PackagePath="buildTransitive/" />
+    <!-- The source generator ships inside this package. -->
+    <!-- A publish's RuntimeIdentifier and PublishAot apply to the application, not to the netstandard2.0 generator. -->
+    <ProjectReference Include="../RunicArtifex.Platform.Linux.DBus.Generator/RunicArtifex.Platform.Linux.DBus.Generator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all"
+        UndefineProperties="RuntimeIdentifier;SelfContained;PublishAot;IlcTreatWarningsAsErrors" />
+    <None Include="../RunicArtifex.Platform.Linux.DBus.Generator/bin/$(Configuration)/netstandard2.0/RunicArtifex.Platform.Linux.DBus.Generator.dll" Pack="true" PackagePath="analyzers/dotnet/cs/" Visible="false" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

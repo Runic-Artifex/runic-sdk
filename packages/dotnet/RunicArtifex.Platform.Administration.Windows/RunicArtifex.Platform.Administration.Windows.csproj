@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/platform.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <ImplicitUsings>enable</ImplicitUsings><AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <IsAotCompatible>true</IsAotCompatible>
+    <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
+    <PackageId>RunicArtifex.Platform.Administration.Windows</PackageId>
+    <Description>Host-independent Windows administration capabilities for Runic.</Description>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <IsPackable>true</IsPackable>
+    <IsPublishable>false</IsPublishable>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The package supports Windows x64 only (README, "Architecture"); DnsQueryEx and its records have x64 layouts. -->
+    <CsWin32PlatformTarget>x64</CsWin32PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup><InternalsVisibleTo Include="RunicArtifex.Platform.Administration.Windows.Tests" /><InternalsVisibleTo Include="RunicArtifex.AdminVerify" /><PackageReference Include="Microsoft.Windows.CsWin32" PrivateAssets="all" /><PackageReference Include="System.DirectoryServices.Protocols" /></ItemGroup>
+  <ItemGroup><None Include="README.md" Pack="true" PackagePath="/" /><None Include="docs/**/*.md" Pack="true" PackagePath="docs/" /></ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

@@ -14,7 +14,7 @@ const workspace = JSON.parse(readFileSync(join(repository, "eng/workspace.json")
 const archives = workspace.npm.map(p => join(npmDirectory,
   `${p.name.replace("@", "").replace("/", "-")}-${workspace.version}.tgz`));
 const candidates = readNpmCandidates(archives);
-for (const { directory, runicPackages, independentPackages } of templateLockDirectories) {
+for (const { directory, raxPackages, independentPackages } of templateLockDirectories) {
   for (const name of ["package-lock.json", "pnpm-lock.yaml", "bun.lock"]) {
     const staged = join(output, directory, name);
     mkdirSync(dirname(staged), { recursive: true });
@@ -22,7 +22,7 @@ for (const { directory, runicPackages, independentPackages } of templateLockDire
     execFileSync(process.execPath, [join(repository, "eng/release/stamp-template-lock.mjs"), staged, ...archives],
       { stdio: "inherit" });
     verifyTemplateLock(readFileSync(staged, "utf8"), name, candidates,
-      { expectedPackages: [...runicPackages, ...independentPackages] });
+      { expectedPackages: [...raxPackages, ...independentPackages] });
   }
 }
 console.log(`Staged all ${templateLockDirectories.length * 3} template locks against final npm archive bytes.`);

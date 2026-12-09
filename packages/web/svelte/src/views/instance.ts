@@ -1,10 +1,10 @@
 import { getContext, setContext } from "svelte";
-import { defaultInstance, type RunicInstance } from "@runic-artifex/views";
+import { defaultInstance, type RaxInstance } from "@runic-artifex/views";
 
-// The Runic instance of a component subtree (`createRunicInstance` in @runic-artifex/views). Without one set it is the
-// default instance: the page instance, on `globalThis.__runicBridge`, as before instances existed, or in a component
+// The Runic instance of a component subtree (`createRaxInstance` in @runic-artifex/views). Without one set it is the
+// default instance: the page instance, on `globalThis.__raxBridge`, as before instances existed, or in a component
 // bundle its element's.
-const instanceKey = Symbol("runic.svelte.instance");
+const instanceKey = Symbol("rax.svelte.instance");
 
 /**
  * Makes `instance` the Runic instance of the calling component and its children: `useView`, `useField`, `useText`,
@@ -15,23 +15,23 @@ const instanceKey = Symbol("runic.svelte.instance");
  * ```svelte
  * <script lang="ts">
  *   let { bridge } = $props();
- *   const instance = setRunicInstance(createRunicInstance({ bridge }));
+ *   const instance = setRaxInstance(createRaxInstance({ bridge }));
  *   onDestroy(() => instance.dispose());
  * </script>
  * ```
  */
-export function setRunicInstance(instance: RunicInstance): RunicInstance {
+export function setRaxInstance(instance: RaxInstance): RaxInstance {
   return setContext(instanceKey, instance);
 }
 
 /**
- * The Runic instance of the calling component: the one the nearest `setRunicInstance` set, or the default instance
+ * The Runic instance of the calling component: the one the nearest `setRaxInstance` set, or the default instance
  * (`defaultInstance()`: the page instance, or in a component bundle its element's). Outside component initialization,
  * where Svelte has no context, it is the default instance.
  */
-export function getRunicInstance(): RunicInstance {
-  let instance: RunicInstance | undefined;
-  try { instance = getContext<RunicInstance | undefined>(instanceKey); }
+export function getRaxInstance(): RaxInstance {
+  let instance: RaxInstance | undefined;
+  try { instance = getContext<RaxInstance | undefined>(instanceKey); }
   catch { instance = undefined; }
   return instance ?? defaultInstance();
 }

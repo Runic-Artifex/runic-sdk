@@ -5,8 +5,8 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { launchChromium, pause, tail, waitFor } from "../shared/smoke.mjs";
 
-const dll = process.env.RUNIC_ATTACHMENTS_DLL ?? fileURLToPath(new URL("./bin/Release/net10.0/Attachments.dll", import.meta.url));
-const host = spawn("dotnet", [dll], { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" } });
+const dll = process.env.RAX_ATTACHMENTS_DLL ?? fileURLToPath(new URL("./bin/Release/net10.0/Attachments.dll", import.meta.url));
+const host = spawn("dotnet", [dll], { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" } });
 let output = "", errors = "", browser;
 host.stdout.on("data", chunk => { output += chunk; });
 host.stderr.on("data", chunk => { errors += chunk; });
@@ -19,14 +19,14 @@ const check = (condition, message, value) => {
 try {
   const url = await retry(() => {
     if (host.exitCode !== null) throw new Error(`Host exited: ${errors}`);
-    return output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    return output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
   }, "Desktop surface URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-attachments-" });
+  browser = await launchChromium(url, { profilePrefix: "rax-attachments-" });
   const { evaluate } = browser;
   const avatar = () => evaluate(`(() => { const image = document.querySelector("#avatar");
     return image?.complete && image.naturalWidth > 0 ? image.src : null; })()`);
   const first = await retry(avatar, "the avatar the ViewModel drew");
-  check(new URL(first).pathname.includes("/_runic/blobs/"), "The avatar URL", first);
+  check(new URL(first).pathname.includes("/_rax/blobs/"), "The avatar URL", first);
 
   await evaluate('document.querySelector("#redraw").click()');
   const second = await retry(async () => { const now = await avatar(); return now && now !== first ? now : null; }, "the redrawn avatar");

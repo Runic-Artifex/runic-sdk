@@ -1,2 +1,2 @@
-# Cargo build output (eng/native/build-runic-server.sh copies the libraries to artifacts/native/runic-server).
+# Cargo build output (eng/native/build-rax-server.sh copies the libraries to artifacts/native/runic-artifex-server).
 /target/

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.locale-is-pushed-after-the-hello-and-on-each-change.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer","client"],
   "description": "With translation-text/1, a window with a locale pushes it to a connection after its hello, and again on each change; null means that the application sets none. The client reports the window's locale.",

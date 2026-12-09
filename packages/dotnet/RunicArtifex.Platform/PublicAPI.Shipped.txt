@@ -1,0 +1,1871 @@
+#nullable enable
+abstract RunicArtifex.Platform.CapabilityStatus.<Clone>$() -> RunicArtifex.Platform.CapabilityStatus!
+abstract RunicArtifex.Platform.FileCommitResult.<Clone>$() -> RunicArtifex.Platform.FileCommitResult!
+abstract RunicArtifex.Platform.PickerResult<T>.<Clone>$() -> RunicArtifex.Platform.PickerResult<T>!
+abstract RunicArtifex.Platform.PlatformResult<T>.<Clone>$() -> RunicArtifex.Platform.PlatformResult<T>!
+override RunicArtifex.Platform.CapabilitySnapshot.Equals(object? obj) -> bool
+override RunicArtifex.Platform.CapabilitySnapshot.GetHashCode() -> int
+override RunicArtifex.Platform.CapabilitySnapshot.ToString() -> string!
+override RunicArtifex.Platform.CapabilityStatus.Available.<Clone>$() -> RunicArtifex.Platform.CapabilityStatus.Available!
+override RunicArtifex.Platform.CapabilityStatus.Available.Equals(object? obj) -> bool
+override RunicArtifex.Platform.CapabilityStatus.Available.GetHashCode() -> int
+override RunicArtifex.Platform.CapabilityStatus.Available.ToString() -> string!
+override RunicArtifex.Platform.CapabilityStatus.Equals(object? obj) -> bool
+override RunicArtifex.Platform.CapabilityStatus.GetHashCode() -> int
+override RunicArtifex.Platform.CapabilityStatus.ToString() -> string!
+override RunicArtifex.Platform.CapabilityStatus.Unavailable.<Clone>$() -> RunicArtifex.Platform.CapabilityStatus.Unavailable!
+override RunicArtifex.Platform.CapabilityStatus.Unavailable.Equals(object? obj) -> bool
+override RunicArtifex.Platform.CapabilityStatus.Unavailable.GetHashCode() -> int
+override RunicArtifex.Platform.CapabilityStatus.Unavailable.ToString() -> string!
+override RunicArtifex.Platform.DesktopAccentColor.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopAccentColor.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopAccentColor.ToString() -> string!
+override RunicArtifex.Platform.DesktopActivationContext.ToString() -> string!
+override RunicArtifex.Platform.DesktopAppearance.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopAppearance.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopAppearance.ToString() -> string!
+override RunicArtifex.Platform.DesktopNotification.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopNotification.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopNotification.ToString() -> string!
+override RunicArtifex.Platform.DesktopNotificationAction.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopNotificationAction.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopNotificationAction.ToString() -> string!
+override RunicArtifex.Platform.DesktopNotificationActivation.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopNotificationActivation.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopNotificationActivation.ToString() -> string!
+override RunicArtifex.Platform.FileCommitResult.Committed.<Clone>$() -> RunicArtifex.Platform.FileCommitResult.Committed!
+override RunicArtifex.Platform.FileCommitResult.Committed.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileCommitResult.Committed.GetHashCode() -> int
+override RunicArtifex.Platform.FileCommitResult.Committed.ToString() -> string!
+override RunicArtifex.Platform.FileCommitResult.CommitUnknown.<Clone>$() -> RunicArtifex.Platform.FileCommitResult.CommitUnknown!
+override RunicArtifex.Platform.FileCommitResult.CommitUnknown.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileCommitResult.CommitUnknown.GetHashCode() -> int
+override RunicArtifex.Platform.FileCommitResult.CommitUnknown.ToString() -> string!
+override RunicArtifex.Platform.FileCommitResult.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileCommitResult.GetHashCode() -> int
+override RunicArtifex.Platform.FileCommitResult.NotCommitted.<Clone>$() -> RunicArtifex.Platform.FileCommitResult.NotCommitted!
+override RunicArtifex.Platform.FileCommitResult.NotCommitted.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileCommitResult.NotCommitted.GetHashCode() -> int
+override RunicArtifex.Platform.FileCommitResult.NotCommitted.ToString() -> string!
+override RunicArtifex.Platform.FileCommitResult.ToString() -> string!
+override RunicArtifex.Platform.OpenFileOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.OpenFileOptions.GetHashCode() -> int
+override RunicArtifex.Platform.OpenFileOptions.ToString() -> string!
+override RunicArtifex.Platform.PickerResult<T>.Dismissed.<Clone>$() -> RunicArtifex.Platform.PickerResult<T>.Dismissed!
+override RunicArtifex.Platform.PickerResult<T>.Dismissed.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PickerResult<T>.Dismissed.GetHashCode() -> int
+override RunicArtifex.Platform.PickerResult<T>.Dismissed.ToString() -> string!
+override RunicArtifex.Platform.PickerResult<T>.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PickerResult<T>.Failed.<Clone>$() -> RunicArtifex.Platform.PickerResult<T>.Failed!
+override RunicArtifex.Platform.PickerResult<T>.Failed.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PickerResult<T>.Failed.GetHashCode() -> int
+override RunicArtifex.Platform.PickerResult<T>.Failed.ToString() -> string!
+override RunicArtifex.Platform.PickerResult<T>.GetHashCode() -> int
+override RunicArtifex.Platform.PickerResult<T>.Selected.<Clone>$() -> RunicArtifex.Platform.PickerResult<T>.Selected!
+override RunicArtifex.Platform.PickerResult<T>.Selected.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PickerResult<T>.Selected.GetHashCode() -> int
+override RunicArtifex.Platform.PickerResult<T>.Selected.ToString() -> string!
+override RunicArtifex.Platform.PickerResult<T>.ToString() -> string!
+override RunicArtifex.Platform.PickerResult<T>.Unavailable.<Clone>$() -> RunicArtifex.Platform.PickerResult<T>.Unavailable!
+override RunicArtifex.Platform.PickerResult<T>.Unavailable.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PickerResult<T>.Unavailable.GetHashCode() -> int
+override RunicArtifex.Platform.PickerResult<T>.Unavailable.ToString() -> string!
+override RunicArtifex.Platform.PlatformResult<T>.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PlatformResult<T>.Failed.<Clone>$() -> RunicArtifex.Platform.PlatformResult<T>.Failed!
+override RunicArtifex.Platform.PlatformResult<T>.Failed.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PlatformResult<T>.Failed.GetHashCode() -> int
+override RunicArtifex.Platform.PlatformResult<T>.Failed.ToString() -> string!
+override RunicArtifex.Platform.PlatformResult<T>.GetHashCode() -> int
+override RunicArtifex.Platform.PlatformResult<T>.Success.<Clone>$() -> RunicArtifex.Platform.PlatformResult<T>.Success!
+override RunicArtifex.Platform.PlatformResult<T>.Success.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PlatformResult<T>.Success.GetHashCode() -> int
+override RunicArtifex.Platform.PlatformResult<T>.Success.ToString() -> string!
+override RunicArtifex.Platform.PlatformResult<T>.ToString() -> string!
+override RunicArtifex.Platform.PlatformResult<T>.Unavailable.<Clone>$() -> RunicArtifex.Platform.PlatformResult<T>.Unavailable!
+override RunicArtifex.Platform.PlatformResult<T>.Unavailable.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PlatformResult<T>.Unavailable.GetHashCode() -> int
+override RunicArtifex.Platform.PlatformResult<T>.Unavailable.ToString() -> string!
+override RunicArtifex.Platform.SaveFileOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.SaveFileOptions.GetHashCode() -> int
+override RunicArtifex.Platform.SaveFileOptions.ToString() -> string!
+override sealed RunicArtifex.Platform.CapabilityStatus.Available.Equals(RunicArtifex.Platform.CapabilityStatus? other) -> bool
+override sealed RunicArtifex.Platform.CapabilityStatus.Unavailable.Equals(RunicArtifex.Platform.CapabilityStatus? other) -> bool
+override sealed RunicArtifex.Platform.FileCommitResult.Committed.Equals(RunicArtifex.Platform.FileCommitResult? other) -> bool
+override sealed RunicArtifex.Platform.FileCommitResult.CommitUnknown.Equals(RunicArtifex.Platform.FileCommitResult? other) -> bool
+override sealed RunicArtifex.Platform.FileCommitResult.NotCommitted.Equals(RunicArtifex.Platform.FileCommitResult? other) -> bool
+override sealed RunicArtifex.Platform.PickerResult<T>.Dismissed.Equals(RunicArtifex.Platform.PickerResult<T>? other) -> bool
+override sealed RunicArtifex.Platform.PickerResult<T>.Failed.Equals(RunicArtifex.Platform.PickerResult<T>? other) -> bool
+override sealed RunicArtifex.Platform.PickerResult<T>.Selected.Equals(RunicArtifex.Platform.PickerResult<T>? other) -> bool
+override sealed RunicArtifex.Platform.PickerResult<T>.Unavailable.Equals(RunicArtifex.Platform.PickerResult<T>? other) -> bool
+override sealed RunicArtifex.Platform.PlatformResult<T>.Failed.Equals(RunicArtifex.Platform.PlatformResult<T>? other) -> bool
+override sealed RunicArtifex.Platform.PlatformResult<T>.Success.Equals(RunicArtifex.Platform.PlatformResult<T>? other) -> bool
+override sealed RunicArtifex.Platform.PlatformResult<T>.Unavailable.Equals(RunicArtifex.Platform.PlatformResult<T>? other) -> bool
+RunicArtifex.Platform.CapabilitySnapshot
+RunicArtifex.Platform.CapabilitySnapshot.<Clone>$() -> RunicArtifex.Platform.CapabilitySnapshot!
+RunicArtifex.Platform.CapabilitySnapshot.CapabilitySnapshot(System.Guid Generation, System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.CapabilityStatus!>! Statuses) -> void
+RunicArtifex.Platform.CapabilitySnapshot.Deconstruct(out System.Guid Generation, out System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.CapabilityStatus!>! Statuses) -> void
+RunicArtifex.Platform.CapabilitySnapshot.Equals(RunicArtifex.Platform.CapabilitySnapshot? other) -> bool
+RunicArtifex.Platform.CapabilitySnapshot.Generation.get -> System.Guid
+RunicArtifex.Platform.CapabilitySnapshot.Generation.init -> void
+RunicArtifex.Platform.CapabilitySnapshot.Statuses.get -> System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.CapabilityStatus!>!
+RunicArtifex.Platform.CapabilitySnapshot.Statuses.init -> void
+RunicArtifex.Platform.CapabilityStatus
+RunicArtifex.Platform.CapabilityStatus.Available
+RunicArtifex.Platform.CapabilityStatus.Available.Available() -> void
+RunicArtifex.Platform.CapabilityStatus.Available.Equals(RunicArtifex.Platform.CapabilityStatus.Available? other) -> bool
+RunicArtifex.Platform.CapabilityStatus.CapabilityStatus(RunicArtifex.Platform.CapabilityStatus! original) -> void
+RunicArtifex.Platform.CapabilityStatus.Unavailable
+RunicArtifex.Platform.CapabilityStatus.Unavailable.Equals(RunicArtifex.Platform.CapabilityStatus.Unavailable? other) -> bool
+RunicArtifex.Platform.CapabilityStatus.Unavailable.Reason.init -> void
+RunicArtifex.Platform.DesktopAccentColor
+RunicArtifex.Platform.DesktopAccentColor.<Clone>$() -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopAccentColor.Blue.get -> double
+RunicArtifex.Platform.DesktopAccentColor.Blue.init -> void
+RunicArtifex.Platform.DesktopAccentColor.Deconstruct(out double Red, out double Green, out double Blue) -> void
+RunicArtifex.Platform.DesktopAccentColor.DesktopAccentColor(double Red, double Green, double Blue) -> void
+RunicArtifex.Platform.DesktopAccentColor.Equals(RunicArtifex.Platform.DesktopAccentColor? other) -> bool
+RunicArtifex.Platform.DesktopAccentColor.Green.get -> double
+RunicArtifex.Platform.DesktopAccentColor.Green.init -> void
+RunicArtifex.Platform.DesktopAccentColor.Red.get -> double
+RunicArtifex.Platform.DesktopAccentColor.Red.init -> void
+RunicArtifex.Platform.DesktopActivationContext
+RunicArtifex.Platform.DesktopActivationContext.ActivationToken.get -> string?
+RunicArtifex.Platform.DesktopActivationContext.DesktopActivationContext(string? activationToken = null, string? startupId = null) -> void
+RunicArtifex.Platform.DesktopActivationContext.StartupId.get -> string?
+RunicArtifex.Platform.DesktopAppearance
+RunicArtifex.Platform.DesktopAppearance.<Clone>$() -> RunicArtifex.Platform.DesktopAppearance!
+RunicArtifex.Platform.DesktopAppearance.AccentColor.get -> RunicArtifex.Platform.DesktopAccentColor?
+RunicArtifex.Platform.DesktopAppearance.AccentColor.init -> void
+RunicArtifex.Platform.DesktopAppearance.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Platform.DesktopAppearance.ColorScheme.init -> void
+RunicArtifex.Platform.DesktopAppearance.Deconstruct(out RunicArtifex.Platform.DesktopColorScheme ColorScheme, out RunicArtifex.Platform.DesktopAccentColor? AccentColor, out bool? HighContrast, out bool? ReducedMotion) -> void
+RunicArtifex.Platform.DesktopAppearance.DesktopAppearance(RunicArtifex.Platform.DesktopColorScheme ColorScheme = RunicArtifex.Platform.DesktopColorScheme.NoPreference, RunicArtifex.Platform.DesktopAccentColor? AccentColor = null, bool? HighContrast = null, bool? ReducedMotion = null) -> void
+RunicArtifex.Platform.DesktopAppearance.Equals(RunicArtifex.Platform.DesktopAppearance? other) -> bool
+RunicArtifex.Platform.DesktopAppearance.HighContrast.get -> bool?
+RunicArtifex.Platform.DesktopAppearance.HighContrast.init -> void
+RunicArtifex.Platform.DesktopAppearance.ReducedMotion.get -> bool?
+RunicArtifex.Platform.DesktopAppearance.ReducedMotion.init -> void
+RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Platform.DesktopColorScheme.Dark = 2 -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Platform.DesktopColorScheme.Light = 1 -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Platform.DesktopColorScheme.NoPreference = 0 -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Platform.DesktopFileOperation
+RunicArtifex.Platform.DesktopFileOperation.ChooseApplication = 1 -> RunicArtifex.Platform.DesktopFileOperation
+RunicArtifex.Platform.DesktopFileOperation.Open = 0 -> RunicArtifex.Platform.DesktopFileOperation
+RunicArtifex.Platform.DesktopFileOperation.Reveal = 2 -> RunicArtifex.Platform.DesktopFileOperation
+RunicArtifex.Platform.DesktopInhibitionEffects
+RunicArtifex.Platform.DesktopInhibitionEffects.DisplaySleep = 2 -> RunicArtifex.Platform.DesktopInhibitionEffects
+RunicArtifex.Platform.DesktopInhibitionEffects.None = 0 -> RunicArtifex.Platform.DesktopInhibitionEffects
+RunicArtifex.Platform.DesktopInhibitionEffects.SystemSleep = 1 -> RunicArtifex.Platform.DesktopInhibitionEffects
+RunicArtifex.Platform.DesktopNotification
+RunicArtifex.Platform.DesktopNotification.<Clone>$() -> RunicArtifex.Platform.DesktopNotification!
+RunicArtifex.Platform.DesktopNotification.Actions.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopNotificationAction!>
+RunicArtifex.Platform.DesktopNotification.Actions.init -> void
+RunicArtifex.Platform.DesktopNotification.ActivationUri.get -> System.Uri?
+RunicArtifex.Platform.DesktopNotification.ActivationUri.init -> void
+RunicArtifex.Platform.DesktopNotification.Body.get -> string!
+RunicArtifex.Platform.DesktopNotification.Body.init -> void
+RunicArtifex.Platform.DesktopNotification.Deconstruct(out string! Id, out string! Title, out string! Body) -> void
+RunicArtifex.Platform.DesktopNotification.DesktopNotification(string! Id, string! Title, string! Body) -> void
+RunicArtifex.Platform.DesktopNotification.Equals(RunicArtifex.Platform.DesktopNotification? other) -> bool
+RunicArtifex.Platform.DesktopNotification.Id.get -> string!
+RunicArtifex.Platform.DesktopNotification.Id.init -> void
+RunicArtifex.Platform.DesktopNotification.Title.get -> string!
+RunicArtifex.Platform.DesktopNotification.Title.init -> void
+RunicArtifex.Platform.DesktopNotificationAction
+RunicArtifex.Platform.DesktopNotificationAction.<Clone>$() -> RunicArtifex.Platform.DesktopNotificationAction!
+RunicArtifex.Platform.DesktopNotificationAction.Deconstruct(out string! Id, out string! Label) -> void
+RunicArtifex.Platform.DesktopNotificationAction.DesktopNotificationAction(string! Id, string! Label) -> void
+RunicArtifex.Platform.DesktopNotificationAction.Equals(RunicArtifex.Platform.DesktopNotificationAction? other) -> bool
+RunicArtifex.Platform.DesktopNotificationAction.Id.get -> string!
+RunicArtifex.Platform.DesktopNotificationAction.Id.init -> void
+RunicArtifex.Platform.DesktopNotificationAction.Label.get -> string!
+RunicArtifex.Platform.DesktopNotificationAction.Label.init -> void
+RunicArtifex.Platform.DesktopNotificationActivation
+RunicArtifex.Platform.DesktopNotificationActivation.<Clone>$() -> RunicArtifex.Platform.DesktopNotificationActivation!
+RunicArtifex.Platform.DesktopNotificationActivation.ActionId.get -> string!
+RunicArtifex.Platform.DesktopNotificationActivation.ActionId.init -> void
+RunicArtifex.Platform.DesktopNotificationActivation.ActivationUri.get -> System.Uri?
+RunicArtifex.Platform.DesktopNotificationActivation.ActivationUri.init -> void
+RunicArtifex.Platform.DesktopNotificationActivation.Deconstruct(out string! NotificationId, out string! ActionId, out System.Uri? ActivationUri) -> void
+RunicArtifex.Platform.DesktopNotificationActivation.DesktopNotificationActivation(string! NotificationId, string! ActionId, System.Uri? ActivationUri = null) -> void
+RunicArtifex.Platform.DesktopNotificationActivation.Equals(RunicArtifex.Platform.DesktopNotificationActivation? other) -> bool
+RunicArtifex.Platform.DesktopNotificationActivation.NotificationId.get -> string!
+RunicArtifex.Platform.DesktopNotificationActivation.NotificationId.init -> void
+RunicArtifex.Platform.DesktopNotificationActivation.PlatformContext.get -> RunicArtifex.Platform.DesktopActivationContext?
+RunicArtifex.Platform.DesktopNotificationActivation.PlatformContext.init -> void
+RunicArtifex.Platform.FileCommitResult
+RunicArtifex.Platform.FileCommitResult.Committed
+RunicArtifex.Platform.FileCommitResult.Committed.Committed() -> void
+RunicArtifex.Platform.FileCommitResult.Committed.Equals(RunicArtifex.Platform.FileCommitResult.Committed? other) -> bool
+RunicArtifex.Platform.FileCommitResult.CommitUnknown
+RunicArtifex.Platform.FileCommitResult.CommitUnknown.Code.init -> void
+RunicArtifex.Platform.FileCommitResult.CommitUnknown.Equals(RunicArtifex.Platform.FileCommitResult.CommitUnknown? other) -> bool
+RunicArtifex.Platform.FileCommitResult.FileCommitResult(RunicArtifex.Platform.FileCommitResult! original) -> void
+RunicArtifex.Platform.FileCommitResult.NotCommitted
+RunicArtifex.Platform.FileCommitResult.NotCommitted.Code.init -> void
+RunicArtifex.Platform.FileCommitResult.NotCommitted.Equals(RunicArtifex.Platform.FileCommitResult.NotCommitted? other) -> bool
+RunicArtifex.Platform.FileWritePolicy
+RunicArtifex.Platform.FileWritePolicy.RequireAtomicReplace = 0 -> RunicArtifex.Platform.FileWritePolicy
+RunicArtifex.Platform.IDesktopFileLauncher
+RunicArtifex.Platform.IDesktopInhibition
+RunicArtifex.Platform.IDesktopInhibition.AcquireAsync(RunicArtifex.Platform.DesktopInhibitionEffects effects, string! reason, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.IDesktopInhibitionLease!>!>
+RunicArtifex.Platform.IDesktopInhibition.SupportedEffects.get -> RunicArtifex.Platform.DesktopInhibitionEffects
+RunicArtifex.Platform.IDesktopInhibitionLease
+RunicArtifex.Platform.IDesktopInhibitionLease.Effects.get -> RunicArtifex.Platform.DesktopInhibitionEffects
+RunicArtifex.Platform.IDesktopNotifications
+RunicArtifex.Platform.IDesktopNotifications.Activated -> System.EventHandler<RunicArtifex.Platform.DesktopNotificationActivation!>?
+RunicArtifex.Platform.IDesktopSettings
+RunicArtifex.Platform.IDesktopSettings.ReadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopAppearance!>!>
+RunicArtifex.Platform.IDesktopSettings.WatchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopAppearance!>!>!
+RunicArtifex.Platform.IFileDialogs
+RunicArtifex.Platform.IFileDialogs.OpenFileAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLease!>!>
+RunicArtifex.Platform.IFileDialogs.SaveFileAsync(RunicArtifex.Platform.SaveFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.ISaveFileLease!>!>
+RunicArtifex.Platform.IFileWriteTransaction
+RunicArtifex.Platform.IFileWriteTransaction.CommitAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.FileCommitResult!>
+RunicArtifex.Platform.IFileWriteTransaction.Content.get -> System.IO.Stream!
+RunicArtifex.Platform.ILaunchableFileLease
+RunicArtifex.Platform.IPlatformCapabilities
+RunicArtifex.Platform.IPlatformCapabilities.GetSnapshot() -> RunicArtifex.Platform.CapabilitySnapshot!
+RunicArtifex.Platform.IReadFileLease
+RunicArtifex.Platform.IReadFileLease.DisplayName.get -> string!
+RunicArtifex.Platform.IReadFileLease.OpenReadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.IO.Stream!>
+RunicArtifex.Platform.ISaveFileLease
+RunicArtifex.Platform.ISaveFileLease.BeginWriteAsync(RunicArtifex.Platform.FileWritePolicy policy, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.IFileWriteTransaction!>!>
+RunicArtifex.Platform.ISaveFileLease.DisplayName.get -> string!
+RunicArtifex.Platform.ITextClipboard
+RunicArtifex.Platform.ITextClipboard.ReadTextAsync(int maximumCharacters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<string?>!>
+RunicArtifex.Platform.OpenFileOptions
+RunicArtifex.Platform.OpenFileOptions.<Clone>$() -> RunicArtifex.Platform.OpenFileOptions!
+RunicArtifex.Platform.OpenFileOptions.Deconstruct(out RunicArtifex.Platform.OwnerPolicy OwnerPolicy) -> void
+RunicArtifex.Platform.OpenFileOptions.Equals(RunicArtifex.Platform.OpenFileOptions? other) -> bool
+RunicArtifex.Platform.OpenFileOptions.OpenFileOptions(RunicArtifex.Platform.OwnerPolicy OwnerPolicy = RunicArtifex.Platform.OwnerPolicy.RequireOwner) -> void
+RunicArtifex.Platform.OpenFileOptions.OwnerPolicy.get -> RunicArtifex.Platform.OwnerPolicy
+RunicArtifex.Platform.OpenFileOptions.OwnerPolicy.init -> void
+RunicArtifex.Platform.OwnerPolicy
+RunicArtifex.Platform.OwnerPolicy.RequireOwner = 0 -> RunicArtifex.Platform.OwnerPolicy
+RunicArtifex.Platform.PickerResult<T>
+RunicArtifex.Platform.PickerResult<T>.Dismissed
+RunicArtifex.Platform.PickerResult<T>.Dismissed.Dismissed() -> void
+RunicArtifex.Platform.PickerResult<T>.Dismissed.Equals(RunicArtifex.Platform.PickerResult<T>.Dismissed? other) -> bool
+RunicArtifex.Platform.PickerResult<T>.Failed
+RunicArtifex.Platform.PickerResult<T>.Failed.Code.init -> void
+RunicArtifex.Platform.PickerResult<T>.Failed.Equals(RunicArtifex.Platform.PickerResult<T>.Failed? other) -> bool
+RunicArtifex.Platform.PickerResult<T>.PickerResult(RunicArtifex.Platform.PickerResult<T>! original) -> void
+RunicArtifex.Platform.PickerResult<T>.Selected
+RunicArtifex.Platform.PickerResult<T>.Selected.Equals(RunicArtifex.Platform.PickerResult<T>.Selected? other) -> bool
+RunicArtifex.Platform.PickerResult<T>.Selected.Selected(T value) -> void
+RunicArtifex.Platform.PickerResult<T>.Selected.Value.get -> T
+RunicArtifex.Platform.PickerResult<T>.Unavailable
+RunicArtifex.Platform.PickerResult<T>.Unavailable.Equals(RunicArtifex.Platform.PickerResult<T>.Unavailable? other) -> bool
+RunicArtifex.Platform.PickerResult<T>.Unavailable.Reason.init -> void
+RunicArtifex.Platform.PlatformResult<T>
+RunicArtifex.Platform.PlatformResult<T>.Failed
+RunicArtifex.Platform.PlatformResult<T>.Failed.Code.init -> void
+RunicArtifex.Platform.PlatformResult<T>.Failed.Equals(RunicArtifex.Platform.PlatformResult<T>.Failed? other) -> bool
+RunicArtifex.Platform.PlatformResult<T>.PlatformResult(RunicArtifex.Platform.PlatformResult<T>! original) -> void
+RunicArtifex.Platform.PlatformResult<T>.Success
+RunicArtifex.Platform.PlatformResult<T>.Success.Deconstruct(out T Value) -> void
+RunicArtifex.Platform.PlatformResult<T>.Success.Equals(RunicArtifex.Platform.PlatformResult<T>.Success? other) -> bool
+RunicArtifex.Platform.PlatformResult<T>.Success.Success(T Value) -> void
+RunicArtifex.Platform.PlatformResult<T>.Success.Value.get -> T
+RunicArtifex.Platform.PlatformResult<T>.Success.Value.init -> void
+RunicArtifex.Platform.PlatformResult<T>.Unavailable
+RunicArtifex.Platform.PlatformResult<T>.Unavailable.Equals(RunicArtifex.Platform.PlatformResult<T>.Unavailable? other) -> bool
+RunicArtifex.Platform.PlatformResult<T>.Unavailable.Reason.init -> void
+RunicArtifex.Platform.SaveFileOptions
+RunicArtifex.Platform.SaveFileOptions.<Clone>$() -> RunicArtifex.Platform.SaveFileOptions!
+RunicArtifex.Platform.SaveFileOptions.Deconstruct(out string! SuggestedName, out RunicArtifex.Platform.OwnerPolicy OwnerPolicy) -> void
+RunicArtifex.Platform.SaveFileOptions.Equals(RunicArtifex.Platform.SaveFileOptions? other) -> bool
+RunicArtifex.Platform.SaveFileOptions.OwnerPolicy.get -> RunicArtifex.Platform.OwnerPolicy
+RunicArtifex.Platform.SaveFileOptions.OwnerPolicy.init -> void
+RunicArtifex.Platform.SaveFileOptions.SaveFileOptions(string! SuggestedName, RunicArtifex.Platform.OwnerPolicy OwnerPolicy = RunicArtifex.Platform.OwnerPolicy.RequireOwner) -> void
+RunicArtifex.Platform.SaveFileOptions.SuggestedName.get -> string!
+RunicArtifex.Platform.SaveFileOptions.SuggestedName.init -> void
+static RunicArtifex.Platform.CapabilitySnapshot.operator !=(RunicArtifex.Platform.CapabilitySnapshot? left, RunicArtifex.Platform.CapabilitySnapshot? right) -> bool
+static RunicArtifex.Platform.CapabilitySnapshot.operator ==(RunicArtifex.Platform.CapabilitySnapshot? left, RunicArtifex.Platform.CapabilitySnapshot? right) -> bool
+static RunicArtifex.Platform.CapabilityStatus.Available.operator !=(RunicArtifex.Platform.CapabilityStatus.Available? left, RunicArtifex.Platform.CapabilityStatus.Available? right) -> bool
+static RunicArtifex.Platform.CapabilityStatus.Available.operator ==(RunicArtifex.Platform.CapabilityStatus.Available? left, RunicArtifex.Platform.CapabilityStatus.Available? right) -> bool
+static RunicArtifex.Platform.CapabilityStatus.operator !=(RunicArtifex.Platform.CapabilityStatus? left, RunicArtifex.Platform.CapabilityStatus? right) -> bool
+static RunicArtifex.Platform.CapabilityStatus.operator ==(RunicArtifex.Platform.CapabilityStatus? left, RunicArtifex.Platform.CapabilityStatus? right) -> bool
+static RunicArtifex.Platform.CapabilityStatus.Unavailable.operator !=(RunicArtifex.Platform.CapabilityStatus.Unavailable? left, RunicArtifex.Platform.CapabilityStatus.Unavailable? right) -> bool
+static RunicArtifex.Platform.CapabilityStatus.Unavailable.operator ==(RunicArtifex.Platform.CapabilityStatus.Unavailable? left, RunicArtifex.Platform.CapabilityStatus.Unavailable? right) -> bool
+static RunicArtifex.Platform.DesktopAccentColor.operator !=(RunicArtifex.Platform.DesktopAccentColor? left, RunicArtifex.Platform.DesktopAccentColor? right) -> bool
+static RunicArtifex.Platform.DesktopAccentColor.operator ==(RunicArtifex.Platform.DesktopAccentColor? left, RunicArtifex.Platform.DesktopAccentColor? right) -> bool
+static RunicArtifex.Platform.DesktopAppearance.operator !=(RunicArtifex.Platform.DesktopAppearance? left, RunicArtifex.Platform.DesktopAppearance? right) -> bool
+static RunicArtifex.Platform.DesktopAppearance.operator ==(RunicArtifex.Platform.DesktopAppearance? left, RunicArtifex.Platform.DesktopAppearance? right) -> bool
+static RunicArtifex.Platform.DesktopNotification.operator !=(RunicArtifex.Platform.DesktopNotification? left, RunicArtifex.Platform.DesktopNotification? right) -> bool
+static RunicArtifex.Platform.DesktopNotification.operator ==(RunicArtifex.Platform.DesktopNotification? left, RunicArtifex.Platform.DesktopNotification? right) -> bool
+static RunicArtifex.Platform.DesktopNotificationAction.operator !=(RunicArtifex.Platform.DesktopNotificationAction? left, RunicArtifex.Platform.DesktopNotificationAction? right) -> bool
+static RunicArtifex.Platform.DesktopNotificationAction.operator ==(RunicArtifex.Platform.DesktopNotificationAction? left, RunicArtifex.Platform.DesktopNotificationAction? right) -> bool
+static RunicArtifex.Platform.DesktopNotificationActivation.operator !=(RunicArtifex.Platform.DesktopNotificationActivation? left, RunicArtifex.Platform.DesktopNotificationActivation? right) -> bool
+static RunicArtifex.Platform.DesktopNotificationActivation.operator ==(RunicArtifex.Platform.DesktopNotificationActivation? left, RunicArtifex.Platform.DesktopNotificationActivation? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.Committed.operator !=(RunicArtifex.Platform.FileCommitResult.Committed? left, RunicArtifex.Platform.FileCommitResult.Committed? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.Committed.operator ==(RunicArtifex.Platform.FileCommitResult.Committed? left, RunicArtifex.Platform.FileCommitResult.Committed? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.CommitUnknown.operator !=(RunicArtifex.Platform.FileCommitResult.CommitUnknown? left, RunicArtifex.Platform.FileCommitResult.CommitUnknown? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.CommitUnknown.operator ==(RunicArtifex.Platform.FileCommitResult.CommitUnknown? left, RunicArtifex.Platform.FileCommitResult.CommitUnknown? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.NotCommitted.operator !=(RunicArtifex.Platform.FileCommitResult.NotCommitted? left, RunicArtifex.Platform.FileCommitResult.NotCommitted? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.NotCommitted.operator ==(RunicArtifex.Platform.FileCommitResult.NotCommitted? left, RunicArtifex.Platform.FileCommitResult.NotCommitted? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.operator !=(RunicArtifex.Platform.FileCommitResult? left, RunicArtifex.Platform.FileCommitResult? right) -> bool
+static RunicArtifex.Platform.FileCommitResult.operator ==(RunicArtifex.Platform.FileCommitResult? left, RunicArtifex.Platform.FileCommitResult? right) -> bool
+static RunicArtifex.Platform.OpenFileOptions.operator !=(RunicArtifex.Platform.OpenFileOptions? left, RunicArtifex.Platform.OpenFileOptions? right) -> bool
+static RunicArtifex.Platform.OpenFileOptions.operator ==(RunicArtifex.Platform.OpenFileOptions? left, RunicArtifex.Platform.OpenFileOptions? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Dismissed.operator !=(RunicArtifex.Platform.PickerResult<T>.Dismissed? left, RunicArtifex.Platform.PickerResult<T>.Dismissed? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Dismissed.operator ==(RunicArtifex.Platform.PickerResult<T>.Dismissed? left, RunicArtifex.Platform.PickerResult<T>.Dismissed? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Failed.operator !=(RunicArtifex.Platform.PickerResult<T>.Failed? left, RunicArtifex.Platform.PickerResult<T>.Failed? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Failed.operator ==(RunicArtifex.Platform.PickerResult<T>.Failed? left, RunicArtifex.Platform.PickerResult<T>.Failed? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.operator !=(RunicArtifex.Platform.PickerResult<T>? left, RunicArtifex.Platform.PickerResult<T>? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.operator ==(RunicArtifex.Platform.PickerResult<T>? left, RunicArtifex.Platform.PickerResult<T>? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Selected.operator !=(RunicArtifex.Platform.PickerResult<T>.Selected? left, RunicArtifex.Platform.PickerResult<T>.Selected? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Selected.operator ==(RunicArtifex.Platform.PickerResult<T>.Selected? left, RunicArtifex.Platform.PickerResult<T>.Selected? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Unavailable.operator !=(RunicArtifex.Platform.PickerResult<T>.Unavailable? left, RunicArtifex.Platform.PickerResult<T>.Unavailable? right) -> bool
+static RunicArtifex.Platform.PickerResult<T>.Unavailable.operator ==(RunicArtifex.Platform.PickerResult<T>.Unavailable? left, RunicArtifex.Platform.PickerResult<T>.Unavailable? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.Failed.operator !=(RunicArtifex.Platform.PlatformResult<T>.Failed? left, RunicArtifex.Platform.PlatformResult<T>.Failed? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.Failed.operator ==(RunicArtifex.Platform.PlatformResult<T>.Failed? left, RunicArtifex.Platform.PlatformResult<T>.Failed? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.operator !=(RunicArtifex.Platform.PlatformResult<T>? left, RunicArtifex.Platform.PlatformResult<T>? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.operator ==(RunicArtifex.Platform.PlatformResult<T>? left, RunicArtifex.Platform.PlatformResult<T>? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.Success.operator !=(RunicArtifex.Platform.PlatformResult<T>.Success? left, RunicArtifex.Platform.PlatformResult<T>.Success? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.Success.operator ==(RunicArtifex.Platform.PlatformResult<T>.Success? left, RunicArtifex.Platform.PlatformResult<T>.Success? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.Unavailable.operator !=(RunicArtifex.Platform.PlatformResult<T>.Unavailable? left, RunicArtifex.Platform.PlatformResult<T>.Unavailable? right) -> bool
+static RunicArtifex.Platform.PlatformResult<T>.Unavailable.operator ==(RunicArtifex.Platform.PlatformResult<T>.Unavailable? left, RunicArtifex.Platform.PlatformResult<T>.Unavailable? right) -> bool
+static RunicArtifex.Platform.SaveFileOptions.operator !=(RunicArtifex.Platform.SaveFileOptions? left, RunicArtifex.Platform.SaveFileOptions? right) -> bool
+static RunicArtifex.Platform.SaveFileOptions.operator ==(RunicArtifex.Platform.SaveFileOptions? left, RunicArtifex.Platform.SaveFileOptions? right) -> bool
+virtual RunicArtifex.Platform.CapabilityStatus.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Platform.CapabilityStatus.Equals(RunicArtifex.Platform.CapabilityStatus? other) -> bool
+virtual RunicArtifex.Platform.CapabilityStatus.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual RunicArtifex.Platform.FileCommitResult.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Platform.FileCommitResult.Equals(RunicArtifex.Platform.FileCommitResult? other) -> bool
+virtual RunicArtifex.Platform.FileCommitResult.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual RunicArtifex.Platform.PickerResult<T>.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Platform.PickerResult<T>.Equals(RunicArtifex.Platform.PickerResult<T>? other) -> bool
+virtual RunicArtifex.Platform.PickerResult<T>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual RunicArtifex.Platform.PlatformResult<T>.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Platform.PlatformResult<T>.Equals(RunicArtifex.Platform.PlatformResult<T>? other) -> bool
+virtual RunicArtifex.Platform.PlatformResult<T>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+RunicArtifex.Platform.CapabilityStatus.Unavailable.Deconstruct(out RunicArtifex.Platform.PlatformUnavailableReason Reason) -> void
+RunicArtifex.Platform.CapabilityStatus.Unavailable.Reason.get -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.CapabilityStatus.Unavailable.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason Reason) -> void
+RunicArtifex.Platform.FileCommitResult.CommitUnknown.Code.get -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.FileCommitResult.NotCommitted.Code.get -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.IDesktopFileLauncher.LaunchAsync(string! path, RunicArtifex.Platform.DesktopFileOperation operation = RunicArtifex.Platform.DesktopFileOperation.Open, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopNotifications.RemoveAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopNotifications.RequestPermissionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopNotifications.ShowAsync(RunicArtifex.Platform.DesktopNotification! notification, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.ILaunchableFileLease.LaunchAsync(RunicArtifex.Platform.IDesktopFileLauncher! launcher, RunicArtifex.Platform.DesktopFileOperation operation = RunicArtifex.Platform.DesktopFileOperation.Open, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.ITextClipboard.WriteTextAsync(string! text, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.PickerResult<T>.Failed.Code.get -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PickerResult<T>.Unavailable.Deconstruct(out RunicArtifex.Platform.PlatformUnavailableReason Reason) -> void
+RunicArtifex.Platform.PickerResult<T>.Unavailable.Reason.get -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PickerResult<T>.Unavailable.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason Reason) -> void
+RunicArtifex.Platform.PlatformDiagnostic
+RunicArtifex.Platform.PlatformDiagnostic.<Clone>$() -> RunicArtifex.Platform.PlatformDiagnostic!
+RunicArtifex.Platform.PlatformDiagnostic.Code.get -> long
+RunicArtifex.Platform.PlatformDiagnostic.Code.init -> void
+RunicArtifex.Platform.PlatformDiagnostic.Deconstruct(out string! Domain, out long Code, out string? Message) -> void
+RunicArtifex.Platform.PlatformDiagnostic.Domain.get -> string!
+RunicArtifex.Platform.PlatformDiagnostic.Domain.init -> void
+RunicArtifex.Platform.PlatformDiagnostic.Equals(RunicArtifex.Platform.PlatformDiagnostic? other) -> bool
+RunicArtifex.Platform.PlatformDiagnostic.Message.get -> string?
+RunicArtifex.Platform.PlatformDiagnostic.Message.init -> void
+RunicArtifex.Platform.PlatformDiagnostic.PlatformDiagnostic(string! Domain, long Code, string? Message = null) -> void
+RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformResult<T>.Failed.Code.get -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformResult<T>.Failed.Deconstruct(out RunicArtifex.Platform.PlatformFailureCode Code, out RunicArtifex.Platform.PlatformDiagnostic? Diagnostic) -> void
+RunicArtifex.Platform.PlatformResult<T>.Failed.Diagnostic.get -> RunicArtifex.Platform.PlatformDiagnostic?
+RunicArtifex.Platform.PlatformResult<T>.Failed.Diagnostic.init -> void
+RunicArtifex.Platform.PlatformResult<T>.Failed.Failed(RunicArtifex.Platform.PlatformFailureCode Code, RunicArtifex.Platform.PlatformDiagnostic? Diagnostic = null) -> void
+RunicArtifex.Platform.PlatformResult<T>.Unavailable.Deconstruct(out RunicArtifex.Platform.PlatformUnavailableReason Reason) -> void
+RunicArtifex.Platform.PlatformResult<T>.Unavailable.Reason.get -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PlatformResult<T>.Unavailable.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason Reason) -> void
+RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PlatformUnavailableReason.AtomicReplaceUnavailable = 4 -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PlatformUnavailableReason.BackendUnavailable = 3 -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PlatformUnavailableReason.OwnerClosed = 2 -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PlatformUnavailableReason.OwnerUnavailable = 1 -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PlatformUnavailableReason.ProviderNotConfigured = 0 -> RunicArtifex.Platform.PlatformUnavailableReason
+RunicArtifex.Platform.PlatformUnit
+RunicArtifex.Platform.PlatformUnit.Equals(RunicArtifex.Platform.PlatformUnit other) -> bool
+RunicArtifex.Platform.PlatformUnit.PlatformUnit() -> void
+override RunicArtifex.Platform.PlatformDiagnostic.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PlatformDiagnostic.GetHashCode() -> int
+override RunicArtifex.Platform.PlatformDiagnostic.ToString() -> string!
+override RunicArtifex.Platform.PlatformUnit.GetHashCode() -> int
+static RunicArtifex.Platform.PlatformDiagnostic.FromErrno(int errno) -> RunicArtifex.Platform.PlatformDiagnostic!
+static RunicArtifex.Platform.PlatformDiagnostic.FromHResult(int hresult) -> RunicArtifex.Platform.PlatformDiagnostic!
+static RunicArtifex.Platform.PlatformDiagnostic.FromWin32Error(int error) -> RunicArtifex.Platform.PlatformDiagnostic!
+static RunicArtifex.Platform.PlatformDiagnostic.operator !=(RunicArtifex.Platform.PlatformDiagnostic? left, RunicArtifex.Platform.PlatformDiagnostic? right) -> bool
+static RunicArtifex.Platform.PlatformDiagnostic.operator ==(RunicArtifex.Platform.PlatformDiagnostic? left, RunicArtifex.Platform.PlatformDiagnostic? right) -> bool
+static RunicArtifex.Platform.PlatformUnit.operator !=(RunicArtifex.Platform.PlatformUnit left, RunicArtifex.Platform.PlatformUnit right) -> bool
+static RunicArtifex.Platform.PlatformUnit.operator ==(RunicArtifex.Platform.PlatformUnit left, RunicArtifex.Platform.PlatformUnit right) -> bool
+~override RunicArtifex.Platform.PlatformUnit.Equals(object obj) -> bool
+~override RunicArtifex.Platform.PlatformUnit.ToString() -> string
+override RunicArtifex.Platform.OpenDirectoryOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.OpenDirectoryOptions.GetHashCode() -> int
+override RunicArtifex.Platform.OpenDirectoryOptions.ToString() -> string!
+RunicArtifex.Platform.OpenDirectoryOptions
+RunicArtifex.Platform.OpenDirectoryOptions.<Clone>$() -> RunicArtifex.Platform.OpenDirectoryOptions!
+RunicArtifex.Platform.OpenDirectoryOptions.Deconstruct(out RunicArtifex.Platform.OwnerPolicy OwnerPolicy) -> void
+RunicArtifex.Platform.OpenDirectoryOptions.Equals(RunicArtifex.Platform.OpenDirectoryOptions? other) -> bool
+RunicArtifex.Platform.OpenDirectoryOptions.OpenDirectoryOptions(RunicArtifex.Platform.OwnerPolicy OwnerPolicy = RunicArtifex.Platform.OwnerPolicy.RequireOwner) -> void
+RunicArtifex.Platform.OpenDirectoryOptions.OwnerPolicy.get -> RunicArtifex.Platform.OwnerPolicy
+RunicArtifex.Platform.OpenDirectoryOptions.OwnerPolicy.init -> void
+static RunicArtifex.Platform.OpenDirectoryOptions.operator !=(RunicArtifex.Platform.OpenDirectoryOptions? left, RunicArtifex.Platform.OpenDirectoryOptions? right) -> bool
+static RunicArtifex.Platform.OpenDirectoryOptions.operator ==(RunicArtifex.Platform.OpenDirectoryOptions? left, RunicArtifex.Platform.OpenDirectoryOptions? right) -> bool
+RunicArtifex.Platform.IDirectoryLease
+RunicArtifex.Platform.IDirectoryLease.DisplayName.get -> string!
+RunicArtifex.Platform.IDirectoryLease.LocalPath.get -> string!
+RunicArtifex.Platform.IFileDialogs.OpenDirectoryAsync(RunicArtifex.Platform.OpenDirectoryOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLease!>!>
+RunicArtifex.Platform.IWindowPlatformServices
+RunicArtifex.Platform.IWindowPlatformServices.Clipboard.get -> RunicArtifex.Platform.ITextClipboard!
+RunicArtifex.Platform.IWindowPlatformServices.FileDialogs.get -> RunicArtifex.Platform.IFileDialogs!
+RunicArtifex.Platform.IWindowPlatformServices.FileLauncher.get -> RunicArtifex.Platform.IDesktopFileLauncher!
+RunicArtifex.Platform.PickerResult<T>.Selected.Deconstruct(out T value) -> void
+RunicArtifex.Platform.WindowPlatformServices
+static RunicArtifex.Platform.WindowPlatformServices.CapabilityIds.get -> System.Collections.Immutable.ImmutableArray<string!>
+static RunicArtifex.Platform.WindowPlatformServices.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IWindowPlatformServices!
+RunicArtifex.Platform.DesktopSettings
+static RunicArtifex.Platform.DesktopSettings.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopSettings!
+RunicArtifex.Platform.DesktopNotifications
+static RunicArtifex.Platform.DesktopNotifications.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopNotifications!
+abstract RunicArtifex.Platform.ApplicationInstanceClaim.<Clone>$() -> RunicArtifex.Platform.ApplicationInstanceClaim!
+override RunicArtifex.Platform.ApplicationInstanceClaim.Equals(object? obj) -> bool
+override RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.<Clone>$() -> RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded!
+override RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.Equals(object? obj) -> bool
+override RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.GetHashCode() -> int
+override RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.ToString() -> string!
+override RunicArtifex.Platform.ApplicationInstanceClaim.GetHashCode() -> int
+override RunicArtifex.Platform.ApplicationInstanceClaim.Primary.<Clone>$() -> RunicArtifex.Platform.ApplicationInstanceClaim.Primary!
+override RunicArtifex.Platform.ApplicationInstanceClaim.Primary.Equals(object? obj) -> bool
+override RunicArtifex.Platform.ApplicationInstanceClaim.Primary.GetHashCode() -> int
+override RunicArtifex.Platform.ApplicationInstanceClaim.Primary.ToString() -> string!
+override RunicArtifex.Platform.ApplicationInstanceClaim.ToString() -> string!
+override RunicArtifex.Platform.ApplicationLaunch.Equals(object? obj) -> bool
+override RunicArtifex.Platform.ApplicationLaunch.GetHashCode() -> int
+override RunicArtifex.Platform.ApplicationLaunch.ToString() -> string!
+override RunicArtifex.Platform.DesktopIcon.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopIcon.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopIconImage.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopIconImage.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopIconImage.ToString() -> string!
+override RunicArtifex.Platform.DesktopIcon.ToString() -> string!
+override RunicArtifex.Platform.DesktopMenuItem.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopMenuItem.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopMenuItem.ToString() -> string!
+override RunicArtifex.Platform.DesktopMenuSeparator.<Clone>$() -> RunicArtifex.Platform.DesktopMenuSeparator!
+override RunicArtifex.Platform.DesktopMenuSeparator.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopMenuSeparator.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopMenuSeparator.ToString() -> string!
+override RunicArtifex.Platform.DesktopStatusIconActivation.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopStatusIconActivation.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopStatusIconActivation.ToString() -> string!
+override RunicArtifex.Platform.DesktopStatusIconState.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopStatusIconState.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopStatusIconState.ToString() -> string!
+override RunicArtifex.Platform.LoginStartupRequest.Equals(object? obj) -> bool
+override RunicArtifex.Platform.LoginStartupRequest.GetHashCode() -> int
+override RunicArtifex.Platform.LoginStartupRequest.ToString() -> string!
+override sealed RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.Equals(RunicArtifex.Platform.ApplicationInstanceClaim? other) -> bool
+override sealed RunicArtifex.Platform.ApplicationInstanceClaim.Primary.Equals(RunicArtifex.Platform.ApplicationInstanceClaim? other) -> bool
+RunicArtifex.Platform.ApplicationInstanceClaim
+RunicArtifex.Platform.ApplicationInstanceClaim.ApplicationInstanceClaim(RunicArtifex.Platform.ApplicationInstanceClaim! original) -> void
+RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded
+RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.Equals(RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded? other) -> bool
+RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.Forwarded() -> void
+RunicArtifex.Platform.ApplicationInstanceClaim.Primary
+RunicArtifex.Platform.ApplicationInstanceClaim.Primary.Deconstruct(out RunicArtifex.Platform.IApplicationInstance! Instance) -> void
+RunicArtifex.Platform.ApplicationInstanceClaim.Primary.Equals(RunicArtifex.Platform.ApplicationInstanceClaim.Primary? other) -> bool
+RunicArtifex.Platform.ApplicationInstanceClaim.Primary.Instance.get -> RunicArtifex.Platform.IApplicationInstance!
+RunicArtifex.Platform.ApplicationInstanceClaim.Primary.Instance.init -> void
+RunicArtifex.Platform.ApplicationInstanceClaim.Primary.Primary(RunicArtifex.Platform.IApplicationInstance! Instance) -> void
+RunicArtifex.Platform.ApplicationLaunch
+RunicArtifex.Platform.ApplicationLaunch.ApplicationLaunch(System.Collections.Immutable.ImmutableArray<string!> Arguments, string! WorkingDirectory) -> void
+RunicArtifex.Platform.ApplicationLaunch.Arguments.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.ApplicationLaunch.Arguments.init -> void
+RunicArtifex.Platform.ApplicationLaunch.<Clone>$() -> RunicArtifex.Platform.ApplicationLaunch!
+RunicArtifex.Platform.ApplicationLaunch.Deconstruct(out System.Collections.Immutable.ImmutableArray<string!> Arguments, out string! WorkingDirectory) -> void
+RunicArtifex.Platform.ApplicationLaunch.Equals(RunicArtifex.Platform.ApplicationLaunch? other) -> bool
+RunicArtifex.Platform.ApplicationLaunch.PlatformContext.get -> RunicArtifex.Platform.DesktopActivationContext?
+RunicArtifex.Platform.ApplicationLaunch.PlatformContext.init -> void
+RunicArtifex.Platform.ApplicationLaunch.WorkingDirectory.get -> string!
+RunicArtifex.Platform.ApplicationLaunch.WorkingDirectory.init -> void
+RunicArtifex.Platform.DesktopIcon
+RunicArtifex.Platform.DesktopIcon.<Clone>$() -> RunicArtifex.Platform.DesktopIcon!
+RunicArtifex.Platform.DesktopIcon.DesktopIcon() -> void
+RunicArtifex.Platform.DesktopIcon.Equals(RunicArtifex.Platform.DesktopIcon? other) -> bool
+RunicArtifex.Platform.DesktopIconImage
+RunicArtifex.Platform.DesktopIconImage.<Clone>$() -> RunicArtifex.Platform.DesktopIconImage!
+RunicArtifex.Platform.DesktopIconImage.Deconstruct(out int Width, out int Height, out System.Collections.Immutable.ImmutableArray<byte> Rgba) -> void
+RunicArtifex.Platform.DesktopIconImage.DesktopIconImage(int Width, int Height, System.Collections.Immutable.ImmutableArray<byte> Rgba) -> void
+RunicArtifex.Platform.DesktopIconImage.Equals(RunicArtifex.Platform.DesktopIconImage? other) -> bool
+RunicArtifex.Platform.DesktopIconImage.Height.get -> int
+RunicArtifex.Platform.DesktopIconImage.Height.init -> void
+RunicArtifex.Platform.DesktopIconImage.Rgba.get -> System.Collections.Immutable.ImmutableArray<byte>
+RunicArtifex.Platform.DesktopIconImage.Rgba.init -> void
+RunicArtifex.Platform.DesktopIcon.Images.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopIconImage!>
+RunicArtifex.Platform.DesktopIcon.Images.init -> void
+RunicArtifex.Platform.DesktopIconImage.Width.get -> int
+RunicArtifex.Platform.DesktopIconImage.Width.init -> void
+RunicArtifex.Platform.DesktopLoginStartup
+RunicArtifex.Platform.DesktopMenuItem
+RunicArtifex.Platform.DesktopMenuSeparator
+RunicArtifex.Platform.DesktopMenuSeparator.DesktopMenuSeparator() -> void
+RunicArtifex.Platform.DesktopMenuSeparator.Equals(RunicArtifex.Platform.DesktopMenuSeparator? other) -> bool
+RunicArtifex.Platform.DesktopStatusIconActivation
+RunicArtifex.Platform.DesktopStatusIconActivation.<Clone>$() -> RunicArtifex.Platform.DesktopStatusIconActivation!
+RunicArtifex.Platform.DesktopStatusIconActivation.Equals(RunicArtifex.Platform.DesktopStatusIconActivation? other) -> bool
+RunicArtifex.Platform.DesktopStatusIconActivationKind
+RunicArtifex.Platform.DesktopStatusIconActivation.Kind.get -> RunicArtifex.Platform.DesktopStatusIconActivationKind
+RunicArtifex.Platform.DesktopStatusIconActivation.Kind.init -> void
+RunicArtifex.Platform.DesktopStatusIconActivationKind.MenuItem = 2 -> RunicArtifex.Platform.DesktopStatusIconActivationKind
+RunicArtifex.Platform.DesktopStatusIconActivationKind.Primary = 0 -> RunicArtifex.Platform.DesktopStatusIconActivationKind
+RunicArtifex.Platform.DesktopStatusIconActivationKind.Secondary = 1 -> RunicArtifex.Platform.DesktopStatusIconActivationKind
+RunicArtifex.Platform.DesktopStatusIconActivation.PlatformContext.get -> RunicArtifex.Platform.DesktopActivationContext?
+RunicArtifex.Platform.DesktopStatusIconActivation.PlatformContext.init -> void
+RunicArtifex.Platform.DesktopStatusIconState
+RunicArtifex.Platform.DesktopStatusIconState.AttentionIcon.get -> RunicArtifex.Platform.DesktopIcon?
+RunicArtifex.Platform.DesktopStatusIconState.AttentionIcon.init -> void
+RunicArtifex.Platform.DesktopStatusIconState.<Clone>$() -> RunicArtifex.Platform.DesktopStatusIconState!
+RunicArtifex.Platform.DesktopStatusIconState.Deconstruct(out RunicArtifex.Platform.DesktopIcon! Icon, out string! Title) -> void
+RunicArtifex.Platform.DesktopStatusIconState.DesktopStatusIconState(RunicArtifex.Platform.DesktopIcon! Icon, string! Title) -> void
+RunicArtifex.Platform.DesktopStatusIconState.Equals(RunicArtifex.Platform.DesktopStatusIconState? other) -> bool
+RunicArtifex.Platform.DesktopStatusIconState.Icon.get -> RunicArtifex.Platform.DesktopIcon!
+RunicArtifex.Platform.DesktopStatusIconState.Icon.init -> void
+RunicArtifex.Platform.DesktopStatusIconState.Menu.init -> void
+RunicArtifex.Platform.DesktopStatusIconState.Status.get -> RunicArtifex.Platform.DesktopStatusIconStatus
+RunicArtifex.Platform.DesktopStatusIconState.Status.init -> void
+RunicArtifex.Platform.DesktopStatusIconState.Title.get -> string!
+RunicArtifex.Platform.DesktopStatusIconState.Title.init -> void
+RunicArtifex.Platform.DesktopStatusIconState.Tooltip.get -> string?
+RunicArtifex.Platform.DesktopStatusIconState.Tooltip.init -> void
+RunicArtifex.Platform.DesktopStatusIconStatus
+RunicArtifex.Platform.DesktopStatusIconStatus.Active = 1 -> RunicArtifex.Platform.DesktopStatusIconStatus
+RunicArtifex.Platform.DesktopStatusIconStatus.NeedsAttention = 2 -> RunicArtifex.Platform.DesktopStatusIconStatus
+RunicArtifex.Platform.DesktopStatusIconStatus.Passive = 0 -> RunicArtifex.Platform.DesktopStatusIconStatus
+RunicArtifex.Platform.IApplicationInstance
+RunicArtifex.Platform.IApplicationInstance.Launched -> System.EventHandler<RunicArtifex.Platform.ApplicationLaunch!>?
+RunicArtifex.Platform.IDesktopLoginStartup
+RunicArtifex.Platform.IDesktopLoginStartup.DisableAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopLoginStartup.EnableAsync(RunicArtifex.Platform.LoginStartupRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopLoginStartup.IsEnabledAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<bool>!>
+RunicArtifex.Platform.IDesktopStatusIcon
+RunicArtifex.Platform.IDesktopStatusIcon.Activated -> System.EventHandler<RunicArtifex.Platform.DesktopStatusIconActivation!>?
+RunicArtifex.Platform.IDesktopStatusIcon.HideAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopStatusIcon.ShowAsync(RunicArtifex.Platform.DesktopStatusIconState! state, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.LoginStartupRequest
+RunicArtifex.Platform.LoginStartupRequest.Arguments.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.LoginStartupRequest.Arguments.init -> void
+RunicArtifex.Platform.LoginStartupRequest.<Clone>$() -> RunicArtifex.Platform.LoginStartupRequest!
+RunicArtifex.Platform.LoginStartupRequest.Deconstruct(out System.Collections.Immutable.ImmutableArray<string!> Arguments) -> void
+RunicArtifex.Platform.LoginStartupRequest.Equals(RunicArtifex.Platform.LoginStartupRequest? other) -> bool
+RunicArtifex.Platform.LoginStartupRequest.LoginStartupRequest(System.Collections.Immutable.ImmutableArray<string!> Arguments) -> void
+RunicArtifex.Platform.LoginStartupRequest.Reason.get -> string?
+RunicArtifex.Platform.LoginStartupRequest.Reason.init -> void
+static RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.operator !=(RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded? left, RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded? right) -> bool
+static RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.operator ==(RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded? left, RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded? right) -> bool
+static RunicArtifex.Platform.ApplicationInstanceClaim.operator !=(RunicArtifex.Platform.ApplicationInstanceClaim? left, RunicArtifex.Platform.ApplicationInstanceClaim? right) -> bool
+static RunicArtifex.Platform.ApplicationInstanceClaim.operator ==(RunicArtifex.Platform.ApplicationInstanceClaim? left, RunicArtifex.Platform.ApplicationInstanceClaim? right) -> bool
+static RunicArtifex.Platform.ApplicationInstanceClaim.Primary.operator !=(RunicArtifex.Platform.ApplicationInstanceClaim.Primary? left, RunicArtifex.Platform.ApplicationInstanceClaim.Primary? right) -> bool
+static RunicArtifex.Platform.ApplicationInstanceClaim.Primary.operator ==(RunicArtifex.Platform.ApplicationInstanceClaim.Primary? left, RunicArtifex.Platform.ApplicationInstanceClaim.Primary? right) -> bool
+static RunicArtifex.Platform.ApplicationLaunch.FromProcess(System.Collections.Generic.IEnumerable<string!>! arguments) -> RunicArtifex.Platform.ApplicationLaunch!
+static RunicArtifex.Platform.ApplicationLaunch.operator !=(RunicArtifex.Platform.ApplicationLaunch? left, RunicArtifex.Platform.ApplicationLaunch? right) -> bool
+static RunicArtifex.Platform.ApplicationLaunch.operator ==(RunicArtifex.Platform.ApplicationLaunch? left, RunicArtifex.Platform.ApplicationLaunch? right) -> bool
+static RunicArtifex.Platform.DesktopIconImage.operator !=(RunicArtifex.Platform.DesktopIconImage? left, RunicArtifex.Platform.DesktopIconImage? right) -> bool
+static RunicArtifex.Platform.DesktopIconImage.operator ==(RunicArtifex.Platform.DesktopIconImage? left, RunicArtifex.Platform.DesktopIconImage? right) -> bool
+static RunicArtifex.Platform.DesktopIcon.operator !=(RunicArtifex.Platform.DesktopIcon? left, RunicArtifex.Platform.DesktopIcon? right) -> bool
+static RunicArtifex.Platform.DesktopIcon.operator ==(RunicArtifex.Platform.DesktopIcon? left, RunicArtifex.Platform.DesktopIcon? right) -> bool
+static RunicArtifex.Platform.DesktopLoginStartup.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopLoginStartup!
+static RunicArtifex.Platform.DesktopMenuItem.operator !=(RunicArtifex.Platform.DesktopMenuItem? left, RunicArtifex.Platform.DesktopMenuItem? right) -> bool
+static RunicArtifex.Platform.DesktopMenuItem.operator ==(RunicArtifex.Platform.DesktopMenuItem? left, RunicArtifex.Platform.DesktopMenuItem? right) -> bool
+static RunicArtifex.Platform.DesktopMenuSeparator.operator !=(RunicArtifex.Platform.DesktopMenuSeparator? left, RunicArtifex.Platform.DesktopMenuSeparator? right) -> bool
+static RunicArtifex.Platform.DesktopMenuSeparator.operator ==(RunicArtifex.Platform.DesktopMenuSeparator? left, RunicArtifex.Platform.DesktopMenuSeparator? right) -> bool
+static RunicArtifex.Platform.DesktopStatusIconActivation.operator !=(RunicArtifex.Platform.DesktopStatusIconActivation? left, RunicArtifex.Platform.DesktopStatusIconActivation? right) -> bool
+static RunicArtifex.Platform.DesktopStatusIconActivation.operator ==(RunicArtifex.Platform.DesktopStatusIconActivation? left, RunicArtifex.Platform.DesktopStatusIconActivation? right) -> bool
+static RunicArtifex.Platform.DesktopStatusIconState.operator !=(RunicArtifex.Platform.DesktopStatusIconState? left, RunicArtifex.Platform.DesktopStatusIconState? right) -> bool
+static RunicArtifex.Platform.DesktopStatusIconState.operator ==(RunicArtifex.Platform.DesktopStatusIconState? left, RunicArtifex.Platform.DesktopStatusIconState? right) -> bool
+static RunicArtifex.Platform.LoginStartupRequest.operator !=(RunicArtifex.Platform.LoginStartupRequest? left, RunicArtifex.Platform.LoginStartupRequest? right) -> bool
+static RunicArtifex.Platform.LoginStartupRequest.operator ==(RunicArtifex.Platform.LoginStartupRequest? left, RunicArtifex.Platform.LoginStartupRequest? right) -> bool
+virtual RunicArtifex.Platform.ApplicationInstanceClaim.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Platform.ApplicationInstanceClaim.Equals(RunicArtifex.Platform.ApplicationInstanceClaim? other) -> bool
+virtual RunicArtifex.Platform.ApplicationInstanceClaim.PrintMembers(System.Text.StringBuilder! builder) -> bool
+RunicArtifex.Platform.DesktopPrivilegedActions
+RunicArtifex.Platform.IDesktopPrivilegedActions
+RunicArtifex.Platform.IDesktopPrivilegedActions.RunAsync(RunicArtifex.Platform.PrivilegedActionRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PrivilegedActionCompletion!>!>
+RunicArtifex.Platform.PrivilegedActionCompletion
+RunicArtifex.Platform.PrivilegedActionCompletion.<Clone>$() -> RunicArtifex.Platform.PrivilegedActionCompletion!
+RunicArtifex.Platform.PrivilegedActionCompletion.Deconstruct(out int ExitCode) -> void
+RunicArtifex.Platform.PrivilegedActionCompletion.Equals(RunicArtifex.Platform.PrivilegedActionCompletion? other) -> bool
+RunicArtifex.Platform.PrivilegedActionCompletion.ExitCode.get -> int
+RunicArtifex.Platform.PrivilegedActionCompletion.ExitCode.init -> void
+RunicArtifex.Platform.PrivilegedActionCompletion.PrivilegedActionCompletion(int ExitCode) -> void
+RunicArtifex.Platform.PrivilegedActionCompletion.Succeeded.get -> bool
+RunicArtifex.Platform.PrivilegedActionDeclaration
+RunicArtifex.Platform.PrivilegedActionDeclaration.AcceptsArguments(System.Collections.Generic.IReadOnlyList<string!>! arguments) -> bool
+RunicArtifex.Platform.PrivilegedActionDeclaration.ArgumentPattern.get -> string?
+RunicArtifex.Platform.PrivilegedActionDeclaration.ArgumentPattern.init -> void
+RunicArtifex.Platform.PrivilegedActionDeclaration.CreateArgumentVector(System.Collections.Generic.IReadOnlyList<string!>! arguments) -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.PrivilegedActionDeclaration.Id.get -> string!
+RunicArtifex.Platform.PrivilegedActionDeclaration.MaximumArguments.get -> int
+RunicArtifex.Platform.PrivilegedActionDeclaration.MaximumArguments.init -> void
+RunicArtifex.Platform.PrivilegedActionDeclaration.PrivilegedActionDeclaration(string! id, string! program) -> void
+RunicArtifex.Platform.PrivilegedActionDeclaration.Program.get -> string!
+RunicArtifex.Platform.PrivilegedActionDeclaration.Verb.get -> string?
+RunicArtifex.Platform.PrivilegedActionDeclaration.Verb.init -> void
+RunicArtifex.Platform.PrivilegedActionOutput
+RunicArtifex.Platform.PrivilegedActionOutput.Channel.get -> RunicArtifex.Platform.PrivilegedOutputChannel
+RunicArtifex.Platform.PrivilegedActionOutput.Channel.init -> void
+RunicArtifex.Platform.PrivilegedActionOutput.Deconstruct(out RunicArtifex.Platform.PrivilegedOutputChannel Channel, out string! Text) -> void
+RunicArtifex.Platform.PrivilegedActionOutput.Equals(RunicArtifex.Platform.PrivilegedActionOutput other) -> bool
+RunicArtifex.Platform.PrivilegedActionOutput.PrivilegedActionOutput() -> void
+RunicArtifex.Platform.PrivilegedActionOutput.PrivilegedActionOutput(RunicArtifex.Platform.PrivilegedOutputChannel Channel, string! Text) -> void
+RunicArtifex.Platform.PrivilegedActionOutput.Text.get -> string!
+RunicArtifex.Platform.PrivilegedActionOutput.Text.init -> void
+RunicArtifex.Platform.PrivilegedActionRequest
+RunicArtifex.Platform.PrivilegedActionRequest.<Clone>$() -> RunicArtifex.Platform.PrivilegedActionRequest!
+RunicArtifex.Platform.PrivilegedActionRequest.Action.get -> RunicArtifex.Platform.PrivilegedActionDeclaration!
+RunicArtifex.Platform.PrivilegedActionRequest.Action.init -> void
+RunicArtifex.Platform.PrivilegedActionRequest.Arguments.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.PrivilegedActionRequest.Arguments.init -> void
+RunicArtifex.Platform.PrivilegedActionRequest.Deconstruct(out RunicArtifex.Platform.PrivilegedActionDeclaration! Action, out System.Collections.Immutable.ImmutableArray<string!> Arguments) -> void
+RunicArtifex.Platform.PrivilegedActionRequest.Equals(RunicArtifex.Platform.PrivilegedActionRequest? other) -> bool
+RunicArtifex.Platform.PrivilegedActionRequest.Output.get -> System.Action<RunicArtifex.Platform.PrivilegedActionOutput>?
+RunicArtifex.Platform.PrivilegedActionRequest.Output.init -> void
+RunicArtifex.Platform.PrivilegedActionRequest.PrivilegedActionRequest(RunicArtifex.Platform.PrivilegedActionDeclaration! Action, System.Collections.Immutable.ImmutableArray<string!> Arguments) -> void
+RunicArtifex.Platform.PrivilegedOutputChannel
+RunicArtifex.Platform.PrivilegedOutputChannel.StandardError = 1 -> RunicArtifex.Platform.PrivilegedOutputChannel
+RunicArtifex.Platform.PrivilegedOutputChannel.StandardOutput = 0 -> RunicArtifex.Platform.PrivilegedOutputChannel
+const RunicArtifex.Platform.PrivilegedActionDeclaration.ArgumentLengthLimit = 4096 -> int
+const RunicArtifex.Platform.PrivilegedActionDeclaration.ArgumentLimit = 64 -> int
+const RunicArtifex.Platform.PrivilegedActionDeclaration.PatternOptions = System.Text.RegularExpressions.RegexOptions.CultureInvariant | System.Text.RegularExpressions.RegexOptions.NonBacktracking -> System.Text.RegularExpressions.RegexOptions
+override RunicArtifex.Platform.PrivilegedActionCompletion.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PrivilegedActionCompletion.GetHashCode() -> int
+override RunicArtifex.Platform.PrivilegedActionCompletion.ToString() -> string!
+override RunicArtifex.Platform.PrivilegedActionDeclaration.ToString() -> string!
+override RunicArtifex.Platform.PrivilegedActionOutput.GetHashCode() -> int
+override RunicArtifex.Platform.PrivilegedActionRequest.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PrivilegedActionRequest.GetHashCode() -> int
+override RunicArtifex.Platform.PrivilegedActionRequest.ToString() -> string!
+static RunicArtifex.Platform.DesktopPrivilegedActions.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopPrivilegedActions!
+static RunicArtifex.Platform.PrivilegedActionCompletion.operator !=(RunicArtifex.Platform.PrivilegedActionCompletion? left, RunicArtifex.Platform.PrivilegedActionCompletion? right) -> bool
+static RunicArtifex.Platform.PrivilegedActionCompletion.operator ==(RunicArtifex.Platform.PrivilegedActionCompletion? left, RunicArtifex.Platform.PrivilegedActionCompletion? right) -> bool
+static RunicArtifex.Platform.PrivilegedActionDeclaration.IsValidId(string! id) -> bool
+static RunicArtifex.Platform.PrivilegedActionOutput.operator !=(RunicArtifex.Platform.PrivilegedActionOutput left, RunicArtifex.Platform.PrivilegedActionOutput right) -> bool
+static RunicArtifex.Platform.PrivilegedActionOutput.operator ==(RunicArtifex.Platform.PrivilegedActionOutput left, RunicArtifex.Platform.PrivilegedActionOutput right) -> bool
+static RunicArtifex.Platform.PrivilegedActionRequest.operator !=(RunicArtifex.Platform.PrivilegedActionRequest? left, RunicArtifex.Platform.PrivilegedActionRequest? right) -> bool
+static RunicArtifex.Platform.PrivilegedActionRequest.operator ==(RunicArtifex.Platform.PrivilegedActionRequest? left, RunicArtifex.Platform.PrivilegedActionRequest? right) -> bool
+~override RunicArtifex.Platform.PrivilegedActionOutput.Equals(object obj) -> bool
+~override RunicArtifex.Platform.PrivilegedActionOutput.ToString() -> string
+RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.Reply.get -> RunicArtifex.Platform.IForwardedLaunchReply?
+RunicArtifex.Platform.ApplicationInstanceClaim.Forwarded.Reply.init -> void
+RunicArtifex.Platform.ApplicationLaunch.Reply.get -> RunicArtifex.Platform.IApplicationLaunchReply?
+RunicArtifex.Platform.ApplicationLaunch.Reply.init -> void
+RunicArtifex.Platform.IApplicationLaunchReply
+RunicArtifex.Platform.IApplicationLaunchReply.Cancelled.get -> System.Threading.CancellationToken
+RunicArtifex.Platform.IApplicationLaunchReply.CompleteAsync(int exitCode, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Platform.IApplicationLaunchReply.WriteAsync(string! message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Platform.IForwardedLaunchReply
+RunicArtifex.Platform.IForwardedLaunchReply.CancelAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Platform.IForwardedLaunchReply.ReadMessagesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<string!>!
+RunicArtifex.Platform.IForwardedLaunchReply.WaitForExitAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<int>!>
+RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning
+RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.Equals(RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning? other) -> bool
+RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.NotRunning() -> void
+RunicArtifex.Platform.IApplicationLaunchReply.CancelRequested.get -> System.Threading.CancellationToken
+RunicArtifex.Platform.IApplicationLaunchReply.Disconnected.get -> System.Threading.CancellationToken
+override RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.<Clone>$() -> RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning!
+override RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.Equals(object? obj) -> bool
+override RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.GetHashCode() -> int
+override RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.ToString() -> string!
+override sealed RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.Equals(RunicArtifex.Platform.ApplicationInstanceClaim? other) -> bool
+static RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.operator !=(RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning? left, RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning? right) -> bool
+static RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning.operator ==(RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning? left, RunicArtifex.Platform.ApplicationInstanceClaim.NotRunning? right) -> bool
+RunicArtifex.Platform.PrivilegedActionCommand
+RunicArtifex.Platform.PrivilegedActionCommand.ArgumentPatterns.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.PrivilegedActionCommand.Equals(RunicArtifex.Platform.PrivilegedActionCommand? other) -> bool
+RunicArtifex.Platform.PrivilegedActionCommand.MinimumArguments.get -> int
+RunicArtifex.Platform.PrivilegedActionCommand.MinimumArguments.init -> void
+RunicArtifex.Platform.PrivilegedActionCommand.Name.get -> string!
+RunicArtifex.Platform.PrivilegedActionCommand.PrivilegedActionCommand(string! name, params string![]! argumentPatterns) -> void
+RunicArtifex.Platform.PrivilegedActionDeclaration.Commands.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.PrivilegedActionCommand!>
+RunicArtifex.Platform.PrivilegedActionDeclaration.Commands.init -> void
+override RunicArtifex.Platform.PrivilegedActionCommand.Equals(object? obj) -> bool
+override RunicArtifex.Platform.PrivilegedActionCommand.GetHashCode() -> int
+override RunicArtifex.Platform.PrivilegedActionCommand.ToString() -> string!
+override RunicArtifex.Platform.FileDialogFilter.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileDialogFilter.GetHashCode() -> int
+override RunicArtifex.Platform.FileDialogFilter.ToString() -> string!
+RunicArtifex.Platform.DesktopInhibition
+RunicArtifex.Platform.FileDialogFilter
+RunicArtifex.Platform.FileDialogFilter.<Clone>$() -> RunicArtifex.Platform.FileDialogFilter!
+RunicArtifex.Platform.FileDialogFilter.Deconstruct(out string! Name, out System.Collections.Immutable.ImmutableArray<string!> Extensions) -> void
+RunicArtifex.Platform.FileDialogFilter.Equals(RunicArtifex.Platform.FileDialogFilter? other) -> bool
+RunicArtifex.Platform.FileDialogFilter.Extensions.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.FileDialogFilter.Extensions.init -> void
+RunicArtifex.Platform.FileDialogFilter.FileDialogFilter(string! Name, System.Collections.Immutable.ImmutableArray<string!> Extensions) -> void
+RunicArtifex.Platform.FileDialogFilter.MatchesAllFiles.get -> bool
+RunicArtifex.Platform.FileDialogFilter.Name.get -> string!
+RunicArtifex.Platform.FileDialogFilter.Name.init -> void
+RunicArtifex.Platform.IFileDialogs.OpenFilesAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLeaseList!>!>
+RunicArtifex.Platform.IReadFileLeaseList
+RunicArtifex.Platform.OpenDirectoryOptions.InitialDirectory.get -> string?
+RunicArtifex.Platform.OpenDirectoryOptions.InitialDirectory.init -> void
+RunicArtifex.Platform.OpenFileOptions.Filters.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.FileDialogFilter!>
+RunicArtifex.Platform.OpenFileOptions.Filters.init -> void
+RunicArtifex.Platform.OpenFileOptions.InitialDirectory.get -> string?
+RunicArtifex.Platform.OpenFileOptions.InitialDirectory.init -> void
+RunicArtifex.Platform.SaveFileOptions.Filters.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.FileDialogFilter!>
+RunicArtifex.Platform.SaveFileOptions.Filters.init -> void
+RunicArtifex.Platform.SaveFileOptions.InitialDirectory.get -> string?
+RunicArtifex.Platform.SaveFileOptions.InitialDirectory.init -> void
+static RunicArtifex.Platform.DesktopInhibition.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopInhibition!
+static RunicArtifex.Platform.FileDialogFilter.operator !=(RunicArtifex.Platform.FileDialogFilter? left, RunicArtifex.Platform.FileDialogFilter? right) -> bool
+static RunicArtifex.Platform.FileDialogFilter.operator ==(RunicArtifex.Platform.FileDialogFilter? left, RunicArtifex.Platform.FileDialogFilter? right) -> bool
+RunicArtifex.Platform.DesktopSecretStore
+RunicArtifex.Platform.IDesktopSecretStore
+RunicArtifex.Platform.IDesktopSecretStore.DeleteAsync(string! service, string! account, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<bool>!>
+RunicArtifex.Platform.IDesktopSecretStore.GetAsync(string! service, string! account, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<string?>!>
+RunicArtifex.Platform.IDesktopSecretStore.SetAsync(string! service, string! account, string! secret, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+static RunicArtifex.Platform.DesktopSecretStore.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopSecretStore!
+RunicArtifex.Platform.DesktopOpenOptions
+RunicArtifex.Platform.DesktopOpenOptions.DesktopOpenOptions(System.Collections.Immutable.ImmutableArray<string!> UrlSchemes) -> void
+RunicArtifex.Platform.DesktopOpenOptions.UrlSchemes.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopOpenOptions.UrlSchemes.init -> void
+RunicArtifex.Platform.DesktopOpenRequest
+RunicArtifex.Platform.DesktopOpenRequest.DesktopOpenRequest(System.Collections.Immutable.ImmutableArray<System.Uri!> Items) -> void
+RunicArtifex.Platform.DesktopOpenRequest.Items.get -> System.Collections.Immutable.ImmutableArray<System.Uri!>
+RunicArtifex.Platform.DesktopOpenRequest.Items.init -> void
+RunicArtifex.Platform.DesktopOpenRequest.PlatformContext.get -> RunicArtifex.Platform.DesktopActivationContext?
+RunicArtifex.Platform.DesktopOpenRequest.PlatformContext.init -> void
+RunicArtifex.Platform.DesktopOpenRequests
+RunicArtifex.Platform.IDesktopOpenRequests
+RunicArtifex.Platform.IDesktopOpenRequests.Opened -> System.EventHandler<RunicArtifex.Platform.DesktopOpenRequest!>?
+static RunicArtifex.Platform.DesktopOpenRequests.FromLaunch(RunicArtifex.Platform.ApplicationLaunch! launch, RunicArtifex.Platform.DesktopOpenOptions! options) -> RunicArtifex.Platform.DesktopOpenRequest?
+static RunicArtifex.Platform.DesktopOpenRequests.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopOpenRequests!
+override RunicArtifex.Platform.DesktopOpenOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopOpenOptions.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopOpenOptions.ToString() -> string!
+override RunicArtifex.Platform.DesktopOpenRequest.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopOpenRequest.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopOpenRequest.ToString() -> string!
+RunicArtifex.Platform.DesktopOpenOptions.<Clone>$() -> RunicArtifex.Platform.DesktopOpenOptions!
+RunicArtifex.Platform.DesktopOpenOptions.Deconstruct(out System.Collections.Immutable.ImmutableArray<string!> UrlSchemes) -> void
+RunicArtifex.Platform.DesktopOpenOptions.Equals(RunicArtifex.Platform.DesktopOpenOptions? other) -> bool
+RunicArtifex.Platform.DesktopOpenRequest.<Clone>$() -> RunicArtifex.Platform.DesktopOpenRequest!
+RunicArtifex.Platform.DesktopOpenRequest.Deconstruct(out System.Collections.Immutable.ImmutableArray<System.Uri!> Items) -> void
+RunicArtifex.Platform.DesktopOpenRequest.Equals(RunicArtifex.Platform.DesktopOpenRequest? other) -> bool
+static RunicArtifex.Platform.DesktopOpenOptions.operator !=(RunicArtifex.Platform.DesktopOpenOptions? left, RunicArtifex.Platform.DesktopOpenOptions? right) -> bool
+static RunicArtifex.Platform.DesktopOpenOptions.operator ==(RunicArtifex.Platform.DesktopOpenOptions? left, RunicArtifex.Platform.DesktopOpenOptions? right) -> bool
+static RunicArtifex.Platform.DesktopOpenRequest.operator !=(RunicArtifex.Platform.DesktopOpenRequest? left, RunicArtifex.Platform.DesktopOpenRequest? right) -> bool
+static RunicArtifex.Platform.DesktopOpenRequest.operator ==(RunicArtifex.Platform.DesktopOpenRequest? left, RunicArtifex.Platform.DesktopOpenRequest? right) -> bool
+RunicArtifex.Platform.DesktopTrash
+RunicArtifex.Platform.IDesktopTrash
+RunicArtifex.Platform.IDesktopTrash.MoveToTrashAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+static RunicArtifex.Platform.DesktopTrash.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopTrash!
+RunicArtifex.Platform.DesktopFileTransfers
+RunicArtifex.Platform.FileConflictAction
+RunicArtifex.Platform.FileConflictAction.Cancel = 4 -> RunicArtifex.Platform.FileConflictAction
+RunicArtifex.Platform.FileConflictAction.KeepBoth = 2 -> RunicArtifex.Platform.FileConflictAction
+RunicArtifex.Platform.FileConflictAction.Merge = 3 -> RunicArtifex.Platform.FileConflictAction
+RunicArtifex.Platform.FileConflictAction.Replace = 1 -> RunicArtifex.Platform.FileConflictAction
+RunicArtifex.Platform.FileConflictAction.Skip = 0 -> RunicArtifex.Platform.FileConflictAction
+RunicArtifex.Platform.FileConflictHandler
+RunicArtifex.Platform.FileConflictResolution
+RunicArtifex.Platform.FileConflictResolution.<Clone>$() -> RunicArtifex.Platform.FileConflictResolution!
+RunicArtifex.Platform.FileConflictResolution.Action.get -> RunicArtifex.Platform.FileConflictAction
+RunicArtifex.Platform.FileConflictResolution.Action.init -> void
+RunicArtifex.Platform.FileConflictResolution.ApplyToAll.get -> bool
+RunicArtifex.Platform.FileConflictResolution.ApplyToAll.init -> void
+RunicArtifex.Platform.FileConflictResolution.Deconstruct(out RunicArtifex.Platform.FileConflictAction Action) -> void
+RunicArtifex.Platform.FileConflictResolution.Equals(RunicArtifex.Platform.FileConflictResolution? other) -> bool
+RunicArtifex.Platform.FileConflictResolution.FileConflictResolution(RunicArtifex.Platform.FileConflictAction Action) -> void
+RunicArtifex.Platform.FileEntryInfo
+RunicArtifex.Platform.FileEntryInfo.<Clone>$() -> RunicArtifex.Platform.FileEntryInfo!
+RunicArtifex.Platform.FileEntryInfo.Deconstruct(out bool IsDirectory, out long Length, out System.DateTimeOffset LastWriteTime) -> void
+RunicArtifex.Platform.FileEntryInfo.Equals(RunicArtifex.Platform.FileEntryInfo? other) -> bool
+RunicArtifex.Platform.FileEntryInfo.FileEntryInfo(bool IsDirectory, long Length, System.DateTimeOffset LastWriteTime) -> void
+RunicArtifex.Platform.FileEntryInfo.IsDirectory.get -> bool
+RunicArtifex.Platform.FileEntryInfo.IsDirectory.init -> void
+RunicArtifex.Platform.FileEntryInfo.LastWriteTime.get -> System.DateTimeOffset
+RunicArtifex.Platform.FileEntryInfo.LastWriteTime.init -> void
+RunicArtifex.Platform.FileEntryInfo.Length.get -> long
+RunicArtifex.Platform.FileEntryInfo.Length.init -> void
+RunicArtifex.Platform.FileTransferConflict
+RunicArtifex.Platform.FileTransferConflict.<Clone>$() -> RunicArtifex.Platform.FileTransferConflict!
+RunicArtifex.Platform.FileTransferConflict.CanMerge.get -> bool
+RunicArtifex.Platform.FileTransferConflict.Deconstruct(out string! SourcePath, out string! DestinationPath, out RunicArtifex.Platform.FileEntryInfo! Source, out RunicArtifex.Platform.FileEntryInfo! Destination) -> void
+RunicArtifex.Platform.FileTransferConflict.Destination.get -> RunicArtifex.Platform.FileEntryInfo!
+RunicArtifex.Platform.FileTransferConflict.Destination.init -> void
+RunicArtifex.Platform.FileTransferConflict.DestinationPath.get -> string!
+RunicArtifex.Platform.FileTransferConflict.DestinationPath.init -> void
+RunicArtifex.Platform.FileTransferConflict.Equals(RunicArtifex.Platform.FileTransferConflict? other) -> bool
+RunicArtifex.Platform.FileTransferConflict.FileTransferConflict(string! SourcePath, string! DestinationPath, RunicArtifex.Platform.FileEntryInfo! Source, RunicArtifex.Platform.FileEntryInfo! Destination) -> void
+RunicArtifex.Platform.FileTransferConflict.Source.get -> RunicArtifex.Platform.FileEntryInfo!
+RunicArtifex.Platform.FileTransferConflict.Source.init -> void
+RunicArtifex.Platform.FileTransferConflict.SourcePath.get -> string!
+RunicArtifex.Platform.FileTransferConflict.SourcePath.init -> void
+RunicArtifex.Platform.FileTransferProgress
+RunicArtifex.Platform.FileTransferProgress.<Clone>$() -> RunicArtifex.Platform.FileTransferProgress!
+RunicArtifex.Platform.FileTransferProgress.CompletedBytes.get -> long
+RunicArtifex.Platform.FileTransferProgress.CompletedBytes.init -> void
+RunicArtifex.Platform.FileTransferProgress.CompletedItems.get -> int
+RunicArtifex.Platform.FileTransferProgress.CompletedItems.init -> void
+RunicArtifex.Platform.FileTransferProgress.CurrentPath.get -> string?
+RunicArtifex.Platform.FileTransferProgress.CurrentPath.init -> void
+RunicArtifex.Platform.FileTransferProgress.Deconstruct(out int CompletedItems, out int TotalItems, out long CompletedBytes, out long TotalBytes, out string? CurrentPath) -> void
+RunicArtifex.Platform.FileTransferProgress.Equals(RunicArtifex.Platform.FileTransferProgress? other) -> bool
+RunicArtifex.Platform.FileTransferProgress.FileTransferProgress(int CompletedItems, int TotalItems, long CompletedBytes, long TotalBytes, string? CurrentPath) -> void
+RunicArtifex.Platform.FileTransferProgress.TotalBytes.get -> long
+RunicArtifex.Platform.FileTransferProgress.TotalBytes.init -> void
+RunicArtifex.Platform.FileTransferProgress.TotalItems.get -> int
+RunicArtifex.Platform.FileTransferProgress.TotalItems.init -> void
+RunicArtifex.Platform.FileTransferRequest
+RunicArtifex.Platform.FileTransferRequest.<Clone>$() -> RunicArtifex.Platform.FileTransferRequest!
+RunicArtifex.Platform.FileTransferRequest.Deconstruct(out System.Collections.Immutable.ImmutableArray<string!> Sources, out string! DestinationDirectory) -> void
+RunicArtifex.Platform.FileTransferRequest.DestinationDirectory.get -> string!
+RunicArtifex.Platform.FileTransferRequest.DestinationDirectory.init -> void
+RunicArtifex.Platform.FileTransferRequest.Equals(RunicArtifex.Platform.FileTransferRequest? other) -> bool
+RunicArtifex.Platform.FileTransferRequest.FileTransferRequest(System.Collections.Immutable.ImmutableArray<string!> Sources, string! DestinationDirectory) -> void
+RunicArtifex.Platform.FileTransferRequest.Progress.get -> System.IProgress<RunicArtifex.Platform.FileTransferProgress!>?
+RunicArtifex.Platform.FileTransferRequest.Progress.init -> void
+RunicArtifex.Platform.FileTransferRequest.ResolveConflict.get -> RunicArtifex.Platform.FileConflictHandler?
+RunicArtifex.Platform.FileTransferRequest.ResolveConflict.init -> void
+RunicArtifex.Platform.FileTransferRequest.Sources.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.FileTransferRequest.Sources.init -> void
+RunicArtifex.Platform.FileTransferSummary
+RunicArtifex.Platform.FileTransferSummary.<Clone>$() -> RunicArtifex.Platform.FileTransferSummary!
+RunicArtifex.Platform.FileTransferSummary.Bytes.get -> long
+RunicArtifex.Platform.FileTransferSummary.Bytes.init -> void
+RunicArtifex.Platform.FileTransferSummary.Deconstruct(out int Transferred, out int Skipped, out long Bytes) -> void
+RunicArtifex.Platform.FileTransferSummary.Equals(RunicArtifex.Platform.FileTransferSummary? other) -> bool
+RunicArtifex.Platform.FileTransferSummary.FileTransferSummary(int Transferred, int Skipped, long Bytes) -> void
+RunicArtifex.Platform.FileTransferSummary.Skipped.get -> int
+RunicArtifex.Platform.FileTransferSummary.Skipped.init -> void
+RunicArtifex.Platform.FileTransferSummary.Transferred.get -> int
+RunicArtifex.Platform.FileTransferSummary.Transferred.init -> void
+RunicArtifex.Platform.IDesktopFileTransfers
+RunicArtifex.Platform.IDesktopFileTransfers.CopyAsync(RunicArtifex.Platform.FileTransferRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.FileTransferSummary!>!>
+RunicArtifex.Platform.IDesktopFileTransfers.MoveAsync(RunicArtifex.Platform.FileTransferRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.FileTransferSummary!>!>
+override RunicArtifex.Platform.FileConflictResolution.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileConflictResolution.GetHashCode() -> int
+override RunicArtifex.Platform.FileConflictResolution.ToString() -> string!
+override RunicArtifex.Platform.FileEntryInfo.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileEntryInfo.GetHashCode() -> int
+override RunicArtifex.Platform.FileEntryInfo.ToString() -> string!
+override RunicArtifex.Platform.FileTransferConflict.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileTransferConflict.GetHashCode() -> int
+override RunicArtifex.Platform.FileTransferConflict.ToString() -> string!
+override RunicArtifex.Platform.FileTransferProgress.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileTransferProgress.GetHashCode() -> int
+override RunicArtifex.Platform.FileTransferProgress.ToString() -> string!
+override RunicArtifex.Platform.FileTransferRequest.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileTransferRequest.GetHashCode() -> int
+override RunicArtifex.Platform.FileTransferRequest.ToString() -> string!
+override RunicArtifex.Platform.FileTransferSummary.Equals(object? obj) -> bool
+override RunicArtifex.Platform.FileTransferSummary.GetHashCode() -> int
+override RunicArtifex.Platform.FileTransferSummary.ToString() -> string!
+static RunicArtifex.Platform.DesktopFileTransfers.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopFileTransfers!
+static RunicArtifex.Platform.FileConflictResolution.operator !=(RunicArtifex.Platform.FileConflictResolution? left, RunicArtifex.Platform.FileConflictResolution? right) -> bool
+static RunicArtifex.Platform.FileConflictResolution.operator ==(RunicArtifex.Platform.FileConflictResolution? left, RunicArtifex.Platform.FileConflictResolution? right) -> bool
+static RunicArtifex.Platform.FileEntryInfo.operator !=(RunicArtifex.Platform.FileEntryInfo? left, RunicArtifex.Platform.FileEntryInfo? right) -> bool
+static RunicArtifex.Platform.FileEntryInfo.operator ==(RunicArtifex.Platform.FileEntryInfo? left, RunicArtifex.Platform.FileEntryInfo? right) -> bool
+static RunicArtifex.Platform.FileTransferConflict.operator !=(RunicArtifex.Platform.FileTransferConflict? left, RunicArtifex.Platform.FileTransferConflict? right) -> bool
+static RunicArtifex.Platform.FileTransferConflict.operator ==(RunicArtifex.Platform.FileTransferConflict? left, RunicArtifex.Platform.FileTransferConflict? right) -> bool
+static RunicArtifex.Platform.FileTransferProgress.operator !=(RunicArtifex.Platform.FileTransferProgress? left, RunicArtifex.Platform.FileTransferProgress? right) -> bool
+static RunicArtifex.Platform.FileTransferProgress.operator ==(RunicArtifex.Platform.FileTransferProgress? left, RunicArtifex.Platform.FileTransferProgress? right) -> bool
+static RunicArtifex.Platform.FileTransferRequest.operator !=(RunicArtifex.Platform.FileTransferRequest? left, RunicArtifex.Platform.FileTransferRequest? right) -> bool
+static RunicArtifex.Platform.FileTransferRequest.operator ==(RunicArtifex.Platform.FileTransferRequest? left, RunicArtifex.Platform.FileTransferRequest? right) -> bool
+static RunicArtifex.Platform.FileTransferSummary.operator !=(RunicArtifex.Platform.FileTransferSummary? left, RunicArtifex.Platform.FileTransferSummary? right) -> bool
+static RunicArtifex.Platform.FileTransferSummary.operator ==(RunicArtifex.Platform.FileTransferSummary? left, RunicArtifex.Platform.FileTransferSummary? right) -> bool
+virtual RunicArtifex.Platform.FileConflictHandler.Invoke(RunicArtifex.Platform.FileTransferConflict! conflict, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.FileConflictResolution!>
+RunicArtifex.Platform.DesktopVolume
+RunicArtifex.Platform.DesktopVolume.<Clone>$() -> RunicArtifex.Platform.DesktopVolume!
+RunicArtifex.Platform.DesktopVolume.CanEject.get -> bool
+RunicArtifex.Platform.DesktopVolume.CanEject.init -> void
+RunicArtifex.Platform.DesktopVolume.CanMount.get -> bool
+RunicArtifex.Platform.DesktopVolume.CanMount.init -> void
+RunicArtifex.Platform.DesktopVolume.CanUnmount.get -> bool
+RunicArtifex.Platform.DesktopVolume.CanUnmount.init -> void
+RunicArtifex.Platform.DesktopVolume.Deconstruct(out string! Id, out string! DisplayName) -> void
+RunicArtifex.Platform.DesktopVolume.DesktopVolume(string! Id, string! DisplayName) -> void
+RunicArtifex.Platform.DesktopVolume.DisplayName.get -> string!
+RunicArtifex.Platform.DesktopVolume.DisplayName.init -> void
+RunicArtifex.Platform.DesktopVolume.DriveId.get -> string?
+RunicArtifex.Platform.DesktopVolume.DriveId.init -> void
+RunicArtifex.Platform.DesktopVolume.DriveName.get -> string?
+RunicArtifex.Platform.DesktopVolume.DriveName.init -> void
+RunicArtifex.Platform.DesktopVolume.Equals(RunicArtifex.Platform.DesktopVolume? other) -> bool
+RunicArtifex.Platform.DesktopVolume.FileSystem.get -> string?
+RunicArtifex.Platform.DesktopVolume.FileSystem.init -> void
+RunicArtifex.Platform.DesktopVolume.Id.get -> string!
+RunicArtifex.Platform.DesktopVolume.Id.init -> void
+RunicArtifex.Platform.DesktopVolume.IsLocked.get -> bool
+RunicArtifex.Platform.DesktopVolume.IsLocked.init -> void
+RunicArtifex.Platform.DesktopVolume.IsReadOnly.get -> bool
+RunicArtifex.Platform.DesktopVolume.IsReadOnly.init -> void
+RunicArtifex.Platform.DesktopVolume.IsRemovable.get -> bool
+RunicArtifex.Platform.DesktopVolume.IsRemovable.init -> void
+RunicArtifex.Platform.DesktopVolume.IsSystem.get -> bool
+RunicArtifex.Platform.DesktopVolume.IsSystem.init -> void
+RunicArtifex.Platform.DesktopVolume.MountPaths.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopVolume.MountPaths.init -> void
+RunicArtifex.Platform.DesktopVolume.Size.get -> long?
+RunicArtifex.Platform.DesktopVolume.Size.init -> void
+RunicArtifex.Platform.DesktopVolumeChange
+RunicArtifex.Platform.DesktopVolumeChange.Added
+RunicArtifex.Platform.DesktopVolumeChange.Added.Added(RunicArtifex.Platform.DesktopVolume! Volume) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Added.Deconstruct(out RunicArtifex.Platform.DesktopVolume! Volume) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Added.Equals(RunicArtifex.Platform.DesktopVolumeChange.Added? other) -> bool
+RunicArtifex.Platform.DesktopVolumeChange.Added.Volume.get -> RunicArtifex.Platform.DesktopVolume!
+RunicArtifex.Platform.DesktopVolumeChange.Added.Volume.init -> void
+RunicArtifex.Platform.DesktopVolumeChange.Changed
+RunicArtifex.Platform.DesktopVolumeChange.Changed.Changed(RunicArtifex.Platform.DesktopVolume! Volume) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Changed.Deconstruct(out RunicArtifex.Platform.DesktopVolume! Volume) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Changed.Equals(RunicArtifex.Platform.DesktopVolumeChange.Changed? other) -> bool
+RunicArtifex.Platform.DesktopVolumeChange.Changed.Volume.get -> RunicArtifex.Platform.DesktopVolume!
+RunicArtifex.Platform.DesktopVolumeChange.Changed.Volume.init -> void
+RunicArtifex.Platform.DesktopVolumeChange.DesktopVolumeChange(RunicArtifex.Platform.DesktopVolumeChange! original) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Removed
+RunicArtifex.Platform.DesktopVolumeChange.Removed.Deconstruct(out string! Id) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Removed.Equals(RunicArtifex.Platform.DesktopVolumeChange.Removed? other) -> bool
+RunicArtifex.Platform.DesktopVolumeChange.Removed.Id.get -> string!
+RunicArtifex.Platform.DesktopVolumeChange.Removed.Id.init -> void
+RunicArtifex.Platform.DesktopVolumeChange.Removed.Removed(string! Id) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Snapshot
+RunicArtifex.Platform.DesktopVolumeChange.Snapshot.Deconstruct(out System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopVolume!> Volumes) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Snapshot.Equals(RunicArtifex.Platform.DesktopVolumeChange.Snapshot? other) -> bool
+RunicArtifex.Platform.DesktopVolumeChange.Snapshot.Snapshot(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopVolume!> Volumes) -> void
+RunicArtifex.Platform.DesktopVolumeChange.Snapshot.Volumes.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopVolume!>
+RunicArtifex.Platform.DesktopVolumeChange.Snapshot.Volumes.init -> void
+RunicArtifex.Platform.DesktopVolumes
+RunicArtifex.Platform.IDesktopVolumes
+RunicArtifex.Platform.IDesktopVolumes.EjectAsync(string! volumeId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopVolumes.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopVolume!>>!>
+RunicArtifex.Platform.IDesktopVolumes.MountAsync(string! volumeId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopVolume!>!>
+RunicArtifex.Platform.IDesktopVolumes.UnmountAsync(string! volumeId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopVolumes.WatchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopVolumeChange!>!>!
+abstract RunicArtifex.Platform.DesktopVolumeChange.<Clone>$() -> RunicArtifex.Platform.DesktopVolumeChange!
+override RunicArtifex.Platform.DesktopVolume.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopVolume.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopVolume.ToString() -> string!
+override RunicArtifex.Platform.DesktopVolumeChange.Added.<Clone>$() -> RunicArtifex.Platform.DesktopVolumeChange.Added!
+override RunicArtifex.Platform.DesktopVolumeChange.Added.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopVolumeChange.Added.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopVolumeChange.Added.ToString() -> string!
+override RunicArtifex.Platform.DesktopVolumeChange.Changed.<Clone>$() -> RunicArtifex.Platform.DesktopVolumeChange.Changed!
+override RunicArtifex.Platform.DesktopVolumeChange.Changed.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopVolumeChange.Changed.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopVolumeChange.Changed.ToString() -> string!
+override RunicArtifex.Platform.DesktopVolumeChange.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopVolumeChange.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopVolumeChange.Removed.<Clone>$() -> RunicArtifex.Platform.DesktopVolumeChange.Removed!
+override RunicArtifex.Platform.DesktopVolumeChange.Removed.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopVolumeChange.Removed.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopVolumeChange.Removed.ToString() -> string!
+override RunicArtifex.Platform.DesktopVolumeChange.Snapshot.<Clone>$() -> RunicArtifex.Platform.DesktopVolumeChange.Snapshot!
+override RunicArtifex.Platform.DesktopVolumeChange.Snapshot.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopVolumeChange.Snapshot.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopVolumeChange.Snapshot.ToString() -> string!
+override RunicArtifex.Platform.DesktopVolumeChange.ToString() -> string!
+override sealed RunicArtifex.Platform.DesktopVolumeChange.Added.Equals(RunicArtifex.Platform.DesktopVolumeChange? other) -> bool
+override sealed RunicArtifex.Platform.DesktopVolumeChange.Changed.Equals(RunicArtifex.Platform.DesktopVolumeChange? other) -> bool
+override sealed RunicArtifex.Platform.DesktopVolumeChange.Removed.Equals(RunicArtifex.Platform.DesktopVolumeChange? other) -> bool
+override sealed RunicArtifex.Platform.DesktopVolumeChange.Snapshot.Equals(RunicArtifex.Platform.DesktopVolumeChange? other) -> bool
+static RunicArtifex.Platform.DesktopVolume.operator !=(RunicArtifex.Platform.DesktopVolume? left, RunicArtifex.Platform.DesktopVolume? right) -> bool
+static RunicArtifex.Platform.DesktopVolume.operator ==(RunicArtifex.Platform.DesktopVolume? left, RunicArtifex.Platform.DesktopVolume? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Added.operator !=(RunicArtifex.Platform.DesktopVolumeChange.Added? left, RunicArtifex.Platform.DesktopVolumeChange.Added? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Added.operator ==(RunicArtifex.Platform.DesktopVolumeChange.Added? left, RunicArtifex.Platform.DesktopVolumeChange.Added? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Changed.operator !=(RunicArtifex.Platform.DesktopVolumeChange.Changed? left, RunicArtifex.Platform.DesktopVolumeChange.Changed? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Changed.operator ==(RunicArtifex.Platform.DesktopVolumeChange.Changed? left, RunicArtifex.Platform.DesktopVolumeChange.Changed? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Removed.operator !=(RunicArtifex.Platform.DesktopVolumeChange.Removed? left, RunicArtifex.Platform.DesktopVolumeChange.Removed? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Removed.operator ==(RunicArtifex.Platform.DesktopVolumeChange.Removed? left, RunicArtifex.Platform.DesktopVolumeChange.Removed? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Snapshot.operator !=(RunicArtifex.Platform.DesktopVolumeChange.Snapshot? left, RunicArtifex.Platform.DesktopVolumeChange.Snapshot? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.Snapshot.operator ==(RunicArtifex.Platform.DesktopVolumeChange.Snapshot? left, RunicArtifex.Platform.DesktopVolumeChange.Snapshot? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.operator !=(RunicArtifex.Platform.DesktopVolumeChange? left, RunicArtifex.Platform.DesktopVolumeChange? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeChange.operator ==(RunicArtifex.Platform.DesktopVolumeChange? left, RunicArtifex.Platform.DesktopVolumeChange? right) -> bool
+static RunicArtifex.Platform.DesktopVolumes.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopVolumes!
+virtual RunicArtifex.Platform.DesktopVolumeChange.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Platform.DesktopVolumeChange.Equals(RunicArtifex.Platform.DesktopVolumeChange? other) -> bool
+virtual RunicArtifex.Platform.DesktopVolumeChange.PrintMembers(System.Text.StringBuilder! builder) -> bool
+RunicArtifex.Platform.DesktopApplicationInfo
+RunicArtifex.Platform.DesktopApplicationInfo.<Clone>$() -> RunicArtifex.Platform.DesktopApplicationInfo!
+RunicArtifex.Platform.DesktopApplicationInfo.ContentTypes.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopApplicationInfo.ContentTypes.init -> void
+RunicArtifex.Platform.DesktopApplicationInfo.Deconstruct(out string! Id, out string! Name) -> void
+RunicArtifex.Platform.DesktopApplicationInfo.Description.get -> string?
+RunicArtifex.Platform.DesktopApplicationInfo.Description.init -> void
+RunicArtifex.Platform.DesktopApplicationInfo.DesktopApplicationInfo(string! Id, string! Name) -> void
+RunicArtifex.Platform.DesktopApplicationInfo.Equals(RunicArtifex.Platform.DesktopApplicationInfo? other) -> bool
+RunicArtifex.Platform.DesktopApplicationInfo.IconName.get -> string?
+RunicArtifex.Platform.DesktopApplicationInfo.IconName.init -> void
+RunicArtifex.Platform.DesktopApplicationInfo.Id.get -> string!
+RunicArtifex.Platform.DesktopApplicationInfo.Id.init -> void
+RunicArtifex.Platform.DesktopApplicationInfo.Name.get -> string!
+RunicArtifex.Platform.DesktopApplicationInfo.Name.init -> void
+RunicArtifex.Platform.DesktopApplications
+RunicArtifex.Platform.DesktopContentDetection
+RunicArtifex.Platform.DesktopContentDetection.NameAndContent = 1 -> RunicArtifex.Platform.DesktopContentDetection
+RunicArtifex.Platform.DesktopContentDetection.NameOnly = 0 -> RunicArtifex.Platform.DesktopContentDetection
+RunicArtifex.Platform.DesktopContentType
+RunicArtifex.Platform.DesktopContentType.<Clone>$() -> RunicArtifex.Platform.DesktopContentType!
+RunicArtifex.Platform.DesktopContentType.Deconstruct(out string! Id) -> void
+RunicArtifex.Platform.DesktopContentType.Description.get -> string?
+RunicArtifex.Platform.DesktopContentType.Description.init -> void
+RunicArtifex.Platform.DesktopContentType.DesktopContentType(string! Id) -> void
+RunicArtifex.Platform.DesktopContentType.Equals(RunicArtifex.Platform.DesktopContentType? other) -> bool
+RunicArtifex.Platform.DesktopContentType.Extensions.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopContentType.Extensions.init -> void
+RunicArtifex.Platform.DesktopContentType.IconName.get -> string?
+RunicArtifex.Platform.DesktopContentType.IconName.init -> void
+RunicArtifex.Platform.DesktopContentType.Id.get -> string!
+RunicArtifex.Platform.DesktopContentType.Id.init -> void
+RunicArtifex.Platform.DesktopContentType.MimeType.get -> string?
+RunicArtifex.Platform.DesktopContentType.MimeType.init -> void
+RunicArtifex.Platform.DesktopContentType.Parents.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopContentType.Parents.init -> void
+RunicArtifex.Platform.DesktopIconData
+RunicArtifex.Platform.DesktopIconData.<Clone>$() -> RunicArtifex.Platform.DesktopIconData!
+RunicArtifex.Platform.DesktopIconData.Data.get -> System.Collections.Immutable.ImmutableArray<byte>
+RunicArtifex.Platform.DesktopIconData.Data.init -> void
+RunicArtifex.Platform.DesktopIconData.Deconstruct(out string! MediaType, out System.Collections.Immutable.ImmutableArray<byte> Data, out int Size) -> void
+RunicArtifex.Platform.DesktopIconData.DesktopIconData(string! MediaType, System.Collections.Immutable.ImmutableArray<byte> Data, int Size) -> void
+RunicArtifex.Platform.DesktopIconData.Equals(RunicArtifex.Platform.DesktopIconData? other) -> bool
+RunicArtifex.Platform.DesktopIconData.MediaType.get -> string!
+RunicArtifex.Platform.DesktopIconData.MediaType.init -> void
+RunicArtifex.Platform.DesktopIconRequest.ApplicationId.get -> string?
+RunicArtifex.Platform.DesktopIconRequest.ContentType.get -> string?
+RunicArtifex.Platform.DesktopIconRequest.Scale.get -> int
+RunicArtifex.Platform.DesktopIconRequest.Scale.init -> void
+RunicArtifex.Platform.DesktopIconRequest.Size.get -> int
+RunicArtifex.Platform.DesktopIconRequest.Size.init -> void
+RunicArtifex.Platform.IDesktopApplications
+RunicArtifex.Platform.IDesktopApplications.GetApplicationsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopApplicationInfo!>>!>
+RunicArtifex.Platform.IDesktopApplications.GetApplicationsForAsync(string! contentType, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopApplicationInfo!>>!>
+RunicArtifex.Platform.IDesktopApplications.GetContentTypeAsync(string! path, RunicArtifex.Platform.DesktopContentDetection detection = RunicArtifex.Platform.DesktopContentDetection.NameAndContent, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopContentType!>!>
+RunicArtifex.Platform.IDesktopApplications.GetDefaultApplicationAsync(string! contentType, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopApplicationInfo?>!>
+RunicArtifex.Platform.IDesktopApplications.GetIconAsync(RunicArtifex.Platform.DesktopIconRequest! request, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopIconData?>!>
+RunicArtifex.Platform.IDesktopApplications.LaunchAsync(string! applicationId, System.Collections.Immutable.ImmutableArray<string!> pathsOrUris, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopApplications.SetDefaultApplicationAsync(string! contentType, string! applicationId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+override RunicArtifex.Platform.DesktopApplicationInfo.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopApplicationInfo.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopApplicationInfo.ToString() -> string!
+override RunicArtifex.Platform.DesktopContentType.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopContentType.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopContentType.ToString() -> string!
+override RunicArtifex.Platform.DesktopIconData.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopIconData.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopIconData.ToString() -> string!
+static RunicArtifex.Platform.DesktopApplicationInfo.operator !=(RunicArtifex.Platform.DesktopApplicationInfo? left, RunicArtifex.Platform.DesktopApplicationInfo? right) -> bool
+static RunicArtifex.Platform.DesktopApplicationInfo.operator ==(RunicArtifex.Platform.DesktopApplicationInfo? left, RunicArtifex.Platform.DesktopApplicationInfo? right) -> bool
+static RunicArtifex.Platform.DesktopApplications.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopApplications!
+static RunicArtifex.Platform.DesktopContentType.operator !=(RunicArtifex.Platform.DesktopContentType? left, RunicArtifex.Platform.DesktopContentType? right) -> bool
+static RunicArtifex.Platform.DesktopContentType.operator ==(RunicArtifex.Platform.DesktopContentType? left, RunicArtifex.Platform.DesktopContentType? right) -> bool
+static RunicArtifex.Platform.DesktopIconData.operator !=(RunicArtifex.Platform.DesktopIconData? left, RunicArtifex.Platform.DesktopIconData? right) -> bool
+static RunicArtifex.Platform.DesktopIconData.operator ==(RunicArtifex.Platform.DesktopIconData? left, RunicArtifex.Platform.DesktopIconData? right) -> bool
+static RunicArtifex.Platform.DesktopIconRequest.ForApplication(string! applicationId, int size, int scale = 1) -> RunicArtifex.Platform.DesktopIconRequest!
+static RunicArtifex.Platform.DesktopIconRequest.ForContentType(string! contentType, int size, int scale = 1) -> RunicArtifex.Platform.DesktopIconRequest!
+static RunicArtifex.Platform.DesktopIconRequest.ForIconName(string! iconName, int size, int scale = 1) -> RunicArtifex.Platform.DesktopIconRequest!
+RunicArtifex.Platform.DesktopIconData.Size.get -> int
+RunicArtifex.Platform.DesktopIconData.Size.init -> void
+RunicArtifex.Platform.DesktopIconRequest
+RunicArtifex.Platform.DesktopIconRequest.<Clone>$() -> RunicArtifex.Platform.DesktopIconRequest!
+RunicArtifex.Platform.DesktopIconRequest.Equals(RunicArtifex.Platform.DesktopIconRequest? other) -> bool
+RunicArtifex.Platform.DesktopIconRequest.IconName.get -> string?
+override RunicArtifex.Platform.DesktopIconRequest.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopIconRequest.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopIconRequest.ToString() -> string!
+static RunicArtifex.Platform.DesktopIconRequest.operator !=(RunicArtifex.Platform.DesktopIconRequest? left, RunicArtifex.Platform.DesktopIconRequest? right) -> bool
+static RunicArtifex.Platform.DesktopIconRequest.operator ==(RunicArtifex.Platform.DesktopIconRequest? left, RunicArtifex.Platform.DesktopIconRequest? right) -> bool
+RunicArtifex.Platform.DesktopThumbnail
+RunicArtifex.Platform.DesktopThumbnail.<Clone>$() -> RunicArtifex.Platform.DesktopThumbnail!
+RunicArtifex.Platform.DesktopThumbnail.Deconstruct(out System.Collections.Immutable.ImmutableArray<byte> Png, out int Width, out int Height) -> void
+RunicArtifex.Platform.DesktopThumbnail.DesktopThumbnail(System.Collections.Immutable.ImmutableArray<byte> Png, int Width, int Height) -> void
+RunicArtifex.Platform.DesktopThumbnail.Equals(RunicArtifex.Platform.DesktopThumbnail? other) -> bool
+RunicArtifex.Platform.DesktopThumbnail.Height.get -> int
+RunicArtifex.Platform.DesktopThumbnail.Height.init -> void
+RunicArtifex.Platform.DesktopThumbnail.Png.get -> System.Collections.Immutable.ImmutableArray<byte>
+RunicArtifex.Platform.DesktopThumbnail.Png.init -> void
+RunicArtifex.Platform.DesktopThumbnail.Width.get -> int
+RunicArtifex.Platform.DesktopThumbnail.Width.init -> void
+RunicArtifex.Platform.DesktopThumbnails
+RunicArtifex.Platform.IDesktopThumbnails
+RunicArtifex.Platform.IDesktopThumbnails.GetThumbnailAsync(string! path, int size, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopThumbnail?>!>
+override RunicArtifex.Platform.DesktopThumbnail.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopThumbnail.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopThumbnail.ToString() -> string!
+static RunicArtifex.Platform.DesktopThumbnail.operator !=(RunicArtifex.Platform.DesktopThumbnail? left, RunicArtifex.Platform.DesktopThumbnail? right) -> bool
+static RunicArtifex.Platform.DesktopThumbnail.operator ==(RunicArtifex.Platform.DesktopThumbnail? left, RunicArtifex.Platform.DesktopThumbnail? right) -> bool
+static RunicArtifex.Platform.DesktopThumbnails.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopThumbnails!
+RunicArtifex.Platform.IDesktopFileLauncher.LaunchUriAsync(System.Uri! uri, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.DesktopApplicationInfo.IsHidden.get -> bool
+RunicArtifex.Platform.DesktopApplicationInfo.IsHidden.init -> void
+RunicArtifex.Platform.DesktopIcon.IconName.get -> string?
+RunicArtifex.Platform.DesktopIcon.IconName.init -> void
+RunicArtifex.Platform.DesktopOpenOptions.IncludeFiles.get -> bool
+RunicArtifex.Platform.DesktopOpenOptions.IncludeFiles.init -> void
+RunicArtifex.Platform.DesktopStatusIcon
+RunicArtifex.Platform.FileCommitResult.CommitUnknown.CommitUnknown(RunicArtifex.Platform.PlatformFailureCode Code, RunicArtifex.Platform.PlatformDiagnostic? Diagnostic = null) -> void
+RunicArtifex.Platform.FileCommitResult.CommitUnknown.Deconstruct(out RunicArtifex.Platform.PlatformFailureCode Code, out RunicArtifex.Platform.PlatformDiagnostic? Diagnostic) -> void
+RunicArtifex.Platform.FileCommitResult.CommitUnknown.Diagnostic.get -> RunicArtifex.Platform.PlatformDiagnostic?
+RunicArtifex.Platform.FileCommitResult.CommitUnknown.Diagnostic.init -> void
+RunicArtifex.Platform.FileCommitResult.NotCommitted.Deconstruct(out RunicArtifex.Platform.PlatformFailureCode Code, out RunicArtifex.Platform.PlatformDiagnostic? Diagnostic) -> void
+RunicArtifex.Platform.FileCommitResult.NotCommitted.Diagnostic.get -> RunicArtifex.Platform.PlatformDiagnostic?
+RunicArtifex.Platform.FileCommitResult.NotCommitted.Diagnostic.init -> void
+RunicArtifex.Platform.FileCommitResult.NotCommitted.NotCommitted(RunicArtifex.Platform.PlatformFailureCode Code, RunicArtifex.Platform.PlatformDiagnostic? Diagnostic = null) -> void
+RunicArtifex.Platform.PickerResult<T>.Failed.Deconstruct(out RunicArtifex.Platform.PlatformFailureCode Code, out RunicArtifex.Platform.PlatformDiagnostic? Diagnostic) -> void
+RunicArtifex.Platform.PickerResult<T>.Failed.Diagnostic.get -> RunicArtifex.Platform.PlatformDiagnostic?
+RunicArtifex.Platform.PickerResult<T>.Failed.Diagnostic.init -> void
+RunicArtifex.Platform.PickerResult<T>.Failed.Failed(RunicArtifex.Platform.PlatformFailureCode Code, RunicArtifex.Platform.PlatformDiagnostic? Diagnostic = null) -> void
+RunicArtifex.Platform.PlatformFailureCode.Conflict = 6 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.IOError = 5 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.InvalidData = 3 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.Locked = 8 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.NotFound = 9 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.Other = 10 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.PermissionDenied = 1 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.ResourceBusy = 2 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.TooLarge = 4 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.Unknown = 0 -> RunicArtifex.Platform.PlatformFailureCode
+RunicArtifex.Platform.PlatformFailureCode.UserDismissed = 7 -> RunicArtifex.Platform.PlatformFailureCode
+static RunicArtifex.Platform.DesktopIconRequest.MaximumScale.get -> int
+static RunicArtifex.Platform.DesktopIconRequest.MaximumSize.get -> int
+static RunicArtifex.Platform.DesktopStatusIcon.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopStatusIcon!
+static RunicArtifex.Platform.DesktopThumbnails.MaximumSize.get -> int
+const RunicArtifex.Platform.PlatformCapabilityIds.ClipboardReadText = "platform.clipboard.readText" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.ClipboardWriteText = "platform.clipboard.writeText" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.DialogsOwned = "platform.dialogs.owned" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.DirectoriesOpen = "platform.directories.open" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.FilesLaunch = "platform.files.launch" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.FilesOpen = "platform.files.open" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.FilesOpenMultiple = "platform.files.openMultiple" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.FilesSave = "platform.files.save" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.UrisLaunch = "platform.uris.launch" -> string!
+RunicArtifex.Platform.PlatformCapabilityIds
+RunicArtifex.Platform.DesktopMenu
+RunicArtifex.Platform.DesktopMenu.Deconstruct(out string! Title, out System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> Items) -> void
+RunicArtifex.Platform.DesktopMenu.DesktopMenu(string! Title, System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> Items) -> void
+RunicArtifex.Platform.DesktopMenu.Equals(RunicArtifex.Platform.DesktopMenu? other) -> bool
+RunicArtifex.Platform.DesktopMenu.IsEnabled.get -> bool
+RunicArtifex.Platform.DesktopMenu.IsEnabled.init -> void
+RunicArtifex.Platform.DesktopMenu.Items.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!>
+RunicArtifex.Platform.DesktopMenu.Items.init -> void
+RunicArtifex.Platform.DesktopMenu.Role.get -> RunicArtifex.Platform.DesktopMenuRole
+RunicArtifex.Platform.DesktopMenu.Role.init -> void
+RunicArtifex.Platform.DesktopMenu.Title.get -> string!
+RunicArtifex.Platform.DesktopMenu.Title.init -> void
+RunicArtifex.Platform.DesktopMenuEntry
+RunicArtifex.Platform.DesktopMenuEntry.DesktopMenuEntry(RunicArtifex.Platform.DesktopMenuEntry! original) -> void
+RunicArtifex.Platform.DesktopMenuItem.CommandId.get -> string!
+RunicArtifex.Platform.DesktopMenuItem.CommandId.init -> void
+RunicArtifex.Platform.DesktopMenuItem.Deconstruct(out string! Title, out string! CommandId) -> void
+RunicArtifex.Platform.DesktopMenuItem.DesktopMenuItem(string! Title, string! CommandId) -> void
+RunicArtifex.Platform.DesktopMenuItem.Equals(RunicArtifex.Platform.DesktopMenuItem? other) -> bool
+RunicArtifex.Platform.DesktopMenuItem.IsChecked.get -> bool?
+RunicArtifex.Platform.DesktopMenuItem.IsChecked.init -> void
+RunicArtifex.Platform.DesktopMenuItem.IsEnabled.get -> bool
+RunicArtifex.Platform.DesktopMenuItem.IsEnabled.init -> void
+RunicArtifex.Platform.DesktopMenuItem.Shortcut.get -> RunicArtifex.Platform.DesktopShortcut?
+RunicArtifex.Platform.DesktopMenuItem.Shortcut.init -> void
+RunicArtifex.Platform.DesktopMenuItem.Title.get -> string!
+RunicArtifex.Platform.DesktopMenuItem.Title.init -> void
+RunicArtifex.Platform.DesktopMenuRole
+RunicArtifex.Platform.DesktopMenuRole.Application = 1 -> RunicArtifex.Platform.DesktopMenuRole
+RunicArtifex.Platform.DesktopMenuRole.File = 2 -> RunicArtifex.Platform.DesktopMenuRole
+RunicArtifex.Platform.DesktopMenuRole.Help = 3 -> RunicArtifex.Platform.DesktopMenuRole
+RunicArtifex.Platform.DesktopMenuRole.None = 0 -> RunicArtifex.Platform.DesktopMenuRole
+RunicArtifex.Platform.DesktopShortcut
+RunicArtifex.Platform.DesktopShortcut.DesktopShortcut() -> void
+RunicArtifex.Platform.DesktopShortcut.DesktopShortcut(string! key, RunicArtifex.Platform.DesktopShortcutModifiers modifiers = RunicArtifex.Platform.DesktopShortcutModifiers.Primary) -> void
+RunicArtifex.Platform.DesktopShortcut.Equals(RunicArtifex.Platform.DesktopShortcut other) -> bool
+RunicArtifex.Platform.DesktopShortcut.Key.get -> string!
+RunicArtifex.Platform.DesktopShortcut.Modifiers.get -> RunicArtifex.Platform.DesktopShortcutModifiers
+RunicArtifex.Platform.DesktopShortcut.ToDisplayString() -> string!
+RunicArtifex.Platform.DesktopShortcut.ToDisplayString(bool macOS) -> string!
+RunicArtifex.Platform.DesktopShortcutModifiers
+RunicArtifex.Platform.DesktopShortcutModifiers.Alt = 4 -> RunicArtifex.Platform.DesktopShortcutModifiers
+RunicArtifex.Platform.DesktopShortcutModifiers.Control = 8 -> RunicArtifex.Platform.DesktopShortcutModifiers
+RunicArtifex.Platform.DesktopShortcutModifiers.None = 0 -> RunicArtifex.Platform.DesktopShortcutModifiers
+RunicArtifex.Platform.DesktopShortcutModifiers.Primary = 1 -> RunicArtifex.Platform.DesktopShortcutModifiers
+RunicArtifex.Platform.DesktopShortcutModifiers.Shift = 2 -> RunicArtifex.Platform.DesktopShortcutModifiers
+RunicArtifex.Platform.DesktopStatusIconActivation.CommandId.get -> string?
+RunicArtifex.Platform.DesktopStatusIconActivation.CommandId.init -> void
+RunicArtifex.Platform.DesktopStatusIconActivation.Deconstruct(out RunicArtifex.Platform.DesktopStatusIconActivationKind Kind, out string? CommandId) -> void
+RunicArtifex.Platform.DesktopStatusIconActivation.DesktopStatusIconActivation(RunicArtifex.Platform.DesktopStatusIconActivationKind Kind, string? CommandId = null) -> void
+RunicArtifex.Platform.DesktopStatusIconState.Menu.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!>
+abstract RunicArtifex.Platform.DesktopMenuEntry.<Clone>$() -> RunicArtifex.Platform.DesktopMenuEntry!
+override RunicArtifex.Platform.DesktopMenu.<Clone>$() -> RunicArtifex.Platform.DesktopMenu!
+override RunicArtifex.Platform.DesktopMenu.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopMenu.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopMenu.ToString() -> string!
+override RunicArtifex.Platform.DesktopMenuEntry.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopMenuEntry.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopMenuEntry.ToString() -> string!
+override RunicArtifex.Platform.DesktopMenuItem.<Clone>$() -> RunicArtifex.Platform.DesktopMenuItem!
+override RunicArtifex.Platform.DesktopShortcut.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopShortcut.ToString() -> string!
+override sealed RunicArtifex.Platform.DesktopMenu.Equals(RunicArtifex.Platform.DesktopMenuEntry? other) -> bool
+override sealed RunicArtifex.Platform.DesktopMenuItem.Equals(RunicArtifex.Platform.DesktopMenuEntry? other) -> bool
+override sealed RunicArtifex.Platform.DesktopMenuSeparator.Equals(RunicArtifex.Platform.DesktopMenuEntry? other) -> bool
+static RunicArtifex.Platform.DesktopMenu.operator !=(RunicArtifex.Platform.DesktopMenu? left, RunicArtifex.Platform.DesktopMenu? right) -> bool
+static RunicArtifex.Platform.DesktopMenu.operator ==(RunicArtifex.Platform.DesktopMenu? left, RunicArtifex.Platform.DesktopMenu? right) -> bool
+static RunicArtifex.Platform.DesktopMenuEntry.operator !=(RunicArtifex.Platform.DesktopMenuEntry? left, RunicArtifex.Platform.DesktopMenuEntry? right) -> bool
+static RunicArtifex.Platform.DesktopMenuEntry.operator ==(RunicArtifex.Platform.DesktopMenuEntry? left, RunicArtifex.Platform.DesktopMenuEntry? right) -> bool
+static RunicArtifex.Platform.DesktopShortcut.Parse(string! text) -> RunicArtifex.Platform.DesktopShortcut
+static RunicArtifex.Platform.DesktopShortcut.TryParse(string? text, out RunicArtifex.Platform.DesktopShortcut shortcut) -> bool
+static RunicArtifex.Platform.DesktopShortcut.operator !=(RunicArtifex.Platform.DesktopShortcut left, RunicArtifex.Platform.DesktopShortcut right) -> bool
+static RunicArtifex.Platform.DesktopShortcut.operator ==(RunicArtifex.Platform.DesktopShortcut left, RunicArtifex.Platform.DesktopShortcut right) -> bool
+virtual RunicArtifex.Platform.DesktopMenuEntry.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Platform.DesktopMenuEntry.Equals(RunicArtifex.Platform.DesktopMenuEntry? other) -> bool
+virtual RunicArtifex.Platform.DesktopMenuEntry.PrintMembers(System.Text.StringBuilder! builder) -> bool
+~override RunicArtifex.Platform.DesktopShortcut.Equals(object obj) -> bool
+RunicArtifex.Platform.IWindowPlatformServices.AnnounceAsync(string! message, RunicArtifex.Platform.PlatformAnnouncementPriority priority = RunicArtifex.Platform.PlatformAnnouncementPriority.Polite, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.PlatformAnnouncementPriority
+RunicArtifex.Platform.PlatformAnnouncementPriority.Assertive = 1 -> RunicArtifex.Platform.PlatformAnnouncementPriority
+RunicArtifex.Platform.PlatformAnnouncementPriority.Polite = 0 -> RunicArtifex.Platform.PlatformAnnouncementPriority
+RunicArtifex.Platform.DesktopAppearance.TextScale.get -> double?
+RunicArtifex.Platform.DesktopAppearance.TextScale.init -> void
+RunicArtifex.Platform.DesktopNotificationActivation.IsTrusted.get -> bool
+RunicArtifex.Platform.DesktopNotificationActivation.IsTrusted.init -> void
+RunicArtifex.Platform.DesktopServiceStatus
+RunicArtifex.Platform.IDesktopServiceStatus
+RunicArtifex.Platform.IDesktopServiceStatus.Status.get -> RunicArtifex.Platform.CapabilityStatus!
+RunicArtifex.Platform.IDesktopThumbnails.GetThumbnailAsync(string! path, int size, int scale, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopThumbnail?>!>
+RunicArtifex.Platform.PlatformResult<T>.Match<TResult>(System.Func<T, TResult>! success, System.Func<RunicArtifex.Platform.PlatformResult<T>.Unavailable!, TResult>! unavailable, System.Func<RunicArtifex.Platform.PlatformResult<T>.Failed!, TResult>! failed) -> TResult
+RunicArtifex.Platform.PlatformResult<T>.Succeeded.get -> bool
+RunicArtifex.Platform.PlatformResult<T>.TryGetValue(out T value) -> bool
+static RunicArtifex.Platform.DesktopServiceStatus.Get(object! service) -> RunicArtifex.Platform.CapabilityStatus!
+static RunicArtifex.Platform.DesktopThumbnails.MaximumScale.get -> int
+RunicArtifex.Platform.DesktopContextMenuOptions
+RunicArtifex.Platform.DesktopContextMenuOptions.<Clone>$() -> RunicArtifex.Platform.DesktopContextMenuOptions!
+RunicArtifex.Platform.DesktopContextMenuOptions.DesktopContextMenuOptions() -> void
+RunicArtifex.Platform.DesktopContextMenuOptions.Equals(RunicArtifex.Platform.DesktopContextMenuOptions? other) -> bool
+RunicArtifex.Platform.DesktopContextMenuOptions.X.get -> double?
+RunicArtifex.Platform.DesktopContextMenuOptions.X.init -> void
+RunicArtifex.Platform.DesktopContextMenuOptions.Y.get -> double?
+RunicArtifex.Platform.DesktopContextMenuOptions.Y.init -> void
+RunicArtifex.Platform.DesktopMenu.AccessKey.get -> char?
+RunicArtifex.Platform.DesktopMenu.AccessKey.init -> void
+RunicArtifex.Platform.DesktopMenuItem.AccessKey.get -> char?
+RunicArtifex.Platform.DesktopMenuItem.AccessKey.init -> void
+RunicArtifex.Platform.DesktopMenuItem.CommandParameter.get -> string?
+RunicArtifex.Platform.DesktopMenuItem.CommandParameter.init -> void
+RunicArtifex.Platform.DesktopMenuItem.RadioGroup.get -> string?
+RunicArtifex.Platform.DesktopMenuItem.RadioGroup.init -> void
+RunicArtifex.Platform.DesktopStatusIconActivation.CommandParameter.get -> string?
+RunicArtifex.Platform.DesktopStatusIconActivation.CommandParameter.init -> void
+RunicArtifex.Platform.IWindowPlatformServices.ShowContextMenuAsync(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> items, RunicArtifex.Platform.DesktopContextMenuOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopMenuItem?>!>
+const RunicArtifex.Platform.PlatformCapabilityIds.ContextMenu = "platform.contextMenu" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.MenuBar = "platform.menuBar" -> string!
+override RunicArtifex.Platform.DesktopContextMenuOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopContextMenuOptions.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopContextMenuOptions.ToString() -> string!
+static RunicArtifex.Platform.DesktopContextMenuOptions.operator !=(RunicArtifex.Platform.DesktopContextMenuOptions? left, RunicArtifex.Platform.DesktopContextMenuOptions? right) -> bool
+static RunicArtifex.Platform.DesktopContextMenuOptions.operator ==(RunicArtifex.Platform.DesktopContextMenuOptions? left, RunicArtifex.Platform.DesktopContextMenuOptions? right) -> bool
+const RunicArtifex.Platform.PlatformCapabilityIds.DirectoriesOpenMultiple = "platform.directories.openMultiple" -> string!
+override RunicArtifex.Platform.DesktopTrashItem.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopTrashItem.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopTrashItem.ToString() -> string!
+~override RunicArtifex.Platform.DesktopTrashProgress.Equals(object obj) -> bool
+override RunicArtifex.Platform.DesktopTrashProgress.GetHashCode() -> int
+~override RunicArtifex.Platform.DesktopTrashProgress.ToString() -> string
+override RunicArtifex.Platform.DesktopVolumeMountOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopVolumeMountOptions.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopVolumeMountOptions.ToString() -> string!
+RunicArtifex.Platform.DesktopTrashItem
+RunicArtifex.Platform.DesktopTrashItem.<Clone>$() -> RunicArtifex.Platform.DesktopTrashItem!
+RunicArtifex.Platform.DesktopTrashItem.Deconstruct(out string! Id, out string! OriginalPath) -> void
+RunicArtifex.Platform.DesktopTrashItem.DeletedAt.get -> System.DateTimeOffset?
+RunicArtifex.Platform.DesktopTrashItem.DeletedAt.init -> void
+RunicArtifex.Platform.DesktopTrashItem.DesktopTrashItem(string! Id, string! OriginalPath) -> void
+RunicArtifex.Platform.DesktopTrashItem.Equals(RunicArtifex.Platform.DesktopTrashItem? other) -> bool
+RunicArtifex.Platform.DesktopTrashItem.Id.get -> string!
+RunicArtifex.Platform.DesktopTrashItem.Id.init -> void
+RunicArtifex.Platform.DesktopTrashItem.IsDirectory.get -> bool
+RunicArtifex.Platform.DesktopTrashItem.IsDirectory.init -> void
+RunicArtifex.Platform.DesktopTrashItem.OriginalPath.get -> string!
+RunicArtifex.Platform.DesktopTrashItem.OriginalPath.init -> void
+RunicArtifex.Platform.DesktopTrashItem.Size.get -> long?
+RunicArtifex.Platform.DesktopTrashItem.Size.init -> void
+RunicArtifex.Platform.DesktopTrashProgress
+RunicArtifex.Platform.DesktopTrashProgress.Completed.get -> int
+RunicArtifex.Platform.DesktopTrashProgress.Completed.init -> void
+RunicArtifex.Platform.DesktopTrashProgress.Deconstruct(out int Completed, out int Total) -> void
+RunicArtifex.Platform.DesktopTrashProgress.DesktopTrashProgress(int Completed, int Total) -> void
+RunicArtifex.Platform.DesktopTrashProgress.DesktopTrashProgress() -> void
+RunicArtifex.Platform.DesktopTrashProgress.Equals(RunicArtifex.Platform.DesktopTrashProgress other) -> bool
+RunicArtifex.Platform.DesktopTrashProgress.Total.get -> int
+RunicArtifex.Platform.DesktopTrashProgress.Total.init -> void
+RunicArtifex.Platform.DesktopVolume.IsEncrypted.get -> bool
+RunicArtifex.Platform.DesktopVolume.IsEncrypted.init -> void
+RunicArtifex.Platform.DesktopVolumeMountOptions
+RunicArtifex.Platform.DesktopVolumeMountOptions.<Clone>$() -> RunicArtifex.Platform.DesktopVolumeMountOptions!
+RunicArtifex.Platform.DesktopVolumeMountOptions.DesktopVolumeMountOptions() -> void
+RunicArtifex.Platform.DesktopVolumeMountOptions.Equals(RunicArtifex.Platform.DesktopVolumeMountOptions? other) -> bool
+RunicArtifex.Platform.DesktopVolumeMountOptions.Options.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopVolumeMountOptions.Options.init -> void
+RunicArtifex.Platform.DesktopVolumeMountOptions.ReadOnly.get -> bool
+RunicArtifex.Platform.DesktopVolumeMountOptions.ReadOnly.init -> void
+RunicArtifex.Platform.DesktopVolumeUnlockMethod
+RunicArtifex.Platform.DesktopVolume.UnlockMethod.get -> RunicArtifex.Platform.DesktopVolumeUnlockMethod
+RunicArtifex.Platform.DesktopVolume.UnlockMethod.init -> void
+RunicArtifex.Platform.DesktopVolumeUnlockMethod.None = 0 -> RunicArtifex.Platform.DesktopVolumeUnlockMethod
+RunicArtifex.Platform.DesktopVolumeUnlockMethod.Passphrase = 2 -> RunicArtifex.Platform.DesktopVolumeUnlockMethod
+RunicArtifex.Platform.DesktopVolumeUnlockMethod.SystemPrompt = 1 -> RunicArtifex.Platform.DesktopVolumeUnlockMethod
+RunicArtifex.Platform.FileDialogFilter.MimeTypes.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.FileDialogFilter.MimeTypes.init -> void
+RunicArtifex.Platform.IDesktopTrash.EmptyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopTrash.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopTrashItem!>>!>
+RunicArtifex.Platform.IDesktopTrash.MoveAllToTrashAsync(System.Collections.Generic.IReadOnlyList<string!>! paths, System.IProgress<RunicArtifex.Platform.DesktopTrashProgress>? progress = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>>
+RunicArtifex.Platform.IDesktopTrash.RestoreAsync(string! itemId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopVolumes.MountAsync(string! volumeId, RunicArtifex.Platform.DesktopVolumeMountOptions! options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopVolume!>!>
+RunicArtifex.Platform.IDesktopVolumes.UnlockAsync(string! volumeId, System.ReadOnlyMemory<char> passphrase, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopVolume!>!>
+RunicArtifex.Platform.IDesktopVolumes.UnlockAsync(string! volumeId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopVolume!>!>
+RunicArtifex.Platform.IDirectoryLeaseList
+RunicArtifex.Platform.IFileDialogs.OpenDirectoriesAsync(RunicArtifex.Platform.OpenDirectoryOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLeaseList!>!>
+RunicArtifex.Platform.OpenFileOptions.ShowFilterChoice.get -> bool
+RunicArtifex.Platform.OpenFileOptions.ShowFilterChoice.init -> void
+RunicArtifex.Platform.PickerResult<T>.Selected.SelectedFilter.get -> RunicArtifex.Platform.FileDialogFilter?
+RunicArtifex.Platform.PickerResult<T>.Selected.SelectedFilter.init -> void
+RunicArtifex.Platform.SaveFileOptions.ShowFilterChoice.get -> bool
+RunicArtifex.Platform.SaveFileOptions.ShowFilterChoice.init -> void
+static RunicArtifex.Platform.DesktopTrashItem.operator !=(RunicArtifex.Platform.DesktopTrashItem? left, RunicArtifex.Platform.DesktopTrashItem? right) -> bool
+static RunicArtifex.Platform.DesktopTrashItem.operator ==(RunicArtifex.Platform.DesktopTrashItem? left, RunicArtifex.Platform.DesktopTrashItem? right) -> bool
+static RunicArtifex.Platform.DesktopTrashProgress.operator !=(RunicArtifex.Platform.DesktopTrashProgress left, RunicArtifex.Platform.DesktopTrashProgress right) -> bool
+static RunicArtifex.Platform.DesktopTrashProgress.operator ==(RunicArtifex.Platform.DesktopTrashProgress left, RunicArtifex.Platform.DesktopTrashProgress right) -> bool
+static RunicArtifex.Platform.DesktopVolumeMountOptions.operator !=(RunicArtifex.Platform.DesktopVolumeMountOptions? left, RunicArtifex.Platform.DesktopVolumeMountOptions? right) -> bool
+static RunicArtifex.Platform.DesktopVolumeMountOptions.operator ==(RunicArtifex.Platform.DesktopVolumeMountOptions? left, RunicArtifex.Platform.DesktopVolumeMountOptions? right) -> bool
+RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Platform.DesktopLayoutDirection.Default = 0 -> RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Platform.DesktopLayoutDirection.LeftToRight = 1 -> RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Platform.DesktopLayoutDirection.RightToLeft = 2 -> RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Platform.DesktopMonitor
+RunicArtifex.Platform.DesktopMonitor.<Clone>$() -> RunicArtifex.Platform.DesktopMonitor!
+RunicArtifex.Platform.DesktopMonitor.Bounds.get -> RunicArtifex.Platform.DesktopRect
+RunicArtifex.Platform.DesktopMonitor.Bounds.init -> void
+RunicArtifex.Platform.DesktopMonitor.Deconstruct(out string! Id, out string! DisplayName) -> void
+RunicArtifex.Platform.DesktopMonitor.DesktopMonitor(string! Id, string! DisplayName) -> void
+RunicArtifex.Platform.DesktopMonitor.DisplayName.get -> string!
+RunicArtifex.Platform.DesktopMonitor.DisplayName.init -> void
+RunicArtifex.Platform.DesktopMonitor.Equals(RunicArtifex.Platform.DesktopMonitor? other) -> bool
+RunicArtifex.Platform.DesktopMonitor.Id.get -> string!
+RunicArtifex.Platform.DesktopMonitor.Id.init -> void
+RunicArtifex.Platform.DesktopMonitor.IsPrimary.get -> bool
+RunicArtifex.Platform.DesktopMonitor.IsPrimary.init -> void
+RunicArtifex.Platform.DesktopMonitor.Scale.get -> double
+RunicArtifex.Platform.DesktopMonitor.Scale.init -> void
+RunicArtifex.Platform.DesktopMonitor.WorkArea.get -> RunicArtifex.Platform.DesktopRect
+RunicArtifex.Platform.DesktopMonitor.WorkArea.init -> void
+RunicArtifex.Platform.DesktopMonitors
+RunicArtifex.Platform.DesktopRect
+RunicArtifex.Platform.DesktopRect.Deconstruct(out int X, out int Y, out int Width, out int Height) -> void
+RunicArtifex.Platform.DesktopRect.DesktopRect() -> void
+RunicArtifex.Platform.DesktopRect.DesktopRect(int X, int Y, int Width, int Height) -> void
+RunicArtifex.Platform.DesktopRect.Equals(RunicArtifex.Platform.DesktopRect other) -> bool
+RunicArtifex.Platform.DesktopRect.Height.get -> int
+RunicArtifex.Platform.DesktopRect.Height.init -> void
+RunicArtifex.Platform.DesktopRect.Width.get -> int
+RunicArtifex.Platform.DesktopRect.Width.init -> void
+RunicArtifex.Platform.DesktopRect.X.get -> int
+RunicArtifex.Platform.DesktopRect.X.init -> void
+RunicArtifex.Platform.DesktopRect.Y.get -> int
+RunicArtifex.Platform.DesktopRect.Y.init -> void
+RunicArtifex.Platform.DesktopStatusIconState.LayoutDirection.get -> RunicArtifex.Platform.DesktopLayoutDirection
+RunicArtifex.Platform.DesktopStatusIconState.LayoutDirection.init -> void
+RunicArtifex.Platform.IDesktopMonitors
+RunicArtifex.Platform.IDesktopMonitors.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMonitor!>>!>
+RunicArtifex.Platform.IDesktopMonitors.WatchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMonitor!>>!>!
+RunicArtifex.Platform.IWindowPlatformServices.Monitors.get -> RunicArtifex.Platform.IDesktopMonitors!
+const RunicArtifex.Platform.PlatformCapabilityIds.Monitors = "platform.monitors" -> string!
+override RunicArtifex.Platform.DesktopMonitor.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopMonitor.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopMonitor.ToString() -> string!
+override RunicArtifex.Platform.DesktopRect.GetHashCode() -> int
+static RunicArtifex.Platform.DesktopMonitor.operator !=(RunicArtifex.Platform.DesktopMonitor? left, RunicArtifex.Platform.DesktopMonitor? right) -> bool
+static RunicArtifex.Platform.DesktopMonitor.operator ==(RunicArtifex.Platform.DesktopMonitor? left, RunicArtifex.Platform.DesktopMonitor? right) -> bool
+static RunicArtifex.Platform.DesktopMonitors.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopMonitors!
+static RunicArtifex.Platform.DesktopRect.operator !=(RunicArtifex.Platform.DesktopRect left, RunicArtifex.Platform.DesktopRect right) -> bool
+static RunicArtifex.Platform.DesktopRect.operator ==(RunicArtifex.Platform.DesktopRect left, RunicArtifex.Platform.DesktopRect right) -> bool
+~override RunicArtifex.Platform.DesktopRect.Equals(object obj) -> bool
+~override RunicArtifex.Platform.DesktopRect.ToString() -> string
+RunicArtifex.Platform.DesktopFileType
+RunicArtifex.Platform.DesktopFileType.<Clone>$() -> RunicArtifex.Platform.DesktopFileType!
+RunicArtifex.Platform.DesktopFileType.Deconstruct(out string! Extension) -> void
+RunicArtifex.Platform.DesktopFileType.Description.get -> string?
+RunicArtifex.Platform.DesktopFileType.Description.init -> void
+RunicArtifex.Platform.DesktopFileType.DesktopFileType(string! Extension) -> void
+RunicArtifex.Platform.DesktopFileType.Equals(RunicArtifex.Platform.DesktopFileType? other) -> bool
+RunicArtifex.Platform.DesktopFileType.Extension.get -> string!
+RunicArtifex.Platform.DesktopFileType.Extension.init -> void
+RunicArtifex.Platform.DesktopFileType.IconPath.get -> string?
+RunicArtifex.Platform.DesktopFileType.IconPath.init -> void
+RunicArtifex.Platform.DesktopFileType.MimeType.get -> string?
+RunicArtifex.Platform.DesktopFileType.MimeType.init -> void
+RunicArtifex.Platform.DesktopOpenOptions.WebLinkHosts.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopOpenOptions.WebLinkHosts.init -> void
+RunicArtifex.Platform.DesktopOpenRegistration
+RunicArtifex.Platform.DesktopOpenRegistration.<Clone>$() -> RunicArtifex.Platform.DesktopOpenRegistration!
+RunicArtifex.Platform.DesktopOpenRegistration.Deconstruct(out string! DisplayName) -> void
+RunicArtifex.Platform.DesktopOpenRegistration.DesktopOpenRegistration(string! DisplayName) -> void
+RunicArtifex.Platform.DesktopOpenRegistration.DisplayName.get -> string!
+RunicArtifex.Platform.DesktopOpenRegistration.DisplayName.init -> void
+RunicArtifex.Platform.DesktopOpenRegistration.Equals(RunicArtifex.Platform.DesktopOpenRegistration? other) -> bool
+RunicArtifex.Platform.DesktopOpenRegistration.Executable.get -> string?
+RunicArtifex.Platform.DesktopOpenRegistration.Executable.init -> void
+RunicArtifex.Platform.DesktopOpenRegistration.FileTypes.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopFileType!>
+RunicArtifex.Platform.DesktopOpenRegistration.FileTypes.init -> void
+RunicArtifex.Platform.DesktopOpenRegistration.UrlSchemes.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopOpenRegistration.UrlSchemes.init -> void
+RunicArtifex.Platform.DesktopOpenRegistrations
+RunicArtifex.Platform.IDesktopBookmarkAccess
+RunicArtifex.Platform.IDesktopBookmarkAccess.IsStale.get -> bool
+RunicArtifex.Platform.IDesktopBookmarkAccess.LocalPath.get -> string!
+RunicArtifex.Platform.IDesktopFileBookmarks
+RunicArtifex.Platform.IDesktopFileBookmarks.CreateAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<byte>>!>
+RunicArtifex.Platform.IDesktopFileBookmarks.ResolveAsync(System.Collections.Immutable.ImmutableArray<byte> bookmark, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.IDesktopBookmarkAccess!>!>
+RunicArtifex.Platform.IDesktopOpenRegistration
+RunicArtifex.Platform.IDesktopOpenRegistration.IsRegisteredAsync(RunicArtifex.Platform.DesktopOpenRegistration! registration, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<bool>!>
+RunicArtifex.Platform.IDesktopOpenRegistration.RegisterAsync(RunicArtifex.Platform.DesktopOpenRegistration! registration, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopOpenRegistration.UnregisterAsync(RunicArtifex.Platform.DesktopOpenRegistration! registration, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<bool>!>
+override RunicArtifex.Platform.DesktopFileType.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopFileType.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopFileType.ToString() -> string!
+override RunicArtifex.Platform.DesktopOpenRegistration.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopOpenRegistration.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopOpenRegistration.ToString() -> string!
+static RunicArtifex.Platform.DesktopFileType.operator !=(RunicArtifex.Platform.DesktopFileType? left, RunicArtifex.Platform.DesktopFileType? right) -> bool
+static RunicArtifex.Platform.DesktopFileType.operator ==(RunicArtifex.Platform.DesktopFileType? left, RunicArtifex.Platform.DesktopFileType? right) -> bool
+static RunicArtifex.Platform.DesktopOpenRegistration.operator !=(RunicArtifex.Platform.DesktopOpenRegistration? left, RunicArtifex.Platform.DesktopOpenRegistration? right) -> bool
+static RunicArtifex.Platform.DesktopOpenRegistration.operator ==(RunicArtifex.Platform.DesktopOpenRegistration? left, RunicArtifex.Platform.DesktopOpenRegistration? right) -> bool
+static RunicArtifex.Platform.DesktopOpenRegistrations.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopOpenRegistration!
+RunicArtifex.Platform.DesktopMessageBox
+RunicArtifex.Platform.DesktopMessageBox.<Clone>$() -> RunicArtifex.Platform.DesktopMessageBox!
+RunicArtifex.Platform.DesktopMessageBox.Buttons.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMessageBoxButton!>
+RunicArtifex.Platform.DesktopMessageBox.Buttons.init -> void
+RunicArtifex.Platform.DesktopMessageBox.Deconstruct(out string! Message) -> void
+RunicArtifex.Platform.DesktopMessageBox.DesktopMessageBox(string! Message) -> void
+RunicArtifex.Platform.DesktopMessageBox.Detail.get -> string?
+RunicArtifex.Platform.DesktopMessageBox.Detail.init -> void
+RunicArtifex.Platform.DesktopMessageBox.Equals(RunicArtifex.Platform.DesktopMessageBox? other) -> bool
+RunicArtifex.Platform.DesktopMessageBox.Kind.get -> RunicArtifex.Platform.DesktopMessageBoxKind
+RunicArtifex.Platform.DesktopMessageBox.Kind.init -> void
+RunicArtifex.Platform.DesktopMessageBox.Message.get -> string!
+RunicArtifex.Platform.DesktopMessageBox.Message.init -> void
+RunicArtifex.Platform.DesktopMessageBox.OwnerPolicy.get -> RunicArtifex.Platform.OwnerPolicy
+RunicArtifex.Platform.DesktopMessageBox.OwnerPolicy.init -> void
+RunicArtifex.Platform.DesktopMessageBox.Title.get -> string?
+RunicArtifex.Platform.DesktopMessageBox.Title.init -> void
+RunicArtifex.Platform.DesktopMessageBoxButton
+RunicArtifex.Platform.DesktopMessageBoxButton.<Clone>$() -> RunicArtifex.Platform.DesktopMessageBoxButton!
+RunicArtifex.Platform.DesktopMessageBoxButton.AccessKey.get -> char?
+RunicArtifex.Platform.DesktopMessageBoxButton.AccessKey.init -> void
+RunicArtifex.Platform.DesktopMessageBoxButton.Deconstruct(out string! Id, out string! Label) -> void
+RunicArtifex.Platform.DesktopMessageBoxButton.DesktopMessageBoxButton(string! Id, string! Label) -> void
+RunicArtifex.Platform.DesktopMessageBoxButton.Equals(RunicArtifex.Platform.DesktopMessageBoxButton? other) -> bool
+RunicArtifex.Platform.DesktopMessageBoxButton.Id.get -> string!
+RunicArtifex.Platform.DesktopMessageBoxButton.Id.init -> void
+RunicArtifex.Platform.DesktopMessageBoxButton.Label.get -> string!
+RunicArtifex.Platform.DesktopMessageBoxButton.Label.init -> void
+RunicArtifex.Platform.DesktopMessageBoxButton.Role.get -> RunicArtifex.Platform.DesktopMessageBoxButtonRole
+RunicArtifex.Platform.DesktopMessageBoxButton.Role.init -> void
+RunicArtifex.Platform.DesktopMessageBoxButtonRole
+RunicArtifex.Platform.DesktopMessageBoxButtonRole.Cancel = 2 -> RunicArtifex.Platform.DesktopMessageBoxButtonRole
+RunicArtifex.Platform.DesktopMessageBoxButtonRole.Default = 1 -> RunicArtifex.Platform.DesktopMessageBoxButtonRole
+RunicArtifex.Platform.DesktopMessageBoxButtonRole.Destructive = 3 -> RunicArtifex.Platform.DesktopMessageBoxButtonRole
+RunicArtifex.Platform.DesktopMessageBoxButtonRole.Normal = 0 -> RunicArtifex.Platform.DesktopMessageBoxButtonRole
+RunicArtifex.Platform.DesktopMessageBoxKind
+RunicArtifex.Platform.DesktopMessageBoxKind.Error = 3 -> RunicArtifex.Platform.DesktopMessageBoxKind
+RunicArtifex.Platform.DesktopMessageBoxKind.Information = 1 -> RunicArtifex.Platform.DesktopMessageBoxKind
+RunicArtifex.Platform.DesktopMessageBoxKind.None = 0 -> RunicArtifex.Platform.DesktopMessageBoxKind
+RunicArtifex.Platform.DesktopMessageBoxKind.Warning = 2 -> RunicArtifex.Platform.DesktopMessageBoxKind
+RunicArtifex.Platform.DesktopMessageBoxes
+RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkConnectivity.CaptivePortal = 4 -> RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkConnectivity.Internet = 5 -> RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkConnectivity.Limited = 3 -> RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkConnectivity.Local = 2 -> RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkConnectivity.None = 1 -> RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkConnectivity.Unknown = 0 -> RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkState
+RunicArtifex.Platform.DesktopNetworkState.<Clone>$() -> RunicArtifex.Platform.DesktopNetworkState!
+RunicArtifex.Platform.DesktopNetworkState.Connectivity.get -> RunicArtifex.Platform.DesktopNetworkConnectivity
+RunicArtifex.Platform.DesktopNetworkState.Connectivity.init -> void
+RunicArtifex.Platform.DesktopNetworkState.Deconstruct(out bool IsAvailable) -> void
+RunicArtifex.Platform.DesktopNetworkState.DesktopNetworkState(bool IsAvailable) -> void
+RunicArtifex.Platform.DesktopNetworkState.Equals(RunicArtifex.Platform.DesktopNetworkState? other) -> bool
+RunicArtifex.Platform.DesktopNetworkState.IsAvailable.get -> bool
+RunicArtifex.Platform.DesktopNetworkState.IsAvailable.init -> void
+RunicArtifex.Platform.DesktopNetworkState.IsMetered.get -> bool?
+RunicArtifex.Platform.DesktopNetworkState.IsMetered.init -> void
+RunicArtifex.Platform.DesktopNetworkStatus
+RunicArtifex.Platform.IDesktopMessageBoxes
+RunicArtifex.Platform.IDesktopMessageBoxes.ShowAsync(RunicArtifex.Platform.DesktopMessageBox! messageBox, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopMessageBoxButton?>!>
+RunicArtifex.Platform.IDesktopNetworkStatus
+RunicArtifex.Platform.IDesktopNetworkStatus.ReadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopNetworkState!>!>
+RunicArtifex.Platform.IDesktopNetworkStatus.WatchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopNetworkState!>!>!
+RunicArtifex.Platform.IWindowPlatformServices.MessageBoxes.get -> RunicArtifex.Platform.IDesktopMessageBoxes!
+const RunicArtifex.Platform.PlatformCapabilityIds.MessageBoxes = "platform.messageBoxes" -> string!
+override RunicArtifex.Platform.DesktopMessageBox.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopMessageBox.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopMessageBox.ToString() -> string!
+override RunicArtifex.Platform.DesktopMessageBoxButton.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopMessageBoxButton.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopMessageBoxButton.ToString() -> string!
+override RunicArtifex.Platform.DesktopNetworkState.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopNetworkState.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopNetworkState.ToString() -> string!
+static RunicArtifex.Platform.DesktopMessageBox.operator !=(RunicArtifex.Platform.DesktopMessageBox? left, RunicArtifex.Platform.DesktopMessageBox? right) -> bool
+static RunicArtifex.Platform.DesktopMessageBox.operator ==(RunicArtifex.Platform.DesktopMessageBox? left, RunicArtifex.Platform.DesktopMessageBox? right) -> bool
+static RunicArtifex.Platform.DesktopMessageBoxButton.operator !=(RunicArtifex.Platform.DesktopMessageBoxButton? left, RunicArtifex.Platform.DesktopMessageBoxButton? right) -> bool
+static RunicArtifex.Platform.DesktopMessageBoxButton.operator ==(RunicArtifex.Platform.DesktopMessageBoxButton? left, RunicArtifex.Platform.DesktopMessageBoxButton? right) -> bool
+static RunicArtifex.Platform.DesktopMessageBoxes.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopMessageBoxes!
+static RunicArtifex.Platform.DesktopNetworkState.operator !=(RunicArtifex.Platform.DesktopNetworkState? left, RunicArtifex.Platform.DesktopNetworkState? right) -> bool
+static RunicArtifex.Platform.DesktopNetworkState.operator ==(RunicArtifex.Platform.DesktopNetworkState? left, RunicArtifex.Platform.DesktopNetworkState? right) -> bool
+static RunicArtifex.Platform.DesktopNetworkStatus.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopNetworkStatus!
+RunicArtifex.Platform.DesktopGlobalShortcut
+RunicArtifex.Platform.DesktopGlobalShortcut.<Clone>$() -> RunicArtifex.Platform.DesktopGlobalShortcut!
+RunicArtifex.Platform.DesktopGlobalShortcut.Equals(RunicArtifex.Platform.DesktopGlobalShortcut? other) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcut.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcut.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopGlobalShortcut.ToString() -> string!
+static RunicArtifex.Platform.DesktopGlobalShortcut.operator !=(RunicArtifex.Platform.DesktopGlobalShortcut? left, RunicArtifex.Platform.DesktopGlobalShortcut? right) -> bool
+static RunicArtifex.Platform.DesktopGlobalShortcut.operator ==(RunicArtifex.Platform.DesktopGlobalShortcut? left, RunicArtifex.Platform.DesktopGlobalShortcut? right) -> bool
+RunicArtifex.Platform.DesktopGlobalShortcut.DesktopGlobalShortcut(string! Id, string! Description) -> void
+RunicArtifex.Platform.DesktopGlobalShortcut.Deconstruct(out string! Id, out string! Description) -> void
+RunicArtifex.Platform.DesktopGlobalShortcut.Id.get -> string!
+RunicArtifex.Platform.DesktopGlobalShortcut.Id.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcut.Description.get -> string!
+RunicArtifex.Platform.DesktopGlobalShortcut.Description.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcut.PreferredShortcut.get -> RunicArtifex.Platform.DesktopShortcut?
+RunicArtifex.Platform.DesktopGlobalShortcut.PreferredShortcut.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutBinding
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.<Clone>$() -> RunicArtifex.Platform.DesktopGlobalShortcutBinding!
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Equals(RunicArtifex.Platform.DesktopGlobalShortcutBinding? other) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcutBinding.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcutBinding.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopGlobalShortcutBinding.ToString() -> string!
+static RunicArtifex.Platform.DesktopGlobalShortcutBinding.operator !=(RunicArtifex.Platform.DesktopGlobalShortcutBinding? left, RunicArtifex.Platform.DesktopGlobalShortcutBinding? right) -> bool
+static RunicArtifex.Platform.DesktopGlobalShortcutBinding.operator ==(RunicArtifex.Platform.DesktopGlobalShortcutBinding? left, RunicArtifex.Platform.DesktopGlobalShortcutBinding? right) -> bool
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.DesktopGlobalShortcutBinding(string! Id) -> void
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Id.get -> string!
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Id.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Shortcut.get -> RunicArtifex.Platform.DesktopShortcut?
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Shortcut.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.TriggerDescription.get -> string?
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.TriggerDescription.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Status.get -> RunicArtifex.Platform.DesktopGlobalShortcutStatus
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Status.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutActivation
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.<Clone>$() -> RunicArtifex.Platform.DesktopGlobalShortcutActivation!
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.Equals(RunicArtifex.Platform.DesktopGlobalShortcutActivation? other) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcutActivation.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcutActivation.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopGlobalShortcutActivation.ToString() -> string!
+static RunicArtifex.Platform.DesktopGlobalShortcutActivation.operator !=(RunicArtifex.Platform.DesktopGlobalShortcutActivation? left, RunicArtifex.Platform.DesktopGlobalShortcutActivation? right) -> bool
+static RunicArtifex.Platform.DesktopGlobalShortcutActivation.operator ==(RunicArtifex.Platform.DesktopGlobalShortcutActivation? left, RunicArtifex.Platform.DesktopGlobalShortcutActivation? right) -> bool
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.DesktopGlobalShortcutActivation(string! Id) -> void
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.Id.get -> string!
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.Id.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.PlatformContext.get -> RunicArtifex.Platform.DesktopActivationContext?
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.PlatformContext.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutsChange
+RunicArtifex.Platform.DesktopGlobalShortcutsChange.<Clone>$() -> RunicArtifex.Platform.DesktopGlobalShortcutsChange!
+RunicArtifex.Platform.DesktopGlobalShortcutsChange.Equals(RunicArtifex.Platform.DesktopGlobalShortcutsChange? other) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcutsChange.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopGlobalShortcutsChange.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopGlobalShortcutsChange.ToString() -> string!
+static RunicArtifex.Platform.DesktopGlobalShortcutsChange.operator !=(RunicArtifex.Platform.DesktopGlobalShortcutsChange? left, RunicArtifex.Platform.DesktopGlobalShortcutsChange? right) -> bool
+static RunicArtifex.Platform.DesktopGlobalShortcutsChange.operator ==(RunicArtifex.Platform.DesktopGlobalShortcutsChange? left, RunicArtifex.Platform.DesktopGlobalShortcutsChange? right) -> bool
+RunicArtifex.Platform.DesktopGlobalShortcutsChange.DesktopGlobalShortcutsChange(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopGlobalShortcutBinding!> Bindings) -> void
+RunicArtifex.Platform.DesktopGlobalShortcutsChange.Bindings.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopGlobalShortcutBinding!>
+RunicArtifex.Platform.DesktopGlobalShortcutsChange.Bindings.init -> void
+RunicArtifex.Platform.DesktopGlobalShortcutStatus
+RunicArtifex.Platform.DesktopGlobalShortcutStatus.Bound = 1 -> RunicArtifex.Platform.DesktopGlobalShortcutStatus
+RunicArtifex.Platform.DesktopGlobalShortcutStatus.Unbound = 0 -> RunicArtifex.Platform.DesktopGlobalShortcutStatus
+RunicArtifex.Platform.DesktopGlobalShortcutStatus.Conflict = 2 -> RunicArtifex.Platform.DesktopGlobalShortcutStatus
+RunicArtifex.Platform.DesktopGlobalShortcutStatus.Refused = 3 -> RunicArtifex.Platform.DesktopGlobalShortcutStatus
+RunicArtifex.Platform.IDesktopGlobalShortcuts
+RunicArtifex.Platform.IDesktopGlobalShortcuts.Activated -> System.EventHandler<RunicArtifex.Platform.DesktopGlobalShortcutActivation!>?
+RunicArtifex.Platform.IDesktopGlobalShortcuts.BindingsChanged -> System.EventHandler<RunicArtifex.Platform.DesktopGlobalShortcutsChange!>?
+RunicArtifex.Platform.IDesktopGlobalShortcuts.BindAsync(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopGlobalShortcut!> shortcuts, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopGlobalShortcutBinding!>>!>
+RunicArtifex.Platform.IDesktopGlobalShortcuts.ListAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopGlobalShortcutBinding!>>!>
+RunicArtifex.Platform.IDesktopGlobalShortcuts.ConfigureAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.DesktopGlobalShortcuts
+static RunicArtifex.Platform.DesktopGlobalShortcuts.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopGlobalShortcuts!
+RunicArtifex.Platform.DesktopGlobalShortcutBinding.Deconstruct(out string! Id) -> void
+RunicArtifex.Platform.DesktopGlobalShortcutActivation.Deconstruct(out string! Id) -> void
+RunicArtifex.Platform.DesktopGlobalShortcutsChange.Deconstruct(out System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopGlobalShortcutBinding!> Bindings) -> void
+const RunicArtifex.Platform.PlatformCapabilityIds.ClipboardReadData = "platform.clipboard.readData" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.ClipboardWatch = "platform.clipboard.watch" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.ClipboardWriteData = "platform.clipboard.writeData" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.TaskbarBadge = "platform.taskbar.badge" -> string!
+const RunicArtifex.Platform.PlatformCapabilityIds.TaskbarProgress = "platform.taskbar.progress" -> string!
+override RunicArtifex.Platform.DesktopBadge.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopBadge.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopBadge.ToString() -> string!
+override RunicArtifex.Platform.DesktopClipboardContent.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopClipboardContent.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopClipboardContent.ToString() -> string!
+override RunicArtifex.Platform.DesktopProgress.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopProgress.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopProgress.ToString() -> string!
+RunicArtifex.Platform.DesktopBadge
+RunicArtifex.Platform.DesktopBadge.<Clone>$() -> RunicArtifex.Platform.DesktopBadge!
+RunicArtifex.Platform.DesktopBadge.Count.get -> int?
+RunicArtifex.Platform.DesktopBadge.Count.init -> void
+RunicArtifex.Platform.DesktopBadge.Description.get -> string?
+RunicArtifex.Platform.DesktopBadge.Description.init -> void
+RunicArtifex.Platform.DesktopBadge.DesktopBadge() -> void
+RunicArtifex.Platform.DesktopBadge.Equals(RunicArtifex.Platform.DesktopBadge? other) -> bool
+RunicArtifex.Platform.DesktopClipboardContent
+RunicArtifex.Platform.DesktopClipboardContent.<Clone>$() -> RunicArtifex.Platform.DesktopClipboardContent!
+RunicArtifex.Platform.DesktopClipboardContent.DesktopClipboardContent() -> void
+RunicArtifex.Platform.DesktopClipboardContent.Equals(RunicArtifex.Platform.DesktopClipboardContent? other) -> bool
+RunicArtifex.Platform.DesktopClipboardContent.Files.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopClipboardContent.Files.init -> void
+RunicArtifex.Platform.DesktopClipboardContent.Html.get -> string?
+RunicArtifex.Platform.DesktopClipboardContent.Html.init -> void
+RunicArtifex.Platform.DesktopClipboardContent.Image.get -> System.ReadOnlyMemory<byte>
+RunicArtifex.Platform.DesktopClipboardContent.Image.init -> void
+RunicArtifex.Platform.DesktopClipboardContent.Rtf.get -> string?
+RunicArtifex.Platform.DesktopClipboardContent.Rtf.init -> void
+RunicArtifex.Platform.DesktopClipboardContent.Text.get -> string?
+RunicArtifex.Platform.DesktopClipboardContent.Text.init -> void
+RunicArtifex.Platform.DesktopClipboardFormats
+RunicArtifex.Platform.DesktopClipboardFormats.Files = 16 -> RunicArtifex.Platform.DesktopClipboardFormats
+RunicArtifex.Platform.DesktopClipboardFormats.Html = 2 -> RunicArtifex.Platform.DesktopClipboardFormats
+RunicArtifex.Platform.DesktopClipboardFormats.Image = 8 -> RunicArtifex.Platform.DesktopClipboardFormats
+RunicArtifex.Platform.DesktopClipboardFormats.None = 0 -> RunicArtifex.Platform.DesktopClipboardFormats
+RunicArtifex.Platform.DesktopClipboardFormats.Rtf = 4 -> RunicArtifex.Platform.DesktopClipboardFormats
+RunicArtifex.Platform.DesktopClipboardFormats.Text = 1 -> RunicArtifex.Platform.DesktopClipboardFormats
+RunicArtifex.Platform.DesktopProgress
+RunicArtifex.Platform.DesktopProgress.<Clone>$() -> RunicArtifex.Platform.DesktopProgress!
+RunicArtifex.Platform.DesktopProgress.Deconstruct(out double? Value) -> void
+RunicArtifex.Platform.DesktopProgress.DesktopProgress(double? Value) -> void
+RunicArtifex.Platform.DesktopProgress.Equals(RunicArtifex.Platform.DesktopProgress? other) -> bool
+RunicArtifex.Platform.DesktopProgressState
+RunicArtifex.Platform.DesktopProgressState.Error = 2 -> RunicArtifex.Platform.DesktopProgressState
+RunicArtifex.Platform.DesktopProgress.State.get -> RunicArtifex.Platform.DesktopProgressState
+RunicArtifex.Platform.DesktopProgress.State.init -> void
+RunicArtifex.Platform.DesktopProgressState.Normal = 0 -> RunicArtifex.Platform.DesktopProgressState
+RunicArtifex.Platform.DesktopProgressState.Paused = 1 -> RunicArtifex.Platform.DesktopProgressState
+RunicArtifex.Platform.DesktopProgress.Value.get -> double?
+RunicArtifex.Platform.DesktopProgress.Value.init -> void
+RunicArtifex.Platform.IDesktopClipboard
+RunicArtifex.Platform.IDesktopClipboard.GetFormatsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopClipboardFormats>!>
+RunicArtifex.Platform.IDesktopClipboard.ReadFilesAsync(int maximumCount, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<string!>>!>
+RunicArtifex.Platform.IDesktopClipboard.ReadHtmlAsync(int maximumCharacters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<string?>!>
+RunicArtifex.Platform.IDesktopClipboard.ReadImageAsync(int maximumBytes, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<byte[]?>!>
+RunicArtifex.Platform.IDesktopClipboard.ReadRtfAsync(int maximumCharacters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<string?>!>
+RunicArtifex.Platform.IDesktopClipboard.WatchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopClipboardFormats>!>!
+RunicArtifex.Platform.IDesktopClipboard.WriteAsync(RunicArtifex.Platform.DesktopClipboardContent! content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IWindowPlatformServices.SetBadgeAsync(RunicArtifex.Platform.DesktopBadge? badge, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IWindowPlatformServices.SetProgressAsync(RunicArtifex.Platform.DesktopProgress? progress, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+static RunicArtifex.Platform.DesktopBadge.operator !=(RunicArtifex.Platform.DesktopBadge? left, RunicArtifex.Platform.DesktopBadge? right) -> bool
+static RunicArtifex.Platform.DesktopBadge.operator ==(RunicArtifex.Platform.DesktopBadge? left, RunicArtifex.Platform.DesktopBadge? right) -> bool
+static RunicArtifex.Platform.DesktopClipboardContent.operator !=(RunicArtifex.Platform.DesktopClipboardContent? left, RunicArtifex.Platform.DesktopClipboardContent? right) -> bool
+static RunicArtifex.Platform.DesktopClipboardContent.operator ==(RunicArtifex.Platform.DesktopClipboardContent? left, RunicArtifex.Platform.DesktopClipboardContent? right) -> bool
+static RunicArtifex.Platform.DesktopProgress.operator !=(RunicArtifex.Platform.DesktopProgress? left, RunicArtifex.Platform.DesktopProgress? right) -> bool
+static RunicArtifex.Platform.DesktopProgress.operator ==(RunicArtifex.Platform.DesktopProgress? left, RunicArtifex.Platform.DesktopProgress? right) -> bool
+RunicArtifex.Platform.DesktopDragData
+RunicArtifex.Platform.DesktopDragData.<Clone>$() -> RunicArtifex.Platform.DesktopDragData!
+RunicArtifex.Platform.DesktopDragData.AllowedEffects.get -> RunicArtifex.Platform.DesktopDragEffects
+RunicArtifex.Platform.DesktopDragData.AllowedEffects.init -> void
+RunicArtifex.Platform.DesktopDragData.DesktopDragData() -> void
+RunicArtifex.Platform.DesktopDragData.Equals(RunicArtifex.Platform.DesktopDragData? other) -> bool
+RunicArtifex.Platform.DesktopDragData.Paths.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.DesktopDragData.Paths.init -> void
+RunicArtifex.Platform.DesktopDragData.Text.get -> string?
+RunicArtifex.Platform.DesktopDragData.Text.init -> void
+RunicArtifex.Platform.DesktopDragData.Uris.get -> System.Collections.Immutable.ImmutableArray<System.Uri!>
+RunicArtifex.Platform.DesktopDragData.Uris.init -> void
+RunicArtifex.Platform.DesktopDragEffects
+RunicArtifex.Platform.DesktopDragEffects.Copy = 1 -> RunicArtifex.Platform.DesktopDragEffects
+RunicArtifex.Platform.DesktopDragEffects.Link = 4 -> RunicArtifex.Platform.DesktopDragEffects
+RunicArtifex.Platform.DesktopDragEffects.Move = 2 -> RunicArtifex.Platform.DesktopDragEffects
+RunicArtifex.Platform.DesktopDragEffects.None = 0 -> RunicArtifex.Platform.DesktopDragEffects
+RunicArtifex.Platform.IWindowPlatformServices.StartDragAsync(RunicArtifex.Platform.DesktopDragData! data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopDragEffects>!>
+const RunicArtifex.Platform.PlatformCapabilityIds.DragOut = "platform.drag.out" -> string!
+override RunicArtifex.Platform.DesktopDragData.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopDragData.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopDragData.ToString() -> string!
+static RunicArtifex.Platform.DesktopDragData.operator !=(RunicArtifex.Platform.DesktopDragData? left, RunicArtifex.Platform.DesktopDragData? right) -> bool
+static RunicArtifex.Platform.DesktopDragData.operator ==(RunicArtifex.Platform.DesktopDragData? left, RunicArtifex.Platform.DesktopDragData? right) -> bool
+const RunicArtifex.Platform.DesktopSecretStore.MaximumBinarySecretBytes = 65536 -> int
+RunicArtifex.Platform.DesktopSecretStoreOptions
+RunicArtifex.Platform.DesktopSecretStoreOptions.<Clone>$() -> RunicArtifex.Platform.DesktopSecretStoreOptions!
+RunicArtifex.Platform.DesktopSecretStoreOptions.AllowUserInteraction.get -> bool
+RunicArtifex.Platform.DesktopSecretStoreOptions.AllowUserInteraction.init -> void
+RunicArtifex.Platform.DesktopSecretStoreOptions.DesktopSecretStoreOptions() -> void
+RunicArtifex.Platform.DesktopSecretStoreOptions.Equals(RunicArtifex.Platform.DesktopSecretStoreOptions? other) -> bool
+RunicArtifex.Platform.DesktopSecretStoreOptions.RequireEncryption.get -> bool
+RunicArtifex.Platform.DesktopSecretStoreOptions.RequireEncryption.init -> void
+RunicArtifex.Platform.DesktopSecretStoreOptions.UseDataProtectionKeychain.get -> bool
+RunicArtifex.Platform.DesktopSecretStoreOptions.UseDataProtectionKeychain.init -> void
+RunicArtifex.Platform.IDesktopSecretStore.GetBytesAsync(string! service, string! account, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<byte[]?>!>
+RunicArtifex.Platform.IDesktopSecretStore.SetBytesAsync(string! service, string! account, System.ReadOnlyMemory<byte> secret, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+override RunicArtifex.Platform.DesktopSecretStoreOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopSecretStoreOptions.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopSecretStoreOptions.ToString() -> string!
+static RunicArtifex.Platform.DesktopSecretStoreOptions.operator !=(RunicArtifex.Platform.DesktopSecretStoreOptions? left, RunicArtifex.Platform.DesktopSecretStoreOptions? right) -> bool
+static RunicArtifex.Platform.DesktopSecretStoreOptions.operator ==(RunicArtifex.Platform.DesktopSecretStoreOptions? left, RunicArtifex.Platform.DesktopSecretStoreOptions? right) -> bool
+RunicArtifex.Platform.PickerResult<T>.Match<TResult>(System.Func<RunicArtifex.Platform.PickerResult<T>.Selected!, TResult>! selected, System.Func<RunicArtifex.Platform.PickerResult<T>.Dismissed!, TResult>! dismissed, System.Func<RunicArtifex.Platform.PickerResult<T>.Unavailable!, TResult>! unavailable, System.Func<RunicArtifex.Platform.PickerResult<T>.Failed!, TResult>! failed) -> TResult
+RunicArtifex.Platform.PickerResult<T>.TryGetValue(out T value) -> bool
+const RunicArtifex.Platform.PlatformCapabilityIds.FilesOpenDocument = "platform.files.openDocument" -> string!
+RunicArtifex.Platform.IDesktopFileBookmarks.OpenDocumentAsync(System.Collections.Immutable.ImmutableArray<byte> bookmark, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.IDocumentFileLease!>!>
+RunicArtifex.Platform.IDocumentFileLease
+RunicArtifex.Platform.IDocumentFileLease.LocalPath.get -> string!
+RunicArtifex.Platform.IDocumentFileLease.OpenReadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.IO.Stream!>!>
+RunicArtifex.Platform.IFileDialogs.OpenDocumentAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDocumentFileLease!>!>
+RunicArtifex.Platform.IFileDialogs.SaveDocumentAsync(RunicArtifex.Platform.SaveFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDocumentFileLease!>!>
+RunicArtifex.Platform.ISaveFileLease.CreateBookmarkAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<byte>>!>
+RunicArtifex.Platform.OpenDirectoryOptions.Title.get -> string?
+RunicArtifex.Platform.OpenDirectoryOptions.Title.init -> void
+RunicArtifex.Platform.OpenFileOptions.Title.get -> string?
+RunicArtifex.Platform.OpenFileOptions.Title.init -> void
+RunicArtifex.Platform.SaveFileOptions.Title.get -> string?
+RunicArtifex.Platform.SaveFileOptions.Title.init -> void
+RunicArtifex.Platform.OwnerPolicy.PreferOwner = 1 -> RunicArtifex.Platform.OwnerPolicy
+const RunicArtifex.Platform.PlatformCapabilityIds.DialogsUnowned = "platform.dialogs.unowned" -> string!
+RunicArtifex.Platform.ApplicationPlatformServices
+RunicArtifex.Platform.IApplicationPlatformServices
+RunicArtifex.Platform.IApplicationPlatformServices.FileLauncher.get -> RunicArtifex.Platform.IDesktopFileLauncher!
+static RunicArtifex.Platform.ApplicationPlatformServices.CapabilityIds.get -> System.Collections.Immutable.ImmutableArray<string!>
+static RunicArtifex.Platform.ApplicationPlatformServices.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IApplicationPlatformServices!
+RunicArtifex.Platform.IApplicationPlatformServices.MessageBoxes.get -> RunicArtifex.Platform.IDesktopMessageBoxes!
+RunicArtifex.Platform.DesktopRecentDocuments
+RunicArtifex.Platform.IDesktopRecentDocuments
+RunicArtifex.Platform.IDesktopRecentDocuments.AddAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Platform.IDesktopRecentDocuments.ClearAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+static RunicArtifex.Platform.DesktopRecentDocuments.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopRecentDocuments!
+RunicArtifex.Platform.DesktopPowerEvent
+RunicArtifex.Platform.DesktopPowerEvent.<Clone>$() -> RunicArtifex.Platform.DesktopPowerEvent!
+RunicArtifex.Platform.DesktopPowerEvent.Deconstruct(out RunicArtifex.Platform.DesktopPowerEventKind Kind, out RunicArtifex.Platform.DesktopPowerState! State) -> void
+RunicArtifex.Platform.DesktopPowerEvent.DesktopPowerEvent(RunicArtifex.Platform.DesktopPowerEventKind Kind, RunicArtifex.Platform.DesktopPowerState! State) -> void
+RunicArtifex.Platform.DesktopPowerEvent.Equals(RunicArtifex.Platform.DesktopPowerEvent? other) -> bool
+RunicArtifex.Platform.DesktopPowerEvent.Kind.get -> RunicArtifex.Platform.DesktopPowerEventKind
+RunicArtifex.Platform.DesktopPowerEvent.Kind.init -> void
+RunicArtifex.Platform.DesktopPowerEvent.State.get -> RunicArtifex.Platform.DesktopPowerState!
+RunicArtifex.Platform.DesktopPowerEvent.State.init -> void
+RunicArtifex.Platform.DesktopPowerEventKind
+RunicArtifex.Platform.DesktopPowerEventKind.Locked = 3 -> RunicArtifex.Platform.DesktopPowerEventKind
+RunicArtifex.Platform.DesktopPowerEventKind.Resumed = 2 -> RunicArtifex.Platform.DesktopPowerEventKind
+RunicArtifex.Platform.DesktopPowerEventKind.StateChanged = 0 -> RunicArtifex.Platform.DesktopPowerEventKind
+RunicArtifex.Platform.DesktopPowerEventKind.Suspending = 1 -> RunicArtifex.Platform.DesktopPowerEventKind
+RunicArtifex.Platform.DesktopPowerEventKind.Unlocked = 4 -> RunicArtifex.Platform.DesktopPowerEventKind
+RunicArtifex.Platform.DesktopPowerEvents
+RunicArtifex.Platform.DesktopPowerState
+RunicArtifex.Platform.DesktopPowerState.<Clone>$() -> RunicArtifex.Platform.DesktopPowerState!
+RunicArtifex.Platform.DesktopPowerState.DesktopPowerState() -> void
+RunicArtifex.Platform.DesktopPowerState.Equals(RunicArtifex.Platform.DesktopPowerState? other) -> bool
+RunicArtifex.Platform.DesktopPowerState.IsLocked.get -> bool?
+RunicArtifex.Platform.DesktopPowerState.IsLocked.init -> void
+RunicArtifex.Platform.DesktopPowerState.IsLowPower.get -> bool?
+RunicArtifex.Platform.DesktopPowerState.IsLowPower.init -> void
+RunicArtifex.Platform.DesktopPowerState.IsOnBattery.get -> bool?
+RunicArtifex.Platform.DesktopPowerState.IsOnBattery.init -> void
+RunicArtifex.Platform.IDesktopPowerEvents
+RunicArtifex.Platform.IDesktopPowerEvents.ReadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopPowerState!>!>
+RunicArtifex.Platform.IDesktopPowerEvents.WatchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopPowerEvent!>!>!
+override RunicArtifex.Platform.DesktopPowerEvent.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopPowerEvent.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopPowerEvent.ToString() -> string!
+override RunicArtifex.Platform.DesktopPowerState.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopPowerState.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopPowerState.ToString() -> string!
+static RunicArtifex.Platform.DesktopPowerEvent.operator !=(RunicArtifex.Platform.DesktopPowerEvent? left, RunicArtifex.Platform.DesktopPowerEvent? right) -> bool
+static RunicArtifex.Platform.DesktopPowerEvent.operator ==(RunicArtifex.Platform.DesktopPowerEvent? left, RunicArtifex.Platform.DesktopPowerEvent? right) -> bool
+static RunicArtifex.Platform.DesktopPowerEvents.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Platform.IDesktopPowerEvents!
+static RunicArtifex.Platform.DesktopPowerState.operator !=(RunicArtifex.Platform.DesktopPowerState? left, RunicArtifex.Platform.DesktopPowerState? right) -> bool
+static RunicArtifex.Platform.DesktopPowerState.operator ==(RunicArtifex.Platform.DesktopPowerState? left, RunicArtifex.Platform.DesktopPowerState? right) -> bool
+RunicArtifex.Platform.DesktopAppearance.Contrast.get -> RunicArtifex.Platform.DesktopContrast?
+RunicArtifex.Platform.DesktopAppearance.Contrast.init -> void
+RunicArtifex.Platform.DesktopAppearance.SystemColors.get -> RunicArtifex.Platform.DesktopSystemColors?
+RunicArtifex.Platform.DesktopAppearance.SystemColors.init -> void
+RunicArtifex.Platform.DesktopContrast
+RunicArtifex.Platform.DesktopContrast.ForcedColors = 2 -> RunicArtifex.Platform.DesktopContrast
+RunicArtifex.Platform.DesktopContrast.More = 1 -> RunicArtifex.Platform.DesktopContrast
+RunicArtifex.Platform.DesktopContrast.NoPreference = 0 -> RunicArtifex.Platform.DesktopContrast
+RunicArtifex.Platform.DesktopSystemColors
+RunicArtifex.Platform.DesktopSystemColors.<Clone>$() -> RunicArtifex.Platform.DesktopSystemColors!
+RunicArtifex.Platform.DesktopSystemColors.ButtonFace.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.ButtonFace.init -> void
+RunicArtifex.Platform.DesktopSystemColors.ButtonText.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.ButtonText.init -> void
+RunicArtifex.Platform.DesktopSystemColors.Canvas.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.Canvas.init -> void
+RunicArtifex.Platform.DesktopSystemColors.CanvasText.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.CanvasText.init -> void
+RunicArtifex.Platform.DesktopSystemColors.Deconstruct(out RunicArtifex.Platform.DesktopAccentColor! Canvas, out RunicArtifex.Platform.DesktopAccentColor! CanvasText, out RunicArtifex.Platform.DesktopAccentColor! LinkText, out RunicArtifex.Platform.DesktopAccentColor! GrayText, out RunicArtifex.Platform.DesktopAccentColor! Highlight, out RunicArtifex.Platform.DesktopAccentColor! HighlightText, out RunicArtifex.Platform.DesktopAccentColor! ButtonFace, out RunicArtifex.Platform.DesktopAccentColor! ButtonText) -> void
+RunicArtifex.Platform.DesktopSystemColors.DesktopSystemColors(RunicArtifex.Platform.DesktopAccentColor! Canvas, RunicArtifex.Platform.DesktopAccentColor! CanvasText, RunicArtifex.Platform.DesktopAccentColor! LinkText, RunicArtifex.Platform.DesktopAccentColor! GrayText, RunicArtifex.Platform.DesktopAccentColor! Highlight, RunicArtifex.Platform.DesktopAccentColor! HighlightText, RunicArtifex.Platform.DesktopAccentColor! ButtonFace, RunicArtifex.Platform.DesktopAccentColor! ButtonText) -> void
+RunicArtifex.Platform.DesktopSystemColors.Equals(RunicArtifex.Platform.DesktopSystemColors? other) -> bool
+RunicArtifex.Platform.DesktopSystemColors.GrayText.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.GrayText.init -> void
+RunicArtifex.Platform.DesktopSystemColors.Highlight.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.Highlight.init -> void
+RunicArtifex.Platform.DesktopSystemColors.HighlightText.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.HighlightText.init -> void
+RunicArtifex.Platform.DesktopSystemColors.LinkText.get -> RunicArtifex.Platform.DesktopAccentColor!
+RunicArtifex.Platform.DesktopSystemColors.LinkText.init -> void
+override RunicArtifex.Platform.DesktopSystemColors.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopSystemColors.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopSystemColors.ToString() -> string!
+static RunicArtifex.Platform.DesktopSystemColors.operator !=(RunicArtifex.Platform.DesktopSystemColors? left, RunicArtifex.Platform.DesktopSystemColors? right) -> bool
+static RunicArtifex.Platform.DesktopSystemColors.operator ==(RunicArtifex.Platform.DesktopSystemColors? left, RunicArtifex.Platform.DesktopSystemColors? right) -> bool
+RunicArtifex.Platform.DesktopLanguages
+static RunicArtifex.Platform.DesktopLanguages.Preferred.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Platform.DesktopPlatformTexts
+RunicArtifex.Platform.DesktopPlatformTexts.AccessDeniedTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.AccessDeniedTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.AltKeyName.get -> string?
+RunicArtifex.Platform.DesktopPlatformTexts.AltKeyName.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ChooseApplicationTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ChooseApplicationTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ContentInUseMessage.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ContentInUseMessage.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ControlKeyName.get -> string?
+RunicArtifex.Platform.DesktopPlatformTexts.ControlKeyName.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.DesktopPlatformTexts() -> void
+RunicArtifex.Platform.DesktopPlatformTexts.LaunchLinkInvalidMessage.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.LaunchLinkInvalidMessage.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.LoadingTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.LoadingTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ResourceUnavailableMessage.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ResourceUnavailableMessage.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ResourceUnavailableTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ResourceUnavailableTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.SecretCollectionLabel.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.SecretCollectionLabel.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ShiftKeyName.get -> string?
+RunicArtifex.Platform.DesktopPlatformTexts.ShiftKeyName.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.UntitledFileName.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.UntitledFileName.init -> void
+static RunicArtifex.Platform.DesktopPlatformTexts.Current.get -> RunicArtifex.Platform.DesktopPlatformTexts!
+static RunicArtifex.Platform.DesktopPlatformTexts.Current.set -> void
+RunicArtifex.Platform.DesktopPlatformTexts.<Clone>$() -> RunicArtifex.Platform.DesktopPlatformTexts!
+RunicArtifex.Platform.DesktopPlatformTexts.Equals(RunicArtifex.Platform.DesktopPlatformTexts? other) -> bool
+override RunicArtifex.Platform.DesktopPlatformTexts.Equals(object? obj) -> bool
+override RunicArtifex.Platform.DesktopPlatformTexts.GetHashCode() -> int
+override RunicArtifex.Platform.DesktopPlatformTexts.ToString() -> string!
+static RunicArtifex.Platform.DesktopPlatformTexts.operator !=(RunicArtifex.Platform.DesktopPlatformTexts? left, RunicArtifex.Platform.DesktopPlatformTexts? right) -> bool
+static RunicArtifex.Platform.DesktopPlatformTexts.operator ==(RunicArtifex.Platform.DesktopPlatformTexts? left, RunicArtifex.Platform.DesktopPlatformTexts? right) -> bool
+RunicArtifex.Platform.DesktopPlatformTexts.OpenFileTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.OpenFileTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.OpenFilesTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.OpenFilesTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.OpenDirectoryTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.OpenDirectoryTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.OpenDirectoriesTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.OpenDirectoriesTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.SaveFileTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.SaveFileTitle.init -> void
+const RunicArtifex.Platform.DesktopMenuItem.OpenDevToolsCommandId = "rax.devtools.open" -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ConnectionErrorLabel.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ConnectionErrorLabel.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ConnectionFailedMessage.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ConnectionFailedMessage.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ConnectionLostMessage.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ConnectionLostMessage.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ServerErrorMessage.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ServerErrorMessage.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.ServerErrorTitle.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.ServerErrorTitle.init -> void
+RunicArtifex.Platform.DesktopPlatformTexts.WebSocketUnsupportedMessage.get -> string!
+RunicArtifex.Platform.DesktopPlatformTexts.WebSocketUnsupportedMessage.init -> void

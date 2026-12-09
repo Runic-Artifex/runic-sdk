@@ -7,9 +7,9 @@ import { launchChromium, pause, tail, waitFor } from "../shared/smoke.mjs";
 // The window binds all WebUI events, so once the page connects, WebUI cancels its navigations until a Bridge
 // call allows them and reports each as a navigation event instead (#196). The host carries out a same-origin
 // one, such as a reload or a link to another page, and leaves a cross-origin one cancelled. A probe page with
-// webui.js and runic-views.js but no generated client makes no Bridge call, so every navigation below starts
+// webui.js and rax-views.js but no generated client makes no Bridge call, so every navigation below starts
 // in that state. Chromium has the Navigation API through which WebUI cancels them.
-const dll = process.env.RUNIC_FIRST_WINDOW_DLL
+const dll = process.env.RAX_FIRST_WINDOW_DLL
   ?? fileURLToPath(new URL("./bin/Release/net10.0/FirstWindow.dll", import.meta.url));
 const probe = join(dirname(dll), "www", "navigation-probe.html");
 await writeFile(probe, `<!doctype html>
@@ -18,7 +18,7 @@ await writeFile(probe, `<!doctype html>
     <meta charset="utf-8">
     <title>Navigation probe</title>
     <script src="webui.js"></script>
-    <script src="runic-views.js"></script>
+    <script src="rax-views.js"></script>
     <script>sessionStorage.setItem("loads", String(Number(sessionStorage.getItem("loads") ?? 0) + 1));</script>
   </head>
   <body>
@@ -30,7 +30,7 @@ await writeFile(probe, `<!doctype html>
 </html>
 `);
 const host = spawn("dotnet", [dll],
-  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" } });
+  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" } });
 let output = "", errors = "", browser;
 host.stdout.on("data", chunk => { output += chunk; });
 host.stderr.on("data", chunk => { errors += chunk; });
@@ -42,9 +42,9 @@ const retry = (condition, label) => waitFor(condition, { timeout: 20_000, label,
 try {
   const url = await retry(() => {
     if (host.exitCode !== null) throw new Error(`Host exited: ${errors}`);
-    return output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    return output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
   }, "host URL");
-  browser = await launchChromium(`${url}/navigation-probe.html`, { profilePrefix: "runic-navigation-", timeout: 20_000 });
+  browser = await launchChromium(`${url}/navigation-probe.html`, { profilePrefix: "rax-navigation-", timeout: 20_000 });
   const { evaluate } = browser;
   const page = () => evaluate(`({ loads: sessionStorage.getItem("loads"), search: location.search,
     hash: location.hash, origin: performance.timeOrigin, connected: window.webui?.isConnected() ?? false })`);
@@ -82,7 +82,7 @@ try {
     throw new Error(`A cross-origin link left the window: ${JSON.stringify(stayed)}`);
 
   // After a Bridge call allows navigation, a reload is the browser's own.
-  await evaluate("window.__runicBridge.isConnected()");
+  await evaluate("window.__raxBridge.isConnected()");
   await navigate("location.reload()");
   await retry(async () => { const state = await page(); return state.connected && state.loads === "4"; },
     "a reload after a Bridge call");
@@ -91,9 +91,9 @@ try {
   const states = () => evaluate("JSON.stringify(globalThis.connectionStates ?? null)");
   // A reload may still be replacing the document; register in the document that has the Bridge.
   const listen = () => evaluate(`(() => {
-    if (globalThis.connectionStates || !window.__runicBridge) return;
+    if (globalThis.connectionStates || !window.__raxBridge) return;
     globalThis.connectionStates = [];
-    window.__runicBridge.onConnectionChange(connected => connectionStates.push(connected));
+    window.__raxBridge.onConnectionChange(connected => connectionStates.push(connected));
   })()`);
   await retry(async () => { await listen(); return await states() === "[true]"; }, "the connection listener");
   const killed = Date.now();

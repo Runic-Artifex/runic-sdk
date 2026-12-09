@@ -3,7 +3,7 @@ import {
   type OnDestroy, type PipeTransform, type Signal,
 } from "@angular/core";
 import {
-  onWindowLocale, resolveText, subscribeText, textLocale, textVersion, windowLocale, type FieldError, type RunicInstance,
+  onWindowLocale, resolveText, subscribeText, textLocale, textVersion, windowLocale, type FieldError, type RaxInstance,
   type TextReference,
 } from "@runic-artifex/views";
 // `translationsTextRevision`: the revision of the Runic Translations text-change channel, which the Translations Vite
@@ -24,7 +24,7 @@ export interface InjectTextOptions {
  * `injectText(() => view.state()?.status)`. A string shows as it is; `null` and `undefined` show `fallback`. Configure
  * the page's Translations runtime once with `configureTranslatedText`; without one, a reference shows its fallback text.
  * A field's `FieldError` shows the application's text for it (`configureFieldErrorText`), or its English message.
- * Under server rendering it does not observe a language switch. In templates, the `runicText` pipe does the same.
+ * Under server rendering it does not observe a language switch. In templates, the `raxText` pipe does the same.
  *
  * ```ts
  * readonly status = injectText(() => this.view.state()?.status);
@@ -82,7 +82,7 @@ export function injectTextLocale({ injector: provided }: InjectTextOptions = {})
   return textLocaleSignal(instanceOf(provided ?? inject(Injector)));
 }
 
-const textLocales = new WeakMap<RunicInstance, Signal<string | undefined>>();
+const textLocales = new WeakMap<RaxInstance, Signal<string | undefined>>();
 
 /**
  * The locale that text is shown in (`textLocale`: the instance's Translations locale, which follows the window's
@@ -98,7 +98,7 @@ const textLocales = new WeakMap<RunicInstance, Signal<string | undefined>>();
  * configureLocaleResolver(() => textLocale() ?? locale.getLocale());
  * ```
  */
-export function textLocaleSignal(instance: RunicInstance = contextInstance()): Signal<string | undefined> {
+export function textLocaleSignal(instance: RaxInstance = contextInstance()): Signal<string | undefined> {
   const existing = textLocales.get(instance);
   if (existing) return existing;
   let shown = instance.run(textLocale), revision = translationsTextRevision();
@@ -118,13 +118,13 @@ export function textLocaleSignal(instance: RunicInstance = contextInstance()): S
 
 /**
  * Shows a text reference in the window's language in a template, and marks the view for check when the language
- * changes: `{{ error.text | runicText: error.message }}`, `{{ state.status | runicText }}`. A string shows as it is;
- * `null` and `undefined` show the fallback argument; a field's error, `{{ name.error() | runicText }}`, the application's
+ * changes: `{{ error.text | raxText: error.message }}`, `{{ state.status | raxText }}`. A string shows as it is;
+ * `null` and `undefined` show the fallback argument; a field's error, `{{ name.error() | raxText }}`, the application's
  * text for it (`configureFieldErrorText`). The pipe is impure so that it sees a language switch; it formats
  * again only when the value, the fallback or the language changed, and returns its last text otherwise.
  */
-@Pipe({ name: "runicText", standalone: true, pure: false })
-export class RunicTextPipe implements PipeTransform, OnDestroy {
+@Pipe({ name: "raxText", standalone: true, pure: false })
+export class RaxTextPipe implements PipeTransform, OnDestroy {
   private readonly changes = inject(ChangeDetectorRef);
   private readonly instance = instanceOf(inject(Injector));
   private readonly stop = this.instance.run(() => subscribeText(() => this.changes.markForCheck()));

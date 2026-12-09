@@ -5,20 +5,20 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { launchChromium, pause, tail, waitFor, viewsProbe } from "../shared/smoke.mjs";
 
-const frontend = process.env.RUNIC_HMR_FRONTEND;
+const frontend = process.env.RAX_HMR_FRONTEND;
 if (frontend !== "angular" && frontend !== "svelte")
-  throw new Error("Set RUNIC_HMR_FRONTEND to angular or svelte.");
+  throw new Error("Set RAX_HMR_FRONTEND to angular or svelte.");
 const angular = frontend === "angular";
 const windows = process.platform === "win32";
-const viaRunicDev = process.env.RUNIC_HMR_VIA_RUNIC_DEV === "1";
-const viaIde = process.env.RUNIC_HMR_VIA_IDE === "1";
-if (viaIde && (!angular || viaRunicDev))
-  throw new Error("RUNIC_HMR_VIA_IDE requires Angular without RUNIC_HMR_VIA_RUNIC_DEV.");
+const viaRaxDev = process.env.RAX_HMR_VIA_RAX_DEV === "1";
+const viaIde = process.env.RAX_HMR_VIA_IDE === "1";
+if (viaIde && (!angular || viaRaxDev))
+  throw new Error("RAX_HMR_VIA_IDE requires Angular without RAX_HMR_VIA_RAX_DEV.");
 const frontendDir = fileURLToPath(new URL(`./${angular ? "Angular" : "Svelte"}/`, import.meta.url));
 const shellFile = join(frontendDir, angular ? "src/app/shell.ts" : "src/Shell.svelte");
 const hostDll = fileURLToPath(new URL(`./bin/${viaIde ? "Debug" : "Release"}/net10.0/NotesReactiveViews.dll`, import.meta.url));
 const project = fileURLToPath(new URL("./NotesReactiveViews.csproj", import.meta.url));
-const devTool = fileURLToPath(new URL("../../tools/Runic.Application.Views.Dev/runic-dev.mjs", import.meta.url));
+const devTool = fileURLToPath(new URL("../../tools/RunicArtifex.Application.Views.Dev/rax-dev.mjs", import.meta.url));
 
 let browser;
 const detail = async () => `${browser ? await browser.diagnostics() : "browser: not started"}\n` +
@@ -27,11 +27,11 @@ const retry = (condition, timeout = 15_000) => waitFor(condition, { timeout, lab
 // A leased port, which no bind(0) or connection takes before the server binds it.
 const availablePort = () => freePort();
 
-const host = viaRunicDev
+const host = viaRaxDev
   ? spawn("node", [devTool, "--project", project, "--frontend", frontendDir, "--framework", frontend],
     { stdio: ["pipe", "pipe", "pipe"] })
   : spawn("dotnet", [hostDll, "--serve-only"], {
-    env: viaIde ? { ...process.env, RUNIC_DEV_FRONTEND: frontend } : process.env,
+    env: viaIde ? { ...process.env, RAX_DEV_FRONTEND: frontend } : process.env,
     stdio: ["pipe", "pipe", "pipe"],
   });
 let hostOutput = "", hostErrors = "", serverOutput = "";
@@ -40,10 +40,10 @@ host.stderr.on("data", chunk => { hostErrors += chunk.toString(); });
 let devServer, originalShell, probeFile, devPorts, completed = false, cleanupError;
 try {
   let url;
-  if (viaRunicDev) {
+  if (viaRaxDev) {
     await retry(() => {
-      if (host.exitCode !== null) throw new Error(`runic dev exited: ${hostErrors}\n${hostOutput}`);
-      const ready = hostOutput.match(/RUNIC_DEV_READY\|(http:\/\/127\.0\.0\.1:\d+\/)\|backend=(\d+)\|events=(\d+)/);
+      if (host.exitCode !== null) throw new Error(`rax dev exited: ${hostErrors}\n${hostOutput}`);
+      const ready = hostOutput.match(/RAX_DEV_READY\|(http:\/\/127\.0\.0\.1:\d+\/)\|backend=(\d+)\|events=(\d+)/);
       url = ready?.[1];
       if (ready) devPorts = [Number(new URL(url).port), Number(ready[2]), Number(ready[3])];
       return url;
@@ -51,7 +51,7 @@ try {
   } else if (viaIde) {
     await retry(() => {
       if (host.exitCode !== null) throw new Error(`IDE host exited: ${hostErrors}\n${hostOutput}`);
-      url = hostOutput.match(/RUNIC_IDE_READY\|(http:\/\/127\.0\.0\.1:\d+\/)\|backend=/)?.[1];
+      url = hostOutput.match(/RAX_IDE_READY\|(http:\/\/127\.0\.0\.1:\d+\/)\|backend=/)?.[1];
       return url;
     }, 90_000);
   } else {
@@ -68,7 +68,7 @@ try {
     // npm is npm.cmd on Windows, which only cmd.exe runs (as notes-ide-frontend.mjs runs npm ci).
     devServer = spawn(windows ? "cmd.exe" : "npm", windows ? ["/d", "/s", "/c", "npm.cmd", ...args] : args, {
       cwd: frontendDir,
-      env: { ...process.env, RUNIC_WEBUI_ORIGIN: origin },
+      env: { ...process.env, RAX_WEBUI_ORIGIN: origin },
       stdio: ["ignore", "pipe", "pipe"],
     });
     devServer.stdout.on("data", chunk => { serverOutput += chunk.toString(); });
@@ -80,7 +80,7 @@ try {
     }, 30_000);
   }
 
-  browser = await launchChromium(url, { profilePrefix: `runic-${frontend}-reactive-hmr-`, timeout: 15_000 });
+  browser = await launchChromium(url, { profilePrefix: `rax-${frontend}-reactive-hmr-`, timeout: 15_000 });
   const { evaluate } = browser;
   const query = expression => evaluate(expression);
   const click = selector => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
@@ -89,7 +89,7 @@ try {
   try {
     await retry(async () => await query('document.querySelector("#main h1")?.textContent') === "Reactive Notes");
   } catch (cause) {
-    const page = await query('({ html: document.body.innerHTML.slice(0, 1800), webui: typeof window.webui, bridge: typeof window.__runicBridge, connected: window.webui?.isConnected?.() })');
+    const page = await query('({ html: document.body.innerHTML.slice(0, 1800), webui: typeof window.webui, bridge: typeof window.__raxBridge, connected: window.webui?.isConnected?.() })');
     throw new Error(`Dev page failed: ${JSON.stringify(page)}\n${serverOutput}\n${hostErrors}\n${cause}`);
   }
   await click("[data-go=document]");
@@ -134,17 +134,17 @@ try {
   await click("[data-go=home]");
   await retry(async () => (await snapshot(compactRoute)).error?.kind === "released");
   await retry(async () => !(await isOpen(compactRoute)));
-  if (viaRunicDev) {
-    await retry(async () => (await query('(async () => (await fetch("/__runic_dev/status")).json())()')).generation === 1);
+  if (viaRaxDev) {
+    await retry(async () => (await query('(async () => (await fetch("/__rax_dev/status")).json())()')).generation === 1);
     await pause(300);
-    probeFile = join(dirname(project), `RunicDevSmokeProbe${process.pid}.cs`);
+    probeFile = join(dirname(project), `RaxDevSmokeProbe${process.pid}.cs`);
     await writeFile(probeFile, "namespace NotesReactiveViews; public sealed partial class HomeViewModel { public string ContractProbe => \"restarted\"; }\n");
-    await retry(() => hostOutput.includes("RUNIC_DEV_RESTARTED|generation=2"), 60_000);
+    await retry(() => hostOutput.includes("RAX_DEV_RESTARTED|generation=2"), 60_000);
     await retry(async () => (await readFile(join(dirname(project), "Frontend/src/generated/home.ts"), "utf8")).includes("contractProbe"), 10_000);
     await retry(async () => await query('window.__hmrSentinel === undefined && document.readyState === "complete" && document.querySelector("#main h1")?.textContent === "Reactive Notes"'), 30_000);
     await rm(probeFile);
     probeFile = undefined;
-    await retry(() => hostOutput.includes("RUNIC_DEV_RESTARTED|generation=3"), 60_000);
+    await retry(() => hostOutput.includes("RAX_DEV_RESTARTED|generation=3"), 60_000);
     await retry(async () => !(await readFile(join(dirname(project), "Frontend/src/generated/home.ts"), "utf8")).includes("contractProbe"), 10_000);
     host.kill("SIGTERM");
     await retry(() => host.exitCode !== null || host.signalCode !== null, 10_000);
@@ -158,10 +158,10 @@ try {
           } catch { return true; }
         }, 10_000);
       } catch (cause) {
-        throw new Error(`runic dev left port ${port} open after exit: ${hostOutput}\n${hostErrors}\n${cause}`);
+        throw new Error(`rax dev left port ${port} open after exit: ${hostOutput}\n${hostErrors}\n${cause}`);
       }
     }
-    console.log(`${frontend.toUpperCase()}_REACTIVE_RUNIC_DEV_OK|framework-hmr|contract-rebuild|browser-reload`);
+    console.log(`${frontend.toUpperCase()}_REACTIVE_RAX_DEV_OK|framework-hmr|contract-rebuild|browser-reload`);
   } else {
     console.log(`${frontend.toUpperCase()}_REACTIVE_${viaIde ? "IDE_" : ""}HMR_OK|same-document|shared-state|command|route-cleanup`);
   }
@@ -173,7 +173,7 @@ try {
   if (windows && devServer?.pid !== undefined && devServer.exitCode === null)
     spawnSync("taskkill.exe", ["/PID", String(devServer.pid), "/T", "/F"], { timeout: 5000 });
   else devServer?.kill("SIGTERM");
-  if (viaRunicDev) host.kill("SIGTERM");
+  if (viaRaxDev) host.kill("SIGTERM");
   else if (!host.stdin.writableEnded) host.stdin.end("\n");
   await pause(300);
   if (host.exitCode === null) host.kill("SIGTERM");

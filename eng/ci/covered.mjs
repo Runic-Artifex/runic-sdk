@@ -114,7 +114,7 @@ export async function coveringPush({ repository, sha, before, api, planOf, waitM
 // The GitHub REST client of the CLI: GH_TOKEN, retrying server errors.
 export function github(repository, token, fetchImpl = fetch) {
   const headers = { accept: "application/vnd.github+json", authorization: `Bearer ${token}`, "x-github-api-version": "2022-11-28",
-    "user-agent": "runic-sdk-ci-plan" };
+    "user-agent": "rax-sdk-ci-plan" };
   const get = async url => {
     for (let attempt = 1; ; attempt++) {
       const response = await fetchImpl(url, { headers, redirect: "follow" });
@@ -134,7 +134,7 @@ export function github(repository, token, fetchImpl = fetch) {
     if (live.length !== 1) return null;
     const response = await get(`https://api.github.com/repos/${repository}/actions/artifacts/${live[0].id}/zip`);
     if (!response.ok) return null;
-    const directory = mkdtempSync(join(tmpdir(), "runic-ci-plan-"));
+    const directory = mkdtempSync(join(tmpdir(), "rax-ci-plan-"));
     try {
       const archive = join(directory, "plan.zip");
       writeFileSync(archive, Buffer.from(await response.arrayBuffer()));

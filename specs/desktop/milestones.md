@@ -1,6 +1,6 @@
 # Contract conformance requirements
 
-Each requirement uses `runic.desktop.presentation/1` vocabulary and portable
+Each requirement uses `rax.desktop.presentation/1` vocabulary and portable
 conformance scenarios. Language-specific API or platform tests add evidence;
 they do not redefine the contract.
 
@@ -17,7 +17,7 @@ security, errors, and shared-listener isolation.
 
 ## .NET public API
 
-The public `Runic.Desktop` API maps shared concepts to idiomatic async-first
+The public `RunicArtifex.Desktop` API maps shared concepts to idiomatic async-first
 .NET types, contains no public `WebUi*` compatibility identity, and preserves
 the managed-hosting conformance results. Public API baselines, NativeAOT, and
 platform evidence are .NET-specific additions.

@@ -5,14 +5,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
-    <RunicApplicationFrontendCompositionType>HybridNotes.RunicViewsComposition</RunicApplicationFrontendCompositionType>
-    <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../Frontend</RunicApplicationFrontendDirectory>
-    <RunicApplicationFrontendBuildCommand>bun run --bun build</RunicApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendCompositionType>HybridNotes.RaxViewsComposition</RaxApplicationFrontendCompositionType>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/../Frontend</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendBuildCommand>bun run --bun build</RaxApplicationFrontendBuildCommand>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Application.Views/Runic.Application.Views.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
   </ItemGroup>
-  <Import Project="../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
 </Project>

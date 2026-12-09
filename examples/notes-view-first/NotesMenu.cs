@@ -1,6 +1,6 @@
 using System.Windows.Input;
 using CommunityToolkit.Mvvm.Input;
-using Runic.Platform;
+using RunicArtifex.Platform;
 
 namespace NotesWindowViews;
 

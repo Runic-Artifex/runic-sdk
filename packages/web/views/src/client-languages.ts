@@ -23,10 +23,10 @@ export interface ClientLanguagesOptions {
 }
 
 // Whether `hello` reports the languages, per instance and shared by every copy of this package; absent means `true`.
-const sendKey = Symbol.for("runic.views.client-languages");
+const sendKey = Symbol.for("rax.views.client-languages");
 
 /**
- * Configures what the current instance (the page, outside `RunicInstance.run`) reports in `hello` for
+ * Configures what the current instance (the page, outside `RaxInstance.run`) reports in `hello` for
  * `client-languages/1`. Call it before the page connects, in
  * `main.ts`; a later `hello`, such as after a reconnect, uses the new value. Returns a function that restores the
  * previous configuration.

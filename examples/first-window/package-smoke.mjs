@@ -6,20 +6,20 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const example = join(root, "examples/first-window");
-const temporary = await mkdtemp(join(tmpdir(), "runic-views-package-"));
+const temporary = await mkdtemp(join(tmpdir(), "rax-views-package-"));
 const feed = join(temporary, "feed");
 const consumer = join(temporary, "consumer");
 const probes = join(temporary, "probes");
 const packageProjects = [
-  ["Runic.Navigation", "Runic.Navigation"],
-  ["Runic.Application.Views", "Runic.Application.Views"],
-  // Runic.Application.Views.CsWebUi depends on Runic.Platform for its window platform services.
-  ["Runic.Platform", "Runic.Platform"],
-  // and on Runic.Assets for embedded frontends (RunicCsWebUiHostOptions.Assets).
-  ["Runic.Assets", "Runic.Assets"],
-  // and on Runic.Platform.Runtime for unowned file dialogs (AddRunicPlatformServices(unownedFileDialogs)).
-  ["Runic.Platform.Runtime", "Runic.Platform.Runtime"],
-  ["Runic.Application.Views.CsWebUi", "Runic.Application.Views.CsWebUi"]
+  ["RunicArtifex.Navigation", "RunicArtifex.Navigation"],
+  ["RunicArtifex.Application.Views", "RunicArtifex.Application.Views"],
+  // RunicArtifex.Application.Views.CsWebUi depends on RunicArtifex.Platform for its window platform services.
+  ["RunicArtifex.Platform", "RunicArtifex.Platform"],
+  // and on RunicArtifex.Assets for embedded frontends (RaxCsWebUiHostOptions.Assets).
+  ["RunicArtifex.Assets", "RunicArtifex.Assets"],
+  // and on RunicArtifex.Platform.Runtime for unowned file dialogs (AddRaxPlatformServices(unownedFileDialogs)).
+  ["RunicArtifex.Platform.Runtime", "RunicArtifex.Platform.Runtime"],
+  ["RunicArtifex.Application.Views.CsWebUi", "RunicArtifex.Application.Views.CsWebUi"]
 ];
 let testVersion;
 
@@ -50,7 +50,7 @@ async function viewsRuntimeConsumer(manifestPath) {
 try {
   const versions = await readFile(join(root, "eng/Versions.props"), "utf8");
   const packages = await readFile(join(root, "Directory.Packages.props"), "utf8");
-  const baseVersion = versions.match(/<RunicSdkVersion>([^<]+)<\/RunicSdkVersion>/)?.[1];
+  const baseVersion = versions.match(/<RaxSdkVersion>([^<]+)<\/RaxSdkVersion>/)?.[1];
   const toolkit = packages.match(/<PackageVersion Include="CommunityToolkit.Mvvm" Version="([^"]+)"/)?.[1];
   const dependencyInjection = packages.match(/<PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="([^"]+)"/)?.[1];
   if (!baseVersion || !toolkit || !dependencyInjection) throw new Error("SDK, CommunityToolkit or dependency injection version was not found.");
@@ -60,8 +60,8 @@ try {
   // The example builds only the net10.0 assemblies; the packages also have the net11.0 ones (#1460).
   for (const [, project] of packageProjects)
     await run("dotnet", ["build", `packages/dotnet/${project}/${project}.csproj`, "-c", "Release"]);
-  // Runic.Assets packs the packer tool's build output, which the example's build does not produce.
-  await run("dotnet", ["build", "tools/Runic.Assets.Packer/Runic.Assets.Packer.csproj", "-c", "Release"]);
+  // RunicArtifex.Assets packs the packer tool's build output, which the example's build does not produce.
+  await run("dotnet", ["build", "tools/RunicArtifex.Assets.Packer/RunicArtifex.Assets.Packer.csproj", "-c", "Release"]);
   await mkdir(feed);
   for (const [, project] of packageProjects) {
     await run("dotnet", ["pack", `packages/dotnet/${project}/${project}.csproj`,
@@ -82,13 +82,13 @@ try {
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RunicApplicationFrontendCompositionType>FirstWindow.RunicViewsComposition</RunicApplicationFrontendCompositionType>
+    <RaxApplicationFrontendCompositionType>FirstWindow.RaxViewsComposition</RaxApplicationFrontendCompositionType>
     <RestoreAdditionalProjectSources>${feed}</RestoreAdditionalProjectSources>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="${toolkit}" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="${dependencyInjection}" />
-    <PackageReference Include="Runic.Application.Views.CsWebUi" Version="${testVersion}" />
+    <PackageReference Include="RunicArtifex.Application.Views.CsWebUi" Version="${testVersion}" />
   </ItemGroup>
 </Project>
 `);
@@ -107,14 +107,14 @@ try {
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RunicApplicationFrontendBuildEnabled>false</RunicApplicationFrontendBuildEnabled>
-    <RunicApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)runic-bridge/typescript</RunicApplicationFrontendGeneratedDirectory>
+    <RaxApplicationFrontendBuildEnabled>false</RaxApplicationFrontendBuildEnabled>
+    <RaxApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)rax-bridge/typescript</RaxApplicationFrontendGeneratedDirectory>
     <RestoreAdditionalProjectSources>${feed}</RestoreAdditionalProjectSources>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="${toolkit}" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="${dependencyInjection}" />
-    <PackageReference Include="Runic.Application.Views.CsWebUi" Version="${testVersion}" />
+    <PackageReference Include="RunicArtifex.Application.Views.CsWebUi" Version="${testVersion}" />
   </ItemGroup>
 </Project>
 `);
@@ -140,7 +140,7 @@ try {
     throw new Error(`The packaged CS-WebUI platform services did not report their documented results:\n${platformServices}`);
   const browser = await run("node", [join(example, "browser-smoke.mjs")], root, {
     ...process.env,
-    RUNIC_FIRST_WINDOW_DLL: join(consumer, "bin/Release/net10.0/ConsumerFirstWindow.dll")
+    RAX_FIRST_WINDOW_DLL: join(consumer, "bin/Release/net10.0/ConsumerFirstWindow.dll")
   });
   if (!browser.includes("FIRST_WINDOW_OK")) throw new Error(`Browser journey failed:\n${browser}`);
   console.log("FIRST_WINDOW_PACKAGE_OK|pack|restore|generate|failed-construction|close|close-guard|missing-bridge|platform-services|browser");

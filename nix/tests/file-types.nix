@@ -1,16 +1,16 @@
-# buildRunicApplication's file types and URL schemes: the project in tests/fixtures/nix/file-types declares
-# RunicApplicationFileTypes and RunicApplicationUrlSchemes, and the package installs their shared-mime-info
-# definitions and registers them in the desktop entry named after ApplicationId, as `dotnet runic package` does in a deb
-# or rpm (tools/dotnet-runic/Packaging, PackageManifests.MimeInfo and the MimeType= of linux/app.desktop).
-{ pkgs, runic }:
+# buildRunicArtifexApplication's file types and URL schemes: the project in tests/fixtures/nix/file-types declares
+# RaxApplicationFileTypes and RaxApplicationUrlSchemes, and the package installs their shared-mime-info
+# definitions and registers them in the desktop entry named after ApplicationId, as `dotnet rax package` does in a deb
+# or rpm (tools/RunicArtifex.Tool/Packaging, PackageManifests.MimeInfo and the MimeType= of linux/app.desktop).
+{ pkgs, runic-artifex }:
 let
   fixture = ../../tests/fixtures/nix/file-types;
-  # What `dotnet runic package` writes for the fixture's project; tests/dotnet/Runic.Application.Tool.Tests (PackageTests.cs)
+  # What `dotnet rax package` writes for the fixture's project; tests/dotnet/RunicArtifex.Application.Tool.Tests (PackageTests.cs)
   # checks the package command against the same files.
   expected = fixture + "/expected";
 in
-runic.buildRunicApplication pkgs {
-  pname = "runic-file-types-fixture";
+runic-artifex.buildRunicArtifexApplication pkgs {
+  pname = "runic-artifex-file-types-fixture";
   version = "0.0.0";
   # The flake's source has only the files Git tracks, without build output.
   src = fixture;

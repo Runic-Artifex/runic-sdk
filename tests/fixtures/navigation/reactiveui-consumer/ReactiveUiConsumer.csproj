@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Built only by package-smoke.mjs, in a temporary copy that restores the packed
-       Runic.Navigation.ReactiveUI (or, with RunicNavigationFlavor=Reactive, the
+       RunicArtifex.Navigation.ReactiveUI (or, with RaxNavigationFlavor=Reactive, the
        .Reactive package) from a local feed. It references no other Runic package. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -10,13 +10,13 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
   </PropertyGroup>
-  <ItemGroup Condition="'$(RunicNavigationFlavor)' != 'Reactive'">
-    <PackageReference Include="Runic.Navigation.ReactiveUI" Version="$(RunicPackageVersion)" />
+  <ItemGroup Condition="'$(RaxNavigationFlavor)' != 'Reactive'">
+    <PackageReference Include="RunicArtifex.Navigation.ReactiveUI" Version="$(RaxPackageVersion)" />
   </ItemGroup>
-  <ItemGroup Condition="'$(RunicNavigationFlavor)' == 'Reactive'">
-    <PackageReference Include="Runic.Navigation.ReactiveUI.Reactive" Version="$(RunicPackageVersion)" />
+  <ItemGroup Condition="'$(RaxNavigationFlavor)' == 'Reactive'">
+    <PackageReference Include="RunicArtifex.Navigation.ReactiveUI.Reactive" Version="$(RaxPackageVersion)" />
   </ItemGroup>
-  <PropertyGroup Condition="'$(RunicNavigationFlavor)' == 'Reactive'">
+  <PropertyGroup Condition="'$(RaxNavigationFlavor)' == 'Reactive'">
     <DefineConstants>$(DefineConstants);SYSTEM_REACTIVE</DefineConstants>
   </PropertyGroup>
 </Project>

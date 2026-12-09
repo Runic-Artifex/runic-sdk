@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\ComparisonContent.cs" Link="ComparisonContent.cs" />
+    <ProjectReference Include="..\..\..\..\..\..\packages\dotnet\RunicArtifex.Desktop\RunicArtifex.Desktop.csproj" />
+    <ProjectReference Include="..\..\..\..\..\..\packages\dotnet\RunicArtifex.Desktop.Kestrel\RunicArtifex.Desktop.Kestrel.csproj" />
+  </ItemGroup>
+</Project>

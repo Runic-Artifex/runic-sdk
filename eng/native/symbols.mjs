@@ -4,7 +4,7 @@
 //                                                                not have, or lacks one it has
 //   node eng/native/symbols.mjs write <library>                  writes the list from a built library
 //
-// The list is native/runic-server/abi/rax_server.symbols, one name per line, sorted. A symbol only the library has is
+// The list is native/runic-artifex-server/abi/rax_server.symbols, one name per line, sorted. A symbol only the library has is
 // an unplanned export; one only the list has is a removed function, which needs a new RAX_SERVER_ABI_VERSION
 // (include/rax_server.h) and the list updated. The exports are read from the file itself (ELF .dynsym, the Mach-O
 // symbol table, the PE export directory), so one runner can check every runtime identifier's library, as each
@@ -14,7 +14,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-export const listPath = "native/runic-server/abi/rax_server.symbols";
+export const listPath = "native/runic-artifex-server/abi/rax_server.symbols";
 const shared = /^(lib)?rax_server\.(so|dylib|dll)$/;
 
 function elf(data) {

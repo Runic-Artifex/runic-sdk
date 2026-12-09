@@ -1,16 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
-  BridgeError, FieldError, configureTranslatedText, createFieldController, createRunicInstance, describeBridgeError, fieldErrorText, formatShortcut,
-  runicText, runicTextKeys, type FieldErrorArguments, type FieldErrorReason, type RunicTextKey,
+  BridgeError, FieldError, configureTranslatedText, createFieldController, createRaxInstance, describeBridgeError, fieldErrorText, formatShortcut,
+  raxText, raxTextKeys, type FieldErrorArguments, type FieldErrorReason, type RaxTextKey,
 } from "@runic-artifex/views";
 import {
-  configureRunicViewsText, resolveRunicViewsText, runicViewsCatalog, runicViewsFieldErrorText, runicViewsMessages, runicViewsText, runicViewsTransport,
+  configureRaxViewsText, resolveRaxViewsText, raxViewsCatalog, raxViewsFieldErrorText, raxViewsMessages, raxViewsText, raxViewsTransport,
 } from "../index.js";
 
 const invalid = (reason: FieldErrorReason, args: FieldErrorArguments = {}) =>
   new FieldError("invalid-text", "English", undefined, { reason, arguments: args });
 
-describe("runic-views field errors", () => {
+describe("rax-views field errors", () => {
   // The reason, its arguments, the catalog message that gives its text, and that text in English and German.
   const cases: [FieldErrorReason, FieldErrorArguments, string, string, string][] = [
     ["required", {}, "field_required_number", "Enter a number.", "Geben Sie eine Zahl ein."],
@@ -36,39 +36,39 @@ describe("runic-views field errors", () => {
 
   it.each(cases)("%s %j", (reason, args, message, english, german) => {
     const error = invalid(reason, args);
-    const format = (runicViewsMessages as unknown as Record<string, (inputs: unknown, options: unknown) => string>)[message]!;
+    const format = (raxViewsMessages as unknown as Record<string, (inputs: unknown, options: unknown) => string>)[message]!;
     // The message's inputs: none for required, else the text and the arguments the reason has.
     const inputs = reason === "required" || reason === "no-text-form" ? undefined
       : { text: args.text, ...args.scale === undefined ? {} : { scale: args.scale }, ...args.choices === undefined ? {} : { choices: args.choices },
         ...args.patterns === undefined ? {} : { patterns: args.patterns } };
     expect(inputs === undefined ? format({ locale: "en" }, undefined) : format(inputs, { locale: "en" })).toBe(english);
-    expect(runicViewsFieldErrorText(error, "en")).toBe(english);
-    expect(runicViewsFieldErrorText(error, "de")).toBe(german);
-    expect(runicViewsFieldErrorText(error, "de-AT")).toBe(german);
+    expect(raxViewsFieldErrorText(error, "en")).toBe(english);
+    expect(raxViewsFieldErrorText(error, "de")).toBe(german);
+    expect(raxViewsFieldErrorText(error, "de-AT")).toBe(german);
   });
 
   it("covers every reason the parsers report", () => {
     const reasons: FieldErrorReason[] = ["required", "not-a-number", "not-a-whole-number", "too-many-fraction-digits", "out-of-range",
       "not-a-boolean", "not-a-choice", "not-a-date", "not-a-time", "not-a-date-time", "offset-out-of-range", "no-text-form"];
-    for (const reason of reasons) expect(runicViewsFieldErrorText(invalid(reason, { text: "x", patterns: ["p"] }), "de"), reason).toBeTypeOf("string");
+    for (const reason of reasons) expect(raxViewsFieldErrorText(invalid(reason, { text: "x", patterns: ["p"] }), "de"), reason).toBeTypeOf("string");
   });
 
   // Key coverage: every field message of the catalog is the text of a reason, so none is left over.
   it("has a reason for every field message", () => {
     const used = new Set(cases.map(([, , message]) => message));
-    expect(Object.keys(runicViewsMessages).filter(name => name.startsWith("field_")).sort()).toEqual([...used].sort());
+    expect(Object.keys(raxViewsMessages).filter(name => name.startsWith("field_")).sort()).toEqual([...used].sort());
   });
 
   it("leaves other errors and unknown reasons to their message", () => {
-    expect(runicViewsFieldErrorText(new FieldError("rejected", "No."), "de")).toBeUndefined();
-    expect(runicViewsFieldErrorText(invalid("not-a-color" as FieldErrorReason, { text: "x" }), "de")).toBeUndefined();
-    expect(runicViewsFieldErrorText(invalid("required", { expected: "colour" as never }), "de")).toBeUndefined();
+    expect(raxViewsFieldErrorText(new FieldError("rejected", "No."), "de")).toBeUndefined();
+    expect(raxViewsFieldErrorText(invalid("not-a-color" as FieldErrorReason, { text: "x" }), "de")).toBeUndefined();
+    expect(raxViewsFieldErrorText(invalid("required", { expected: "colour" as never }), "de")).toBeUndefined();
   });
 
   it("shows field errors in the page's language once configured", () => {
     let locale = "de";
     const stopText = configureTranslatedText({ resolve: () => undefined, getLocale: () => locale });
-    const stop = configureRunicViewsText();
+    const stop = configureRaxViewsText();
     try {
       const error = invalid("not-a-number", { text: "1e" });
       expect(fieldErrorText(error)).toBe("1e ist keine Zahl.");
@@ -91,41 +91,41 @@ describe("runic-views field errors", () => {
     const error = controller.current.error;
     controller.dispose();
     expect(error).toBeInstanceOf(FieldError);
-    expect(runicViewsFieldErrorText(error as FieldError, "de")).toBe("1e ist keine Zahl.");
+    expect(raxViewsFieldErrorText(error as FieldError, "de")).toBe("1e ist keine Zahl.");
   });
 });
 
 describe("Runic's page text", () => {
   // German that is the English word.
-  const sameInGerman = new Set<RunicTextKey>(["platform.alt_key", "shortcut.escape", "shortcut.tab"]);
+  const sameInGerman = new Set<RaxTextKey>(["platform.alt_key", "shortcut.escape", "shortcut.tab"]);
 
   // Key coverage: every key the page writes has a message whose English is the page's own, and German.
-  it.each(runicTextKeys.map(key => [key]))("%s", key => {
-    const english = runicText(key);
-    expect(runicViewsText(key, "en")).toBe(english);
-    const german = runicViewsText(key, "de");
+  it.each(raxTextKeys.map(key => [key]))("%s", key => {
+    const english = raxText(key);
+    expect(raxViewsText(key, "en")).toBe(english);
+    const german = raxViewsText(key, "de");
     expect(german).toBeTypeOf("string");
     expect(german!.trim().length).toBeGreaterThan(0);
     if (!sameInGerman.has(key)) expect(german).not.toBe(english);
-    expect(runicViewsText(key, "de-AT")).toBe(german);
+    expect(raxViewsText(key, "de-AT")).toBe(german);
   });
 
   // ... and the catalog's page groups have no message the page does not write.
   it("has a key for every bridge and shortcut message", () => {
-    const keys = new Set<string>(runicTextKeys.map(key => key.replace(".", "_")));
-    for (const name of Object.keys(runicViewsMessages).filter(name => name.startsWith("bridge_") || name.startsWith("shortcut_")))
+    const keys = new Set<string>(raxTextKeys.map(key => key.replace(".", "_")));
+    for (const name of Object.keys(raxViewsMessages).filter(name => name.startsWith("bridge_") || name.startsWith("shortcut_")))
       expect(keys.has(name), name).toBe(true);
   });
 
   it("leaves keys it has no message for to the English text", () => {
-    expect(runicViewsText("bridge.a_future_sentence" as RunicTextKey, "de")).toBeUndefined();
-    expect(runicViewsText("toString" as RunicTextKey, "de")).toBeUndefined();
+    expect(raxViewsText("bridge.a_future_sentence" as RaxTextKey, "de")).toBeUndefined();
+    expect(raxViewsText("toString" as RaxTextKey, "de")).toBeUndefined();
   });
 
   it("shows error sentences and shortcut labels in the page's language once configured", () => {
     let locale = "de";
     const stopText = configureTranslatedText({ resolve: () => undefined, getLocale: () => locale });
-    const stop = configureRunicViewsText();
+    const stop = configureRaxViewsText();
     try {
       expect(describeBridgeError(new BridgeError("disconnected", "x"))).toBe("Die Verbindung zur Anwendung wurde unterbrochen. Sie wird automatisch wiederhergestellt.");
       expect(describeBridgeError(new BridgeError("rejected", "Count has an invalid value.", { reason: "invalid-input" }))).toBe("Die Eingabe ist ungültig.");
@@ -143,24 +143,24 @@ describe("Runic's page text", () => {
   });
 });
 
-describe("runic-views references", () => {
-  // The reference Runic.Application.Views.Translations writes for [Required] on a member named Name.
-  const required = runicViewsTransport.createTextReference("validation_required", { field: "Name" }, { fallbackText: "Name is required." });
+describe("rax-views references", () => {
+  // The reference RunicArtifex.Application.Views.Translations writes for [Required] on a member named Name.
+  const required = raxViewsTransport.createTextReference("validation_required", { field: "Name" }, { fallbackText: "Name is required." });
 
   it("resolves the validation texts of the NuGet package", () => {
-    const reference = { ...required, catalog: runicViewsTransport.catalog, contractFingerprint: runicViewsTransport.contractFingerprint };
-    expect(resolveRunicViewsText(reference, "de")).toBe("Name ist erforderlich.");
-    expect(resolveRunicViewsText(reference, "en")).toBe("Name is required.");
-    expect(resolveRunicViewsText({ ...reference, catalog: "app" }, "de")).toBeUndefined();
-    expect(resolveRunicViewsText(null, "de")).toBeUndefined();
+    const reference = { ...required, catalog: raxViewsTransport.catalog, contractFingerprint: raxViewsTransport.contractFingerprint };
+    expect(resolveRaxViewsText(reference, "de")).toBe("Name ist erforderlich.");
+    expect(resolveRaxViewsText(reference, "en")).toBe("Name is required.");
+    expect(resolveRaxViewsText({ ...reference, catalog: "app" }, "de")).toBeUndefined();
+    expect(resolveRaxViewsText(null, "de")).toBeUndefined();
   });
 
   it("is an entry for createReferenceResolver", () => {
-    const resolve = runicViewsTransport.createReferenceResolver([runicViewsCatalog]);
-    const reference = { ...required, catalog: runicViewsTransport.catalog, contractFingerprint: runicViewsTransport.contractFingerprint };
+    const resolve = raxViewsTransport.createReferenceResolver([raxViewsCatalog]);
+    const reference = { ...required, catalog: raxViewsTransport.catalog, contractFingerprint: raxViewsTransport.contractFingerprint };
     expect(resolve(reference, { locale: "de" }).text).toBe("Name ist erforderlich.");
-    expect(runicViewsTransport.catalog).toBe("runic-views");
-    expect(runicViewsMessages.platform_untitled_file_name({ locale: "de" })).toBe("Unbenannt");
+    expect(raxViewsTransport.catalog).toBe("rax-views");
+    expect(raxViewsMessages.platform_untitled_file_name({ locale: "de" })).toBe("Unbenannt");
   });
 });
 
@@ -168,9 +168,9 @@ describe("Runic instances", () => {
   it("configures the field error text of one instance only", () => {
     const bridge = { isConnected: () => false, request: () => Promise.reject(new Error("unused")), onMessage: () => () => {},
       onConnectionChange: () => () => {} };
-    const a = createRunicInstance({ bridge }), b = createRunicInstance({ bridge });
+    const a = createRaxInstance({ bridge }), b = createRaxInstance({ bridge });
     const error = invalid("not-a-number", { text: "1e" });
-    const stop = configureRunicViewsText(a);
+    const stop = configureRaxViewsText(a);
     try {
       expect(a.run(() => fieldErrorText(error))).toBe("1e is not a number.");
       expect(b.run(() => fieldErrorText(error))).toBe("English");

@@ -16,7 +16,7 @@ import { managedGroups, managedTests, applicationFixtureCommands, testReportArgu
 
 // The projects that take longest, measured in CI (queue run 44847659246, 2026-11-21): both are [assembly: NotInParallel],
 // so they run their tests one at a time. They start first; the rest keep the solution's order.
-export const slowFirst = ["Runic.Application.Testing.Tests", "Runic.Application.Views.Desktop.Tests", "Runic.Application.Tool.Tests"];
+export const slowFirst = ["RunicArtifex.Application.Testing.Tests", "RunicArtifex.Application.Views.Desktop.Tests", "RunicArtifex.Application.Tool.Tests"];
 
 export function parseArguments(argv) {
   const options = { parallel: 1, coverage: true, groups: [] };
@@ -34,7 +34,7 @@ export function parseArguments(argv) {
 }
 
 // Every command of the groups as tasks: one per test project, and the application fixtures as one task (they build, one
-// after another, after the build job built only RunicSdk.Core.slnx). The slow projects first. `reportArguments` is
+// after another, after the build job built only RunicArtifexSdk.Core.slnx). The slow projects first. `reportArguments` is
 // plan.mjs' testReportArguments, which also clears the project's earlier results.
 export function tasks(groups, { base = root, platform = process.platform, coverage = true, reportArguments = testReportArguments } = {}) {
   const list = [];

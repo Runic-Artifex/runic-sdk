@@ -6,18 +6,18 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { crc32 } from "node:zlib";
 import { root } from "../../eng/run.mjs";
-import { generate, load, render } from "../../packages/dotnet/Runic.Application.Views/rename/old-names.mjs";
+import { generate, load, render } from "../../packages/dotnet/RunicArtifex.Application.Views/rename/old-names.mjs";
 
-// The old-name guards (D079.11): Runic.Sdk.RenamedNames.targets, which Runic.Application.Views and Runic.Desktop ship,
-// is generated from rename/old-names.json. 0.24 lists only the RUNICBRIDGE017 names of 0.7.0-preview.6 and 0.8; the
-// rename release adds old package IDs (RUNICBRIDGE085) and environment variables (RUNICBRIDGE086). These tests run the
+// The old-name guards (D079.11): RunicArtifex.Sdk.RenamedNames.targets, which RunicArtifex.Application.Views and RunicArtifex.Desktop ship,
+// is generated from rename/old-names.json. 0.24 lists only the RAXBRIDGE017 names of 0.7.0-preview.6 and 0.8; the
+// rename release adds old package IDs (RAXBRIDGE085) and environment variables (RAXBRIDGE086). These tests run the
 // generator with a test-only list as well as the shipped one.
-const inputFile = resolve(root, "packages/dotnet/Runic.Application.Views/rename/old-names.json");
+const inputFile = resolve(root, "packages/dotnet/RunicArtifex.Application.Views/rename/old-names.json");
 const shipped = load(inputFile);
 let directory;
 
 before(() => {
-  directory = mkdtempSync(join(tmpdir(), "runic-old-name-guards-"));
+  directory = mkdtempSync(join(tmpdir(), "rax-old-name-guards-"));
 });
 
 after(() => {
@@ -50,12 +50,12 @@ function fixture(name, input, body) {
   const project = join(directory, name);
   for (const copy of ["views", "desktop"]) {
     mkdirSync(join(project, copy), { recursive: true });
-    writeFileSync(join(project, copy, "Runic.Sdk.RenamedNames.targets"), render(input));
+    writeFileSync(join(project, copy, "RunicArtifex.Sdk.RenamedNames.targets"), render(input));
   }
   writeFileSync(join(project, "App.proj"), `<Project>
 ${body}
-  <Import Project="views/Runic.Sdk.RenamedNames.targets" Condition="'$(_RunicSdkRenamedNamesImported)' != 'true'" />
-  <Import Project="desktop/Runic.Sdk.RenamedNames.targets" Condition="'$(_RunicSdkRenamedNamesImported)' != 'true'" />
+  <Import Project="views/RunicArtifex.Sdk.RenamedNames.targets" Condition="'$(_RaxSdkRenamedNamesImported)' != 'true'" />
+  <Import Project="desktop/RunicArtifex.Sdk.RenamedNames.targets" Condition="'$(_RaxSdkRenamedNamesImported)' != 'true'" />
   <Target Name="PrepareForBuild" />
   <Target Name="ResolvePackageAssets" />
 </Project>
@@ -85,18 +85,18 @@ function run(project, env = {}) {
 
 test("the shipped guard files match old-names.json", () => {
   assert.deepEqual(shipped.outputs.map(path => path.slice(root.length + 1).replaceAll("\\", "/")), [
-    "packages/dotnet/Runic.Application.Views/build/Runic.Sdk.RenamedNames.targets",
-    "packages/dotnet/Runic.Desktop/buildTransitive/Runic.Sdk.RenamedNames.targets",
+    "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Sdk.RenamedNames.targets",
+    "packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Sdk.RenamedNames.targets",
   ]);
   assert.deepEqual(generate(inputFile, { check: true }), [],
-    "Regenerate with node packages/dotnet/Runic.Application.Views/rename/old-names.mjs");
-  const views = readFileSync(resolve(root, "packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets"), "utf8");
-  const desktop = readFileSync(resolve(root, "packages/dotnet/Runic.Desktop/buildTransitive/Runic.Desktop.targets"), "utf8");
+    "Regenerate with node packages/dotnet/RunicArtifex.Application.Views/rename/old-names.mjs");
+  const views = readFileSync(resolve(root, "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets"), "utf8");
+  const desktop = readFileSync(resolve(root, "packages/dotnet/RunicArtifex.Desktop/buildTransitive/RunicArtifex.Desktop.targets"), "utf8");
   for (const targets of [views, desktop])
-    assert.match(targets, /<Import Project="\$\(MSBuildThisFileDirectory\)Runic\.Sdk\.RenamedNames\.targets" Condition="'\$\(_RunicSdkRenamedNamesImported\)' != 'true'" \/>/);
+    assert.match(targets, /<Import Project="\$\(MSBuildThisFileDirectory\)RunicArtifex\.Sdk\.RenamedNames\.targets" Condition="'\$\(_RaxSdkRenamedNamesImported\)' != 'true'" \/>/);
   // 0.24 ships the package and environment lists empty; the rename release fills them.
   assert.deepEqual([shipped.input.packages, shipped.input.environment], [[], []]);
-  assert.deepEqual(shipped.input.family.diagnostics, { packages: "RUNICBRIDGE085", msbuild: "RUNICBRIDGE017", environment: "RUNICBRIDGE086" });
+  assert.deepEqual(shipped.input.family.diagnostics, { packages: "RAXBRIDGE085", msbuild: "RAXBRIDGE017", environment: "RAXBRIDGE086" });
 });
 
 test("the generator rejects an invalid list", () => {
@@ -110,7 +110,7 @@ test("the generator rejects an invalid list", () => {
 test("empty lists report nothing", () => {
   const result = run(fixture("empty", withLists({}), oldNames), { RUNIC_EXAMPLE_SET: "1" });
   assert.equal(result.status, 0, result.output);
-  assert.doesNotMatch(result.output, /RUNICBRIDGE/, result.output);
+  assert.doesNotMatch(result.output, /RAXBRIDGE/, result.output);
 });
 
 test("the shipped list reports nothing for a project without old names", () => {
@@ -120,7 +120,7 @@ test("the shipped list reports nothing for a project without old names", () => {
     <ApplicationId>org.example.app</ApplicationId>
   </PropertyGroup>`), { RUNIC_EXAMPLE_SET: "1" });
   assert.equal(result.status, 0, result.output);
-  assert.doesNotMatch(result.output, /RUNICBRIDGE/, result.output);
+  assert.doesNotMatch(result.output, /RAXBRIDGE/, result.output);
 });
 
 test("a test-only list reports each old name once and names the new one", () => {
@@ -129,18 +129,18 @@ test("a test-only list reports each old name once and names the new one", () => 
   const of = code => result.errors.filter(line => line.includes(` error ${code}:`));
   // Both copies are imported, so each name would be reported twice without the import guard.
   assert.equal(result.errors.length, 5, result.output);
-  assert.deepEqual(of("RUNICBRIDGE017").map(line => line.replace(/^.*?: error RUNICBRIDGE017: /, "").replace(/ The old name.*$/, "")), [
+  assert.deepEqual(of("RAXBRIDGE017").map(line => line.replace(/^.*?: error RAXBRIDGE017: /, "").replace(/ The old name.*$/, "")), [
     "The Runic build property RunicExampleProperty is renamed to RaxExampleProperty.",
     "The Runic build item RunicExampleItem is renamed to RaxExampleItem.",
   ]);
-  assert.match(of("RUNICBRIDGE017")[0], /rename it in App\.proj, its imports or the command line\./);
-  assert.deepEqual(of("RUNICBRIDGE085").map(line => line.match(/references the package (\S+), directly or through another package\. It is renamed to (\S+), and/)?.slice(1)), [
+  assert.match(of("RAXBRIDGE017")[0], /rename it in App\.proj, its imports or the command line\./);
+  assert.deepEqual(of("RAXBRIDGE085").map(line => line.match(/references the package (\S+), directly or through another package\. It is renamed to (\S+), and/)?.slice(1)), [
     ["Runic.Example.Direct", "RunicArtifex.Example.Direct"],
     ["Runic.Example.Transitive", "RunicArtifex.Example.Transitive"],
   ]);
-  assert.match(of("RUNICBRIDGE085")[0], /Run rax migrate \(dnx RunicArtifex\.Tool migrate without a tool manifest\)/);
-  assert.equal(of("RUNICBRIDGE086").length, 1, result.output);
-  assert.match(of("RUNICBRIDGE086")[0], /The environment variable RUNIC_EXAMPLE_SET is renamed to RAX_EXAMPLE_SET\. The old name no longer applies; set RAX_EXAMPLE_SET instead/);
+  assert.match(of("RAXBRIDGE085")[0], /Run rax migrate \(dnx RunicArtifex\.Tool migrate without a tool manifest\)/);
+  assert.equal(of("RAXBRIDGE086").length, 1, result.output);
+  assert.match(of("RAXBRIDGE086")[0], /The environment variable RUNIC_EXAMPLE_SET is renamed to RAX_EXAMPLE_SET\. The old name no longer applies; set RAX_EXAMPLE_SET instead/);
 });
 
 test("a design-time build reports nothing", () => {
@@ -180,7 +180,7 @@ test("a restored package graph reports an old ID that another package brings in"
   mkdirSync(feed, { recursive: true });
   nupkg(join(feed, "Example.Direct.1.0.0.nupkg"), "Example.Direct", ["Runic.Example.Transitive"]);
   nupkg(join(feed, "Runic.Example.Transitive.1.0.0.nupkg"), "Runic.Example.Transitive");
-  writeFileSync(join(project, "Runic.Sdk.RenamedNames.targets"), render(withLists({ packages: testLists.packages })));
+  writeFileSync(join(project, "RunicArtifex.Sdk.RenamedNames.targets"), render(withLists({ packages: testLists.packages })));
   writeFileSync(join(project, "NuGet.config"), `<configuration><packageSources><clear /><add key="feed" value="feed" /></packageSources></configuration>\n`);
   writeFileSync(join(project, "App.csproj"), `<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -192,7 +192,7 @@ test("a restored package graph reports an old ID that another package brings in"
   <ItemGroup>
     <PackageReference Include="Example.Direct" Version="1.0.0" />
   </ItemGroup>
-  <Import Project="Runic.Sdk.RenamedNames.targets" />
+  <Import Project="RunicArtifex.Sdk.RenamedNames.targets" />
 </Project>
 `);
   const result = spawnSync("dotnet", ["msbuild", join(project, "App.csproj"), "-restore", "-t:ResolvePackageAssets", "-nologo",
@@ -201,5 +201,5 @@ test("a restored package graph reports an old ID that another package brings in"
   assert.notEqual(result.status, 0, output);
   const reported = output.split(/\r?\n/).filter(line => / error [A-Z]+\d+:/.test(line));
   assert.equal(reported.length, 1, output);
-  assert.match(reported[0], /error RUNICBRIDGE085: App references the package Runic\.Example\.Transitive, directly or through another package\. It is renamed to RunicArtifex\.Example\.Transitive/);
+  assert.match(reported[0], /error RAXBRIDGE085: App references the package Runic\.Example\.Transitive, directly or through another package\. It is renamed to RunicArtifex\.Example\.Transitive/);
 });

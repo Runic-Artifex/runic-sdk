@@ -1,0 +1,67 @@
+<Project>
+  <!-- Runic Desktop serves a page that loads webui.js and its Views client. The
+       client is copied as rax-views.js, the host-neutral name a page loads on
+       every host, when RaxApplicationHost is desktop. RaxViewsResolveHost in
+       RunicArtifex.Application.Views sets RaxApplicationHost to the only host
+       referenced before the build. The package keeps the source as
+       www/rax-desktop-views.js; 0.23 no longer copies it under that name (D072.11). -->
+  <PropertyGroup>
+    <_RaxApplicationHostNames>$(_RaxApplicationHostNames);desktop</_RaxApplicationHostNames>
+    <!-- The Views www/ mirror runs these first and records rax-views.js, so
+         it deletes a copy that no host makes any more. -->
+    <_RaxApplicationHostCopyTargets>$(_RaxApplicationHostCopyTargets);RaxViewsCopyDesktopClient</_RaxApplicationHostCopyTargets>
+    <_RaxApplicationHostPublishCopyTargets>$(_RaxApplicationHostPublishCopyTargets);RaxViewsCopyDesktopClientForPublish</_RaxApplicationHostPublishCopyTargets>
+    <!-- RaxApplicationFrontendDelivery=Embedded stages the client with the frontend instead of copying it. -->
+    <_RaxApplicationHostStageTargets>$(_RaxApplicationHostStageTargets);RaxViewsStageDesktopClient</_RaxApplicationHostStageTargets>
+  </PropertyGroup>
+  <!-- RaxDesktopRegionHost=false: the application's pages declare no hosted regions, so the host need not follow them
+       (region/1); a trimmed or NativeAOT build then drops the region host. The application's choice, so it applies to
+       every build, and dotnet run shows the same behaviour as the publish. -->
+  <ItemGroup Condition="'$(RaxDesktopRegionHost)' == 'false'">
+    <RuntimeHostConfigurationOption Include="RunicArtifex.Application.Views.Desktop.RegionHost" Value="false" Trim="true" />
+  </ItemGroup>
+  <!-- The live frontend directory of dotnet rax dev (DevelopmentAssets) is for its untrimmed development builds: a
+       trimmed or NativeAOT publish turns it off, so the trimmer removes it and its file watcher. Only the publish:
+       before PrepareForILLink (ILLink and ILC 10) or _PrepareTrimConfiguration (ILLink and ILC 11, #1456), whichever
+       computes the trimmer's feature settings first, never in a build, so a project that sets PublishAot or
+       PublishTrimmed keeps the live directory in its builds and in their runtimeconfig.json. -->
+  <Target Name="_RaxViewsDesktopPublishFeatureSwitches" BeforeTargets="PrepareForILLink;_PrepareTrimConfiguration">
+    <ItemGroup>
+      <RuntimeHostConfigurationOption Include="RunicArtifex.Application.Views.Desktop.DevelopmentAssets" Value="false" Trim="true" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RaxViewsStageDesktopClient" Condition="'$(RaxApplicationFrontendBootstrap)' != 'true'">
+    <ItemGroup>
+      <_RaxViewsEmbeddedHostFile Include="$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../www/rax-desktop-views.js'))" RaxFrontendPath="rax-views.js"
+          Condition="'$(RaxApplicationHost)' == 'desktop'" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RaxViewsCopyDesktopClient" AfterTargets="Build"
+          Condition="'$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxApplicationFrontendEmbedded)' != 'true'">
+    <!-- The web root of RunicArtifex.Application.Views (RaxApplicationFrontendWebRoot, normalized), final when the target runs. -->
+    <PropertyGroup>
+      <_RaxViewsHostWebRoot>$([MSBuild]::ValueOrDefault('$(_RaxApplicationFrontendWebRoot)', 'www'))</_RaxViewsHostWebRoot>
+    </PropertyGroup>
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)../www/rax-desktop-views.js"
+          DestinationFiles="$(TargetDir)$(_RaxViewsHostWebRoot)/rax-views.js"
+          SkipUnchangedFiles="true"
+          Condition="'$(RaxApplicationHost)' == 'desktop'" />
+    <ItemGroup Condition="'$(RaxApplicationHost)' == 'desktop'">
+      <_RaxBridgeWwwFile Include="$(TargetDir)$(_RaxViewsHostWebRoot)/rax-views.js" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RaxViewsCopyDesktopClientForPublish" AfterTargets="Publish"
+          Condition="'$(RaxApplicationFrontendBootstrap)' != 'true' and '$(_RaxApplicationFrontendEmbedded)' != 'true'">
+    <!-- The web root of RunicArtifex.Application.Views (RaxApplicationFrontendWebRoot, normalized), final when the target runs. -->
+    <PropertyGroup>
+      <_RaxViewsHostWebRoot>$([MSBuild]::ValueOrDefault('$(_RaxApplicationFrontendWebRoot)', 'www'))</_RaxViewsHostWebRoot>
+    </PropertyGroup>
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)../www/rax-desktop-views.js"
+          DestinationFiles="$(PublishDir)$(_RaxViewsHostWebRoot)/rax-views.js"
+          SkipUnchangedFiles="true"
+          Condition="'$(RaxApplicationHost)' == 'desktop'" />
+    <ItemGroup Condition="'$(RaxApplicationHost)' == 'desktop'">
+      <_RaxBridgePublishedWwwFile Include="$(PublishDir)$(_RaxViewsHostWebRoot)/rax-views.js" />
+    </ItemGroup>
+  </Target>
+</Project>

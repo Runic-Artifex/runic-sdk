@@ -1,7 +1,7 @@
 // VS Code's JavaScript debugger (vscode-js-debug's standalone DAP server) against a CDP endpoint, driven as VS Code drives
 // a `"type": "chrome", "request": "attach"` configuration: the parent session, then a child session per page
-// (startDebugging), which gets the breakpoints again when a new page replaces its target. The scenarios use the runic-app
-// template's React page under `dotnet runic dev` (#1029): breakpoints through Vite's source maps hit from a click, stepping,
+// (startDebugging), which gets the breakpoints again when a new page replaces its target. The scenarios use the rax-app
+// template's React page under `dotnet rax dev` (#1029): breakpoints through Vite's source maps hit from a click, stepping,
 // conditions, logpoints, exceptions, console output, locals and hover, a breakpoint in the first render after a reload,
 // a breakpoint and a logpoint in a module that loads after thousands of others (#1051), HMR, the Window restarting
 // under dotnet watch, and another client taking WebKit's inspector from the adapter (D068.1). Each prints PASS or FAIL
@@ -10,7 +10,7 @@
 //          [--restart-file <a .cs file of the application>] [--inspector <WebKit inspector host:port>] [--modules <count>]
 //          [--per-script-sourcemaps auto|yes|no] [--only a,b] [--trace <js-debug log file>]
 // With --launch, js-debug instead launches Chrome at that address, as the template's `"request": "launch"` configuration
-// "Window in Chrome" does for `dotnet runic dev --browser` (#1031): the same scenarios on Chromium.
+// "Window in Chrome" does for `dotnet rax dev --browser` (#1031): the same scenarios on Chromium.
 //        node dap-scenarios.mjs --jsdebug <js-debug dir> --launch <url> --frontend <Frontend dir> [--browser <executable>] …
 // --launch-file instead launches Chrome at a local page, as the configuration's "file" does: dev --browser's code file (#1187).
 // --browser-arg=<argument> adds an argument to that Chrome's command line.
@@ -109,7 +109,7 @@ class Dap {
   }
   noEvent(event, ms) { return this.wait(event, () => true, ms).then(() => false, () => true); }
 }
-const init = { clientID: "runic-webkit-cdp", adapterID: a.type, linesStartAt1: true, columnsStartAt1: true, pathFormat: "path", supportsVariableType: true, supportsStartDebuggingRequest: true };
+const init = { clientID: "rax-webkit-cdp", adapterID: a.type, linesStartAt1: true, columnsStartAt1: true, pathFormat: "path", supportsVariableType: true, supportsStartDebuggingRequest: true };
 
 // Every page js-debug attaches to is a child session (startDebugging), as in VS Code. The first is the scenarios'
 // session; a later one (another Window) gets the breakpoints VS Code would send it. A Window restart keeps the session.

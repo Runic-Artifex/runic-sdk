@@ -7,6 +7,6 @@
   <!-- A local type makes WPF compile its temporary *_wpftmp assembly. The
        markup compiler resolves rv: through the package's XmlnsDefinition. -->
   <local:EditorHost>
-    <rv:RunicViewHost />
+    <rv:RaxViewHost />
   </local:EditorHost>
 </Window>

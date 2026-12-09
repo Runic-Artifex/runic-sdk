@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "interactions.a-reply-from-another-connection-is-stale.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "interactions",
   "roles": ["producer"],
   "description": "The connection is part of a request's identity: a reply that repeats every member of the request but comes from another connection of the window is stale and settles nothing, and the reply of the presentation's own connection is then ok.",

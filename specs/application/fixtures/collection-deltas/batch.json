@@ -14,13 +14,13 @@
         { "batch": [{ "op": "removeAt", "index": 1 }] }
       ],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 4, "changes": [
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 4, "changes": [
           { "field": "rows", "kind": "replace", "index": 2, "oldIndex": 2, "keys": ["3"], "items": [{ "id": 3, "label": "three b" }] },
           { "field": "rows", "kind": "move", "index": 1, "oldIndex": 2, "keys": ["3"], "items": [] },
           { "field": "rows", "kind": "remove", "index": 0, "oldIndex": 0, "keys": ["1"], "items": [] },
           { "field": "rows", "kind": "add", "index": 2, "oldIndex": -1, "keys": ["4"], "items": [{ "id": 4, "label": "four" }] }
         ] },
-        { "__runicDelta": 1, "baseRevision": 4, "revision": 5, "changes": [
+        { "__raxDelta": 1, "baseRevision": 4, "revision": 5, "changes": [
           { "field": "rows", "kind": "remove", "index": 1, "oldIndex": 1, "keys": ["2"], "items": [] }
         ] }
       ],

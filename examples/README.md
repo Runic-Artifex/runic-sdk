@@ -7,8 +7,8 @@ TypeScript clients. To start a new application, use the
 
 - [First Window](first-window/README.md) introduces one Window, ViewModel, and frontend client.
 - [First Window on Runic Desktop](first-window-desktop/README.md) hosts the same counter with Runic Desktop and ReactiveUI.
-- [Attachments](attachments/README.md) shows an avatar that the ViewModel draws and uploads files from the page, with `RunicBlob` and `RunicUpload` on Runic Desktop.
-- [Side panel](side-panel/README.md) opens a debug panel beside an 860 × 640 window, which grows instead of the panel covering the page, from the ViewModel through `IRunicWindowPresentation`, and falls back to an overlay where the window cannot grow.
+- [Attachments](attachments/README.md) shows an avatar that the ViewModel draws and uploads files from the page, with `RaxBlob` and `RaxUpload` on Runic Desktop.
+- [Side panel](side-panel/README.md) opens a debug panel beside an 860 × 640 window, which grows instead of the panel covering the page, from the ViewModel through `IRaxWindowPresentation`, and falls back to an overlay where the window cannot grow.
 - [Status icon](status-icon/README.md) starts without a window and opens one from its status icon and menu.
 - [Multi-window project](multi-window/README.md) opens Windows from a ReactiveUI ViewModel, shares state across Windows, stores app settings next to the desktop's preferences, and is translated into English, German and Arabic with one Runic Translations catalog for the page, the ViewModels and the menu bar.
 - [Hosted windows](hosted-windows/README.md) is a shell that shows another Runic application's windows as its own: the counter it hosts gets its menu bar and dialogs through the shell, follows the shell's language and theme, and is limited by the shell's policy.
@@ -18,11 +18,11 @@ TypeScript clients. To start a new application, use the
 - [Split CI](split-ci/README.md) runs the tests and builds the web bundle on Linux runners, and packages the application for Windows and Linux from that bundle without Node.js, with workflows for GitHub Actions, Gitea and Forgejo.
 - [Invoice grid](invoice-grid/README.md) edits an address and the cells of an invoice's lines as fields, with drafts, validation messages and conflicts.
 - [CommunityToolkit Notes](notes-view-first/README.md) shows nested content, View scopes, and typed writes.
-- [Reactive Notes](notes-reactive-views/README.md) navigates ReactiveUI ViewModels with RunicNavigator: master/detail with a result, a leave guard asked through an `Interaction`, and multiple Views over a model.
+- [Reactive Notes](notes-reactive-views/README.md) navigates ReactiveUI ViewModels with RaxNavigator: master/detail with a result, a leave guard asked through an `Interaction`, and multiple Views over a model.
 - [Document tabs](document-tabs/README.md) opens and closes document tabs at run time, each a navigation region with its own back stack, in a React page.
 - [DynamicData](dynamicdata/README.md) presents a 100,000-row cache through independent, keyed viewports.
 - [Query collections](query-collections/README.md) sorts, filters and scrolls 100,000 rows that stay in .NET, with variable row heights and scroll to a row.
-- [WPF navigation](wpf-navigation/README.md) navigates a plain WPF app with Runic.Navigation.Wpf alone, has a ReactiveUI variant on Runic.Navigation.ReactiveUI, and [compares it](wpf-navigation/COMPARISON.md) with Prism, ReactiveUI and CrissCross.
+- [WPF navigation](wpf-navigation/README.md) navigates a plain WPF app with RunicArtifex.Navigation.Wpf alone, has a ReactiveUI variant on RunicArtifex.Navigation.ReactiveUI, and [compares it](wpf-navigation/COMPARISON.md) with Prism, ReactiveUI and CrissCross.
 - [Hybrid WPF editor](wpf-hybrid-editor/README.md) replaces one editor with a Runic web View while retaining the native shell, shared model, services and navigation entry.
 
 The examples build the Runic packages from source with `ProjectReference` and

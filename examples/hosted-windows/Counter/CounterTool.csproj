@@ -1,49 +1,49 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RunicImportDesktopTargets>true</RunicImportDesktopTargets>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RunicApplicationFrontendCompositionType>CounterTool.RunicViewsComposition</RunicApplicationFrontendCompositionType>
-    <RunicApplicationFrontendBuildCommand>bun run --bun build</RunicApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendCompositionType>CounterTool.RaxViewsComposition</RaxApplicationFrontendCompositionType>
+    <RaxApplicationFrontendBuildCommand>bun run --bun build</RaxApplicationFrontendBuildCommand>
     <!-- Hosted mode is experimental (docs/experimental.md). -->
-    <NoWarn>$(NoWarn);RUNICDESK103</NoWarn>
+    <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">
+  <PropertyGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
     <OutputType>Library</OutputType>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="ReactiveUI" />
-    <!-- Runic Translations: one catalog, Frontend/translations/runic.json, for the page and the menu bar. -->
-    <PackageReference Include="Runic.Translations" />
-    <PackageReference Include="Runic.Translations.Build" PrivateAssets="all" />
-    <RunicTranslationProject Include="Frontend/translations/runic.json" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Desktop.Kestrel/Runic.Desktop.Kestrel.csproj" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Application.Views.Desktop/Runic.Application.Views.Desktop.csproj" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Application.Views.ReactiveUI/Runic.Application.Views.ReactiveUI.csproj" />
+    <!-- Runic Translations: one catalog, Frontend/translations/rax.json, for the page and the menu bar. -->
+    <PackageReference Include="RunicArtifex.Translations" />
+    <PackageReference Include="RunicArtifex.Translations.Build" PrivateAssets="all" />
+    <RaxTranslationProject Include="Frontend/translations/rax.json" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- The tests are their own project. -->
     <Compile Remove="Tests/**" />
     <None Remove="Tests/**" />
   </ItemGroup>
-  <ItemGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
     <Compile Remove="Program.cs" />
   </ItemGroup>
-  <PropertyGroup Condition="'$(RunicApplicationFrontendBootstrap)' != 'true'">
-    <!-- The catalog's ESM for the page, which Frontend/build.mjs bundles from Frontend/.runic/translations
+  <PropertyGroup Condition="'$(RaxApplicationFrontendBootstrap)' != 'true'">
+    <!-- The catalog's ESM for the page, which Frontend/build.mjs bundles from Frontend/.rax/translations
          (examples/multi-window explains the three properties and the target below). -->
-    <RunicTranslationsEmitEsm>true</RunicTranslationsEmitEsm>
-    <RunicApplicationFrontendTranslations>true</RunicApplicationFrontendTranslations>
+    <RaxTranslationsEmitEsm>true</RaxTranslationsEmitEsm>
+    <RaxApplicationFrontendTranslations>true</RaxApplicationFrontendTranslations>
   </PropertyGroup>
   <Target Name="RestoreTranslationsTool" AfterTargets="PrepareForBuild"
-          Condition="'$(RunicTranslationsEmitEsm)' == 'true'"
+          Condition="'$(RaxTranslationsEmitEsm)' == 'true'"
           Inputs="../../../.config/dotnet-tools.json" Outputs="$(IntermediateOutputPath)translations-tool.stamp">
     <Exec Command="dotnet tool restore" WorkingDirectory="$(MSBuildProjectDirectory)" StandardOutputImportance="low" />
     <Touch Files="$(IntermediateOutputPath)translations-tool.stamp" AlwaysCreate="true" />
   </Target>
-  <Import Project="../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
-  <Import Project="../../../packages/dotnet/Runic.Application.Views.Desktop/build/Runic.Application.Views.Desktop.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/build/RunicArtifex.Application.Views.Desktop.targets" />
 </Project>

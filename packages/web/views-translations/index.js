@@ -1,28 +1,28 @@
-// Runic's own page text from the runic-views catalog (English and German): field errors, the sentences of
-// describeBridgeError and the key names of formatShortcut, and the references of Runic.Application.Views.Translations'
+// Runic's own page text from the rax-views catalog (English and German): field errors, the sentences of
+// describeBridgeError and the key names of formatShortcut, and the references of RunicArtifex.Application.Views.Translations'
 // validation texts. The catalog is imported by a relative path, so an application
-// whose Vite build uses runicTranslations({ dependencies: "auto" }) gets it regenerated with its overrides and locales.
-import { configureFieldErrorText, configureRunicText } from "@runic-artifex/views";
-import { m } from "./dist/translations/runic-views.esm-v5/messages.js";
-import * as transport from "./dist/translations/runic-views.esm-v5/transport.js";
+// whose Vite build uses raxTranslations({ dependencies: "auto" }) gets it regenerated with its overrides and locales.
+import { configureFieldErrorText, configureRaxText } from "@runic-artifex/views";
+import { m } from "./dist/translations/rax-views.esm-v5/messages.js";
+import * as transport from "./dist/translations/rax-views.esm-v5/transport.js";
 
-export { m as runicViewsMessages, transport as runicViewsTransport };
+export { m as raxViewsMessages, transport as raxViewsTransport };
 
 /** The catalog as an entry of a generated transport's `createReferenceResolver`. */
-export const runicViewsCatalog = Object.freeze({ transport, messages: m });
+export const raxViewsCatalog = Object.freeze({ transport, messages: m });
 
-/** Formats a `runic-views` reference in `locale`; `undefined` for a reference of another catalog or one it cannot format. */
-export function resolveRunicViewsText(reference, locale) {
+/** Formats a `rax-views` reference in `locale`; `undefined` for a reference of another catalog or one it cannot format. */
+export function resolveRaxViewsText(reference, locale) {
   if (typeof reference !== "object" || reference === null || reference.catalog !== transport.catalog) return undefined;
   const resolution = transport.resolveTextReference(reference, m, locale === undefined ? undefined : { locale });
   return resolution.outcome === "translated" ? resolution.text : undefined;
 }
 
-// The catalog joins lists in the message's locale (:runic:list type=disjunction).
+// The catalog joins lists in the message's locale (:rax:list type=disjunction).
 const list = items => [...(items ?? [])].map(String);
 
 /** The text of a field error in `locale`, as `configureFieldErrorText` takes it; `undefined` for a reason it has none for. */
-export function runicViewsFieldErrorText(error, locale) {
+export function raxViewsFieldErrorText(error, locale) {
   const options = locale === undefined ? undefined : { locale };
   const args = error.arguments ?? {};
   const text = args.text ?? "";
@@ -57,10 +57,10 @@ export function runicViewsFieldErrorText(error, locale) {
 }
 
 /**
- * The text of a `RunicTextKey`, such as `bridge.failed` or `shortcut.page_up`, in `locale`, as `configureRunicText`
+ * The text of a `RaxTextKey`, such as `bridge.failed` or `shortcut.page_up`, in `locale`, as `configureRaxText`
  * takes it: the catalog's message of that name; `undefined` for a key this version has no message for.
  */
-export function runicViewsText(key, locale) {
+export function raxViewsText(key, locale) {
   if (typeof key !== "string") return undefined;
   const name = key.replace(".", "_");
   const message = Object.hasOwn(m, name) ? m[name] : undefined;
@@ -68,16 +68,16 @@ export function runicViewsText(key, locale) {
 }
 
 /**
- * Shows Runic's page text with the runic-views text in the window's language, in `instance` or the current Runic
+ * Shows Runic's page text with the rax-views text in the window's language, in `instance` or the current Runic
  * instance (the page's by default): field errors (`FieldState.error`, `resolveText`) through `configureFieldErrorText`,
- * and the sentences of `describeBridgeError` and the key names of `formatShortcut` through `configureRunicText`.
+ * and the sentences of `describeBridgeError` and the key names of `formatShortcut` through `configureRaxText`.
  * Returns a function that removes both. Replaces an earlier configuration of those hooks in that instance; an
- * application with texts of its own calls `runicViewsFieldErrorText` and `runicViewsText` from its hooks instead.
+ * application with texts of its own calls `raxViewsFieldErrorText` and `raxViewsText` from its hooks instead.
  */
-export function configureRunicViewsText(instance) {
+export function configureRaxViewsText(instance) {
   const configure = () => {
-    const stopFieldErrors = configureFieldErrorText(runicViewsFieldErrorText);
-    const stopText = configureRunicText(runicViewsText);
+    const stopFieldErrors = configureFieldErrorText(raxViewsFieldErrorText);
+    const stopText = configureRaxText(raxViewsText);
     return () => { stopText(); stopFieldErrors(); };
   };
   return instance === undefined ? configure() : instance.run(configure);

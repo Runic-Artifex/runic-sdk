@@ -156,14 +156,14 @@ test("the anchor checker matches GitHub's heading and HTML anchors", () => {
     "## Notes",
     "## Notes",
     "### Notes 1 ##",
-    '<a id="RUNICDESK105"></a><a name="legacy"></a>',
+    '<a id="RAXDESK105"></a><a name="legacy"></a>',
     "```md\n## Fenced heading\n```",
     "    ## Indented code",
   ].join("\n");
   const readme = [
     "[ok](#local) [missing](#absent) [upper](#LOCAL)",
     "[cross](docs/guide.md#setup-and-retries-010) [repeat](docs/guide.md#notes-1) [again](docs/guide.md#notes-1-1)",
-    "[id](docs/guide.md#runicdesk105) [case](docs/guide.md#RUNICDESK105) [name](docs/guide.md#legacy)",
+    "[id](docs/guide.md#raxdesk105) [case](docs/guide.md#RAXDESK105) [name](docs/guide.md#legacy)",
     "[fenced](docs/guide.md#fenced-heading) [indented](docs/guide.md#indented-code) [gone](./docs/guide.md#gone)",
     "[line](src/index.ts#L10) [untracked](docs/missing.md#x) [external](https://example.com/a.md#x)",
     "`[code](#in-code)` ``[`double`](#in-double)``",

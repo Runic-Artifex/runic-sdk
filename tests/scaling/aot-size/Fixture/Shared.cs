@@ -1,6 +1,6 @@
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace AotSize.Models;
 
@@ -34,4 +34,4 @@ public sealed partial class Leaf : ObservableObject, IFixturePage
     [ObservableProperty] private string label = "";
 }
 
-[RunicViewContract("Page")] public sealed partial class LeafPageView : RunicView<Leaf>;
+[RaxViewContract("Page")] public sealed partial class LeafPageView : RaxView<Leaf>;

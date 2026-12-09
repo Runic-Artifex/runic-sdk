@@ -1,15 +1,15 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://runic-artifex.org/schemas/runic-assets/archive-manifest.schema.json",
-  "title": "Runic Assets archive manifest (runic-assets.json)",
-  "description": "The shape of the manifest of runic.assets.archive/1 and /2, with closed enumerations. The reader rules in archive-v1.md add what a schema cannot say: the JSON profile (UTF-8, no duplicate member names), integer lengths without a fraction or exponent, the path rules, unique paths, one entry point, contentPath's target and the ZIP entries. Members this schema does not define are ignored by readers.",
+  "$id": "https://runic-artifex.org/schemas/rax-assets/archive-manifest.schema.json",
+  "title": "Runic Assets archive manifest (rax-assets.json)",
+  "description": "The shape of the manifest of rax.assets.archive/1 and /2, with closed enumerations. The reader rules in archive-v1.md add what a schema cannot say: the JSON profile (UTF-8, no duplicate member names), integer lengths without a fraction or exponent, the path rules, unique paths, one entry point, contentPath's target and the ZIP entries. Members this schema does not define are ignored by readers.",
   "type": "object",
   "required": ["version", "assets"],
   "properties": {
-    "version": { "enum": ["runic.assets.archive/1", "runic.assets.archive/2"] },
+    "version": { "enum": ["rax.assets.archive/1", "rax.assets.archive/2"] },
     "assets": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/asset" } }
   },
-  "if": { "properties": { "version": { "const": "runic.assets.archive/1" } } },
+  "if": { "properties": { "version": { "const": "rax.assets.archive/1" } } },
   "then": { "properties": { "assets": { "items": { "not": { "required": ["contentPath"] } } } } },
   "$defs": {
     "asset": {

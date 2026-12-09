@@ -6,7 +6,7 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-17T13:31:28Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/44093502841/job/134074693218",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/44093502841/job/134074693218",
    "steps": [
     {
      "name": "Test managed desktop contracts",
@@ -20,7 +20,7 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-17T14:03:11Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/44093502841/job/134093335900",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/44093502841/job/134093335900",
    "steps": [
     {
      "name": "Require every planned verification job to pass",
@@ -34,7 +34,7 @@
    "run_attempt": 2,
    "conclusion": "success",
    "started_at": "2026-11-17T14:05:37Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/44093502841/job/134094834411",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/44093502841/job/134094834411",
    "steps": []
   },
   {
@@ -43,7 +43,7 @@
    "run_attempt": 2,
    "conclusion": "success",
    "started_at": "2026-11-17T14:42:39Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/44093502841/job/134118668157",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/44093502841/job/134118668157",
    "steps": []
   }
  ]

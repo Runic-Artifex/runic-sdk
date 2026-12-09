@@ -1,14 +1,14 @@
 using Microsoft.Extensions.DependencyInjection;
 using OperationsConsumer;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Desktop;
-using Runic.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Desktop;
+using RunicArtifex.Application.Views.ReactiveUI;
 
 var services = new ServiceCollection();
-services.AddRunicReactiveModelContext();
+services.AddRaxReactiveModelContext();
 services.AddScoped<OperationsViewModel>();
-services.AddRunicBridges();
+services.AddRaxBridges();
 await using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
 await using var desktop = await DesktopHost.StartAsync(new DesktopHostOptions { WaitForConnection = false });
 var scope = provider.CreateAsyncScope();

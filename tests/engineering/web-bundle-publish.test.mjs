@@ -45,7 +45,7 @@ const files = folder => existsSync(folder) ? readdirSync(folder, { recursive: tr
 
 test("a build writes the application's web bundle, which the schema accepts", { skip }, () => {
   mkdirSync(work, { recursive: true });
-  const result = dotnet(["build", project, "-c", configuration, `-p:RunicApplicationFrontendBundleDirectory=${bundle}`]);
+  const result = dotnet(["build", project, "-c", configuration, `-p:RaxApplicationFrontendBundleDirectory=${bundle}`]);
   assert.equal(result.status, 0, result.output);
   const manifest = JSON.parse(readFileSync(join(bundle, "web-bundle.json"), "utf8"));
   assert.deepEqual(validate(schema, manifest), []);
@@ -55,7 +55,7 @@ test("a build writes the application's web bundle, which the schema accepts", { 
   assert.equal(entry.host, "desktop");
   assert.equal(entry.project, relative(root, project).replaceAll("\\", "/"));
   // The fingerprints are the contract IR's that this build wrote.
-  const ir = JSON.parse(readFileSync(join(app, "obj", configuration, "net10.0", "runic-bridge", "contract.ir.json"), "utf8"));
+  const ir = JSON.parse(readFileSync(join(app, "obj", configuration, "net10.0", "rax-bridge", "contract.ir.json"), "utf8"));
   assert.deepEqual(entry.contracts.views, ir.views.map(view => ({ id: view.id, fingerprint: view.fingerprint })));
   assert.deepEqual(entry.contracts.views.map(view => view.id), ["FirstWindowDesktop.CounterViewModel"]);
   assert.deepEqual(files(join(bundle, entry.www)), files(join(app, "Frontend/dist")));
@@ -82,35 +82,35 @@ const publish = (output, { properties = [], env = {} } = {}) =>
     { env: { ...withoutNode(), ...env } });
 
 test("a win-x64 publish takes the page from the bundle with neither Node.js nor Bun on PATH", { skip }, () => {
-  // The prebuilt directory as an environment variable, relative to where the publish starts, as dotnet runic package
+  // The prebuilt directory as an environment variable, relative to where the publish starts, as dotnet rax package
   // can pass it before it has an option of its own.
-  const result = publish("out-win", { env: { RunicApplicationFrontendPrebuiltDirectory: "bundle" } });
+  const result = publish("out-win", { env: { RaxApplicationFrontendPrebuiltDirectory: "bundle" } });
   assert.equal(result.status, 0, result.output);
   assert.match(result.output, /Web bundle: FirstWindowDesktop takes its frontend from .*bundle\/ \(1 View matches\)/);
-  assert.doesNotMatch(result.output, /RUNICBRIDGE084|warning RUNICBRIDGE/);
+  assert.doesNotMatch(result.output, /RAXBRIDGE084|warning RAXBRIDGE/);
   const www = join(work, "out-win/www");
   const page = files(join(bundle, "projects/FirstWindowDesktop/www"));
-  assert.deepEqual(files(www), [...page, "runic-views.js"].sort());
+  assert.deepEqual(files(www), [...page, "rax-views.js"].sort());
   for (const path of page) assert.equal(readFileSync(join(www, path), "utf8"), readFileSync(join(bundle, "projects/FirstWindowDesktop/www", path), "utf8"));
   assert.ok(existsSync(join(work, "out-win/FirstWindowDesktop.exe")));
 });
 
-test("RUNICBRIDGE094: a publish after a ViewModel change stops at the check, naming the View, unless it is a warning", { skip }, () => {
+test("RAXBRIDGE094: a publish after a ViewModel change stops at the check, naming the View, unless it is a warning", { skip }, () => {
   const model = join(app, "CounterViewModel.cs");
   const source = readFileSync(model, "utf8");
   const bundled = JSON.parse(readFileSync(join(bundle, "web-bundle.json"), "utf8")).projects[0].contracts.views[0].fingerprint;
   try {
     writeFileSync(model, source.replace("    public int Count\n", "    public string Note { get; set; } = \"\";\n\n    public int Count\n"));
-    let result = publish("out-changed", { properties: [`RunicApplicationFrontendPrebuiltDirectory=${bundle}`] });
+    let result = publish("out-changed", { properties: [`RaxApplicationFrontendPrebuiltDirectory=${bundle}`] });
     assert.notEqual(result.status, 0);
-    const error = result.output.split("\n").find(line => line.includes("error RUNICBRIDGE094:"));
+    const error = result.output.split("\n").find(line => line.includes("error RAXBRIDGE094:"));
     assert.match(error, new RegExp(`FirstWindowDesktop\\.CounterViewModel is [0-9A-F]{64} in this build and ${bundled} in the bundle\\.`));
     assert.doesNotMatch(error, new RegExp(`is ${bundled} in this build`));
     assert.equal(existsSync(join(work, "out-changed/www")), false);
 
-    result = publish("out-changed", { properties: [`RunicApplicationFrontendPrebuiltDirectory=${bundle}`, "RunicApplicationFrontendPrebuiltCheck=warning"] });
+    result = publish("out-changed", { properties: [`RaxApplicationFrontendPrebuiltDirectory=${bundle}`, "RaxApplicationFrontendPrebuiltCheck=warning"] });
     assert.equal(result.status, 0, result.output);
-    assert.match(result.output, /warning RUNICBRIDGE094: .*FirstWindowDesktop\.CounterViewModel is /);
+    assert.match(result.output, /warning RAXBRIDGE094: .*FirstWindowDesktop\.CounterViewModel is /);
     assert.ok(existsSync(join(work, "out-changed/www/index.html")));
   } finally {
     writeFileSync(model, source);

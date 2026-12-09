@@ -3,10 +3,10 @@
 // application's Translations runtime. The producer pushes the window's locale; the page sets its Translations locale to
 // it and resolves every reference again, without a call per string.
 //
-// The state belongs to one Runic instance (the page's, outside `RunicInstance.run`) and is shared by every copy of this
+// The state belongs to one Runic instance (the page's, outside `RaxInstance.run`) and is shared by every copy of this
 // package on the page, like the connection state.
 import { isFieldError, type FieldError, type FieldErrorArguments } from "./field-error.js";
-import { englishRunicText, type RunicTextKey } from "./runic-text.js";
+import { englishRaxText, type RaxTextKey } from "./rax-text.js";
 import { reportBridgeError } from "./transport.js";
 import { currentSlots, runInSlots, type Slots } from "./scope.js";
 import type { TextReference } from "./wire.js";
@@ -18,9 +18,9 @@ export type { TextReference } from "./wire.js";
  * Translations:
  *
  * ```ts
- * import { m } from "virtual:runic-translations/app/messages";
- * import { configureLocaleResolver, createLocaleSource, localeDirection } from "virtual:runic-translations/app/runtime";
- * import { resolveTextReference } from "virtual:runic-translations/app/transport";
+ * import { m } from "virtual:rax-translations/app/messages";
+ * import { configureLocaleResolver, createLocaleSource, localeDirection } from "virtual:rax-translations/app/runtime";
+ * import { resolveTextReference } from "virtual:rax-translations/app/transport";
  *
  * const locale = createLocaleSource({ initialLocale: navigator.language });
  * configureLocaleResolver(locale.getLocale);
@@ -38,11 +38,11 @@ export type { TextReference } from "./wire.js";
  *
  * ```ts
  * import { configureTranslatedText } from "@runic-artifex/views";
- * import { m } from "virtual:runic-translations/app";
- * import { configureSharedLocaleResolver, createLocaleSource, localeDirection } from "virtual:runic-translations/app/runtime";
- * import * as appTransport from "virtual:runic-translations/app/transport";
- * import { m as grid } from "virtual:runic-translations/acme.grid";
- * import * as gridTransport from "virtual:runic-translations/acme.grid/transport";
+ * import { m } from "virtual:rax-translations/app";
+ * import { configureSharedLocaleResolver, createLocaleSource, localeDirection } from "virtual:rax-translations/app/runtime";
+ * import * as appTransport from "virtual:rax-translations/app/transport";
+ * import { m as grid } from "virtual:rax-translations/acme.grid";
+ * import * as gridTransport from "virtual:rax-translations/acme.grid/transport";
  *
  * const locale = createLocaleSource({ initialLocale: navigator.language });
  * configureSharedLocaleResolver(locale.getRequestedLocale);
@@ -88,16 +88,16 @@ interface TranslatedTextChannel {
   fieldErrorText?: FieldErrorText | undefined;
   // The locales each field error's throwing hook has been reported for; replaced with each configured hook.
   fieldErrorFailures?: WeakMap<object, Set<string | undefined>> | undefined;
-  runicText?: RunicText | undefined;
+  raxText?: RaxText | undefined;
   // The key and locale pairs the throwing Runic text hook has been reported for; replaced with each configured hook.
-  runicTextFailures?: Set<string> | undefined;
+  raxTextFailures?: Set<string> | undefined;
   readonly listeners: Set<() => void>;
   readonly localeListeners: Set<(locale: string | null) => void>;
   // Changes with every change of the text: listeners compare it to skip work.
   version: number;
 }
 
-const channelKey = Symbol.for("runic.views.translated-text");
+const channelKey = Symbol.for("rax.views.translated-text");
 
 function channel(slots: Slots = currentSlots()): TranslatedTextChannel {
   return (slots[channelKey] ??= { windowLocale: null, listeners: new Set(), localeListeners: new Set(), version: 0 }) as TranslatedTextChannel;
@@ -119,7 +119,7 @@ function translationsTextChannel(): TranslationsTextChannel | undefined {
   if (typeof window === "undefined") return undefined;
   try {
     const root = globalThis as Record<symbol, unknown>;
-    const key = Symbol.for("runic.translations.text");
+    const key = Symbol.for("rax.translations.text");
     let value = root[key] as Partial<TranslationsTextChannel> | null | undefined;
     if (typeof value !== "object" || value === null)
       root[key] = value = { version: 1, revision: 0, listeners: new Set() };
@@ -138,8 +138,8 @@ function translationsTextChannel(): TranslationsTextChannel | undefined {
  * (`useTextLocale`). 0 without the channel, and always in the production build, which has none.
  */
 export function translationsTextRevision(): number {
-  if (!__RUNIC_DEVELOPMENT__) return 0;
-  const revision = ((globalThis as Record<symbol, unknown>)[Symbol.for("runic.translations.text")] as { revision?: unknown } | undefined)?.revision;
+  if (!__RAX_DEVELOPMENT__) return 0;
+  const revision = ((globalThis as Record<symbol, unknown>)[Symbol.for("rax.translations.text")] as { revision?: unknown } | undefined)?.revision;
   return typeof revision === "number" ? revision : 0;
 }
 
@@ -152,7 +152,7 @@ function changed(slots: Slots): void {
 }
 
 /**
- * Connects the Translations runtime of the current instance (the page's, outside `RunicInstance.run`): `resolveText`,
+ * Connects the Translations runtime of the current instance (the page's, outside `RaxInstance.run`): `resolveText`,
  * `useText` and the framework helpers format references with it, and the window's locale, when the application sets
  * one, is passed to its `setLocale`. Returns a function that disconnects it. A later call replaces an earlier one, so a page with several catalogs passes one `resolve` for all of
  * them, such as the generated `createReferenceResolver`'s.
@@ -168,7 +168,7 @@ export function configureTranslatedText(translations: TextTranslations): () => v
   const stopLocale = translations.subscribe?.(() => { if (!stopped) changed(slots); });
   // An edited message updated in place during development renders again like a locale switch. The production build has
   // no text channel.
-  const textChannel = __RUNIC_DEVELOPMENT__ ? translationsTextChannel() : undefined;
+  const textChannel = __RAX_DEVELOPMENT__ ? translationsTextChannel() : undefined;
   const onTextChange = () => { if (!stopped) changed(slots); };
   textChannel?.listeners.add(onTextChange);
   const stop = () => {
@@ -268,7 +268,7 @@ function likelyScript(language: string, region: string | undefined): string | un
 }
 
 /**
- * The window's locale, a BCP 47 tag such as `"de"`, which the application set for this window (`IRunicWindowLocale` in
+ * The window's locale, a BCP 47 tag such as `"de"`, which the application set for this window (`IRaxWindowLocale` in
  * .NET), or `null` while it sets none and the page keeps its own (a producer of 0.16 or later, `translation-text/1`).
  */
 export function windowLocale(): string | null {
@@ -318,7 +318,7 @@ export type FieldErrorText = (error: FieldError, locale: string | undefined) => 
 
 /**
  * Sets the application's text for field errors (`FieldState.error`): {@link resolveText}, the framework packages'
- * `useText` and `runicText`, and `describeBridgeError` show a `FieldError` with it, in the window's language. Returns
+ * `useText` and `raxText`, and `describeBridgeError` show a `FieldError` with it, in the window's language. Returns
  * a function that removes it. A later call replaces an earlier one. Per instance, like `configureTranslatedText`.
  */
 export function configureFieldErrorText(text: FieldErrorText): () => void {
@@ -336,56 +336,56 @@ export function configureFieldErrorText(text: FieldErrorText): () => void {
 }
 
 /**
- * The application's text for Runic's own page text, as `configureRunicText` takes it: the text of `key` in `locale`
+ * The application's text for Runic's own page text, as `configureRaxText` takes it: the text of `key` in `locale`
  * (the locale references are shown in, {@link textLocale}), or `undefined` for Runic's English text. The keys are the
- * messages of the `runic-views` catalog, which `configureRunicViewsText()` of `@runic-artifex/views-translations`
+ * messages of the `rax-views` catalog, which `configureRaxViewsText()` of `@runic-artifex/views-translations`
  * installs in English and German. With messages of the application's own catalog:
  *
  * ```ts
- * configureRunicText((key, locale) => {
+ * configureRaxText((key, locale) => {
  *   const options = locale === undefined ? {} : { locale };
  *   if (key === "bridge.disconnected") return m.connection_lost(options);
  *   return undefined;
  * });
  * ```
  */
-export type RunicText = (key: RunicTextKey, locale: string | undefined) => string | undefined;
+export type RaxText = (key: RaxTextKey, locale: string | undefined) => string | undefined;
 
 /**
- * Sets the text of Runic's own page text (`RunicTextKey`): the sentences `describeBridgeError` writes and the key names
+ * Sets the text of Runic's own page text (`RaxTextKey`): the sentences `describeBridgeError` writes and the key names
  * `formatShortcut` writes, in the window's language. Returns a function that removes it. A later call replaces an
  * earlier one. Per instance, like `configureTranslatedText`. A hook that throws is reported once per key and locale,
  * and the English text is shown.
  */
-export function configureRunicText(text: RunicText): () => void {
-  if (typeof text !== "function") throw new TypeError("configureRunicText needs a function (key, locale) => text.");
+export function configureRaxText(text: RaxText): () => void {
+  if (typeof text !== "function") throw new TypeError("configureRaxText needs a function (key, locale) => text.");
   const slots = currentSlots();
   const state = channel(slots);
-  state.runicText = text;
-  state.runicTextFailures = new Set();
+  state.raxText = text;
+  state.raxTextFailures = new Set();
   changed(slots);
   return () => {
-    if (state.runicText !== text) return;
-    state.runicText = undefined;
+    if (state.raxText !== text) return;
+    state.raxText = undefined;
     changed(slots);
   };
 }
 
 /**
- * Runic's text for `key` in {@link textLocale}: the text `configureRunicText` gives it, or Runic's English text. The
+ * Runic's text for `key` in {@link textLocale}: the text `configureRaxText` gives it, or Runic's English text. The
  * framework helpers that subscribe to text (`useText`, `subscribeText`) render it again after a language switch.
  */
-export function runicText(key: RunicTextKey): string {
+export function raxText(key: RaxTextKey): string {
   const slots = currentSlots();
   const state = channel(slots);
-  const text = state.runicText;
+  const text = state.raxText;
   if (text !== undefined) {
     const locale = textLocale();
     try {
       const shown = text(key, locale);
       if (typeof shown === "string") return shown;
     } catch (failure) {
-      const failures = state.runicTextFailures ??= new Set();
+      const failures = state.raxTextFailures ??= new Set();
       const id = `${key}\u0000${locale ?? ""}`;
       if (!failures.has(id)) {
         failures.add(id);
@@ -393,7 +393,7 @@ export function runicText(key: RunicTextKey): string {
       }
     }
   }
-  return englishRunicText(key);
+  return englishRaxText(key);
 }
 
 const emptyArguments: FieldErrorArguments = Object.freeze({});

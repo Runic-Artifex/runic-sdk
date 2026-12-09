@@ -9,7 +9,7 @@ grow, the application shows the same content another way, usually as an overlay
 of its page.
 
 The side panel is new in 0.19 and stable since 0.22. It was experimental under
-`RUNICDESK104` in 0.19 to 0.21; that ID is
+`RAXDESK104` in 0.19 to 0.21; that ID is
 [retired](experimental.md#retired), so remove its `NoWarn` entry or
 `#pragma warning disable`. The [side panel example](../examples/side-panel/README.md)
 is an 860 × 640 window with a debug panel and the overlay fallback.
@@ -25,13 +25,13 @@ is an 860 × 640 window with a debug panel and the overlay fallback.
 
 ## Open it from a ViewModel
 
-A ViewModel asks the Window's `IRunicWindowPresentation`, which every host
-provides (register it with `AddRunicWindowService()`):
+A ViewModel asks the Window's `IRaxWindowPresentation`, which every host
+provides (register it with `AddRaxWindowService()`):
 
 ```csharp
-public sealed partial class MainViewModel(IRunicWindowPresentation window) : ObservableObject
+public sealed partial class MainViewModel(IRaxWindowPresentation window) : ObservableObject
 {
-    private IRunicSidePanel? _panel;
+    private IRaxSidePanel? _panel;
 
     [ObservableProperty] public partial bool IsDebugPanelOpen { get; private set; }
     [ObservableProperty] public partial bool ShowDebugOverlay { get; private set; }
@@ -40,15 +40,15 @@ public sealed partial class MainViewModel(IRunicWindowPresentation window) : Obs
     private async Task ShowDebugAsync(CancellationToken cancellationToken)
     {
         var result = await window.OpenSidePanelAsync(
-            new RunicSidePanelOptions { Edge = RunicSidePanelEdge.End, Width = 372, Path = "#/debug" }, cancellationToken);
-        if (result is RunicSidePanelResult.Opened { Panel: var panel })
+            new RaxSidePanelOptions { Edge = RaxSidePanelEdge.End, Width = 372, Path = "#/debug" }, cancellationToken);
+        if (result is RaxSidePanelResult.Opened { Panel: var panel })
         {
             _panel = panel;
             // Raised once, in a turn of the Window's model context, whoever closed the panel.
             panel.Closed += (_, _) => IsDebugPanelOpen = false;
             IsDebugPanelOpen = true;
         }
-        else if (result is RunicSidePanelResult.Refused { Reason: not RunicSidePanelRefusal.Closed })
+        else if (result is RaxSidePanelResult.Refused { Reason: not RaxSidePanelRefusal.Closed })
         {
             ShowDebugOverlay = true;   // Maximized, Snapped, NoRoom, Unsupported, ...
         }
@@ -65,27 +65,27 @@ public sealed partial class MainViewModel(IRunicWindowPresentation window) : Obs
 
 - `Width` is in the window's units: device-independent pixels on Windows, points
   on macOS, logical pixels on Linux. It is at least
-  `RunicSidePanelOptions.MinimumWidth` (120).
+  `RaxSidePanelOptions.MinimumWidth` (120).
 - `Edge` is `End` by default: the right edge of a left-to-right window, the left
   edge of a right-to-left one. `Left` and `Right` ignore the layout direction.
 - `Path` is a route of the application's own frontend, relative to the address
   the window's page opened with: `side-panel`, `/side-panel`,
   `side-panel?tab=log` or `#/debug` for a hash router. An absolute URL or a path
   that leaves the page's directory throws `ArgumentException`.
-- `IRunicSidePanel` moves to the other edge (`MoveToEdgeAsync`), changes its
+- `IRaxSidePanel` moves to the other edge (`MoveToEdgeAsync`), changes its
   width (`SetWidthAsync`), takes the focus (`FocusAsync`) and closes
   (`CloseAsync`, or disposing it). Move and width changes return `null` when done
   or a refusal; the panel then stays as it was. There is no splitter: an
   application that wants a resizable panel offers its own control and calls
   `SetWidthAsync`.
 - `SidePanel` on the presentation is the open panel, or `null`; `PropertyChanged`
-  reports it. `Features.HasFlag(RunicWindowPresentationFeatures.SidePanel)` says
+  reports it. `Features.HasFlag(RaxWindowPresentationFeatures.SidePanel)` says
   whether the host has a panel at all, for example to hide the command.
 
 Code that holds the `DesktopWindow` uses the same operations there:
 `DesktopWindow.OpenSidePanelAsync`, `SidePanel` and `CheckSidePanel(edge, width)`,
 which answers synchronously from the last reported state, for example to enable a
-command. The [Runic.Desktop README](../packages/dotnet/Runic.Desktop/README.md#side-panel)
+command. The [RunicArtifex.Desktop README](../packages/dotnet/RunicArtifex.Desktop/README.md#side-panel)
 describes the geometry in detail.
 
 ## The panel's page
@@ -93,7 +93,7 @@ describes the geometry in detail.
 The panel's page is a second connection of the same window, with a credential of
 its own. It binds to the same ViewModel tree as the window's page, so both show
 the same state and either runs the ViewModel's commands; edits from both are
-serialized in the window as for any two pages of one window. `IRunicConnections`
+serialized in the window as for any two pages of one window. `IRaxConnections`
 lists it.
 
 One frontend bundle usually serves both pages. Render the panel's route as the
@@ -113,16 +113,16 @@ What differs from the window's page:
 - **`window.close()`** in the panel's page closes the panel, never the window.
 - **Its `<title>`** does not rename the window. Its zoom is its own.
 - **Drops** work as on the page, through the same API and rules: files dropped
-  on the panel reach the root ViewModel's `IRunicFileDropTarget` (or
+  on the panel reach the root ViewModel's `IRaxFileDropTarget` (or
   `DesktopWindow.FilesDropped`) in the same queue as the page's, with native
-  paths, the panel page's `data-runic-drop-target` label and
-  `RunicFileDrop.InSidePanel` (`DesktopFileDropEventArgs.InSidePanel`) set. The
+  paths, the panel page's `data-rax-drop-target` label and
+  `RaxFileDrop.InSidePanel` (`DesktopFileDropEventArgs.InSidePanel`) set. The
   window sets that flag from the view that received the drop, so unlike the
   label it is trusted. Text and other content reach the panel page's own `drop`
   event, as on the page. See [Dropped files on the panel](#dropped-files-on-the-panel).
 - **Hosted regions** may be shown in the panel, as in the page.
 - **A crash** of the panel's renderer reloads the panel once; a second crash
-  closes it with `RunicSidePanelCloseReason.Crashed` and the window shrinks back.
+  closes it with `RaxSidePanelCloseReason.Crashed` and the window shrinks back.
   A reload of either page creates a new connection for that page only.
 - **Storage.** The panel shares the page's profile: cookies and `localStorage`
   are the same, `sessionStorage` is per page.
@@ -133,7 +133,7 @@ The panel's page binds to the window's ViewModel tree, so the root ViewModel
 receives its drops; route them by `InSidePanel` and the label:
 
 ```csharp
-public async ValueTask OnFilesDroppedAsync(RunicFileDrop drop, CancellationToken cancellationToken)
+public async ValueTask OnFilesDroppedAsync(RaxFileDrop drop, CancellationToken cancellationToken)
 {
     if (drop.InSidePanel && drop.Target == "attachments")
         await SidePanel.AttachAsync(drop.Files, cancellationToken);
@@ -145,7 +145,7 @@ public async ValueTask OnFilesDroppedAsync(RunicFileDrop drop, CancellationToken
 The policy is the window's, not a second one: the paths come from the native
 drop, never from the page; a frame of another origin gets none; a drop onto a
 hosted region's frame in the panel goes to that region's guest;
-`data-runic-drop-effect` chooses the effect; macOS file promises arrive as
+`data-rax-drop-effect` chooses the effect; macOS file promises arrive as
 `PromisedFiles`; in a macOS App Sandbox the drop grants access to the files while
 the application runs, and in Flatpak they are document-portal paths. Dropping a
 file never navigates the panel's page.
@@ -158,7 +158,7 @@ them:
 
 | Reason | When |
 | --- | --- |
-| `Unsupported` | No native window to grow: an installed browser after a fallback, a serve-only application, a WPF `RunicWebView` (the WPF application owns its layout and can place a second `RunicWebView` itself), CS-WebUI, a custom window host, a hosted application's window or region (`runic-host/1`), a surface that admits several clients, a transparent GTK 3 window |
+| `Unsupported` | No native window to grow: an installed browser after a fallback, a serve-only application, a WPF `RaxWebView` (the WPF application owns its layout and can place a second `RaxWebView` itself), CS-WebUI, a custom window host, a hosted application's window or region (`rax-host/1`), a surface that admits several clients, a transparent GTK 3 window |
 | `AlreadyOpen` | A panel is already open; `SidePanel` is that panel |
 | `Minimized` | The window is minimized or hidden |
 | `FullScreen` | The window is full-screen, including kiosk mode |
@@ -202,7 +202,7 @@ The enum is open: treat a reason you do not know as `Unsupported`.
   (the content view's subviews) and AT-SPI (the overlay's children).
 - **Tab** past the page's last focusable element focuses the panel's first, and
   Shift+Tab hands the focus back, in both directions.
-- `IRunicSidePanel.FocusAsync` moves the focus into the panel, for example for a
+- `IRaxSidePanel.FocusAsync` moves the focus into the panel, for example for a
   keyboard shortcut that opens it.
 
 ## Platforms
@@ -211,7 +211,7 @@ The enum is open: treat a reason you do not know as `Unsupported`.
 | --- | --- | --- |
 | Windows (WebView2) | A second WebView2 controller from the page's environment (same user data folder, browser process and profile) in a child window | `WM_NCCALCSIZE` keeps the page's pixels in place when the left edge moves. Focus moves between the views through `MoveFocusRequested` |
 | macOS (WKWebView) | A second `WKWebView` with the page's `websiteDataStore` and its own content controller | One `setFrame:display:`. While zoomed or full-screen, closing the panel takes effect on the frame the window restores to once it is back there. A script hands Tab between the views |
-| Linux (WebKitGTK, GTK 3 and GTK 4) | A related web view (same web context and web process) in a `GtkOverlay` with the page's view | X11: one move-and-resize. Wayland: the right edge only. `Runic.Desktop.Gtk4`'s window supports it; other custom window hosts refuse |
+| Linux (WebKitGTK, GTK 3 and GTK 4) | A related web view (same web context and web process) in a `GtkOverlay` with the page's view | X11: one move-and-resize. Wayland: the right edge only. `RunicArtifex.Desktop.Gtk4`'s window supports it; other custom window hosts refuse |
 | Installed browser, serve-only, WPF, CS-WebUI, custom window host, hosted window or region | — | `Unsupported` |
 
 ## Known limits
@@ -248,14 +248,14 @@ The enum is open: treat a reason you do not know as `Unsupported`.
 
 ## Testing
 
-`RunicTestWindowPresentation` (`Runic.Application.Testing`) decides the panel as
+`RaxTestWindowPresentation` (`RunicArtifex.Application.Testing`) decides the panel as
 a desktop window does: an 860-wide window at `WindowX` 530 on a 1920-wide work
 area that grows on the panel's edge and refuses in the desktop's order. Set
 `IsMaximized`, `IsSnapped`, `WorkAreaWidth` or `Features` to produce a refusal,
 `SetSidePanelRefusal(reason)` for one of your choice (such as
 `PositionUnavailable` or `LoadFailed`), and `CloseSidePanel(reason)` to close the
 panel as its page, a crash or the window would. The
-[Testing README](../packages/dotnet/Runic.Application.Testing/README.md#the-windows-presentation)
+[Testing README](../packages/dotnet/RunicArtifex.Application.Testing/README.md#the-windows-presentation)
 has the details, and the
 [example's tests](../examples/side-panel/Tests/SidePanelTests.cs) check the
 overlay fallback for every refusal.

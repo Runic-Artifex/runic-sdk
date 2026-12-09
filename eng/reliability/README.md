@@ -59,13 +59,13 @@ memory equivalence across different OS metrics is made.
 
 ## Native soak duration
 
-Publish `tests/native/Runic.Desktop.WebViewSmoke` using the same verified candidate
+Publish `tests/native/RunicArtifex.Desktop.WebViewSmoke` using the same verified candidate
 source and record its immutable artifact provenance. Use that directory and
 executable in a config with these additional fields:
 
 ```json
 {
-  "adapter": "/absolute/runic-sdk/eng/reliability/native-soak-adapter.mjs",
+  "adapter": "/absolute/sdk/eng/reliability/native-soak-adapter.mjs",
   "profile": "desktop-embedded-default",
   "durationMs": 1800000
 }
@@ -120,7 +120,7 @@ bun eng/reliability/run.mjs compare artifacts/reliability/desktop-default-baseli
 Repeat `measure` and `compare` for `desktop-minimal` and `cswebui-default`.
 Measure `desktop-default-provider` separately and compare it to the candidate
 `desktop-default` receipt using `--provider`. The footprint matrix explicitly
-sets `RunicNativeProvider=None` for the three equivalent baseline configurations;
+sets `RaxNativeProvider=None` for the three equivalent baseline configurations;
 the fourth case statically enables only the build OS provider. Dependency graphs
 assert these distinctions. Preserve build SDK/report metadata and investigate
 compiler or workload differences before attributing a performance regression.

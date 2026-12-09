@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "regions.a-close-of-the-selected-region-selects-the-next.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "regions",
   "roles": ["producer","client"],
   "description": "A close of the selected first region removes it, and the next region, now at the same index, becomes selected. A close of the selected last region selects the previous one.",

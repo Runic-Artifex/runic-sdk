@@ -13,18 +13,18 @@ test("the symbol list, the header and the Rust exports name the same functions",
   const list = listed();
   expect(list).toEqual(sorted(list));
   expect(list.every(name => name.startsWith("rax_server_"))).toBe(true);
-  const header = sorted([...read("native/runic-server/include/rax_server.h").matchAll(/^\w[\w\s*]*?\b(rax_server_\w+)\(/gm)]
+  const header = sorted([...read("native/runic-artifex-server/include/rax_server.h").matchAll(/^\w[\w\s*]*?\b(rax_server_\w+)\(/gm)]
     .map(match => match[1]));
   expect(header).toEqual(list);
-  const ffi = read("native/runic-server/src/ffi.rs");
+  const ffi = read("native/runic-artifex-server/src/ffi.rs");
   const rust = sorted([...ffi.matchAll(/#\[unsafe\(no_mangle\)\]\s*pub (?:unsafe )?extern "C" fn (\w+)/g)].map(match => match[1]));
   expect(rust).toEqual(list);
 });
 
 test("the header's and .NET's ABI versions agree with the library's, and .NET binds only listed functions", () => {
-  const version = /pub const ABI_VERSION: u32 = (\d+);/.exec(read("native/runic-server/src/ffi.rs"))[1];
-  expect(/#define RAX_SERVER_ABI_VERSION (\d+)u/.exec(read("native/runic-server/include/rax_server.h"))[1]).toBe(version);
-  const interop = read("packages/dotnet/Runic.Desktop/Internal/NativeServer/NativeServerInterop.cs");
+  const version = /pub const ABI_VERSION: u32 = (\d+);/.exec(read("native/runic-artifex-server/src/ffi.rs"))[1];
+  expect(/#define RAX_SERVER_ABI_VERSION (\d+)u/.exec(read("native/runic-artifex-server/include/rax_server.h"))[1]).toBe(version);
+  const interop = read("packages/dotnet/RunicArtifex.Desktop/Internal/NativeServer/NativeServerInterop.cs");
   expect(/internal const uint AbiVersion = (\d+);/.exec(interop)[1]).toBe(version);
   expect(/internal const string Library = "(\w+)";/.exec(interop)[1]).toBe("rax_server");
   const bound = [...interop.matchAll(/EntryPoint = "(\w+)"/g)].map(match => match[1]);

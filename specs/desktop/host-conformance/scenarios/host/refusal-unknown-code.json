@@ -1,7 +1,7 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "host.refusal-unknown-code.v1",
-  "contract": {"id":"runic-host","version":1},
+  "contract": {"id":"rax-host","version":1},
   "set": "host",
   "roles": ["host"],
   "description": "A refusal line with a code the host does not know fails the host's start with guest-refused, naming that code.",

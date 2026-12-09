@@ -1,7 +1,7 @@
 import type { sharedPageReferences } from "@runic-artifex/views";
 import type { CounterPage } from "./pages.js";
 
-// Shared clients ([RunicSharedClient]): generated references name the shared reference they extend under
+// Shared clients ([RaxSharedClient]): generated references name the shared reference they extend under
 // sharedPageReferences, so one component registers for each of its kinds without a cast.
 type ResultClient = { readonly title: string };
 export type ResultPage = { readonly kind: "orders" | "invoices"; connect(): Promise<ResultClient> };

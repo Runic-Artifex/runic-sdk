@@ -1,0 +1,67 @@
+#nullable enable
+RunicArtifex.Application.Views.Wpf.RaxWebView
+RunicArtifex.Application.Views.Wpf.RaxWebView.RaxWebView() -> void
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.Surface.get -> RunicArtifex.Desktop.DesktopSurface!
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.ViewModel.get -> TViewModel!
+RunicArtifex.Application.Views.Wpf.WpfBridgeViewExtensions
+static RunicArtifex.Application.Views.Wpf.WpfBridgeViewExtensions.CreateWpfViewAsync<TViewModel>(this System.IServiceProvider! services, RunicArtifex.Desktop.DesktopHost! desktop, RunicArtifex.Desktop.DesktopSurfaceOptions! surfaceOptions, TViewModel! viewModel, RunicArtifex.Navigation.IRaxModelContext? modelContext = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel!>!>
+RunicArtifex.Application.Views.Wpf.RaxViewHost
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ContentRoot.get -> string?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ContentRoot.set -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Error.get -> System.Exception?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Fallback.get -> object?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Fallback.set -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ModelContext.get -> RunicArtifex.Navigation.IRaxModelContext?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ModelContext.set -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHost.RaxViewHost() -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Services.get -> System.IServiceProvider?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Services.set -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHostState
+RunicArtifex.Application.Views.Wpf.RaxViewHost.StateChanged -> System.EventHandler?
+RunicArtifex.Application.Views.Wpf.RaxViewHostState.Closed = 0 -> RunicArtifex.Application.Views.Wpf.RaxViewHostState
+RunicArtifex.Application.Views.Wpf.RaxViewHostState.Failed = 3 -> RunicArtifex.Application.Views.Wpf.RaxViewHostState
+RunicArtifex.Application.Views.Wpf.RaxViewHost.State.get -> RunicArtifex.Application.Views.Wpf.RaxViewHostState
+RunicArtifex.Application.Views.Wpf.RaxViewHostState.Open = 2 -> RunicArtifex.Application.Views.Wpf.RaxViewHostState
+RunicArtifex.Application.Views.Wpf.RaxViewHostState.Opening = 1 -> RunicArtifex.Application.Views.Wpf.RaxViewHostState
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Surface.get -> RunicArtifex.Desktop.DesktopSurface?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.SurfaceOptions.get -> RunicArtifex.Desktop.DesktopSurfaceOptions?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.SurfaceOptions.set -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHost.WaitForPresentationAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.ContentRootProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.ErrorProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.FallbackProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.ModelContextProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.ServicesProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.StateProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.SurfaceOptionsProperty -> System.Windows.DependencyProperty!
+static RunicArtifex.Application.Views.Wpf.RaxViewHost.GetServices(System.Windows.DependencyObject! element) -> System.IServiceProvider?
+static RunicArtifex.Application.Views.Wpf.RaxViewHost.SetServices(System.Windows.DependencyObject! element, System.IServiceProvider? services) -> void
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.WaitForCloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Wpf.WpfPlatformServices
+static RunicArtifex.Application.Views.Wpf.WpfPlatformServices.PresentAsync(System.Windows.Window! window, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.CloseAsync(System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.RaxWindowCloseResult!>
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.ViewModelProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.StartPageProperty -> System.Windows.DependencyProperty!
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ViewModel.set -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ViewModel.get -> object?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.StartPage.get -> string?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.StartPage.set -> void
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.OpenAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ReloadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+static RunicArtifex.Application.Views.Wpf.WpfPlatformServices.ForWindow(System.Windows.Window! window) -> RunicArtifex.Platform.IWindowPlatformServices!
+RunicArtifex.Application.Views.Wpf.RaxWebView.CreateWindowHostFactory() -> RunicArtifex.Desktop.IDesktopWindowHostFactory!
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Desktop.get -> RunicArtifex.Desktop.DesktopHost?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.Desktop.set -> void
+RunicArtifex.Application.Views.Wpf.RaxViewHost.WebContent.get -> RunicArtifex.Desktop.DesktopWebContentPolicy?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.WebContent.set -> void
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.WebContent.get -> RunicArtifex.Desktop.DesktopWebContentPolicy!
+RunicArtifex.Application.Views.Wpf.WpfBridgeView<TViewModel>.WebContent.set -> void
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.DesktopProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.WebContentProperty -> System.Windows.DependencyProperty!
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ContentSecurityPolicy.get -> string?
+RunicArtifex.Application.Views.Wpf.RaxViewHost.ContentSecurityPolicy.set -> void
+static readonly RunicArtifex.Application.Views.Wpf.RaxViewHost.ContentSecurityPolicyProperty -> System.Windows.DependencyProperty!
+static RunicArtifex.Application.Views.Wpf.WpfPlatformServices.ForWindowPresentation(System.Windows.Window! window, Microsoft.Extensions.Logging.ILoggerFactory? loggerFactory = null) -> RunicArtifex.Application.Views.IRaxWindowPresentation!
+static RunicArtifex.Application.Views.Wpf.WpfPlatformServices.ForDesktopWindowOwner(System.Windows.Window! window) -> RunicArtifex.Desktop.DesktopWindowOwner!

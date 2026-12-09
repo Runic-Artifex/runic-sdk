@@ -1,5 +1,5 @@
 // @vitest-environment node
-// Trusted component mode for Angular guests (runicComponentMount) in Chromium, on a host page whose
+// Trusted component mode for Angular guests (raxComponentMount) in Chromium, on a host page whose
 // Content-Security-Policy admits no inline styles: each element's Angular application renders in its shadow root with
 // its styles as adopted stylesheets, changes nothing in the host document (no <head> or <html> change, no document
 // stylesheet, no global listener, no history entry), follows its own Bridge, and leaves nothing behind when removed.
@@ -60,7 +60,7 @@ interface ComponentTest {
 declare function testApi(): ComponentTest;
 declare const documentSpy: { mark(): void; listeners(): string[]; history(): string[] };
 
-describe.skipIf(!chromiumPath)("runicComponentMount in Chromium", () => {
+describe.skipIf(!chromiumPath)("raxComponentMount in Chromium", () => {
   let browser: Browser;
   let script: string;
   beforeAll(async () => {

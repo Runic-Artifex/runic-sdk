@@ -4,7 +4,7 @@
 // connected, and a released View is expected after navigation, so it is not reported as a diagnostic.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { BridgeError, BridgeOperationUncertainError, bridgeSuccess, onBridgeDiagnostic, type BridgeDiagnostic, type RunicBridgeClient } from "../dist/index.js";
+import { BridgeError, BridgeOperationUncertainError, bridgeSuccess, onBridgeDiagnostic, type BridgeDiagnostic, type RaxBridgeClient } from "../dist/index.js";
 import { bridgeOperations, connectView } from "../dist/generated.js";
 import * as bridgeWire from "../dist/wire.js";
 import { createMockBridge, installMockBridge, type MockBridge } from "../dist/mock.js";
@@ -12,7 +12,7 @@ import { createMockBridge, installMockBridge, type MockBridge } from "../dist/mo
 type PageState = { readonly title: string };
 const contract = "Tests.Page:fixture";
 const members = { title: bridgeWire.string };
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 
 function fresh(bridge: MockBridge = createMockBridge()): MockBridge {
   const host = globalThis as unknown as Record<symbol, { dispose?: () => void } | undefined>;
@@ -111,14 +111,14 @@ test("a View connecting to a released route is released and reports nothing", as
 test("an empty reply is an invalid response on every request kind", async () => {
   const mock = createMockBridge();
   let empty = false;
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => mock.isConnected(),
     request: text => empty && (JSON.parse(text) as { route?: string }).route === "page" ? Promise.resolve("") : mock.request(text),
     onMessage: listener => mock.onMessage(listener),
     onConnectionChange: listener => mock.onConnectionChange(listener),
   };
   fresh(mock);
-  (globalThis as { __runicBridge?: RunicBridgeClient }).__runicBridge = bridge;
+  (globalThis as { __raxBridge?: RaxBridgeClient }).__raxBridge = bridge;
   mock.view("page", { state: { title: "detail" }, checkedFields: ["title"] });
   const client = await connect();
   empty = true;

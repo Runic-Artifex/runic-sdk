@@ -69,7 +69,7 @@ delivers each push at once (see [Testing](#testing)).
 
 ### Scoped commands
 
-A command marked `[RunicPresentationScoped]` in .NET (a command property or a
+A command marked `[RaxPresentationScoped]` in .NET (a command property or a
 CommunityToolkit `[RelayCommand]` method) runs only for the presentation it was
 issued for: a wizard's **Next** clicked twice before the next page rendered
 advances once. The generated client lists such commands in `scopedCommands`,
@@ -77,20 +77,20 @@ and with a .NET host of 0.15 or later (the `hello` feature
 `presentation-epoch/1`) each call sends the epoch of the state its client's
 subscribers last received, which is the page on screen, not a newer state that
 waits for the next animation frame. When the application renewed the
-presentation meanwhile (`RunicPresentation.Renew`, or content presented again),
+presentation meanwhile (`RaxPresentation.Renew`, or content presented again),
 .NET runs nothing and answers `superseded`. Such a call resolves like one that
 ran: once the route reached the reply's revision, with the current state
 (`commandOutcome` resolves `bridgeSuccess(state)`). It reports no diagnostic,
 and `useCommand`, `injectCommand` and `createCommandController` show no error.
 A caller that must know compares the state it got. In development, the state
-inspector of `@runic-artifex/vite-plugin-runic` lists it. Other commands, setters,
+inspector of `@runic-artifex/vite-plugin-rax` lists it. Other commands, setters,
 operation starts and interactions are not scoped. With an earlier host, scoped
 commands run as plain commands.
 
 ### Presented states and window close
 
 With a .NET host of 0.15 or later (the `hello` feature `presented/1`), .NET can
-wait until the page shows a state: `RunicPresentation.WaitForPresentedAsync`
+wait until the page shows a state: `RaxPresentation.WaitForPresentedAsync`
 asks each page that presents the ViewModel's route, and the client answers once
 the route reached the asked revision, the state was delivered to its
 subscribers and one animation frame passed, so the browser rendered it. A route
@@ -154,7 +154,7 @@ request ([Testing](#testing)).
 
 ### Region collections
 
-A .NET `[RunicRegionCollection]` property, such as document tabs that each keep
+A .NET `[RaxRegionCollection]` property, such as document tabs that each keep
 their own back stack, is a `RegionCollection<R>` in the state: `regions`, each
 `{ key, content }`, and `selected`, the index of the selected region or `null`
 without regions. `key` identifies a region for as long as it exists, so key a
@@ -170,7 +170,7 @@ that highlights it shows the kept tab after a veto.
 `regionEntries(collection)` lists the regions with their `index` and whether
 each is `selected`, and `selectedRegion(collection)` returns the selected one.
 The framework adapters' `RegionOutlets` renders one outlet per region. See
-[Region collections](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#region-collections)
+[Region collections](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#region-collections)
 for the .NET side.
 
 ### Back and the URL
@@ -196,7 +196,7 @@ installNavigationPath();  // #/customers/42 follows the .NET path region
   Back never runs twice; at the first history entry they send the window's Back.
 - `installNavigationPath({ prefix })` keeps the URL's fragment (`#/` and the
   path by default) and the history in step with the region the .NET window syncs
-  (`RunicPresentation.SyncNavigationPath`). A push adds a history entry and a
+  (`RaxPresentation.SyncNavigationPath`). A push adds a history entry and a
   Back moves back. Each entry keeps its index and path in `history.state`, so
   a reload keeps them. The browser's Back and Forward and an edited address bar
   open their paths in .NET; going back to an entry without a path, such as a
@@ -220,7 +220,7 @@ installNavigationPath();  // #/customers/42 follows the .NET path region
   `createMockBridge({ navigation: { path, handle(request) } })`, and
   `mock.pushNavigationPath(path, operation)` stands in for a change in .NET.
 
-See [Back and the URL](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#back-and-the-url)
+See [Back and the URL](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#back-and-the-url)
 for the .NET side.
 
 ### Cancellation and `using`
@@ -278,15 +278,15 @@ controllers in [Framework bindings](#framework-bindings).
 
 ### Clients from a ViewModel library
 
-A .NET library built with `RunicApplicationFrontendClientLibrary` generates its
-ViewModels' clients once, into a frontend package, with `runic-clients.ts`
-(every client, shared client and named type) and `runic-mocks.ts` (the mocks)
+A .NET library built with `RaxApplicationFrontendClientLibrary` generates its
+ViewModels' clients once, into a frontend package, with `rax-clients.ts`
+(every client, shared client and named type) and `rax-mocks.ts` (the mocks)
 as entries the package exports, such as `@acme/shared-ui/generated` (since
 0.24). An application that maps the library with
-`RunicApplicationFrontendClientModule` imports their page functions and types
+`RaxApplicationFrontendClientModule` imports their page functions and types
 from that specifier instead of generating copies, and the package lists
 `@runic-artifex/views` as a peer dependency so the page loads one runtime.
-[Share ViewModels and their clients through a library](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library)
+[Share ViewModels and their clients through a library](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library)
 covers the package, the application and the type check that catches a stale
 package.
 
@@ -301,7 +301,7 @@ package.
 | `@runic-artifex/views/generated/wire` | Generated modules and generated `*.mock.ts` files: the wire decoders, imported as `import * as bridgeWire` |
 | `@runic-artifex/views/generated/mock` | Generated `*.mock.ts` files: `mockTypedView` and its spec types |
 | `@runic-artifex/views/experimental` | Experimental APIs ([docs/experimental.md](../../../docs/experimental.md#npm-packages)): [hosted regions](#hosted-regions-experimental), [components](#components-experimental). `onBridgeDraining` is a root export; 0.23 removed its deprecated re-export here |
-| `@runic-artifex/views/codegen` | Internal: the TypeScript emitter that writes generated clients from the [Views contract IR](../../../specs/application/contract-ir.md), version-locked to this runtime. The `Runic.Application.Views` build runs the frontend's copy with Node.js or Bun (since 0.24); this entry is not for application code |
+| `@runic-artifex/views/codegen` | Internal: the TypeScript emitter that writes generated clients from the [Views contract IR](../../../specs/application/contract-ir.md), version-locked to this runtime. The `RunicArtifex.Application.Views` build runs the frontend's copy with Node.js or Bun (since 0.24); this entry is not for application code |
 
 Every entry has `types`, `development`, `import` and `default` conditions (see
 [Development build](#development-build)); the package is ESM only. Application code imports the root entry and `/mock`. The `/experimental`
@@ -376,7 +376,7 @@ imports this package by name, so the application's bundler resolves the same
 build for the binding as for the generated clients. A page that loads both
 builds, for example through a library that bundled one of them, still has one
 runtime: the builds share their state through the
-[shared globals](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/application/README.md#shared-globals)
+[shared globals](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/README.md#shared-globals)
 like any two copies of the package, and only the development build reports
 calls.
 
@@ -408,7 +408,7 @@ The production build has no formatter. See
 ## Incremental collections
 
 A .NET ViewModel can mark a read-only collection of DTO rows with
-`[RunicCollection(nameof(Row.Id))]`. Its generated client then receives indexed
+`[RaxCollection(nameof(Row.Id))]`. Its generated client then receives indexed
 add, remove, replace and move changes in frames instead of the whole field, applies them on
 top of its current revision, and reads a fresh snapshot if a frame is missing
 or invalid, retrying a failed read and keeping frames that arrive meanwhile.
@@ -428,7 +428,7 @@ Exported from `@runic-artifex/views/generated`. Describes one collection field
 for the runtime: `decode` validates and converts a
 wire row (throwing for an invalid one), and `key` returns the row's key, which
 must be a nonempty string unique within the field. Generated modules call it for
-each `[RunicCollection]` field, deriving `key` from the attributed property, and
+each `[RaxCollection]` field, deriving `key` from the attributed property, and
 pass the fields to `connectView` as `collections: defineCollections({ ... })`.
 Application code does not call it. A hand-written or test client that connects
 a collection route itself passes `defineCollections({ rows: defineCollection(...) })`
@@ -441,7 +441,7 @@ function defineText(nullable?: boolean): BridgeCollectionDefinition;
 ```
 
 Exported from `@runic-artifex/views/generated`. Describes a C#
-`[RunicAppendOnlyText]` string field, such as a live log: its frames drop
+`[RaxAppendOnlyText]` string field, such as a live log: its frames drop
 characters from the start of the text the client has and append text, so a
 long log does not cross whole on every change. Generated modules pass it with
 the collections, as `defineCollections({ log: defineText() })`; `nullable`
@@ -486,13 +486,13 @@ function requestViewport(scroll: HTMLElement) {
 Avoid sending a request when `start` and `size` have not changed. The framework
 packages wrap this in `useCollectionViewport` (`injectCollectionViewport` in
 Angular), which follows the container's scroll position and size. The
-[DynamicData example](https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/dynamicdata) shows a complete page. The frame
+[DynamicData example](https://github.com/Runic-Artifex/sdk/tree/main/examples/dynamicdata) shows a complete page. The frame
 format, fallbacks and recovery rules are specified in
-[State changes](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/application/state-changes.md).
+[State changes](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/state-changes.md).
 
 ## Query collections
 
-A .NET `RunicQueryCollection<TRow, TKey>` property is a list whose rows stay in .NET, such as a database table
+A .NET `RaxQueryCollection<TRow, TKey>` property is a list whose rows stay in .NET, such as a database table
 (`query-collections/1`). Its member in `snapshot` is a `QueryCollectionState`, `{ query, total, version }`, and the
 generated client has one `QueryCollection<TRow>` per collection in `client.queries`. Each one loads the rows of its own
 range, so two pages that scroll the same list don't move each other's rows.
@@ -710,12 +710,12 @@ const { maxLength, required } = fieldDefinition(EditorFields.title).constraints 
 ```
 
 The validation errors that .NET reports for these attributes carry .NET's message. To show them in the window's
-language, either give them a text reference in .NET (`RunicValidationOptions.TextFor`, see
-[Translated text](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)),
+language, either give them a text reference in .NET (`RaxValidationOptions.TextFor`, see
+[Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)),
 or check the constraints on the page and show your own message before the value is written:
 
 ```ts
-import { m } from "virtual:runic-translations/app/messages";
+import { m } from "virtual:rax-translations/app/messages";
 
 function constraintMessage(field: { readonly constraints?: BridgeFieldConstraints }, text: string): string | undefined {
   const { required, minLength, maxLength } = field.constraints ?? {};
@@ -776,7 +776,7 @@ const size = bindField(document.querySelectorAll<HTMLInputElement>("input[name=s
 - `errors`: the member's validation messages (`[]` when valid);
 - `conflict`: the producer's `{value, version}` while a checked write's conflict keeps the draft.
 - `validating`: the member's validation is in progress, such as an asynchronous rule that is still checking: show
-  "checking…" (`validation-pending/1`, a .NET ViewModel with `IRunicPendingValidation`). Generated descriptors of a
+  "checking…" (`validation-pending/1`, a .NET ViewModel with `IRaxPendingValidation`). Generated descriptors of a
   View with validation have `validating(state)`, which reads `validation.pending`.
 
 `input(value)` takes a value, `inputText(text)` the text of an input, parsed for the field's kind: `-` or `1e` in a
@@ -825,7 +825,7 @@ Options:
   digits, and always the ISO form too (`2026-11-03`, `21:30`, `2026-11-03T21:30`). A two-digit year, a time with
   a day period and an hour above 12, and a date that does not exist are `invalid-text`. A time without a day period
   is read as 0–23 in every locale.
-- Without `locale`, these fields follow the window's locale when the application sets one (`IRunicWindowLocale`,
+- Without `locale`, these fields follow the window's locale when the application sets one (`IRaxWindowLocale`,
   [Translated text](#translated-text)), and otherwise use the invariant form (`1.5`) and the ISO forms.
   `<input type="number">`, `"date"`, `"time"` and `"datetime-local"` take only those forms and show them in the
   browser's language: give a field bound to one of them `locale: null`, which keeps those forms whatever the window's
@@ -882,13 +882,13 @@ error's or the producer's text. A `FieldError` of an older copy of this package 
 Give the page your text once with `configureFieldErrorText`. It receives the error and the locale text references are
 shown in (`textLocale()`, the window's locale when the application sets one) and returns the text, or `undefined` for
 the English message. `resolveText(error)`, the framework packages' `useText` (`useText(name.error)` in React,
-`useText(() => name.error)` in Vue and Svelte), `injectText` and `{{ name.error() | runicText }}` (Angular), `texts`
+`useText(() => name.error)` in Vue and Svelte), `injectText` and `{{ name.error() | raxText }}` (Angular), `texts`
 (Effect) and `describeBridgeError` then show it, and show it again when the language changes. With the generated ESM
 of Runic Translations, with one message per reason in your catalog:
 
 ```ts
 import { configureFieldErrorText } from "@runic-artifex/views";
-import { m } from "virtual:runic-translations/app/messages";
+import { m } from "virtual:rax-translations/app/messages";
 
 configureFieldErrorText((error, locale) => {
   // `error.arguments` is always an object; `error.reason` can be undefined (an error of an older copy, or a kind
@@ -914,7 +914,7 @@ the text without a framework.
 #### Fields below a member and row cells
 
 With a 0.16 host (`field-paths/1`), `{View}Fields` also describes the members of an object member and the cells of
-the rows of a collection that .NET makes editable (`[RunicRowEditor]`):
+the rows of a collection that .NET makes editable (`[RaxRowEditor]`):
 
 ```ts
 InvoiceFields.address.street;          // a field of address's street, beside InvoiceFields.address itself
@@ -954,7 +954,7 @@ save.onclick = async () => {
 };
 ```
 
-- `dirty`: the `dirty` option reports unsaved changes (such as the View's `isDirty`, which a .NET `RunicEditSession`
+- `dirty`: the `dirty` option reports unsaved changes (such as the View's `isDirty`, which a .NET `RaxEditSession`
   computes), or a field holds a draft that is not written yet, such as a `commit: "pause"` draft.
 - `editing`: a field holds a draft. `validating`: a field's validation is in progress. `pending`: either, or a
   `submit` runs. `valid`: no field has `errors` or an `error`.
@@ -991,7 +991,7 @@ command; `injectTextField` and `useTextField` wrap it.
 ### Long text: splices
 
 A setter of a `string` member does not send the whole value on every key when the value is long. With the
-`text-splice/1` feature, which `@runic-artifex/views` and `Runic.Application.Views` negotiate in `hello`, it sends
+`text-splice/1` feature, which `@runic-artifex/views` and `RunicArtifex.Application.Views` negotiate in `hello`, it sends
 only what changed: the position, the number of characters it removed and the text it inserted, against the value the
 page showed (the previous edit while it is on its way, or the View's state). .NET rebuilds the value and calls the C#
 setter with it, exactly as if the page had sent the whole value. Frames change long `string` members the same way. A
@@ -1018,11 +1018,11 @@ sends the write in full with the same `requestId` when .NET answers that the spl
   field disabled for it loses focus and the keys typed meanwhile. Keep the input
   enabled while `editing` and disable the buttons that start other work instead.
 
-During `vite dev`, `@runic-artifex/vite-plugin-runic` warns once per input
+During `vite dev`, `@runic-artifex/vite-plugin-rax` warns once per input
 (diagnostic code `stale-input`) when script sets a focused input to a value it
 had earlier in the current typing burst while a Bridge request is in flight: the
 sign of a command per key or of an application-side copy of the state. See
-[the plugin guide](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/vite-plugin-runic)
+[the plugin guide](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/vite-plugin-rax)
 to turn it off. To test a field, type into it key by key against a slow mock
 ([Typing in tests](#typing-in-tests)).
 
@@ -1086,7 +1086,7 @@ An operation Start receipt proves admission; it does not prove completion. A Can
 response proves only that the cancellation request was observed. Keep the UI pending
 until the public handle's terminal `wait()` completes. `wait()` follows the operation
 through the producer's `watch` pushes, so polling its status is unnecessary.
-A command that reports progress (`RunicOperationProgress.Report` in .NET) is followed
+A command that reports progress (`RaxOperationProgress.Report` in .NET) is followed
 through `operation.subscribe`, and the controller exposes it as `progress`. Render
 other domain state and recovery from the generated View snapshot.
 
@@ -1186,16 +1186,16 @@ shortcut, and `formatShortcut("Primary+S")` shows it as the platform does:
 Apple platforms and Ctrl elsewhere, `Alt` is Option, and `Control` is the
 Control key on Apple platforms and the same Ctrl elsewhere; matching requires
 exactly the shortcut's modifiers and ignores keys an input method is composing.
-The text is the same as Runic.Platform's `DesktopShortcut`, which Runic
+The text is the same as RunicArtifex.Platform's `DesktopShortcut`, which Runic
 Desktop's macOS menu items use, and both are checked against the cases in
-[specs/desktop/fixtures/shortcuts.json](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/desktop/fixtures/shortcuts.json).
+[specs/desktop/fixtures/shortcuts.json](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/fixtures/shortcuts.json).
 Pass `{ apple: true }` or `{ apple: false }` to choose the platform rule
 instead of detecting it from `navigator`. Key and modifier names (`Ctrl`,
 `Page Up`, `Del`, and `Space` on Apple platforms) follow the window's language
-with Runic's text (`configureRunicViewsText()` gives `Strg+Umschalt+Bild-ab` in
-German; `configureRunicText` takes your own for the `shortcut.*` and
+with Runic's text (`configureRaxViewsText()` gives `Strg+Umschalt+Bild-ab` in
+German; `configureRaxText` takes your own for the `shortcut.*` and
 `platform.*_key` keys). See the
-[shortcut guide](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#keyboard-shortcuts-in-the-page)
+[shortcut guide](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#keyboard-shortcuts-in-the-page)
 for which keys to leave to text fields and the web view.
 
 `shortcutFromEvent(event)` records a key press as that text, such as
@@ -1221,8 +1221,8 @@ input.addEventListener("keydown", (event) => {
 A Runic Desktop window with `MenuBarPresentation = DesktopMenuBarPresentation.Page`
 leaves its menu bar to the page, so the bar can match the application's look; a
 CS-WebUI window, which has no native bar, always does with
-`RunicCsWebUiHostOptions.MenuBar`. `createMenuBarController()` follows the
-window's declared bar (`DesktopHost.MenuBar` or `RunicCsWebUiHost.MenuBar`)
+`RaxCsWebUiHostOptions.MenuBar`. `createMenuBarController()` follows the
+window's declared bar (`DesktopHost.MenuBar` or `RaxCsWebUiHost.MenuBar`)
 as headless state; the page renders it with the menubar component of its own UI
 library (Base UI, Radix, Reka UI, Bits UI, Angular CDK Menu or its own markup).
 Runic ships no menubar component. The framework adapters wrap the controller as
@@ -1252,7 +1252,7 @@ await bar.invoke(item); // "executed", "disabled" or "stale"
 ```
 
 - `status` is `connecting`, then `ready`; `unavailable` on a host that does not
-  serve the in-page menu bar (the reserved route `runic.menu-bar`), and `failed`
+  serve the in-page menu bar (the reserved route `rax.menu-bar`), and `failed`
   with `error` otherwise. `placement` is `page`, `window`, `global` or `none`.
 - By default Runic keeps the items' shortcuts, so they work whichever component
   renders the bar: the host matches them after the page saw the key
@@ -1268,10 +1268,10 @@ await bar.invoke(item); // "executed", "disabled" or "stale"
   `"app"` lease. The controller follows the window across reconnects.
 
 `installMockMenuBar(menus, options)` from `@runic-artifex/views/mock` serves
-`runic.menu-bar` on the mock Bridge for tests and development without .NET; its
+`rax.menu-bar` on the mock Bridge for tests and development without .NET; its
 `update` changes the bar and `invocations` lists the invoked items. The wire is
 specified in
-[specs/desktop/menu-bar-page.md](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/desktop/menu-bar-page.md).
+[specs/desktop/menu-bar-page.md](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/menu-bar-page.md).
 
 ## Developing without .NET
 
@@ -1313,11 +1313,11 @@ wire representation: for example `Int64` values are strings.
 `disconnect()`/`reconnect()` exercise the reconnect path.
 
 The wire protocol is specified in the
-[Application Views specification](https://github.com/Runic-Artifex/runic-sdk/tree/main/specs/application).
+[Application Views specification](https://github.com/Runic-Artifex/sdk/tree/main/specs/application).
 
 ## Blobs and uploads
 
-A .NET `RunicBlob` reaches the page as a `RunicBlob`, `{url, type, size, name}`:
+A .NET `RaxBlob` reaches the page as a `RaxBlob`, `{url, type, size, name}`:
 binary content that the window's host serves at `url` (Views feature
 `blobs/1`). Use the URL as it is; the bytes never cross the Bridge.
 
@@ -1331,7 +1331,7 @@ the blob, when the View is released or when the window closes.
 
 A file goes the other way as an upload. `upload(file, { signal, onProgress })`
 streams it over HTTP to the window's host and resolves with a `BlobRef`, which
-a command whose .NET parameter is a `RunicUpload` takes. A generated client
+a command whose .NET parameter is a `RaxUpload` takes. A generated client
 whose contract takes one has the same method as `client.upload`:
 
 ```ts
@@ -1354,7 +1354,7 @@ another origin than the page, so a page `Content-Security-Policy` must allow
 In tests, the mock Bridge grants uploads and keeps them: `bridge.uploads`,
 `bridge.uploadContent(ref)` and `bridge.failNextUpload({ status: 413 })`;
 `createMockBridge({ uploads: false })` takes none. `mockBlob(content, { type,
-name })` from `@runic-artifex/views/mock` makes a `RunicBlob` for a mock's
+name })` from `@runic-artifex/views/mock` makes a `RaxBlob` for a mock's
 state or result whose URL loads in a test.
 
 ## Testing
@@ -1430,7 +1430,7 @@ A definition takes:
   same handler and answer `conflict` for a stale baseline.
   A command whose `CanExecute` is false rejects with reason `unavailable`, as
   .NET does.
-- `resolveKey`: for a command with `[RunicCommandKey]` (since 0.11), whether
+- `resolveKey`: for a command with `[RaxCommandKey]` (since 0.11), whether
   .NET would find an object for the key, by client method:
   `resolveKey: { deleteItem: (state, id) => state.items.some(item => item.id === id) }`.
   It runs before `canExecute`; `false` rejects the command with reason
@@ -1442,7 +1442,7 @@ A definition takes:
   (the declared failure), `cancel()` or, for a stream, `emit(...items)` on
   `mock.operations.<command>[n]`. A command or operation handler that throws
   `mockFailure(failure)` (from `@runic-artifex/views/mock`) fails with its
-  declared failure, as `throw new RunicFailureException(...)` does in .NET. Started
+  declared failure, as `throw new RaxFailureException(...)` does in .NET. Started
   operations set `is<Command>Executing`. Cancellation is cooperative, as in
   .NET: the client's `cancel()` aborts the operation's `signal`, and the
   operation ends when its handler stops (a throw after the request ends it
@@ -1475,7 +1475,7 @@ and `move` (each pushes a frame; `batch(edit)` combines edits into one),
 `interactions.<name>.request(input, { signal, timeout })`, which resolves with the answer of the
 open presentation's handler, or `unhandled` when none is registered (`timeout`
 is the .NET lifetime in milliseconds that the request's `expiresAt` names, by
-default two minutes; `Infinity` sends none, as `[RunicInteractionTimeout(Timeout.Infinite)]`
+default two minutes; `Infinity` sends none, as `[RaxInteractionTimeout(Timeout.Infinite)]`
 does), and
 `requests.<name>.raise(input)`, which raises a [view request](#view-requests)
 as the ViewModel's `Raise(input)` does and returns how many of the View's open
@@ -1500,13 +1500,13 @@ path. `failNext` takes no `disconnected` kind, because .NET never sends it: use
 Presentation epochs and window close have test counterparts of their .NET API:
 
 - `mock.renew()` (on a typed mock, or `raw.renew()`) renews the route as
-  `RunicPresentation.Renew` does: the next publication is a full state with a
+  `RaxPresentation.Renew` does: the next publication is a full state with a
   new epoch, also when nothing changed, and a scoped command the page sent for
   the earlier epoch answers `superseded`. A command handler that calls it
   publishes the renewal with its own changes; `mock.raw.epoch` is the current
   epoch.
 - `mock.waitPresented(timeout?)` asks the page to report that it painted the
-  route, as `RunicPresentation.WaitForPresentedAsync` does, and resolves `true`
+  route, as `RaxPresentation.WaitForPresentedAsync` does, and resolves `true`
   once it did, or `false` after `timeout` milliseconds (default 5000, virtual
   time with `scheduling: "manual"`).
 - `bridge.closeWindow(timeout?, options?)` closes the window as the application does:
@@ -1517,7 +1517,7 @@ Presentation epochs and window close have test counterparts of their .NET API:
 
 The mock follows the .NET producer where a client can observe it, and its
 replies and pushes are checked against the
-[conformance corpus](https://github.com/Runic-Artifex/runic-sdk/tree/main/specs/application/conformance):
+[conformance corpus](https://github.com/Runic-Artifex/sdk/tree/main/specs/application/conformance):
 
 - `hello` answers protocol 4 and the implementation `@runic-artifex/views/mock`;
   a client of another protocol gets `protocol-mismatch`.
@@ -1549,7 +1549,7 @@ recovery they trigger) or the producer's key checks: an edit that would leave an
 empty or duplicate key throws a `RangeError` in the test instead of sending a
 failure notice. Use `pushFailure` and `push(frame)` for those client paths.
 
-The [CommunityToolkit Notes example](https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-view-first/Frontend/test)
+The [CommunityToolkit Notes example](https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-view-first/Frontend/test)
 tests its frontend this way with `bun test`; any runner that loads ES modules,
 such as Vitest, works the same.
 
@@ -1600,7 +1600,7 @@ binding.
 
 ## Declared failures
 
-A .NET command that declares its failure type (`[RunicFailure(typeof(SaveFailure))]`)
+A .NET command that declares its failure type (`[RaxFailure(typeof(SaveFailure))]`)
 resolves a `BridgeOutcome` instead of rejecting when it fails as declared:
 `{ ok: true, value }` or `{ ok: false, failure }`. Unexpected failures still
 reject with `BridgeError`. Handle a `$case` union with `matchCase`, which
@@ -1658,10 +1658,10 @@ alert, instead of `String(error)` ("BridgeError: …"): a `BridgeError` gets Run
 `failed`, …); a `FieldError` shows the application's text for it, such as a setter's validation message. A
 `BridgeError`'s own `message` is the producer's diagnostic text, such as `Count has an invalid value.`, and is not
 shown (since 0.18; before, a `rejected` or `failed` error showed it). Development `detail` is never included. The
-sentences are English unless the page has Runic's text in its language: `configureRunicViewsText()` of
+sentences are English unless the page has Runic's text in its language: `configureRaxViewsText()` of
 [`@runic-artifex/views-translations`](../views-translations/README.md) adds English and German, and
-`configureRunicText((key, locale) => …)` takes the application's own text for each `RunicTextKey` (`bridge.failed`,
-`bridge.disconnected`, …; `runicTextKeys` lists them). `isBridgeError(error, kind?)`
+`configureRaxText((key, locale) => …)` takes the application's own text for each `RaxTextKey` (`bridge.failed`,
+`bridge.disconnected`, …; `raxTextKeys` lists them). `isBridgeError(error, kind?)`
 tells a `BridgeError`, of one kind or a list of kinds, and narrows `error.kind`:
 
 ```tsx
@@ -1676,7 +1676,7 @@ A `BridgeError` names what failed and why:
   (the Bridge is connected, but this View was released, by the page's
   `dispose()` or by .NET, for example because navigation replaced it), `timeout`
   (a Bridge is installed but did not connect in time) or `unavailable` (no
-  host installed `window.__runicBridge`, for example a frontend opened from a
+  host installed `window.__raxBridge`, for example a frontend opened from a
   plain Vite server; the message says how to fix it). `disconnected` is decided
   by the client; .NET never sends it. A reply kind the client does not know,
   including a declared failure of a command whose client does not declare it, is
@@ -1684,12 +1684,12 @@ A `BridgeError` names what failed and why:
 - `reason` refines `kind` when .NET sent one (`BridgeErrorReason`, open): a
   `rejected` command whose `CanExecute` is false has `unavailable`, a setter
   value or command argument that does not decode or is rejected has
-  `invalid-input`, and a `[RunicCommandKey]` command whose key names no object
+  `invalid-input`, and a `[RaxCommandKey]` command whose key names no object
   has `unresolved-key` (since 0.11). An operation start rejected as
   `unavailable` or `unresolved-key` carries the same reason (since 0.11), with
   the token as its message.
 - A connect to a .NET host that speaks another Views protocol version, for example
-  a page of this release with `Runic.Application.Views` of another one, rejects
+  a page of this release with `RunicArtifex.Application.Views` of another one, rejects
   with `failed` and a message that names both versions. Use the .NET and npm
   packages of one release, rebuild so the generated clients are regenerated, and
   reload the page. A snapshot read after a reconnect to such a host fails the
@@ -1703,8 +1703,8 @@ A `BridgeError` names what failed and why:
   decoder error of an invalid state.
 - `detail` is `{type, message, stack}` of the .NET exception. .NET sends it
   only in development: when the host environment is `Development`, which
-  `dotnet runic dev` sets, or when the window's
-  `RunicWindowOptions.IncludeFailureDetail` is `true`. Production replies carry
+  `dotnet rax dev` sets, or when the window's
+  `RaxWindowOptions.IncludeFailureDetail` is `true`. Production replies carry
   only the bounded message, such as `"Save failed."`.
 
 A generated `connect<Name>()` waits up to five seconds (5000 ms) for the host
@@ -1760,14 +1760,14 @@ deadline, `reported` for errors the runtime caught from listeners, invalid pushe
 and reconnect work (those are also passed to `reportError`), `protocol` for a
 .NET host that speaks another Views protocol version (the only diagnostic of the
 reads it fails) and `version` for a .NET
-host whose `Runic.Application.Views` is of another release than this package
+host whose `RunicArtifex.Application.Views` is of another release than this package
 (each once per Bridge; no other producer is compared), `revision-timeout` for a
 reply whose revision the route did not reach within five seconds (a producer bug;
 the client then reads a snapshot), `contract` for a View whose generated client
 comes from another build than the application's Bridge (the
 [development build](#development-build) only; the connection fails), and
-`stale-input`, which only `@runic-artifex/vite-plugin-runic` reports in development
-([Text inputs](#text-inputs)). Each failure is delivered once. `@runic-artifex/vite-plugin-runic`
+`stale-input`, which only `@runic-artifex/vite-plugin-rax` reports in development
+([Text inputs](#text-inputs)). Each failure is delivered once. `@runic-artifex/vite-plugin-rax`
 forwards them to its DevTools dock during development. A call of a released
 View is expected around every navigation, so its `released` rejection reaches
 the caller but is not reported as a diagnostic; `onBridgeConnection` reports a
@@ -1777,8 +1777,8 @@ lost host.
 
 During development (since 0.20), each call a generated client makes can be followed in the browser. It needs a
 reader of the development **Bridge-call channel**; the development client of
-[`@runic-artifex/vite-plugin-runic`](../vite-plugin-runic/README.md) is one, so under `vite dev` and
-`dotnet runic dev` it is on without code in the application. While a reader listens:
+[`@runic-artifex/vite-plugin-rax`](../vite-plugin-rax/README.md) is one, so under `vite dev` and
+`dotnet rax dev` it is on without code in the application. While a reader listens:
 
 - **Every engine** (WebView2, WKWebView, WebKitGTK, installed browsers): this package reports each call to the reader,
   which the development tools build on.
@@ -1793,17 +1793,17 @@ reader of the development **Bridge-call channel**; the development client of
   failed and `tertiary` when nothing ran for it (`cancelled`), and lists the request kind, route, View contract, id,
   outcome and the reply's revision. WebKit and Gecko have no custom tracks; they keep at most a plain measure.
 - **C# handler timing** (every engine, drawn in Chromium; [development build](#development-build) only): a .NET host
-  in Development (`dotnet runic dev`) names the C# handler of each call and how long it ran (Views protocol feature
+  in Development (`dotnet rax dev`) names the C# handler of each call and how long it ran (Views protocol feature
   `handler-timing/1`). The Vite client adds it to the call's entry and draws it on a **C# handlers** track below the
   calls.
 - **One trace with .NET** (every engine; [development build](#development-build) only): when the Vite development
   server exports traces over OTLP, the Vite client gives each call a W3C trace context, which the call's requests carry to .NET (`trace-context/1`). The .NET
-  `runic.bridge.*` span and the ViewModel's own spans then belong to the page's span for the call, which the
-  development server exports. [Tracing Bridge calls](https://github.com/Runic-Artifex/runic-sdk/blob/main/docs/tracing.md)
+  `rax.bridge.*` span and the ViewModel's own spans then belong to the page's span for the call, which the
+  development server exports. [Tracing Bridge calls](https://github.com/Runic-Artifex/sdk/blob/main/docs/tracing.md)
   sets it up with a local viewer.
 
-The channel is `globalThis[Symbol.for("runic.views.calls")]` (one per [Runic instance](#runic-instances), in its
-slots; see the [shared globals](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/application/README.md#shared-globals)):
+The channel is `globalThis[Symbol.for("rax.views.calls")]` (one per [Runic instance](#runic-instances), in its
+slots; see the [shared globals](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/README.md#shared-globals)):
 `{ listeners, requested, devtools?, sequence?, trace? }`. A reader creates it if absent, adds a function to the
 `listeners` `Set` and sets `requested: true`. `devtools: false` keeps the reports without developer tools integration:
 no async stack tasks, and the Vite client draws no track. `trace`, a function that returns a `BridgeCallTrace`
@@ -1840,7 +1840,7 @@ build, a reader attached before the first call can draw the track itself:
 ```ts
 import type { BridgeCallEvent } from "@runic-artifex/views";
 
-const channel = ((globalThis as any)[Symbol.for("runic.views.calls")] ??= { listeners: new Set() });
+const channel = ((globalThis as any)[Symbol.for("rax.views.calls")] ??= { listeners: new Set() });
 channel.listeners.add((event: BridgeCallEvent) => {
   if (event.phase !== "end") return;
   performance.measure(`${event.member} #${event.id}`, {
@@ -1853,28 +1853,28 @@ channel.requested = true;
 
 ### Runic Inspect
 
-Under `vite dev` and `dotnet runic dev`, press **Alt+Shift+X** in the page to
+Under `vite dev` and `dotnet rax dev`, press **Alt+Shift+X** in the page to
 turn on **Runic Inspect**, the select mode of the
-[`@runic-artifex/vite-plugin-runic`](../vite-plugin-runic/README.md#runic-inspect)
+[`@runic-artifex/vite-plugin-rax`](../vite-plugin-rax/README.md#runic-inspect)
 development client, and click an element: an overview shows its framework
 component, the ViewModel members it binds with their current values and C#
 members, the commands it calls with their C# handlers, its recent Bridge
 calls with their timing, the texts its ViewModel sent as text references, and
-the messages of generated `m.*()` calls it shows with their `.rmf2` lines, each
+the messages of generated `m.*()` calls it shows with their `.ramf2` lines, each
 with an "open in editor" link. Message keys need Runic Translations' Vite plugin
 0.12, which marks message text only while select mode is on; `configureTranslatedText`
 follows its text-change channel, so the page renders again with and without the
 markers. **Edit** next to a message edits its MF2 source in every locale and
-saves it to the `.rmf2`/`.mf2` file; the page shows the new text in place. The
+saves it to the `.ramf2`/`.mf2` file; the page shows the new text in place. The
 selecting click does not reach the
-page's handlers. `globalThis[Symbol.for("runic.vite.inspect")].describe(element)`
+page's handlers. `globalThis[Symbol.for("rax.vite.inspect")].describe(element)`
 returns the same overview as data, for agents and tests.
 
 It is built on this package's development channels and needs no code in the
 application: the Bridge-call channel above (an element's commands and setters
 are learned from the calls it makes; a button's command is also found in its
 component's source before its first use), the state inspector
-(`runic.views.inspector`) for the values and text references, and the
+(`rax.views.inspector`) for the values and text references, and the
 development source map for the C# locations. It
 works in every engine, and production builds contain none of it.
 
@@ -1884,14 +1884,14 @@ Text that a ViewModel produces as a Runic Translations text reference, such as a
 status line (a `TextReference` member) or a validation error's `text`, shows in
 the window's language (`translation-text/1`). Connect the page's Translations
 runtime once; the window's locale, which the application sets with
-`IRunicApplicationLocale` for every window or `IRunicWindowLocale` for one, is
+`IRaxApplicationLocale` for every window or `IRaxWindowLocale` for one, is
 then passed to its `setLocale`:
 
 ```ts
 import { configureTranslatedText, resolveText, subscribeText, syncDocumentLocale } from "@runic-artifex/views";
-import { m } from "virtual:runic-translations/app/messages";
-import { configureLocaleResolver, createLocaleSource, localeDirection } from "virtual:runic-translations/app/runtime";
-import { resolveTextReference } from "virtual:runic-translations/app/transport";
+import { m } from "virtual:rax-translations/app/messages";
+import { configureLocaleResolver, createLocaleSource, localeDirection } from "virtual:rax-translations/app/runtime";
+import { resolveTextReference } from "virtual:rax-translations/app/transport";
 
 const locale = createLocaleSource({ initialLocale: navigator.language });
 configureLocaleResolver(locale.getLocale);
@@ -1929,29 +1929,29 @@ is the locale text is shown in, and `textDirection()` its writing direction
 sets `lang` and `dir` of `<html>` to them, now and after each switch, and leaves
 the document's own `lang` while there is no locale yet. The framework
 packages wrap this as `useText` (React, Vue, Svelte), `injectText` and the
-`runicText` pipe (Angular) and `texts` (Effect). A template that calls the
+`raxText` pipe (Angular) and `texts` (Effect). A template that calls the
 page's own `m.*()` renders again on a switch when the locale resolver reads
 the framework's text locale: `useTextLocale` (React, Vue, Svelte),
 `textLocaleSignal` (Angular) or the `textLocales()` stream (Effect). In `vite dev`
 with the Translations Vite plugin 0.12.0 or later, an edited message updates in
 place: `configureTranslatedText` follows the plugin's text-change channel
-(`Symbol.for("runic.translations.text")`, which only the [development build](#development-build) creates or reads)
+(`Symbol.for("rax.translations.text")`, which only the [development build](#development-build) creates or reads)
 and renders the text
 again as a switch does, with the page's state kept; an added, removed or renamed
 message, changed inputs or markup still reload the page
-([Edited messages in `vite dev`](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)).
+([Edited messages in `vite dev`](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)).
 The mock bridge's
 `setWindowLocale(locale)` pushes a locale in page tests. Every `hello` also
 reports the browser's `navigator.languages` (`client-languages/1`, a .NET host
 of 0.17 or later), so the application can choose the window's language from
-`RunicConnection.Languages`; the mock bridge's `clientLanguages` shows what the
+`RaxConnection.Languages`; the mock bridge's `clientLanguages` shows what the
 page reported, in BCP 47 case as a producer keeps it. The list is personal data
 that can help fingerprint the browser, and a remote CS-WebUI server receives it
 too: to keep it on the page, call `configureClientLanguages({ send: false })` in
 `main.ts` before the page connects, and every `hello` sends `languages: []`. An
 application negotiates the tags against the locales it ships; it never assigns
 one directly. See
-[Translated text](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text) for the .NET side.
+[Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text) for the .NET side.
 
 ## Appearance
 
@@ -1971,7 +1971,7 @@ listener with it each time it changes, until the returned function is called:
 
 A member is `null` when neither source knows it, and every member is `null`
 under server rendering (`unknownAppearance`). The host's values come from the
-`appearance/1` feature: `RunicDesktopHost` reads the desktop's settings
+`appearance/1` feature: `RaxDesktopHost` reads the desktop's settings
 (`IDesktopSettings`) and pushes them to the pages of every window that only
 this computer can reach, also when they change. A serve-only window, a host on
 every network interface (`DesktopHostOptions.NetworkExposure`) and CS-WebUI
@@ -2024,7 +2024,7 @@ instead of `@media (prefers-contrast: more)` and
 (`engine.contrast === "forced-colors"`) keeps forcing them in the frame,
 whatever the host decided.
 
-See [what each engine reports](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Desktop/README.md#contrast-forced-colors-and-reduced-motion)
+See [what each engine reports](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Desktop/README.md#contrast-forced-colors-and-reduced-motion)
 for the media queries themselves. The page runtime keeps only the host's raw
 push; a page bundles the store only when it imports `appearance`,
 `onAppearance` or a framework hook.
@@ -2081,25 +2081,25 @@ while the connection is down reports `connecting`, not `reconnecting`. The
 framework packages wrap it for components: `useBridgeConnection` in
 `@runic-artifex/react`, `@runic-artifex/vue` and `@runic-artifex/svelte`, and
 `injectBridgeConnection` in `@runic-artifex/angular`. During `vite dev`,
-`@runic-artifex/vite-plugin-runic` shows the page's state on its DevTools dock from
+`@runic-artifex/vite-plugin-rax` shows the page's state on its DevTools dock from
 page load.
 
 ## Runic instances
 
 The runtime of a page belongs to a Runic instance. A page that does nothing about
-instances uses the **page instance**: its Bridge is `window.__runicBridge`, which the
+instances uses the **page instance**: its Bridge is `window.__raxBridge`, which the
 .NET host's script installs, and everything works as in earlier releases.
 
-`createRunicInstance({ bridge })` creates another instance on a Bridge you give it.
+`createRaxInstance({ bridge })` creates another instance on a Bridge you give it.
 Two instances share nothing: not the connection, Views, connection state,
 diagnostics, translated text and window locale, appearance, fields or kept clients.
 This is the base for running several Runic guests, or a guest inside a host page, in
 one document.
 
 ```ts
-import { createRunicInstance } from "@runic-artifex/views";
+import { createRaxInstance } from "@runic-artifex/views";
 
-const instance = createRunicInstance({ bridge });
+const instance = createRaxInstance({ bridge });
 const editor = await instance.run(() => connectEditor());
 const stop = instance.run(() => onBridgeConnection(state => { banner.hidden = state !== "lost"; }));
 // Later: ends its connection and releases its Views.
@@ -2111,37 +2111,37 @@ instance.dispose();
 locale, appearance and connection functions, belongs to the instance, and what it
 starts keeps the instance. Code after an `await` inside `fn` does not, so call
 `run` again there. Framework packages provide an instance to a subtree:
-`RunicInstanceProvider` in `@runic-artifex/react`, `provideRunicInstance` in
-`@runic-artifex/vue` and `@runic-artifex/angular`, `setRunicInstance` in
-`@runic-artifex/svelte`, and `CurrentRunicInstance` in `@runic-artifex/views-effect`.
+`RaxInstanceProvider` in `@runic-artifex/react`, `provideRaxInstance` in
+`@runic-artifex/vue` and `@runic-artifex/angular`, `setRaxInstance` in
+`@runic-artifex/svelte`, and `CurrentRaxInstance` in `@runic-artifex/views-effect`.
 The page's history (`installNavigationPath`, `installBackNavigation`) and its
 uncaught errors (`installErrorReporting`) stay with the page instance. See
-[Runic instances](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/application/README.md#runic-instances).
+[Runic instances](https://github.com/Runic-Artifex/sdk/blob/main/specs/application/README.md#rax-instances).
 
 ### Components (experimental)
 
-`defineRunicComponent` and the `RunicComponent*` types of
+`defineRaxComponent` and the `RaxComponent*` types of
 `@runic-artifex/views/experimental` are the runtime of trusted component mode
-(experimental, the .NET side is `RUNICDESK103`; until 0.20 the `./component`
+(experimental, the .NET side is `RAXDESK103`; until 0.20 the `./component`
 entry): a guest's Views as a custom element in a host page's own document. The `component`
-build target of `@runic-artifex/vite-plugin-runic` builds it; the guest writes the
+build target of `@runic-artifex/vite-plugin-rax` builds it; the guest writes the
 mount function:
 
 ```ts
 // src/component.tsx
 import { createRoot } from "react-dom/client";
-import { RunicInstanceProvider } from "@runic-artifex/react";
-import type { RunicComponentMount } from "@runic-artifex/views/experimental";
+import { RaxInstanceProvider } from "@runic-artifex/react";
+import type { RaxComponentMount } from "@runic-artifex/views/experimental";
 
-const mount: RunicComponentMount = ({ container, instance }) => {
+const mount: RaxComponentMount = ({ container, instance }) => {
   const root = createRoot(container);
-  root.render(<RunicInstanceProvider instance={instance}><App /></RunicInstanceProvider>);
+  root.render(<RaxInstanceProvider instance={instance}><App /></RaxInstanceProvider>);
   return () => root.unmount();
 };
 export default mount;
 ```
 
-An Angular guest's entry exports `runicComponentMount(App)` from
+An Angular guest's entry exports `raxComponentMount(App)` from
 `@runic-artifex/angular/experimental`, which starts an Angular application per
 element and keeps Angular's component styles in the shadow root
 ([Angular components](../angular/README.md#components-experimental)).
@@ -2162,9 +2162,9 @@ provider. A component calls none of the document-level installers
 An element connected with `{ url, token }` connects to its guest itself with
 `connectComponentBridge`: the component token that the host page received for the
 region is its WebSocket subprotocol, and the guest admits it only from the host
-page's origin ([component mode](https://github.com/Runic-Artifex/runic-sdk/blob/main/specs/desktop/host-protocol.md#component-mode-region-component1)).
+page's origin ([component mode](https://github.com/Runic-Artifex/sdk/blob/main/specs/desktop/host-protocol.md#component-mode-region-component1)).
 The connection never runs script that its guest sends and never navigates the host
-page; it closes when the element is removed. `<runic-hosted-region>` does all this
+page; it closes when the element is removed. `<rax-hosted-region>` does all this
 when the host shows a guest as a component.
 
 ## Hosted regions (experimental)
@@ -2172,22 +2172,22 @@ when the host shows a guest as a component.
 A host application can show another Runic application's Window, a **guest**, in a
 region of its own page instead of in a window of its own
 ([regions](../../../specs/desktop/host-protocol.md#regions-region1) of the Runic host
-protocol). The page marks the region with `<runic-hosted-region>`, from
+protocol). The page marks the region with `<rax-hosted-region>`, from
 `@runic-artifex/views/experimental`; the host's .NET policy decides what shows in it
-(`RunicHostedWindowDecision.Embed`, experimental family `RUNICDESK103`):
+(`RaxHostedWindowDecision.Embed`, experimental family `RAXDESK103`):
 
 ```html
-<runic-hosted-region name="check" style="height: 420px">
+<rax-hosted-region name="check" style="height: 420px">
   <p slot="fallback">Starting the system check…</p>
   <p slot="ended">The system check has ended.</p>
-</runic-hosted-region>
+</rax-hosted-region>
 <script type="module">
   import { defineHostedRegion } from "@runic-artifex/views/experimental";
   defineHostedRegion();
 </script>
 ```
 
-The framework packages wrap it as `RunicHostedRegion` in their own `./experimental`
+The framework packages wrap it as `RaxHostedRegion` in their own `./experimental`
 entries, which define the element themselves.
 
 - **What it shows.** The guest's page, in a sandboxed `<iframe>` from the guest's own
@@ -2213,8 +2213,8 @@ entries, which define the element themselves.
   scrolls inside, or `content-height`, where the guest's content sets it) and `label`,
   the region's accessible name, which overrides the guest page's title. Give a `fill`
   region a height. The element reflects `state`, `stalled` and `focused` as attributes,
-  and dispatches `runicregionstatechange` (`detail: {state, previous, stalled, reason}`,
-  also when only `stalled` or `reason` changed) and `runicregiontitlechange`
+  and dispatches `raxregionstatechange` (`detail: {state, previous, stalled, reason}`,
+  also when only `stalled` or `reason` changed) and `raxregiontitlechange`
   (`detail: {title}`).
 - **What it tells the host.** Its size, device pixel ratio, place in the viewport,
   visibility and focus, over the page's own Bridge (`hosted-regions/1`), never to the
@@ -2230,7 +2230,7 @@ entries, which define the element themselves.
 - **Moving the element** in the document removes its frame and declares the region
   again: a frame's address is good for one load, so the host attaches the guest anew.
 - **Components.** When the host shows the guest as a component
-  (`RunicHostedWindowDecision.EmbedComponent`, trusted component mode), the element
+  (`RaxHostedWindowDecision.EmbedComponent`, trusted component mode), the element
   imports the guest's component module from the guest's origin and shows its element
   instead of a frame, in the page's own document: the page's CSS custom properties
   reach it, and Tab moves through it as through the page. The page's
@@ -2240,7 +2240,7 @@ entries, which define the element themselves.
   in the page's realm: embed components only of applications you trust as your own
   page.
 - **Colour scheme.** When the host decided the region's colour scheme (an
-  appearance override, `RunicHostedRegionOptions.Appearance` in .NET), the element
+  appearance override, `RaxHostedRegionOptions.Appearance` in .NET), the element
   sets the CSS `color-scheme` of the frame, or of a component's element, to
   `light` or `dark`, and clears it otherwise. The engine's rendering at the
   region's boundary follows it: the frame's backdrop and scrollbars, and a

@@ -1,4 +1,4 @@
-//! runic-server's conformance adapter (eng/conformance/PROTOCOL.md, "Desktop server"). It starts the server with the
+//! runic-artifex-server's conformance adapter (eng/conformance/PROTOCOL.md, "Desktop server"). It starts the server with the
 //! corpus's test application (specs/desktop/server/README.md, "Test application"), records what the application sees
 //! and answers the driver's requests, one JSON object per line on stdin and stdout. The driver plays the client over
 //! real sockets; this program never checks the spec itself.
@@ -399,7 +399,7 @@ impl Adapter {
                         "implementation",
                         Json::object([
                             ("id", Json::text("rax-server")),
-                            ("name", Json::text("runic-server (rax_server)")),
+                            ("name", Json::text("runic-artifex-server (rax_server)")),
                             ("version", Json::text(env!("CARGO_PKG_VERSION"))),
                         ]),
                     ),

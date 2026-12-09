@@ -3,8 +3,8 @@ using System.Globalization;
 using System.Net.Sockets;
 using CsWebUi;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
 
 namespace CsWebUiWindowProbes;
 
@@ -26,7 +26,7 @@ internal static class BrowserLifetimeProbe
     internal static int Run(string[] args)
     {
         if (args.Contains("--child")) return RunChild(args[^1], exitNormally: args.Contains("--exit"));
-        if (AppContext.TryGetSwitch("Runic.Desktop.WebUiRemoteDebugging", out var enabled) && !enabled)
+        if (AppContext.TryGetSwitch("RunicArtifex.Desktop.WebUiRemoteDebugging", out var enabled) && !enabled)
         {
             Console.WriteLine("CSWEBUI_BROWSER_LIFETIME_SKIPPED: a trimmed build opens no DevTools Protocol endpoint");
             return 0;
@@ -40,7 +40,7 @@ internal static class BrowserLifetimeProbe
         { IsBackground = true }.Start();
 
         // The windows' content, which a killed child cannot delete.
-        var root = Directory.CreateTempSubdirectory("runic-cswebui-lifetime-").FullName;
+        var root = Directory.CreateTempSubdirectory("rax-cswebui-lifetime-").FullName;
         File.WriteAllText(Path.Combine(root, "index.html"),
             "<!doctype html><html><head><meta charset=\"utf-8\"><title>Probe</title><script src=\"/webui.js\"></script></head><body>Probe</body></html>");
         try { return RunParent(root); }
@@ -60,7 +60,7 @@ internal static class BrowserLifetimeProbe
         }
         using var browser = Process.GetProcessById(report.Pid);
         if (browser.HasExited) throw new InvalidOperationException($"The window's browser {report.Pid} is not running.");
-        var userProfile = Directory.CreateTempSubdirectory("runic-probe-user-browser-").FullName;
+        var userProfile = Directory.CreateTempSubdirectory("rax-probe-user-browser-").FullName;
         using var userBrowser = StartUserBrowser(report.Executable, userProfile);
         try
         {
@@ -177,19 +177,19 @@ internal static class BrowserLifetimeProbe
     // <profile> <browser executable>; then it waits to be killed, or with --exit closes the window and exits.
     private static int RunChild(string root, bool exitNormally)
     {
-        Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", null);
+        Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", null);
         Environment.SetEnvironmentVariable("DOTNET_ENVIRONMENT", "Development");
-        Environment.SetEnvironmentVariable("RUNIC_WEBUI_REMOTE_DEBUGGING_PORT", "0");
+        Environment.SetEnvironmentVariable("RAX_WEBUI_REMOTE_DEBUGGING_PORT", "0");
         var startedAt = DateTime.UtcNow - TimeSpan.FromSeconds(1);
         var output = new DebugEndpointProbe.LineCapture(Console.Out);
         Console.SetOut(output);
         var services = new ServiceCollection();
         services.AddScoped<ProbeViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-        return RunicCsWebUiHost.Run(provider, async host =>
+        return RaxCsWebUiHost.Run(provider, async host =>
         {
-            var window = await host.OpenWindowAsync<ProbeWindow>(new RunicWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
+            var window = await host.OpenWindowAsync<ProbeWindow>(new RaxWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
             var native = CsWebUiPlatformServices.GetWebUiWindow(window) ?? throw new InvalidOperationException("The Window has no WebUI window.");
             if (Environment.GetEnvironmentVariable(WebUiApplication.BrowserPathEnvironmentVariable) is null
                 && native.BestBrowser is not (WebUiBrowser.Chrome or WebUiBrowser.Edge or WebUiBrowser.Chromium or WebUiBrowser.Brave
@@ -201,16 +201,16 @@ internal static class BrowserLifetimeProbe
             }
             string? endpoint;
             var deadline = DateTime.UtcNow + Limit;
-            while ((endpoint = output.Find("RUNIC_APPLICATION_DEBUG_ENDPOINT=")) is null)
+            while ((endpoint = output.Find("RAX_APPLICATION_DEBUG_ENDPOINT=")) is null)
             {
-                if (DateTime.UtcNow > deadline) throw new InvalidOperationException("No RUNIC_APPLICATION_DEBUG_ENDPOINT line. Output:\n" + output);
+                if (DateTime.UtcNow > deadline) throw new InvalidOperationException("No RAX_APPLICATION_DEBUG_ENDPOINT line. Output:\n" + output);
                 await Task.Delay(100);
             }
-            var port = new Uri(endpoint["RUNIC_APPLICATION_DEBUG_ENDPOINT=chromium cdp ".Length..].Trim()).Port;
-            var profile = new DirectoryInfo(Path.GetTempPath()).EnumerateDirectories("runic-cswebui-devtools-*")
+            var port = new Uri(endpoint["RAX_APPLICATION_DEBUG_ENDPOINT=chromium cdp ".Length..].Trim()).Port;
+            var profile = new DirectoryInfo(Path.GetTempPath()).EnumerateDirectories("rax-cswebui-devtools-*")
                 .Where(directory => directory.CreationTimeUtc >= startedAt && File.Exists(Path.Combine(directory.FullName, "Local State")))
                 .OrderByDescending(static directory => directory.CreationTimeUtc).FirstOrDefault()?.FullName
-                ?? throw new InvalidOperationException("The browser runs in no runic-cswebui-devtools-* profile of this run.");
+                ?? throw new InvalidOperationException("The browser runs in no rax-cswebui-devtools-* profile of this run.");
             var pid = (int)native.BrowserProcessId;
             if (pid == 0) throw new InvalidOperationException("WebUI reports no browser process for the window.");
             var executable = Environment.GetEnvironmentVariable(WebUiApplication.BrowserPathEnvironmentVariable) is { Length: > 0 } configured

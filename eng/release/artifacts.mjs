@@ -13,7 +13,7 @@ export const VERSION = workspaceAuthority.version;
 export const REPOSITORY = 'Runic-Artifex/sdk';
 // The packages' repository URLs and the README links that packing stamps keep the name from before the repository
 // rename until the rename commits (rename plan §6.5, R1); a package may name either repository.
-export const PACKAGE_REPOSITORY = 'Runic-Artifex/runic-sdk';
+export const PACKAGE_REPOSITORY = 'Runic-Artifex/sdk';
 export const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 export const json = path => JSON.parse(readFileSync(path, 'utf8'));
 export function authority(workspace) {
@@ -71,7 +71,7 @@ export function scan(directory, inventory, source, { npmSource = assertNpmSource
   return dependencyOrder(packages);
 }
 export function validateCandidate(candidate) {
-  assert.equal(candidate.schema, 'runic.preview/1'); assert.equal(candidate.version, VERSION);
+  assert.equal(candidate.schema, 'rax.preview/1'); assert.equal(candidate.version, VERSION);
   assert.equal(candidate.repository, REPOSITORY); assert.match(candidate.source, /^[a-f0-9]{40}$/);
   assert.match(candidate.ciRunId, /^[1-9][0-9]*$/);
   const {digest, ...body} = candidate;

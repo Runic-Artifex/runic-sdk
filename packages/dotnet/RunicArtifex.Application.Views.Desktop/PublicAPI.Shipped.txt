@@ -1,0 +1,618 @@
+#nullable enable
+RunicArtifex.Application.Views.Desktop.DesktopBridgeTransport
+RunicArtifex.Application.Views.Desktop.DesktopBridgeTransport.DesktopBridgeTransport(RunicArtifex.Desktop.DesktopSurface! surface) -> void
+RunicArtifex.Application.Views.Desktop.DesktopBridgeTransport.Dispose() -> void
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>.Surface.get -> RunicArtifex.Desktop.DesktopSurface!
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>.ViewModel.get -> TViewModel!
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>.NativeOwner.get -> RunicArtifex.Application.Views.Desktop.DesktopNativeOwner!
+RunicArtifex.Application.Views.Desktop.DesktopNativeOwner
+RunicArtifex.Application.Views.Desktop.DesktopNativeOwner.CheckAccess() -> bool
+RunicArtifex.Application.Views.Desktop.DesktopNativeOwner.DesktopNativeOwner(RunicArtifex.Desktop.DesktopWindow! window) -> void
+RunicArtifex.Application.Views.Desktop.DesktopNativeOwner.Generation.get -> System.Guid
+RunicArtifex.Application.Views.Desktop.DesktopNativeOwner.InvokeAsync(System.Action<nint>! action, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Desktop.DesktopNativeOwner.IsAvailable.get -> bool
+RunicArtifex.Application.Views.Desktop.DesktopNativeOwner.Window.get -> RunicArtifex.Desktop.DesktopWindow!
+RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider.LinuxGtk3 = 3 -> RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider.LinuxGtk4 = 4 -> RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider.MacOS = 2 -> RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider.None = 0 -> RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider.Windows = 1 -> RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+RunicArtifex.Application.Views.Desktop.DesktopPlatformServiceCollectionExtensions
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.Clipboard.get -> RunicArtifex.Platform.ITextClipboard!
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.FileDialogs.get -> RunicArtifex.Platform.IFileDialogs!
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.FileLauncher.get -> RunicArtifex.Platform.IDesktopFileLauncher!
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.GetSnapshot() -> RunicArtifex.Platform.CapabilitySnapshot!
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.Provider.get -> RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServiceCollectionExtensions.AddRaxPlatformServices(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>.WaitForCloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost
+static RunicArtifex.Application.Views.Desktop.RaxDesktopHost.DefaultWindowOptions.get -> RunicArtifex.Desktop.DesktopWindowOptions!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Desktop.get -> RunicArtifex.Desktop.DesktopHost!
+static RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Run(System.IServiceProvider! services, RunicArtifex.Desktop.DesktopHostOptions! options, System.Func<RunicArtifex.Application.Views.Desktop.RaxDesktopHost!, System.Threading.Tasks.Task<int>!>! application) -> int
+static RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Run(System.IServiceProvider! services, System.Func<RunicArtifex.Application.Views.Desktop.RaxDesktopHost!, System.Threading.Tasks.Task<int>!>! application) -> int
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.RaxDesktopHost(System.IServiceProvider! services, RunicArtifex.Desktop.DesktopHost! desktop) -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Services.get -> System.IServiceProvider!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.SurfaceOptions.get -> RunicArtifex.Desktop.DesktopSurfaceOptions?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.WindowOptions.get -> RunicArtifex.Desktop.DesktopWindowOptions!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServiceCollectionExtensions.AddRaxPlatformServices(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! applicationId) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.OpenWindowAsync<TWindow>(RunicArtifex.Application.Views.RaxWindowOptions? options, RunicArtifex.Platform.DesktopActivationContext? activation, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<TWindow!>
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Resources.get -> System.Func<RunicArtifex.Application.Views.IRaxWindow!, RunicArtifex.Desktop.ContentHandler?>?
+static RunicArtifex.Application.Views.Desktop.RaxDesktopHost.GetSurface(RunicArtifex.Application.Views.IRaxWindow! window) -> RunicArtifex.Desktop.DesktopSurface?
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.AnnounceAsync(string! message, RunicArtifex.Desktop.DesktopAnnouncementPriority priority = RunicArtifex.Desktop.DesktopAnnouncementPriority.Polite, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Placement.get -> System.Func<RunicArtifex.Application.Views.IRaxWindow!, RunicArtifex.Desktop.DesktopWindowPlacement?>?
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>.CloseAsync(System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.RaxWindowCloseResult!>
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions
+override RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.ToString() -> string!
+static RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.operator !=(RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions? left, RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions? right) -> bool
+static RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.operator ==(RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions? left, RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions? right) -> bool
+override RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.GetHashCode() -> int
+override RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Equals(object? obj) -> bool
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Equals(RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions? other) -> bool
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.RaxDesktopHostOptions() -> void
+RunicArtifex.Application.Views.Desktop.DesktopPlatformServices
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.WindowOptions.init -> void
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CurrentProvider.get -> RunicArtifex.Application.Views.Desktop.DesktopPlatformProvider
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Resources.get -> System.Func<RunicArtifex.Application.Views.IRaxWindow!, RunicArtifex.Desktop.ContentHandler?>?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Placement.get -> System.Func<RunicArtifex.Application.Views.IRaxWindow!, RunicArtifex.Desktop.DesktopWindowPlacement?>?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.SurfaceOptions.init -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Resources.init -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.SurfaceOptions.get -> RunicArtifex.Desktop.DesktopSurfaceOptions?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Placement.init -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.IncludeFailureDetail.get -> bool?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.WindowOptions.get -> RunicArtifex.Desktop.DesktopWindowOptions!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.IncludeFailureDetail.init -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.RaxDesktopHost(System.IServiceProvider! services, RunicArtifex.Desktop.DesktopHost! desktop, RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions! options) -> void
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.ForWindow(RunicArtifex.Application.Views.Desktop.DesktopNativeOwner! owner) -> RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateSettings() -> RunicArtifex.Platform.IDesktopSettings!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateNotifications(string? applicationId = null) -> RunicArtifex.Platform.IDesktopNotifications!
+RunicArtifex.Application.Views.Desktop.DesktopBridgeWindow<TViewModel>.Window.get -> RunicArtifex.Desktop.DesktopWindow!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateStatusIcon(string? applicationId = null) -> RunicArtifex.Platform.IDesktopStatusIcon!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.UseApplicationMenu(System.Collections.Generic.IReadOnlyDictionary<string!, System.Windows.Input.ICommand!>! commands) -> System.IDisposable!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateLoginStartup(string? applicationId = null) -> RunicArtifex.Platform.IDesktopLoginStartup!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateInhibition(string? applicationId = null) -> RunicArtifex.Platform.IDesktopInhibition!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateOpenRequests(RunicArtifex.Platform.DesktopOpenOptions! options, RunicArtifex.Platform.IApplicationInstance? instance = null, RunicArtifex.Platform.ApplicationLaunch? launch = null) -> RunicArtifex.Platform.IDesktopOpenRequests!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateSecretStore() -> RunicArtifex.Platform.IDesktopSecretStore!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateApplications() -> RunicArtifex.Platform.IDesktopApplications!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateTrash() -> RunicArtifex.Platform.IDesktopTrash!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateFileTransfers() -> RunicArtifex.Platform.IDesktopFileTransfers!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateThumbnails() -> RunicArtifex.Platform.IDesktopThumbnails!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateVolumes() -> RunicArtifex.Platform.IDesktopVolumes!
+static RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Run(System.IServiceProvider! services, RunicArtifex.Desktop.DesktopHostOptions! options, RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions! hostOptions, System.Func<RunicArtifex.Application.Views.Desktop.RaxDesktopHost!, System.Threading.Tasks.Task<int>!>! application) -> int
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.PresentAsync(RunicArtifex.Application.Views.Desktop.DesktopNativeOwner! owner, RunicArtifex.Platform.DesktopActivationContext? context = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.PresentAsync(RunicArtifex.Application.Views.IRaxWindow! window, RunicArtifex.Platform.DesktopActivationContext? context = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.AnnounceAsync(RunicArtifex.Application.Views.IRaxWindow! window, string! message, RunicArtifex.Desktop.DesktopAnnouncementPriority priority = RunicArtifex.Desktop.DesktopAnnouncementPriority.Polite, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.GetWindowState(RunicArtifex.Application.Views.IRaxWindow! window) -> RunicArtifex.Platform.PlatformResult<RunicArtifex.Desktop.DesktopWindowState!>!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateApplications(string! applicationId) -> RunicArtifex.Platform.IDesktopApplications!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateSecretStore(string! applicationId) -> RunicArtifex.Platform.IDesktopSecretStore!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.GetDesktopWindow(RunicArtifex.Application.Views.IRaxWindow! window) -> RunicArtifex.Desktop.DesktopWindow?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumInputBytes.get -> int?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumInputBytes.init -> void
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.Monitors.get -> RunicArtifex.Platform.IDesktopMonitors!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateFileBookmarks() -> RunicArtifex.Platform.IDesktopFileBookmarks!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateOpenRegistration(string! applicationId) -> RunicArtifex.Platform.IDesktopOpenRegistration!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.ExportApplicationAsync(string! applicationId, RunicArtifex.Platform.IApplicationInstance! instance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.IAsyncDisposable!>!>
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.GetLaunch(System.Collections.Generic.IEnumerable<string!>! arguments) -> RunicArtifex.Platform.ApplicationLaunch!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.ContentSecurityPolicy.get -> string?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.ContentSecurityPolicy.init -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Assets.get -> RunicArtifex.Assets.IAssetSource?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Assets.init -> void
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlatformServices.MessageBoxes.get -> RunicArtifex.Platform.IDesktopMessageBoxes!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateNetworkStatus() -> RunicArtifex.Platform.IDesktopNetworkStatus!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateGlobalShortcuts(string? applicationId = null) -> RunicArtifex.Platform.IDesktopGlobalShortcuts!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateSecretStore(string? applicationId, RunicArtifex.Platform.DesktopSecretStoreOptions! options) -> RunicArtifex.Platform.IDesktopSecretStore!
+RunicArtifex.Application.Views.Desktop.DesktopBridgeTransport.BroadcastAsync(System.ReadOnlyMemory<byte> message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Desktop.DesktopBridgeTransport.SendAsync(string! connectionKey, System.ReadOnlyMemory<byte> message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Application.Views.Desktop.DesktopBridgeTransport.Serve(RunicArtifex.Application.Views.IBridgeRequestHandler! handler) -> System.IDisposable!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.ServeOnly.get -> bool
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.ServeOnly.init -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHost.ServeOnly.get -> bool
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.ForApplication() -> RunicArtifex.Platform.IApplicationPlatformServices!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumUploadBytes.get -> long?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumUploadBytes.init -> void
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreatePowerEvents() -> RunicArtifex.Platform.IDesktopPowerEvents!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.CreateRecentDocuments() -> RunicArtifex.Platform.IDesktopRecentDocuments!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.FlowCultureFromLocale.get -> bool?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.FlowCultureFromLocale.init -> void
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostInfo.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostInfo.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostInfo.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxDesktopHost.Guest.get -> RunicArtifex.Application.Views.Desktop.RaxGuestSession?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxDesktopHost.IsHosted.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Guest.get -> RunicArtifex.Application.Views.Desktop.RaxGuestOptions?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.Guest.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.AcceptHost.get -> System.Func<RunicArtifex.Application.Views.Desktop.RaxHostInfo!, bool>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.AcceptHost.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.ApplicationId.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.ApplicationId.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.ApplicationName.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.ApplicationName.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.ApplicationVersion.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.ApplicationVersion.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.StartTimeout.get -> System.TimeSpan
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.StartTimeout.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession.Features.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession.Host.get -> RunicArtifex.Application.Views.Desktop.RaxHostInfo!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession.HostGone.get -> System.Threading.CancellationToken
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession.Protocol.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostInfo!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.Deconstruct(out string! Name, out string! Version) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.Equals(RunicArtifex.Application.Views.Desktop.RaxHostInfo? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.Name.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.Name.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.RaxHostInfo(string! Name, string! Version) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.Version.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostInfo.Version.init -> void
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxGuestOptions.FromStandardInput() -> RunicArtifex.Application.Views.Desktop.RaxGuestOptions!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostInfo.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostInfo? left, RunicArtifex.Application.Views.Desktop.RaxHostInfo? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostInfo.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostInfo? left, RunicArtifex.Application.Views.Desktop.RaxHostInfo? right) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestOptions.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestOptions.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestOptions.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxGuestOptions!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.Equals(RunicArtifex.Application.Views.Desktop.RaxGuestOptions? other) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxGuestOptions.operator !=(RunicArtifex.Application.Views.Desktop.RaxGuestOptions? left, RunicArtifex.Application.Views.Desktop.RaxGuestOptions? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxGuestOptions.operator ==(RunicArtifex.Application.Views.Desktop.RaxGuestOptions? left, RunicArtifex.Application.Views.Desktop.RaxGuestOptions? right) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestInfo.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestInfo.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestInfo.ToString() -> string!
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.ToString() -> string!
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.ToString() -> string!
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedApplications
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedApplications.Applications.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Views.Desktop.RaxHostedApplication!>!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedApplications.StartAsync(RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo! startInfo, RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.Desktop.RaxHostedApplication!>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy.OpenWindowAsync(RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy.Present(RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest! request) -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxDesktopHost.HostedApplications.get -> RunicArtifex.Application.Views.Desktop.IRaxHostedApplications!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.ApplicationId.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.ApplicationId.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxGuestInfo!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.Deconstruct(out string! Name, out string! Version, out string? ApplicationId) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.Equals(RunicArtifex.Application.Views.Desktop.RaxGuestInfo? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.Name.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.Name.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.RaxGuestInfo(string! Name, string! Version, string? ApplicationId) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.Version.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestInfo.Version.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.Arguments.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.Arguments.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.Deconstruct(out string! FileName, out System.Collections.Generic.IReadOnlyList<string!>! Arguments) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.Environment.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string?>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.Environment.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.Equals(RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.FileName.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.FileName.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.RaxGuestStartInfo(string! FileName, System.Collections.Generic.IReadOnlyList<string!>! Arguments) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.UserStarted.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.UserStarted.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.WorkingDirectory.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.WorkingDirectory.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.DisposeAsync() -> System.Threading.Tasks.ValueTask
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.Exited.get -> System.Threading.Tasks.Task<int>!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.Features.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.Guest.get -> RunicArtifex.Application.Views.Desktop.RaxGuestInfo!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.KillAsync() -> System.Threading.Tasks.ValueTask<int>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.HostName.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.HostName.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.HostVersion.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.HostVersion.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.Policy.get -> RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.Policy.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.RaxHostedApplicationOptions() -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.StartTimeout.get -> System.TimeSpan
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.StartTimeout.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.StopTimeout.get -> System.TimeSpan
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.StopTimeout.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.ProcessId.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.Protocol.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.RequestStopAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplicationServiceCollectionExtensions
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.StopAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<int>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedApplication.Windows.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Views.Desktop.RaxHostedWindow!>!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision.IsAllowed.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision.Message.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision.Request.get -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.Announce = 11 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.Minimize = 1 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.Move = 6 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.Present = 0 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.Resize = 5 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.SetColorScheme = 9 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.SetDocumentEdited = 7 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.SetFullScreen = 3 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.SetLayoutDirection = 10 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.SetRepresentedFile = 8 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.SetVisible = 2 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.ToggleMaximized = 4 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.ColorScheme.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Height.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Height.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Kind.get -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.LayoutDirection.get -> RunicArtifex.Platform.DesktopLayoutDirection?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.LayoutDirection.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Path.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Path.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Priority.get -> RunicArtifex.Desktop.DesktopAnnouncementPriority?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Priority.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Text.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Text.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Value.get -> bool?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Value.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Width.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Width.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Window.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.X.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.X.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Y.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Y.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.Application.get -> RunicArtifex.Application.Views.Desktop.RaxHostedApplication!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.Closed.get -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.IsAllowed.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Message.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.WindowOptions.get -> RunicArtifex.Desktop.DesktopWindowOptions?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowEventArgs
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowEventArgs.RaxHostedWindowEventArgs(RunicArtifex.Application.Views.Desktop.RaxHostedWindow! window) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowEventArgs.Window.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.GuardsClose.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.Id.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.IsModal.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.IsOpen.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.Owner.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.Application.get -> RunicArtifex.Application.Views.Desktop.RaxHostedApplication!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.RequestCloseAsync(bool force = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.GuardsClose.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.IsModal.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.Owner.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.Permissions.get -> RunicArtifex.Desktop.DesktopPermissionGrant
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.Title.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.Type.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.WindowId.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.WindowOptions.get -> RunicArtifex.Desktop.DesktopWindowOptions!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.Type.get -> string!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxGuestInfo.operator !=(RunicArtifex.Application.Views.Desktop.RaxGuestInfo? left, RunicArtifex.Application.Views.Desktop.RaxGuestInfo? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxGuestInfo.operator ==(RunicArtifex.Application.Views.Desktop.RaxGuestInfo? left, RunicArtifex.Application.Views.Desktop.RaxGuestInfo? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.operator !=(RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo? left, RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.operator ==(RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo? left, RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions? left, RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions? left, RunicArtifex.Application.Views.Desktop.RaxHostedApplicationOptions? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedApplicationServiceCollectionExtensions.AddRaxHostedApplications(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision.Allow() -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision.Apply(RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest! request) -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision.Refuse(string? message = null) -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Allow(RunicArtifex.Desktop.DesktopWindowOptions? windowOptions = null) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Refuse(string? message = null) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedApplications.WindowClosed -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedWindowEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedApplications.WindowOpened -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedWindowEventArgs!>?
+[RAXDESK103]const RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.GuestCommandId = "rax-hosted-item" -> string!
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.ToString() -> string!
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy.DialogAsync(RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision!>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy.Menu(RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest! request) -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision.IsAllowed.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision.Message.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision.Request.get -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind.MessageBox = 5 -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind.OpenFile = 0 -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind.OpenFiles = 1 -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind.SaveFile = 2 -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Filters.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.FileDialogFilter!>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Filters.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.InitialDirectory.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.InitialDirectory.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Kind.get -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.MessageBox.get -> RunicArtifex.Platform.DesktopMessageBox?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.MessageBox.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.ShowFilterChoice.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.ShowFilterChoice.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.SuggestedName.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.SuggestedName.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Title.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Title.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.Window.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision.IsAllowed.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision.Message.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision.Request.get -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuKind.ContextMenu = 1 -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuKind.MenuBar = 0 -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Entries.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Entries.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Kind.get -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Position.get -> RunicArtifex.Platform.DesktopContextMenuOptions?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Position.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.Window.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.MenuBar.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision.Allow() -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision.Apply(RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest! request) -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision.Refuse(string? message = null) -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedDialogRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision.Allow() -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision.Apply(RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest! request) -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision.Refuse(string? message = null) -> RunicArtifex.Application.Views.Desktop.RaxHostedMenuDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.GuestItemId(RunicArtifex.Platform.DesktopMenuItem! item) -> string?
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedMenuRequest? right) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy.Limits.get -> RunicArtifex.Application.Views.Desktop.RaxHostedLimits!
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedLimits.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedLimits.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedLimits.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedLimits!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedLimits? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.DialogsPerTenSeconds.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.DialogsPerTenSeconds.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.GuestMenuRequestsPerSecond.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.GuestMenuRequestsPerSecond.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.MaximumDialogs.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.MaximumDialogs.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.MenuRequestsPerSecond.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.MenuRequestsPerSecond.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.RaxHostedLimits() -> void
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedLimits.Default.get -> RunicArtifex.Application.Views.Desktop.RaxHostedLimits!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedLimits.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedLimits? left, RunicArtifex.Application.Views.Desktop.RaxHostedLimits? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedLimits.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedLimits? left, RunicArtifex.Application.Views.Desktop.RaxHostedLimits? right) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedWindowPolicy.ServiceAsync(RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision!>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession.Appearance.get -> RunicArtifex.Platform.DesktopAppearance?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession.Languages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestSession.Locale.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.LaunchesPerTenSeconds.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.LaunchesPerTenSeconds.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.ServiceRequestsPerSecond.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.ServiceRequestsPerSecond.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision.IsAllowed.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision.Message.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision.Request.get -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind.ClipboardRead = 0 -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind.ClipboardWrite = 1 -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind.FileDrop = 4 -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind.Launch = 3 -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind.Monitors = 2 -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.ClipboardFormats.get -> RunicArtifex.Platform.DesktopClipboardFormats
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.ClipboardFormats.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.IsAllowedByDefault.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Kind.get -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Operation.get -> RunicArtifex.Platform.DesktopFileOperation
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Operation.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Path.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Path.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Paths.get -> System.Collections.Immutable.ImmutableArray<string!>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Paths.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Uri.get -> System.Uri?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Uri.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Window.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.Locale.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.Locale.init -> void
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.ToString() -> string!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision.Allow() -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision.Apply(RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest! request) -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision.Refuse(string? message = null) -> RunicArtifex.Application.Views.Desktop.RaxHostedServiceDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest? left, RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest? right) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.AnnouncementBurst.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.AnnouncementBurst.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.AnnouncementsPerSecond.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.AnnouncementsPerSecond.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.PresentBurst.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.PresentBurst.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.PresentsPerSecond.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedLimits.PresentsPerSecond.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedServiceRequest.IsGuestActivated.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedApplications.RegionAttached -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.IRaxHostedApplications.RegionDetached -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.AllowElevatedHost.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.AllowElevatedHost.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.AllowElevatedGuest.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestStartInfo.AllowElevatedGuest.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.AsDepartureGuard() -> RunicArtifex.Navigation.INavigationDepartureGuard!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Attached -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Detached -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.DocumentEditedChanged -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.HostWindow.get -> RunicArtifex.Application.Views.IRaxWindow?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.IsDocumentEdited.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.IsFocused.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Name.get -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Options.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.PreferredHeight.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.PreferredSizeChanged -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.PreferredWidth.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.RequestCloseAsync(bool force = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Size.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.State.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.StateChanged -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Title.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.TitleChanged -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Window.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindow!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs.Region.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegion!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.FocusOnAttach.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.FocusOnAttach.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.MaximumHeight.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.MaximumHeight.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.MinimumHeight.get -> int?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.MinimumHeight.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.Permissions.get -> RunicArtifex.Desktop.DesktopPermissionGrant?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.Permissions.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.ReattachOnReload.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.ReattachOnReload.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.RaxHostedRegionOptions() -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Deconstruct(out int Width, out int Height, out double Scale) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Height.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Height.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.RaxHostedRegionSize() -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.RaxHostedRegionSize(int Width, int Height, double Scale) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Scale.get -> double
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Scale.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Width.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Width.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionState.Attached = 2 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionState.Detached = 3 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionState.Ended = 4 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionState.Loading = 1 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionState.Waiting = 0 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.IsDocumentEdited.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.PresentationKind.get -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.Region.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegion?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.Title.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.HostWindow.get -> RunicArtifex.Application.Views.IRaxWindow?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Region.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.RegionOptions.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowPresentationKind.Region = 1 -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowPresentationKind.Window = 0 -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.CanEmbed.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.CanOpenWindow.get -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.ToString() -> string!
+~[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.Equals(object obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.GetHashCode() -> int
+~[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.ToString() -> string
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.Default.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions? left, RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions? left, RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize left, RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize left, RunicArtifex.Application.Views.Desktop.RaxHostedRegionSize right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Embed(RunicArtifex.Application.Views.IRaxWindow! hostWindow, string! region) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Embed(RunicArtifex.Application.Views.IRaxWindow! hostWindow, string! region, RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions! options) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Embed(string! region) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.Embed(string! region, RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions! options) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.AllowComponentEmbedding.get -> System.Func<RunicArtifex.Application.Views.Desktop.RaxHostInfo!, bool>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxGuestOptions.AllowComponentEmbedding.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.IsComponent.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.IsComponent.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.CanEmbedComponent.get -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.EmbedComponent(RunicArtifex.Application.Views.IRaxWindow! hostWindow, string! region, RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions! options) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.EmbedComponent(RunicArtifex.Application.Views.IRaxWindow! hostWindow, string! region) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.EmbedComponent(string! region, RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions! options) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision.EmbedComponent(string! region) -> RunicArtifex.Application.Views.Desktop.RaxHostedWindowDecision!
+RunicArtifex.Application.Views.Desktop.DesktopWindowServices
+RunicArtifex.Application.Views.Desktop.DesktopWindowServices.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.Desktop.DesktopWindowServices.NativeOwner.get -> RunicArtifex.Application.Views.Desktop.DesktopNativeOwner!
+RunicArtifex.Application.Views.Desktop.DesktopWindowServices.Presentation.get -> RunicArtifex.Application.Views.IRaxWindowPresentation!
+RunicArtifex.Application.Views.Desktop.DesktopWindowServices.Window.get -> RunicArtifex.Desktop.DesktopWindow!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.AttachWindowServices(RunicArtifex.Desktop.DesktopWindow! window, System.IServiceProvider! windowServices, RunicArtifex.Application.Views.WindowContentSession? content = null) -> RunicArtifex.Application.Views.Desktop.DesktopWindowServices!
+static RunicArtifex.Application.Views.Desktop.DesktopPlatformServices.ForWindowPresentation(RunicArtifex.Desktop.DesktopWindow! window) -> RunicArtifex.Application.Views.IRaxWindowPresentation!
+RunicArtifex.Application.Views.Desktop.DesktopWindowPlacementExtensions
+static RunicArtifex.Application.Views.Desktop.DesktopWindowPlacementExtensions.ToDesktopPlacement(this RunicArtifex.Application.Views.RaxWindowPlacement! placement) -> RunicArtifex.Desktop.DesktopWindowPlacement!
+static RunicArtifex.Application.Views.Desktop.DesktopWindowPlacementExtensions.ToRaxPlacement(this RunicArtifex.Desktop.DesktopWindowPlacement! placement) -> RunicArtifex.Application.Views.RaxWindowPlacement!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.Maximize = 12 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.Restore = 13 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind.SetPlacement = 14 -> RunicArtifex.Application.Views.Desktop.RaxHostedPresentationKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Placement.get -> RunicArtifex.Desktop.DesktopWindowPlacement?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedPresentationRequest.Placement.init -> void
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.AccentColor.get -> RunicArtifex.Platform.DesktopAccentColor?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.AccentColor.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.<Clone>$() -> RunicArtifex.Application.Views.Desktop.RaxHostedAppearance!
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.ColorScheme.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.Contrast.get -> RunicArtifex.Platform.DesktopContrast?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.Contrast.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.Equals(RunicArtifex.Application.Views.Desktop.RaxHostedAppearance? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.ReducedMotion.get -> bool?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.ReducedMotion.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.RaxHostedAppearance() -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.SystemColors.get -> RunicArtifex.Platform.DesktopSystemColors?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.SystemColors.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.TextScale.get -> double?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.TextScale.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.Appearance.get -> RunicArtifex.Application.Views.Desktop.RaxHostedAppearance?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.CanSetAppearance.get -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.Appearance.get -> RunicArtifex.Application.Views.Desktop.RaxHostedAppearance?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionOptions.Appearance.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindowRequest.CanOverrideAppearance.get -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.None.get -> RunicArtifex.Application.Views.Desktop.RaxHostedAppearance!
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.operator !=(RunicArtifex.Application.Views.Desktop.RaxHostedAppearance? left, RunicArtifex.Application.Views.Desktop.RaxHostedAppearance? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Views.Desktop.RaxHostedAppearance.operator ==(RunicArtifex.Application.Views.Desktop.RaxHostedAppearance? left, RunicArtifex.Application.Views.Desktop.RaxHostedAppearance? right) -> bool
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind.OpenDirectories = 4 -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind.OpenDirectory = 3 -> RunicArtifex.Application.Views.Desktop.RaxHostedDialogKind
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.DetachAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.MoveToAsync(RunicArtifex.Application.Views.IRaxWindow! window, string! region, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.SetAppearanceAsync(RunicArtifex.Application.Views.Desktop.RaxHostedAppearance? appearance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason.Closed = 4 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason.Crashed = 2 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason.Host = 3 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason.Reload = 1 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason.Removed = 0 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs.Reason.get -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs.RaxHostedRegionEventArgs(RunicArtifex.Application.Views.Desktop.RaxHostedRegion! region, RunicArtifex.Application.Views.Desktop.RaxHostedRegionDetachReason? reason = null) -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedWindow.DesktopWindow.get -> RunicArtifex.Desktop.DesktopWindow!
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumPendingUploadBytes.get -> long?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumPendingUploadBytes.init -> void
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.CloseDrain.get -> RunicArtifex.Application.Views.RaxCloseDrain?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.CloseDrain.init -> void
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.FailAsync(string? reason = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.FailureReason.get -> string?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.FrameLoaded -> System.EventHandler<RunicArtifex.Application.Views.Desktop.RaxHostedRegionEventArgs!>?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.FrameLoads.get -> int
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.LoadingTime.get -> System.TimeSpan?
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegion.RetryAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+[RAXDESK103]RunicArtifex.Application.Views.Desktop.RaxHostedRegionState.Failed = 5 -> RunicArtifex.Application.Views.Desktop.RaxHostedRegionState
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumPendingUploads.get -> int?
+RunicArtifex.Application.Views.Desktop.RaxDesktopHostOptions.MaximumPendingUploads.init -> void

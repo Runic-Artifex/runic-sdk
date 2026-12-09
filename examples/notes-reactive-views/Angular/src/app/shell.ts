@@ -22,7 +22,7 @@ const pinnedViews = { pinnedNote: PinnedNoteComponent, pinnedTask: PinnedTaskCom
           <button data-go="home" [attr.aria-current]="current.main?.kind === 'home' ? 'page' : null" [disabled]="!current.canOpenHome" (click)="command.run('openHome')">Home</button>
           <button data-go="document" [attr.aria-current]="current.main?.kind === 'document' ? 'page' : null" [disabled]="!current.canOpenDocument" (click)="command.run('openDocument')">Document</button>
         </nav>
-        <main id="main"><runic-view-outlet [content]="current.main" [registry]="mainViews" /></main>
+        <main id="main"><rax-view-outlet [content]="current.main" [registry]="mainViews" /></main>
       </div>
     }
     @if (state(); as current) {
@@ -31,7 +31,7 @@ const pinnedViews = { pinnedNote: PinnedNoteComponent, pinnedTask: PinnedTaskCom
         <button data-pinned-action="remove" (click)="command.run('removePinned')">Remove pinned note</button>
         <button data-pinned-action="restore" (click)="command.run('restorePinned')">Restore pinned note</button>
         @for (item of current.pinned; track item) {
-          <span [attr.data-pin]="item.kind"><runic-view-outlet [content]="item" [registry]="pinnedViews" /></span>
+          <span [attr.data-pin]="item.kind"><rax-view-outlet [content]="item" [registry]="pinnedViews" /></span>
         }
       </section>
     }

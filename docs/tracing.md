@@ -1,8 +1,8 @@
 # Tracing Bridge calls
 
 Since 0.20, a click in the page and the C# it runs can be one trace: the page's span for the Bridge call, the
-`runic.bridge.command` span of `Runic.Application.Views`, and the spans the ViewModel starts, such as its `HttpClient`
-and database calls. This guide shows the C# handler timing that `dotnet runic dev` gives you without any setup, and
+`rax.bridge.command` span of `RunicArtifex.Application.Views`, and the spans the ViewModel starts, such as its `HttpClient`
+and database calls. This guide shows the C# handler timing that `dotnet rax dev` gives you without any setup, and
 how to see the joined traces in a local viewer.
 
 Everything here is for development. The page side is in the development build of `@runic-artifex/views`, which
@@ -12,9 +12,9 @@ while your application records spans.
 
 ## C# handler timing
 
-Under `dotnet runic dev` the application runs with `DOTNET_ENVIRONMENT=Development`. In Development, a Bridge reply
+Under `dotnet rax dev` the application runs with `DOTNET_ENVIRONMENT=Development`. In Development, a Bridge reply
 names the C# handler that ran and how long it took, when the page's development tools ask for it. The Vite development
-client of `@runic-artifex/vite-plugin-runic` asks for every call, so nothing is to configure:
+client of `@runic-artifex/vite-plugin-rax` asks for every call, so nothing is to configure:
 
 1. Open the browser's developer tools on the Window (F12, or Inspect from the page's context menu) and the
    **Performance** panel. Enable **Show custom tracks** in the capture settings.
@@ -48,11 +48,11 @@ machines cannot. Publish them on every interface (`-p 18888:18888`) only on a ne
 reaches the ports reads your traces and can send spans of their own. Stop the dashboard with `podman stop aspire-dashboard`; it
 keeps telemetry in memory only.
 
-`dotnet runic dev` starts no container or viewer of its own: start the viewer you want, once, and leave it running.
+`dotnet rax dev` starts no container or viewer of its own: start the viewer you want, once, and leave it running.
 
 ### 2. Export the .NET spans
 
-Runic records spans with the `ActivitySource` named `Runic.Application.Views` but ships no exporter. Add the
+Runic records spans with the `ActivitySource` named `RunicArtifex.Application.Views` but ships no exporter. Add the
 OpenTelemetry SDK and its OTLP exporter to the application:
 
 ```sh
@@ -64,12 +64,12 @@ and create a tracer provider before the host runs, for example in `Program.cs`:
 ```csharp
 using OpenTelemetry;
 using OpenTelemetry.Trace;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 // Exports only when an endpoint is configured, so a normal start records nothing.
 using var tracing = Environment.GetEnvironmentVariable("OTEL_EXPORTER_OTLP_ENDPOINT") is null ? null
     : Sdk.CreateTracerProviderBuilder()
-        .AddSource(RunicViewsTelemetry.ActivitySourceName)
+        .AddSource(RaxViewsTelemetry.ActivitySourceName)
         // Your own ActivitySources, such as the ViewModels'.
         .AddSource("Notes")
         .AddOtlpExporter()
@@ -82,14 +82,14 @@ ViewModel calls under each click.
 
 ### 3. Run with the OTLP variables
 
-Set the standard OpenTelemetry variables in the shell that runs `dotnet runic dev`, so both the application and the
+Set the standard OpenTelemetry variables in the shell that runs `dotnet rax dev`, so both the application and the
 Vite development server read them:
 
 ```sh
 export OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4318
 export OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
 export OTEL_SERVICE_NAME=Notes
-dotnet runic dev
+dotnet rax dev
 ```
 
 - The application exports its spans as service `Notes`.
@@ -103,7 +103,7 @@ dotnet runic dev
 Click in the page, then open **Traces** in the dashboard. A trace starts with the page's span, such as
 `command CounterViewModel.increment` from `Notes-page`, with `command CounterViewModel.Increment` from `Notes` below
 it and the ViewModel's own spans below that. The page's span has the call's route, member, outcome, reply revision and
-C# handler as `runic.bridge.*` attributes.
+C# handler as `rax.bridge.*` attributes.
 
 ### Options
 
@@ -117,12 +117,12 @@ C# handler as `runic.bridge.*` attributes.
 | `{ url, headers, serviceName }` | Export to `url` (the full traces URL, such as `http://localhost:4318/v1/traces`), with `headers` (default `OTEL_EXPORTER_OTLP_HEADERS`, for an API key) and `serviceName` (default `OTEL_SERVICE_NAME` or the frontend's package name, with `-page`). |
 
 The export needs the development client (`devtools` not `false`). The Angular CLI's development server
-(`runicDevSessionProxy()`) has no export yet; its pages still get the C# handler timing.
+(`raxDevSessionProxy()`) has no export yet; its pages still get the C# handler timing.
 
 ### How it fits together
 
 - `trace-context/1`: the request of a call carries `trace: { traceparent }`. The .NET host reads it only while its
-  `ActivitySource` has a listener, and makes it the parent of the call's `runic.bridge.*` span. This holds outside
+  `ActivitySource` has a listener, and makes it the parent of the call's `rax.bridge.*` span. This holds outside
   Development too, by design, as for any W3C trace context a server receives: a page can choose the trace and parent
   ids of the Bridge spans in your telemetry. The values are bounded (256 characters for `traceparent`, 512 for
   `tracestate`), one that does not parse is ignored, and handler timing stays Development-only. Treat trace ids from
@@ -131,16 +131,16 @@ The export needs the development client (`devtools` not `false`). The Angular CL
 - The page's span is a client span from the call's start (the click) to the moment the page reached the reply's
   revision. The .NET span is a server span inside it.
 - The [Views protocol](../specs/application/README.md#trace-context) describes the feature, and the
-  [Views README](../packages/dotnet/Runic.Application.Views/README.md#logging-and-telemetry) lists the spans and their
+  [Views README](../packages/dotnet/RunicArtifex.Application.Views/README.md#logging-and-telemetry) lists the spans and their
   tags.
 
 ## Troubleshooting
 
 - **No page spans.** The Vite server prints no `Exporting the page's Bridge call spans` line: it did not see the
-  variable, for example because it was set with `dotnet runic dev -e`, which sets it for the application only. Export it
+  variable, for example because it was set with `dotnet rax dev -e`, which sets it for the application only. Export it
   in the shell instead.
 - **`Exporting … failed (…)` in the Vite output.** The endpoint is not an OTLP/HTTP receiver, or it is not running.
 - **The .NET span is in a trace of its own.** The page that made the call loaded before the export started (reload
-  it), or the call went through a host that does not implement `trace-context/1` (a 0.19 or earlier `Runic.Application.Views`).
+  it), or the call went through a host that does not implement `trace-context/1` (a 0.19 or earlier `RunicArtifex.Application.Views`).
 - **No `C# handlers` track.** The application does not run in Development (`DOTNET_ENVIRONMENT`), or the page is not
   served by a development server with `runic()`.

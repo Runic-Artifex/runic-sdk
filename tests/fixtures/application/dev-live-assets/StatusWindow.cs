@@ -1,9 +1,9 @@
 using System.ComponentModel;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace DevLiveAssets;
 
-public sealed partial class StatusWindow : RunicWindow<StatusViewModel>;
+public sealed partial class StatusWindow : RaxWindow<StatusViewModel>;
 
 public sealed class StatusViewModel : INotifyPropertyChanged
 {

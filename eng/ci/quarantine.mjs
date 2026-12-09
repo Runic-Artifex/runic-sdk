@@ -1,6 +1,6 @@
 // The quarantine (eng/ci/README.md, "Quarantine"; B2 of D077.25). eng/ci/flakes.json lists TUnit tests with an open
 // flake issue. In the jobs that start .github/actions/flaky-tests, the required test steps skip them
-// (tests/support/Quarantine.cs reads RUNIC_QUARANTINE); the job's quarantine step then runs each one on the same leg,
+// (tests/support/Quarantine.cs reads RAX_QUARANTINE); the job's quarantine step then runs each one on the same leg,
 // without failing the job, and records the outcome for eng/ci/flakes.mjs. A release is blocked while the list names a
 // test (`gate`).
 //
@@ -17,7 +17,7 @@ export const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
 export const listPath = resolve(root, "eng/ci/flakes.json");
 // The jobs that start .github/actions/flaky-tests, so their test steps skip quarantined tests and run them afterwards.
 export const quarantineJobs = ["managed", "native", "screen-readers", "wpf"];
-const repository = "Runic-Artifex/runic-sdk";
+const repository = "Runic-Artifex/sdk";
 
 export const load = (path = listPath) => JSON.parse(readFileSync(path, "utf8")).quarantine ?? [];
 
@@ -50,8 +50,8 @@ export function validate(entries, { base = root, states = {} } = {}) {
     const project = typeof entry.project === "string" ? resolve(base, entry.project) : "";
     const name = project.split(/[\\/]/).at(-1);
     if (!project || !existsSync(join(project, `${name}.csproj`))) { problems.push(`${at}: ${entry.project} is not a test project`); return; }
-    if (!readFileSync(join(project, `${name}.csproj`), "utf8").includes("<RunicFlakyTests>true</RunicFlakyTests>"))
-      problems.push(`${at}: ${entry.project} does not set RunicFlakyTests, so its tests cannot skip a quarantined test`);
+    if (!readFileSync(join(project, `${name}.csproj`), "utf8").includes("<RaxFlakyTests>true</RaxFlakyTests>"))
+      problems.push(`${at}: ${entry.project} does not set RaxFlakyTests, so its tests cannot skip a quarantined test`);
     const sources = csFiles(project).map(path => readFileSync(path, "utf8"));
     if (!sources.some(text => new RegExp(`\\bclass\\s+${entry.class}\\b`).test(text) && new RegExp(`\\b${entry.method}\\s*\\(`).test(text)))
       problems.push(`${at}: ${entry.project} has no ${entry.class}.${entry.method}`);
@@ -96,13 +96,13 @@ function runSelected(job, leg, { env = process.env, log = console.log } = {}) {
     const [executable, ...args] = command(entry);
     log(`::group::Quarantined ${entry.class}.${entry.method} (#${entry.issue})`);
     const child = spawnSync(executable, args, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024,
-      env: { ...env, RUNIC_QUARANTINE: "" } });
+      env: { ...env, RAX_QUARANTINE: "" } });
     const output = `${child.stdout ?? ""}${child.stderr ?? ""}`;
     log(output);
     log("::endgroup::");
     const record = outcome(entry, { status: child.status ?? 1, output }, leg);
     records.push(record);
-    if (env.RUNIC_RETRIED_TESTS) appendFileSync(env.RUNIC_RETRIED_TESTS, `${JSON.stringify(record)}\n`);
+    if (env.RAX_RETRIED_TESTS) appendFileSync(env.RAX_RETRIED_TESTS, `${JSON.stringify(record)}\n`);
   }
   if (!records.length) log(`No test is quarantined for ${job} / ${leg}.`);
   return records;

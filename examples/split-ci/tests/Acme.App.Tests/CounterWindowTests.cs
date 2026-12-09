@@ -1,6 +1,6 @@
 using Acme.App;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Testing;
+using RunicArtifex.Application.Testing;
 
 namespace Acme.App.Tests;
 
@@ -10,7 +10,7 @@ public sealed class CounterWindowTests : IAsyncDisposable
 {
     private readonly ServiceProvider _services;
     private readonly AsyncServiceScope _scope;
-    private readonly RunicWindowTestHost<CounterViewModel> _window;
+    private readonly RaxWindowTestHost<CounterViewModel> _window;
 
     public CounterWindowTests()
     {
@@ -18,7 +18,7 @@ public sealed class CounterWindowTests : IAsyncDisposable
             .AddAcmeApp()
             .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
         _scope = _services.CreateAsyncScope();
-        _window = RunicWindowTestHost.Create<CounterViewModel>(_scope.ServiceProvider);
+        _window = RaxWindowTestHost.Create<CounterViewModel>(_scope.ServiceProvider);
     }
 
     [Test]

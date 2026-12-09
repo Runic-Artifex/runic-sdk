@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "navigation.a-path-region-that-appears-after-the-hello-is-pushed.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "navigation",
   "roles": ["producer"],
   "description": "The page says hello before the window has a path region, so the hello reply carries no navigationPath and nothing is pushed. When the first documents region becomes the path region (syncPath), the producer pushes its path as a replace to the connection, which honours a load-time link only now. The page then opens the tabs route and a path, as before.",

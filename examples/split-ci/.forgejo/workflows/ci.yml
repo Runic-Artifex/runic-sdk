@@ -52,12 +52,12 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24.22.3"
-      - name: Restore dotnet-runic
+      - name: Restore RunicArtifex.Tool
         run: dotnet tool restore
       # Builds the application in Release, which generates the TypeScript clients, installs the frontend from its lock
       # file and builds it, then writes each project's page, clients and View fingerprints (rax.web-bundle/1).
       - name: Write the web bundle
-        run: dotnet runic bundle --project src/Acme.App --output-directory "$RUNNER_TEMP/web-bundle"
+        run: dotnet rax bundle --project src/Acme.App --output-directory "$RUNNER_TEMP/web-bundle"
       - uses: forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
         with:
           name: web-bundle
@@ -83,13 +83,13 @@ jobs:
         with:
           name: web-bundle
           path: web-bundle
-      - name: Restore dotnet-runic
+      - name: Restore RunicArtifex.Tool
         run: dotnet tool restore
       # NativeAOT and makeappx, with the page from the bundle: no frontend install, no Vite and no client emission, so
       # the job sets up neither Node.js nor Bun. The build first checks every View's fingerprint against the bundle
-      # (RUNICBRIDGE094). Add --certificate and RUNIC_SIGNING_PASSWORD to sign.
+      # (RAXBRIDGE094). Add --certificate and RAX_SIGNING_PASSWORD to sign.
       - name: Package the MSIX from the web bundle
-        run: dotnet runic package windows --project src/Acme.App --frontend-bundle web-bundle --output-directory artifacts/msix
+        run: dotnet rax package windows --project src/Acme.App --frontend-bundle web-bundle --output-directory artifacts/msix
       - uses: forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
         with:
           name: msix
@@ -113,11 +113,11 @@ jobs:
         with:
           name: web-bundle
           path: web-bundle
-      - name: Restore dotnet-runic
+      - name: Restore RunicArtifex.Tool
         run: dotnet tool restore
       # The same bundle, the same check: a Debian package built with NativeAOT and dpkg-deb.
       - name: Package the deb from the web bundle
-        run: dotnet runic package deb --project src/Acme.App --frontend-bundle web-bundle --output-directory artifacts/deb
+        run: dotnet rax package deb --project src/Acme.App --frontend-bundle web-bundle --output-directory artifacts/deb
       - uses: forgejo/upload-artifact@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
         with:
           name: deb

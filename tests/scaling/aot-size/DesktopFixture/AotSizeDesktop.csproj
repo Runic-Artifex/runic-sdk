@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The Runic.Desktop host fixture of the NativeAOT size budgets (tests/scaling/README.md, "NativeAOT size"): the
-       CS-WebUI fixture's shell and ViewModels (K = 0) on Runic.Application.Views.Desktop. RunicDesktopServer=None and no
+  <!-- The RunicArtifex.Desktop host fixture of the NativeAOT size budgets (tests/scaling/README.md, "NativeAOT size"): the
+       CS-WebUI fixture's shell and ViewModels (K = 0) on RunicArtifex.Application.Views.Desktop. RaxDesktopServer=None and no
        server package: aot/desktop/* measure the host without a presentation server (None keeps neither server, also
        with one referenced). Only published, never run. -->
   <PropertyGroup>
@@ -10,13 +10,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
     <RootNamespace>AotSize</RootNamespace>
-    <RunicImportDesktopTargets>true</RunicImportDesktopTargets>
-    <RunicDesktopServer>None</RunicDesktopServer>
-    <!-- The repository's Directory.Build.targets marks every Desktop executable as referencing Runic.Desktop.Kestrel;
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <RaxDesktopServer>None</RaxDesktopServer>
+    <!-- The repository's Directory.Build.targets marks every Desktop executable as referencing RunicArtifex.Desktop.Kestrel;
          this one references no server, so the None-with-a-server warning does not apply. -->
-    <NoWarn>$(NoWarn);RUNICDESK007</NoWarn>
-    <RunicApplicationFrontendBuildEnabled>false</RunicApplicationFrontendBuildEnabled>
-    <RunicApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)runic-bridge/typescript</RunicApplicationFrontendGeneratedDirectory>
+    <NoWarn>$(NoWarn);RAXDESK007</NoWarn>
+    <RaxApplicationFrontendBuildEnabled>false</RaxApplicationFrontendBuildEnabled>
+    <RaxApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)rax-bridge/typescript</RaxApplicationFrontendGeneratedDirectory>
     <AotSizeModelsDirectory Condition="'$(AotSizeModelsDirectory)' == ''">$(MSBuildThisFileDirectory)../../../../artifacts/scaling/aot-size/models</AotSizeModelsDirectory>
   </PropertyGroup>
   <ItemGroup>
@@ -27,10 +27,10 @@
     <PackageReference Include="CommunityToolkit.Mvvm" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
   </ItemGroup>
-  <Import Project="../../../../packages/dotnet/Runic.Application.Views.Desktop/build/Runic.Application.Views.Desktop.props" />
+  <Import Project="../../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/build/RunicArtifex.Application.Views.Desktop.props" />
   <ItemGroup>
-    <ProjectReference Include="../../../../packages/dotnet/Runic.Application.Views.Desktop/Runic.Application.Views.Desktop.csproj" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
   </ItemGroup>
-  <Import Project="../../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
-  <Import Project="../../../../packages/dotnet/Runic.Application.Views.Desktop/build/Runic.Application.Views.Desktop.targets" />
+  <Import Project="../../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
+  <Import Project="../../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/build/RunicArtifex.Application.Views.Desktop.targets" />
 </Project>

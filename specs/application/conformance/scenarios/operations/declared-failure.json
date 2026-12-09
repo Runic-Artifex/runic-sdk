@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.declared-failure.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer"],
   "description": "An operation that fails as declared ends domain-failed with the encoded failure and without error or detail.",

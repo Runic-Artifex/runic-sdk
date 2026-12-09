@@ -29,21 +29,21 @@
 2026-11-16T09:36:35.7182967Z 36 |     }
 2026-11-16T09:36:35.7184007Z 37 |     if (Date.now() > deadline) throw new Error(`No editor was launched: ${record} holds no arguments.`);
 2026-11-16T09:36:35.7185073Z                                               ^
-2026-11-16T09:36:35.7186239Z error: No editor was launched: /tmp/runic-inspect-browser-5jnA3t/editor-arguments.txt holds no arguments.
-2026-11-16T09:36:35.7187702Z       at readRecord (/home/runner/work/runic-sdk/runic-sdk/tests/support/recording-editor.mjs:37:42)
-2026-11-16T09:36:35.7189189Z       at async exerciseMessages (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:399:60)
-2026-11-16T09:36:35.7191261Z       at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:447:11)
-2026-11-16T09:36:35.7193268Z       at async withPage (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:227:11)
-2026-11-16T09:36:35.7195594Z       at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:436:9)
+2026-11-16T09:36:35.7186239Z error: No editor was launched: /tmp/rax-inspect-browser-5jnA3t/editor-arguments.txt holds no arguments.
+2026-11-16T09:36:35.7187702Z       at readRecord (/home/runner/work/sdk/sdk/tests/support/recording-editor.mjs:37:42)
+2026-11-16T09:36:35.7189189Z       at async exerciseMessages (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:399:60)
+2026-11-16T09:36:35.7191261Z       at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:447:11)
+2026-11-16T09:36:35.7193268Z       at async withPage (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:227:11)
+2026-11-16T09:36:35.7195594Z       at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:436:9)
 2026-11-16T09:36:35.7196896Z       at async <anonymous> (node:test:1445:26)
 2026-11-16T09:36:35.7197911Z       at async executeTestNode (node:test:1448:63)
 2026-11-16T09:36:35.7198330Z 
 2026-11-16T09:36:35.7237712Z ##[error]
-      at readRecord (/home/runner/work/runic-sdk/runic-sdk/tests/support/recording-editor.mjs:37:42)
-      at async exerciseMessages (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:399:60)
-      at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:447:11)
-      at async withPage (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:227:11)
-      at async <anonymous> (/home/runner/work/runic-sdk/runic-sdk/packages/web/vite-plugin-runic/test/inspect.browser.test.mjs:436:9)
+      at readRecord (/home/runner/work/sdk/sdk/tests/support/recording-editor.mjs:37:42)
+      at async exerciseMessages (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:399:60)
+      at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:447:11)
+      at async withPage (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:227:11)
+      at async <anonymous> (/home/runner/work/sdk/sdk/packages/web/vite-plugin-rax/test/inspect.browser.test.mjs:436:9)
       at async <anonymous> (node:test:1445:26)
       at async executeTestNode (node:test:1448:63)
 2026-11-16T09:36:35.7250825Z (fail) Runic Inspect on a React page in webkit [46490.42ms]
@@ -63,8 +63,8 @@
 2026-11-16T09:36:53.1347956Z (pass) is turned off by the registered symbol and by the plugin option [0.48ms]
 2026-11-16T09:36:53.1348928Z (pass) does nothing without a DOM [0.05ms]
 2026-11-16T09:36:53.1702488Z (pass) the development client installs once across HMR and forwards the warning to the timeline [35.35ms]
-2026-11-16T09:36:53.3305421Z (pass) without runic() the client posts to /__runic/diagnostics in order [160.22ms]
-2026-11-16T09:36:53.4100874Z (pass) the client stops when nothing answers /__runic/diagnostics [79.55ms]
+2026-11-16T09:36:53.3305421Z (pass) without runic() the client posts to /__rax/diagnostics in order [160.22ms]
+2026-11-16T09:36:53.4100874Z (pass) the client stops when nothing answers /__rax/diagnostics [79.55ms]
 2026-11-16T09:36:53.4101486Z 
 2026-11-16T09:36:53.4102032Z ##[endgroup]
 2026-11-16T09:36:53.4102240Z 
@@ -75,20 +75,20 @@
 2026-11-16T09:36:57.0129640Z 
 2026-11-16T09:36:57.0130260Z ##[group]test/inpage-edit.translations.browser.test.mjs:
 2026-11-16T09:36:57.0151501Z (skip) edit a translation on the page with the real Runic Translations dev server
-2026-11-16T09:36:57.0152946Z (skip) from another machine with the real Runic Translations dev server: 403, then RUNIC_DEV_ALLOW
+2026-11-16T09:36:57.0152946Z (skip) from another machine with the real Runic Translations dev server: 403, then RAX_DEV_ALLOW
 2026-11-16T09:36:57.0153633Z 
 2026-11-16T09:36:57.0154124Z ##[endgroup]
 2026-11-16T09:36:57.0154387Z 
 2026-11-16T09:36:57.0154877Z ##[group]test/inpage-edit.browser.test.mjs:
 2026-11-16T09:36:58.5059772Z (pass) edit a translation on the page in chromium [1488.65ms]
 2026-11-16T09:36:59.7280270Z (pass) edit a translation on the page in webkit [1222.03ms]
-2026-11-16T09:37:01.8026838Z (pass) from another machine: refused without configuration, editable with RUNIC_DEV_ALLOW, never opened [2074.58ms]
+2026-11-16T09:37:01.8026838Z (pass) from another machine: refused without configuration, editable with RAX_DEV_ALLOW, never opened [2074.58ms]
 2026-11-16T09:37:01.8028598Z 
 2026-11-16T09:37:01.8029466Z ##[endgroup]
 2026-11-16T09:37:01.8029721Z 
 2026-11-16T09:37:01.8029920Z 2 tests skipped:
 2026-11-16T09:37:01.8030834Z (skip) edit a translation on the page with the real Runic Translations dev server
-2026-11-16T09:37:01.8031826Z (skip) from another machine with the real Runic Translations dev server: 403, then RUNIC_DEV_ALLOW
+2026-11-16T09:37:01.8031826Z (skip) from another machine with the real Runic Translations dev server: 403, then RAX_DEV_ALLOW
 2026-11-16T09:37:01.8032233Z 
 2026-11-16T09:37:01.8032240Z 
 2026-11-16T09:37:01.8032341Z 1 tests failed:

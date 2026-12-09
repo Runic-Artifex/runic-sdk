@@ -1,5 +1,5 @@
 // A recorded single retry for flake-prone tests (eng/ci/README.md, "Recorded retries"; B1 of D077.25). Compiled into a
-// test project by RunicFlakyTests=true (eng/build/flaky-tests.targets); internal to each project.
+// test project by RaxFlakyTests=true (eng/build/flaky-tests.targets); internal to each project.
 using System;
 using System.IO;
 using System.Linq;
@@ -25,7 +25,7 @@ enum RetryReason
 }
 
 /// <summary>
-/// Retries a failed test once, and records the retry: a line in the file that <c>RUNIC_RETRIED_TESTS</c> names,
+/// Retries a failed test once, and records the retry: a line in the file that <c>RAX_RETRIED_TESTS</c> names,
 /// which the job reports as a warning and uploads as the <c>flaky-tests-…</c> artifact that <c>eng/ci/flakes.mjs</c>
 /// counts as a sighting. Without that variable nothing is retried, so no retry goes unrecorded. Opt in by class or
 /// method, with the reason; a security probe or a budget check is never retried, whatever it is marked with.
@@ -33,10 +33,10 @@ enum RetryReason
 sealed partial class RecordedRetryAttribute(RetryReason reason) : RetryAttribute(1)
 {
     /// <summary>The variable that names the record file; the CI job sets it (.github/actions/flaky-tests).</summary>
-    public const string RecordVariable = "RUNIC_RETRIED_TESTS";
+    public const string RecordVariable = "RAX_RETRIED_TESTS";
 
     /// <summary>The variable that names the CI leg (an OS and architecture, a screen reader) in the record.</summary>
-    public const string LegVariable = "RUNIC_RETRIED_TESTS_LEG";
+    public const string LegVariable = "RAX_RETRIED_TESTS_LEG";
 
     /// <summary>Why this test may be retried.</summary>
     public RetryReason Reason { get; } = reason;

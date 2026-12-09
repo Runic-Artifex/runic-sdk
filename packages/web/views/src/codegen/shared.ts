@@ -1,4 +1,4 @@
-// Shared clients (#839, `[RunicSharedClient]` in .NET): one client type for the Views that implement a common interface,
+// Shared clients (#839, `[RaxSharedClient]` in .NET): one client type for the Views that implement a common interface,
 // so one component renders all of them. Each View records the parts of its client that each member contributes, with
 // its own name replaced by OWNER; the shared client takes the parts that every implementing View has alike.
 import type { SharedClient, View } from "./ir.js";
@@ -43,7 +43,7 @@ export class SharedParts {
 
 /**
  * Compares the implementing Views of a shared client and adds its module. `display` shows a declaration with the .NET
- * names of the named types it uses, for a RUNICBRIDGE036.
+ * names of the named types it uses, for a RAXBRIDGE036.
  */
 export function emitSharedClient(client: SharedClient, views: ReadonlyMap<string, View>, parts: ReadonlyMap<string, SharedParts>, modules: Modules,
   display: (declaration: string) => string = text => text): void {
@@ -99,7 +99,7 @@ export function emitSharedClient(client: SharedClient, views: ReadonlyMap<string
         + `${describe(differing.part, false)} where `
         + (others.length === 1 ? `${others[0]}'s client ` : `${others.slice(0, -1).join(", ")} and ${others.at(-1)}'s clients `)
         + `${describe(expected[0]!.part, others.length > 1)}. `
-        + "Check the member's type and attributes, such as [JsonPropertyName], [RunicCommandInput], [RunicCommandKey] and [RunicFailure].",
+        + "Check the member's type and attributes, such as [JsonPropertyName], [RaxCommandInput], [RaxCommandKey] and [RaxFailure].",
         csharp.source);
     }
   }
@@ -125,7 +125,7 @@ export function emitSharedClient(client: SharedClient, views: ReadonlyMap<string
   };
 
   const body = new Builder();
-  body.doc("", `The state that every ViewModel implementing \`${contract}\` publishes (\`[RunicSharedClient]\`).`);
+  body.doc("", `The state that every ViewModel implementing \`${contract}\` publishes (\`[RaxSharedClient]\`).`);
   body.line(`export interface ${name}State {`);
   append(body, "  ", "state");
   body.line("}");

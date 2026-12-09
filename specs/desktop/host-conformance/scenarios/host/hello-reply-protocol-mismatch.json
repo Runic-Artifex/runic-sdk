@@ -1,7 +1,7 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "host.hello-reply-protocol-mismatch.v1",
-  "contract": {"id":"runic-host","version":1},
+  "contract": {"id":"rax-host","version":1},
   "set": "host",
   "roles": ["host"],
   "description": "A failed hello reply with protocol-mismatch that carries the guest proof fails the host's start with protocol-unsupported.",

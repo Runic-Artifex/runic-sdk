@@ -7,7 +7,7 @@ import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 import { injectField } from "@runic-artifex/angular";
 import * as forms from "@runic-artifex/angular/forms";
-import { RunicFieldDirective, runicFieldModel, validateRunicField } from "@runic-artifex/angular/forms";
+import { RaxFieldDirective, raxFieldModel, validateRaxField } from "@runic-artifex/angular/forms";
 import { FakeEditor, Fields, settle, viewOf } from "./fields.js";
 
 beforeAll(() => {
@@ -42,12 +42,12 @@ class Alone {
 Component({
   selector: "test-alone",
   standalone: true,
-  imports: [RunicFieldDirective],
-  template: `<input id="title" [runicField]="title"><input id="paused" [runicField]="paused">
-    <input id="done" type="checkbox" [runicField]="done">`,
+  imports: [RaxFieldDirective],
+  template: `<input id="title" [raxField]="title"><input id="paused" [raxField]="paused">
+    <input id="done" type="checkbox" [raxField]="done">`,
 })(Alone);
 
-describe("RunicFieldDirective alone", () => {
+describe("RaxFieldDirective alone", () => {
   test("writes what the user types and shows the View's value", async () => {
     editor = new FakeEditor({ title: "saved" });
     const { fixture, root } = await render(Alone);
@@ -123,13 +123,13 @@ class OnBlur {
 Component({
   selector: "test-on-blur",
   standalone: true,
-  imports: [RunicFieldDirective],
-  template: `<input id="title" [runicField]="title"><input id="done" type="checkbox" [runicField]="done">
-    <select id="count" [runicField]="count"><option value="0">0</option><option value="2">2</option></select>
-    <input id="three" type="radio" name="picked" value="3" [runicField]="picked">`,
+  imports: [RaxFieldDirective],
+  template: `<input id="title" [raxField]="title"><input id="done" type="checkbox" [raxField]="done">
+    <select id="count" [raxField]="count"><option value="0">0</option><option value="2">2</option></select>
+    <input id="three" type="radio" name="picked" value="3" [raxField]="picked">`,
 })(OnBlur);
 
-describe("RunicFieldDirective with commit: \"change\" (#1316)", () => {
+describe("RaxFieldDirective with commit: \"change\" (#1316)", () => {
   test("writes typed text on blur only, and a checkbox's, select's or radio's choice at once", async () => {
     editor = new FakeEditor();
     const { fixture, root } = await render(OnBlur);
@@ -181,11 +181,11 @@ class Reactive {
 Component({
   selector: "test-reactive",
   standalone: true,
-  imports: [RunicFieldDirective, ReactiveFormsModule],
-  template: `<input [runicField]="title" [formControl]="control">`,
+  imports: [RaxFieldDirective, ReactiveFormsModule],
+  template: `<input [raxField]="title" [formControl]="control">`,
 })(Reactive);
 
-describe("RunicFieldDirective with a FormControl", () => {
+describe("RaxFieldDirective with a FormControl", () => {
   test("the View's value flows into the control without dirtying it; the initial value is not written", async () => {
     editor = new FakeEditor({ title: "saved" });
     const { fixture, root } = await render(Reactive);
@@ -239,7 +239,7 @@ describe("RunicFieldDirective with a FormControl", () => {
     expect(control.errors).toBeNull();
     editor.apply({ titleErrors: ["Enter a title."] });
     await stable(fixture);
-    expect(control.errors).toEqual({ runic: ["Enter a title."] });
+    expect(control.errors).toEqual({ rax: ["Enter a title."] });
     expect(control.invalid).toBe(true);
     expect(root.querySelector("input")!.getAttribute("aria-invalid")).toBe("true");
     editor.apply({ titleErrors: [] });
@@ -260,7 +260,7 @@ describe("RunicFieldDirective with a FormControl", () => {
 class Signals {
   readonly editor = viewOf(editor);
   readonly title = injectField(this.editor, Fields.title);
-  readonly titleForm = form(runicFieldModel(this.title), path => validateRunicField(path, this.title));
+  readonly titleForm = form(raxFieldModel(this.title), path => validateRaxField(path, this.title));
 }
 Component({
   selector: "test-signal-forms",
@@ -270,7 +270,7 @@ Component({
 })(Signals);
 
 describe("Signal Forms", () => {
-  test("a form over runicFieldModel writes through and validateRunicField surfaces the View's errors", async () => {
+  test("a form over raxFieldModel writes through and validateRaxField surfaces the View's errors", async () => {
     editor = new FakeEditor({ title: "saved" });
     const { fixture, root } = await render(Signals);
     const { titleForm, title } = fixture.componentInstance;
@@ -285,7 +285,7 @@ describe("Signal Forms", () => {
     expect(titleForm().valid()).toBe(true);
     editor.apply({ titleErrors: ["Enter a title."] });
     await stable(fixture);
-    expect(titleForm().errors().map(({ kind, message }) => ({ kind, message }))).toEqual([{ kind: "runic", message: "Enter a title." }]);
+    expect(titleForm().errors().map(({ kind, message }) => ({ kind, message }))).toEqual([{ kind: "rax", message: "Enter a title." }]);
     expect(titleForm().valid()).toBe(false);
     titleForm().value.set("set");
     expect(editor.written).toEqual(["typed ", "set"]);
@@ -293,5 +293,5 @@ describe("Signal Forms", () => {
 });
 
 test("the forms entry exports the directive and the Signal Forms helpers", () => {
-  expect(Object.keys(forms).sort()).toEqual(["RunicFieldDirective", "runicFieldModel", "validateRunicField"]);
+  expect(Object.keys(forms).sort()).toEqual(["RaxFieldDirective", "raxFieldModel", "validateRaxField"]);
 });

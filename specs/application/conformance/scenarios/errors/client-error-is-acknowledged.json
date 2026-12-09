@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "errors.client-error-is-acknowledged.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "errors",
   "roles": ["producer"],
   "description": "With client-errors/1, a page's error report is answered ok whatever the producer does with it; a report with only its required members is one too.",

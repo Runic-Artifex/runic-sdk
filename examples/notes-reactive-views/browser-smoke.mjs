@@ -8,10 +8,10 @@ const dll = fileURLToPath(new URL("./bin/Release/net10.0/NotesReactiveViews.dll"
 const editorContract = readFileSync(new URL("./Frontend/src/generated/editor.ts", import.meta.url), "utf8")
   .match(/const bridgeContract = "([^"]+)";/)?.[1];
 if (!editorContract) throw new Error("The generated Editor client has no operation contract.");
-const webRoot = process.env.RUNIC_WEB_ROOT;
-const verifyClientDisconnect = process.env.RUNIC_VERIFY_CLIENT_DISCONNECT === "1";
-const verifyPendingMount = process.env.RUNIC_VERIFY_PENDING_MOUNT === "1";
-const verifyCallBurst = process.env.RUNIC_VERIFY_CALL_BURST === "1";
+const webRoot = process.env.RAX_WEB_ROOT;
+const verifyClientDisconnect = process.env.RAX_VERIFY_CLIENT_DISCONNECT === "1";
+const verifyPendingMount = process.env.RAX_VERIFY_PENDING_MOUNT === "1";
+const verifyCallBurst = process.env.RAX_VERIFY_CALL_BURST === "1";
 const host = spawn("dotnet", [dll, "--serve-only", ...(webRoot ? ["--web-root", webRoot] : []),
   ...(verifyClientDisconnect ? ["--verify-client-disconnect"] : [])], { stdio: ["pipe", "pipe", "pipe"] });
 let output = "", errors = "";
@@ -28,7 +28,7 @@ try {
     url = output.match(/https?:\/\/[^\s]+/)?.[0];
     return url;
   });
-  browser = await launchChromium(url, { profilePrefix: "runic-notes-reactive-", webSocketEvents: verifyCallBurst });
+  browser = await launchChromium(url, { profilePrefix: "rax-notes-reactive-", webSocketEvents: verifyCallBurst });
   const { command, evaluate } = browser;
   const query = expression => evaluate(expression);
   const click = async selector => {
@@ -46,7 +46,7 @@ try {
   const change = (selector, value) => evaluate(`(() => { const field = document.querySelector(${JSON.stringify(selector)}); Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), "value").set.call(field, ${JSON.stringify(value)}); field.dispatchEvent(new Event("input", { bubbles: true })); field.dispatchEvent(new Event("change", { bubbles: true })); return true; })()`);
   const { request, snapshot, command: runCommand } = viewsProbe(evaluate);
   // WebUI sends a click event for each element with an id it has not marked.
-  // Runic does not use them, so runic-views.js marks the elements first.
+  // Runic does not use them, so rax-views.js marks the elements first.
   const expectClickEventsSuppressed = async moment => {
     const unmarked = await query('Array.from(document.querySelectorAll("[id]:not([data-webui_click_is_set])"), element => element.id)');
     if (unmarked.length !== 0)
@@ -57,7 +57,7 @@ try {
     if (await query('document.querySelector("#main h1")?.textContent') === "Reactive Notes") return true;
     const status = await query('document.querySelector("#status")?.textContent');
     if (status && status !== "Connecting…") {
-      const raw = await query('(async () => await window.__runicBridge.request(\'{"kind":"snapshot","route":"shell"}\'))()');
+      const raw = await query('(async () => await window.__raxBridge.request(\'{"kind":"snapshot","route":"shell"}\'))()');
       throw new Error(`Browser status: ${status}; raw: ${raw}; host: ${errors}`);
     }
     return false;
@@ -74,7 +74,7 @@ try {
     const burst = await evaluate(`(async () => {
       const started = performance.now();
       let settled = 0, rejected = 0, firstRejection;
-      const calls = Array.from({ length: ${count} }, (_, index) => window.__runicBridge.request(
+      const calls = Array.from({ length: ${count} }, (_, index) => window.__raxBridge.request(
         index % 2 ? '{"kind":"snapshot","route":"shell"}' : "invalid-json").then(() => settled++, error => {
           if (rejected++ === 0) firstRejection = { after: Math.round(performance.now() - started), settled, message: String(error?.message ?? error) };
         }));
@@ -106,7 +106,7 @@ try {
   } else if (verifyPendingMount) {
     // Holds the first open of a content route, the mount of the Document View.
     await evaluate(`(() => {
-      const bridge = window.__runicBridge;
+      const bridge = window.__raxBridge;
       const original = bridge.request;
       const invoke = original.bind(bridge);
       let held = false;
@@ -251,11 +251,11 @@ try {
   if ((await snapshot(compactRoute)).state?.activationCount !== 2)
     throw new Error("Compact View did not reconnect to the original ViewModel.");
 
-  await evaluate("window.__runicReloadProbe = true");
+  await evaluate("window.__raxReloadProbe = true");
   await command("Page.reload");
-  try { await retry(async () => await query('window.__runicReloadProbe === undefined && document.readyState === "complete"')); }
+  try { await retry(async () => await query('window.__raxReloadProbe === undefined && document.readyState === "complete"')); }
   catch (cause) {
-    const detail = await query('({ url: location.href, marker: window.__runicReloadProbe, ready: document.readyState, navigation: performance.getEntriesByType("navigation")[0]?.type, status: document.querySelector("#status")?.textContent })');
+    const detail = await query('({ url: location.href, marker: window.__raxReloadProbe, ready: document.readyState, navigation: performance.getEntriesByType("navigation")[0]?.type, status: document.querySelector("#status")?.textContent })');
     throw new Error(`Reload did not create a new document: ${JSON.stringify(detail)}; host: ${output} ${errors}; ${cause}`);
   }
   await retry(async () => await query('document.querySelector("#document-pane [data-title]")?.value') === "Shared note");
@@ -283,11 +283,11 @@ try {
   const corruptReplies = await evaluate(`(async () => {
     const corrupt = [];
     for (let index = 0; index < 300; index++) {
-      const raw = await window.__runicBridge.request(${JSON.stringify(JSON.stringify({ kind: "snapshot", route: editorRoute }))});
+      const raw = await window.__raxBridge.request(${JSON.stringify(JSON.stringify({ kind: "snapshot", route: editorRoute }))});
       let title;
       try { title = JSON.parse(raw).state?.title; } catch {}
       if (title !== ${JSON.stringify(unicodeTitle)}) corrupt.push(String(raw).slice(-40));
-      await window.__runicBridge.request('{"kind":"snapshot","route":"shell"}');
+      await window.__raxBridge.request('{"kind":"snapshot","route":"shell"}');
     }
     return corrupt;
   })()`, { timeout: 60_000 });
@@ -332,13 +332,13 @@ try {
   await evaluate(`(() => {
     const webui = window.webui;
     const call = webui.call;
-    const probe = '{"kind":"snapshot","route":"__runicLostProbe"}';
+    const probe = '{"kind":"snapshot","route":"__raxLostProbe"}';
     webui.call = function (name, ...args) {
       // The host script adds the page's session (request-session/1), so the probe is matched by its route.
-      if (typeof args[0] === "string" && args[0].includes('"route":"__runicLostProbe"')) return new Promise(() => {});
+      if (typeof args[0] === "string" && args[0].includes('"route":"__raxLostProbe"')) return new Promise(() => {});
       return call.call(this, name, ...args);
     };
-    window.__runicLostProbe = window.__runicBridge.request(probe).then(() => "resolved", error => error.message);
+    window.__raxLostProbe = window.__raxBridge.request(probe).then(() => "resolved", error => error.message);
     return true;
   })()`);
   const { result: prototype } = await command("Runtime.evaluate", { expression: "WebSocket.prototype" });
@@ -353,7 +353,7 @@ try {
   // The lost connection rejects the call it never answered. This relies on the
   // 250 ms connection poll seeing the closed socket before WebUI reconnects
   // (after 500 ms); the host-client-scripts unit tests are the real guard.
-  const probe = await evaluate("window.__runicLostProbe");
+  const probe = await evaluate("window.__raxLostProbe");
   if (probe !== "The CS-WebUI connection was lost before the call completed.")
     throw new Error(`A call in flight on the lost connection did not reject: ${probe}`);
   await retry(async () => (await snapshot("shell")).state?.main.kind === "document");
@@ -369,18 +369,18 @@ try {
   } catch (cause) {
     throw new Error(`The reconnect did not mount the editor View again: ${JSON.stringify((await snapshot(editorRoute)).state)}`, { cause });
   }
-  await evaluate("window.__runicDiscardPromptCount = 0; window.confirm = () => { window.__runicDiscardPromptCount++; return false; }");
+  await evaluate("window.__raxDiscardPromptCount = 0; window.confirm = () => { window.__raxDiscardPromptCount++; return false; }");
   await click("[data-discard]");
   await retry(async () => await query('document.querySelector("#document-pane [data-message]")?.textContent') === "Kept current changes.");
-  if (await query("window.__runicDiscardPromptCount") !== 1)
+  if (await query("window.__raxDiscardPromptCount") !== 1)
     throw new Error("The declined discard bypassed the mounted browser interaction handler.");
   if ((await snapshot(editorRoute)).state?.body !== "Both Views see this text.")
     throw new Error("A declined discard changed the shared note.");
-  await evaluate("window.confirm = () => { window.__runicDiscardPromptCount++; return true; }");
+  await evaluate("window.confirm = () => { window.__raxDiscardPromptCount++; return true; }");
   await click("[data-discard]");
   await retry(async () => (await snapshot(editorRoute)).state?.body === "");
   await retry(async () => await query('document.querySelector("#document-pane [data-message]")?.textContent') === "Discarded Operation roundtrip");
-  if (await query("window.__runicDiscardPromptCount") !== 2)
+  if (await query("window.__raxDiscardPromptCount") !== 2)
     throw new Error("The approved discard did not reach the mounted browser interaction handler exactly once.");
 
   // The document's leave guard asks through its ConfirmLeave interaction. The
@@ -388,24 +388,24 @@ try {
   const mainKind = async () => (await snapshot("shell")).state?.main?.kind;
   const lastResult = 'document.querySelector("#main [data-last-result]")?.textContent';
   await retry(async () => await query('document.querySelector("[data-document-status]")?.textContent') === "Unsaved changes");
-  await evaluate("window.__runicLeavePromptCount = 0; window.confirm = () => { window.__runicLeavePromptCount++; return false; }");
+  await evaluate("window.__raxLeavePromptCount = 0; window.confirm = () => { window.__raxLeavePromptCount++; return false; }");
   // The shell's Back departs the document in the same window and connection, so
   // the document's browser handler asks; declining keeps the document and its edits.
   await click("[data-go=home]");
-  await retry(async () => await query("window.__runicLeavePromptCount") === 1);
+  await retry(async () => await query("window.__raxLeavePromptCount") === 1);
   await pause(300);
   if (await mainKind() !== "document" || (await snapshot(editorRoute)).state?.body !== "")
     throw new Error("A declined shell Back left the document or changed its edits.");
   await click("[data-close]");
-  await retry(async () => await query("window.__runicLeavePromptCount") === 2);
+  await retry(async () => await query("window.__raxLeavePromptCount") === 2);
   await pause(300);
   if (await mainKind() !== "document" || (await snapshot(editorRoute)).state?.body !== "")
     throw new Error("A declined Close left the document or changed its edits.");
-  await evaluate("window.confirm = () => { window.__runicLeavePromptCount++; return true; }");
+  await evaluate("window.confirm = () => { window.__raxLeavePromptCount++; return true; }");
   await click("[data-close]");
   await retry(async () => await mainKind() === "home");
   await retry(async () => await query(lastResult) === "Closed the document.");
-  if (await query("window.__runicLeavePromptCount") !== 3) throw new Error("An approved Close did not ask exactly once.");
+  if (await query("window.__raxLeavePromptCount") !== 3) throw new Error("An approved Close did not ask exactly once.");
   // The guard reverted the edits when the Close committed; the editor is window-scoped.
   const bodyField = 'document.querySelector("#document-pane [data-body]")?.value';
   await click("[data-go=document]");
@@ -416,7 +416,7 @@ try {
   await click("[data-save-close]");
   await retry(async () => await mainKind() === "home");
   await retry(async () => await query(lastResult) === "Saved and closed Operation roundtrip");
-  if (await query("window.__runicLeavePromptCount") !== 3) throw new Error("Save and close asked to discard saved changes.");
+  if (await query("window.__raxLeavePromptCount") !== 3) throw new Error("Save and close asked to discard saved changes.");
   await click("[data-go=document]");
   await retry(async () => await query(bodyField) === "Saved through the result.");
   // An approved shell Back discards: the guard reverts the edits when it commits.
@@ -424,7 +424,7 @@ try {
   await retry(async () => (await snapshot(editorRoute)).state?.isDirty === true);
   await click("[data-go=home]");
   await retry(async () => await mainKind() === "home");
-  if (await query("window.__runicLeavePromptCount") !== 4) throw new Error("An approved shell Back did not ask exactly once.");
+  if (await query("window.__raxLeavePromptCount") !== 4) throw new Error("An approved shell Back did not ask exactly once.");
   await click("[data-go=document]");
   await retry(async () => await query(bodyField) === "Saved through the result.");
   console.log("REACTIVE_NOTES_BROWSER_OK|view-collection|polymorphic-dispatch|stable-reorder|pruned-route|restored-route|nested-routing|view-contract|shared-state|command|shared-activation|route-deactivation|reload-lease|operation-wire|reconnect-admissions|lost-calls-rejected|click-events-suppressed|reconnect-remount|interaction-fallback-and-confirmation|leave-guard-interaction|shell-back-asks-view|result-commands");

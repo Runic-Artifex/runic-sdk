@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.client-refuses-another-protocol.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["client"],
   "description": "A producer that answers with another protocol is refused: the open rejects with failed, one protocol diagnostic is reported, and no open is sent.",

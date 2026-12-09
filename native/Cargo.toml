@@ -1,16 +1,16 @@
-# The native Desktop server: the HTTP and WebSocket engine that Runic.Desktop.NativeServer loads to serve Runic Desktop
-# surfaces. See packages/dotnet/Runic.Desktop.NativeServer/README.md and eng/native/README.md.
+# The native Desktop server: the HTTP and WebSocket engine that RunicArtifex.Desktop.NativeServer loads to serve Runic Desktop
+# surfaces. See packages/dotnet/RunicArtifex.Desktop.NativeServer/README.md and eng/native/README.md.
 [workspace]
 resolver = "3"
-# runic-server is the server .NET loads; a Rust crate under crates/ joins the workspace without an edit here.
-members = ["runic-server", "crates/*"]
+# runic-artifex-server is the server .NET loads; a Rust crate under crates/ joins the workspace without an edit here.
+members = ["runic-artifex-server", "crates/*"]
 
 [workspace.package]
 version = "0.25.0"
 edition = "2024"
 license = "MIT"
 rust-version = "1.98"
-repository = "https://github.com/Runic-Artifex/runic-sdk"
+repository = "https://github.com/Runic-Artifex/sdk"
 publish = false
 
 # The shipped library: small, fast and without unwinding tables across the C boundary. A panic aborts the process, as

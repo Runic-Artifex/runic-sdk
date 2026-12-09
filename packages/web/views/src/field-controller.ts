@@ -113,7 +113,7 @@ export interface FieldOptions<TValue = any> {
    * Gregorian calendar with a four-digit year and its hour cycle (`23.11.2026, 21:45` in `de`, `11/23/2026, 9:45 PM`
    * in `en-US`), and read that form and the ISO form (`2026-11-23`, `21:45`).
    *
-   * Without it, the window's locale when the application sets one (`IRunicWindowLocale`, `translation-text/1`). A
+   * Without it, the window's locale when the application sets one (`IRaxWindowLocale`, `translation-text/1`). A
    * change of the window's locale formats the text again, but not while the field has a draft; the draft keeps the
    * locale it was typed in, and the text follows once it is written. `null`, or no locale at all, is the invariant
    * form (`1.5`) and the ISO forms that `<input type="number">`, `"date"`, `"time"` and `"datetime-local"` take,
@@ -241,7 +241,7 @@ function invalid(message: string): FieldError { return new FieldError("invalid-t
 // first. The instance holds them weakly: a controller that is dropped without dispose() leaves the set once it is collected.
 interface LiveField { readonly hasDraft: () => boolean; readonly commit: () => Promise<unknown> }
 interface LiveFieldRef { deref(): LiveField | undefined }
-const liveFieldsKey = Symbol.for("runic.views.fields/2");
+const liveFieldsKey = Symbol.for("rax.views.fields/2");
 function liveFieldRefs(slots: Slots): Set<LiveFieldRef> {
   return (slots[liveFieldsKey] ??= new Set()) as Set<LiveFieldRef>;
 }
@@ -268,7 +268,7 @@ export function liveFieldCount(): number {
 }
 
 /**
- * Commits every field of the current instance (the page's, outside `RunicInstance.run`) that holds a draft, such as a `commit: "pause"` or `"change"` draft not written yet, and resolves
+ * Commits every field of the current instance (the page's, outside `RaxInstance.run`) that holds a draft, such as a `commit: "pause"` or `"change"` draft not written yet, and resolves
  * once their writes settled. The runtime calls it when the application closes the window (`presented/1`), before it
  * acknowledges the close; call it before a departure that the page does not start itself, such as before a host
  * command that navigates. It never rejects.
@@ -369,7 +369,7 @@ export function createFieldController<TState, TClient, TValue>(
   // The development build's console formatters name the field's states (formatters.ts).
   const frozen = (state: FieldState<TValue>): FieldState<TValue> => {
     const result = Object.freeze(state);
-    if (__RUNIC_DEVELOPMENT__) markFieldState(result, definition.name);
+    if (__RAX_DEVELOPMENT__) markFieldState(result, definition.name);
     return result;
   };
   let current: FieldState<TValue> = frozen({

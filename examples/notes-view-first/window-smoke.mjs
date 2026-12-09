@@ -3,7 +3,7 @@ import { fileURLToPath } from "node:url";
 import { pause, waitFor } from "../shared/smoke.mjs";
 
 const dll = fileURLToPath(new URL("./bin/Release/net10.0/NotesViewFirst.dll", import.meta.url));
-const host = spawn("dotnet", [dll, "--two-windows", "--serve-only", ...(process.env.RUNIC_VIEW_LOCATOR === "splat" ? ["--splat"] : [])], {
+const host = spawn("dotnet", [dll, "--two-windows", "--serve-only", ...(process.env.RAX_VIEW_LOCATOR === "splat" ? ["--splat"] : [])], {
   stdio: ["pipe", "pipe", "pipe"]
 });
 let output = "", errors = "";

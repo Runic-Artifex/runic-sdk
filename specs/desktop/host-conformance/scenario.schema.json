@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://runic-artifex.github.io/schemas/runic.host.scenario-1.json",
+  "$id": "https://runic-artifex.github.io/schemas/rax.host.scenario-1.json",
   "title": "Runic host protocol conformance scenario",
   "type": "object",
   "required": [
@@ -17,7 +17,7 @@
   "additionalProperties": false,
   "properties": {
     "format": {
-      "const": "runic.host.scenario/1"
+      "const": "rax.host.scenario/1"
     },
     "id": {
       "type": "string",
@@ -33,7 +33,7 @@
       "properties": {
         "id": {
           "enum": [
-            "runic-host",
+            "rax-host",
             "desktop-application"
           ]
         },
@@ -242,7 +242,7 @@
             },
             "embedComponent": {
               "type": "boolean",
-              "description": "region-component/1: the policy shows the windows it embeds as components (RunicHostedWindowDecision.EmbedComponent)."
+              "description": "region-component/1: the policy shows the windows it embeds as components (RaxHostedWindowDecision.EmbedComponent)."
             },
             "browser": {
               "type": "boolean",
@@ -263,7 +263,7 @@
                     "object",
                     "null"
                   ],
-                  "description": "region-appearance/1: the override of the regions the policy embeds (RunicHostedRegionOptions.Appearance), with the members of the region-appearance push."
+                  "description": "region-appearance/1: the override of the regions the policy embeds (RaxHostedRegionOptions.Appearance), with the members of the region-appearance push."
                 }
               }
             }
@@ -382,11 +382,11 @@
         },
         "allowComponentEmbedding": {
           "type": "boolean",
-          "description": "region-component/1: the test application allows component embedding (RunicGuestOptions.AllowComponentEmbedding)."
+          "description": "region-component/1: the test application allows component embedding (RaxGuestOptions.AllowComponentEmbedding)."
         },
         "componentBuild": {
           "type": "boolean",
-          "description": "region-component/1: the test application's content has a component build (_runic_component/)."
+          "description": "region-component/1: the test application's content has a component build (_rax_component/)."
         },
         "elevated": {
           "type": "boolean",
@@ -410,7 +410,7 @@
       ]
     },
     "placement": {
-      "description": "A Window's placement, IRunicWindowPresentation.Placement: the bounds it restores to (x and y null or absent where there is no position) and whether it is maximized or full-screen.",
+      "description": "A Window's placement, IRaxWindowPresentation.Placement: the bounds it restores to (x and y null or absent where there is no position) and whether it is maximized or full-screen.",
       "type": "object",
       "required": [
         "width",

@@ -5,11 +5,11 @@
 export const blobsFeature = "blobs/1";
 
 /**
- * Binary content that a ViewModel exposes: a .NET `RunicBlob`. Use `url` directly, as `<img src>`, `<a href download>`
+ * Binary content that a ViewModel exposes: a .NET `RaxBlob`. Use `url` directly, as `<img src>`, `<a href download>`
  * or with `fetch`; the host serves it with its type and file name. The URL works on this window only, and stops
  * working when the ViewModel replaces the blob, when its View is released or when the window closes.
  */
-export interface RunicBlob {
+export interface RaxBlob {
   /** The URL the host serves the content at; empty when the host serves no blobs. */
   readonly url: string;
   /** The media type, such as `image/png`. */
@@ -21,7 +21,7 @@ export interface RunicBlob {
 }
 
 /**
- * A file the page uploaded with `upload()`: pass it to a command whose .NET parameter is a `RunicUpload`. It is
+ * A file the page uploaded with `upload()`: pass it to a command whose .NET parameter is a `RaxUpload`. It is
  * valid on the connection that uploaded it until a command claims it, for at most 10 minutes.
  */
 export interface BlobRef {
@@ -62,7 +62,7 @@ function size(value: unknown): number {
 }
 
 /** `blob`: `{url, type, size, name}`; `size` and `name` may be null. Other members are ignored. */
-export function blob(value: unknown): RunicBlob {
+export function blob(value: unknown): RaxBlob {
   const { url, type, size: length, name } = record(value);
   if (typeof url !== "string" || typeof type !== "string") throw new TypeError("Expected a blob.");
   if (name !== null && name !== undefined && typeof name !== "string") throw new TypeError("Expected a blob name.");
@@ -77,7 +77,7 @@ export function blobRef(value: unknown): BlobRef {
 }
 
 /** The wire form of a blob the page sends back, such as through a mock: its members as they are. */
-export function encodeBlob(value: RunicBlob): Record<string, unknown> {
+export function encodeBlob(value: RaxBlob): Record<string, unknown> {
   return { url: value.url, type: value.type, size: value.size, name: value.name };
 }
 

@@ -9,8 +9,8 @@ script are in [comparison/](comparison/).
 
 | Library | Version | Packages used |
 | --- | --- | --- |
-| Runic | 0.7.0-preview.4 (Runic.Navigation.Wpf is available from this release) | Runic.Navigation.Wpf (with Runic.Navigation), CommunityToolkit.Mvvm 8.4.2, Microsoft.Extensions.DependencyInjection 10.0.12 |
-| Runic with ReactiveUI | 0.7.0-preview.4 | Runic.Navigation.Wpf, Runic.Navigation.ReactiveUI, ReactiveUI.WPF 26.0.1, Microsoft.Extensions.DependencyInjection 10.0.12 |
+| Runic | 0.7.0-preview.4 (RunicArtifex.Navigation.Wpf is available from this release) | RunicArtifex.Navigation.Wpf (with RunicArtifex.Navigation), CommunityToolkit.Mvvm 8.4.2, Microsoft.Extensions.DependencyInjection 10.0.12 |
+| Runic with ReactiveUI | 0.7.0-preview.4 | RunicArtifex.Navigation.Wpf, RunicArtifex.Navigation.ReactiveUI, ReactiveUI.WPF 26.0.1, Microsoft.Extensions.DependencyInjection 10.0.12 |
 | Prism | 9.0.537 | Prism.DryIoc (with Prism.Wpf and Prism.Core) |
 | CrissCross | 5.0.0 | CrissCross.WPF (with ReactiveUI 26.0.1) |
 | ReactiveUI RoutingState | 26.0.1 | ReactiveUI.WPF |
@@ -154,8 +154,8 @@ only what the app uses is listed. Treat the counts as ±3.
 
 | Library | Count | Concepts |
 | --- | --- | --- |
-| Runic | 19 | `AddRunicWpfNavigation` with `UseViewNamingConvention`; `RunicNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` (`CompleteAsync`, `DismissAsync`); `INavigationResume`; `INavigationDepartureGuard`; `LeaveConfirmation.InDialog`; `PushForResult<T>` with `NavigationCompletion<T>`; `NavigationResult<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; CommunityToolkit's `ObservableObject` with `SetProperty`; `RelayCommand` / `AsyncRelayCommand` |
-| Runic with ReactiveUI | 24 (15 Runic, 8 ReactiveUI, and dependency injection); 17 in S1 with its setup and Back | `RxAppBuilder` with `WithWpf`; `AddRunicWpfNavigation` with `UseViewNamingConvention`; `RunicNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` with `WhenNavigatedTo`; `CreateCompleteCommand` / `CreateDismissCommand` with `NavigationOutcome`; `INavigationDepartureGuard`; `ReactiveLeaveConfirmation.WithInteraction`; `PushForResult<T>` with `NavigationCompletion<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; `ReactiveObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `ReactiveCommand` and its CanExecute observable; `Interaction<TIn, TOut>` with `RegisterHandler`; `ReactiveUserControl<T>` through a non-generic base, bound with `ViewModel="{Binding}"`; `WhenActivated` with `MultipleDisposable`; `RxVoid` |
+| Runic | 19 | `AddRaxWpfNavigation` with `UseViewNamingConvention`; `RaxNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` (`CompleteAsync`, `DismissAsync`); `INavigationResume`; `INavigationDepartureGuard`; `LeaveConfirmation.InDialog`; `PushForResult<T>` with `NavigationCompletion<T>`; `NavigationResult<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; CommunityToolkit's `ObservableObject` with `SetProperty`; `RelayCommand` / `AsyncRelayCommand` |
+| Runic with ReactiveUI | 24 (15 Runic, 8 ReactiveUI, and dependency injection); 17 in S1 with its setup and Back | `RxAppBuilder` with `WithWpf`; `AddRaxWpfNavigation` with `UseViewNamingConvention`; `RaxNavigator.CreateRegion` and its owner; `NavigationRegion<T>` (`Start`, `PushAsync<T>`, `ReplaceAsync`, `Current`); child regions that close with their page; `NavigationHost` with `NavigationCommands.BrowseBack`; `NavigationSelector.Region`; `NavigationDialogHost`; `NavigationTarget.Create` / `Borrow`; `INavigationInitialize<TInput>`; `NavigationEntryContext` with `WhenNavigatedTo`; `CreateCompleteCommand` / `CreateDismissCommand` with `NavigationOutcome`; `INavigationDepartureGuard`; `ReactiveLeaveConfirmation.WithInteraction`; `PushForResult<T>` with `NavigationCompletion<T>`; `ValueTask` returns; Microsoft.Extensions.DependencyInjection; `ReactiveObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `ReactiveCommand` and its CanExecute observable; `Interaction<TIn, TOut>` with `RegisterHandler`; `ReactiveUserControl<T>` through a non-generic base, bound with `ViewModel="{Binding}"`; `WhenActivated` with `MultipleDisposable`; `RxVoid` |
 | Prism | 25 | `PrismApplication` (`CreateShell`, `RegisterTypes`, `OnInitialized`); `IContainerRegistry`; `RegisterForNavigation`; `RegionManager.RegionName`; `IRegionManager` (`Regions`, `ContainsRegionWithName`); `RequestNavigate`; `NavigationParameters`; `NavigationContext`; `IRegionAware` (`OnNavigatedTo`, `OnNavigatedFrom`); `IConfirmNavigationRequest` with its continuation; `IRegionMemberLifetime` / `KeepAlive`; `IRegionNavigationJournal` (`GoBack`, `CanGoBack`); `IRegionNavigationService.Navigated`; view reuse through `IsNavigationTarget`; `RegisterViewWithRegion`; the TabControl region adapter with a `TabItem` header bound through `DataContext`; `IDialogService.ShowDialog` with its callback; `ShowDialogAsync`; `RegisterDialog`; `IDialogAware`; `DialogCloseListener`; `DialogParameters` / `IDialogParameters` with `ButtonResult`; `BindableBase` with `SetProperty`; `DelegateCommand` / `AsyncDelegateCommand` with `RaiseCanExecuteChanged`; `ViewModelLocator.AutoWireViewModel` |
 | CrissCross, with the ReactiveUI it builds on | 17 | `RxAppBuilder` with `WithWpf` and `RegisterView`; Splat `AppLocator` and `SetupComplete`; ViewModel lifetimes (`RegisterLazySingleton` vs `Register`, because history stores types); `RxObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `NavigationWindow` with its `HostName` template; `ViewModelRoutedViewHost`; `NavigationKeyRequest<T>` with `NavigationRequestOptions.Parameter`; `NavigateToView` / `NavigateBack` / `CanNavigateBack`; `WhenNavigatedTo` / `WhenNavigating`; `IViewModelNavigatingEventArgs.Cancel`; `ReactiveUserControl<T>` and `DataContext` wiring; `WhenActivated` with `MultipleDisposable`; `ReactiveCommand`; `Interaction<TIn, TOut>` with `RegisterHandler` and `Handle`; `ViewModelViewHost`; `RxVoid` |
 | ReactiveUI RoutingState | 15, plus the app's own guard | `RxAppBuilder` with `WithWpf` and `RegisterView`; `IScreen`; `RoutingState` (`Navigate`, `NavigateBack`, `CanNavigateBack`, `GetCurrentViewModel`); `IRoutableViewModel` (`HostScreen`, `UrlPathSegment`); `RoutedViewHost`; `ViewModelViewHost`; `ReactiveObject` with `RaiseAndSetIfChanged`; `WhenAnyValue`; `ReactiveUserControl<T>` and `DataContext` wiring; `IActivatableViewModel` with `ViewModelActivator` and `WhenActivated`; `ReactiveCommand` and its CanExecute observable; `Interaction<TIn, TOut>` with `RegisterHandler` and `Handle`; awaiting an `IObservable` with `FirstAsync`; `MultipleDisposable`; `RxVoid`. Plus the app-defined leave-guard interface |
@@ -183,7 +183,7 @@ How the evidence was gathered:
 
 - **[T] tested:** Runic by the example's [scenario tests](Tests/ScenarioTests.cs)
   on a WPF dispatcher, and by the engine's
-  [Back race tests](../../tests/dotnet/Runic.Navigation.Tests/BackRaceTests.cs).
+  [Back race tests](../../tests/dotnet/RunicArtifex.Navigation.Tests/BackRaceTests.cs).
   ReactiveUI by a headless probe in [comparison/probes/](comparison/probes/)
   that runs its own `RoutingState` and `ReactiveCommand`, with the WPF
   dispatcher replaced by a posting queue.
@@ -223,21 +223,21 @@ Sources, at the released versions:
   `:382-385`, `:433`, `:517-534`.
 
 Runic's guarantees, from the
-[Runic.Navigation README](../../packages/dotnet/Runic.Navigation/README.md):
+[RunicArtifex.Navigation README](../../packages/dotnet/RunicArtifex.Navigation/README.md):
 a region admits one request at a time and sets `IsTransitioning`
 synchronously, and the WPF host's Back checks it. Another Back to the same
 destination joins the pending Back, including one with a cancellation token
 from the ReactiveUI adapter's Back command. Each caller can cancel independently;
 the shared transition cancels only when every caller cancels. Engine tests and
 both ReactiveUI adapter flavors cover token-bearing joins
-([#147](https://github.com/Runic-Artifex/runic-sdk/issues/147)). A Back after
+([#147](https://github.com/Runic-Artifex/sdk/issues/147)). A Back after
 the first has committed is a new request and pops again.
 
 ## Where the others are ahead
 
 - **Platform reach.** Prism 9 ships `net462`, `net47` and `net6.0-windows`
   assets, and CrissCross ships `net472` and `net48` assets beside its .NET 8-10
-  ones. Runic.Navigation.Wpf needs .NET 10.
+  ones. RunicArtifex.Navigation.Wpf needs .NET 10.
 - **Prism** is mature and widely deployed. Its modules and region adapters
   make regions a general composition tool: a TabControl becomes a region with
   one attached property. Its S3 is close to Runic's selector adapter. It has forward
@@ -252,7 +252,7 @@ the first has committed is a new request and pops again.
 - **Cross-platform reach.** Prism also targets .NET MAUI and Uno Platform.
   ReactiveUI runs on WinUI, MAUI, Avalonia, Blazor and more. CrissCross has
   hosts for WPF, Avalonia, MAUI and WinForms, plus page transitions, WebView2
-  integration and a Fluent UI kit. Runic.Navigation's engine is UI-free, but
+  integration and a Fluent UI kit. RunicArtifex.Navigation's engine is UI-free, but
   its only desktop host is WPF.
 - **Runic's constraints.** Runic is a preview, so its navigation API can still
   change before 1.0. It requires Microsoft.Extensions.DependencyInjection.

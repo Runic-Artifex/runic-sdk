@@ -17,7 +17,7 @@ export const slot = { counter: Counter, welcome: Welcome } satisfies ViewRegistr
 // @ts-expect-error A nullable reference still needs a component for every kind.
 export const slotMissing = { counter: Counter } satisfies ViewRegistry<Page | null>;
 
-// Shared clients ([RunicSharedClient]): one component registers for each kind of its shared reference without a cast.
+// Shared clients ([RaxSharedClient]): one component registers for each kind of its shared reference without a cast.
 export const shared = { orders: ResultPage, invoices: ResultPage, counter: Counter } satisfies ViewRegistry<Slot>;
 export const sharedEntries = { ...registryEntries(["orders", "invoices"] as const, ResultPage), counter: Counter } satisfies ViewRegistry<Slot>;
 // @ts-expect-error A shared component registers only for the kinds of its shared reference.

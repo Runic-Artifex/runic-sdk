@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.unknown-change-kind-recovers.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["client"],
   "description": "A frame with a change kind the client does not know makes it recover with a snapshot read.",

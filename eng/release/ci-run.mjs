@@ -21,7 +21,7 @@ export const CI_EVENTS = ['push', 'schedule', 'workflow_dispatch'];
 // A merge queue entry's run: head_branch gh-readonly-queue/main/pr-<n>-<base sha>.
 export const QUEUE_EVENT = 'merge_group';
 export const QUEUE_BRANCH = 'gh-readonly-queue/main/';
-export const artifactName = runId => `runic-sdk-${runId}`;
+export const artifactName = runId => `rax-sdk-${runId}`;
 const dispatch = `Dispatch SDK CI on main (gh workflow run ci.yml --ref main) and publish after it succeeds.`;
 
 const onMainBranch = run => (CI_EVENTS.includes(run.event) && run.head_branch === 'main')

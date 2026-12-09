@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "regions.a-vetoed-select-is-rejected-and-publishes-nothing.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "regions",
   "roles": ["producer","client"],
   "description": "While veto is set, the departure guard of the selected region refuses: the reply is a Rejected outcome with the rejection Guard at the current revision, nothing is published, and the client keeps showing the region that stays selected. Once the guard agrees, the same select commits.",

@@ -3,18 +3,18 @@ import type { Message, Reply } from "./protocol.js";
 import type { Slots } from "./scope.js";
 
 // The development Bridge-call channel on a registered symbol of an instance's slots, which copies of this package and
-// `@runic-artifex/vite-plugin-runic/client` share without a dependency (specs/application, "Shared globals"). A reader
+// `@runic-artifex/vite-plugin-rax/client` share without a dependency (specs/application, "Shared globals"). A reader
 // (the Vite development client) adds a listener and sets `requested`; every copy then reports each call a generated
 // client makes, with a client-local id, its timing, its outcome and the reply's revision, and runs it in a V8 async
 // stack task, so a reply leads back to the call. The reader draws the calls, such as the Vite development client's
 // "Runic" track in Chromium's Performance panel, so production bundles carry no drawing code. Without a reader, a call
 // costs one property read and nothing is kept or tagged. Only the development build (the `development` export
 // condition, scripts/build.mjs) reports calls: the production build does not contain this module.
-const callsKey = Symbol.for("runic.views.calls");
+const callsKey = Symbol.for("rax.views.calls");
 
 /**
  * trace-context/1: a call's request carries the W3C trace context its reader gave it (`BridgeCallChannel.trace`), so
- * the .NET span of the call (`runic.bridge.*`) and the ViewModel's own spans join the page's trace.
+ * the .NET span of the call (`rax.bridge.*`) and the ViewModel's own spans join the page's trace.
  */
 export const traceContextFeature = "trace-context/1";
 /**
@@ -108,7 +108,7 @@ export type BridgeCallEvent =
 export type BridgeCallListener = (event: BridgeCallEvent) => void;
 
 /**
- * The value at `globalThis[Symbol.for("runic.views.calls")]` (an instance's slots). A reader creates it if absent, adds
+ * The value at `globalThis[Symbol.for("rax.views.calls")]` (an instance's slots). A reader creates it if absent, adds
  * a listener and sets `requested`. `devtools: false` asks for the calls without developer tools integration: no async
  * stack tasks, and a reader that draws calls does not. `sequence` is the last id handed out, which every copy of the
  * package shares. `trace`, set by a reader that exports traces, gives each call its trace context; without it no

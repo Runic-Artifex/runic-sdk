@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "interactions.registration-outcome-precedence.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "interactions",
   "roles": ["producer"],
   "description": "When several registration outcomes apply, the first of ignored, unsupported and stale is the answer: an unknown presentation is ignored whatever its handlers, and an unsupported handler is unsupported also at a stale generation.",

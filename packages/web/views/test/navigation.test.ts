@@ -4,16 +4,16 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   installBackNavigation, installNavigationPath, navigateBack, onNavigationPath, openNavigationPath,
-  type NavigationPathChange, type NavigationWindow, type RunicBridgeClient,
+  type NavigationPathChange, type NavigationWindow, type RaxBridgeClient,
 } from "../dist/index.js";
 
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const tick = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 const committed = { kind: "Committed", rejection: null, arrival: "None" };
-const record = (index: number, path: string | null) => ({ state: { runicNavigation: { index, path } }, hash: path === null ? "#/" : `#/${path}` });
+const record = (index: number, path: string | null) => ({ state: { raxNavigation: { index, path } }, hash: path === null ? "#/" : `#/${path}` });
 const indexes = (page: { entries: { state: unknown }[] }) =>
-  page.entries.map(entry => (entry.state as { runicNavigation?: { index: number } } | null)?.runicNavigation?.index);
+  page.entries.map(entry => (entry.state as { raxNavigation?: { index: number } } | null)?.raxNavigation?.index);
 const refusedOutcome = { kind: "Rejected", rejection: "Guard", arrival: "None" };
 
 /** A host whose path region holds a stack of routes; `refuse` makes its guard say no. */
@@ -28,7 +28,7 @@ function installHost(options: { features?: readonly string[]; stack?: (string | 
     const text = JSON.stringify({ kind: "navigation-path", path: stack.at(-1) ?? null, operation });
     for (const listener of [...listeners]) listener(text);
   };
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => true,
     onConnectionChange(report) { report(true); return () => {}; },
     onMessage(listener) { listeners.add(listener); return () => { listeners.delete(listener); }; },
@@ -62,7 +62,7 @@ function installHost(options: { features?: readonly string[]; stack?: (string | 
   };
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   return {
     stack, requests, pushPath,
     set refuse(value: boolean) { refuse = value; },

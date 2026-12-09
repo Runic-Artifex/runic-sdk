@@ -9,8 +9,8 @@ const port = Number(portText);
 if (!Number.isSafeInteger(parent) || parent < 1 || !Number.isSafeInteger(port) || port < 1 || profilePath === undefined)
   throw new Error("Expected a parent PID, frontend port, and browser profile path.");
 
-const environment = { ...process.env, RUNIC_WEBUI_ORIGIN: backendOrigin };
-delete environment.RUNIC_DEV_ORIGIN;
+const environment = { ...process.env, RAX_WEBUI_ORIGIN: backendOrigin };
+delete environment.RAX_DEV_ORIGIN;
 let child;
 let closing = false;
 let closeAngularProxy;
@@ -19,16 +19,16 @@ function closeOwnedBrowser() {
   const appArgument = `--app=http://127.0.0.1:${port}/`;
   const profileArgument = `--user-data-dir=${profilePath}`;
   if (process.platform === "win32") {
-    const query = "$app=$env:RUNIC_IDE_APP_ARGUMENT; $profile=$env:RUNIC_IDE_PROFILE_PATH; " +
+    const query = "$app=$env:RAX_IDE_APP_ARGUMENT; $profile=$env:RAX_IDE_PROFILE_PATH; " +
       "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe'\" | " +
       "Where-Object { $_.CommandLine -and $_.CommandLine.Contains($app) -and $_.CommandLine.Contains($profile) } | " +
       "Select-Object -ExpandProperty ProcessId | ConvertTo-Json -Compress";
     const result = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", query], {
-      env: { ...process.env, RUNIC_IDE_APP_ARGUMENT: appArgument, RUNIC_IDE_PROFILE_PATH: profilePath },
+      env: { ...process.env, RAX_IDE_APP_ARGUMENT: appArgument, RAX_IDE_PROFILE_PATH: profilePath },
       encoding: "utf8", timeout: 5000
     });
     if (result.status !== 0) {
-      console.error(`RUNIC_IDE_BROWSER_CLEANUP_FAILED|${result.error ?? result.stderr}`);
+      console.error(`RAX_IDE_BROWSER_CLEANUP_FAILED|${result.error ?? result.stderr}`);
       return;
     }
     const output = result.stdout.trim();
@@ -38,9 +38,9 @@ function closeOwnedBrowser() {
 
     const absoluteProfile = resolve(profilePath);
     const root = dirname(absoluteProfile);
-    if (basename(root) === "runic-ide-browser" && basename(dirname(root)) === "obj" &&
+    if (basename(root) === "rax-ide-browser" && basename(dirname(root)) === "obj" &&
         new RegExp(`^${parent}-[0-9a-f]{32}$`).test(basename(absoluteProfile))) {
-      const session = join(dirname(dirname(root)), "obj", "runic-ide-session.json");
+      const session = join(dirname(dirname(root)), "obj", "rax-ide-session.json");
       try {
         const current = JSON.parse(readFileSync(session, "utf8"));
         if (current.pid === parent && current.url === `http://127.0.0.1:${port}/` &&
@@ -54,9 +54,9 @@ function closeOwnedBrowser() {
         if (existsSync(absoluteProfile)) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 250);
       }
       if (existsSync(absoluteProfile)) {
-        const message = `RUNIC_IDE_PROFILE_CLEANUP_FAILED|${lastError}\n`;
+        const message = `RAX_IDE_PROFILE_CLEANUP_FAILED|${lastError}\n`;
         console.error(message.trim());
-        appendFileSync(join(dirname(root), "runic-ide-cleanup.log"), message);
+        appendFileSync(join(dirname(root), "rax-ide-cleanup.log"), message);
       }
     }
     return;
@@ -116,7 +116,7 @@ const cli = framework === "angular"
   ? join(frontend, "node_modules/@angular/cli/bin/ng.js")
   : join(frontend, "node_modules/vite/bin/vite.js");
 if (!existsSync(cli)) {
-  console.log("RUNIC_IDE_INSTALLING_FRONTEND");
+  console.log("RAX_IDE_INSTALLING_FRONTEND");
   if (await installPackages(frontend) !== 0) throw new Error("Frontend npm ci failed.");
 }
 
@@ -131,7 +131,7 @@ if (framework === "angular") {
   let angularPort;
   closeAngularProxy = await startAngularSourceMapProxy(port, () => angularPort);
   angularPort = await pickFreeLoopbackPort();
-  console.log(`RUNIC_IDE_ANGULAR_MAP_PROXY|visible=${port}|angular=${angularPort}`);
+  console.log(`RAX_IDE_ANGULAR_MAP_PROXY|visible=${port}|angular=${angularPort}`);
   argumentsToRun = [join(frontend, "node_modules/@angular/cli/bin/ng.js"), "serve",
     "--configuration", "development", "--host", "127.0.0.1", "--port", String(angularPort),
     ...(process.platform === "win32" ? ["--poll", "500"] : [])];
@@ -144,6 +144,6 @@ if (framework === "angular") {
 launch(argumentsToRun);
 const frontendExit = await completed(child);
 if (frontendExit !== 0)
-  console.error(`RUNIC_IDE_FRONTEND_EXIT|framework=${framework}|code=${frontendExit}`);
+  console.error(`RAX_IDE_FRONTEND_EXIT|framework=${framework}|code=${frontendExit}`);
 process.exitCode = frontendExit;
 closeAngularProxy?.();

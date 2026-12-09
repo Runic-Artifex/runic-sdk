@@ -3,7 +3,7 @@
 An application registers URL schemes, such as an OAuth callback
 (`org.example.notes://oauth?code=…`), and file types it opens, and receives the
 files and URLs the user opens, at launch and while it runs, in its running
-instance (planning item W315-007). `IDesktopOpenRequests` in Runic.Platform is
+instance (planning item W315-007). `IDesktopOpenRequests` in RunicArtifex.Platform is
 the contract; registration belongs to the application's package (W315-014),
 and this document lists what each platform needs. An application that installs
 itself registers at run time with `IDesktopOpenRegistration`; `https` links to
@@ -16,8 +16,8 @@ files across launches (W319 0.11 B16, I-069).
 | Platform | Delivery state | Validation |
 | --- | --- | --- |
 | Linux | Implemented: the desktop starts the application with the files or URLs as arguments (`Exec=… %U`); `ApplicationInstance` forwards a later launch to the running instance; `DesktopOpenRequests.FromLaunch` takes the registered URLs and existing files. Registration: a marked desktop entry and MIME definitions in `XDG_DATA_HOME`. D-Bus activation: `PortalApplication.ExportApplicationAsync` serves `org.freedesktop.Application`. | Portable tests for the parser, delivery through the instance, the entry and MIME XML writer, foreign entries refused without writes, and `ActivateAction`'s `Exec` mapping. D-Bus (dbus-run-session, JIT and NativeAOT): `Activate` with a token, `Open` into the open requests, `ActivateAction`, a taken name refused, the name released. CI isolated session: a desktop entry written through `IDesktopOpenRegistration` opened with `gio open` reaches the running instance, a packaged entry is refused; a D-Bus service file in `XDG_DATA_HOME` starts the activatable probe for `Open` (cold), then `Open`, `Activate` and `ActivateAction` reach it (warm). Packaging job: the Flatpak exports `DBusActivatable=true`, the file type's MIME definition and the service file; the deb (its registered handler's `Exec` line), the rpm (installed in Fedora) and the AppImage open the probe with a URL. Manual: GNOME Shell and KDE launching a `DBusActivatable` application. |
-| Windows | Implemented: the shell starts the application with `"%1"`, then as on Linux. Registration: per-user `HKCU\Software\Classes` keys, `Capabilities` and `RegisteredApplications`. MSIX: `GetLaunch` reads the activation (protocol URI, every file), login startup uses the package's `StartupTask`. | The same portable tests. Registration round trip, update from a new path, foreign user and machine keys refused with nothing written, in a scratch key (JIT and NativeAOT). CI: a URL protocol registered through `IDesktopOpenRegistration` opened by the shell reaches the running instance, a foreign protocol is refused, JIT and NativeAOT. Packaging job: the MSIX probe is activated by its protocol (`GetLaunch` sees `Protocol`), its `StartupTask` is turned on and off, and two `.runicprobe` files opened together through the shell (`FolderItems.InvokeVerbEx`, as Explorer opens a selection) reach one process. Manual: Default apps listing, Explorer multi-select, `AppUriHandler` on a verified domain. |
-| macOS | Implemented: LaunchServices sends the open-documents (`odoc`) and get-URL (`GURL`) Apple events to the running application, at launch and later. Runic.Platform.MacOS installs `NSAppleEventManager` handlers before the application finishes launching. Launches from a terminal also forward their arguments. With `WebLinkHosts`, a Runic application delegate receives universal links. Registration: `LSRegisterURL` of the running bundle after checking its `Info.plist`. Bookmarks: security-scoped inside the App Sandbox. | CI, JIT and NativeAOT: `odoc` and `GURL` events dispatched through `NSAppleEventManager`'s handler table; synthetic web-browsing `NSUserActivity` objects passed to the delegate at launch and later, also through an application's own delegate class; a bundle around the NativeAOT test executable registers itself with `LSRegisterURL` and is listed for its scheme and plain text, then, registered with `lsregister`, launched by `open -a … file` and by `open <scheme>://…`, receives each at launch; bookmarks round trip, follow a moved file and report a deleted one, unsandboxed and in the ad-hoc signed App Sandbox fixture, where a file outside the container gets none. Manual: universal links on a Mac with the Associated Domains entitlement and an `apple-app-site-association` file. |
+| Windows | Implemented: the shell starts the application with `"%1"`, then as on Linux. Registration: per-user `HKCU\Software\Classes` keys, `Capabilities` and `RegisteredApplications`. MSIX: `GetLaunch` reads the activation (protocol URI, every file), login startup uses the package's `StartupTask`. | The same portable tests. Registration round trip, update from a new path, foreign user and machine keys refused with nothing written, in a scratch key (JIT and NativeAOT). CI: a URL protocol registered through `IDesktopOpenRegistration` opened by the shell reaches the running instance, a foreign protocol is refused, JIT and NativeAOT. Packaging job: the MSIX probe is activated by its protocol (`GetLaunch` sees `Protocol`), its `StartupTask` is turned on and off, and two `.raxprobe` files opened together through the shell (`FolderItems.InvokeVerbEx`, as Explorer opens a selection) reach one process. Manual: Default apps listing, Explorer multi-select, `AppUriHandler` on a verified domain. |
+| macOS | Implemented: LaunchServices sends the open-documents (`odoc`) and get-URL (`GURL`) Apple events to the running application, at launch and later. RunicArtifex.Platform.MacOS installs `NSAppleEventManager` handlers before the application finishes launching. Launches from a terminal also forward their arguments. With `WebLinkHosts`, a Runic application delegate receives universal links. Registration: `LSRegisterURL` of the running bundle after checking its `Info.plist`. Bookmarks: security-scoped inside the App Sandbox. | CI, JIT and NativeAOT: `odoc` and `GURL` events dispatched through `NSAppleEventManager`'s handler table; synthetic web-browsing `NSUserActivity` objects passed to the delegate at launch and later, also through an application's own delegate class; a bundle around the NativeAOT test executable registers itself with `LSRegisterURL` and is listed for its scheme and plain text, then, registered with `lsregister`, launched by `open -a … file` and by `open <scheme>://…`, receives each at launch; bookmarks round trip, follow a moved file and report a deleted one, unsandboxed and in the ad-hoc signed App Sandbox fixture, where a file outside the container gets none. Manual: universal links on a Mac with the Associated Domains entitlement and an `apple-app-site-association` file. |
 
 ## Contract
 
@@ -30,14 +30,14 @@ public static class DesktopOpenRequests
     public static IDesktopOpenRequests Unavailable(PlatformUnavailableReason reason);
     public static DesktopOpenRequest? FromLaunch(ApplicationLaunch launch, DesktopOpenOptions options);
 }
-// Runic.Platform.Runtime
+// RunicArtifex.Platform.Runtime
 public static IDesktopOpenRequests ApplicationInstance.CreateOpenRequests(DesktopOpenOptions options, IApplicationInstance? instance = null, ApplicationLaunch? launch = null);
-// Runic.Platform.MacOS
+// RunicArtifex.Platform.MacOS
 public static IDesktopOpenRequests MacOSPlatformProvider.CreateOpenRequests(DesktopOpenOptions options, IApplicationInstance? instance = null, ApplicationLaunch? launch = null);
-// Runic.Application.Views.Desktop: the provider for the operating system
+// RunicArtifex.Application.Views.Desktop: the provider for the operating system
 public static IDesktopOpenRequests DesktopPlatformServices.CreateOpenRequests(DesktopOpenOptions options, IApplicationInstance? instance = null, ApplicationLaunch? launch = null);
 
-// Web links, registration and bookmarks (Runic.Platform)
+// Web links, registration and bookmarks (RunicArtifex.Platform)
 public sealed record DesktopOpenOptions { public ImmutableArray<string> WebLinkHosts { get; init; } = []; }
 public sealed record DesktopFileType(string Extension) { public string? MimeType { get; init; } public string? Description { get; init; } public string? IconPath { get; init; } }
 public sealed record DesktopOpenRegistration(string DisplayName)
@@ -59,16 +59,16 @@ public interface IDesktopFileBookmarks
     ValueTask<PlatformResult<IDesktopBookmarkAccess>> ResolveAsync(ImmutableArray<byte> bookmark, CancellationToken cancellationToken = default);
 }
 public interface IDesktopBookmarkAccess : IAsyncDisposable { string LocalPath { get; } bool IsStale { get; } }
-// Runic.Platform.MacOS
+// RunicArtifex.Platform.MacOS
 public static IDesktopOpenRegistration MacOSPlatformProvider.CreateOpenRegistration();
 public static IDesktopFileBookmarks MacOSPlatformProvider.CreateFileBookmarks();
-// Runic.Platform.Linux.Portal
+// RunicArtifex.Platform.Linux.Portal
 public IDesktopOpenRegistration PortalApplication.CreateOpenRegistration();
 public ValueTask<PlatformResult<IAsyncDisposable>> PortalApplication.ExportApplicationAsync(IApplicationInstance instance, CancellationToken cancellationToken = default);
-// Runic.Platform.Windows
+// RunicArtifex.Platform.Windows
 public static IDesktopOpenRegistration WindowsPlatformProvider.CreateOpenRegistration(string applicationId);
 public static ApplicationLaunch WindowsPlatformProvider.GetLaunch(IEnumerable<string> arguments);
-// Runic.Application.Views.Desktop
+// RunicArtifex.Application.Views.Desktop
 public static IDesktopOpenRegistration DesktopPlatformServices.CreateOpenRegistration(string applicationId);
 public static IDesktopFileBookmarks DesktopPlatformServices.CreateFileBookmarks();
 public static ApplicationLaunch DesktopPlatformServices.GetLaunch(IEnumerable<string> arguments);
@@ -92,7 +92,7 @@ public static ValueTask<PlatformResult<IAsyncDisposable>> DesktopPlatformService
   by their ASCII form), with the default port and no user information. Every
   other `https` URL stays with the application, so the default, no hosts,
   changes nothing.
-- The open requests are not registered by `AddRunicPlatformServices()`: they
+- The open requests are not registered by `AddRaxPlatformServices()`: they
   need the instance from `ApplicationInstance.ClaimAsync`, and on macOS they
   must exist before the first window. The application creates them in `Main`
   and registers the instance itself. CS-WebUI has none.
@@ -140,7 +140,7 @@ when the user agrees, and never makes the application the default.
   each change.
 
 - Linux: outside a sandbox, `$XDG_DATA_HOME/applications/<id>.desktop` with
-  `Exec="<exe>" %U`, `MimeType=` and `X-Runic-Registered=true`, and for a file
+  `Exec="<exe>" %U`, `MimeType=` and `X-Rax-Registered=true`, and for a file
   type the shared MIME-info database does not give its extension, a definition
   in `$XDG_DATA_HOME/mime/packages/<id>.xml`; then `update-mime-database` and
   `update-desktop-database` where installed. An entry of the ID in
@@ -218,10 +218,10 @@ Flatpak's document-portal paths.
 
 ## Registration
 
-What the application's package installs, per platform. `dotnet runic package`
+What the application's package installs, per platform. `dotnet rax package`
 (I-059, since 0.11) writes these into the MSIX, the macOS bundle and the Linux
-packages from `RunicApplicationUrlSchemes`, `RunicApplicationFileTypes`,
-`RunicApplicationWebLinkHosts` and `RunicApplicationDBusActivatable`.
+packages from `RaxApplicationUrlSchemes`, `RaxApplicationFileTypes`,
+`RaxApplicationWebLinkHosts` and `RaxApplicationDBusActivatable`.
 
 ### Linux
 
@@ -244,7 +244,7 @@ MimeType=x-scheme-handler/org.example.notes;text/markdown;application/x-example-
 - After installing, `update-desktop-database` and `update-mime-database` refresh
   the caches; distribution packages and Flatpak do this. Flatpak exports the
   desktop entry and the MIME definition; Snap declares them in `snapcraft.yaml`.
-- Nix: `buildRunicApplication`'s `desktopItems` with `makeDesktopItem`'s
+- Nix: `buildRunicArtifexApplication`'s `desktopItems` with `makeDesktopItem`'s
   `mimeTypes`, and the MIME XML installed into `$out/share/mime/packages`.
 - Default handler: the user's choice in `mimeapps.list`; an application does
   not set itself as default without asking (`xdg-mime default`, or

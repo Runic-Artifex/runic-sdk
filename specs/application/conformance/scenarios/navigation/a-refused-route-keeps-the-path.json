@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "navigation.a-refused-route-keeps-the-path.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "navigation",
   "roles": ["producer"],
   "description": "While veto is set, the page's departure guard refuses: opening pages/four is Rejected with Guard, nothing is pushed, and the reply's path is the current one, which the page's URL reverts to.",

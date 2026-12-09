@@ -1,7 +1,7 @@
 {
-  "format": "runic.desktop.conformance-scenario/1",
+  "format": "rax.desktop.conformance-scenario/1",
   "id": "errors.handler-failure-redaction.v1",
-  "contract": { "id": "runic.desktop.presentation", "version": 1 },
+  "contract": { "id": "rax.desktop.presentation", "version": 1 },
   "area": "errors",
   "requires": ["correlated-invocation", "structured-errors"],
   "ids": {

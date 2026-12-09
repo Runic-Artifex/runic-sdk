@@ -7,17 +7,17 @@ import { after, before, test } from "node:test";
 import { root } from "../../eng/run.mjs";
 
 // I-035: both navigation adapters pack these targets (the .Reactive package under its own name), which warn with
-// RUNICNAV002 when the resolved references contain both flavors. ReferencePath is what ResolveAssemblyReferences
-// produces from direct, package and transitive references. With a Views ReactiveUI adapter, RUNICBRIDGE023 reports
+// RAXNAV002 when the resolved references contain both flavors. ReferencePath is what ResolveAssemblyReferences
+// produces from direct, package and transitive references. With a Views ReactiveUI adapter, RAXBRIDGE023 reports
 // the mix instead.
-const targets = resolve(root, "packages/dotnet/Runic.Navigation.ReactiveUI/buildTransitive/Runic.Navigation.ReactiveUI.targets");
+const targets = resolve(root, "packages/dotnet/RunicArtifex.Navigation.ReactiveUI/buildTransitive/RunicArtifex.Navigation.ReactiveUI.targets");
 let directory;
 // As NuGet imports them when both packages arrive: the same file under each package's name.
 let packed;
 
 before(() => {
-  directory = mkdtempSync(join(tmpdir(), "runic-navigation-targets-"));
-  packed = [targets, join(directory, "Runic.Navigation.ReactiveUI.Reactive.targets")];
+  directory = mkdtempSync(join(tmpdir(), "rax-navigation-targets-"));
+  packed = [targets, join(directory, "RunicArtifex.Navigation.ReactiveUI.Reactive.targets")];
   copyFileSync(targets, packed[1]);
 });
 
@@ -36,29 +36,29 @@ ${references.map(reference => `    <ReferencePath Include="$(MSBuildProjectDirec
 ${packed.slice(0, imports).map(file => `  <Import Project="${file}" />`).join("\n")}
 </Project>
 `);
-  const result = spawnSync("dotnet", ["msbuild", join(project, "App.proj"), "-t:RunicNavigationWarnMixedReactiveUiFlavors",
+  const result = spawnSync("dotnet", ["msbuild", join(project, "App.proj"), "-t:RaxNavigationWarnMixedReactiveUiFlavors",
     "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:m", "-clp:NoSummary"], { cwd: project, encoding: "utf8" });
   const output = `${result.stdout}${result.stderr}`;
   assert.equal(result.status, 0, `${name}: ${output}`);
-  return { output, warnings: [...new Set(output.split(/\r?\n/).filter(line => / warning RUNICNAV002:/.test(line)))] };
+  return { output, warnings: [...new Set(output.split(/\r?\n/).filter(line => / warning RAXNAV002:/.test(line)))] };
 }
 
-test("RUNICNAV002 warns once when both navigation flavors are referenced", () => {
-  const both = ["Runic.Navigation.ReactiveUI", "Runic.Navigation.ReactiveUI.Reactive"];
+test("RAXNAV002 warns once when both navigation flavors are referenced", () => {
+  const both = ["RunicArtifex.Navigation.ReactiveUI", "RunicArtifex.Navigation.ReactiveUI.Reactive"];
   // Both packages import the same target; the later definition replaces the earlier one.
   for (const imports of [1, 2]) {
     const { output, warnings } = check(`both-${imports}`, both, imports);
     assert.equal(warnings.length, 1, output);
-    assert.match(warnings[0], /references both Runic\.Navigation\.ReactiveUI, which uses ReactiveUI\.Primitives, and Runic\.Navigation\.ReactiveUI\.Reactive/);
+    assert.match(warnings[0], /references both RunicArtifex\.Navigation\.ReactiveUI, which uses ReactiveUI\.Primitives, and RunicArtifex\.Navigation\.ReactiveUI\.Reactive/);
   }
 });
 
-test("RUNICNAV002 is silent for one flavor and leaves a Views mix to RUNICBRIDGE023", () => {
+test("RAXNAV002 is silent for one flavor and leaves a Views mix to RAXBRIDGE023", () => {
   for (const [name, references] of [
-    ["primitives", ["Runic.Navigation.ReactiveUI"]],
-    ["reactive", ["Runic.Navigation.ReactiveUI.Reactive"]],
-    ["with-views", ["Runic.Application.Views.ReactiveUI", "Runic.Navigation.ReactiveUI", "Runic.Navigation.ReactiveUI.Reactive"]],
-    ["with-reactive-views", ["Runic.Application.Views.ReactiveUI.Reactive", "Runic.Navigation.ReactiveUI", "Runic.Navigation.ReactiveUI.Reactive"]],
+    ["primitives", ["RunicArtifex.Navigation.ReactiveUI"]],
+    ["reactive", ["RunicArtifex.Navigation.ReactiveUI.Reactive"]],
+    ["with-views", ["RunicArtifex.Application.Views.ReactiveUI", "RunicArtifex.Navigation.ReactiveUI", "RunicArtifex.Navigation.ReactiveUI.Reactive"]],
+    ["with-reactive-views", ["RunicArtifex.Application.Views.ReactiveUI.Reactive", "RunicArtifex.Navigation.ReactiveUI", "RunicArtifex.Navigation.ReactiveUI.Reactive"]],
   ]) {
     const { output, warnings } = check(name, references, 2);
     assert.equal(warnings.length, 0, `${name}: ${output}`);

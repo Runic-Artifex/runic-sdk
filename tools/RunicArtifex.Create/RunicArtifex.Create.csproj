@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../eng/build/application.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <AssemblyName>rax-create</AssemblyName>
+    <RootNamespace>RunicArtifex.Create</RootNamespace>
+    <PackageId>RunicArtifex.Create</PackageId>
+    <Description>Guided creator for Runic applications. Run it with dnx RunicArtifex.Create.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>rax-create</ToolCommandName>
+    <!-- Build tool: run on a newer .NET runtime when the 10.0 runtime is absent (#614). With 10.0 installed it still runs on 10.0. -->
+    <RollForward>Major</RollForward>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Faults link to their catalog entry at the release tag. -->
+    <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <!-- The template's own option declarations are the creator's option model. -->
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/.template.config/template.json"
+                      LogicalName="RunicArtifex.Create.template.json" />
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/.template.config/dotnetcli.host.json"
+                      LogicalName="RunicArtifex.Create.dotnetcli.host.json" />
+    <PackageReference Include="RunicArtifex.CommandLine" />
+  </ItemGroup>
+  <Import Project="../../eng/build/application.targets" />
+  <ItemGroup>
+    <PackageReference Include="RunicArtifex.CommandLine.Spectre" />
+  </ItemGroup>
+</Project>

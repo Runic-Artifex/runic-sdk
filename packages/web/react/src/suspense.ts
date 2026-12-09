@@ -1,13 +1,13 @@
 import { useCallback, useDebugValue, useEffect, useReducer, useSyncExternalStore } from "react";
-import { defaultInstance, type RunicInstance, type ViewClient, type ViewConnector } from "@runic-artifex/views";
+import { defaultInstance, type RaxInstance, type ViewClient, type ViewConnector } from "@runic-artifex/views";
 import { checkKeepAlive, isViewClient } from "@runic-artifex/views/bindings";
-import { useRunicInstance } from "./instance.js";
+import { useRaxInstance } from "./instance.js";
 import { clientLabel } from "./debug-labels.js";
 // `true` in the development build (`dist/development/`, the `development` export condition) and `false` in the
 // production build (`dist/`): scripts/build.mjs replaces it (eng/web/development-build.mjs). Declared in each module that
 // uses it, so a project that compiles this source through tsconfig `paths` sees it too; a bundler of this source defines
-// it, as the examples' build scripts do (`define: { __RUNIC_DEVELOPMENT__: "false" }`).
-declare const __RUNIC_DEVELOPMENT__: boolean;
+// it, as the examples' build scripts do (`define: { __RAX_DEVELOPMENT__: "false" }`).
+declare const __RAX_DEVELOPMENT__: boolean;
 
 type SuspendedConnection = {
   status: "pending" | "ready" | "failed";
@@ -25,9 +25,9 @@ type SuspendedConnection = {
 // Suspense discards the state of a component that never mounted, so pending
 // connections live here, per Runic instance and keyed by connect function, until a component claims them.
 type Suspended = WeakMap<object, SuspendedConnection>;
-const suspendedByInstance = new WeakMap<RunicInstance, Suspended>();
+const suspendedByInstance = new WeakMap<RaxInstance, Suspended>();
 
-function suspendedOf(instance: RunicInstance): Suspended {
+function suspendedOf(instance: RaxInstance): Suspended {
   let suspended = suspendedByInstance.get(instance);
   if (!suspended) suspendedByInstance.set(instance, suspended = new WeakMap());
   return suspended;
@@ -54,7 +54,7 @@ function releaseLater(suspended: Suspended, key: object, entry: SuspendedConnect
   }, delay);
 }
 
-function suspendedConnection(instance: RunicInstance, connector: ViewConnector<ViewClient>, releaseTimeout: number): SuspendedConnection {
+function suspendedConnection(instance: RaxInstance, connector: ViewConnector<ViewClient>, releaseTimeout: number): SuspendedConnection {
   const suspended = suspendedOf(instance);
   const key = connector.connect;
   const existing = suspended.get(key);
@@ -86,9 +86,9 @@ function suspendedConnection(instance: RunicInstance, connector: ViewConnector<V
  * Forgets a failed `useSuspenseView` connection, so the next render connects
  * again. Call it from an error boundary's reset before rendering the
  * component again. A connection that is pending or connected is unaffected.
- * Pass the Runic instance of the component (`useRunicInstance()`) when it is not the default instance.
+ * Pass the Runic instance of the component (`useRaxInstance()`) when it is not the default instance.
  */
-export function retrySuspenseView(source: ViewConnector<ViewClient>, instance: RunicInstance = defaultInstance()): void {
+export function retrySuspenseView(source: ViewConnector<ViewClient>, instance: RaxInstance = defaultInstance()): void {
   const suspended = suspendedOf(instance);
   const entry = suspended.get(source.connect);
   if (entry?.status !== "failed") return;
@@ -141,7 +141,7 @@ export function useSuspenseView<TClient extends ViewClient>(
 ): SuspenseViewHandle<TClient> {
   const releaseTimeout = checkReleaseTimeout(options.releaseTimeout);
   const keepAlive = checkKeepAlive(options.keepAlive, "useSuspenseView's keepAlive");
-  const instance = useRunicInstance();
+  const instance = useRaxInstance();
   const suspended = suspendedOf(instance);
   const connector = isViewClient(source) ? undefined : source;
   const entry = connector ? suspendedConnection(instance, connector, releaseTimeout) : undefined;
@@ -166,7 +166,7 @@ export function useSuspenseView<TClient extends ViewClient>(
   const read = useCallback(() => client.snapshot as TClient["snapshot"], [client]);
   const state = useSyncExternalStore(subscribe, read, read);
   // React DevTools shows the View: `EditorViewModel · editor · rev 12` (debug-labels.ts, development build only).
-  if (__RUNIC_DEVELOPMENT__) useDebugValue(client, clientLabel);
+  if (__RAX_DEVELOPMENT__) useDebugValue(client, clientLabel);
   return { state, client };
 }
 

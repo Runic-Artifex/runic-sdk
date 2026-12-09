@@ -1,8 +1,8 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "request-sessions.another-session-or-none-is-no-hello.v1",
   "contract": {
-    "id": "runic.views",
+    "id": "rax.views",
     "version": 4
   },
   "set": "request-sessions",

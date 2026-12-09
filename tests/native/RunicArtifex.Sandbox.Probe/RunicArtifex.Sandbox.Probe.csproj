@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The sandboxed Runic Desktop application of the packaging job's macOS leg: dotnet rax package macos packages it
+       for the App Sandbox (RaxMacSandbox) with an installer package, and CI runs the signed bundle's executable with a
+       probe mode (README.md). macOS only. -->
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <RootNamespace>RunicArtifex.Sandbox.Probe</RootNamespace>
+    <!-- The identity and packaging properties dotnet rax package reads. -->
+    <ApplicationId>org.rax.tests.SandboxProbe</ApplicationId>
+    <ApplicationTitle>Runic Sandbox Probe</ApplicationTitle>
+    <Version>1.2.3</Version>
+    <Description>Runs Runic Desktop in the macOS App Sandbox</Description>
+    <PackageProjectUrl>https://github.com/Runic-Artifex/sdk</PackageProjectUrl>
+    <RaxMacSandbox>true</RaxMacSandbox>
+    <RaxMacApplicationCategory>public.app-category.developer-tools</RaxMacApplicationCategory>
+    <RaxPackageIcon>../../../tools/RunicArtifex.Application.Templates/content/rax-app/icons/icon.png</RaxPackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+  </ItemGroup>
+</Project>

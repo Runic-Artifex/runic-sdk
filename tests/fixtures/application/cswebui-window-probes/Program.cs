@@ -5,13 +5,13 @@ using CsWebUi;
 using CsWebUiWindowProbes;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
 
 // Each probe prints one marker that CI matches. No probe opens a browser window: the window probes serve their
 // content without one, through the same switch test harnesses use, and the show-failure probe selects a browser
 // that does not exist or exits at once.
-Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", "1");
+Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", "1");
 switch (args is [var probe, ..] ? probe : null)
 {
     case "--probe-factory-failure":
@@ -43,12 +43,12 @@ switch (args is [var probe, ..] ? probe : null)
     case "--probe-window-locality":
         await ProbeWindowLocalityAsync();
         break;
-#if RUNIC_UNOWNED_DIALOG_PROBE
+#if RAX_UNOWNED_DIALOG_PROBE
     // UnownedDialogProbe.cs, which references the Windows and macOS providers; the package smoke builds Program.cs alone.
     case "--probe-unowned-dialogs":
         return UnownedDialogProbe.Run();
 #endif
-#if RUNIC_WEBVIEW_PROBE
+#if RAX_WEBVIEW_PROBE
     // WebViewProbe.cs, a real WebView2 or WebKitGTK window; the package smoke builds Program.cs alone.
     case "--probe-webview-close-guard":
         return WebViewProbe.RunCloseGuard();
@@ -57,7 +57,7 @@ switch (args is [var probe, ..] ? probe : null)
     case "--probe-webview-close-drain":
         return WebViewProbe.RunCloseDrain();
 #endif
-#if RUNIC_DEBUG_ENDPOINT_PROBE
+#if RAX_DEBUG_ENDPOINT_PROBE
     // DebugEndpointProbe.cs, a real browser window; the package smoke builds Program.cs alone.
     case "--probe-debug-endpoint":
         return DebugEndpointProbe.Run(fixedPort: args.Contains("--fixed-port"));
@@ -83,9 +83,9 @@ static async Task ProbeFactoryFailureAsync()
         _ = provider.GetRequiredService<ScopeProbe>();
         throw new InvalidOperationException("Expected Window construction failure.");
     });
-    services.AddRunicViews();
+    services.AddRaxViews();
     using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-    var host = new RunicCsWebUiHost(provider);
+    var host = new RaxCsWebUiHost(provider);
     try
     {
         await using var window = await host.OpenWindowAsync<ProbeWindow>();
@@ -99,44 +99,44 @@ static async Task ProbeFactoryFailureAsync()
     }
 }
 
-// AddRunicPlatformServices registers every service Runic Desktop's does, so a ViewModel resolves on both hosts.
+// AddRaxPlatformServices registers every service Runic Desktop's does, so a ViewModel resolves on both hosts.
 // Without a native owner the window services report OwnerUnavailable; without a provider the application services
 // report ProviderNotConfigured, and a provider the application registers first is kept.
 static async Task ProbePlatformServicesAsync()
 {
-    var custom = Runic.Platform.DesktopInhibition.Unavailable(Runic.Platform.PlatformUnavailableReason.BackendUnavailable);
-    var services = new ServiceCollection().AddSingleton(custom).AddRunicPlatformServices();
+    var custom = RunicArtifex.Platform.DesktopInhibition.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason.BackendUnavailable);
+    var services = new ServiceCollection().AddSingleton(custom).AddRaxPlatformServices();
     await using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
     await using var scope = provider.CreateAsyncScope();
     var window = scope.ServiceProvider;
-    const Runic.Platform.PlatformUnavailableReason noOwner = Runic.Platform.PlatformUnavailableReason.OwnerUnavailable;
-    const Runic.Platform.PlatformUnavailableReason noProvider = Runic.Platform.PlatformUnavailableReason.ProviderNotConfigured;
-    var platform = window.GetRequiredService<Runic.Platform.IWindowPlatformServices>();
-    if (!platform.GetSnapshot().Statuses.Values.All(static status => status is Runic.Platform.CapabilityStatus.Unavailable(noOwner))
-        || await window.GetRequiredService<Runic.Platform.IFileDialogs>().OpenFileAsync(new()) is not Runic.Platform.PickerResult<Runic.Platform.IReadFileLease>.Unavailable(noOwner)
-        || await window.GetRequiredService<Runic.Platform.ITextClipboard>().ReadTextAsync(16) is not Runic.Platform.PlatformResult<string?>.Unavailable(noOwner)
-        || await window.GetRequiredService<Runic.Platform.IDesktopFileLauncher>().LaunchAsync(Environment.CurrentDirectory, Runic.Platform.DesktopFileOperation.Reveal)
-            is not Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable(noOwner)
-        || await platform.AnnounceAsync("Saved") is not Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable(noOwner))
+    const RunicArtifex.Platform.PlatformUnavailableReason noOwner = RunicArtifex.Platform.PlatformUnavailableReason.OwnerUnavailable;
+    const RunicArtifex.Platform.PlatformUnavailableReason noProvider = RunicArtifex.Platform.PlatformUnavailableReason.ProviderNotConfigured;
+    var platform = window.GetRequiredService<RunicArtifex.Platform.IWindowPlatformServices>();
+    if (!platform.GetSnapshot().Statuses.Values.All(static status => status is RunicArtifex.Platform.CapabilityStatus.Unavailable(noOwner))
+        || await window.GetRequiredService<RunicArtifex.Platform.IFileDialogs>().OpenFileAsync(new()) is not RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLease>.Unavailable(noOwner)
+        || await window.GetRequiredService<RunicArtifex.Platform.ITextClipboard>().ReadTextAsync(16) is not RunicArtifex.Platform.PlatformResult<string?>.Unavailable(noOwner)
+        || await window.GetRequiredService<RunicArtifex.Platform.IDesktopFileLauncher>().LaunchAsync(Environment.CurrentDirectory, RunicArtifex.Platform.DesktopFileOperation.Reveal)
+            is not RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable(noOwner)
+        || await platform.AnnounceAsync("Saved") is not RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable(noOwner))
         throw new InvalidOperationException("A CS-WebUI window service did not report the missing native owner.");
-    if (await provider.GetRequiredService<Runic.Platform.IDesktopSettings>().ReadAsync() is not Runic.Platform.PlatformResult<Runic.Platform.DesktopAppearance>.Unavailable(noProvider)
-        || await provider.GetRequiredService<Runic.Platform.IDesktopNotifications>().RequestPermissionAsync() is not Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable(noProvider)
-        || await provider.GetRequiredService<Runic.Platform.IDesktopStatusIcon>().HideAsync() is not Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable(noProvider)
-        || await provider.GetRequiredService<Runic.Platform.IDesktopLoginStartup>().IsEnabledAsync() is not Runic.Platform.PlatformResult<bool>.Unavailable(noProvider)
-        || await provider.GetRequiredService<Runic.Platform.IDesktopVolumes>().ListAsync() is not Runic.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<Runic.Platform.DesktopVolume>>.Unavailable(noProvider))
+    if (await provider.GetRequiredService<RunicArtifex.Platform.IDesktopSettings>().ReadAsync() is not RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopAppearance>.Unavailable(noProvider)
+        || await provider.GetRequiredService<RunicArtifex.Platform.IDesktopNotifications>().RequestPermissionAsync() is not RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable(noProvider)
+        || await provider.GetRequiredService<RunicArtifex.Platform.IDesktopStatusIcon>().HideAsync() is not RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable(noProvider)
+        || await provider.GetRequiredService<RunicArtifex.Platform.IDesktopLoginStartup>().IsEnabledAsync() is not RunicArtifex.Platform.PlatformResult<bool>.Unavailable(noProvider)
+        || await provider.GetRequiredService<RunicArtifex.Platform.IDesktopVolumes>().ListAsync() is not RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopVolume>>.Unavailable(noProvider))
         throw new InvalidOperationException("A CS-WebUI application service did not report the provider unconfigured.");
-    if (!ReferenceEquals(provider.GetRequiredService<Runic.Platform.IDesktopInhibition>(), custom)
-        || !ReferenceEquals(window.GetRequiredService<Runic.Platform.IDesktopInhibition>(), custom))
-        throw new InvalidOperationException("AddRunicPlatformServices replaced the application's inhibition.");
-    var unconfigured = new ServiceCollection().AddRunicPlatformServices().BuildServiceProvider();
-    if (await unconfigured.GetRequiredService<Runic.Platform.IDesktopInhibition>().AcquireAsync(Runic.Platform.DesktopInhibitionEffects.SystemSleep, "Probe")
-        is not Runic.Platform.PlatformResult<Runic.Platform.IDesktopInhibitionLease>.Unavailable(noProvider))
+    if (!ReferenceEquals(provider.GetRequiredService<RunicArtifex.Platform.IDesktopInhibition>(), custom)
+        || !ReferenceEquals(window.GetRequiredService<RunicArtifex.Platform.IDesktopInhibition>(), custom))
+        throw new InvalidOperationException("AddRaxPlatformServices replaced the application's inhibition.");
+    var unconfigured = new ServiceCollection().AddRaxPlatformServices().BuildServiceProvider();
+    if (await unconfigured.GetRequiredService<RunicArtifex.Platform.IDesktopInhibition>().AcquireAsync(RunicArtifex.Platform.DesktopInhibitionEffects.SystemSleep, "Probe")
+        is not RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.IDesktopInhibitionLease>.Unavailable(noProvider))
         throw new InvalidOperationException("CS-WebUI inhibition did not report the provider unconfigured.");
     await unconfigured.DisposeAsync();
     Console.WriteLine("CSWEBUI_PLATFORM_SERVICES_OK");
 }
 
-// Unowned file dialogs (AddRunicPlatformServices(unownedFileDialogs)) open only for a window no other computer can reach.
+// Unowned file dialogs (AddRaxPlatformServices(unownedFileDialogs)) open only for a window no other computer can reach.
 // A WebUI server listens on loopback only unless SetPublic(true) makes it listen on every interface; serve-only mode and
 // the application's ShowWindow, which may only start the server for another device, make a window not local either. No
 // browser starts: each window only starts its server.
@@ -159,18 +159,18 @@ static async Task ProbeWindowLocalityAsync()
     }
 
     // Through the host: a Window that ShowWindow shows by starting its server gets no dialogs, and none is asked for.
-    Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", null);
+    Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", null);
     var dialogs = new CountingDialogs();
     var services = new ServiceCollection();
     services.AddScoped<DialogProbeViewModel>();
-    services.AddRunicViews();
-    services.AddRunicPlatformServices(dialogs);
+    services.AddRaxViews();
+    services.AddRaxPlatformServices(dialogs);
     await using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-    var host = new RunicCsWebUiHost(provider, new RunicCsWebUiHostOptions { ShowWindow = static (window, page) => window.StartServer(page) });
+    var host = new RaxCsWebUiHost(provider, new RaxCsWebUiHostOptions { ShowWindow = static (window, page) => window.StartServer(page) });
     await using (var window = await host.OpenWindowAsync<DialogProbeWindow>())
     {
-        var picked = await window.ViewModel!.Dialogs.OpenDirectoryAsync(new(Runic.Platform.OwnerPolicy.PreferOwner));
-        if (picked is not Runic.Platform.PickerResult<Runic.Platform.IDirectoryLease>.Unavailable(Runic.Platform.PlatformUnavailableReason.OwnerUnavailable)
+        var picked = await window.ViewModel!.Dialogs.OpenDirectoryAsync(new(RunicArtifex.Platform.OwnerPolicy.PreferOwner));
+        if (picked is not RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLease>.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason.OwnerUnavailable)
             || dialogs.Calls != 0)
             throw new InvalidOperationException($"A window that ShowWindow showed asked for an unowned dialog: {picked}, {dialogs.Calls} calls.");
     }
@@ -195,9 +195,9 @@ static int ProbeWindowClose()
 {
     var services = new ServiceCollection();
     services.AddScoped<ProbeViewModel>();
-    services.AddRunicViews();
+    services.AddRaxViews();
     using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-    var result = RunicCsWebUiHost.Run(provider, async host =>
+    var result = RaxCsWebUiHost.Run(provider, async host =>
     {
         await using var window = await host.OpenWindowAsync<ProbeWindow>();
         if (window.ViewModel is null || !ReferenceEquals(window.DataContext, window.ViewModel))
@@ -216,7 +216,7 @@ static int ProbeWindowClose()
     return 0;
 }
 
-// B1: IRunicWindowPresentation on CS-WebUI. A serve-only Window has no window, so it reports the owner unavailable and
+// B1: IRaxWindowPresentation on CS-WebUI. A serve-only Window has no window, so it reports the owner unavailable and
 // counts as active; once released it reports the owner closed. CsWebUiWindowPresentation itself is checked through its
 // seams: it presents a shown window, minimizes only a WebView window, reports no activity and reports a closed one.
 static async Task<int> ProbePresentationAsync()
@@ -227,23 +227,23 @@ static async Task<int> ProbePresentationAsync()
     }
     var services = new ServiceCollection();
     services.AddScoped<ProbeViewModel>();
-    services.AddRunicViews();
-    services.AddRunicWindowService();
+    services.AddRaxViews();
+    services.AddRaxWindowService();
     using (var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true }))
     {
-        var result = RunicCsWebUiHost.Run(provider, async host =>
+        var result = RaxCsWebUiHost.Run(provider, async host =>
         {
             var window = await host.OpenWindowAsync<ProbeWindow>();
-            var presentation = window.Services.GetRequiredService<IRunicWindowPresentation>();
+            var presentation = window.Services.GetRequiredService<IRaxWindowPresentation>();
             Check(ReferenceEquals(presentation, window.Presentation), "The scope and the Window hold different presentations.");
-            Check(presentation.Features == RunicWindowPresentationFeatures.None, $"A serve-only Window reported {presentation.Features}.");
-            Check(presentation.Activity == RunicWindowActivity.Assumed, "A serve-only Window does not count as active.");
-            Check(await presentation.PresentAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-                { Reason: Runic.Platform.PlatformUnavailableReason.OwnerUnavailable }, "A serve-only Window was presented.");
+            Check(presentation.Features == RaxWindowPresentationFeatures.None, $"A serve-only Window reported {presentation.Features}.");
+            Check(presentation.Activity == RaxWindowActivity.Assumed, "A serve-only Window does not count as active.");
+            Check(await presentation.PresentAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+                { Reason: RunicArtifex.Platform.PlatformUnavailableReason.OwnerUnavailable }, "A serve-only Window was presented.");
             await window.DisposeAsync();
-            Check(await presentation.MinimizeAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-                { Reason: Runic.Platform.PlatformUnavailableReason.OwnerClosed }, "A released Window did not report the owner closed.");
-            Check(presentation.Activity == RunicWindowActivity.Closed, $"A released Window reported {presentation.Activity}.");
+            Check(await presentation.MinimizeAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+                { Reason: RunicArtifex.Platform.PlatformUnavailableReason.OwnerClosed }, "A released Window did not report the owner closed.");
+            Check(presentation.Activity == RaxWindowActivity.Closed, $"A released Window reported {presentation.Activity}.");
             return 7;
         });
         Check(result == 7, $"Run returned {result}.");
@@ -256,21 +256,21 @@ static async Task<int> ProbePresentationAsync()
     {
         IsShown = () => shown, Focus = () => focused++, Minimize = () => minimized++,
     };
-    Check(browser.Features == RunicWindowPresentationFeatures.Present, $"A browser window reported {browser.Features}.");
-    Check(browser.Activity == RunicWindowActivity.Assumed && browser.IsActive && browser.IsVisible, "A browser window does not count as active.");
-    Check(await browser.PresentAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success && focused == 1,
+    Check(browser.Features == RaxWindowPresentationFeatures.Present, $"A browser window reported {browser.Features}.");
+    Check(browser.Activity == RaxWindowActivity.Assumed && browser.IsActive && browser.IsVisible, "A browser window does not count as active.");
+    Check(await browser.PresentAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success && focused == 1,
         "Presenting did not focus the WebUI window.");
-    Check(await browser.MinimizeAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-        { Reason: Runic.Platform.PlatformUnavailableReason.BackendUnavailable } && minimized == 0, "A browser window was minimized.");
-    foreach (var request in new Func<ValueTask<Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>>>[]
+    Check(await browser.MinimizeAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+        { Reason: RunicArtifex.Platform.PlatformUnavailableReason.BackendUnavailable } && minimized == 0, "A browser window was minimized.");
+    foreach (var request in new Func<ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>>>[]
              {
                  () => browser.SetVisibleAsync(false), () => browser.SetFullScreenAsync(true), () => browser.SetDocumentEditedAsync(true),
-                 () => browser.SetColorSchemeAsync(Runic.Platform.DesktopColorScheme.Dark),
+                 () => browser.SetColorSchemeAsync(RunicArtifex.Platform.DesktopColorScheme.Dark),
              })
-        Check(await request() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-            { Reason: Runic.Platform.PlatformUnavailableReason.BackendUnavailable }, "WebUI reported a request it cannot do.");
+        Check(await request() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+            { Reason: RunicArtifex.Platform.PlatformUnavailableReason.BackendUnavailable }, "WebUI reported a request it cannot do.");
     var rejected = false;
-    try { await browser.SetColorSchemeAsync((Runic.Platform.DesktopColorScheme)9); }
+    try { await browser.SetColorSchemeAsync((RunicArtifex.Platform.DesktopColorScheme)9); }
     catch (ArgumentOutOfRangeException) { rejected = true; }
     Check(rejected, "An undefined color scheme was accepted.");
 
@@ -278,16 +278,16 @@ static async Task<int> ProbePresentationAsync()
     {
         IsShown = () => shown, Focus = () => throw new ObjectDisposedException("window"), Minimize = () => minimized++,
     };
-    Check(webView.Features == (RunicWindowPresentationFeatures.Present | RunicWindowPresentationFeatures.Minimize),
+    Check(webView.Features == (RaxWindowPresentationFeatures.Present | RaxWindowPresentationFeatures.Minimize),
         $"A WebView window reported {webView.Features}.");
-    Check(await webView.MinimizeAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success && minimized == 1,
+    Check(await webView.MinimizeAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success && minimized == 1,
         "A WebView window was not minimized.");
-    Check(await webView.PresentAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-        { Reason: Runic.Platform.PlatformUnavailableReason.OwnerClosed }, "A disposed WebUI window did not report the owner closed.");
+    Check(await webView.PresentAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+        { Reason: RunicArtifex.Platform.PlatformUnavailableReason.OwnerClosed }, "A disposed WebUI window did not report the owner closed.");
     shown = false;
-    Check(webView.Features == RunicWindowPresentationFeatures.None, "A closed WebUI window reported features.");
-    Check(await browser.PresentAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-        { Reason: Runic.Platform.PlatformUnavailableReason.OwnerClosed } && focused == 1, "A closed WebUI window was presented.");
+    Check(webView.Features == RaxWindowPresentationFeatures.None, "A closed WebUI window reported features.");
+    Check(await browser.PresentAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+        { Reason: RunicArtifex.Platform.PlatformUnavailableReason.OwnerClosed } && focused == 1, "A closed WebUI window was presented.");
     await ProbePlacementSeamsAsync(native);
     Console.WriteLine("CSWEBUI_PRESENTATION_OK");
     return 0;
@@ -315,34 +315,34 @@ static async Task ProbePlacementSeamsAsync(WebUiWindow native)
         }),
     };
     var changes = 0;
-    presentation.PropertyChanged += (_, args) => changes += args.PropertyName == nameof(IRunicWindowPresentation.Placement) ? 1 : 0;
-    Check(presentation.Features == (RunicWindowPresentationFeatures.Present | RunicWindowPresentationFeatures.Minimize
-        | RunicWindowPresentationFeatures.Maximize | RunicWindowPresentationFeatures.Placement), $"A placed WebView window reported {presentation.Features}.");
+    presentation.PropertyChanged += (_, args) => changes += args.PropertyName == nameof(IRaxWindowPresentation.Placement) ? 1 : 0;
+    Check(presentation.Features == (RaxWindowPresentationFeatures.Present | RaxWindowPresentationFeatures.Minimize
+        | RaxWindowPresentationFeatures.Maximize | RaxWindowPresentationFeatures.Placement), $"A placed WebView window reported {presentation.Features}.");
     Check(presentation.Placement is null && presentation.Refresh() && changes == 1
-        && presentation.Placement == new RunicWindowPlacement { X = 100, Y = 80, Width = 640, Height = 480 }, "The placement was not read.");
+        && presentation.Placement == new RaxWindowPlacement { X = 100, Y = 80, Width = 640, Height = 480 }, "The placement was not read.");
     Check(presentation.Refresh() && changes == 1, "An unchanged placement was reported again.");
-    Check(await presentation.MaximizeAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success
+    Check(await presentation.MaximizeAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success
         && written[^1] == new WebUiWindowPlacement(100, 80, 640, 480, IsMaximized: true) && presentation.Placement is { Maximized: true } && changes == 2,
         "MaximizeAsync did not maximize over the restored bounds.");
-    Check(await presentation.RestoreAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success
+    Check(await presentation.RestoreAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success
         && written[^1] == new WebUiWindowPlacement(100, 80, 640, 480) && changes == 3, "RestoreAsync did not restore.");
-    Check(await presentation.SetPlacementAsync(new RunicWindowPlacement { X = 1500, Y = 850, Width = 400, Height = 300 })
-        is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Success && written[^1] == new WebUiWindowPlacement(1200, 600, 400, 300),
+    Check(await presentation.SetPlacementAsync(new RaxWindowPlacement { X = 1500, Y = 850, Width = 400, Height = 300 })
+        is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Success && written[^1] == new WebUiWindowPlacement(1200, 600, 400, 300),
         $"SetPlacementAsync did not keep the window on the work area: {written[^1]}.");
     var count = written.Count;
-    Check(await presentation.SetPlacementAsync(new RunicWindowPlacement { FullScreen = true }) is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-        { Reason: Runic.Platform.PlatformUnavailableReason.BackendUnavailable } && written.Count == count, "A full-screen placement was taken.");
+    Check(await presentation.SetPlacementAsync(new RaxWindowPlacement { FullScreen = true }) is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+        { Reason: RunicArtifex.Platform.PlatformUnavailableReason.BackendUnavailable } && written.Count == count, "A full-screen placement was taken.");
     current = current with { HasPosition = false };
-    Check(await presentation.SetPlacementAsync(new RunicWindowPlacement { X = 10, Y = 10 }) is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-        { Reason: Runic.Platform.PlatformUnavailableReason.BackendUnavailable } && written.Count == count, "A position was taken on Wayland.");
+    Check(await presentation.SetPlacementAsync(new RaxWindowPlacement { X = 10, Y = 10 }) is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+        { Reason: RunicArtifex.Platform.PlatformUnavailableReason.BackendUnavailable } && written.Count == count, "A position was taken on Wayland.");
     Check(presentation.Refresh() && presentation.Placement is { X: null, Y: null, Width: 400 }, "A Wayland placement reported a position.");
     // A closed window keeps its last placement; requests report it closed.
     shown = false;
     var last = presentation.Placement;
-    Check(!presentation.Refresh() && presentation.Placement == last && presentation.Features == RunicWindowPresentationFeatures.None,
+    Check(!presentation.Refresh() && presentation.Placement == last && presentation.Features == RaxWindowPresentationFeatures.None,
         "A closed window's placement changed.");
-    Check(await presentation.MaximizeAsync() is Runic.Platform.PlatformResult<Runic.Platform.PlatformUnit>.Unavailable
-        { Reason: Runic.Platform.PlatformUnavailableReason.OwnerClosed }, "A closed window was maximized.");
+    Check(await presentation.MaximizeAsync() is RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>.Unavailable
+        { Reason: RunicArtifex.Platform.PlatformUnavailableReason.OwnerClosed }, "A closed window was maximized.");
 }
 
 // sdk#1190: in serve-only mode a line on standard input ends serving, which is the Window's close. With a close drain the
@@ -353,20 +353,20 @@ static async Task<int> ProbeServeOnlyDrainAsync()
     Console.SetIn(input);
     var services = new ServiceCollection();
     services.AddScoped<ProbeViewModel>();
-    services.AddRunicViews();
-    services.AddRunicWindowService();
+    services.AddRaxViews();
+    services.AddRaxWindowService();
     var log = new RecordingLoggerFactory();
     services.AddSingleton<ILoggerFactory>(log);
     using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-    var options = new RunicCsWebUiHostOptions { CloseDrain = RunicCloseDrain.UntilDrained };
-    var result = RunicCsWebUiHost.Run(provider, options, async host =>
+    var options = new RaxCsWebUiHostOptions { CloseDrain = RaxCloseDrain.UntilDrained };
+    var result = RaxCsWebUiHost.Run(provider, options, async host =>
     {
         var window = await host.OpenWindowAsync<ProbeWindow>();
         var url = CsWebUiPlatformServices.GetWebUiWindow(window)?.Url ?? throw new InvalidOperationException("The serve-only window has no URL.");
         var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         await using var work = new AcceptedWorkScope();
         _ = work.RunAsync(() => release.Task);
-        using var drained = window.Services.GetRequiredService<IRunicWindowContext>().DrainOnClose(work);
+        using var drained = window.Services.GetRequiredService<IRaxWindowContext>().DrainOnClose(work);
         var closed = window.WaitForCloseAsync().AsTask();
 
         input.Send("stop");
@@ -374,7 +374,7 @@ static async Task<int> ProbeServeOnlyDrainAsync()
         if (closed.IsCompleted) throw new InvalidOperationException("Serving ended while the Window's work was draining.");
         // The server still serves its page while it drains.
         using (var client = new HttpClient { BaseAddress = new UriBuilder(url) { Host = "127.0.0.1", Path = "/" }.Uri })
-        using (var page = await client.GetAsync("_runic/cswebui/texts.js"))
+        using (var page = await client.GetAsync("_rax/cswebui/texts.js"))
             if (page.StatusCode != System.Net.HttpStatusCode.OK)
                 throw new InvalidOperationException($"The draining window's server answered {(int)page.StatusCode}.");
         release.SetResult();
@@ -391,7 +391,7 @@ static async Task<int> ProbeServeOnlyDrainAsync()
     return 0;
 }
 
-// Without AddRunicViews(), validation and OpenWindowAsync name the missing Bridge before a native window
+// Without AddRaxViews(), validation and OpenWindowAsync name the missing Bridge before a native window
 // or ViewModel exists, also for a container that cannot report its registrations.
 static async Task ProbeMissingBridgeAsync()
 {
@@ -405,35 +405,35 @@ static async Task ProbeMissingBridgeAsync()
     var log = new RecordingLoggerFactory();
     services.AddSingleton<ILoggerFactory>(log);
     using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-    var validation = new RunicCsWebUiHost(provider).ValidateWindow<ProbeWindow>();
+    var validation = new RaxCsWebUiHost(provider).ValidateWindow<ProbeWindow>();
     if (validation.IsValid || validation.Errors.Count != 1)
         throw new InvalidOperationException("ValidateWindow did not report the missing Bridge.");
-    RequireBridgeNotRegistered(new RunicWindowConfigurationException(validation.Errors), "ValidateWindow");
+    RequireBridgeNotRegistered(new RaxWindowConfigurationException(validation.Errors), "ValidateWindow");
     foreach (var (name, candidate) in new (string, IServiceProvider)[]
         { ("OpenWindowAsync", provider), ("OpenWindowAsync without IServiceProviderIsService", new OpaqueProvider(provider)) })
     {
         try
         {
-            await using var window = await new RunicCsWebUiHost(candidate).OpenWindowAsync<ProbeWindow>();
+            await using var window = await new RaxCsWebUiHost(candidate).OpenWindowAsync<ProbeWindow>();
             throw new InvalidOperationException($"{name} opened a Window without its Bridge.");
         }
-        catch (RunicWindowConfigurationException error)
+        catch (RaxWindowConfigurationException error)
         {
             RequireBridgeNotRegistered(error, name);
         }
     }
     if (viewModels != 0)
         throw new InvalidOperationException($"A missing Bridge still constructed {viewModels} ViewModels.");
-    if (log.Entries.Count != 3 || log.Entries.Any(static entry => entry.Category != "Runic.Application.Views" ||
+    if (log.Entries.Count != 3 || log.Entries.Any(static entry => entry.Category != "RunicArtifex.Application.Views" ||
             entry.EventId.Id != 1050 || entry.EventId.Name != "WindowRegistrationMissing" ||
             entry.Level != LogLevel.Error || !entry.Message.Contains("bridge-not-registered", StringComparison.Ordinal)))
-        throw new InvalidOperationException("A missing Bridge was not logged once per check as event 1050 in Runic.Application.Views.");
+        throw new InvalidOperationException("A missing Bridge was not logged once per check as event 1050 in RunicArtifex.Application.Views.");
 
     var registered = new ServiceCollection();
     registered.AddScoped<ProbeViewModel>();
-    registered.AddRunicViews();
+    registered.AddRaxViews();
     using var complete = registered.BuildServiceProvider();
-    new RunicCsWebUiHost(complete).ValidateWindow<ProbeWindow>().ThrowIfInvalid();
+    new RaxCsWebUiHost(complete).ValidateWindow<ProbeWindow>().ThrowIfInvalid();
     Console.WriteLine("FIRST_WINDOW_MISSING_BRIDGE_OK");
 }
 
@@ -447,11 +447,11 @@ static int ProbeCloseGuard()
     Environment.SetEnvironmentVariable("CSWEBUI_NATIVE_LIBRARY", nativeLibrary);
     var services = new ServiceCollection();
     services.AddScoped<GuardedProbeViewModel>();
-    services.AddRunicViews();
+    services.AddRaxViews();
     var log = new RecordingLoggerFactory();
     services.AddSingleton<ILoggerFactory>(log);
     using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-    var result = RunicCsWebUiHost.Run(provider, async host =>
+    var result = RaxCsWebUiHost.Run(provider, async host =>
     {
         await using var window = await host.OpenWindowAsync<GuardedProbeWindow>();
         window.Answer = false;
@@ -467,14 +467,14 @@ static int ProbeCloseGuard()
     LogEntry[] entries;
     lock (log.Entries) entries = [.. log.Entries];
     if (entries.Count(static entry => entry.EventId.Id == 1053) != 1 || !entries.Any(static entry =>
-            entry is { Category: "Runic.Application.Views", Level: LogLevel.Warning } &&
+            entry is { Category: "RunicArtifex.Application.Views", Level: LogLevel.Warning } &&
             entry.EventId is { Id: 1053, Name: "WindowCloseGuardUnavailable" } &&
             entry.Message.Contains(nameof(GuardedProbeWindow), StringComparison.Ordinal) &&
             entry.Message.Contains("CS-WebUI", StringComparison.Ordinal)))
         throw new InvalidOperationException("A guarded Window on CS-WebUI was not logged once as event 1053:\n" +
             string.Join('\n', entries.Select(static entry => entry.ToString())));
     if (entries.Count(static entry => entry.EventId.Id == 2101) != 1 || !entries.Any(entry =>
-            entry is { Category: "Runic.Application.Views.CsWebUi", Level: LogLevel.Warning } &&
+            entry is { Category: "RunicArtifex.Application.Views.CsWebUi", Level: LogLevel.Warning } &&
             entry.EventId is { Id: 2101, Name: "CsWebUiNativeLibraryUnchecked" } &&
             entry.Message.Contains(nativeLibrary, StringComparison.Ordinal) &&
             entry.Message.Contains("efac0e24", StringComparison.Ordinal) &&
@@ -491,8 +491,8 @@ static int ProbeCloseGuard()
 // Linux a script named chromium that exits at once, so its page never connects.
 static int ProbeShowFailure()
 {
-    Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", null);
-    var folder = Directory.CreateTempSubdirectory("runic-cswebui-show-");
+    Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", null);
+    var folder = Directory.CreateTempSubdirectory("rax-cswebui-show-");
     try
     {
         var missing = Path.Combine(folder.FullName, "missing", "chromium");
@@ -520,39 +520,39 @@ static int ProbeShowFailure()
 // The in-page menu bar (D036.14): the host serves its bar on the Window's reserved routes, and menu-bar-probe.mjs drives
 // them from Chromium (the state reaches the page, enabled follows CanExecuteChanged, invoke answers executed, disabled
 // and stale, SetMenuBar reaches the page, the shortcut lease). The Window serves a page that loads only webui.js and
-// runic-views.js; the probe prints its URL, waits for a line on standard input and then checks what the commands ran.
+// rax-views.js; the probe prints its URL, waits for a line on standard input and then checks what the commands ran.
 static int ProbeMenuBar()
 {
-    if (new RunicCsWebUiHostOptions().MenuBar.Count != 0) throw new InvalidOperationException("RunicCsWebUiHostOptions.MenuBar is not empty by default.");
+    if (new RaxCsWebUiHostOptions().MenuBar.Count != 0) throw new InvalidOperationException("RaxCsWebUiHostOptions.MenuBar is not empty by default.");
     try
     {
-        _ = new RunicCsWebUiHost(new ServiceCollection().BuildServiceProvider(), new RunicCsWebUiHostOptions
+        _ = new RaxCsWebUiHost(new ServiceCollection().BuildServiceProvider(), new RaxCsWebUiHostOptions
         {
-            MenuBar = [DesktopMenuProbe.Menu("File", new Runic.Platform.DesktopMenuItem("Save", "runic.save"))],
+            MenuBar = [DesktopMenuProbe.Menu("File", new RunicArtifex.Platform.DesktopMenuItem("Save", "rax.save"))],
         });
         throw new InvalidOperationException("A reserved command id did not fail the host.");
     }
-    catch (ArgumentException error) when (error.Message.Contains("runic.", StringComparison.Ordinal))
+    catch (ArgumentException error) when (error.Message.Contains("rax.", StringComparison.Ordinal))
     {
     }
-    var root = Directory.CreateTempSubdirectory("runic-cswebui-menu-");
+    var root = Directory.CreateTempSubdirectory("rax-cswebui-menu-");
     try
     {
-        File.Copy(Path.Combine(AppContext.BaseDirectory, "www", "runic-views.js"), Path.Combine(root.FullName, "runic-views.js"));
+        File.Copy(Path.Combine(AppContext.BaseDirectory, "www", "rax-views.js"), Path.Combine(root.FullName, "rax-views.js"));
         File.WriteAllText(Path.Combine(root.FullName, "index.html"),
             "<!doctype html><html><head><meta charset=\"utf-8\"><title>Menu bar probe</title>" +
-            "<script src=\"/webui.js\"></script><script src=\"runic-views.js\"></script></head><body></body></html>");
+            "<script src=\"/webui.js\"></script><script src=\"rax-views.js\"></script></head><body></body></html>");
         var services = new ServiceCollection();
         services.AddSingleton<MenuProbe>();
         services.AddScoped<MenuProbeViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         var probe = provider.GetRequiredService<MenuProbe>();
-        var result = RunicCsWebUiHost.Run(provider, new RunicCsWebUiHostOptions { MenuBar = MenuProbe.Bar("a") }, async host =>
+        var result = RaxCsWebUiHost.Run(provider, new RaxCsWebUiHostOptions { MenuBar = MenuProbe.Bar("a") }, async host =>
         {
             probe.Host = host;
-            if (host.MenuBar.Count != 3) throw new InvalidOperationException("RunicCsWebUiHost.MenuBar is not the declared bar.");
-            await using var window = await host.OpenWindowAsync<MenuProbeWindow>(new RunicWindowOptions { ContentRoot = root.FullName });
+            if (host.MenuBar.Count != 3) throw new InvalidOperationException("RaxCsWebUiHost.MenuBar is not the declared bar.");
+            await using var window = await host.OpenWindowAsync<MenuProbeWindow>(new RaxWindowOptions { ContentRoot = root.FullName });
             await window.WaitForCloseAsync();
             return 0;
         });
@@ -573,21 +573,21 @@ static int ProbeMenuBar()
 // the page's origin, takes a streamed upload with the connection's token, and the attach command reads it.
 static int ProbeBlobs()
 {
-    var root = Directory.CreateTempSubdirectory("runic-cswebui-blobs-");
+    var root = Directory.CreateTempSubdirectory("rax-cswebui-blobs-");
     try
     {
-        File.Copy(Path.Combine(AppContext.BaseDirectory, "www", "runic-views.js"), Path.Combine(root.FullName, "runic-views.js"));
+        File.Copy(Path.Combine(AppContext.BaseDirectory, "www", "rax-views.js"), Path.Combine(root.FullName, "rax-views.js"));
         File.WriteAllText(Path.Combine(root.FullName, "index.html"),
             "<!doctype html><html><head><meta charset=\"utf-8\"><title>Blob probe</title>" +
-            "<script src=\"/webui.js\"></script><script src=\"runic-views.js\"></script></head><body></body></html>");
+            "<script src=\"/webui.js\"></script><script src=\"rax-views.js\"></script></head><body></body></html>");
         var services = new ServiceCollection();
         services.AddScoped<BlobProbeViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         BlobProbeViewModel? model = null;
-        var result = RunicCsWebUiHost.Run(provider, new RunicCsWebUiHostOptions { MaximumUploadBytes = 4 * 1_048_576 }, async host =>
+        var result = RaxCsWebUiHost.Run(provider, new RaxCsWebUiHostOptions { MaximumUploadBytes = 4 * 1_048_576 }, async host =>
         {
-            await using var window = await host.OpenWindowAsync<BlobProbeWindow>(new RunicWindowOptions { ContentRoot = root.FullName });
+            await using var window = await host.OpenWindowAsync<BlobProbeWindow>(new RaxWindowOptions { ContentRoot = root.FullName });
             model = (BlobProbeViewModel)window.DataContext!;
             await window.WaitForCloseAsync();
             return 0;
@@ -611,27 +611,27 @@ static int ProbeBlobs()
 // binds the window to the first client that loaded webui.js.
 static async Task ProbeEmbeddedAssetsAsync()
 {
-    var work = Directory.CreateTempSubdirectory("runic-cswebui-assets-");
+    var work = Directory.CreateTempSubdirectory("rax-cswebui-assets-");
     var previousDirectory = Environment.CurrentDirectory;
     try
     {
         File.WriteAllText(Path.Combine(work.FullName, "outside.txt"), "outside");
         Environment.CurrentDirectory = work.FullName;
         using var archive = new MemoryStream();
-        await Runic.Assets.AssetArchive.WriteAsync(new MemoryAssetSource(new Dictionary<string, string>
+        await RunicArtifex.Assets.AssetArchive.WriteAsync(new MemoryAssetSource(new Dictionary<string, string>
         {
             ["index.html"] = "<!doctype html><html><body>main</body></html>",
             ["settings/index.html"] = "<!doctype html><html><head><script src=\"/webui.js\"></script></head><body>settings</body></html>",
             ["settings/app.css"] = "body { color: black; }",
         }), archive);
         archive.Position = 0;
-        var settings = Runic.Assets.AssetSourceExtensions.Subdirectory(Runic.Assets.AssetArchive.Read(archive), "settings");
+        var settings = RunicArtifex.Assets.AssetSourceExtensions.Subdirectory(RunicArtifex.Assets.AssetArchive.Read(archive), "settings");
 
         var services = new ServiceCollection();
         services.AddScoped<ProbeViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-        var host = new RunicCsWebUiHost(provider, new RunicCsWebUiHostOptions { Assets = settings });
+        var host = new RaxCsWebUiHost(provider, new RaxCsWebUiHostOptions { Assets = settings });
         await using (var window = await host.OpenWindowAsync<ProbeWindow>())
         {
             var url = CsWebUiPlatformServices.GetWebUiWindow(window)?.Url
@@ -652,7 +652,7 @@ static async Task ProbeEmbeddedAssetsAsync()
                 throw new InvalidOperationException($"A path outside the source answered {(int)outside.StatusCode} instead of 404.");
             // cs-webui#32: the 404 page and WebUI's banners take DesktopPlatformTexts.Current, as Runic Translations sets it.
             var english = await outside.Content.ReadAsStringAsync();
-            Runic.Platform.DesktopPlatformTexts.Current = new Runic.Platform.DesktopPlatformTexts
+            RunicArtifex.Platform.DesktopPlatformTexts.Current = new RunicArtifex.Platform.DesktopPlatformTexts
             {
                 ResourceUnavailableTitle = "Ressource nicht verfügbar", ConnectionFailedMessage = "Keine Verbindung zur Anwendung möglich",
             };
@@ -663,7 +663,7 @@ static async Task ProbeEmbeddedAssetsAsync()
                 if (missing.StatusCode != System.Net.HttpStatusCode.NotFound || !english.Contains("<h1>Resource Not Available</h1>", StringComparison.Ordinal)
                     || !german.Contains("<h1>Ressource nicht verfügbar</h1>", StringComparison.Ordinal))
                     throw new InvalidOperationException($"The 404 pages did not follow the platform texts: '{english}', '{german}'.");
-                using var texts = await first.GetAsync("_runic/cswebui/texts.js");
+                using var texts = await first.GetAsync("_rax/cswebui/texts.js");
                 var banner = await texts.Content.ReadAsStringAsync();
                 if (texts.StatusCode != System.Net.HttpStatusCode.OK || texts.Content.Headers.ContentType?.MediaType != "text/javascript"
                     || !banner.Contains("Keine Verbindung zur Anwendung m", StringComparison.Ordinal) || !banner.Contains("webui-error-connection-lost", StringComparison.Ordinal))
@@ -671,7 +671,7 @@ static async Task ProbeEmbeddedAssetsAsync()
             }
             finally
             {
-                Runic.Platform.DesktopPlatformTexts.Current = null!;
+                RunicArtifex.Platform.DesktopPlatformTexts.Current = null!;
             }
             using var script = await first.GetAsync("webui.js");
             if (script.StatusCode != System.Net.HttpStatusCode.OK || !script.Headers.Contains("Set-Cookie"))
@@ -685,12 +685,12 @@ static async Task ProbeEmbeddedAssetsAsync()
                 throw new InvalidOperationException($"The first client answered {(int)again.StatusCode} after loading webui.js.");
         }
         // A web root folder: WebUI serves its files, and the window's file handler only the banner texts.
-        await using (var window = await new RunicCsWebUiHost(provider).OpenWindowAsync<ProbeWindow>(new RunicWindowOptions { ContentRoot = work.FullName }))
+        await using (var window = await new RaxCsWebUiHost(provider).OpenWindowAsync<ProbeWindow>(new RaxWindowOptions { ContentRoot = work.FullName }))
         {
             var url = CsWebUiPlatformServices.GetWebUiWindow(window)?.Url ?? throw new InvalidOperationException("The serve-only window has no URL.");
             using var client = new HttpClient { BaseAddress = new UriBuilder(url) { Host = "127.0.0.1", Path = "/" }.Uri };
             using var file = await client.GetAsync("outside.txt");
-            using var texts = await client.GetAsync("_runic/cswebui/texts.js");
+            using var texts = await client.GetAsync("_rax/cswebui/texts.js");
             if (file.StatusCode != System.Net.HttpStatusCode.OK || await file.Content.ReadAsStringAsync() != "outside"
                 || texts.StatusCode != System.Net.HttpStatusCode.OK || !(await texts.Content.ReadAsStringAsync()).Contains("Failed to connect", StringComparison.Ordinal))
                 throw new InvalidOperationException($"A folder window answered {(int)file.StatusCode} for its file and {(int)texts.StatusCode} for the banner texts.");
@@ -717,17 +717,17 @@ static string BundledNativeLibrary()
         throw new InvalidOperationException("The bundled WebUI library was not found at " + string.Join(" or ", candidates));
 }
 
-static void RequireShowFailure(string browserPath, Func<RunicWindowDiagnostic, WebUiException, bool> expected)
+static void RequireShowFailure(string browserPath, Func<RaxWindowDiagnostic, WebUiException, bool> expected)
 {
     Environment.SetEnvironmentVariable(WebUiApplication.BrowserPathEnvironmentVariable, browserPath);
     var services = new ServiceCollection();
     services.AddScoped<ProbeViewModel>();
-    services.AddRunicViews();
+    services.AddRaxViews();
     var log = new RecordingLoggerFactory();
     services.AddSingleton<ILoggerFactory>(log);
     using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
-    RunicWindowConfigurationException? failure = null;
-    var result = RunicCsWebUiHost.Run(provider, async host =>
+    RaxWindowConfigurationException? failure = null;
+    var result = RaxCsWebUiHost.Run(provider, async host =>
     {
         WebUiApplication.SetConnectionTimeout(2);
         // Validation reports a selected browser that does not exist, which every open fails on, and accepts one that
@@ -738,15 +738,15 @@ static void RequireShowFailure(string browserPath, Func<RunicWindowDiagnostic, W
             !missing.Message.Contains(WebUiApplication.BrowserPathEnvironmentVariable, StringComparison.Ordinal))
             throw new InvalidOperationException($"ValidateWindow with the browser {browserPath} reported: " +
                 string.Join(", ", validation.Diagnostics.Select(static diagnostic => $"{diagnostic.Code}: {diagnostic.Message}")));
-        Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", "1");
+        Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", "1");
         if (!host.ValidateWindow<ProbeWindow>().IsValid)
             throw new InvalidOperationException($"ValidateWindow in serve-only mode checked the browser {browserPath}.");
-        Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", null);
+        Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", null);
         try
         {
             await using var window = await host.OpenWindowAsync<ProbeWindow>();
         }
-        catch (RunicWindowConfigurationException error)
+        catch (RaxWindowConfigurationException error)
         {
             failure = error;
             throw;
@@ -763,7 +763,7 @@ static void RequireShowFailure(string browserPath, Func<RunicWindowDiagnostic, W
     LogEntry[] entries;
     lock (log.Entries) entries = [.. log.Entries];
     if (entries.Count(static entry => entry.EventId.Id == 2100) != 1 || !entries.Any(entry =>
-            entry is { Category: "Runic.Application.Views.CsWebUi", Level: LogLevel.Error } &&
+            entry is { Category: "RunicArtifex.Application.Views.CsWebUi", Level: LogLevel.Error } &&
             entry.EventId is { Id: 2100, Name: "CsWebUiWindowShowFailed" } &&
             entry.Message.Contains(nameof(ProbeWindow), StringComparison.Ordinal) &&
             entry.Message.Contains(diagnostic.Code, StringComparison.Ordinal) &&
@@ -772,11 +772,11 @@ static void RequireShowFailure(string browserPath, Func<RunicWindowDiagnostic, W
             string.Join('\n', entries.Select(static entry => entry.ToString())));
 }
 
-static void RequireBridgeNotRegistered(RunicWindowConfigurationException error, string name)
+static void RequireBridgeNotRegistered(RaxWindowConfigurationException error, string name)
 {
-    if (error.Diagnostics is [{ Code: RunicWindowConfigurationException.BridgeNotRegisteredCode }] &&
+    if (error.Diagnostics is [{ Code: RaxWindowConfigurationException.BridgeNotRegisteredCode }] &&
         error.Message.Contains("- bridge-not-registered: ", StringComparison.Ordinal) &&
-        error.Message.Contains("AddRunicViews()", StringComparison.Ordinal) &&
+        error.Message.Contains("AddRaxViews()", StringComparison.Ordinal) &&
         error.Message.Contains(typeof(ProbeViewModel).FullName!, StringComparison.Ordinal))
         return;
     throw new InvalidOperationException($"{name} did not report the missing Bridge with its code and remediation:\n{error}");
@@ -789,35 +789,35 @@ namespace CsWebUiWindowProbes
         [ObservableProperty] private int count;
     }
 
-    public sealed partial class ProbeWindow : RunicWindow<ProbeViewModel>;
+    public sealed partial class ProbeWindow : RaxWindow<ProbeViewModel>;
 
     // The Window's own file dialogs (IFileDialogs from its scope).
-    public sealed partial class DialogProbeViewModel(Runic.Platform.IFileDialogs dialogs) : ObservableObject
+    public sealed partial class DialogProbeViewModel(RunicArtifex.Platform.IFileDialogs dialogs) : ObservableObject
     {
         [ObservableProperty] private string? folder;
-        internal Runic.Platform.IFileDialogs Dialogs => dialogs;
+        internal RunicArtifex.Platform.IFileDialogs Dialogs => dialogs;
     }
 
-    public sealed partial class DialogProbeWindow : RunicWindow<DialogProbeViewModel>;
+    public sealed partial class DialogProbeWindow : RaxWindow<DialogProbeViewModel>;
 
     // Unowned dialogs that count requests and answer none.
-    internal sealed class CountingDialogs : Runic.Platform.Runtime.IPickerBackend
+    internal sealed class CountingDialogs : RunicArtifex.Platform.Runtime.IPickerBackend
     {
         internal int Calls;
         public bool IsAvailable => true;
         public bool SupportsDirectorySelection => true;
 
-        public ValueTask<Runic.Platform.PickerResult<Runic.Platform.IDirectoryLease>> OpenDirectoryAsync(Runic.Platform.OpenDirectoryOptions options,
+        public ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLease>> OpenDirectoryAsync(RunicArtifex.Platform.OpenDirectoryOptions options,
             CancellationToken cancellationToken = default)
         {
             Interlocked.Increment(ref Calls);
-            return ValueTask.FromResult<Runic.Platform.PickerResult<Runic.Platform.IDirectoryLease>>(new Runic.Platform.PickerResult<Runic.Platform.IDirectoryLease>.Dismissed());
+            return ValueTask.FromResult<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLease>>(new RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLease>.Dismissed());
         }
 
-        public ValueTask<Runic.Platform.PickerResult<Runic.Platform.IReadFileLease>> OpenFileAsync(Runic.Platform.OpenFileOptions options,
+        public ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLease>> OpenFileAsync(RunicArtifex.Platform.OpenFileOptions options,
             CancellationToken cancellationToken = default) => throw new InvalidOperationException("Only directories are picked.");
 
-        public ValueTask<Runic.Platform.PickerResult<Runic.Platform.ISaveFileLease>> SaveFileAsync(Runic.Platform.SaveFileOptions options,
+        public ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.ISaveFileLease>> SaveFileAsync(RunicArtifex.Platform.SaveFileOptions options,
             CancellationToken cancellationToken = default) => throw new InvalidOperationException("Only directories are picked.");
     }
 
@@ -828,14 +828,14 @@ namespace CsWebUiWindowProbes
             "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==");
 
         [ObservableProperty]
-        public partial Runic.Application.Views.RunicBlob Avatar { get; private set; } =
-            Runic.Application.Views.RunicBlob.FromBytes(Pixel, "image/png", "avatar.png");
+        public partial RunicArtifex.Application.Views.RaxBlob Avatar { get; private set; } =
+            RunicArtifex.Application.Views.RaxBlob.FromBytes(Pixel, "image/png", "avatar.png");
 
-        [Runic.Application.Views.RunicIgnore] public byte[]? Received { get; private set; }
-        [Runic.Application.Views.RunicIgnore] public string? ReceivedName { get; private set; }
+        [RunicArtifex.Application.Views.RaxIgnore] public byte[]? Received { get; private set; }
+        [RunicArtifex.Application.Views.RaxIgnore] public string? ReceivedName { get; private set; }
 
         [RelayCommand]
-        private async Task AttachAsync(Runic.Application.Views.RunicUpload file, CancellationToken cancellationToken)
+        private async Task AttachAsync(RunicArtifex.Application.Views.RaxUpload file, CancellationToken cancellationToken)
         {
             await using var stream = await file.OpenReadAsync(cancellationToken);
             using var copy = new MemoryStream();
@@ -845,17 +845,17 @@ namespace CsWebUiWindowProbes
         }
     }
 
-    public sealed partial class BlobProbeWindow : RunicWindow<BlobProbeViewModel>;
+    public sealed partial class BlobProbeWindow : RaxWindow<BlobProbeViewModel>;
 
     internal static class DesktopMenuProbe
     {
-        internal static Runic.Platform.DesktopMenu Menu(string title, params Runic.Platform.DesktopMenuEntry[] items) => new(title, [.. items]);
+        internal static RunicArtifex.Platform.DesktopMenu Menu(string title, params RunicArtifex.Platform.DesktopMenuEntry[] items) => new(title, [.. items]);
     }
 
     // What the menu commands ran, and the host whose bar the mode command replaces.
     public sealed class MenuProbe
     {
-        internal RunicCsWebUiHost? Host { get; set; }
+        internal RaxCsWebUiHost? Host { get; set; }
         internal int Saves;
         internal int Locks;
         internal int Undos;
@@ -863,23 +863,23 @@ namespace CsWebUiWindowProbes
 
         // Edit is declared before File, which the page receives first on Windows and Linux. Undo is disabled in the
         // declaration although its command can run.
-        internal static IReadOnlyList<Runic.Platform.DesktopMenu> Bar(string mode) =>
+        internal static IReadOnlyList<RunicArtifex.Platform.DesktopMenu> Bar(string mode) =>
         [
-            DesktopMenuProbe.Menu("Edit", new Runic.Platform.DesktopMenuItem("Undo", "edit.undo") { IsEnabled = false }),
+            DesktopMenuProbe.Menu("Edit", new RunicArtifex.Platform.DesktopMenuItem("Undo", "edit.undo") { IsEnabled = false }),
             new("File", [
-                new Runic.Platform.DesktopMenuItem("Save", "file.save")
-                    { AccessKey = 'S', Shortcut = new Runic.Platform.DesktopShortcut("S") },
-                new Runic.Platform.DesktopMenuSeparator(),
-                new Runic.Platform.DesktopMenuItem("Lock", "file.lock"),
-            ]) { Role = Runic.Platform.DesktopMenuRole.File },
+                new RunicArtifex.Platform.DesktopMenuItem("Save", "file.save")
+                    { AccessKey = 'S', Shortcut = new RunicArtifex.Platform.DesktopShortcut("S") },
+                new RunicArtifex.Platform.DesktopMenuSeparator(),
+                new RunicArtifex.Platform.DesktopMenuItem("Lock", "file.lock"),
+            ]) { Role = RunicArtifex.Platform.DesktopMenuRole.File },
             DesktopMenuProbe.Menu("View",
-                new Runic.Platform.DesktopMenuItem("Mode A", "view.mode") { RadioGroup = "mode", IsChecked = mode == "a", CommandParameter = "a" },
-                new Runic.Platform.DesktopMenuItem("Mode B", "view.mode") { RadioGroup = "mode", IsChecked = mode == "b", CommandParameter = "b" }),
+                new RunicArtifex.Platform.DesktopMenuItem("Mode A", "view.mode") { RadioGroup = "mode", IsChecked = mode == "a", CommandParameter = "a" },
+                new RunicArtifex.Platform.DesktopMenuItem("Mode B", "view.mode") { RadioGroup = "mode", IsChecked = mode == "b", CommandParameter = "b" }),
         ];
     }
 
     // Save runs until Lock locks the document; Mode replaces the bar with the chosen mode checked.
-    public sealed partial class MenuProbeViewModel(MenuProbe probe) : ObservableObject, IRunicMenuCommandSource
+    public sealed partial class MenuProbeViewModel(MenuProbe probe) : ObservableObject, IRaxMenuCommandSource
     {
         [ObservableProperty] private bool locked;
 
@@ -916,7 +916,7 @@ namespace CsWebUiWindowProbes
         }
     }
 
-    public sealed partial class MenuProbeWindow : RunicWindow<MenuProbeViewModel>;
+    public sealed partial class MenuProbeWindow : RaxWindow<MenuProbeViewModel>;
 
     public sealed partial class GuardedProbeViewModel : ObservableObject
     {
@@ -942,7 +942,7 @@ namespace CsWebUiWindowProbes
     }
 
     // Guards its close and answers CanCloseAsync with Answer, counting the calls.
-    public sealed partial class GuardedProbeWindow : RunicWindow<GuardedProbeViewModel>
+    public sealed partial class GuardedProbeWindow : RaxWindow<GuardedProbeViewModel>
     {
         public GuardedProbeWindow() => GuardClose = true;
         public bool Answer { get; set; }
@@ -999,25 +999,25 @@ namespace CsWebUiWindowProbes
     }
 
     // An in-memory asset source for AssetArchive.WriteAsync, which needs no directory handles on any platform.
-    internal sealed class MemoryAssetSource : Runic.Assets.IAssetSource
+    internal sealed class MemoryAssetSource : RunicArtifex.Assets.IAssetSource
     {
         private readonly Dictionary<string, byte[]> _content;
 
         public MemoryAssetSource(IReadOnlyDictionary<string, string> files)
         {
             _content = files.ToDictionary(static file => file.Key, static file => System.Text.Encoding.UTF8.GetBytes(file.Value), StringComparer.Ordinal);
-            Manifest = new Runic.Assets.AssetManifest(_content.Select(static file => new Runic.Assets.AssetDescriptor(
+            Manifest = new RunicArtifex.Assets.AssetManifest(_content.Select(static file => new RunicArtifex.Assets.AssetDescriptor(
                 file.Key, file.Key.EndsWith(".css", StringComparison.Ordinal) ? "text/css" : "text/html", file.Value.Length,
                 Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(file.Value)), isEntryPoint: file.Key == "index.html")));
         }
 
-        public Runic.Assets.AssetManifest Manifest { get; }
+        public RunicArtifex.Assets.AssetManifest Manifest { get; }
 
         public ValueTask ValidateAsync(CancellationToken cancellationToken = default) => ValueTask.CompletedTask;
 
-        public ValueTask<Runic.Assets.AssetReadSnapshot> OpenAsync(string relativePath, CancellationToken cancellationToken = default) =>
+        public ValueTask<RunicArtifex.Assets.AssetReadSnapshot> OpenAsync(string relativePath, CancellationToken cancellationToken = default) =>
             Manifest.TryGetAsset(relativePath, out var descriptor)
-                ? ValueTask.FromResult(new Runic.Assets.AssetReadSnapshot(descriptor, new MemoryStream(_content[descriptor.RelativePath], writable: false)))
+                ? ValueTask.FromResult(new RunicArtifex.Assets.AssetReadSnapshot(descriptor, new MemoryStream(_content[descriptor.RelativePath], writable: false)))
                 : throw new FileNotFoundException("The asset is not declared.", relativePath);
     }
 

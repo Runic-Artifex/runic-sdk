@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 
 namespace HybridNotes;
 
@@ -20,7 +20,7 @@ public static class ModelRegistration
 
 public sealed class AppRegions
 {
-    public AppRegions(RunicNavigator navigator)
+    public AppRegions(RaxNavigator navigator)
     {
         Main = navigator.CreateRegion<object>(this);
         Dialog = navigator.CreateRegion<object>(this);

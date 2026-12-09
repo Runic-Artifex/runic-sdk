@@ -8,12 +8,12 @@ contract IR that its own generator has just written, so a page built from other 
 
 The bundle is a **build artifact**: CI uploads and downloads it between the jobs of one commit. It is not a package and
 not a cache key. The Views targets write and read it
-([Building the frontend in another job](../../packages/dotnet/Runic.Application.Views/README.md#building-the-frontend-in-another-job)):
+([Building the frontend in another job](../../packages/dotnet/RunicArtifex.Application.Views/README.md#building-the-frontend-in-another-job)):
 
 | Property | Effect |
 | --- | --- |
-| `RunicApplicationFrontendBundleDirectory=<dir>` | After its build, every project that declares Views writes its entry into `<dir>` |
-| `RunicApplicationFrontendPrebuiltDirectory=<dir>` | Every project that declares Views takes its page from its entry, after the check below |
+| `RaxApplicationFrontendBundleDirectory=<dir>` | After its build, every project that declares Views writes its entry into `<dir>` |
+| `RaxApplicationFrontendPrebuiltDirectory=<dir>` | Every project that declares Views takes its page from its entry, after the check below |
 
 | File | Content |
 | --- | --- |
@@ -42,7 +42,7 @@ build write their entries side by side. Each project replaces its own folder and
 `web-bundle.json` from every fragment present, under a lock. A bundle directory SHOULD be empty before the build that
 writes it, or written by builds of the same solution; a fragment that an earlier build left there stays in the manifest.
 
-`www/` holds the page's files only. The host's Views client (`runic-views.js`) is not in it: the publishing build
+`www/` holds the page's files only. The host's Views client (`rax-views.js`) is not in it: the publishing build
 copies its own, of its own Runic release, as for a page it built itself.
 
 ## Manifest
@@ -52,7 +52,7 @@ copies its own, of its own Runic release, as for a page it built itself.
 | Member | Content |
 | --- | --- |
 | `format` | `rax.web-bundle/1` |
-| `producer` | `{name, version}` of the build integration that wrote it, such as `Runic.Application.Views` `0.24.0` |
+| `producer` | `{name, version}` of the build integration that wrote it, such as `RunicArtifex.Application.Views` `0.24.0` |
 | `createdBy` | `os` (the runtime identifier of the writing machine, `linux-x64`), `dotnet` (the .NET SDK version) and `node` (the Node.js version on `PATH`, when there is one) |
 | `source` | The Git `commit` of the checkout and whether tracked files differed from it (`dirty`); absent outside a Git checkout |
 | `projects` | The entries, sorted by assembly name |
@@ -63,13 +63,13 @@ An entry:
 | --- | --- |
 | `assembly` | The assembly name. A reader finds a project's entry by it. |
 | `project` | The project file, relative to the checkout's root (the file name outside a checkout) |
-| `kind` | `application`: an executable with a page. `library`: a model project whose page an application copies, as beside a WPF application. `clientLibrary`: a package that applications' pages bundle ([client libraries](../../packages/dotnet/Runic.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library)); it has no page. |
+| `kind` | `application`: an executable with a page. `library`: a model project whose page an application copies, as beside a WPF application. `clientLibrary`: a package that applications' pages bundle ([client libraries](../../packages/dotnet/RunicArtifex.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library)); it has no page. |
 | `configuration`, `targetFramework` | The build's |
-| `host` | `RunicApplicationHost`, which the frontend build received as `RUNIC_APPLICATION_HOST`; absent when none |
+| `host` | `RaxApplicationHost`, which the frontend build received as `RAX_APPLICATION_HOST`; absent when none |
 | `nodeEnv` | The `NODE_ENV` the frontend build received (`production` in an optimized build); absent when unset |
 | `www` | `projects/<assembly>/www`, except for a client library |
 | `clients` | `projects/<assembly>/clients`, when the emitter wrote clients |
-| `contracts` | `unit` (the contract IR's producer unit), `fingerprintFormat` (`runic.views.fingerprint/1`), `irSha256` (the SHA-256 of the IR document) and `views`: every View's `{id, fingerprint}` from the IR, sorted by `id` |
+| `contracts` | `unit` (the contract IR's producer unit), `fingerprintFormat` (`rax.views.fingerprint/1`), `irSha256` (the SHA-256 of the IR document) and `views`: every View's `{id, fingerprint}` from the IR, sorted by `id` |
 | `frontend` | The frontend `directory` (relative, as `project`), its `packageManager`, the `lockFile` and its `lockSha256` at the install root (the JavaScript workspace's, or the frontend's), the `runtimePackage` `{name: "@runic-artifex/views", version}` that the frontend resolved from its `node_modules`, and the `buildCommand` |
 | `files` | `{count, sha256}` of `www/`: `sha256` is the SHA-256 of the lines `<sha256>  <path>\n` (the output of `sha256sum`) of every file, its path relative to `www/` with `/`, sorted by path in ordinal order |
 
@@ -83,18 +83,18 @@ another language, such as a `rax build` of a Rust or C++ application, writes and
 
 ## Using a bundle
 
-A build with `RunicApplicationFrontendPrebuiltDirectory` reads `web-bundle.json` and, for every project that declares
+A build with `RaxApplicationFrontendPrebuiltDirectory` reads `web-bundle.json` and, for every project that declares
 Views, its entry by assembly name. Before it compiles or copies anything:
 
-1. The entry MUST exist, and its `www/` MUST hash to its `files` (**RUNICBRIDGE093**): a truncated download, an edited
+1. The entry MUST exist, and its `www/` MUST hash to its `files` (**RAXBRIDGE093**): a truncated download, an edited
    page or a missing project stops the build.
 2. Every View of the IR that this build's generator has just written MUST be in the entry with the same fingerprint,
-   and every View of the entry MUST be in the IR (**RUNICBRIDGE094**, one per View, naming it and both fingerprints).
-3. The entry's `host` MUST be this build's `RunicApplicationHost` (**RUNICBRIDGE095**).
+   and every View of the entry MUST be in the IR (**RAXBRIDGE094**, one per View, naming it and both fingerprints).
+3. The entry's `host` MUST be this build's `RaxApplicationHost` (**RAXBRIDGE095**).
 4. An optimized build (Release, `dotnet publish`) warns when the entry's page is not a production build
-   (**RUNICBRIDGE096**).
+   (**RAXBRIDGE096**).
 
-`RunicApplicationFrontendPrebuiltCheck=warning` reports 2 and 3 as warnings; `error` is the default. There is no value
+`RaxApplicationFrontendPrebuiltCheck=warning` reports 2 and 3 as warnings; `error` is the default. There is no value
 that skips the check. The build then uses the entry's `www/` as the project's frontend output: build and publish copy
-it to `www/`, or `RunicApplicationFrontendDelivery=Embedded` packs it into the assembly. It runs no install, no
+it to `www/`, or `RaxApplicationFrontendDelivery=Embedded` packs it into the assembly. It runs no install, no
 package or frontend build and no client emission.

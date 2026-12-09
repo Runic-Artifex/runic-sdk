@@ -18,11 +18,11 @@ const check = (condition: unknown, message: string) => {
 // The launch-line prefixes (host-protocol.md, "Launch"). The host's offer is read in either spelling of the rename; the
 // lines the driver writes use the spelling of the protocol's version 1.
 const OFFER = /^(?:RUNIC|RAX)_HOST_OFFER=/;
-const CHANNEL_PREFIX = "RUNIC_HOST_CHANNEL=";
-const REFUSED_PREFIX = "RUNIC_HOST_REFUSED=";
-const CHANNEL_PATH = "/_runic_host";
-const HOST_PROOF = "runic-host/1 host";
-const GUEST_PROOF = "runic-host/1 guest";
+const CHANNEL_PREFIX = "RAX_HOST_CHANNEL=";
+const REFUSED_PREFIX = "RAX_HOST_REFUSED=";
+const CHANNEL_PATH = "/_rax_host";
+const HOST_PROOF = "rax-host/1 host";
+const GUEST_PROOF = "rax-host/1 guest";
 
 const redact = (text: string) => text.replace(/[A-Za-z0-9_-]{43}/g, "…");
 const show = (value: unknown) => redact(JSON.stringify(value) ?? "undefined");

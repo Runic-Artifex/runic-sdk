@@ -10,25 +10,25 @@ services described in the
 | --- | --- |
 | [`CounterViewModel.cs`](CounterViewModel.cs) | A ReactiveUI ViewModel with a count and an increment command. |
 | [`CounterWindow.cs`](CounterWindow.cs) | The partial Window that selects the ViewModel. The same declaration opens on CS-WebUI. |
-| [`Program.cs`](Program.cs) | Runs `RunicDesktopHost.Run`, opens the Window with `OpenWindowAsync<CounterWindow>()`, and awaits `WaitForCloseAsync()`. |
+| [`Program.cs`](Program.cs) | Runs `RaxDesktopHost.Run`, opens the Window with `OpenWindowAsync<CounterWindow>()`, and awaits `WaitForCloseAsync()`. |
 | [`Frontend/src/app.ts`](Frontend/src/app.ts) | Uses the same generated client contract as the CS-WebUI examples. |
 
-The Desktop surface serves `webui.js`, and `Runic.Application.Views.Desktop` copies
-its Views client into `www` as `runic-views.js`; `Frontend/index.html` loads both
+The Desktop surface serves `webui.js`, and `RunicArtifex.Application.Views.Desktop` copies
+its Views client into `www` as `rax-views.js`; `Frontend/index.html` loads both
 before the generated client. The page names no host, so it is the same page
 that CS-WebUI serves in [First Window](../first-window/README.md). The
-[Runic.Desktop guide](../../packages/dotnet/Runic.Desktop/README.md) lists the
+[RunicArtifex.Desktop guide](../../packages/dotnet/RunicArtifex.Desktop/README.md) lists the
 native prerequisites for each platform and the embedded WebView choices.
 
 ```sh
 dotnet run --project examples/first-window-desktop -c Release
 ```
 
-`RUNIC_APPLICATION_SERVE_ONLY=1` makes `RunicDesktopHost` start the
+`RAX_APPLICATION_SERVE_ONLY=1` makes `RaxDesktopHost` start the
 authenticated surface without opening a window and print
-`RUNIC_APPLICATION_URL=<url>`, so an external browser test
+`RAX_APPLICATION_URL=<url>`, so an external browser test
 (`browser-smoke.mjs`) can drive the unchanged application; `--probe-owner`
 checks that closing the Window releases its ViewModel scope. CI runs both. The
 example builds the Runic packages from source; replace its `ProjectReference`
-and `Import` lines with `Runic.Application.Views.Desktop` and
-`Runic.Application.Views.ReactiveUI` package references to copy it out.
+and `Import` lines with `RunicArtifex.Application.Views.Desktop` and
+`RunicArtifex.Application.Views.ReactiveUI` package references to copy it out.

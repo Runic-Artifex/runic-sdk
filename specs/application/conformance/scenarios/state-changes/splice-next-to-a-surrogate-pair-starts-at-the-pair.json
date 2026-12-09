@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.splice-next-to-a-surrogate-pair-starts-at-the-pair.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "A splice never starts or ends between the two code units of a surrogate pair: the common prefix of two emoji that share their high surrogate ends before the pair.",

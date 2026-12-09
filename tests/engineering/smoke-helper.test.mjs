@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { launchChromium, scaled, waitFor, within } from "../../examples/shared/smoke.mjs";
 
 // A Chromium stand-in. Each launch takes the next mode from
-// RUNIC_STANDIN_MODES: "stall" writes DevToolsActivePort for a port that
+// RAX_STANDIN_MODES: "stall" writes DevToolsActivePort for a port that
 // accepts connections and never answers, "serve" answers the DevTools
 // requests launchChromium makes, "redirect" does too but opens the page
 // without its query, as a server redirect that drops it does, and "exit"
@@ -15,9 +15,9 @@ const standIn = `#!${process.execPath}
 import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
-const log = process.env.RUNIC_STANDIN_LOG;
+const log = process.env.RAX_STANDIN_LOG;
 const launch = readFileSync(log, "utf8").split("\\n").filter(line => line.includes('"mode"')).length;
-const mode = process.env.RUNIC_STANDIN_MODES.split(",")[launch] ?? "exit";
+const mode = process.env.RAX_STANDIN_MODES.split(",")[launch] ?? "exit";
 const profile = process.argv.find(arg => arg.startsWith("--user-data-dir=")).slice("--user-data-dir=".length);
 const url = process.argv.at(-1);
 appendFileSync(log, JSON.stringify({ mode, pid: process.pid, profile, url }) + "\\n");
@@ -65,15 +65,15 @@ const warnings = [];
 const warn = console.warn;
 
 beforeEach(() => {
-  directory = mkdtempSync(join(tmpdir(), "runic-smoke-helper-"));
+  directory = mkdtempSync(join(tmpdir(), "rax-smoke-helper-"));
   const executable = join(directory, "chromium.mjs");
   writeFileSync(executable, standIn);
   chmodSync(executable, 0o755);
   log = join(directory, "launches.log");
   writeFileSync(log, "");
-  for (const name of ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH", "RUNIC_STANDIN_LOG", "RUNIC_STANDIN_MODES"]) saved[name] = process.env[name];
+  for (const name of ["PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH", "RAX_STANDIN_LOG", "RAX_STANDIN_MODES"]) saved[name] = process.env[name];
   process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH = executable;
-  process.env.RUNIC_STANDIN_LOG = log;
+  process.env.RAX_STANDIN_LOG = log;
   warnings.length = 0;
   console.warn = message => warnings.push(message);
 });
@@ -89,8 +89,8 @@ afterEach(() => {
 const url = "http://127.0.0.1:9/app?mode=variant";
 
 test("launchChromium starts on about:blank and opens the page once it is connected", async () => {
-  process.env.RUNIC_STANDIN_MODES = "serve";
-  const browser = await launchChromium(url, { profilePrefix: "runic-smoke-helper-", timeout: 1_500 });
+  process.env.RAX_STANDIN_MODES = "serve";
+  const browser = await launchChromium(url, { profilePrefix: "rax-smoke-helper-", timeout: 1_500 });
   try {
     const [launch] = launches();
     expect(launch.url).toBe("about:blank");
@@ -100,8 +100,8 @@ test("launchChromium starts on about:blank and opens the page once it is connect
 }, 30_000);
 
 test("launchChromium fails when a redirect dropped the page's query", async () => {
-  process.env.RUNIC_STANDIN_MODES = "redirect,serve";
-  const error = await launchChromium(url, { profilePrefix: "runic-smoke-helper-", timeout: 1_500 }).catch(caught => caught);
+  process.env.RAX_STANDIN_MODES = "redirect,serve";
+  const error = await launchChromium(url, { profilePrefix: "rax-smoke-helper-", timeout: 1_500 }).catch(caught => caught);
   expect(error).toBeInstanceOf(Error);
   expect(error.message).toBe(`Chromium opened http://127.0.0.1:9/app for ${url}: a redirect dropped mode=variant, so the page ` +
     "would not see them. Request the page the server redirects to.");
@@ -113,8 +113,8 @@ test("launchChromium fails when a redirect dropped the page's query", async () =
 }, 30_000);
 
 test("launchChromium relaunches a Chromium whose DevTools never answered with a fresh profile", async () => {
-  process.env.RUNIC_STANDIN_MODES = "stall,serve";
-  const browser = await launchChromium(url, { profilePrefix: "runic-smoke-helper-", timeout: 1_500 });
+  process.env.RAX_STANDIN_MODES = "stall,serve";
+  const browser = await launchChromium(url, { profilePrefix: "rax-smoke-helper-", timeout: 1_500 });
   try {
     expect(browser.launches).toBe(2);
     const [stalled, served] = launches();
@@ -132,8 +132,8 @@ test("launchChromium relaunches a Chromium whose DevTools never answered with a 
 }, 30_000);
 
 test("launchChromium fails after the bounded relaunch with every launch's diagnostics", async () => {
-  process.env.RUNIC_STANDIN_MODES = "stall,stall,serve";
-  const error = await launchChromium(url, { profilePrefix: "runic-smoke-helper-", timeout: 1_500 }).catch(caught => caught);
+  process.env.RAX_STANDIN_MODES = "stall,stall,serve";
+  const error = await launchChromium(url, { profilePrefix: "rax-smoke-helper-", timeout: 1_500 }).catch(caught => caught);
   expect(error).toBeInstanceOf(Error);
   expect(error.message).toContain("Chromium did not connect in 2 launches with fresh profiles");
   expect(error.message).toMatch(/launch 1 after \d+ ms \(Chromium was running but DevTools never answered\)/);
@@ -149,8 +149,8 @@ test("launchChromium fails after the bounded relaunch with every launch's diagno
 }, 30_000);
 
 test("launchChromium does not relaunch a Chromium that exited", async () => {
-  process.env.RUNIC_STANDIN_MODES = "exit,serve";
-  const error = await launchChromium(url, { profilePrefix: "runic-smoke-helper-", timeout: 1_500 }).catch(caught => caught);
+  process.env.RAX_STANDIN_MODES = "exit,serve";
+  const error = await launchChromium(url, { profilePrefix: "rax-smoke-helper-", timeout: 1_500 }).catch(caught => caught);
   expect(error.message).toContain("Chromium exited: 3");
   expect(launches().map(launch => launch.mode)).toEqual(["exit"]);
   expect(warnings).toHaveLength(0);

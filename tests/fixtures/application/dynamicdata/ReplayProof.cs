@@ -7,7 +7,7 @@ using DynamicData.Binding;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
 using ReactiveUI.Primitives.Signals;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace DynamicDataExample;
 
@@ -36,7 +36,7 @@ public sealed class SortProofViewModel : INotifyPropertyChanged, IDisposable
             .SortAndBind(_rows, _comparer, new SortAndBindOptions { ResetThreshold = int.MaxValue }).Subscribe();
     }
 
-    [RunicCollection(nameof(Row.Id))]
+    [RaxCollection(nameof(Row.Id))]
     public ReadOnlyObservableCollection<Row> Rows { get; }
 
     public event PropertyChangedEventHandler? PropertyChanged { add { } remove { } }
@@ -50,7 +50,7 @@ public sealed class SortProofViewModel : INotifyPropertyChanged, IDisposable
     }
 }
 
-public sealed partial class SortProofWindow : RunicWindow<SortProofViewModel>;
+public sealed partial class SortProofWindow : RaxWindow<SortProofViewModel>;
 
 // Applies a route's frames to its state as a client does (specs/application/state-changes.md, "Applying frames"), so a
 // proof can require that the frames since a snapshot give the next snapshot.

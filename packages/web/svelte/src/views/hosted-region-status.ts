@@ -1,7 +1,7 @@
 // A type module, not the component's module script: a consumer that resolves `*.svelte` through an ambient wildcard
 // declaration sees only a component's default export.
 
-/** How a region's loading goes: the argument of `RunicHostedRegion`'s `failed` snippet, and the second of `fallback`. */
+/** How a region's loading goes: the argument of `RaxHostedRegion`'s `failed` snippet, and the second of `fallback`. */
 export interface HostedRegionStatus {
   /** Whether the region is `loading` and its frame has loaded without the guest's page connecting. */
   readonly stalled: boolean;

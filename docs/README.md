@@ -1,18 +1,18 @@
 # Documentation ownership
 
 The shared Runic documentation portal and portal guides now live in
-[runic-site/docs](https://github.com/Runic-Artifex/runic-site/tree/main/docs),
+[rax-site/docs](https://github.com/Runic-Artifex/site/tree/main/docs),
 published at [docs.runic-artifex.eu](https://docs.runic-artifex.eu/).
 
 Develop and update the portal in that repository. SDK package READMEs and
 specifications remain in this repository; the portal imports a small pinned
 template snapshot rather than building from SDK source. Runic Translations
 maintains its canonical consumer guides in
-[runic-translations-sdk](https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/docs/guides/translations).
+[rax-translations-sdk](https://github.com/Runic-Artifex/translations/tree/main/docs/guides/translations).
 
 Historical SDK tags retain their original documentation and URLs. Existing
 public portal routes and canonical apex schema URLs remain unchanged.
-See the [deployment cutover plan](https://github.com/Runic-Artifex/runic-site/blob/main/docs/plans/documentation-ownership.md).
+See the [deployment cutover plan](https://github.com/Runic-Artifex/site/blob/main/docs/plans/documentation-ownership.md).
 
 The [diagnostics catalog](diagnostics.md) describes every diagnostic ID that an
 SDK package reports, other than the experimental API IDs. Diagnostics link to it at the release tag of the package.
@@ -25,11 +25,11 @@ in a region of a host page, in a frame or as a component, with the security
 notes and troubleshooting for both.
 
 The [debugging guide](debugging.md) debugs an application end to end under
-`dotnet runic dev`: the IDE's .NET debugger, the browser's developer tools of
+`dotnet rax dev`: the IDE's .NET debugger, the browser's developer tools of
 each engine, the Runic dock, Runic Inspect, traces and the Bridge analyzers.
 
 The [tracing guide](tracing.md) shows the C# handler timing in the browser's
-Performance panel under `dotnet runic dev`, and one trace from a click in the
+Performance panel under `dotnet rax dev`, and one trace from a click in the
 page to the C# it runs in a local viewer such as the Aspire dashboard.
 
 The [side panel guide](side-panel.md) opens a second page beside a window's
@@ -41,22 +41,22 @@ protects by default, which options relax it, and what an application checks itse
 
 The [spell checking guide](spelling.md) shows when the webview's spell checker is
 enough and when an application checks spelling itself with the preview
-Runic.Spelling package: each text in its own language, with English bundled, the
+RunicArtifex.Spelling package: each text in its own language, with English bundled, the
 system's dictionaries used and others downloaded when the user asks.
 
-The [packaging guide](packaging.md) covers `dotnet runic package`: what each
+The [packaging guide](packaging.md) covers `dotnet rax package`: what each
 format needs, how you sign the packages with your own credentials, and the
 settings that make a NativeAOT executable smaller.
 
 The [platform service designs](design/platform/README.md) record how
-Runic.Platform's native services (privileged operations, secret storage, opening
+RunicArtifex.Platform's native services (privileged operations, secret storage, opening
 files and URLs, the trash, file transfers, volumes, desktop applications and
 thumbnails) work on each operating system, and what they leave out.
 
 The [MSBuild reference](msbuild.md) lists every MSBuild property and item that
 the SDK packages and tools read, with links to where each is described.
 
-The [environment variables reference](environment.md) lists the `RUNIC_*`
+The [environment variables reference](environment.md) lists the `RAX_*`
 variables that the SDK packages and tools read or set: which ones are settings,
 which are handshakes between Runic processes, and which take effect only during
 development.

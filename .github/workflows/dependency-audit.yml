@@ -46,8 +46,8 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           mkdir -p artifacts/dependency-audit
-          dotnet restore RunicSdk.Core.slnx
-          dotnet list RunicSdk.Core.slnx package --vulnerable --include-transitive --format json > artifacts/dependency-audit/nuget-vulnerable.json
+          dotnet restore RunicArtifexSdk.Core.slnx
+          dotnet list RunicArtifexSdk.Core.slnx package --vulnerable --include-transitive --format json > artifacts/dependency-audit/nuget-vulnerable.json
           bun -e '
             const report = JSON.parse(require("node:fs").readFileSync("artifacts/dependency-audit/nuget-vulnerable.json", "utf8"));
             const found = report.projects.flatMap(project => (project.frameworks ?? []).flatMap(framework =>

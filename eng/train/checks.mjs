@@ -5,8 +5,8 @@ import { lineUpperBound, parseRange, parseVersion, rangeContains, releaseOf, sam
 
 // ---- S2: key coverage -------------------------------------------------------------------------------------------
 
-// faults.RCLI4001 carries its prompt diagnostic's message (text-keys.md), so the catalog has no message for it.
-export const keysWithoutMessage = new Set(['faults.RCLI4001']);
+// faults.RAXCLI4001 carries its prompt diagnostic's message (text-keys.md), so the catalog has no message for it.
+export const keysWithoutMessage = new Set(['faults.RAXCLI4001']);
 
 // Command Line's machine-readable key list (D061.19). Accepted shapes: an array, or an object with `keys`; each
 // item a key string or an object with `key` (or `id`/`name`) and optionally `removed`/`removedIn` and
@@ -31,8 +31,8 @@ export function keysFromMarkdown(text) {
   return { required: new Set([...text.matchAll(/^\| *`([a-zA-Z0-9.-]+)`/gm)].map(match => match[1])), removed: new Set(), withoutMessage: new Set() };
 }
 
-// The dotted message names of an RMF2 catalog: `group { name = ... }` nests, two spaces per level.
-export function rmf2MessageNames(text) {
+// The dotted message names of an RAMF2 catalog: `group { name = ... }` nests, two spaces per level.
+export function ramf2MessageNames(text) {
   const names = new Set(), stack = [];
   for (const line of text.split(/\r?\n/)) {
     const trimmed = line.trim();
@@ -62,14 +62,14 @@ export function keyCoverage({ required, removed, withoutMessage = new Set() }, m
 
 // Dependencies inside one repository that still carry the Translations minor range (D061.16, R4).
 export const boundedWithinRepo = new Set([
-  'Runic.Translations.CommandLine>Runic.Translations',
-  'Runic.Translations.Hosting>Runic.Translations',
-  'Runic.Translations.Wpf>Runic.Translations',
+  'RunicArtifex.Translations.CommandLine>RunicArtifex.Translations',
+  'RunicArtifex.Translations.Hosting>RunicArtifex.Translations',
+  'RunicArtifex.Translations.Wpf>RunicArtifex.Translations',
 ]);
 
 // Cross-repository dependencies that are deliberately open (COMPATIBILITY.md Q6): Views.Translations follows the
-// Translations minor through Runic.Translations, and Hosting is consumed at the application's own version.
-export const openByDesign = new Set(['Runic.Application.Views.Translations>Runic.Translations.Hosting']);
+// Translations minor through RunicArtifex.Translations, and Hosting is consumed at the application's own version.
+export const openByDesign = new Set(['RunicArtifex.Application.Views.Translations>RunicArtifex.Translations.Hosting']);
 
 // One train version per repository: every package carries the release of the repository's anchor package. A package
 // on its own prerelease line (Views.CsWebUi 0.17.1-preview.1) belongs to the same release.
@@ -123,30 +123,30 @@ export function lintRanges(sources) {
   return failures;
 }
 
-// The literal pins of runic-sdk's template (R5): Runic.Translations, .Build and the dotnet-runic-translations tool.
+// The literal pins of rax-sdk's template (R5): RunicArtifex.Translations, .Build and the RunicArtifex.Translations.Tool tool.
 // `bound`: earlier patches of the candidate's line that the patch path binds to it (eng/train/patch.mjs, D077.23).
 export function lintTemplatePins(files, translationsVersion, { bound = [] } = {}) {
   const failures = [], found = [];
   for (const { name, text } of files) {
-    for (const match of text.matchAll(/<PackageReference\s+Include="(Runic\.Translations(?:\.[A-Za-z]+)?)"\s+Version="([^"]+)"/g))
+    for (const match of text.matchAll(/<PackageReference\s+Include="(RunicArtifex\.Translations(?:\.[A-Za-z]+)?)"\s+Version="([^"]+)"/g))
       found.push({ name, id: match[1], version: match[2] });
-    for (const match of text.matchAll(/"dotnet-runic-translations"\s*:\s*\{\s*"version"\s*:\s*"([^"]+)"/g))
-      found.push({ name, id: 'dotnet-runic-translations', version: match[1] });
+    for (const match of text.matchAll(/"RunicArtifex.Translations.Tool"\s*:\s*\{\s*"version"\s*:\s*"([^"]+)"/g))
+      found.push({ name, id: 'RunicArtifex.Translations.Tool', version: match[1] });
   }
   for (const pin of found)
     if (pin.version !== translationsVersion && !bound.includes(pin.version))
-      failures.push({ check: 'template-pin', message: `Runic.Application.Templates ${pin.name}: ${pin.id} ${pin.version}, but this train's Translations is ${translationsVersion} (R5)` });
+      failures.push({ check: 'template-pin', message: `RunicArtifex.Application.Templates ${pin.name}: ${pin.id} ${pin.version}, but this train's Translations is ${translationsVersion} (R5)` });
   return { failures, pins: found };
 }
 
-// A tool that carries Runic.CommandLine privately carries this train's Command Line (D061.15, R1), or, for a Command
+// A tool that carries RunicArtifex.CommandLine privately carries this train's Command Line (D061.15, R1), or, for a Command
 // Line patch, an earlier patch of its line (`bound`; eng/train/patch.mjs, D077.23).
 export function lintToolPins(tools, cliVersion, { bound = [] } = {}) {
   const failures = [];
   for (const { id, version, bundled } of tools) {
     if (!bundled.length) continue;
     if (bundled.length !== 1 || (bundled[0] !== cliVersion && !bound.includes(bundled[0])))
-      failures.push({ check: 'tool-pin', message: `${id} ${version} bundles Runic.CommandLine ${bundled.join(', ')}, but this train's Command Line is ${cliVersion}` });
+      failures.push({ check: 'tool-pin', message: `${id} ${version} bundles RunicArtifex.CommandLine ${bundled.join(', ')}, but this train's Command Line is ${cliVersion}` });
   }
   return failures;
 }

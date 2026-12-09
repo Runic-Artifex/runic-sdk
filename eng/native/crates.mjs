@@ -17,8 +17,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 const manifest = resolve(root, "native/Cargo.toml");
 // The shipped libraries: the crate, its notices file and the sentence that names the library in it.
 const libraries = [
-  { crate: "runic-artifex-server", notices: "native/runic-server/THIRD-PARTY-NOTICES.md",
-    library: "The native server library of Runic.Desktop.NativeServer (native/runic-server)" },
+  { crate: "runic-artifex-server", notices: "native/runic-artifex-server/THIRD-PARTY-NOTICES.md",
+    library: "The native server library of RunicArtifex.Desktop.NativeServer (native/runic-artifex-server)" },
 ];
 // SPDX identifiers whose terms allow redistribution in an MIT package without source disclosure.
 const allowed = new Set(["MIT", "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "BSD-2-Clause", "BSD-3-Clause",
@@ -73,7 +73,7 @@ async function releaseAge(crates) {
   const now = Date.now();
   for (const item of crates) {
     const response = await fetch(`https://crates.io/api/v1/crates/${item.name}/${item.version}`,
-      { headers: { "User-Agent": "runic-sdk release-age check (https://github.com/Runic-Artifex/runic-sdk)" } });
+      { headers: { "User-Agent": "rax-sdk release-age check (https://github.com/Runic-Artifex/sdk)" } });
     if (!response.ok) throw new Error(`crates.io answered ${response.status} for ${item.name} ${item.version}`);
     const created = Date.parse((await response.json()).version.created_at);
     if (now - created < 24 * 60 * 60 * 1000) young.push(`${item.name} ${item.version} (${new Date(created).toISOString()})`);

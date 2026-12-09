@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.start-of-a-synchronous-command-with-a-known-operation-id.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer"],
   "description": "Whether the member is an asynchronous command of the route is part of the envelope and the contract, checked before the operation id: a start of the synchronous clear with the id of a running slowImport is invalid-request, not identity-conflict, and the operation runs on.",

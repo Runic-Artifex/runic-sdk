@@ -1,7 +1,7 @@
 {
-  "format": "runic.desktop.conformance-scenario/1",
+  "format": "rax.desktop.conformance-scenario/1",
   "id": "security.default-admission.v2",
-  "contract": { "id": "runic.desktop.presentation", "version": 1 },
+  "contract": { "id": "rax.desktop.presentation", "version": 1 },
   "area": "security",
   "requires": ["session-authentication", "origin-policy", "correlated-invocation"],
   "ids": {

@@ -1,5 +1,5 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "uploads.too-large-before-body.v1",
   "contract": {"id":"desktop-application","version":1},
   "set": "uploads",
@@ -17,7 +17,7 @@
     {"line":{"application":"URL"}},
     {"load":"p1"},
     {"connect":"c1","page":"p1","features":["blobs/1"]},
-    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"origin"},"X-Runic-Upload-Token":{"$upload":"token"},"X-Runic-Upload-Name":"large.bin","Content-Type":"application/octet-stream"},"contentLength":"above-maximum","send":"",
+    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"origin"},"X-Rax-Upload-Token":{"$upload":"token"},"X-Rax-Upload-Name":"large.bin","Content-Type":"application/octet-stream"},"contentLength":"above-maximum","send":"",
       "answer":{"status":413,"json":{"ok":false,"error":{"kind":"rejected","reason":"too-large","message":{"$any":"string"}}},"closed":true}}}
   ]
 }

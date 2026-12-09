@@ -1,4 +1,4 @@
-// `dotnet runic dev --browser`'s address for a client that is not a browser (#1187, D077.12, D077.15). The address,
+// `dotnet rax dev --browser`'s address for a client that is not a browser (#1187, D077.12, D077.15). The address,
 // http://<label>.localhost:<port>/, is meant for a browser: browsers resolve names under .localhost to the loopback
 // interface themselves, but Node's resolver is the system's, and Windows (and Linux without systemd's resolver or
 // nss-myhostname) does not resolve them. So this client connects to 127.0.0.1 and sends the session's name as Host, as a

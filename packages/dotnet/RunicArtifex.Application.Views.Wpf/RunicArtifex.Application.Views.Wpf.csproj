@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryWindowsTargetFrameworks)</TargetFrameworks>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RaxTrimmable>false</RaxTrimmable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Application.Views.Wpf</PackageId>
+    <Description>Optional WPF child WebView presentation for existing Runic ViewModels.</Description>
+    <PackageTags>runic-artifex;wpf;webview;mvvm;dotnet</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+    <!-- RaxViewHost shares ViewHost's inherited Services property, so one provider reaches both hosts. -->
+    <ProjectReference Include="../RunicArtifex.Navigation.Wpf/RunicArtifex.Navigation.Wpf.csproj" />
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Wpf.Tests" />
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Wpf.Windows.Tests" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="build/RunicArtifex.Application.Views.Wpf.props" Pack="true" PackagePath="buildTransitive/RunicArtifex.Application.Views.Wpf.props" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

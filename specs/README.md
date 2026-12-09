@@ -18,7 +18,7 @@ types and generates clients during the build. The messages between them follow
 the [Views protocol](application/README.md), a versioned, language-neutral
 protocol; the generated contract of an application (its members, commands and
 types) is not versioned separately. See the
-[Views package guide](../packages/dotnet/Runic.Application.Views/README.md).
+[Views package guide](../packages/dotnet/RunicArtifex.Application.Views/README.md).
 
 Change versioned contracts and all affected implementations together. Preserve
 schema identifiers and public package identities when changing repository paths.

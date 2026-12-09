@@ -2,7 +2,7 @@
 // handler replacement and disposal, delivery once the page painted the request's revision, and errors.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { RunicBridgeClient } from "../dist/index.js";
+import type { RaxBridgeClient } from "../dist/index.js";
 import { connectView, defineRequests } from "../dist/generated.js";
 import * as bridgeWire from "../dist/wire.js";
 import { createMockBridge, installMockBridge } from "../dist/mock.js";
@@ -10,7 +10,7 @@ import { mockTypedView, type MockTypedViewSpec } from "../dist/generated-mock.js
 
 type State = { readonly title: string };
 const members = { title: bridgeWire.string };
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const tick = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 const allFeatures = ["text-splice/1", "presentation-epoch/1", "presented/1", "view-requests/1"];
@@ -38,7 +38,7 @@ function installBridge(features: readonly string[] = allFeatures) {
   let hello: string | undefined;
   const sent: Record<string, unknown>[] = [];
   const state = { registration: "ok" };
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => connected,
     onConnectionChange(report) { connection.add(report); report(connected); return () => { connection.delete(report); }; },
     onMessage(next) { listeners.add(next); return () => { listeners.delete(next); }; },
@@ -62,7 +62,7 @@ function installBridge(features: readonly string[] = allFeatures) {
   };
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   const push = (message: object) => { for (const listener of [...listeners]) listener(JSON.stringify(message)); };
   return {
     sent,

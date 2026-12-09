@@ -3,7 +3,7 @@
 // - every vector file against vector.schema.json, with unique case ids;
 // - the manifest of every valid archive against specs/assets/manifest.schema.json, and that the schema rejects the
 //   manifests of the cases whose error is in the shape it describes.
-// The .NET reader runs the vectors in tests/dotnet/Runic.Assets.Tests (ArchiveVectorTests).
+// The .NET reader runs the vectors in tests/dotnet/RunicArtifex.Assets.Tests (ArchiveVectorTests).
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
@@ -49,7 +49,7 @@ function manifestOf(bytes) {
   for (let index = 0; index < bytes.readUInt16LE(end + 10) && central + 46 <= bytes.length; index++) {
     const nameLength = bytes.readUInt16LE(central + 28);
     const name = bytes.subarray(central + 46, central + 46 + nameLength).toString("utf8");
-    if (name === "runic-assets.json") {
+    if (name === "rax-assets.json") {
       const local = bytes.readUInt32LE(central + 42);
       if (local === 0xffffffff) return null;
       const start = local + 30 + bytes.readUInt16LE(local + 26) + bytes.readUInt16LE(local + 28);

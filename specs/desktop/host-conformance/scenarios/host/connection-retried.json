@@ -1,7 +1,7 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "host.connection-retried.v1",
-  "contract": {"id":"runic-host","version":1},
+  "contract": {"id":"rax-host","version":1},
   "set": "host",
   "roles": ["host"],
   "description": "A host whose connection closes before the hello reply, as when the guest's listener closed it to make room, connects again within its start timeout and starts the guest.",
@@ -19,7 +19,7 @@
     {"disconnect":"c1","note":"Closed before a reply; the host's hello on it is dropped."},
     {"accept":"c2"},
     {"receive":{"id":{"$id":"hello"},"kind":"hello","protocol":1,"key":{"$secret":"key"},"proof":{"$secret":"host-proof"},"host":{"name":"Conformance Host","version":"1.0.0"},"features":{"$any":"array"},"locale":{"$any":["string","null"]},"languages":{"$any":"array"},"appearance":{"$any":["object","null"]}},"connection":"c2"},
-    {"send":{"id":{"$id":"hello"},"ok":true,"protocol":1,"proof":{"$secret":"guest-proof"},"guest":{"name":"Conformance Guest","version":"1.0.0","applicationId":"dev.runic.conformance-guest"},"features":[]},"connection":"c2"},
+    {"send":{"id":{"$id":"hello"},"ok":true,"protocol":1,"proof":{"$secret":"guest-proof"},"guest":{"name":"Conformance Guest","version":"1.0.0","applicationId":"dev.rax.conformance-guest"},"features":[]},"connection":"c2"},
     {"expect":{"started":true}}
   ]
 }

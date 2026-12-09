@@ -13,11 +13,11 @@ function uniquePin(text, pattern, label) {
 // package.json, global.json, .node-version and the setup-sdk action own the pins. The repository builds with global.json's
 // SDK, the .NET 11 SDK since 0.25 (D088.1), whose projects target net10.0 and run on the runtime of the .NET 10 SDK that
 // setup-sdk installs beside it: the dotnet-version of its install step. That .NET 10 SDK is dotnetSdk, the baseline that
-// applications are certified with (the compatibility set, `dotnet runic doctor`, RUNICBRIDGE033), and the Templates lane
+// applications are certified with (the compatibility set, `dotnet rax doctor`, RAXBRIDGE033), and the Templates lane
 // that builds the generated projects with it alone certifies it. A global.json SDK of a newer major version is
 // additionalDotnetSdks: applications may build with it too, as every other Templates lane does (D059.17).
 // dotnetRuntime is the runtime that the dotnetSdk pin bundles: the version of the runtime packs of its major version that
-// restores download (eng/dependencies/package-downloads.json). It is the floor that RUNICBRIDGE033 and `dotnet runic doctor`
+// restores download (eng/dependencies/package-downloads.json). It is the floor that RAXBRIDGE033 and `dotnet rax doctor`
 // check, in every feature band: SDK 10.0.115 (1xx) and 10.0.404 (4xx) bundle the same runtime 10.0.15 (#1454).
 export function parseToolchain({ global, node, workspace, setup, downloads = [] }) {
   const version = new RegExp(`^${semver}$`);
@@ -77,7 +77,7 @@ export function readToolchain(base = root) {
   });
   checkToolchainCopies(pins, {
     workspace,
-    templates: read("tools/Runic.Application.Templates/Runic.Application.Templates.csproj"),
+    templates: read("tools/RunicArtifex.Application.Templates/RunicArtifex.Application.Templates.csproj"),
     flake: read("flake.nix"),
     nixToolchain: read("nix/toolchain/default.nix"),
   });

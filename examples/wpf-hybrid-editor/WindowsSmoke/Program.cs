@@ -5,9 +5,9 @@ using System.Windows.Media;
 using HybridNotes;
 using HybridNotes.Wpf;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views.Wpf;
-using Runic.Navigation;
-using Runic.Navigation.Wpf;
+using RunicArtifex.Application.Views.Wpf;
+using RunicArtifex.Navigation;
+using RunicArtifex.Navigation.Wpf;
 
 internal static class Program
 {
@@ -37,7 +37,7 @@ internal static class Program
         await using var services = App.AddServices(new ServiceCollection()).BuildServiceProvider();
         await using var scope = services.CreateAsyncScope();
         var regions = scope.ServiceProvider.GetRequiredService<AppRegions>();
-        var context = scope.ServiceProvider.GetRequiredService<IRunicModelContext>();
+        var context = scope.ServiceProvider.GetRequiredService<IRaxModelContext>();
         var store = scope.ServiceProvider.GetRequiredService<INoteStore>();
         var window = new MainWindow { DataContext = regions, ShowInTaskbar = false, Left = -10000, Top = -10000 };
         window.Show();
@@ -85,7 +85,7 @@ internal static class Program
             Check(!ReferenceEquals(first, second), "Switch reused a closed web session.");
             Click(page, "Reload");
             await WithinAsync(secondHost.WaitForPresentationAsync(), TimeSpan.FromSeconds(30), "the reloaded web session's presentation");
-            Check(secondHost.State == RunicViewHostState.Open, $"Reload did not reopen: {secondHost.Error}");
+            Check(secondHost.State == RaxViewHostState.Open, $"Reload did not reopen: {secondHost.Error}");
             Console.WriteLine("Hybrid smoke: reloaded embedded session");
             var reloaded = secondHost.Surface!;
             Check(!ReferenceEquals(second, reloaded) && ReferenceEquals(secondHost.ViewModel, model), "Reload did not preserve the same model in a fresh session.");
@@ -129,23 +129,23 @@ internal static class Program
     private static void Click(EditorView page, string button) =>
         ((Button)page.FindName(button)).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
 
-    private static async Task<RunicViewHost> OpenedAsync(EditorView page, string phase)
+    private static async Task<RaxViewHost> OpenedAsync(EditorView page, string phase)
     {
         var host = page.WebHost ?? throw new InvalidOperationException($"No web host during {phase}.");
-        await UntilAsync($"the web host to start opening during {phase}", () => host.State is not (RunicViewHostState.Closed or RunicViewHostState.Opening),
+        await UntilAsync($"the web host to start opening during {phase}", () => host.State is not (RaxViewHostState.Closed or RaxViewHostState.Opening),
             () => $"host state: {host.State}");
         await WithinAsync(host.WaitForPresentationAsync(), TimeSpan.FromSeconds(30), $"the web host's presentation during {phase}");
-        if (host.State != RunicViewHostState.Open)
+        if (host.State != RaxViewHostState.Open)
             throw new InvalidOperationException($"Hybrid smoke failed during {phase}: {host.State}.", host.Error);
         return host;
     }
 
     // Leaving the tree closes the host's session, then its Desktop host, then its native child.
-    private static async Task ReleasedAsync(RunicViewHost host, string phase)
+    private static async Task ReleasedAsync(RaxViewHost host, string phase)
     {
         await UntilAsync($"the web host to unload after {phase}", () => !host.IsLoaded, () => $"host state: {host.State}");
         await WithinAsync(host.WaitForPresentationAsync(), TimeSpan.FromSeconds(30), $"the web host's release after {phase}");
-        Check(host.State == RunicViewHostState.Closed && host.Surface is null && host.Child is null, $"The web host was not released after {phase}.");
+        Check(host.State == RaxViewHostState.Closed && host.Surface is null && host.Child is null, $"The web host was not released after {phase}.");
     }
 
     private static async Task<ConfirmViewModel> QuestionAsync(AppRegions regions, string close, Func<string>? state = null)

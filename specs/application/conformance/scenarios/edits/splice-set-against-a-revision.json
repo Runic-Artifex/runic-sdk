@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.splice-set-against-a-revision.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer","client"],
   "description": "With text-splice/1 and no edit of the member in flight, a setter of a long text member sends a splice against the route's state at its current revision; the producer applies it as the full value.",

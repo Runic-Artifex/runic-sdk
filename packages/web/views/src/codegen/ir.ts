@@ -1,6 +1,6 @@
-// The Views contract IR, format runic.views.contract-ir/1 (specs/application/contract-ir.md and its JSON Schema).
+// The Views contract IR, format rax.views.contract-ir/1 (specs/application/contract-ir.md and its JSON Schema).
 
-export const CONTRACT_IR_FORMAT = "runic.views.contract-ir/1";
+export const CONTRACT_IR_FORMAT = "rax.views.contract-ir/1";
 
 export type Direction = "to-page" | "from-page" | "both";
 

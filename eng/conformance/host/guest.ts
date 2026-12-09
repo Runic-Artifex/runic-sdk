@@ -18,17 +18,17 @@ const check = (condition: unknown, message: string) => {
 };
 
 // The launch-line prefixes (host-protocol.md, "Launch"); the reader also accepts the RAX_ spelling of the rename.
-export const OFFER_PREFIX = "RUNIC_HOST_OFFER=";
+export const OFFER_PREFIX = "RAX_HOST_OFFER=";
 const LINE_PREFIX = /^(?:RUNIC|RAX)_HOST_(CHANNEL|REFUSED)=/;
-const HOST_PROOF = "runic-host/1 host";
-const GUEST_PROOF = "runic-host/1 guest";
+const HOST_PROOF = "rax-host/1 host";
+const GUEST_PROOF = "rax-host/1 guest";
 
 export const base64url = (bytes: Uint8Array) => Buffer.from(bytes).toString("base64url");
 export const proof = (nonce: Uint8Array, label: string, key: string) => base64url(createHmac("sha256", nonce).update(`${label} ${key}`).digest());
 
-const FRAME_URL = /^http:\/\/(127\.0\.0\.1|\[::1\]):\d+(\/[A-Za-z0-9._~-]+)*\/_runic_frame\/[A-Za-z0-9_-]{43}$/;
-const COMPONENT_MODULE = /^http:\/\/(127\.0\.0\.1|\[::1\]):\d+(\/[A-Za-z0-9._~-]+)*\/_runic_component\/component\.js$/;
-const LAUNCH_URL = /^http:\/\/(127\.0\.0\.1|\[::1\]):\d+(\/[A-Za-z0-9._~-]+)*\/_runic_launch\/[A-Za-z0-9_-]{43}$/;
+const FRAME_URL = /^http:\/\/(127\.0\.0\.1|\[::1\]):\d+(\/[A-Za-z0-9._~-]+)*\/_rax_frame\/[A-Za-z0-9_-]{43}$/;
+const COMPONENT_MODULE = /^http:\/\/(127\.0\.0\.1|\[::1\]):\d+(\/[A-Za-z0-9._~-]+)*\/_rax_component\/component\.js$/;
+const LAUNCH_URL = /^http:\/\/(127\.0\.0\.1|\[::1\]):\d+(\/[A-Za-z0-9._~-]+)*\/_rax_launch\/[A-Za-z0-9_-]{43}$/;
 const redact = (text: string) => text.replace(/[A-Za-z0-9_-]{43}/g, "…");
 const show = (value: unknown) => redact(JSON.stringify(value) ?? "undefined");
 
@@ -555,7 +555,7 @@ export class GuestRun {
         check(!response.headers.has("set-cookie"), "the frame launch set a cookie");
         if (status === 303) {
           const location = response.headers.get("location") ?? "";
-          const fragment = /#runic-frame=([A-Za-z0-9_-]{43})$/.exec(location);
+          const fragment = /#rax-frame=([A-Za-z0-9_-]{43})$/.exec(location);
           check(fragment && location.startsWith(surface.href), `the frame launch redirected to ${redact(location)}`);
           this.frameToken = fragment![1];
           const policy = response.headers.get("content-security-policy") ?? "";
@@ -588,7 +588,7 @@ export class GuestRun {
           port: Number(surface.port),
           target: surface.pathname + transport.socket,
           host: surface.host,
-          headers: [["Origin", surface.origin], ...(token ? ([["Sec-WebSocket-Protocol", `runic-desktop.${token}`]] as [string, string][]) : [])],
+          headers: [["Origin", surface.origin], ...(token ? ([["Sec-WebSocket-Protocol", `rax-desktop.${token}`]] as [string, string][]) : [])],
           timeoutMs: this.waitMs,
         });
         status = result.status ?? 0;
@@ -628,7 +628,7 @@ export class GuestRun {
           port: Number(url.port),
           target: url.pathname,
           host: url.host,
-          headers: [["Origin", origin], ...(token ? ([["Sec-WebSocket-Protocol", `runic-desktop.${token}`]] as [string, string][]) : [])],
+          headers: [["Origin", origin], ...(token ? ([["Sec-WebSocket-Protocol", `rax-desktop.${token}`]] as [string, string][]) : [])],
           timeoutMs: this.waitMs,
         });
         status = result.status ?? 0;

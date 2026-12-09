@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../eng/build/application.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- This executable is a build tool, never part of the app's runtime closure. -->
+    <ShouldBeValidatedAsExecutableReference>false</ShouldBeValidatedAsExecutableReference>
+    <AssemblyName>BridgeCodegen</AssemblyName>
+    <!-- Build tool: run on a newer .NET runtime when the 10.0 runtime is absent (#614). With 10.0 installed it still runs on 10.0. -->
+    <RollForward>Major</RollForward>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Internal build tool shipped inside RunicArtifex.Application.Views; it has no public API surface. -->
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Generated source must not depend on the developer's locale. With invariant
+         globalization every interpolation is culture-neutral, so CA1305 is moot. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NoWarn>$(NoWarn);CA1305</NoWarn>
+    <!-- Diagnostics link to their catalog entry at the release tag. -->
+    <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="RunicArtifex.Application.Views.Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../packages/dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <ProjectReference Include="../RunicArtifex.Application.Views.Codegen.Toolkit/RunicArtifex.Application.Views.Codegen.Toolkit.csproj" />
+    <ProjectReference Include="../RunicArtifex.Application.Views.Codegen.ReactiveUI/RunicArtifex.Application.Views.Codegen.ReactiveUI.csproj" />
+  </ItemGroup>
+  <!-- R7 G6: the TypeScript emitter (@runic-artifex/views/codegen) that RunicArtifex.Application.Views bundles for a project
+       without a frontend, as one ES module beside the generator: codegen/index.js. Bun bundles it from the source in
+       packages/web/views/src/codegen, which has no dependencies, so a source-tree build of any Views consumer has it
+       without building the npm package first; the source-tree targets run it from here, and the package packs it into
+       tools/codegen/. Node.js or Bun runs it. -->
+  <ItemGroup>
+    <_RaxViewsEmitterSource Include="../../packages/web/views/src/codegen/*.ts" />
+  </ItemGroup>
+  <!-- OutDir is set by the SDK targets, after this file's properties. -->
+  <Target Name="_RaxViewsEmitterBundlePath">
+    <PropertyGroup>
+      <_RaxViewsEmitterBundle>$(OutDir)codegen/index.js</_RaxViewsEmitterBundle>
+    </PropertyGroup>
+    <ItemGroup>
+      <FileWrites Include="$(_RaxViewsEmitterBundle)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="RaxBundleViewsEmitter" AfterTargets="CopyFilesToOutputDirectory" DependsOnTargets="_RaxViewsEmitterBundlePath"
+          Inputs="@(_RaxViewsEmitterSource);$(MSBuildThisFileFullPath)" Outputs="$(_RaxViewsEmitterBundle)">
+    <Exec Command="bun build &quot;$(MSBuildThisFileDirectory)../../packages/web/views/src/codegen/index.ts&quot; --target=node --format=esm --outfile &quot;$(_RaxViewsEmitterBundle)&quot;"
+          StandardOutputImportance="low" CustomErrorRegularExpression="^error:" />
+    <Error Condition="!Exists('$(_RaxViewsEmitterBundle)')"
+           Text="Bun did not bundle the Views TypeScript emitter into $(_RaxViewsEmitterBundle). Building the Runic SDK from source needs Bun (see CONTRIBUTING.md)." />
+  </Target>
+  <Import Project="../../eng/build/application.targets" />
+</Project>

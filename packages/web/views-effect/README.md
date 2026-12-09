@@ -8,7 +8,7 @@ the default; no other Runic package depends on this one.
 
 The adapter is supported and follows the SDK's versioning: it ships with the
 `@runic-artifex/views` version of your generated clients. A .NET command's
-declared failure (`[RunicFailure]`) arrives as the tagged `ViewDomainFailure`.
+declared failure (`[RaxFailure]`) arrives as the tagged `ViewDomainFailure`.
 
 It is **headless**: its root entry depends on no UI framework and works from any
 TypeScript, and its only framework adapter is React
@@ -62,10 +62,10 @@ const program = Effect.gen(function* () {
 | `connectionStates({ lostAfter? })` | `Stream<BridgeConnectionState>` | The page's connection to .NET (`connecting`, `connected`, `reconnecting`, `lost`, `closed`), then each change. A slow consumer skips to the latest state. |
 | `command(() => client.method(...))` | `Effect<A, ViewError>` | Runs a command, setter, `can…` query or checked write. A command that declares a failure succeeds with its value and adds `ViewDomainFailure<F>`. |
 | `operation(start, options?)` | `Effect<Result, ViewOperationError>` | Starts a `start<Command>` operation and waits for its terminal status; `Result` is `void` for a command without one. A declared failure adds `ViewDomainFailure<F>`. |
-| `catchCase(effect, handlers)` | `Effect<A \| …, E \| …, R \| …>` | Handles every `$case` of a declared `[RunicUnion]` failure in the error channel; a missing case is a type error. |
+| `catchCase(effect, handlers)` | `Effect<A \| …, E \| …, R \| …>` | Handles every `$case` of a declared `[RaxUnion]` failure in the error channel; a missing case is a type error. |
 | `viewportChanges(controller)` | `Stream<CollectionViewport>` | The rows a `createCollectionViewportController` requests, as a stream. |
 | `followViewport(controller, request)` | `Effect<void, E, R>` | Sends each new row range to .NET and interrupts the request for a range the user scrolled past. |
-| `queryCollectionChanges(collection)` | `Stream<QueryCollectionSnapshot<T>>` | The rows a [query collection](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#query-collections) shows for its range: the current snapshot, then each change, latest only. |
+| `queryCollectionChanges(collection)` | `Stream<QueryCollectionSnapshot<T>>` | The rows a [query collection](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#query-collections) shows for its range: the current snapshot, then each change, latest only. |
 | `queryViewportChanges(controller)` | `Stream<QueryViewport<T>>` | The layout of a `createQueryViewportController` with variable row heights, which loads the rows while the stream runs. |
 | `setQuery(collection, query)` | `Effect<void, ViewError>` | Changes a query collection's sort and filter (ViewModel state every presentation shares). |
 | `indexOfKey(collection, key)` | `Effect<number \| undefined, ViewError>` | The position of a key in the current query, to scroll a search result into view. |
@@ -104,7 +104,7 @@ select them. Each keeps the original `BridgeError` as `cause` and its `route`.
 
 | Tag | `BridgeError` kind | Meaning |
 | --- | --- | --- |
-| `ViewUnavailable` | `unavailable` | No host installed `window.__runicBridge`, for example a page served by plain Vite. |
+| `ViewUnavailable` | `unavailable` | No host installed `window.__raxBridge`, for example a page served by plain Vite. |
 | `ViewDisconnected` | `disconnected` | The Bridge is not connected to .NET: the transport closed or the host ended. The client decides this; .NET never sends it. |
 | `ViewReleased` | `released` | The Bridge is connected, but this View was released: the client was disposed, or .NET released the View, for example because navigation replaced it. |
 | `ViewTimeout` | `timeout` | A Bridge exists but did not connect in time. |
@@ -124,7 +124,7 @@ select them. Each keeps the original `BridgeError` as `cause` and its `route`.
 
 ### Declared failures
 
-A .NET command that declares its failure type (`[RunicFailure(typeof(SaveFailure))]`)
+A .NET command that declares its failure type (`[RaxFailure(typeof(SaveFailure))]`)
 makes the generated client resolve a `BridgeOutcome`. `command` and `operation`
 move a declared failure into the error channel as `ViewDomainFailure<F>`, with the
 decoded value as `failure` and, for an operation, its `requestId`; the success
@@ -198,15 +198,15 @@ language: the text now, then the text after each language switch.
 text is shown in, now and after each switch, for rendering the page's own
 `m.*()` messages again. In `vite dev` with the Translations Vite plugin 0.12.0
 or later, `textLocales()` emits the same locale again when an edited message
-updates in place ([Edited messages in `vite dev`](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)). Connect the page's Translations runtime
+updates in place ([Edited messages in `vite dev`](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)). Connect the page's Translations runtime
 once with `configureTranslatedText` from `@runic-artifex/views`
-([Translated text](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)).
+([Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)).
 
 ### Appearance
 
 `appearances()` is a stream of the page's appearance: the appearance now, then
 each new one, from the engine's media queries or a host push
-([Appearance](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/web/views/README.md#appearance)).
+([Appearance](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#appearance)).
 
 ### View requests
 
@@ -229,7 +229,7 @@ The handler is a plain function: it runs once the page painted the state the
 request was raised with, and its `signal` aborts when it is removed, the client
 is disposed or the connection is lost. To run an Effect from it, fork it with
 the runtime the application uses. A request is never replayed; see
-[View requests](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#view-requests).
+[View requests](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#view-requests).
 
 ## Framework helpers
 
@@ -246,7 +246,7 @@ unchanged and `dispose()` remains:
 ```ts
 {
   await using search = createEffectAction((query: string) => findNotes(query));
-  await search.run("runic");
+  await search.run("rax");
 } // await search.dispose()
 ```
 
@@ -333,7 +333,7 @@ bridge.calls.some(call => call.kind === "cancel" && call.member === "save"); // 
 Measured on 2026-10-07 for 0.7.0-preview.1 with esbuild 0.28.2
 (`--bundle --minify --format=esm --target=es2023`) and Node.js `zlib` gzip level 9, against the
 generated Notes Editor client of
-[the Notes example](https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-view-first),
+[the Notes example](https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-view-first),
 whose Save declares a failure, and Effect 4.0.1. The
 adapter and these bundles import Effect modules by subpath (`effect/Effect`,
 `effect/Stream`); importing from the `effect` barrel, as in the last row, more

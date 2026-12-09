@@ -1,4 +1,4 @@
-// Shared by the test and smoke projects that set RunicTestTimeouts=true (eng/build/test-timeouts.targets).
+// Shared by the test and smoke projects that set RaxTestTimeouts=true (eng/build/test-timeouts.targets).
 // The rules are in eng/ci/README.md, "Test timeouts".
 #nullable enable
 using System;
@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 /// <summary>
 /// Scales the waits for a condition (a window connects, a file appears, a frame arrives, a process exits) by
-/// <c>RUNIC_TEST_TIMEOUT_SCALE</c>, a positive number that defaults to 1. CI sets it per runner, so a slow runner
+/// <c>RAX_TEST_TIMEOUT_SCALE</c>, a positive number that defaults to 1. CI sets it per runner, so a slow runner
 /// gets more time while a passing wait still ends as soon as its condition holds. Product timing (a deadline that
 /// fires after X, debounce or interval behaviour) and performance budgets are not scaled.
 /// </summary>
@@ -24,12 +24,12 @@ using System.Threading.Tasks;
 /// </remarks>
 internal static class TestTimeouts
 {
-    public const string Variable = "RUNIC_TEST_TIMEOUT_SCALE";
+    public const string Variable = "RAX_TEST_TIMEOUT_SCALE";
 
     private static readonly ConcurrentDictionary<string, bool> s_reported = new(StringComparer.Ordinal);
     private static readonly object s_outputLock = new();
 
-    /// <summary>The configured factor; 1 when <c>RUNIC_TEST_TIMEOUT_SCALE</c> is not set.</summary>
+    /// <summary>The configured factor; 1 when <c>RAX_TEST_TIMEOUT_SCALE</c> is not set.</summary>
     public static double Factor { get; } = ReadFactor(Environment.GetEnvironmentVariable(Variable));
 
     internal static double ReadFactor(string? value)

@@ -1,5 +1,5 @@
 {
-  "name": "runic-frontend-npm-fixture",
+  "name": "runic-artifex-frontend-npm-fixture",
   "private": true,
   "dependencies": {
     "is-number": "7.0.0"

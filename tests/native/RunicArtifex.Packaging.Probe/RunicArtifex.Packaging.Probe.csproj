@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The application that CI packages with dotnet rax package on each platform, then
+       installs and opens through its URL scheme. It opens no window: it writes a receipt of what the installed
+       package sees (see README.md). -->
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+    <!-- As in the template: a Windows GUI application, whose diagnostics the template's DiagnosticsLog keeps. -->
+    <OutputType Condition="$(RuntimeIdentifier.StartsWith('win')) Or ('$(RuntimeIdentifier)' == '' And $([MSBuild]::IsOSPlatform('Windows')))">WinExe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- The template's identity properties, which dotnet rax package reads. The name has spaces, as a bundle name may. -->
+    <ApplicationId>org.rax.tests.PackagingProbe</ApplicationId>
+    <ApplicationTitle>Runic Packaging Probe</ApplicationTitle>
+    <Version>1.2.3</Version>
+    <Description>Checks Runic application packages</Description>
+    <PackageProjectUrl>https://github.com/Runic-Artifex/sdk</PackageProjectUrl>
+    <RaxApplicationPublisher>CN=Runic Packaging Test</RaxApplicationPublisher>
+    <RaxApplicationUrlSchemes>rax-packaging-probe</RaxApplicationUrlSchemes>
+    <!-- Two files of this type opened at once reach one packaged process (MultiSelectModel="Player"). -->
+    <RaxApplicationFileTypes>.raxprobe</RaxApplicationFileTypes>
+    <!-- The Flatpak exports a D-Bus service file and the desktop entry sets DBusActivatable=true. -->
+    <RaxApplicationDBusActivatable>true</RaxApplicationDBusActivatable>
+    <!-- The template's ApplicationIdentity.cs with its Desktop part. -->
+    <DefineConstants>$(DefineConstants);desktopHost</DefineConstants>
+    <!-- The template's icons; the package uses icon.png and, on Linux, the icon.svg beside it. Without an ApplicationIcon,
+         the build derives the executable's icon and the development bundle's icon.icns from it (sdk#1207), which the
+         Windows and macOS packaging legs check. -->
+    <RaxPackageIcon>../../../tools/RunicArtifex.Application.Templates/content/rax-app/icons/icon.png</RaxPackageIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <AssemblyMetadata Include="ApplicationId" Value="$(ApplicationId)" />
+    <AssemblyMetadata Include="ApplicationTitle" Value="$(ApplicationTitle)" />
+    <Compile Include="../../../tools/RunicArtifex.Application.Templates/content/rax-app/ApplicationIdentity.cs" Link="ApplicationIdentity.cs" />
+    <None Update="www/index.html" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <!-- The macOS packaging leg publishes a library, a helper executable and data files from this directory, which
+       dotnet rax package lays out (code in Contents/MacOS, the rest in Contents/Resources) and signs inside out. The
+       wildcard is a property set only with the directory: MSBuild refuses an Include of "/**" even when it is not used. -->
+  <PropertyGroup Condition="'$(RaxPackagingProbeExtraFiles)' != ''">
+    <RaxPackagingProbeExtraFilesGlob>$(RaxPackagingProbeExtraFiles)/**</RaxPackagingProbeExtraFilesGlob>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="$(RaxPackagingProbeExtraFilesGlob)" Link="%(RecursiveDir)%(Filename)%(Extension)" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Windows/RunicArtifex.Platform.Windows.csproj" />
+  </ItemGroup>
+  <!-- As RunicArtifex.Application.Views.Desktop brings them to an application: on macOS, dotnet run starts the probe from its
+       development bundle (G-8), which the macOS packaging leg checks. -->
+  <Import Project="../../../packages/dotnet/RunicArtifex.Platform.MacOS/buildTransitive/RunicArtifex.Platform.MacOS.targets" />
+</Project>

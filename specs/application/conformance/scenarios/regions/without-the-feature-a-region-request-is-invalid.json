@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "regions.without-the-feature-a-region-request-is-invalid.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "regions",
   "roles": ["producer"],
   "description": "On a connection that does not use region-collections/1, a region request is invalid-request and runs nothing.",

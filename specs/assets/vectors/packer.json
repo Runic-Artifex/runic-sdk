@@ -1,8 +1,8 @@
 {
-  "format": "runic.assets.vector/1",
+  "format": "rax.assets.vector/1",
   "id": "assets.packer",
-  "contract": {"id":"runic.assets.archive","versions":[1,2]},
-  "description": "Archives that the .NET packer (runic-sdk de807a135) wrote: packer/*.zip.",
+  "contract": {"id":"rax.assets.archive","versions":[1,2]},
+  "description": "Archives that the .NET packer (rax-sdk de807a135) wrote: packer/*.zip.",
   "cases": [
     {
       "id": "assets.packer.basic",

@@ -9,7 +9,7 @@ import { promisify } from "node:util";
 import { npmReleaseAgeArguments } from "../../../eng/dependencies/release-age.mjs";
 
 const execute = promisify(execFileCallback);
-const root = await mkdtemp(join(tmpdir(), "runic-angular-views-consumer-"));
+const root = await mkdtemp(join(tmpdir(), "rax-angular-views-consumer-"));
 try {
   let archive = process.argv[2];
   if (process.argv.length > 3) throw new Error("Usage: node test-package-consumer.mjs [runic-artifex-angular-<version>.tgz]");
@@ -71,16 +71,16 @@ try {
   await writeFile(join(root, "src/index.html"), "<!doctype html><html><head><meta charset=\"utf-8\"><base href=\"/\"></head><body><consumer-root></consumer-root></body></html>", "utf8");
   await writeFile(join(root, "src/main.ts"), `import { Component, input, provideZonelessChangeDetection, type InputSignal } from "@angular/core";
 import { bootstrapApplication } from "@angular/platform-browser";
-import { injectBridgeConnection, injectCommand, RunicViewOutlet, ViewOutlet, type ViewRegistry } from "@runic-artifex/angular";
-import { RunicHostedRegion, type HostedRegionStateChange } from "@runic-artifex/angular/experimental";
+import { injectBridgeConnection, injectCommand, RaxViewOutlet, ViewOutlet, type ViewRegistry } from "@runic-artifex/angular";
+import { RaxHostedRegion, type HostedRegionStateChange } from "@runic-artifex/angular/experimental";
 type Page = { readonly kind: "counter"; connect(): Promise<unknown> };
 @Component({ selector: "counter-page", standalone: true, template: "{{ page().kind }}" })
 class CounterPage { readonly page: InputSignal<Page> = input.required<Page>(); }
-@Component({ selector: "consumer-root", standalone: true, imports: [ViewOutlet, RunicHostedRegion],
-  template: '<runic-view-outlet [content]="current" [registry]="registry" [missing]="missingView" />' +
-    '<runic-hosted-region #check="runicHostedRegion" name="check" sizing="content-height" (stateChange)="changed($event)">' +
+@Component({ selector: "consumer-root", standalone: true, imports: [ViewOutlet, RaxHostedRegion],
+  template: '<rax-view-outlet [content]="current" [registry]="registry" [missing]="missingView" />' +
+    '<rax-hosted-region #check="raxHostedRegion" name="check" sizing="content-height" (stateChange)="changed($event)">' +
     '<p>{{ check.state() }}</p><p slot="stalled">{{ check.stalled() }}</p>' +
-    '<p slot="failed">{{ check.failureReason() }} <button type="button" (click)="check.retry()">retry</button></p></runic-hosted-region>' +
+    '<p slot="failed">{{ check.failureReason() }} <button type="button" (click)="check.retry()">retry</button></p></rax-hosted-region>' +
     '<ng-template #missingView let-page><p role="alert">{{ page.kind }}</p></ng-template>' +
     '@if (connection.state() === "lost") { <p role="alert">lost</p> }' })
 class ConsumerRoot {
@@ -91,12 +91,12 @@ class ConsumerRoot {
   changed(change: HostedRegionStateChange): void { void [change.state, change.stalled, change.reason]; }
 }
 // The deprecated alias is the same class, so an AOT build resolves it as the outlet component (#643).
-@Component({ selector: "legacy-outlet", standalone: true, imports: [RunicViewOutlet],
-  template: '<runic-view-outlet [content]="current" [registry]="registry" />' })
+@Component({ selector: "legacy-outlet", standalone: true, imports: [RaxViewOutlet],
+  template: '<rax-view-outlet [content]="current" [registry]="registry" />' })
 export class LegacyOutlet {
   readonly current: Page = { kind: "counter", connect: async () => undefined };
   readonly registry = { counter: CounterPage } satisfies ViewRegistry<Page>;
-  readonly outlet: RunicViewOutlet<Page> | undefined = undefined;
+  readonly outlet: RaxViewOutlet<Page> | undefined = undefined;
 }
 void bootstrapApplication(ConsumerRoot, { providers: [provideZonelessChangeDetection()] });
 `, "utf8");
@@ -111,18 +111,18 @@ import { FormControl, ReactiveFormsModule } from "@angular/forms";
 import { form, FormField } from "@angular/forms/signals";
 import { bootstrapApplication } from "@angular/platform-browser";
 import { injectField } from "@runic-artifex/angular";
-import { RunicFieldDirective, runicFieldModel, validateRunicField } from "@runic-artifex/angular/forms";
+import { RaxFieldDirective, raxFieldModel, validateRaxField } from "@runic-artifex/angular/forms";
 type State = { readonly title: string; readonly done: boolean };
 type Client = { readonly snapshot: State; subscribe(listener: (state: State) => void): () => void; dispose(): void };
-@Component({ selector: "consumer-root", standalone: true, imports: [RunicFieldDirective, ReactiveFormsModule, FormField],
-  template: '<input [runicField]="title"><input type="checkbox" [runicField]="done">' +
-    '<input [runicField]="title" [formControl]="control"><input [formField]="titleForm">' })
+@Component({ selector: "consumer-root", standalone: true, imports: [RaxFieldDirective, ReactiveFormsModule, FormField],
+  template: '<input [raxField]="title"><input type="checkbox" [raxField]="done">' +
+    '<input [raxField]="title" [formControl]="control"><input [formField]="titleForm">' })
 class ConsumerRoot {
   readonly view = { state: signal<State | undefined>(undefined), client: signal<Client | undefined>(undefined) };
   readonly title = injectField(this.view, { kind: "text", read: (state: State) => state.title, write: async (_client: Client, _value: string) => {} });
   readonly done = injectField(this.view, { kind: "boolean", read: (state: State) => state.done, write: async (_client: Client, _value: boolean) => {} });
   readonly control = new FormControl("", { nonNullable: true });
-  readonly titleForm = form(runicFieldModel(this.title), path => validateRunicField(path, this.title));
+  readonly titleForm = form(raxFieldModel(this.title), path => validateRaxField(path, this.title));
 }
 void bootstrapApplication(ConsumerRoot, { providers: [provideZonelessChangeDetection()] });
 `, "utf8");

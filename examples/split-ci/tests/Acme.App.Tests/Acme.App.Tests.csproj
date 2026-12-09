@@ -6,10 +6,10 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="TUnit" />
-    <PackageReference Include="Runic.Application.Testing" />
+    <PackageReference Include="RunicArtifex.Application.Testing" />
   </ItemGroup>
   <ItemGroup>
     <!-- The tests need the application's assembly, not its built frontend. -->
-    <ProjectReference Include="../../src/Acme.App/Acme.App.csproj" AdditionalProperties="RunicApplicationFrontendBuildEnabled=false" />
+    <ProjectReference Include="../../src/Acme.App/Acme.App.csproj" AdditionalProperties="RaxApplicationFrontendBuildEnabled=false" />
   </ItemGroup>
 </Project>

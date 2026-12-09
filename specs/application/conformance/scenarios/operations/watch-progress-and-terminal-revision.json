@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.watch-progress-and-terminal-revision.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer","client"],
   "description": "A started operation is watched: progress is pushed at most every 100 ms, and the terminal status carries the revision of the frame with the operation's effects, which comes first.",

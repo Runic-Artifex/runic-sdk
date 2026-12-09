@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <!-- The -windows assembly has the same API and selects only the Windows provider,
+         so Windows-only applications, such as every WPF application, do not ship the
+         Linux and macOS providers and their dependencies. -->
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks);$(RaxLibraryWindowsTargetFrameworks)</TargetFrameworks>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Application.Views.Desktop</PackageId>
+    <Description>Runic Window and View host adapter for Runic Desktop.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The experimental rax-host/1 API links its RAXDESK103 entry at the release tag. -->
+    <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>
+    <!-- The package uses its own experimental rax-host/1 API. -->
+    <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
+    <!-- A host starts each guest application with posix_spawn in a process group of its own on Linux and macOS. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' != 'windows'">
+    <DefineConstants>$(DefineConstants);RAX_PORTABLE_PLATFORMS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The WPF windows' services check drag data with the rules every drag source shares. -->
+    <Compile Include="../RunicArtifex.Platform/DesktopDragRules.cs" Link="Shared/DesktopDragRules.cs" />
+    <ProjectReference Include="../RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <!-- The Bridge transport uses RunicArtifex.Desktop's internal presentation transport (InternalsVisibleTo); packing pins
+         the exact version (eng/build/README.md). -->
+    <ProjectReference Include="../RunicArtifex.Desktop/RunicArtifex.Desktop.csproj" />
+    <ProjectReference Include="../RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+    <!-- dotnet rax dev without a development server serves the frontend output directory live (DevelopmentAssets). -->
+    <ProjectReference Include="../RunicArtifex.Assets.Desktop/RunicArtifex.Assets.Desktop.csproj" />
+    <!-- DesktopPlatformServices selects one provider at run time; a provider loads native libraries only when used. -->
+    <ProjectReference Include="../RunicArtifex.Platform.Windows/RunicArtifex.Platform.Windows.csproj" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Desktop.Tests" />
+    <!-- The WPF host and child view pass their loggers to the transport and lend the application's factory (LentLoggerFactory). -->
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Wpf" />
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Wpf.Tests" />
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.Wpf.Windows.Tests" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="build/RunicArtifex.Application.Views.Desktop.props" Pack="true" PackagePath="buildTransitive/RunicArtifex.Application.Views.Desktop.props" />
+    <None Include="build/RunicArtifex.Application.Views.Desktop.targets" Pack="true" PackagePath="buildTransitive/RunicArtifex.Application.Views.Desktop.targets" />
+    <None Include="www/rax-desktop-views.js" Pack="true" PackagePath="www/rax-desktop-views.js" />
+  </ItemGroup>
+  <ItemGroup Condition="'$([MSBuild]::GetTargetPlatformIdentifier($(TargetFramework)))' != 'windows'">
+    <ProjectReference Include="../RunicArtifex.Platform.MacOS/RunicArtifex.Platform.MacOS.csproj" />
+    <ProjectReference Include="../RunicArtifex.Platform.Linux/RunicArtifex.Platform.Linux.csproj" />
+    <ProjectReference Include="../RunicArtifex.Platform.Linux.Gtk4/RunicArtifex.Platform.Linux.Gtk4.csproj" />
+    <ProjectReference Include="../RunicArtifex.Platform.Linux.Portal/RunicArtifex.Platform.Linux.Portal.csproj" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

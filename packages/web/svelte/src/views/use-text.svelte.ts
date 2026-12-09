@@ -1,8 +1,8 @@
 import { createSubscriber } from "svelte/reactivity";
 import {
-  onWindowLocale, resolveText, subscribeText, textLocale, windowLocale, type FieldError, type RunicInstance, type TextReference,
+  onWindowLocale, resolveText, subscribeText, textLocale, windowLocale, type FieldError, type RaxInstance, type TextReference,
 } from "@runic-artifex/views";
-import { getRunicInstance } from "./instance.js";
+import { getRaxInstance } from "./instance.js";
 
 export interface TextHandle {
   /** The text in the window's language. A reactive property. */
@@ -33,7 +33,7 @@ export interface WindowLocaleHandle {
  * ```
  */
 export function useText(source: () => TextReference | FieldError | string | null | undefined, fallback?: () => string | undefined): TextHandle {
-  const instance = getRunicInstance();
+  const instance = getRaxInstance();
   let version = $state(0);
   $effect.pre(() => instance.run(() => subscribeText(() => { version++; })));
   const current = $derived.by(() => {
@@ -46,16 +46,16 @@ export function useText(source: () => TextReference | FieldError | string | null
 
 /** Follows the window's locale (`windowLocale`) while its owner lives, for example to set `lang`. */
 export function useWindowLocale(): WindowLocaleHandle {
-  const instance = getRunicInstance();
+  const instance = getRaxInstance();
   let current = $state<string | null>(instance.run(windowLocale));
   $effect.pre(() => instance.run(() => onWindowLocale(next => { current = next; })));
   return { get current() { return current; } };
 }
 
 // One handle per Runic instance, created when it is first asked for.
-const textLocaleHandles = new WeakMap<RunicInstance, TextLocaleHandle>();
+const textLocaleHandles = new WeakMap<RaxInstance, TextLocaleHandle>();
 
-function textLocaleHandle(instance: RunicInstance): TextLocaleHandle {
+function textLocaleHandle(instance: RaxInstance): TextLocaleHandle {
   let handle = textLocaleHandles.get(instance);
   if (!handle) {
     const subscribe = createSubscriber(update => instance.run(() => subscribeText(update)));
@@ -82,5 +82,5 @@ function textLocaleHandle(instance: RunicInstance): TextLocaleHandle {
  * ```
  */
 export function useTextLocale(): TextLocaleHandle {
-  return textLocaleHandle(getRunicInstance());
+  return textLocaleHandle(getRaxInstance());
 }

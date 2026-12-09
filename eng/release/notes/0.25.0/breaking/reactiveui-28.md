@@ -1,5 +1,5 @@
-- **The ReactiveUI adapters move to ReactiveUI 28 (D088.5).** `Runic.Application.Views.ReactiveUI`,
-  `Runic.Application.Views.ReactiveUI.Reactive`, `Runic.Navigation.ReactiveUI` and `Runic.Navigation.ReactiveUI.Reactive`
+- **The ReactiveUI adapters move to ReactiveUI 28 (D088.5).** `RunicArtifex.Application.Views.ReactiveUI`,
+  `RunicArtifex.Application.Views.ReactiveUI.Reactive`, `RunicArtifex.Navigation.ReactiveUI` and `RunicArtifex.Navigation.ReactiveUI.Reactive`
   require `ReactiveUI`, `ReactiveUI.Core` and `ReactiveUI.Reactive` `[28.1.0, 29)` (was `[26.0.1, 27)`),
   `ReactiveUI.Binding` and `ReactiveUI.Binding.Reactive` `[12.2.0, 13)` (was `[9.1.0, 10)`), and
   `ReactiveUI.Primitives`, `ReactiveUI.Primitives.Reactive` and `ReactiveUI.Disposables` `[10.4.1, 11)` (was
@@ -35,5 +35,5 @@
   - Rebuild libraries that use the adapters against 0.25 and ReactiveUI 28, as with every Runic release: Runic
     packages reference each other at their exact release.
 
-  [The adapter's ReactiveUI 28 notes](../../../packages/dotnet/Runic.Application.Views.ReactiveUI/README.md#reactiveui-28)
+  [The adapter's ReactiveUI 28 notes](../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md#reactiveui-28)
   have the details.

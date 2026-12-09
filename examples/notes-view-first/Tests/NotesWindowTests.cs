@@ -1,9 +1,9 @@
 using Microsoft.Extensions.Time.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using NotesWindowViews;
-using Runic.Application.Testing;
-using Runic.Application.Views;
-using Runic.Navigation;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
 using TUnit.Assertions.Enums;
 
 namespace NotesViewFirst.Tests;
@@ -18,7 +18,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
     public NotesWindowTests() => _window = new TestWindow(_clock);
 
     private AsyncServiceScope Scope => _window.Scope;
-    private RunicWindowTestHost<ShellViewModel> Host => _window.Host;
+    private RaxWindowTestHost<ShellViewModel> Host => _window.Host;
 
     [Test]
     public async Task The_window_opens_on_home_with_stable_content_routes()
@@ -42,13 +42,13 @@ public sealed class NotesWindowTests : IAsyncDisposable
         editor.Set(vm => vm.Body, "Milk, eggs").ThrowIfFailed();
 
         var save = editor.Start(vm => vm.SaveCommand);
-        await Assert.That(save.Admission).IsEqualTo(RunicOperationAdmissionKind.Accepted);
+        await Assert.That(save.Admission).IsEqualTo(RaxOperationAdmissionKind.Accepted);
         await Assert.That(editor.Snapshot().IsExecuting(vm => vm.SaveCommand)).IsTrue();
-        await Assert.That(save.GetStatus().Kind).IsEqualTo(RunicOperationStatusKind.Running);
+        await Assert.That(save.GetStatus().Kind).IsEqualTo(RaxOperationStatusKind.Running);
 
         // Storage takes 250 ms of the test clock.
         _clock.Advance(TimeSpan.FromMilliseconds(250));
-        await Assert.That((await save.WaitAsync()).Kind).IsEqualTo(RunicOperationStatusKind.Succeeded);
+        await Assert.That((await save.WaitAsync()).Kind).IsEqualTo(RaxOperationStatusKind.Succeeded);
         var saved = editor.Snapshot();
         await Assert.That(saved.Read(vm => vm.SavedMessage)).IsEqualTo("Saved Groceries");
         await Assert.That(saved.Read(vm => vm.IsDirty)).IsFalse();
@@ -87,7 +87,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
 
         // The operation path reports the same failure.
         var status = await editor.Start(vm => vm.SaveCommand).WaitAsync();
-        await Assert.That(status.Kind).IsEqualTo(RunicOperationStatusKind.DomainFailed);
+        await Assert.That(status.Kind).IsEqualTo(RaxOperationStatusKind.DomainFailed);
         await Assert.That(status.Failure?.GetProperty("$case").GetString()).IsEqualTo("titleTaken");
     }
 
@@ -107,8 +107,8 @@ public sealed class NotesWindowTests : IAsyncDisposable
 
         await Assert.That(state.Keys(vm => vm.RecentNotes)).IsEquivalentTo(["Groceries", "Ideas"], CollectionOrdering.Matching);
         await Assert.That(tracker.FullStates).IsEqualTo(0);
-        await Assert.That(tracker.Changes).Contains(change => change.Kind == RunicCollectionChangeKind.Replace && change.Keys.SequenceEqual(["Groceries"]));
-        await Assert.That(tracker.Changes).Contains(change => change.Kind == RunicCollectionChangeKind.Move && change.Index == 0);
+        await Assert.That(tracker.Changes).Contains(change => change.Kind == RaxCollectionChangeKind.Replace && change.Keys.SequenceEqual(["Groceries"]));
+        await Assert.That(tracker.Changes).Contains(change => change.Kind == RaxCollectionChangeKind.Move && change.Index == 0);
         // The applied frames match the state .NET holds.
         tracker.Verify();
     }
@@ -127,7 +127,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
         await Assert.That(dialog.Snapshot().Read(vm => vm.Message)).IsEqualTo("Discard the unsaved edits and return Home?");
 
         (await dialog.ExecuteAsync(vm => vm.ConfirmCommand)).ThrowIfFailed();
-        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RunicOperationStatusKind.Succeeded);
+        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RaxOperationStatusKind.Succeeded);
         var shell = Host.Root.Snapshot();
         await Assert.That(shell.Reference(vm => vm.Dialog)).IsNull();
         await Assert.That(shell.Reference(vm => vm.Main)?.Kind).IsEqualTo("home");
@@ -148,7 +148,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
         var leaving = Host.Root.View<SidebarViewModel>(vm => vm.Sidebar).Start(vm => vm.OpenHomeCommand);
         await WhenAsync(Navigation.Dialog, () => Navigation.Dialog.Current is not null);
         (await Host.Root.View<ConfirmNavigationViewModel>(vm => vm.Dialog).ExecuteAsync(vm => vm.CancelCommand)).ThrowIfFailed();
-        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RunicOperationStatusKind.Succeeded);
+        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RaxOperationStatusKind.Succeeded);
 
         await Assert.That(Navigation.Main.CurrentEntry).IsSameReferenceAs(entry);
         await Assert.That(entry.State).IsEqualTo(NavigationEntryState.Active);
@@ -228,7 +228,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
         await Assert.That(Navigation.Main.Current?.GetType()).IsEqualTo(typeof(DocumentViewModel));
         await Assert.That(Navigation.Main.History).HasSingleItem();
 
-        await Scope.ServiceProvider.GetRequiredService<IRunicModelContext>().InvokeAsync(() => Editor.Title = "Draft");
+        await Scope.ServiceProvider.GetRequiredService<IRaxModelContext>().InvokeAsync(() => Editor.Title = "Draft");
         var leaving = Navigation.OpenHomeAsync();
         await WhenAsync(Navigation.Dialog, () => Navigation.Dialog.Current is not null);
         var dialog = Navigation.Dialog.CurrentEntry!;
@@ -272,7 +272,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
         await Assert.That(documentView.Snapshot().Read(vm => vm.ActivePane)).IsEqualTo(DocumentPane.Editor);
 
         (await Host.Root.View<ConfirmNavigationViewModel>(vm => vm.Dialog).ExecuteAsync(vm => vm.CancelCommand)).ThrowIfFailed();
-        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RunicOperationStatusKind.Succeeded);
+        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RaxOperationStatusKind.Succeeded);
         await Assert.That(sidebar.Snapshot().CanExecute(vm => vm.OpenHomeCommand)).IsTrue();
         await Assert.That(documentView.Snapshot().CanExecute(vm => vm.ShowPreviewCommand)).IsTrue();
     }
@@ -331,7 +331,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
             var leaving = Host.Root.View<SidebarViewModel>(vm => vm.Sidebar).Start(vm => vm.OpenHomeCommand);
             await WhenAsync(Navigation.Dialog, () => Navigation.Dialog.Current is not null);
             (await Host.Root.View<ConfirmNavigationViewModel>(vm => vm.Dialog).ExecuteAsync(vm => vm.ConfirmCommand)).ThrowIfFailed();
-            await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RunicOperationStatusKind.Succeeded);
+            await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RaxOperationStatusKind.Succeeded);
         }
         finally { Navigation.Main.PropertyChanged -= OnMainChanged; }
         await Assert.That(Navigation.Main.Current?.GetType()).IsEqualTo(typeof(HomeViewModel));
@@ -370,7 +370,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
         await WhenAsync(Navigation.Dialog, () => Navigation.Dialog.Current is not null);
         Navigation.Dialog.PropertyChanged += Supersede;
         (await Host.Root.View<ConfirmNavigationViewModel>(vm => vm.Dialog).ExecuteAsync(vm => vm.ConfirmCommand)).ThrowIfFailed();
-        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RunicOperationStatusKind.Succeeded);
+        await Assert.That((await leaving.WaitAsync()).Kind).IsEqualTo(RaxOperationStatusKind.Succeeded);
         await Assert.That(await superseding.Task.WaitAsync(TimeSpan.FromSeconds(10))).IsTypeOf<NavigationResult<IMainViewModel>.Rejected>();
         await Assert.That(Navigation.Main.Current).IsSameReferenceAs(document);
         await Assert.That(Editor.IsDirty).IsTrue();
@@ -391,7 +391,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
                 ? throw new InvalidOperationException("The preview is unavailable.")
                 : new PreviewViewModel(provider.GetRequiredService<EditorViewModel>())));
         var navigation = window.Scope.ServiceProvider.GetRequiredService<WorkspaceNavigation>();
-        var navigator = window.Scope.ServiceProvider.GetRequiredService<RunicNavigator>();
+        var navigator = window.Scope.ServiceProvider.GetRequiredService<RaxNavigator>();
         var sidebar = window.Host.Root.View<SidebarViewModel>(vm => vm.Sidebar);
 
         (await sidebar.ExecuteAsync(vm => vm.OpenNotesCommand)).ThrowIfFailed();
@@ -423,7 +423,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
     public async ValueTask DisposeAsync() => await _window.DisposeAsync();
 
     private WorkspaceNavigation Navigation => Scope.ServiceProvider.GetRequiredService<WorkspaceNavigation>();
-    private RunicNavigator Navigator => Scope.ServiceProvider.GetRequiredService<RunicNavigator>();
+    private RaxNavigator Navigator => Scope.ServiceProvider.GetRequiredService<RaxNavigator>();
     private EditorViewModel Editor => Scope.ServiceProvider.GetRequiredService<EditorViewModel>();
 
     // Completes when the condition holds, checked after each change the region raises.
@@ -446,7 +446,7 @@ public sealed class NotesWindowTests : IAsyncDisposable
         }
     }
 
-    private async Task<RunicViewDriver<EditorViewModel>> OpenEditorAsync()
+    private async Task<RaxViewDriver<EditorViewModel>> OpenEditorAsync()
     {
         var sidebar = Host.Root.View<SidebarViewModel>(vm => vm.Sidebar);
         (await sidebar.ExecuteAsync(vm => vm.OpenNotesCommand)).ThrowIfFailed();
@@ -466,18 +466,18 @@ internal sealed class TestWindow : IAsyncDisposable
         var services = new ServiceCollection()
             .AddSingleton<TimeProvider>(clock)
             .AddNotes()
-            .AddRunicViews();
+            .AddRaxViews();
         configure?.Invoke(services);
         _services = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
         Scope = _services.CreateAsyncScope();
         // Resolves the shell, its generated Bridge, the View locator and the model
         // context the navigator shares from the window's scope.
-        Host = RunicWindowTestHost.Create<ShellViewModel>(Scope.ServiceProvider,
-            new RunicWindowTestHostOptions { TimeProvider = clock });
+        Host = RaxWindowTestHost.Create<ShellViewModel>(Scope.ServiceProvider,
+            new RaxWindowTestHostOptions { TimeProvider = clock });
     }
 
     public AsyncServiceScope Scope { get; }
-    public RunicWindowTestHost<ShellViewModel> Host { get; }
+    public RaxWindowTestHost<ShellViewModel> Host { get; }
 
     public async ValueTask DisposeAsync()
     {

@@ -1,20 +1,20 @@
 using System.Windows.Input;
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 #if SYSTEM_REACTIVE
 using ReactiveUI.Reactive;
-using Runic.Navigation.ReactiveUI.Reactive;
+using RunicArtifex.Navigation.ReactiveUI.Reactive;
 using FlavorUnit = System.Reactive.Unit;
 #else
 using ReactiveUI;
-using Runic.Navigation.ReactiveUI;
+using RunicArtifex.Navigation.ReactiveUI;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 #endif
 
 // A consumer of the packed navigation ReactiveUI adapter and nothing else from Runic: no
-// Runic.Application.Views, generator or host (package-smoke.mjs checks the restored graph). Model-context
-// scheduling comes from Runic.Application.Views.ReactiveUI, so this consumer uses ReactiveUI's default scheduler.
-await using var context = new RunicModelContext();
-await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+// RunicArtifex.Application.Views, generator or host (package-smoke.mjs checks the restored graph). Model-context
+// scheduling comes from RunicArtifex.Application.Views.ReactiveUI, so this consumer uses ReactiveUI's default scheduler.
+await using var context = new RaxModelContext();
+await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
 var region = navigator.CreateRegion<string>(new object(), NavigationTarget.Borrow("home"));
 var seen = new List<string?>();
 using var subscription = region.WhenCurrentChanged().Subscribe(new Observer<string?>(seen.Add));

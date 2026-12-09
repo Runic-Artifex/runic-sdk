@@ -293,7 +293,7 @@ test("the self-containment check finds what it is for", () => {
   assert.match(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { connect: "c1", page: "p1" }] }).join(), /p1 is used before a step creates it/);
   assert.match(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { load: "p1" }, { connect: "c1", page: "p1" },
     { answer: { request: "u1", status: 410 } }] }).join(), /u1 is used before a step creates it/);
-  assert.match(scenarioProblems({ ...application, contract: { id: "runic-host", version: 1 }, steps: [{ start: { application: true } }, { load: "p1" },
+  assert.match(scenarioProblems({ ...application, contract: { id: "rax-host", version: 1 }, steps: [{ start: { application: true } }, { load: "p1" },
     { connect: "c1", page: "p1" }, { request: { ...upload, hold: "u1" } }, { answer: { request: "u1" } }] }).join(), /checks desktop-application/);
   assert.match(scenarioProblems({ ...application, steps: [{ start: { application: true } }, { load: "p1" }, { connect: "c1", page: "p1" },
     { request: { ...upload, hold: "u1" } }, { answer: { request: "u1" } }, { expect: { devServer: [] } }] }).join(), /arranges its answers/);
@@ -309,6 +309,6 @@ test("the proof example in the specification is HMAC-SHA256 of its nonce and key
   const nonce = Buffer.from(Array.from({ length: 32 }, (_, i) => i));
   const key = Buffer.from(Array.from({ length: 32 }, (_, i) => 32 + i)).toString("base64url");
   const proof = label => createHmac("sha256", nonce).update(`${label} ${key}`, "ascii").digest("base64url");
-  for (const value of [nonce.toString("base64url"), key, proof("runic-host/1 host"), proof("runic-host/1 guest")])
+  for (const value of [nonce.toString("base64url"), key, proof("rax-host/1 host"), proof("rax-host/1 guest")])
     assert.ok(spec.includes(`\`${value}\``), `host-protocol.md does not give ${value}`);
 });

@@ -7,7 +7,7 @@ TypeScript page that shows and changes the ViewModel's state.
 | --- | --- |
 | [`CounterViewModel.cs`](CounterViewModel.cs) | A CommunityToolkit.Mvvm ViewModel with a `Count`, a writable `Step`, and an `Increment` command. |
 | [`CounterWindow.cs`](CounterWindow.cs) | A one-line partial `CounterWindow` that tells the build to generate a client for `CounterViewModel`. |
-| [`Program.cs`](Program.cs) | Registers the ViewModel, calls `AddRunicViews()`, opens `CounterWindow` with `host.OpenWindowAsync<CounterWindow>()`, and waits until it closes. |
+| [`Program.cs`](Program.cs) | Registers the ViewModel, calls `AddRaxViews()`, opens `CounterWindow` with `host.OpenWindowAsync<CounterWindow>()`, and waits until it closes. |
 | [`Frontend/src/app.ts`](Frontend/src/app.ts) | Calls `connectCounter()`, renders each snapshot, calls `increment()`, and writes `step` with `setStep()`. |
 
 `dotnet build` compiles the C# project, inspects `CounterWindow`, and writes
@@ -16,8 +16,8 @@ frontend and copies it to `www/` next to the application. This example commits
 the generated file so the frontend type-checks before the first build; a
 generated starter ignores it instead.
 
-`RunicCsWebUiHost.Run` starts CS-WebUI, and `host.OpenWindowAsync<CounterWindow>()`
-opens the Window with `index.html`, the default `RunicWindowOptions.StartPage`.
+`RaxCsWebUiHost.Run` starts CS-WebUI, and `host.OpenWindowAsync<CounterWindow>()`
+opens the Window with `index.html`, the default `RaxWindowOptions.StartPage`.
 `window.WaitForCloseAsync()` returns when the user closes it. CS-WebUI uses an
 installed browser in app mode (Chrome, Edge or another Chromium-based browser
 works best), then the default browser, then the platform WebView. The
@@ -25,7 +25,7 @@ works best), then the default browser, then the platform WebView. The
 the Runic Desktop host for applications that need native windows.
 
 `Frontend/index.html` loads `webui.js`, which CS-WebUI serves, and
-`runic-views.js`, the Views client that `Runic.Application.Views.CsWebUi`
+`rax-views.js`, the Views client that `RunicArtifex.Application.Views.CsWebUi`
 copies into `www/`. The page names no host:
 [First Window on Runic Desktop](../first-window-desktop/README.md) serves the
 same page with that host's client. Its `<meta>` Content-Security-Policy allows
@@ -40,12 +40,12 @@ bun run example:first-window
 ```
 
 On Linux with Nix, prefix commands with `direnv exec .` to use the SDK's
-locked environment. Set `RUNIC_APPLICATION_SERVE_ONLY=1` to start the local
+locked environment. Set `RAX_APPLICATION_SERVE_ONLY=1` to start the local
 server without opening a browser; the application prints
-`RUNIC_APPLICATION_URL=<url>` and stops when it reads a line from standard input.
-The [serve-only protocol](../../packages/dotnet/Runic.Application.Views.Desktop/README.md#automation)
+`RAX_APPLICATION_URL=<url>` and stops when it reads a line from standard input.
+The [serve-only protocol](../../packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#automation)
 describes it in full, and
-[`RunicServeOnlyApplication`](../../packages/dotnet/Runic.Application.Testing/README.md#the-whole-application-in-a-browser)
+[`RaxServeOnlyApplication`](../../packages/dotnet/RunicArtifex.Application.Testing/README.md#the-whole-application-in-a-browser)
 runs it from a .NET browser test.
 
 ## Copy it into your own project
@@ -58,7 +58,7 @@ folder, then replace the `Import` and `ProjectReference` lines in
 ```xml
 <ItemGroup>
   <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-  <PackageReference Include="Runic.Application.Views.CsWebUi" Version="<VERSION>" />
+  <PackageReference Include="RunicArtifex.Application.Views.CsWebUi" Version="<VERSION>" />
   <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.15" />
 </ItemGroup>
 ```

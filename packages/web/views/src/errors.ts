@@ -1,6 +1,6 @@
 /**
  * Why a Bridge call did not complete. `unavailable` means no host installed
- * `window.__runicBridge`; `timeout` means a Bridge exists but did not connect in time.
+ * `window.__raxBridge`; `timeout` means a Bridge exists but did not connect in time.
  * `disconnected` means the Bridge itself is not connected to .NET (the client decides
  * this; .NET never sends it); `released` means the Bridge is connected but .NET or the
  * page released this View, for example because navigation replaced it.
@@ -45,7 +45,7 @@ export function decodeFailureDetail(value: unknown): BridgeFailureDetail | undef
 export interface BridgeErrorOptions {
   /** The underlying error, kept as `error.cause`. */
   readonly cause?: unknown;
-  /** The View route of the request that failed, such as `counter`, or `runic.menu-bar`. */
+  /** The View route of the request that failed, such as `counter`, or `rax.menu-bar`. */
   readonly route?: string;
   readonly detail?: BridgeFailureDetail;
   /** What refines `kind`, such as `unavailable` for a `rejected` command. */
@@ -54,8 +54,8 @@ export interface BridgeErrorOptions {
 
 // Brands are registered symbols, so `instanceof` also holds for an error
 // created by another copy of this package on the same page.
-const bridgeErrorBrand = Symbol.for("runic.views.BridgeError");
-const uncertainBrand = Symbol.for("runic.views.BridgeOperationUncertainError");
+const bridgeErrorBrand = Symbol.for("rax.views.BridgeError");
+const uncertainBrand = Symbol.for("rax.views.BridgeOperationUncertainError");
 
 function branded(value: unknown, brand: symbol): boolean {
   return typeof value === "object" && value !== null && (value as Record<symbol, unknown>)[brand] === true;

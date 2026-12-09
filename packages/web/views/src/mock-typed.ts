@@ -22,7 +22,7 @@ import {
   type MockView,
 } from "./mock-bridge.js";
 import type { MockQueryLoad } from "./mock-query.js";
-import type { QueryCollectionQuery, RunicQuery } from "./query.js";
+import type { QueryCollectionQuery, RaxQuery } from "./query.js";
 
 /** The wire form of a content reference in a mock state, such as `{ kind: "editor", id: "1" }`. */
 export interface MockReference<TKind extends string = string> {
@@ -139,7 +139,7 @@ export interface MockTypedQuerySource<TRow> {
   /** Custom filters by name: whether a row passes with the filter's `value`. */
   readonly custom?: Readonly<Record<string, (row: TRow, value: unknown) => boolean>>;
   /** The query the collection starts with. */
-  readonly query?: RunicQuery;
+  readonly query?: RaxQuery;
 }
 
 /** A query collection of a typed mock: its rows, and the loads the page asked for. */
@@ -211,7 +211,7 @@ export interface MockTypedView<TState, TClient, TKind extends string = string> {
   /** Publishes the collection edits and updates made by `edit` as one frame. */
   batch(edit: () => void): void;
   /**
-   * Begins a new presentation epoch (presentation-epoch/1), as `RunicPresentation.Renew` does: scoped commands the
+   * Begins a new presentation epoch (presentation-epoch/1), as `RaxPresentation.Renew` does: scoped commands the
    * page issued for the earlier one answer `superseded`. See `MockView.renew`.
    */
   renew(): void;
@@ -254,7 +254,7 @@ export interface MockTypedViewSpec {
   readonly commands?: Readonly<Record<string, { readonly member: string; readonly decodeInput?: (wire: unknown) => unknown;
     readonly available?: string; readonly encodeFailure?: (value: unknown) => unknown }>>;
   /**
-   * Wire names of scoped commands (`[RunicPresentationScoped]`). The mock, like a producer, checks the epoch of every
+   * Wire names of scoped commands (`[RaxPresentationScoped]`). The mock, like a producer, checks the epoch of every
    * `command` that carries one, so it needs no list; generated mocks may state it.
    */
   readonly scopedCommands?: readonly string[];

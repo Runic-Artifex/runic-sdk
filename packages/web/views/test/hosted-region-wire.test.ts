@@ -3,11 +3,11 @@ import { test } from "node:test";
 import { readPush } from "../dist/protocol.js";
 
 // hosted-regions/1: the runtime reads the feature's pushes as window pushes, and drops malformed ones.
-const content = { kind: "hosted-region-content", name: "check", embedding: "frame", src: "http://[::1]:40117/_runic_frame/x", title: null, allow: "" };
+const content = { kind: "hosted-region-content", name: "check", embedding: "frame", src: "http://[::1]:40117/_rax_frame/x", title: null, allow: "" };
 // region-component/1: the guest's module, its surface's WebSocket address and the component token.
 const component = {
   kind: "hosted-region-content", name: "check", embedding: "component",
-  module: "http://127.0.0.1:40117/w1/_runic_component/component.js", url: "ws://127.0.0.1:40117/w1/_webui_ws_connect", token: "t".repeat(43),
+  module: "http://127.0.0.1:40117/w1/_rax_component/component.js", url: "ws://127.0.0.1:40117/w1/_webui_ws_connect", token: "t".repeat(43),
 };
 
 test("hosted region pushes are window pushes without a route", () => {

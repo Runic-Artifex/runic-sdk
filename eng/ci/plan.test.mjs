@@ -74,18 +74,18 @@ test('shared or unowned inputs run everything', () => {
 });
 
 test('package READMEs and fixtures are build inputs, not documentation', () => {
-  for (const file of ['packages/web/views/README.md', 'packages/dotnet/Runic.Desktop/README.md',
-    'tools/Runic.Application.Templates/content/runic-app/README.md', 'tests/fixtures/application/experiments/notes.md'])
+  for (const file of ['packages/web/views/README.md', 'packages/dotnet/RunicArtifex.Desktop/README.md',
+    'tools/RunicArtifex.Application.Templates/content/rax-app/README.md', 'tests/fixtures/application/experiments/notes.md'])
     assert.notDeepEqual(plan([file]).skip, skippableJobs, file);
 });
 
 test('Markdown needs no Windows or macOS leg, even in a component with platform rules', () => {
-  for (const file of ['packages/dotnet/Runic.Desktop/README.md', 'packages/dotnet/Runic.Application.Views/README.md',
-    'packages/dotnet/Runic.Platform.Windows/README.md', 'tests/native/Runic.Packaging.Probe/README.md', 'eng/ci/README.md'])
+  for (const file of ['packages/dotnet/RunicArtifex.Desktop/README.md', 'packages/dotnet/RunicArtifex.Application.Views/README.md',
+    'packages/dotnet/RunicArtifex.Platform.Windows/README.md', 'tests/native/RunicArtifex.Packaging.Probe/README.md', 'eng/ci/README.md'])
     assert.deepEqual(affectedPlatforms([file]).platforms, [], file);
-  assert.deepEqual(affectedPlatforms(['packages/dotnet/Runic.Desktop/README.md', 'packages/dotnet/Runic.Desktop/DesktopMenu.cs']).platforms, platforms);
+  assert.deepEqual(affectedPlatforms(['packages/dotnet/RunicArtifex.Desktop/README.md', 'packages/dotnet/RunicArtifex.Desktop/DesktopMenu.cs']).platforms, platforms);
   // The analyzers' release tracking files are compiler inputs (AdditionalFiles), not documentation.
-  assert.deepEqual(affectedPlatforms(['packages/dotnet/Runic.Platform.Analyzers/AnalyzerReleases.Unshipped.md']).platforms, ['win-x64']);
+  assert.deepEqual(affectedPlatforms(['packages/dotnet/RunicArtifex.Platform.Analyzers/AnalyzerReleases.Unshipped.md']).platforms, ['win-x64']);
 });
 
 test('a Views runtime change runs its consumers, packages, templates and native apps', () => {
@@ -99,7 +99,7 @@ test('a Views runtime change runs its consumers, packages, templates and native 
 });
 
 test('a desktop change runs native checks and every dependent component', () => {
-  const result = plan(['packages/dotnet/Runic.Desktop/DesktopSurface.cs']);
+  const result = plan(['packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs']);
   // The navigation engine stays independent, but the hybrid WPF host consumes Desktop.
   assert.deepEqual(result.skip, []);
   assert.deepEqual(result.managed, managedGroups.filter(group => group !== 'navigation'));
@@ -110,47 +110,47 @@ test('template and Svelte changes run their lanes without unrelated suites', () 
   for (const job of ['package-consumers', 'templates']) assert.ok(runs(templates, job), job);
   for (const job of ['web', 'views', 'native']) assert.ok(!runs(templates, job), job);
   assert.equal(templates.frameworks, false);
-  assert.deepEqual(templates.managed, ['platform'], 'only the group holding Runic.Create.Tests');
+  assert.deepEqual(templates.managed, ['platform'], 'only the group holding RunicArtifex.Create.Tests');
 
   const svelte = plan(['packages/web/svelte/src/index.ts']);
   for (const job of ['web', 'views', 'templates', 'native']) assert.ok(runs(svelte, job), job);
   assert.ok(svelte.frameworks);
   assert.deepEqual(svelte.web.sort(), ['svelte', 'sveltekit']);
-  assert.deepEqual(svelte.managed, ['platform'], 'templates holds Runic.Create.Tests');
+  assert.deepEqual(svelte.managed, ['platform'], 'templates holds RunicArtifex.Create.Tests');
 });
 
 test('the packaging job runs for the packaging recipes, their probe and the platform and Views packages only', () => {
-  for (const file of ['tools/Runic.Application.Templates/content/runic-app/packaging/windows/AppxManifest.xml',
-    'tools/Runic.Application.Templates/content/runic-app/ApplicationIdentity.cs', 'tests/native/Runic.Packaging.Probe/Program.cs',
-    'packages/dotnet/Runic.Platform.Windows/WindowsPlatformProvider.cs', 'packages/dotnet/Runic.Desktop/DesktopSurface.cs',
-    'packages/dotnet/Runic.Application.Views/RunicWindowHost.cs', 'tools/dotnet-runic/Packaging/WindowsPackager.cs']) {
+  for (const file of ['tools/RunicArtifex.Application.Templates/content/rax-app/packaging/windows/AppxManifest.xml',
+    'tools/RunicArtifex.Application.Templates/content/rax-app/ApplicationIdentity.cs', 'tests/native/RunicArtifex.Packaging.Probe/Program.cs',
+    'packages/dotnet/RunicArtifex.Platform.Windows/WindowsPlatformProvider.cs', 'packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs',
+    'packages/dotnet/RunicArtifex.Application.Views/RaxWindowHost.cs', 'tools/RunicArtifex.Tool/Packaging/WindowsPackager.cs']) {
     const result = plan([file]);
     assert.ok(runs(result, 'packaging'), file);
   }
-  // dotnet runic package builds every package on its own OS; the tool's other commands need no Windows or macOS leg,
+  // dotnet rax package builds every package on its own OS; the tool's other commands need no Windows or macOS leg,
   // except the files that start programs (#1081).
-  assert.deepEqual(plan(['tools/dotnet-runic/Packaging/MacOSPackager.cs']).packaging.include.map(leg => leg.target), packagingLegs.map(leg => leg.target));
-  assert.deepEqual(plan(['tools/dotnet-runic/DoctorChecks.cs']).platforms, []);
-  const packagingOnly = plan(['tools/Runic.Application.Templates/content/runic-app/packaging/linux/flatpak.yml']);
+  assert.deepEqual(plan(['tools/RunicArtifex.Tool/Packaging/MacOSPackager.cs']).packaging.include.map(leg => leg.target), packagingLegs.map(leg => leg.target));
+  assert.deepEqual(plan(['tools/RunicArtifex.Tool/DoctorChecks.cs']).platforms, []);
+  const packagingOnly = plan(['tools/RunicArtifex.Application.Templates/content/rax-app/packaging/linux/flatpak.yml']);
   assert.ok(runs(packagingOnly, 'templates'), 'the recipes ship in the template package');
-  for (const file of ['tests/templates/Test-Templates.sh', 'tools/Runic.Application.Templates/content/runic-app/Program.cs',
+  for (const file of ['tests/templates/Test-Templates.sh', 'tools/RunicArtifex.Application.Templates/content/rax-app/Program.cs',
     'packages/web/svelte/src/index.ts'])
     assert.ok(!runs(plan([file]), 'packaging'), file);
 });
 
 test('the screen reader legs run for the embedded windows, the accessibility fixture and the probe only', () => {
   for (const path of screenReaderPaths) assert.ok(tracked(path).length > 0, `${path} matches no tracked file`);
-  for (const file of ['packages/dotnet/Runic.Desktop/DesktopSurface.cs', 'tests/native/Runic.Desktop.AccessibilityProbe/Program.cs',
-    'tests/native/Runic.Desktop.WebViewSmoke/AccessibilitySmoke.cs', 'packages/dotnet/Runic.Application.Views.Wpf/WpfPlatformServices.cs',
-    'tests/dotnet/Runic.Application.Views.Wpf.Windows.Tests/ScreenReaderChecks.cs']) {
+  for (const file of ['packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs', 'tests/native/RunicArtifex.Desktop.AccessibilityProbe/Program.cs',
+    'tests/native/RunicArtifex.Desktop.WebViewSmoke/AccessibilitySmoke.cs', 'packages/dotnet/RunicArtifex.Application.Views.Wpf/WpfPlatformServices.cs',
+    'tests/dotnet/RunicArtifex.Application.Views.Wpf.Windows.Tests/ScreenReaderChecks.cs']) {
     const result = plan([file]);
     assert.ok(runs(result, 'screen-readers'), file);
     assert.deepEqual(result['screen-readers'].include, screenReaderLegs, file);
   }
   // GTK 4 plans no Windows leg, so only Orca reads it.
-  for (const file of ['packages/dotnet/Runic.Desktop.Gtk4/GtkWindow.cs', 'tests/native/Runic.Desktop.Gtk4.Smoke/Program.cs'])
+  for (const file of ['packages/dotnet/RunicArtifex.Desktop.Gtk4/GtkWindow.cs', 'tests/native/RunicArtifex.Desktop.Gtk4.Smoke/Program.cs'])
     assert.deepEqual(plan([file])['screen-readers'].include, screenReaderLegs.filter(leg => !leg.platform), file);
-  for (const file of ['packages/dotnet/Runic.Platform.Linux.Portal/Portal.cs', 'packages/dotnet/Runic.Platform.Windows/WindowsPlatformProvider.cs',
+  for (const file of ['packages/dotnet/RunicArtifex.Platform.Linux.Portal/Portal.cs', 'packages/dotnet/RunicArtifex.Platform.Windows/WindowsPlatformProvider.cs',
     'packages/web/views/src/index.ts', 'docs/README.md'])
     assert.ok(!runs(plan([file]), 'screen-readers'), file);
   // Pushes to main run Orca; a base planner without screenReaders runs every planned leg.
@@ -160,14 +160,14 @@ test('the screen reader legs run for the embedded windows, the accessibility fix
   assert.deepEqual(planFor(parseAffected(JSON.stringify(older)))['screen-readers'].include, legsFor(screenReaderLegs, older.platforms));
 });
 
-test('the webkit-cdp job runs for dotnet runic dev, the Linux hosts, the template and its check only', () => {
+test('the webkit-cdp job runs for dotnet rax dev, the Linux hosts, the template and its check only', () => {
   for (const path of webKitCdpPaths) assert.ok(tracked(path).length > 0, `${path} matches no tracked file`);
-  for (const file of ['tools/dotnet-runic/WebKit/CdpPageSession.cs', 'tools/dotnet-runic/DevApplication.cs',
-    'packages/dotnet/Runic.Desktop/Internal/LinuxWebKitGtkHost.cs', 'packages/dotnet/Runic.Desktop.Gtk4/Gtk4WindowHostFactory.cs',
-    'tools/Runic.Application.Templates/content/runic-app/.vscode/launch.json', 'tests/webkit-cdp/dap-scenarios.mjs',
+  for (const file of ['tools/RunicArtifex.Tool/WebKit/CdpPageSession.cs', 'tools/RunicArtifex.Tool/DevApplication.cs',
+    'packages/dotnet/RunicArtifex.Desktop/Internal/LinuxWebKitGtkHost.cs', 'packages/dotnet/RunicArtifex.Desktop.Gtk4/Gtk4WindowHostFactory.cs',
+    'tools/RunicArtifex.Application.Templates/content/rax-app/.vscode/launch.json', 'tests/webkit-cdp/dap-scenarios.mjs',
     'tests/templates/check-webkit-cdp.mjs'])
     assert.ok(runs(plan([file]), 'webkit-cdp'), file);
-  for (const file of ['packages/dotnet/Runic.Platform.Windows/WindowsPlatformProvider.cs', 'packages/web/views/src/index.ts', 'docs/README.md'])
+  for (const file of ['packages/dotnet/RunicArtifex.Platform.Windows/WindowsPlatformProvider.cs', 'packages/web/views/src/index.ts', 'docs/README.md'])
     assert.ok(!runs(plan([file]), 'webkit-cdp'), file);
   // Pushes to main run it; a base planner without webKitCdp runs it.
   assert.ok(runs(planFor(everyLinuxJob(affected(['docs/README.md']))), 'webkit-cdp'));
@@ -177,16 +177,16 @@ test('the webkit-cdp job runs for dotnet runic dev, the Linux hosts, the templat
 });
 
 test('Windows administration changes run native checks', () => {
-  const result = plan(['packages/dotnet/Runic.Platform.Administration.Windows/Inspection.cs']);
+  const result = plan(['packages/dotnet/RunicArtifex.Platform.Administration.Windows/Inspection.cs']);
   assert.ok(runs(result, 'native'));
   assert.ok(runs(result, 'package-consumers'));
   assert.ok(!runs(result, 'views'));
 });
 
 test('the template definition the guided creator embeds runs the creator tests', () => {
-  const result = plan(['tools/Runic.Application.Templates/content/runic-app/.template.config/template.json']);
+  const result = plan(['tools/RunicArtifex.Application.Templates/content/rax-app/.template.config/template.json']);
   assert.ok(result.components.includes('templates'));
-  assert.ok(result.managed.includes('platform'), 'Runic.Create.Tests runs in the platform managed group');
+  assert.ok(result.managed.includes('platform'), 'RunicArtifex.Create.Tests runs in the platform managed group');
   assert.ok(runs(result, 'templates'));
 });
 
@@ -222,7 +222,7 @@ test('plan outputs are single-line GitHub outputs', () => {
 
 test('the npm packages that run in Node admit Node 24 and 26, and the node-26 job tests them on Node 26', () => {
   // D031.3; browser-only packages declare no engines.
-  assert.deepEqual(nodePackages(), ['vite-plugin-runic', 'sveltekit']);
+  assert.deepEqual(nodePackages(), ['vite-plugin-rax', 'sveltekit']);
   assert.equal(nodeEngines, '^24.18.0 || ^26.0.0');
   for (const entry of workspace.npm) {
     const manifest = JSON.parse(readFileSync(resolve(root, entry.path, 'package.json'), 'utf8'));
@@ -240,7 +240,7 @@ test('the npm packages that run in Node admit Node 24 and 26, and the node-26 jo
     assert.match(step.run, /node --version \| grep '\^v26\\\.'/);
   }
   assert.ok(runs(plan(['packages/web/sveltekit/src/index.ts']), 'node-26'));
-  assert.ok(runs(plan(['packages/web/vite-plugin-runic/src/index.ts']), 'node-26'));
+  assert.ok(runs(plan(['packages/web/vite-plugin-rax/src/index.ts']), 'node-26'));
   assert.equal(runs(plan(['packages/web/views-effect/src/index.ts']), 'node-26'), false);
   assert.equal(runs(plan(['README.md']), 'node-26'), false);
   assert.ok(runs(everything, 'node-26'));
@@ -316,10 +316,10 @@ test('component dependencies cover every project reference and workspace npm dep
 // Item transforms and paths built from these properties name restored packages,
 // generated output, pack staging or an external checkout (DynamicData fork,
 // CsWebUi), not another component's source. AotSizeModelsDirectory is the scaling suite's generated NativeAOT
-// fixture models under artifacts/ (tests/scaling/aot-size). _RunicDevTools* is dotnet-runic's stamped DevTools extension
-// manifest under obj/ (Runic.Application.Tool.csproj). _RunicDesktopApplicationIcon is the consuming application's own
-// package icon (Runic.Desktop.targets, sdk#1207).
-const unresolvable = /^(?:@\(|\$\((?:NuGetPackageRoot|_RunicDesktopApplicationIcon|AotSizeModelsDirectory|DynamicDataForkRoot|CsWebUiRepository|RunicPolicyIcon|RunicPackagingProbeExtraFiles\w*|TemplatePackContentRoot|_?RunicBridge\w*|_?RunicAssets\w*|_?RunicDevTools\w*|_?RunicPrivileged\w*|_?RunicDesktopNativeServer\w*|_?RunicNativeServer\w*)\))/;
+// fixture models under artifacts/ (tests/scaling/aot-size). _RaxDevTools* is RunicArtifex.Tool's stamped DevTools extension
+// manifest under obj/ (RunicArtifex.Application.Tool.csproj). _RaxDesktopApplicationIcon is the consuming application's own
+// package icon (RunicArtifex.Desktop.targets, sdk#1207).
+const unresolvable = /^(?:@\(|\$\((?:NuGetPackageRoot|_RaxDesktopApplicationIcon|AotSizeModelsDirectory|DynamicDataForkRoot|CsWebUiRepository|RaxPolicyIcon|RaxPackagingProbeExtraFiles\w*|TemplatePackContentRoot|_?RaxBridge\w*|_?RaxAssets\w*|_?RaxDevTools\w*|_?RaxPrivileged\w*|_?RaxDesktopNativeServer\w*|_?RaxNativeServer\w*)\))/;
 
 test('component dependencies cover MSBuild imports and cross-directory items', () => {
   for (const file of tracked('*.csproj', '*.props', '*.targets')) {
@@ -333,7 +333,7 @@ test('component dependencies cover MSBuild imports and cross-directory items', (
     for (const value of values) {
       const path = value.replaceAll('\\', '/')
         .replace(/\$\((?:MSBuildThisFileDirectory|MSBuildProjectDirectory)\)\/?/g, './')
-        .replace(/\$\(RunicSdkRoot\)\/?/g, `${relative(dirname(resolve(root, file)), root) || '.'}/`)
+        .replace(/\$\(RaxSdkRoot\)\/?/g, `${relative(dirname(resolve(root, file)), root) || '.'}/`)
         .replace(/\$\(Configuration\)/g, 'Release');
       if (/[$@]\(/.test(path)) {
         assert.match(path, unresolvable, `${file}: resolve ${value} or allow-list its property`);
@@ -348,21 +348,21 @@ test('component dependencies cover MSBuild imports and cross-directory items', (
 });
 
 test('every core solution project commits a NuGet lock file and no other lock files exist', () => {
-  const projects = [...readFileSync(resolve(root, 'RunicSdk.Core.slnx'), 'utf8').matchAll(/<Project Path="([^"]+)"/g)].map(([, path]) => path);
+  const projects = [...readFileSync(resolve(root, 'RunicArtifexSdk.Core.slnx'), 'utf8').matchAll(/<Project Path="([^"]+)"/g)].map(([, path]) => path);
   const shared = new Set(projects.map(dirname).filter((directory, index, all) => all.indexOf(directory) !== index));
   const expected = projects.map(path => shared.has(dirname(path))
     ? `${dirname(path)}/packages.${path.split('/').at(-1).replace(/\.csproj$/, '')}.lock.json`
     : `${dirname(path)}/packages.lock.json`).sort();
   for (const path of expected) assert.ok(existsSync(resolve(root, path)), `${path} is missing; run bun run lock:nuget`);
   // The Nix builder's fixtures are independent consumers outside the solution, restored for linux-x64 with their own
-  // lock files, which buildRunicApplication reads (nix/tests).
-  // The Flathub fixture is one too: dotnet runic package flathub generates its sources from its NativeAOT lock file.
+  // lock files, which buildRunicArtifexApplication reads (nix/tests).
+  // The Flathub fixture is one too: dotnet rax package flathub generates its sources from its NativeAOT lock file.
   const independent = path => path.startsWith('tests/fixtures/nix/') || path.startsWith('tests/fixtures/flathub/');
   assert.deepEqual(tracked('*packages.lock.json', '*packages.*.lock.json').filter(path => !independent(path)).sort(), expected);
 });
 
 test('a navigation engine change runs its own group and the application group that depends on it', () => {
-  const result = plan(['packages/dotnet/Runic.Navigation/RunicNavigator.cs']);
+  const result = plan(['packages/dotnet/RunicArtifex.Navigation/RaxNavigator.cs']);
   assert.ok(result.managed.includes('navigation'));
   assert.ok(result.managed.includes('application'));
   assert.ok(!result.managed.includes('assets'));
@@ -377,8 +377,8 @@ test('the standalone navigation consumer belongs to the navigation component', (
 
 test('the ReactiveUI navigation adapters belong to the navigation component', () => {
   for (const file of [
-    'packages/dotnet/Runic.Navigation.ReactiveUI/ReactiveNavigationRegionExtensions.cs',
-    'packages/dotnet/Runic.Navigation.ReactiveUI.Reactive/Runic.Navigation.ReactiveUI.Reactive.csproj',
+    'packages/dotnet/RunicArtifex.Navigation.ReactiveUI/ReactiveNavigationRegionExtensions.cs',
+    'packages/dotnet/RunicArtifex.Navigation.ReactiveUI.Reactive/RunicArtifex.Navigation.ReactiveUI.Reactive.csproj',
     'tests/fixtures/navigation/reactiveui-adapter/NavigationAdapterTests.cs',
     'tests/fixtures/navigation/reactiveui-consumer/Program.cs',
   ]) {
@@ -392,17 +392,17 @@ test('the ReactiveUI navigation adapters belong to the navigation component', ()
 
 test('the navigation group runs the adapter tests of both ReactiveUI flavors', () => {
   const tests = managedTests().filter(test => test.group === 'navigation').map(test => test.path);
-  assert.ok(tests.some(path => path.endsWith('Runic.Navigation.ReactiveUI.Tests.csproj')));
-  assert.ok(tests.some(path => path.endsWith('Runic.Navigation.ReactiveUI.Reactive.Tests.csproj')));
+  assert.ok(tests.some(path => path.endsWith('RunicArtifex.Navigation.ReactiveUI.Tests.csproj')));
+  assert.ok(tests.some(path => path.endsWith('RunicArtifex.Navigation.ReactiveUI.Reactive.Tests.csproj')));
 });
 
 test('navigation changes run the Windows WPF lane', () => {
   for (const file of [
-    'packages/dotnet/Runic.Navigation.Wpf/NavigationHost.cs',
-    'tests/dotnet/Runic.Navigation.Wpf.Tests/HostTests.cs',
+    'packages/dotnet/RunicArtifex.Navigation.Wpf/NavigationHost.cs',
+    'tests/dotnet/RunicArtifex.Navigation.Wpf.Tests/HostTests.cs',
     'tests/fixtures/navigation/wpf-consumer/package-smoke.mjs',
     'examples/wpf-navigation/NotesNavigation/Notes/NoteDetailViewModel.cs',
-    'packages/dotnet/Runic.Navigation/RunicNavigator.cs',
+    'packages/dotnet/RunicArtifex.Navigation/RaxNavigator.cs',
   ]) {
     const result = plan([file]);
     assert.ok(runs(result, 'wpf'), file);
@@ -414,11 +414,11 @@ test('navigation changes run the Windows WPF lane', () => {
 
 test('hybrid WPF consumers run when their host or shared runtime changes', () => {
   for (const file of [
-    'packages/dotnet/Runic.Application.Views.Wpf/RunicWebView.cs',
-    'tests/dotnet/Runic.Application.Views.Wpf.Tests/Program.cs',
+    'packages/dotnet/RunicArtifex.Application.Views.Wpf/RaxWebView.cs',
+    'tests/dotnet/RunicArtifex.Application.Views.Wpf.Tests/Program.cs',
     'examples/wpf-hybrid-editor/Model/EditorViewModel.cs',
-    'packages/dotnet/Runic.Desktop/DesktopSurface.cs',
-    'packages/dotnet/Runic.Application.Views/WindowContentSession.cs',
+    'packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs',
+    'packages/dotnet/RunicArtifex.Application.Views/WindowContentSession.cs',
   ]) assert.ok(runs(plan([file]), 'wpf'), file);
   // The web runtime needs no Windows leg of its own; the label, a nightly or a manual run covers WPF.
   const views = affected(['packages/web/views/src/index.ts']);
@@ -437,88 +437,88 @@ const legsFor = (list, planned) => list.filter(leg => !leg.platform || planned.i
 // (tests/fixtures/application/dev-live-assets/webview2-debug-smoke.mjs), so they plan that job and leg.
 test('the template WebView2 debugging files plan the native Windows x64 leg', () => {
   for (const file of [
-    'tools/Runic.Application.Templates/content/runic-app/Properties/launchSettings.json',
-    'tools/Runic.Application.Templates/content/runic-app/.vscode/launch.json',
+    'tools/RunicArtifex.Application.Templates/content/rax-app/Properties/launchSettings.json',
+    'tools/RunicArtifex.Application.Templates/content/rax-app/.vscode/launch.json',
     'tests/fixtures/application/dev-live-assets/webview2-debug-smoke.mjs',
-    'tools/dotnet-runic/DevSession.cs',
-    'tools/dotnet-runic/DevApplication.cs',
+    'tools/RunicArtifex.Tool/DevSession.cs',
+    'tools/RunicArtifex.Tool/DevApplication.cs',
   ]) {
     const result = plan([file]);
     assert.deepEqual(result.native.include, legsFor(nativeLegs, ['win-x64']), file);
     assert.ok(runs(result, 'templates'), file);
   }
   // The template's other files still need no Windows or macOS leg.
-  assert.deepEqual(plan(['tools/Runic.Application.Templates/content/runic-app/.vscode/tasks.json']).platforms, []);
+  assert.deepEqual(plan(['tools/RunicArtifex.Application.Templates/content/rax-app/.vscode/tasks.json']).platforms, []);
 });
 
-// #1081: dotnet runic starts npm, which is npm.cmd on Windows. The files that start programs or choose how, and the checks
+// #1081: dotnet rax starts npm, which is npm.cmd on Windows. The files that start programs or choose how, and the checks
 // of those starts, plan the native Windows x64 leg, which tests them and runs dev with npm
 // (tests/fixtures/application/dev-live-assets/dev-npm-smoke.mjs). The tool's other files plan none.
-test('dotnet runic\'s program starts plan the native Windows x64 leg, its other files none', () => {
+test('dotnet rax\'s program starts plan the native Windows x64 leg, its other files none', () => {
   for (const file of windowsProgramStartPaths)
     assert.deepEqual(plan([file]).native.include, legsFor(nativeLegs, ['win-x64']), file);
-  for (const file of ['tools/dotnet-runic/DoctorChecks.cs', 'tools/dotnet-runic/DevOptions.cs', 'tools/dotnet-runic/SupportForwarding.cs',
-    'tools/dotnet-runic/README.md', 'tests/dotnet/Runic.Application.Tool.Tests/ToolTests.cs'])
+  for (const file of ['tools/RunicArtifex.Tool/DoctorChecks.cs', 'tools/RunicArtifex.Tool/DevOptions.cs', 'tools/RunicArtifex.Tool/SupportForwarding.cs',
+    'tools/RunicArtifex.Tool/README.md', 'tests/dotnet/RunicArtifex.Application.Tool.Tests/ToolTests.cs'])
     assert.deepEqual(plan([file]).platforms, [], file);
 });
 
 // #1102: the retry of a rename that Windows refuses, and its check against a held file, plan the native Windows x64
 // leg, which runs that check. The frontend compiler's ready snapshot only calls the retry and plans no leg itself.
-test('dotnet runic\'s Windows file replace plans the native Windows x64 leg', () => {
+test('dotnet rax\'s Windows file replace plans the native Windows x64 leg', () => {
   assert.deepEqual(windowsFileReplacePaths,
-    ['tools/dotnet-runic/FileReplace.cs', 'tests/dotnet/Runic.Application.Tool.Tests/DevSessionFileRetryTests.cs']);
+    ['tools/RunicArtifex.Tool/FileReplace.cs', 'tests/dotnet/RunicArtifex.Application.Tool.Tests/DevSessionFileRetryTests.cs']);
   for (const file of windowsFileReplacePaths) {
     assert.ok(existsSync(resolve(root, file)), file);
     assert.deepEqual(plan([file]).native.include, legsFor(nativeLegs, ['win-x64']), file);
   }
-  assert.deepEqual(plan(['tools/dotnet-runic/FrontendCompilerHotReloadCoordinator.cs']).platforms, []);
+  assert.deepEqual(plan(['tools/RunicArtifex.Tool/FrontendCompilerHotReloadCoordinator.cs']).platforms, []);
 });
 
 // #1187: dev --browser's code file and its check of the Windows access list plan the native Windows x64 leg, which runs
 // that check.
-test('dotnet runic dev --browser\'s private code file plans the native Windows x64 leg', () => {
+test('dotnet rax dev --browser\'s private code file plans the native Windows x64 leg', () => {
   assert.deepEqual(windowsPrivateFilePaths,
-    ['tools/dotnet-runic/BrowserEntry.cs', 'tests/dotnet/Runic.Application.Tool.Tests/DevBrowserCodeFileTests.cs']);
+    ['tools/RunicArtifex.Tool/BrowserEntry.cs', 'tests/dotnet/RunicArtifex.Application.Tool.Tests/DevBrowserCodeFileTests.cs']);
   for (const file of windowsPrivateFilePaths) {
     assert.ok(existsSync(resolve(root, file)), file);
     assert.deepEqual(plan([file]).native.include, legsFor(nativeLegs, ['win-x64']), file);
   }
-  assert.deepEqual(plan(['tests/dotnet/Runic.Application.Tool.Tests/DevBrowserTests.cs']).platforms, []);
+  assert.deepEqual(plan(['tests/dotnet/RunicArtifex.Application.Tool.Tests/DevBrowserTests.cs']).platforms, []);
 });
 
 // DEV-SEC-80: dev's listeners on 127.0.0.1 and [::1] and their checks plan the native Windows x64 leg, which runs them.
-test('dotnet runic dev\'s loopback listeners plan the native Windows x64 leg', () => {
+test('dotnet rax dev\'s loopback listeners plan the native Windows x64 leg', () => {
   assert.deepEqual(windowsLoopbackPaths,
-    ['tools/dotnet-runic/LoopbackListeners.cs', 'tests/dotnet/Runic.Application.Tool.Tests/LoopbackFamilyTests.cs']);
+    ['tools/RunicArtifex.Tool/LoopbackListeners.cs', 'tests/dotnet/RunicArtifex.Application.Tool.Tests/LoopbackFamilyTests.cs']);
   for (const file of windowsLoopbackPaths) {
     assert.ok(existsSync(resolve(root, file)), file);
     assert.deepEqual(plan([file]).native.include, legsFor(nativeLegs, ['win-x64']), file);
   }
 });
 
-// DEV-SEC-88: Runic.Spelling's private word list, its owner-only helper and their check of the Windows access list plan the
-// native Windows x64 leg, which runs that check (Runic.Spelling.Tests' WindowsPrivateFiles category). The package's other
+// DEV-SEC-88: RunicArtifex.Spelling's private word list, its owner-only helper and their check of the Windows access list plan the
+// native Windows x64 leg, which runs that check (RunicArtifex.Spelling.Tests' WindowsPrivateFiles category). The package's other
 // files plan no Windows leg.
-test('Runic.Spelling\'s private word list plans the native Windows x64 leg', () => {
-  assert.deepEqual(windowsSpellingPrivateFilePaths, ['packages/dotnet/Runic.Spelling/PrivateFiles.cs',
-    'packages/dotnet/Runic.Spelling/SpellingUserWords.cs', 'tests/dotnet/Runic.Spelling.Tests/PrivateFileTests.cs']);
+test('RunicArtifex.Spelling\'s private word list plans the native Windows x64 leg', () => {
+  assert.deepEqual(windowsSpellingPrivateFilePaths, ['packages/dotnet/RunicArtifex.Spelling/PrivateFiles.cs',
+    'packages/dotnet/RunicArtifex.Spelling/SpellingUserWords.cs', 'tests/dotnet/RunicArtifex.Spelling.Tests/PrivateFileTests.cs']);
   for (const file of windowsSpellingPrivateFilePaths) {
     assert.ok(existsSync(resolve(root, file)), file);
     assert.deepEqual(plan([file]).native.include, legsFor(nativeLegs, ['win-x64']), file);
   }
-  assert.deepEqual(plan(['packages/dotnet/Runic.Spelling/SpellChecker.cs']).platforms, []);
+  assert.deepEqual(plan(['packages/dotnet/RunicArtifex.Spelling/SpellChecker.cs']).platforms, []);
   // The step that runs the check is in the native job, on the leg that the rule plans.
   const workflowText = readFileSync(resolve(root, '.github/workflows/ci.yml'), 'utf8');
-  assert.match(workflowText, /--project tests\/dotnet\/Runic\.Spelling\.Tests[^\n]*\n?[^\n]*Category=WindowsPrivateFiles/);
+  assert.match(workflowText, /--project tests\/dotnet\/RunicArtifex\.Spelling\.Tests[^\n]*\n?[^\n]*Category=WindowsPrivateFiles/);
 });
 
 // The narrow rule above holds only while every process start of the tool goes through CommandRunner, whose callers pass
 // it the program and arguments. A new start elsewhere must use CommandRunner or join windowsProgramStartPaths here.
-test('dotnet runic starts processes through CommandRunner only', () => {
-  const allowed = new Set(['tools/dotnet-runic/CommandRunner.cs']);
+test('dotnet rax starts processes through CommandRunner only', () => {
+  const allowed = new Set(['tools/RunicArtifex.Tool/CommandRunner.cs']);
   const starts = /\bnew\s+(?:System\.Diagnostics\.)?ProcessStartInfo\b|\bProcessStartInfo\s+\w+\s*=\s*new\s*\(|\bProcess\.Start\s*\(|\bStartInfo\s*=\s*new\b|\bUseShellExecute\s*=/;
-  const files = tracked('tools/dotnet-runic/*.cs', 'tools/dotnet-runic/**/*.cs');
-  assert.ok(files.includes('tools/dotnet-runic/CommandRunner.cs'));
+  const files = tracked('tools/RunicArtifex.Tool/*.cs', 'tools/RunicArtifex.Tool/**/*.cs');
+  assert.ok(files.includes('tools/RunicArtifex.Tool/CommandRunner.cs'));
   const offenders = [...new Set(files)].filter(file => !allowed.has(file) && !windowsProgramStartPaths.includes(file))
     .filter(file => starts.test(readFileSync(resolve(root, file), 'utf8')));
   assert.deepEqual(offenders, [], 'start these processes through CommandRunner, or add the files to windowsProgramStartPaths');
@@ -541,29 +541,29 @@ test('each platform rule plans its Windows and macOS legs, first match wins', ()
       if (runs(result, 'packaging')) assert.deepEqual(result.packaging.include, legsFor(packagingLegs, rule.platforms), file);
       for (const platform of rule.platforms) assert.match(result.why, new RegExp(`${platform}: ${file.replaceAll('.', '\\.')}`), file);
     }
-  // GTK 4 is listed before Runic.Desktop and Runic.Platform.Linux before nothing broader.
-  assert.deepEqual(plan(['packages/dotnet/Runic.Desktop.Gtk4/GtkWindow.cs']).platforms, []);
-  assert.deepEqual(plan(['packages/dotnet/Runic.Desktop/DesktopSurface.cs']).platforms, platforms);
-  assert.deepEqual(plan(['packages/dotnet/Runic.Platform.Linux.Portal/Portal.cs']).platforms, []);
-  assert.deepEqual(plan(['packages/dotnet/Runic.Platform/IPlatform.cs']).platforms, platforms);
+  // GTK 4 is listed before RunicArtifex.Desktop and RunicArtifex.Platform.Linux before nothing broader.
+  assert.deepEqual(plan(['packages/dotnet/RunicArtifex.Desktop.Gtk4/GtkWindow.cs']).platforms, []);
+  assert.deepEqual(plan(['packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs']).platforms, platforms);
+  assert.deepEqual(plan(['packages/dotnet/RunicArtifex.Platform.Linux.Portal/Portal.cs']).platforms, []);
+  assert.deepEqual(plan(['packages/dotnet/RunicArtifex.Platform/IPlatform.cs']).platforms, platforms);
   // The union of several files, with the first file that needed each platform.
-  const both = plan(['packages/dotnet/Runic.Platform.MacOS/MacOSPlatformProvider.cs', 'packages/dotnet/Runic.Platform.Windows.Elevation/Helper.cs']);
+  const both = plan(['packages/dotnet/RunicArtifex.Platform.MacOS/MacOSPlatformProvider.cs', 'packages/dotnet/RunicArtifex.Platform.Windows.Elevation/Helper.cs']);
   assert.deepEqual(both.platforms, platforms);
-  assert.equal(both.why, 'win-x64: packages/dotnet/Runic.Platform.Windows.Elevation/Helper.cs; win-arm64: packages/dotnet/Runic.Platform.Windows.Elevation/Helper.cs; '
-    + 'osx-arm64: packages/dotnet/Runic.Platform.MacOS/MacOSPlatformProvider.cs');
+  assert.equal(both.why, 'win-x64: packages/dotnet/RunicArtifex.Platform.Windows.Elevation/Helper.cs; win-arm64: packages/dotnet/RunicArtifex.Platform.Windows.Elevation/Helper.cs; '
+    + 'osx-arm64: packages/dotnet/RunicArtifex.Platform.MacOS/MacOSPlatformProvider.cs');
 });
 
 // B10: the development-directory source pins its root per OS and watches with FSEvents and ReadDirectoryChangesW,
 // so its native-job step runs on x64 Windows and macOS.
 test('the development asset source plans the x64 Windows and macOS legs', () => {
-  for (const file of ['packages/dotnet/Runic.Assets/DevelopmentDirectoryAssetSource.cs', 'tests/dotnet/Runic.Assets.Tests/DevelopmentDirectoryTests.cs'])
+  for (const file of ['packages/dotnet/RunicArtifex.Assets/DevelopmentDirectoryAssetSource.cs', 'tests/dotnet/RunicArtifex.Assets.Tests/DevelopmentDirectoryTests.cs'])
     assert.deepEqual(plan([file]).platforms, ['win-x64', 'osx-arm64'], file);
 });
 
 test('owned files without a rule, engineering-only and neutral files plan no Windows or macOS leg', () => {
-  for (const file of ['packages/web/svelte/src/index.ts', 'packages/web/views/src/index.ts', 'tools/Runic.Application.Templates/content/runic-app/Program.cs',
-    'packages/dotnet/Runic.Assets.AspNetCore/RunicAssetEndpointExtensions.cs', 'packages/dotnet/Runic.Navigation.ReactiveUI/ReactiveNavigationRegionExtensions.cs', 'examples/notes-view-first/Program.cs',
-    'docs/README.md', 'eng/ci/plan.test.mjs', 'tests/native/Runic.Desktop.Gtk4.Smoke/Program.cs', 'eng/portals/README.txt']) {
+  for (const file of ['packages/web/svelte/src/index.ts', 'packages/web/views/src/index.ts', 'tools/RunicArtifex.Application.Templates/content/rax-app/Program.cs',
+    'packages/dotnet/RunicArtifex.Assets.AspNetCore/RaxAssetEndpointExtensions.cs', 'packages/dotnet/RunicArtifex.Navigation.ReactiveUI/ReactiveNavigationRegionExtensions.cs', 'examples/notes-view-first/Program.cs',
+    'docs/README.md', 'eng/ci/plan.test.mjs', 'tests/native/RunicArtifex.Desktop.Gtk4.Smoke/Program.cs', 'eng/portals/README.txt']) {
     const result = plan([file]);
     assert.deepEqual(result.platforms, [], file);
     assert.equal(result.why, 'no Windows or macOS leg: the changed files need none');
@@ -588,7 +588,7 @@ test('owned files without a rule, engineering-only and neutral files plan no Win
 });
 
 test('pushes keep their platforms, and the label, schedules and manual runs plan every leg', () => {
-  const decided = affected(['packages/dotnet/Runic.Platform.MacOS/MacOSPlatformProvider.cs']);
+  const decided = affected(['packages/dotnet/RunicArtifex.Platform.MacOS/MacOSPlatformProvider.cs']);
   const push = planFor(everyLinuxJob(decided));
   assert.equal(push.full, true);
   assert.deepEqual(push.managed, managedGroups);
@@ -610,13 +610,13 @@ test('pushes keep their platforms, and the label, schedules and manual runs plan
   assert.deepEqual(outputsOf(cli([])).native, { include: nativeLegs });
 });
 
-const repository = 'Runic-Artifex/runic-sdk';
+const repository = 'Runic-Artifex/sdk';
 // Runs the plan step's script in a scratch repository whose `bun` stub records the planner calls. The
 // `gh` stub answers `gh api <endpoint> --jq <filter>` with jq on responses({ shas, tree })[endpoint] and
 // fails for any other endpoint. `merge` checks out a merge commit of the first commit and the last one,
 // like a pull_request checkout.
 const planStep = (event, env, commits, responses = () => ({}), { merge = false } = {}) => {
-  const directory = mkdtempSync(resolve(tmpdir(), 'runic-ci-plan-step-'));
+  const directory = mkdtempSync(resolve(tmpdir(), 'rax-ci-plan-step-'));
   try {
     const git = (...args) => execFileSync('git', args, { cwd: directory, encoding: 'utf8',
       env: { ...process.env, GIT_AUTHOR_NAME: 'ci', GIT_AUTHOR_EMAIL: 'ci@example.com', GIT_COMMITTER_NAME: 'ci', GIT_COMMITTER_EMAIL: 'ci@example.com' } }).trim();
@@ -736,7 +736,7 @@ test('the plan step passes a release or train reason for a release entry, and no
 });
 
 test('a reused plan runs nothing, build and engineering included', () => {
-  const url = 'https://github.com/Runic-Artifex/runic-sdk/actions/runs/11';
+  const url = 'https://github.com/Runic-Artifex/sdk/actions/runs/11';
   const reused = outputsOf(cli(['--reused', url]));
   assert.deepEqual(reused.skip, reusedSkip);
   assert.deepEqual(reusedSkip, [...skippableJobs, 'native-libraries', 'build', 'engineering']);
@@ -771,7 +771,7 @@ test('a merge queue entry reuses only a passed same-repository ci.yml pull reque
     ['no verify job', responses({ jobs: [{ name: 'build', conclusion: 'success' }] })],
     ['a push run', responses({ run: { event: 'push' } })],
     ['a merge queue run', responses({ run: { event: 'merge_group' } })],
-    ['a fork', responses({ run: { head_repository: { full_name: 'someone/runic-sdk' } } })],
+    ['a fork', responses({ run: { head_repository: { full_name: 'someone/sdk' } } })],
     ['a deleted fork', responses({ run: { head_repository: null } })],
     ['another workflow', responses({ run: { path: '.github/workflows/publish-preview.yml' } })],
     ['an expired marker', responses({ expired: true })],
@@ -794,12 +794,12 @@ test('a passed same-repository pull request run marks its merge commit base and 
       execFileSync('git', ['add', '.'], { cwd: directory });
       return execFileSync('git', ['write-tree'], { cwd: directory, encoding: 'utf8' }).trim();
     } finally { rmSync(directory, { recursive: true, force: true }); }
-  })(mkdtempSync(resolve(tmpdir(), 'runic-ci-tree-')));
+  })(mkdtempSync(resolve(tmpdir(), 'rax-ci-tree-')));
   const marked = planStep('pull_request', pull(repository), ['a.txt', 'b.txt'], labels, { merge: true }).split('\n');
   assert.match(marked[0], /^tested-base=[0-9a-f]{40}$/);
   assert.deepEqual(marked.slice(1), [`tested-tree=${tree}`, 'bun eng/ci/plan.mjs --plan b.txt']);
   // Fork pull requests leave no marker.
-  assert.equal(planStep('pull_request', pull('someone/runic-sdk'), ['a.txt', 'b.txt'], labels, { merge: true }), 'bun eng/ci/plan.mjs --plan b.txt');
+  assert.equal(planStep('pull_request', pull('someone/sdk'), ['a.txt', 'b.txt'], labels, { merge: true }), 'bun eng/ci/plan.mjs --plan b.txt');
   const { plan: job, verify } = workflow.jobs;
   for (const name of ['tested-base', 'tested-tree']) assert.equal(job.outputs[name], `\${{ steps.plan.outputs.${name} }}`, name);
   assert.equal(job.steps.find(item => item.id === 'plan').env.HEAD_REPOSITORY, '${{ github.event.pull_request.head.repo.full_name }}');
@@ -870,26 +870,26 @@ test('the workflow plans platform legs, reads the label live and runs everything
 });
 
 test('the WPF test runner is Windows-only and outside the Linux managed groups', () => {
-  const path = 'tests/dotnet/Runic.Navigation.Wpf.Tests/Runic.Navigation.Wpf.Tests.csproj';
+  const path = 'tests/dotnet/RunicArtifex.Navigation.Wpf.Tests/RunicArtifex.Navigation.Wpf.Tests.csproj';
   assert.ok(!managedTests(root, 'linux').some(test => test.path === path));
   assert.ok(managedTests(root, 'win32').some(test => test.path === path && test.group === 'navigation'));
 });
 
 test('the hybrid host has portable session checks and a Windows native runner', () => {
-  const portable = 'tests/dotnet/Runic.Application.Views.Wpf.Tests/Runic.Application.Views.Wpf.Tests.csproj';
-  const windows = 'tests/dotnet/Runic.Application.Views.Wpf.Windows.Tests/Runic.Application.Views.Wpf.Windows.Tests.csproj';
+  const portable = 'tests/dotnet/RunicArtifex.Application.Views.Wpf.Tests/RunicArtifex.Application.Views.Wpf.Tests.csproj';
+  const windows = 'tests/dotnet/RunicArtifex.Application.Views.Wpf.Windows.Tests/RunicArtifex.Application.Views.Wpf.Windows.Tests.csproj';
   assert.ok(managedTests(root, 'linux').some(test => test.path === portable && test.group === 'application'));
   assert.ok(!managedTests(root, 'linux').some(test => test.path === windows));
   assert.ok(managedTests(root, 'win32').some(test => test.path === windows && test.group === 'application'));
-  assert.ok(workflow.jobs.wpf.steps.some(step => step.run === 'dotnet run --project tests/dotnet/Runic.Application.Views.Wpf.Windows.Tests -c Release'));
+  assert.ok(workflow.jobs.wpf.steps.some(step => step.run === 'dotnet run --project tests/dotnet/RunicArtifex.Application.Views.Wpf.Windows.Tests -c Release'));
 });
 
-// #473 (B11): Runic.Application.Views.Wpf.Windows.Tests checks the ReactiveUI adapters' failure bookkeeping under
-// WPF's dispatcher, and Runic.Navigation carries their model-turn flow. A change to any project the suite references,
+// #473 (B11): RunicArtifex.Application.Views.Wpf.Windows.Tests checks the ReactiveUI adapters' failure bookkeeping under
+// WPF's dispatcher, and RunicArtifex.Navigation carries their model-turn flow. A change to any project the suite references,
 // directly or transitively, schedules the x64 WPF leg that runs it, except the Linux and macOS platform providers,
 // whose rules keep them off Windows.
 test('the projects the Windows WPF suite references schedule the x64 WPF leg', () => {
-  const suite = resolve(root, 'tests/dotnet/Runic.Application.Views.Wpf.Windows.Tests/Runic.Application.Views.Wpf.Windows.Tests.csproj');
+  const suite = resolve(root, 'tests/dotnet/RunicArtifex.Application.Views.Wpf.Windows.Tests/RunicArtifex.Application.Views.Wpf.Windows.Tests.csproj');
   const projects = new Set();
   const walk = project => {
     if (projects.has(project)) return;
@@ -899,12 +899,12 @@ test('the projects the Windows WPF suite references schedule the x64 WPF leg', (
   };
   walk(suite);
   const directories = [...projects].map(project => relative(root, dirname(project)));
-  for (const required of ['packages/dotnet/Runic.Application.Views.ReactiveUI', 'packages/dotnet/Runic.Navigation', 'packages/dotnet/Runic.Application.Testing'])
+  for (const required of ['packages/dotnet/RunicArtifex.Application.Views.ReactiveUI', 'packages/dotnet/RunicArtifex.Navigation', 'packages/dotnet/RunicArtifex.Application.Testing'])
     assert.ok(directories.includes(required), `the Windows WPF suite no longer references ${required}`);
-  const offWindows = directory => /^packages\/dotnet\/Runic\.(Platform\.Linux|Platform\.MacOS|Desktop\.Gtk4)/.test(directory);
+  const offWindows = directory => /^packages\/dotnet\/RunicArtifex\.(Platform\.Linux|Platform\.MacOS|Desktop\.Gtk4)/.test(directory);
   const files = [...directories.filter(directory => !offWindows(directory)).map(directory => `${directory}/Example.cs`),
-    'packages/dotnet/Runic.Application.Views.ReactiveUI.Reactive/ReactiveModelContextScheduler.cs',
-    'packages/dotnet/Runic.Navigation/RunicModelContext.cs'];
+    'packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive/ReactiveModelContextScheduler.cs',
+    'packages/dotnet/RunicArtifex.Navigation/RaxModelContext.cs'];
   for (const file of files) {
     const result = plan([file]);
     assert.ok(runs(result, 'wpf'), `${file} does not plan the wpf job`);
@@ -920,7 +920,7 @@ test('the WPF navigation example builds from the packed packages in the WPF lane
 });
 
 test('TUnit suites write TRX and Cobertura reports; other executables and listings take no report options', () => {
-  const base = mkdtempSync(resolve(tmpdir(), 'runic-test-reports-'));
+  const base = mkdtempSync(resolve(tmpdir(), 'rax-test-reports-'));
   try {
     for (const [name, reference] of [['Tunit.Tests', '<PackageReference Include="TUnit.Engine" />'], ['Example.Tests', '<PackageReference Include="TUnit" />'],
       ['Probe.Tests', ''], ['Other.Tests', '<PackageReference Include="TUnit.Assertions" />']]) {
@@ -977,25 +977,25 @@ test('the CI component plans only the always-run jobs, without Windows or macOS 
 });
 
 // D080, R7 G1: the components later work needs, declared before their paths exist, so no new path under them plans
-// every job and leg. Rust crates plan Linux only, the C++ layer and the conformance driver no skippable job, runic-server
+// every job and leg. Rust crates plan Linux only, the C++ layer and the conformance driver no skippable job, runic-artifex-server
 // as before (the desktop component and its dependents, Linux legs only), the NativeAOT tool builds the package jobs.
-test('the Rust, C++, conformance and NativeAOT tool components plan Linux only, and runic-server as before', () => {
+test('the Rust, C++, conformance and NativeAOT tool components plan Linux only, and runic-artifex-server as before', () => {
   const linuxOnly = result => { assert.equal(result.full, false); assert.deepEqual(result.platforms, []); };
-  // runic-server: desktop and every component that depends on it, with the native job's Linux legs, as when desktop
+  // runic-artifex-server: desktop and every component that depends on it, with the native job's Linux legs, as when desktop
   // owned all of native/.
-  const desktop = plan(['eng/native/build-runic-server.sh']);
+  const desktop = plan(['eng/native/build-rax-server.sh']);
   linuxOnly(desktop);
   assert.ok(desktop.components.includes('desktop') && !desktop.components.includes('rust'));
   assert.deepEqual(desktop.skip, ['wpf', 'screen-readers', 'webkit-cdp']);
   assert.deepEqual(desktop.native.include, nativeLegs.filter(leg => !leg.platform));
-  for (const file of ['native/runic-server/src/lib.rs', 'native/runic-server/Cargo.toml', 'native/runic-server/THIRD-PARTY-NOTICES.md',
-    'native/runic-server/include/rax_server.h', 'nix/runic-server.nix']) {
+  for (const file of ['native/runic-artifex-server/src/lib.rs', 'native/runic-artifex-server/Cargo.toml', 'native/runic-artifex-server/THIRD-PARTY-NOTICES.md',
+    'native/runic-artifex-server/include/rax_server.h', 'nix/runic-artifex-server.nix']) {
     const result = plan([file]);
     // The notices file is Markdown, which ci.yml's jobs do not read (native-server.yml's filters run its check).
     if (file.endsWith('.md')) assert.deepEqual(result.components, [], file);
     else assert.deepEqual(result, desktop, file);
   }
-  // The workspace files that change runic-server's bytes plan desktop and rust.
+  // The workspace files that change runic-artifex-server's bytes plan desktop and rust.
   for (const file of ['native/Cargo.toml', 'native/rust-toolchain.toml', 'native/rustfmt.toml']) {
     const result = plan([file]);
     assert.deepEqual(result.components.sort(), [...desktop.components, 'rust'].sort(), file);
@@ -1008,7 +1008,7 @@ test('the Rust, C++, conformance and NativeAOT tool components plan Linux only, 
     ['conformance', ['eng/conformance/core/driver.ts', 'eng/conformance/views/cases.json'], []],
     ['tool-aot', ['eng/aot/publish.sh', 'eng/aot/compare-rax.sh'], ['package-consumers', 'templates']],
   ]) {
-    // The .NET conformance adapter (tests/dotnet/Runic.Application.Views.Conformance) compiles application's test Views,
+    // The .NET conformance adapter (tests/dotnet/RunicArtifex.Application.Views.Conformance) compiles application's test Views,
     // so conformance follows application; its own paths still plan only itself, on Linux.
     assert.deepEqual(workspace.components[component].dependsOn, component === 'conformance' ? ['application'] : [], component);
     assert.ok(!Object.values(workspace.components).some(item => item.dependsOn.includes(component)), `no component depends on ${component}`);
@@ -1021,7 +1021,7 @@ test('the Rust, C++, conformance and NativeAOT tool components plan Linux only, 
       assert.deepEqual(skippableJobs.filter(job => runs(result, job)), jobs, String(file));
     }
   }
-  // native/cpp plans no desktop job, and a new crate none of runic-server's.
+  // native/cpp plans no desktop job, and a new crate none of runic-artifex-server's.
   for (const file of ['native/cpp/CMakeLists.txt', 'native/crates/views/src/lib.rs'])
     for (const job of ['native', 'native-musl', 'managed', 'views', 'package-consumers', 'templates']) assert.ok(!runs(plan([file]), job), `${file}: ${job}`);
   // The existing conformance corpora keep their owners' plans and add the conformance component.
@@ -1032,31 +1032,31 @@ test('the Rust, C++, conformance and NativeAOT tool components plan Linux only, 
   assert.ok(runs(plan(['native/crates/views/src/lib.rs', 'packages/web/svelte/src/index.ts']), 'templates'));
 });
 
-// R1 SDK-1: native-server.yml runs, and the native libraries rebuild, only for runic-server's own paths, so a crate or a
-// Cargo.lock change runs neither (a lock change in runic-server's graph changes its notices file, which both include).
-test('native-server.yml and the library cache key follow runic-server, not all of native/', () => {
-  const serverPaths = ['native/runic-server/**', 'native/Cargo.toml', 'native/rust-toolchain.toml', 'native/rustfmt.toml'];
+// R1 SDK-1: native-server.yml runs, and the native libraries rebuild, only for runic-artifex-server's own paths, so a crate or a
+// Cargo.lock change runs neither (a lock change in runic-artifex-server's graph changes its notices file, which both include).
+test('native-server.yml and the library cache key follow runic-artifex-server, not all of native/', () => {
+  const serverPaths = ['native/runic-artifex-server/**', 'native/Cargo.toml', 'native/rust-toolchain.toml', 'native/rustfmt.toml'];
   const server = Bun.YAML.parse(readFileSync(resolve(root, '.github/workflows/native-server.yml'), 'utf8'));
   for (const event of ['push', 'pull_request']) {
     const paths = server.on[event].paths;
     assert.deepEqual(paths.filter(path => path.startsWith('native/')), serverPaths, event);
     for (const path of paths.filter(path => path.startsWith('native/'))) {
       const file = path.replace('/**', '/src/lib.rs');
-      assert.ok(owners(file).includes('desktop'), `${path} is runic-server's`);
+      assert.ok(owners(file).includes('desktop'), `${path} is runic-artifex-server's`);
     }
   }
   const libraries = readFileSync(resolve(root, '.github/workflows/native-libraries.yml'), 'utf8');
-  const key = /key=runic-server-\$\{\{ hashFiles\(([^)]*)\) \}\}/.exec(libraries)?.[1];
+  const key = /key=rax-server-\$\{\{ hashFiles\(([^)]*)\) \}\}/.exec(libraries)?.[1];
   assert.ok(key, 'native-libraries.yml computes the key');
-  assert.deepEqual(key.split(', ').map(item => item.slice(1, -1)), ['native/runic-server/**', 'native/Cargo.toml', 'native/rust-toolchain.toml',
-    'eng/native/build-runic-server.sh', '.github/workflows/native-libraries.yml']);
+  assert.deepEqual(key.split(', ').map(item => item.slice(1, -1)), ['native/runic-artifex-server/**', 'native/Cargo.toml', 'native/rust-toolchain.toml',
+    'eng/native/build-rax-server.sh', '.github/workflows/native-libraries.yml']);
   // ci.yml's native job restores the linux-x64 library under the same key.
   const restore = workflow.jobs.native.steps.find(step => step.name === "Restore the native server's linux-x64 library");
-  assert.equal(restore.with.key, `runic-server-\${{ hashFiles(${key}) }}-linux-x64`);
+  assert.equal(restore.with.key, `rax-server-\${{ hashFiles(${key}) }}-linux-x64`);
   // Each shipped library's notices file is in its crate's directory, so the filters and the key cover it.
   const crates = readFileSync(resolve(root, 'eng/native/crates.mjs'), 'utf8');
   const notices = [...crates.matchAll(/notices: "([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(notices, ['native/runic-server/THIRD-PARTY-NOTICES.md']);
+  assert.deepEqual(notices, ['native/runic-artifex-server/THIRD-PARTY-NOTICES.md']);
   for (const path of notices) assert.ok(tracked(path).length === 1, path);
 });
 
@@ -1110,18 +1110,18 @@ test('a real post-release diff is version-only, and a release or train step', ()
 test('a diff that also touches code, a test or a toolchain pin is not version-only', () => {
   const diff = postRelease['0.21.0'];
   for (const [why, extra] of [
-    ['code', hunk('packages/dotnet/Runic.Desktop/Window.cs', ['    const int Limit = 3;'], ['    const int Limit = 4;'])],
-    ['a test', hunk('tests/dotnet/Runic.Desktop.Tests/WindowTests.cs', ['        Assert.Equal("0.20.0", version);'], ['        Assert.Equal("0.21.0", version);'])],
+    ['code', hunk('packages/dotnet/RunicArtifex.Desktop/Window.cs', ['    const int Limit = 3;'], ['    const int Limit = 4;'])],
+    ['a test', hunk('tests/dotnet/RunicArtifex.Desktop.Tests/WindowTests.cs', ['        Assert.Equal("0.20.0", version);'], ['        Assert.Equal("0.21.0", version);'])],
     ['the .NET SDK pin', hunk('global.json', ['    "version": "10.0.403",'], ['    "version": "10.0.404",'])],
     ['a third-party package', hunk('Directory.Packages.props', ['    <PackageVersion Include="TUnit" Version="1.2.3" />'], ['    <PackageVersion Include="TUnit" Version="1.2.4" />'])],
     ['a third-party lock entry', hunk('examples/status-icon/packages.lock.json', ['        "contentHash": "AAAA"'], ['        "contentHash": "BBBB"'])],
     ['a .NET runtime pack in the downloads', hunk('eng/dependencies/package-downloads.json',
       ['    "version": "10.0.14",', '    "contentHash": "AAAA"'], ['    "version": "10.0.15",', '    "contentHash": "BBBB"'])],
     ['an added line in a version file', hunk('eng/workspace.json', [], ['  "extra": true,'])],
-    ['an edited suppression file', hunk('packages/dotnet/Runic.Desktop/CompatibilitySuppressions.xml', ['<a/>'], ['<b/>'])],
-    ['a new Unshipped entry', hunk('packages/dotnet/Runic.Desktop/PublicAPI.Unshipped.txt', [], ['Runic.Desktop.Window.Extra() -> void'])],
-    ['a Shipped line that Unshipped did not have', hunk('packages/dotnet/Runic.Desktop/PublicAPI.Shipped.txt', [], ['Runic.Desktop.Window.Other() -> void'])],
-    ['an analyzer release file', hunk('packages/dotnet/Runic.Platform.Analyzers/AnalyzerReleases.Shipped.md', ['## Release 0.20.0'], ['## Release 0.21.0'])],
+    ['an edited suppression file', hunk('packages/dotnet/RunicArtifex.Desktop/CompatibilitySuppressions.xml', ['<a/>'], ['<b/>'])],
+    ['a new Unshipped entry', hunk('packages/dotnet/RunicArtifex.Desktop/PublicAPI.Unshipped.txt', [], ['RunicArtifex.Desktop.Window.Extra() -> void'])],
+    ['a Shipped line that Unshipped did not have', hunk('packages/dotnet/RunicArtifex.Desktop/PublicAPI.Shipped.txt', [], ['RunicArtifex.Desktop.Window.Other() -> void'])],
+    ['an analyzer release file', hunk('packages/dotnet/RunicArtifex.Platform.Analyzers/AnalyzerReleases.Shipped.md', ['## Release 0.20.0'], ['## Release 0.21.0'])],
   ]) assert.equal(diffKind(diff + extra).versionOnly, false, why);
   assert.equal(diffKind('').versionOnly, false, 'an empty diff');
   assert.equal(diffKind(hunk('docs/guide.md', ['Runic 0.20.0 adds windows.'], ['Runic 0.21.0 adds menus.'])).versionOnly, false, 'prose');
@@ -1129,11 +1129,11 @@ test('a diff that also touches code, a test or a toolchain pin is not version-on
 
 test('version-only parts: shipped API moves, baselines, release notes and version numbers', () => {
   const baselines = { baselines: ['0.20.0'] };
-  const move = hunk('packages/dotnet/Runic.Desktop/PublicAPI.Unshipped.txt', ['Runic.Desktop.Window.Show() -> void', '*REMOVED*Runic.Desktop.Window.Old() -> void'], [])
-    + hunk('packages/dotnet/Runic.Desktop/PublicAPI.Shipped.txt', ['Runic.Desktop.Window.Old() -> void'], ['Runic.Desktop.Window.Show() -> void']);
+  const move = hunk('packages/dotnet/RunicArtifex.Desktop/PublicAPI.Unshipped.txt', ['RunicArtifex.Desktop.Window.Show() -> void', '*REMOVED*RunicArtifex.Desktop.Window.Old() -> void'], [])
+    + hunk('packages/dotnet/RunicArtifex.Desktop/PublicAPI.Shipped.txt', ['RunicArtifex.Desktop.Window.Old() -> void'], ['RunicArtifex.Desktop.Window.Show() -> void']);
   assert.deepEqual(diffKind(move, baselines), { versionOnly: true, release: null });
   assert.deepEqual(diffKind(hunk('eng/release/notes/0.21.0/fixes/12.md', [], ['- A fix.'], 'new file mode 100644'), baselines), { versionOnly: true, release: null });
-  assert.deepEqual(diffKind(hunk('packages/dotnet/Runic.Desktop/CompatibilitySuppressions.xml', ['<a/>'], [], 'deleted file mode 100644'), baselines),
+  assert.deepEqual(diffKind(hunk('packages/dotnet/RunicArtifex.Desktop/CompatibilitySuppressions.xml', ['<a/>'], [], 'deleted file mode 100644'), baselines),
     { versionOnly: true, release: null });
   // A baseline package moves to a version eng/Versions.props names as a baseline (before the diff, or in it).
   const download = (from, to) => hunk('eng/dependencies/package-downloads.json', [`    "version": "${from}",`, '    "contentHash": "AAAA"'],
@@ -1141,22 +1141,22 @@ test('version-only parts: shipped API moves, baselines, release notes and versio
   assert.equal(diffKind(download('0.19.0', '0.20.0'), baselines).versionOnly, true);
   assert.equal(diffKind(download('0.20.0', '0.21.0'), baselines).versionOnly, false);
   assert.equal(diffKind(download('0.20.0', '0.21.0') + hunk('eng/Versions.props',
-    ['    <RunicPackageValidationBaselineVersion>0.20.0</RunicPackageValidationBaselineVersion>'],
-    ['    <RunicPackageValidationBaselineVersion>0.21.0</RunicPackageValidationBaselineVersion>']), baselines).versionOnly, true);
+    ['    <RaxPackageValidationBaselineVersion>0.20.0</RaxPackageValidationBaselineVersion>'],
+    ['    <RaxPackageValidationBaselineVersion>0.21.0</RaxPackageValidationBaselineVersion>']), baselines).versionOnly, true);
   assert.equal(diffKind(hunk('eng/dependencies/package-downloads.json', ['    "contentHash": "AAAA"'], ['    "contentHash": "BBBB"']), baselines).versionOnly, false,
     'a hash without its version');
-  for (const path of ['eng/workspace.json', 'bun.lock', 'packages/web/views/package.json', 'tests/dotnet/Runic.Desktop.Tests/packages.lock.json',
+  for (const path of ['eng/workspace.json', 'bun.lock', 'packages/web/views/package.json', 'tests/dotnet/RunicArtifex.Desktop.Tests/packages.lock.json',
     'native/Cargo.toml', 'packages/web/views/src/version.ts', 'nix/README.md'])
     assert.equal(diffKind(hunk(path, ['  "version": "0.20.0",'], ['  "version": "0.21.0",']), baselines).versionOnly, true, path);
-  assert.ok(versionFiles.some(pattern => pattern.test('tools/dotnet-runic/metadata/runic.compatibility-set.json')));
+  assert.ok(versionFiles.some(pattern => pattern.test('tools/RunicArtifex.Tool/metadata/rax.compatibility-set.json')));
 });
 
 test('release and train steps: eng/Versions.props, a TrainCommit or assembled release notes', () => {
   const kind = text => diffKind(text, { baselines: [] }).release;
   assert.equal(kind(hunk('eng/release/notes/0.24.0.md', [], ['# Runic SDK 0.24.0'], 'new file mode 100644')),
     'it changes the assembled release notes eng/release/notes/0.24.0.md');
-  assert.equal(kind(hunk('Directory.Packages.props', ['    <PackageVersion Include="Runic.Translations" Version="0.15.0" />'],
-    ['    <PackageVersion Include="Runic.Translations" Version="0.15.1" TrainCommit="' + 'a'.repeat(40) + '" />'])),
+  assert.equal(kind(hunk('Directory.Packages.props', ['    <PackageVersion Include="RunicArtifex.Translations" Version="0.15.0" />'],
+    ['    <PackageVersion Include="RunicArtifex.Translations" Version="0.15.1" TrainCommit="' + 'a'.repeat(40) + '" />'])),
   'it changes a TrainCommit in Directory.Packages.props');
   assert.equal(kind(hunk('Directory.Packages.props', ['    <PackageVersion Include="TUnit" Version="1.2.3" />'], ['    <PackageVersion Include="TUnit" Version="1.2.4" />'])), null);
   assert.equal(kind(hunk('eng/release/notes/0.24.0/fixes/12.md', [], ['- A fix.'])), null, 'a fragment');
@@ -1168,7 +1168,7 @@ test('release and train steps: eng/Versions.props, a TrainCommit or assembled re
 });
 
 test('a version-only pull request plans Linux and the Linux packaging legs; the label still plans every leg', () => {
-  const decided = affected(['eng/Versions.props', 'bun.lock', 'packages/dotnet/Runic.Desktop/PublicAPI.Shipped.txt']);
+  const decided = affected(['eng/Versions.props', 'bun.lock', 'packages/dotnet/RunicArtifex.Desktop/PublicAPI.Shipped.txt']);
   assert.deepEqual(decided.platforms, platforms, 'eng/Versions.props alone would plan every leg');
   const result = planFor(versionOnly(decided));
   assert.deepEqual(result.platforms, []);
@@ -1177,7 +1177,7 @@ test('a version-only pull request plans Linux and the Linux packaging legs; the 
   assert.deepEqual(result.native.include, nativeLegs.filter(leg => !leg.platform));
   assert.deepEqual(result.skip, ['wpf']);
   // A shipped API move in one library adds the Linux packaging legs to that library's plan.
-  const moved = planFor(versionOnly(affected(['packages/dotnet/Runic.Assets/PublicAPI.Shipped.txt', 'packages/dotnet/Runic.Assets/PublicAPI.Unshipped.txt'])));
+  const moved = planFor(versionOnly(affected(['packages/dotnet/RunicArtifex.Assets/PublicAPI.Shipped.txt', 'packages/dotnet/RunicArtifex.Assets/PublicAPI.Unshipped.txt'])));
   assert.deepEqual([moved.platforms, moved.packaging.include], [[], packagingLegs.filter(leg => !leg.platform)]);
   const cliVersionOnly = outputsOf(cli(['--plan', JSON.stringify(decided), '--version-only']));
   assert.deepEqual([cliVersionOnly.platforms, cliVersionOnly.skip], [[], ['wpf']]);
@@ -1187,7 +1187,7 @@ test('a version-only pull request plans Linux and the Linux packaging legs; the 
 
 test('a push covered by a passed merge queue run runs only what that run skipped', () => {
   const url = `https://github.com/${repository}/actions/runs/21`;
-  const linux = planFor(affected(['packages/dotnet/Runic.Platform.MacOS/MacOSPlatformProvider.cs']));
+  const linux = planFor(affected(['packages/dotnet/RunicArtifex.Platform.MacOS/MacOSPlatformProvider.cs']));
   // The same plan: nothing runs, build and engineering included, except the native server libraries' lookup, which
   // builds and caches a library only when main has no cache entry for it.
   assert.deepEqual(coveredSkip, reusedSkip.filter(job => job !== 'native-libraries'));
@@ -1197,7 +1197,7 @@ test('a push covered by a passed merge queue run runs only what that run skipped
   assert.equal(same.why, `covered by ${url}, which passed this commit with every job and leg this push plans`);
   // The queue ran a Linux-only plan of a web package, the push's diff plans the macOS provider too (a group of two entries).
   const queued = planFor(affected(['packages/web/svelte/src/index.ts']));
-  const both = planFor(affected(['packages/web/svelte/src/index.ts', 'packages/dotnet/Runic.Platform.MacOS/MacOSPlatformProvider.cs']));
+  const both = planFor(affected(['packages/web/svelte/src/index.ts', 'packages/dotnet/RunicArtifex.Platform.MacOS/MacOSPlatformProvider.cs']));
   const rest = coveredPlan(both, queued, url);
   assert.deepEqual(rest.platforms, ['osx-arm64']);
   assert.ok(rest.native.include.every(leg => !queued.native.include.some(done => done.rid === leg.rid)));
@@ -1211,8 +1211,8 @@ test('a push covered by a passed merge queue run runs only what that run skipped
   assert.deepEqual(nothing.native, both.native);
   assert.deepEqual(skippableJobs.filter(job => !nothing.skip.includes(job)), skippableJobs.filter(job => !both.skip.includes(job)));
   // The command line: --covered plans the push's diff (not every Linux job) and subtracts.
-  const decided = affected(['packages/dotnet/Runic.Platform.MacOS/MacOSPlatformProvider.cs']);
-  const summary = resolve(mkdtempSync(resolve(tmpdir(), 'runic-ci-covered-')), 'summary.md');
+  const decided = affected(['packages/dotnet/RunicArtifex.Platform.MacOS/MacOSPlatformProvider.cs']);
+  const summary = resolve(mkdtempSync(resolve(tmpdir(), 'rax-ci-covered-')), 'summary.md');
   try {
     const covered = outputsOf(cli(['--plan', JSON.stringify(decided), '--covered', JSON.stringify({ url, plan: linux })], '', { GITHUB_STEP_SUMMARY: summary }));
     assert.deepEqual(covered.skip, coveredSkip);
@@ -1231,7 +1231,7 @@ test('a push covered by a passed merge queue run runs only what that run skipped
 });
 
 test('every run records its plan for a later push of the same commit', () => {
-  const directory = mkdtempSync(resolve(tmpdir(), 'runic-ci-record-'));
+  const directory = mkdtempSync(resolve(tmpdir(), 'rax-ci-record-'));
   try {
     const file = resolve(directory, 'ci-plan/plan.json');
     const decided = affected(['packages/web/svelte/src/index.ts']);
@@ -1549,9 +1549,9 @@ test('this month\'s ci.yml and release script pull requests plan their changed j
     1288: [['native'], ['native'], platforms, 2],
     // The windows-11-arm account prompt step in the WPF and native jobs, with Desktop and WPF test changes.
     1066: [['wpf', 'native'], everyJob.filter(job => job !== 'webkit-cdp'), platforms, 3],
-    // hdiutil retries: the packaging job's macOS steps, with dotnet runic packaging code.
+    // hdiutil retries: the packaging job's macOS steps, with dotnet rax packaging code.
     1019: [['packaging'], everyJob.filter(job => job !== 'screen-readers'), platforms, 3],
-    // dotnet runic dev --browser: the webkit-cdp job, with tool changes.
+    // dotnet rax dev --browser: the webkit-cdp job, with tool changes.
     1053: [['webkit-cdp'], everyJob.filter(job => job !== 'screen-readers'), ['win-x64'], 0],
     // doctor: the templates job, with tool changes.
     1095: [['templates'], everyJob.filter(job => !['wpf', 'screen-readers'].includes(job)), [], 0],
@@ -1625,7 +1625,7 @@ test('pushes to main, the nightly run and release and train queue runs plan as b
 });
 
 test('the base planner scopes against the head checkout in its working directory only', () => {
-  const head = mkdtempSync(resolve(tmpdir(), 'runic-ci-r2-head-'));
+  const head = mkdtempSync(resolve(tmpdir(), 'rax-ci-r2-head-'));
   try {
     mkdirSync(resolve(head, '.github/workflows'), { recursive: true });
     writeFileSync(resolve(head, workflowPath), editJob('packaging', /timeout-minutes: \d+/, 'timeout-minutes: 999'));
@@ -1710,7 +1710,7 @@ test('#1308\'s leg definition change plans the native job on all its legs', () =
   plansEverything(push, 'push');
   assert.deepEqual(push.native.include, nativeLegs);
   // The same through the checkout context the plan step uses: the base checkout's planner against the head.
-  const head = mkdtempSync(resolve(tmpdir(), 'runic-ci-1312-head-'));
+  const head = mkdtempSync(resolve(tmpdir(), 'rax-ci-1312-head-'));
   try {
     mkdirSync(resolve(head, '.github/workflows'), { recursive: true });
     mkdirSync(resolve(head, 'eng/ci'), { recursive: true });

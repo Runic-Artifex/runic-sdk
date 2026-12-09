@@ -33,7 +33,7 @@ const styles = {
   list: "list-style: none; margin: 0; padding: 0 0 0 12px",
 };
 // Marks a child object rendered without the formatter (`raw`), so its own internals stay reachable.
-const rawConfig = { runicRaw: true };
+const rawConfig = { raxRaw: true };
 
 /** @internal Remembers an exposed state of a route, for the console. */
 export function markSnapshot(state: object, route: string, contract: string, revision: number | undefined): void {

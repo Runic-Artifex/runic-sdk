@@ -148,7 +148,7 @@ The driver runs a client scenario as the README's client runner does:
 ## Assets (`assets/2`)
 
 The corpus is [`specs/assets/vectors`](../../specs/assets/vectors/README.md): archives for the reader rules of
-`runic.assets.archive/1` and `/2`. Every case has the role `reader`.
+`rax.assets.archive/1` and `/2`. Every case has the role `reader`.
 
 The adapter lists in `capabilities` the [reading modes](../../specs/assets/archive-v1.md#eager-and-lazy-reading) its
 reader has, `eager-reading` and `lazy-reading`, and `error-codes` when its reader reports the spec's
@@ -201,7 +201,7 @@ that requires one the adapter does not list is `unsupported`.
 ## Host protocol (`host/1`)
 
 The corpus is [`specs/desktop/host-conformance`](../../specs/desktop/host-conformance/README.md): the scenarios of the
-Runic host protocol, `runic-host/1`. For the `guest` role the driver plays the host. It writes the offer, reads the
+Runic host protocol, `rax-host/1`. For the `guest` role the driver plays the host. It writes the offer, reads the
 launch lines, connects to the guest's channel over a real loopback WebSocket, sends and matches every message, computes
 the nonce, keys and proofs, and makes the region scenarios' frame and component requests. The adapter starts the guest
 with the corpus's [test application](../../specs/desktop/host-conformance/README.md#test-application) and runs its
@@ -240,7 +240,7 @@ results by JSON value, and waits for a state by asking again until it matches or
 One host runs at a time. Its guest is a **relay guest**: a process the host starts as its guest, which connects to the
 driver's `relayPort` on `127.0.0.1` and relays its standard input there, line by line, and writes each line the driver
 sends to its standard output, except `exit <code>`, which ends its process with that code. In .NET it is the test
-executable with `--puppet-guest`, the port in `RUNIC_TEST_PUPPET_PORT`.
+executable with `--puppet-guest`, the port in `RAX_TEST_PUPPET_PORT`.
 
 | op | args | ok |
 | --- | --- | --- |
@@ -260,7 +260,7 @@ The driver plays the development tool, the window's page and the development ser
 [application's test application](../../specs/desktop/host-conformance/README.md#the-applications-test-application) as a
 process of its own. `describe` adds `engine`, the web engine of the platform's windows (`webkitgtk`, `webview2` or
 `wkwebview`), lists the capability `webview` when it can show such a window here, and `pageTransport` names the page
-transport of the application's windows too (`webui-compat/52f9e75` for Runic.Desktop, `native-bridge/1` for the native
+transport of the application's windows too (`webui-compat/52f9e75` for RunicArtifex.Desktop, `native-bridge/1` for the native
 hosts).
 
 | op | args | ok |

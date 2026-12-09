@@ -1,0 +1,8 @@
+<Solution>
+  <!-- The application comes first, so Visual Studio starts it. -->
+  <Project Path="RaxWindowApp/RaxWindowApp.csproj" />
+  <Project Path="RaxCoreLibrary/RaxCoreLibrary.csproj" />
+<!--#if (tests) -->
+  <Project Path="RaxWindowApp.Tests/RaxWindowApp.Tests.csproj" />
+<!--#endif -->
+</Solution>

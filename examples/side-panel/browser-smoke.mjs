@@ -6,8 +6,8 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { launchChromium, pause, tail, waitFor } from "../shared/smoke.mjs";
 
-const dll = process.env.RUNIC_SIDE_PANEL_DLL ?? fileURLToPath(new URL("./bin/Release/net10.0/SidePanelSample.dll", import.meta.url));
-const host = spawn("dotnet", [dll], { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" } });
+const dll = process.env.RAX_SIDE_PANEL_DLL ?? fileURLToPath(new URL("./bin/Release/net10.0/SidePanelSample.dll", import.meta.url));
+const host = spawn("dotnet", [dll], { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" } });
 let output = "", errors = "", browser;
 host.stdout.on("data", chunk => { output += chunk; });
 host.stderr.on("data", chunk => { errors += chunk; });
@@ -20,9 +20,9 @@ const check = (condition, message, value) => {
 try {
   const url = await retry(() => {
     if (host.exitCode !== null) throw new Error(`Host exited: ${errors}`);
-    return output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    return output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
   }, "Desktop surface URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-side-panel-" });
+  browser = await launchChromium(url, { profilePrefix: "rax-side-panel-" });
   const { evaluate } = browser;
   const text = selector => evaluate(`document.querySelector(${JSON.stringify(selector)})?.textContent ?? null`);
   await retry(async () => await text("#quantity") === "1", "the order form");

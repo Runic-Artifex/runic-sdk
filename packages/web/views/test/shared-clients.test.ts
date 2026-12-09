@@ -1,4 +1,4 @@
-// Shared clients (`[RunicSharedClient]`, #839): the type-only marker of generated page references and one registry entry
+// Shared clients (`[RaxSharedClient]`, #839): the type-only marker of generated page references and one registry entry
 // per kind of a shared reference.
 import assert from "node:assert/strict";
 import { test } from "node:test";

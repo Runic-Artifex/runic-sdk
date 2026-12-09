@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.replace-replace-with-the-same-key.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "A replace swaps rows at index (equal to oldIndex). keys are the keys of the old rows; items are the new rows, which may have other keys. Case: replace with the same key.",

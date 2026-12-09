@@ -85,7 +85,7 @@ export const models: Record<string, ViewModel> = {
     collections: defineCollections({ attachments: defineCollection(attachment, item => String(item.id)) }),
   },
 };
-// A row of the files View's attachments: a blob in an editable row (runic-sdk#1391).
+// A row of the files View's attachments: a blob in an editable row (sdk#1391).
 function attachment(value: unknown) {
   return wire.object(value, item => ({ id: int32(item["id"]), name: wire.string(item["name"]), preview: wire.blob(item["preview"]) }));
 }

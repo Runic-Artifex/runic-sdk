@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "navigation.without-a-path-region-back-works-and-open-is-unavailable.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "navigation",
   "roles": ["producer"],
   "description": "A window without a path region pushes no path. The window's Back still runs, and its reply has no path; open is rejected with unavailable.",

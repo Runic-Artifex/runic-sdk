@@ -1,7 +1,7 @@
 import { defineHostedRegion } from "@runic-artifex/views/experimental";
 import { connectDashboard } from "./generated/dashboard";
 
-// <runic-hosted-region> shows a guest as a component when the host's policy decides so (EmbedComponent): it imports the
+// <rax-hosted-region> shows a guest as a component when the host's policy decides so (EmbedComponent): it imports the
 // guest's module from the guest's origin, creates the element the module defines and connects it with its token.
 defineHostedRegion();
 

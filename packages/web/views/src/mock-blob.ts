@@ -1,5 +1,5 @@
-// A fake blobs/1 value for frontend tests and mocks: a `RunicBlob` whose URL the page can load.
-import type { RunicBlob } from "./blob-wire.js";
+// A fake blobs/1 value for frontend tests and mocks: a `RaxBlob` whose URL the page can load.
+import type { RaxBlob } from "./blob-wire.js";
 
 /** Options of {@link mockBlob}. */
 export interface MockBlobOptions {
@@ -10,11 +10,11 @@ export interface MockBlobOptions {
 }
 
 /**
- * A `RunicBlob` for a mock's state or a command result, as .NET's `RunicBlob` arrives on the page. Its URL is an
+ * A `RaxBlob` for a mock's state or a command result, as .NET's `RaxBlob` arrives on the page. Its URL is an
  * object URL of the content (`URL.createObjectURL`), or a `data:` URL where object URLs are missing, so an
  * `<img src>` or `fetch` in a test loads the content.
  */
-export function mockBlob(content: Blob | string | Uint8Array, options: MockBlobOptions = {}): RunicBlob {
+export function mockBlob(content: Blob | string | Uint8Array, options: MockBlobOptions = {}): RaxBlob {
   const type = options.type ?? (content instanceof Blob && content.type !== "" ? content.type : "application/octet-stream");
   const bytes = typeof content === "string" ? new TextEncoder().encode(content) : content;
   const blob = bytes instanceof Blob ? bytes : new Blob([bytes as Uint8Array<ArrayBuffer>], { type });

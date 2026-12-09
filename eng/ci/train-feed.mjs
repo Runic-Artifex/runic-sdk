@@ -1,12 +1,12 @@
 #!/usr/bin/env bun
-// The train feed (local-planning COMPATIBILITY.md 3.4; eng/train/README.md, "Train feed"): builds runic-sdk against
+// The train feed (local-planning COMPATIBILITY.md 3.4; eng/train/README.md, "Train feed"): builds rax-sdk against
 // the Runic Command Line and Runic Translations releases of its train before they are on nuget.org.
 //
 //   bun eng/ci/train-feed.mjs prepare [--output <dir>] [--cli run@<commit>|run:<id>] [--translations run@<commit>|run:<id>]
 //   bun eng/ci/train-feed.mjs exit [--wait <minutes>] [--out <dir>] [--tree <checkout>] [--dry-run]
 //   bun eng/ci/train-feed.mjs exit-report [--out <dir>] [--tree <checkout>]
 //
-// Directory.Packages.props names the train's Runic.CommandLine and Runic.Translations versions, and for a version
+// Directory.Packages.props names the train's RunicArtifex.CommandLine and RunicArtifex.Translations versions, and for a version
 // that is not on nuget.org yet the upstream commit of the train candidate (`TrainCommit="<sha>"` on the same
 // PackageVersion). For each version that nuget.org does not have, prepare puts the packages of the upstream
 // repository's CI artifact into <output>/nuget (default artifacts/train-feed/nuget): the given run (`run:<id>`), or
@@ -19,7 +19,7 @@
 // install them from there (trainFeedNpmSpec()).
 //
 // It writes <output>/train-feed.json, which names each upstream run and the SHA-256 of each package. Builds use the
-// feed through RUNIC_TRAIN_FEED=<output>/nuget: eng/build/nuget-lock.targets adds it as a restore source and restores
+// feed through RAX_TRAIN_FEED=<output>/nuget: eng/build/nuget-lock.targets adds it as a restore source and restores
 // unlocked, because a CI candidate is not the package nuget.org will serve (nuget.org adds its repository signature),
 // and consumers outside the repository add it to their NuGet.config (trainFeedSource()); `dotnet tool restore` of the
 // repository's manifest needs `--add-source` once. A CI run built this way
@@ -27,7 +27,7 @@
 //
 // exit is the feed exit (eng/train/README.md, "Once Command Line and Translations are published"; train-feed-exit.yml).
 // Every PackageVersion with a TrainCommit leaves the feed, all of them at once. It reads train-feed.json of the newest
-// successful runic-sdk main run at or after the commit that last changed Directory.Packages.props, waits up to
+// successful rax-sdk main run at or after the commit that last changed Directory.Packages.props, waits up to
 // --wait minutes (default 70) until nuget.org lists every NuGet package that feed served and npm has every npm
 // package, checks that npm serves the same bytes (SHA-256) as the feed did, then drops the TrainCommit attributes
 // (and moves the Nix completions fixture to the train's Command Line). It writes <out>/exit.json and <out>/pr-body.md
@@ -46,8 +46,8 @@ import { flatVersions, followsMain, json, parseSpec, resolveRun, runTrainFeed, s
 
 const root = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 export const TRAIN_FEED_ARTIFACT = 'train-feed';
-const SCHEMA = 'runic.sdk.train-feed/1';
-// The upstream repositories of runic-sdk in the train, each with the package whose version Directory.Packages.props pins.
+const SCHEMA = 'rax.sdk.train-feed/1';
+// The upstream repositories of rax-sdk in the train, each with the package whose version Directory.Packages.props pins.
 export const UPSTREAMS = ['cli', 'translations'];
 
 // The train's version of each upstream repository: the central version of its anchor package.
@@ -77,7 +77,7 @@ export function trainCommits(props = readFileSync(join(root, 'Directory.Packages
 
 // The feed directory of the current build, or null without a train feed.
 export function activeTrainFeed(environment = process.env) {
-  return environment.RUNIC_TRAIN_FEED ? resolve(environment.RUNIC_TRAIN_FEED) : null;
+  return environment.RAX_TRAIN_FEED ? resolve(environment.RAX_TRAIN_FEED) : null;
 }
 
 const escapeXml = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
@@ -91,8 +91,8 @@ export function trainFeedSource(environment = process.env) {
   if (!feed) return { source: '', mapping: '' };
   const patterns = UPSTREAMS.flatMap(key => repos[key].patterns);
   return {
-    source: `<add key="runic-train-feed" value="${escapeXml(feed)}"/>`,
-    mapping: `<packageSource key="runic-train-feed">${patterns.map(pattern => `<package pattern="${pattern}"/>`).join('')}</packageSource>`,
+    source: `<add key="rax-train-feed" value="${escapeXml(feed)}"/>`,
+    mapping: `<packageSource key="rax-train-feed">${patterns.map(pattern => `<package pattern="${pattern}"/>`).join('')}</packageSource>`,
   };
 }
 
@@ -177,7 +177,7 @@ export async function prepare(args = [], { versions = trainVersions(), commits =
     return null;
   }
   mkdirSync(feed, { recursive: true });
-  const work = join(tmpdir(), `runic-train-feed-${process.pid}`);
+  const work = join(tmpdir(), `rax-train-feed-${process.pid}`);
   rmSync(work, { recursive: true, force: true });
   const upstreams = {};
   try {
@@ -212,19 +212,19 @@ export async function prepare(args = [], { versions = trainVersions(), commits =
     upstreams,
   };
   writeFileSync(join(output, 'train-feed.json'), `${JSON.stringify(marker, null, 2)}\n`);
-  console.log(`Train feed in ${feed}. Builds use it with RUNIC_TRAIN_FEED=${feed}.`);
+  console.log(`Train feed in ${feed}. Builds use it with RAX_TRAIN_FEED=${feed}.`);
   setOutput({ active: 'true' });
   return marker;
 }
 
 // The feed exit (E1; eng/train/README.md, "Once Command Line and Translations are published").
-export const EXIT_SCHEMA = 'runic.sdk.train-feed-exit/1';
+export const EXIT_SCHEMA = 'rax.sdk.train-feed-exit/1';
 export const PROPS = 'Directory.Packages.props';
 // nix/tests/completions.nix builds this project from nuget.org by lock-file hash, so it stays on the published Command
 // Line during a train and moves to the train's Command Line at the exit.
 export const NIX_FIXTURE = 'tests/fixtures/nix/completions/App/App.csproj';
 const TRAIN_COMMIT = /\sTrainCommit="[0-9a-f]{40}"/;
-const NIX_REFERENCE = /(<PackageReference\s+Include="Runic\.CommandLine"\s+Version=")([^"]+)(")/;
+const NIX_REFERENCE = /(<PackageReference\s+Include="RunicArtifex\.CommandLine"\s+Version=")([^"]+)(")/;
 const README = 'eng/train/README.md, "Train feed"';
 
 // The feed exit may change Directory.Packages.props in one way only: lines lose their TrainCommit="<commit>"
@@ -254,7 +254,7 @@ export function dropTrainCommits(props) {
 
 export function nixFixtureVersion(text) {
   const version = NIX_REFERENCE.exec(text)?.[2];
-  if (!version) throw new Error(`${NIX_FIXTURE} has no PackageReference to Runic.CommandLine with a Version`);
+  if (!version) throw new Error(`${NIX_FIXTURE} has no PackageReference to RunicArtifex.CommandLine with a Version`);
   return version;
 }
 export const moveNixFixture = (text, version) => text.replace(NIX_REFERENCE, (_, head, _old, tail) => `${head}${version}${tail}`);
@@ -272,12 +272,12 @@ export async function upstreamTagCommit(repository, tag, options = {}) {
   return ref.object.sha;
 }
 
-// The newest successful runic-sdk main run at or after `commit` whose train-feed artifact serves each leaving
+// The newest successful rax-sdk main run at or after `commit` whose train-feed artifact serves each leaving
 // upstream at the version Directory.Packages.props names (selectRunAtOrAfter's rule; the feed's artifact, not the
 // package artifact, is the one it needs).
 export async function feedRun(commit, versions, keys, options = {}) {
   const repo = { ...repos.sdk, artifact: () => TRAIN_FEED_ARTIFACT };
-  const work = mkdtempSync(join(tmpdir(), 'runic-feed-exit-'));
+  const work = mkdtempSync(join(tmpdir(), 'rax-feed-exit-'));
   try {
     return await selectRunAtOrAfter(repo, commit, options, async run => {
       const feed = await runTrainFeed(repos.sdk, run.id, join(work, String(run.id)), options);
@@ -344,19 +344,19 @@ export function exitBody(record) {
   const npm = upstreams.flatMap(upstream => upstream.npm);
   const lines = [
     record.marker,
-    `${upstreams.map(upstream => `${upstream.title} ${upstream.version}`).join(' and ')} ${upstreams.length > 1 ? 'are' : 'is'} on nuget.org and npm, so runic-sdk leaves the train feed ` +
+    `${upstreams.map(upstream => `${upstream.title} ${upstream.version}`).join(' and ')} ${upstreams.length > 1 ? 'are' : 'is'} on nuget.org and npm, so rax-sdk leaves the train feed ` +
       '(`eng/train/README.md`, "Train feed", "Once Command Line and Translations are published").',
     '',
     '## What changed',
     '',
     ...upstreams.map(upstream => `- \`${PROPS}\` drops the \`TrainCommit\` of ${upstream.anchor} ${upstream.version} (\`${upstream.trainCommit}\`).`),
-    `- Lock files (\`bun run lock:nuget\` without \`RUNIC_TRAIN_FEED\`, NuGet cache filled only from nuget.org): ${lockLine}`,
-    record.nix ? `- The Nix completions fixture \`${record.nix.project}\` moves from Runic.CommandLine ${record.nix.from} to ${record.nix.to}, with its lock file.`
-      : `- The Nix completions fixture stays on Runic.CommandLine ${record.nixVersion}.`,
+    `- Lock files (\`bun run lock:nuget\` without \`RAX_TRAIN_FEED\`, NuGet cache filled only from nuget.org): ${lockLine}`,
+    record.nix ? `- The Nix completions fixture \`${record.nix.project}\` moves from RunicArtifex.CommandLine ${record.nix.from} to ${record.nix.to}, with its lock file.`
+      : `- The Nix completions fixture stays on RunicArtifex.CommandLine ${record.nixVersion}.`,
     '',
     '## Evidence',
     '',
-    '| Upstream | Version | TrainCommit | runic-sdk feed run | Upstream run it served | Release tag |',
+    '| Upstream | Version | TrainCommit | rax-sdk feed run | Upstream run it served | Release tag |',
     '| --- | --- | --- | --- | --- | --- |',
     ...upstreams.map(upstream => `| ${upstream.title} | ${upstream.version} | \`${short(upstream.trainCommit)}\` | ${runLink(record.feedRun)} | ${runLink(upstream.servedRun)} | ` +
       `${upstream.tag.commit ? `\`${upstream.tag.name}\` → \`${short(upstream.tag.commit)}\`${upstream.tag.equalsTrainCommit ? ' (the TrainCommit)' : ' (**not** the TrainCommit; the lock files are the check)'}` : `no \`${upstream.tag.name}\` tag`} |`),
@@ -410,7 +410,7 @@ export async function exit(args = [], {
   const leaving = UPSTREAMS.filter(key => commits[key]);
   rmSync(out, { recursive: true, force: true });
   if (!leaving.length) {
-    log(`nothing to exit: ${PROPS} names no TrainCommit, so runic-sdk already restores from nuget.org only.`);
+    log(`nothing to exit: ${PROPS} names no TrainCommit, so rax-sdk already restores from nuget.org only.`);
     setOutput({ exit: 'false' }, environment);
     return null;
   }
@@ -513,7 +513,7 @@ export function exitReport(args = [], { cwd = root, git, log = console.log } = {
   assertPropsExit(git(['show', `HEAD:${PROPS}`]), readFileSync(join(tree, PROPS), 'utf8'));
   const nixBefore = git(['show', `HEAD:${NIX_FIXTURE}`]);
   if (readFileSync(join(tree, NIX_FIXTURE), 'utf8') !== (result.nix ? moveNixFixture(nixBefore, result.nix.to) : nixBefore))
-    throw new Error(`${NIX_FIXTURE} may only change its Runic.CommandLine version${result.nix ? ` to ${result.nix.to}` : ', and only when Command Line moves'}`);
+    throw new Error(`${NIX_FIXTURE} may only change its RunicArtifex.CommandLine version${result.nix ? ` to ${result.nix.to}` : ', and only when Command Line moves'}`);
   const nixLock = join(dirname(NIX_FIXTURE), 'packages.lock.json');
   result.locks = lockChanges(git(['diff', '-U0', '--', ':(glob)**/packages.lock.json', ':(glob)**/packages.*.lock.json']), result.nix ? [nixLock] : []);
   writeRecord(out, result);

@@ -2,7 +2,7 @@
 // specs/application/README.md, "Blobs and uploads"): the hello grants the connection an upload URL on the window's
 // own loopback endpoint, the avatar's URL loads in an <img> and with fetch from the page's origin, a streamed upload
 // with the connection's token is stored while one without it is refused, and the attach command reads the upload.
-// RUNIC_PROBE_EXECUTABLE selects a published probe; otherwise the Release build runs with dotnet.
+// RAX_PROBE_EXECUTABLE selects a published probe; otherwise the Release build runs with dotnet.
 import { execFileSync, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { createServer, request as httpRequest } from "node:http";
@@ -10,7 +10,7 @@ import { networkInterfaces } from "node:os";
 import { fileURLToPath } from "node:url";
 import { launchChromium, pause, tail, waitFor } from "../../../../examples/shared/smoke.mjs";
 
-const executable = process.env.RUNIC_PROBE_EXECUTABLE;
+const executable = process.env.RAX_PROBE_EXECUTABLE;
 const dll = fileURLToPath(new URL("./bin/Release/net10.0/CsWebUiWindowProbes.dll", import.meta.url));
 const host = spawn(executable ?? "dotnet", [...(executable ? [] : [dll]), "--probe-blobs"], { stdio: ["pipe", "pipe", "pipe"] });
 let output = "", errors = "", browser;
@@ -109,23 +109,23 @@ const check = (condition, message, value) => {
 try {
   const url = await retry(() => {
     if (host.exitCode !== null) throw new Error(`Probe exited: ${errors}`);
-    return output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    return output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
   }, "probe URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-cswebui-blobs-", timeout: 20_000 });
-  await retry(() => browser.evaluate("window.__runicBridge?.isConnected() === true"), "the CS-WebUI connection");
-  const send = message => browser.evaluate(`(async () => JSON.parse(await window.__runicBridge.request(${JSON.stringify(JSON.stringify(message))})))()`);
+  browser = await launchChromium(url, { profilePrefix: "rax-cswebui-blobs-", timeout: 20_000 });
+  await retry(() => browser.evaluate("window.__raxBridge?.isConnected() === true"), "the CS-WebUI connection");
+  const send = message => browser.evaluate(`(async () => JSON.parse(await window.__raxBridge.request(${JSON.stringify(JSON.stringify(message))})))()`);
   step("hello");
   const hello = await send({ kind: "hello", protocol: 4, session: randomUUID(), client: { name: "blobs-probe", version: "0" }, features: ["blobs/1"] });
   check(hello.ok === true && hello.features.includes("blobs/1") && hello.blobs?.token?.length === 32, "The hello's upload grant", hello);
   const page = new URL(url);
   const upload = new URL(hello.blobs.upload);
-  check((upload.hostname === "localhost" || upload.hostname === "127.0.0.1") && upload.port !== page.port && upload.pathname === "/_runic/upload", "The upload URL", hello.blobs);
+  check((upload.hostname === "localhost" || upload.hostname === "127.0.0.1") && upload.port !== page.port && upload.pathname === "/_rax/upload", "The upload URL", hello.blobs);
 
   step("open");
   const opened = await send({ kind: "open", route: "blobProbe", presentation: "p1" });
   check(opened.ok === true, "The open", opened);
   const avatar = opened.state.avatar;
-  check(avatar.type === "image/png" && avatar.size > 0 && avatar.name === "avatar.png" && avatar.url.startsWith(`${upload.origin}/_runic/blobs/`),
+  check(avatar.type === "image/png" && avatar.size > 0 && avatar.name === "avatar.png" && avatar.url.startsWith(`${upload.origin}/_rax/blobs/`),
     "The avatar", avatar);
   // An <img> loads it, and the page's fetch reads it across the port, with the window's CORS grant.
   step("img");
@@ -146,8 +146,8 @@ try {
     "The avatar with fetch", fetched);
 
   const post = token => browser.evaluate(`(async () => {
-    const headers = { "Content-Type": "text/plain", "X-Runic-Upload-Name": encodeURIComponent("probe.txt") };
-    ${token === undefined ? "" : `headers["X-Runic-Upload-Token"] = ${JSON.stringify(token)};`}
+    const headers = { "Content-Type": "text/plain", "X-Rax-Upload-Name": encodeURIComponent("probe.txt") };
+    ${token === undefined ? "" : `headers["X-Rax-Upload-Token"] = ${JSON.stringify(token)};`}
     const response = await fetch(${JSON.stringify(upload.href)}, { method: "POST", credentials: "include", headers, body: new Blob(["x".repeat(1_000_000)]) });
     return { status: response.status, body: await response.json() };
   })()`);
@@ -200,7 +200,7 @@ try {
   for (const family of families) {
     const via = family === undefined ? endpoint.address : `${endpoint.address} over IPv${family}`;
     const preflight = await raw(endpoint.address, endpoint.port, { method: "OPTIONS", path: upload.pathname, family,
-      headers: { Origin: evil, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "x-runic-upload-token" } });
+      headers: { Origin: evil, "Access-Control-Request-Method": "POST", "Access-Control-Request-Headers": "x-rax-upload-token" } });
     // A machine without IPv6 loopback refuses ::1, where no process can listen either.
     if (family === 6 && missing.has("::1")) {
       check(preflight.error !== undefined, `An answer over ::1, which this machine does not have (${via})`, preflight);
@@ -215,7 +215,7 @@ try {
     const foreignHost = await raw(endpoint.address, endpoint.port, { path: blobPath, family, headers: { Host: `rebound.example:${endpoint.port}` } });
     check(answeredBy(foreignHost, family) && foreignHost.status >= 400 && foreignHost.status < 500, `A blob request with a foreign Host (${via})`, foreignHost);
     const crossPost = await raw(endpoint.address, endpoint.port, { method: "POST", path: upload.pathname, family,
-      headers: { Origin: evil, "X-Runic-Upload-Token": hello.blobs.token, "Content-Type": "text/plain", "Content-Length": "4" }, body: "evil" });
+      headers: { Origin: evil, "X-Rax-Upload-Token": hello.blobs.token, "Content-Type": "text/plain", "Content-Length": "4" }, body: "evil" });
     check(answeredBy(crossPost, family) && crossPost.status === 403 && crossPost.allow === pageOrigin, `Another origin's upload with the token (${via})`, crossPost);
     const crossGet = await raw(endpoint.address, endpoint.port, { path: blobPath, family, headers: { Origin: evil } });
     check(answeredBy(crossGet, family) && crossGet.status === 403 && crossGet.allow === pageOrigin, `Another origin's fetch of a blob (${via})`, crossGet);
@@ -236,7 +236,7 @@ try {
         const xhr = new XMLHttpRequest();
         xhr.open("POST", ${JSON.stringify(upload.href)});
         xhr.withCredentials = true;
-        xhr.setRequestHeader("X-Runic-Upload-Token", ${JSON.stringify(hello.blobs.token)});
+        xhr.setRequestHeader("X-Rax-Upload-Token", ${JSON.stringify(hello.blobs.token)});
         xhr.upload.onprogress = () => xhr.abort();
         xhr.onabort = () => resolve("aborted");
         xhr.onload = () => resolve(xhr.status);

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.appearance-is-pushed-after-the-hello-and-on-each-change.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer","client"],
   "description": "With appearance/1, a window with an appearance pushes it to a connection after its hello, and again with every member on each change, the forced-colours palette included; a window whose appearance becomes unknown pushes every member null. The client keeps the host's appearance.",

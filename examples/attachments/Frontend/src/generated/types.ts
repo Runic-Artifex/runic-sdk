@@ -10,5 +10,5 @@ export interface Attachment {
    */
   readonly size: bigint;
   /** The stored file, served as a download. */
-  readonly file: import("@runic-artifex/views").RunicBlob;
+  readonly file: import("@runic-artifex/views").RaxBlob;
 }

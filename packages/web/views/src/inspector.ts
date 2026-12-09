@@ -1,11 +1,11 @@
 import type { Slots } from "./scope.js";
 
 // The development state inspector's channel on a registered symbol of an instance's slots, which copies of this package and
-// `@runic-artifex/vite-plugin-runic/client` share without a dependency (specs/application, "Shared globals"). The
+// `@runic-artifex/vite-plugin-rax/client` share without a dependency (specs/application, "Shared globals"). The
 // development client sets `requested` and adds a listener; every copy then reports each route's exposed state, a
 // closed route, and a command the producer answered `superseded`. Without a reader nothing is reported or kept, so a
 // production page pays one property read per published state. The development client reads the page instance's.
-const inspectorKey = Symbol.for("runic.views.inspector");
+const inspectorKey = Symbol.for("rax.views.inspector");
 
 /** What the inspector channel reports. A listener ignores kinds and fields it does not know. */
 export type ViewInspectorEvent =

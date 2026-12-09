@@ -76,11 +76,11 @@
               "extractLicenses": false,
               "sourceMap": true
             },
-            "runic": {
+            "rax": {
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true,
-              "index": { "input": "src/index.runic.html", "output": "index.html" }
+              "index": { "input": "src/index.rax.html", "output": "index.html" }
             }
           },
           "defaultConfiguration": "production"
@@ -97,7 +97,7 @@
             "development": {
               "buildTarget": "angular-composed:build:development"
             },
-            "runic": {
+            "rax": {
               "buildTarget": "angular-composed:build:runic"
             }
           },

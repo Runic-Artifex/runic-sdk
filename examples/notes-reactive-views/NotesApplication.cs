@@ -1,11 +1,11 @@
 using CsWebUi;
 using Microsoft.Extensions.DependencyInjection;
 using ReactiveUI;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
-using Runic.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views.ReactiveUI;
 using Microsoft.Extensions.Logging;
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 using Splat;
 
 namespace NotesReactiveViews;
@@ -34,26 +34,26 @@ public sealed class NotesApplication : IDisposable
         services.AddLogging(logging => logging.AddSimpleConsole().SetMinimumLevel(Microsoft.Extensions.Logging.LogLevel.Warning));
         // A window scope owns one execution lane for the whole reactive graph, and
         // ReactiveUI commands deliver their notifications on it without a scheduler.
-        services.AddRunicReactiveModelContext();
+        services.AddRaxReactiveModelContext();
         // One navigator per window scope, on that model context. It constructs each
         // DocumentViewModel from the window's services and owns it.
-        services.AddRunicNavigation();
+        services.AddRaxNavigation();
         services.AddScoped<HomeViewModel>();
         services.AddScoped<EditorViewModel>();
         services.AddScoped<PreviewViewModel>();
         services.AddScoped<ShellViewModel>();
-        services.AddScoped<IRunicViewLocator>(_ => new ReactiveRunicViewLocator(locator));
-        services.AddRunicBridges();
+        services.AddScoped<IRaxViewLocator>(_ => new ReactiveRaxViewLocator(locator));
+        services.AddRaxBridges();
         return new NotesApplication(services.BuildServiceProvider(
             new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true }));
     }
 
     // Opens a Notes window in its own scope. Without show, the caller shows it or starts its server.
     public ValueTask<NotesWindow> OpenWindowAsync(string webRoot, int width, int height, ushort? port = null, bool show = true) =>
-        new RunicCsWebUiHost(_services, new RunicCsWebUiHostOptions
+        new RaxCsWebUiHost(_services, new RaxCsWebUiHostOptions
         {
             ConfigureWindow = port is { } value ? native => native.SetPort(value) : null,
             ShowWindow = show ? null : static (_, _) => { },
-        }).OpenWindowAsync<NotesWindow>(new RunicWindowOptions { ContentRoot = webRoot, Width = width, Height = height });
+        }).OpenWindowAsync<NotesWindow>(new RaxWindowOptions { ContentRoot = webRoot, Width = width, Height = height });
     public void Dispose() { _services.Dispose(); WebUiApplication.Clean(); }
 }

@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { category, check, fileOs, fixtures, folderBytes, frameworkDependentCheck, measurement, metrics, nativeFormat, otherOsFiles, publishFeatureSwitches, publishProblems, runicFeatures } from "../scaling/aot-size/measure.mjs";
+import { category, check, fileOs, fixtures, folderBytes, frameworkDependentCheck, measurement, metrics, nativeFormat, otherOsFiles, publishFeatureSwitches, publishProblems, raxFeatures } from "../scaling/aot-size/measure.mjs";
 import { viewModelsSource } from "../scaling/aot-size/fixture.mjs";
 import { budgetChanges, report, suiteCases } from "../scaling/report.mjs";
 import { format, updatedBudgets } from "../scaling/run.mjs";
@@ -109,14 +109,14 @@ test("the Desktop fixtures' ILC response files must have Runic's publish feature
   expect(fixtures.desktop.features).toEqual(publishFeatureSwitches);
   expect(fixtures["desktop-net11"]).toMatchObject({ targetFramework: "net11.0", features: publishFeatureSwitches, bridges: ["Shell"], beside: "10" });
   expect(Object.keys(metrics).filter(name => metrics[name].fixture === "desktop-net11")).toEqual(["aot/desktop-net11/executable-bytes",
-    "aot/desktop-net11/runic-async-state-machines"]);
+    "aot/desktop-net11/rax-async-state-machines"]);
   const rsp = ["--targetos:linux", ...publishFeatureSwitches.map(feature => `--feature:${feature}`), "--feature:System.Foo=false",
-    "--runtimeknob:Runic.Application.Views.Blobs=false"].join("\n");
-  expect(runicFeatures(rsp)).toEqual(publishFeatureSwitches);
+    "--runtimeknob:RunicArtifex.Application.Views.Blobs=false"].join("\n");
+  expect(raxFeatures(rsp)).toEqual(publishFeatureSwitches);
   const state = { rsp, generated: ["AotSize.Models.Shell.Bridge.g.cs", "sources.json"], runtimes: ["Microsoft.NETCore.App 10.0.15 [/dotnet/shared]", "Microsoft.NETCore.App 11.0.0 [/dotnet/shared]"] };
   expect(publishProblems("desktop-net11", fixtures["desktop-net11"], state)).toEqual([]);
   // ILC 11 before #1456: only the switches set in the project file.
-  const before = { ...state, rsp: "--feature:Runic.Desktop.PresentationServer=false\n--runtimeknob:Runic.Application.Views.Blobs=false" };
+  const before = { ...state, rsp: "--feature:RunicArtifex.Desktop.PresentationServer=false\n--runtimeknob:RunicArtifex.Application.Views.Blobs=false" };
   expect(publishProblems("desktop-net11", fixtures["desktop-net11"], before)).toEqual([
     `desktop-net11: ILC's response file lacks the feature switches ${publishFeatureSwitches.join(", ")} (#1456).`]);
   expect(publishProblems("desktop", fixtures.desktop, { ...state, rsp: null })).toEqual(["desktop: ILC wrote no response file."]);
@@ -129,19 +129,19 @@ test("the Desktop fixtures' ILC response files must have Runic's publish feature
 
 test("the NativeAOT size measurement counts the records that name a fixture ViewModel", () => {
   const records = [
-    "Types\t100\tRunic.Application.Views\tRunic.Application.Views.Generated.PropertyDescriptor<AotSize.Models.Vm0>",
-    "Types\t60\tSystem.Private.CoreLib\tSystem.Collections.Generic.Dictionary<System.String, Runic.Application.Views.Generated.PropertyDescriptor<AotSize.Models.Vm12>>",
+    "Types\t100\tRunicArtifex.Application.Views\tRunicArtifex.Application.Views.Generated.PropertyDescriptor<AotSize.Models.Vm0>",
+    "Types\t60\tSystem.Private.CoreLib\tSystem.Collections.Generic.Dictionary<System.String, RunicArtifex.Application.Views.Generated.PropertyDescriptor<AotSize.Models.Vm12>>",
     "Types\t40\tSystem.Private.CoreLib\tSystem.Func<AotSize.Models.Vm3, System.Object>",
     // Not a fixture ViewModel: the shell, a window type, and a Bridge over the shell.
     "Types\t500\tAotSize\tAotSize.Models.Vm0Window",
-    "Types\t500\tRunic.Application.Views\tRunic.Application.Views.Generated.PropertyDescriptor<AotSize.Models.Shell>",
+    "Types\t500\tRunicArtifex.Application.Views\tRunicArtifex.Application.Views.Generated.PropertyDescriptor<AotSize.Models.Shell>",
     "Methods\t7\tAotSize\tAotSize.Models.Vm0.get_Step",
     // D072.15: the methods of a fixture ViewModel's generated Bridge and its nested types, not the shell's.
-    "Methods\t30\tAotSize\tRunic.Application.Views.Generated.Bridges.Vm0Bridge..ctor",
-    "Methods\t40\tAotSize\tRunic.Application.Views.Generated.Bridges.Vm12Bridge+Members.Get(Object,Int32)",
-    "Methods\t50\tAotSize\tRunic.Application.Views.Generated.Bridges.ShellBridge..ctor",
+    "Methods\t30\tAotSize\tRunicArtifex.Application.Views.Generated.Bridges.Vm0Bridge..ctor",
+    "Methods\t40\tAotSize\tRunicArtifex.Application.Views.Generated.Bridges.Vm12Bridge+Members.Get(Object,Int32)",
+    "Methods\t50\tAotSize\tRunicArtifex.Application.Views.Generated.Bridges.ShellBridge..ctor",
     "FrozenObjects\t24\tSystem.Net.Http\tSystem.Byte[] in System.Net.Http.HttpClient",
-    "RvaFields\t3\tRunic.Application.Views\tRunic.Application.Views.Data",
+    "RvaFields\t3\tRunicArtifex.Application.Views\tRunicArtifex.Application.Views.Data",
     // Blobs have no owner; DeduplicatedMethods carry node ids, not sizes.
     "Blobs\t9\t\tDehydratedData",
     "DeduplicatedMethods\t123456\tSystem.Net.Http\tSystem.Net.Http.HttpClient.Send",
@@ -149,11 +149,11 @@ test("the NativeAOT size measurement counts the records that name a fixture View
   const build = measurement(1000, records);
   expect(build).toEqual({
     executableBytes: 1000, viewModelTypes: 3, viewModelTypeBytes: 200, generatedGenericTypes: 2, viewModelMethodBytes: 7, viewModelBridgeMethods: 2,
-    types: 5, runicAsyncStateMachines: 0, assemblyBytes: { "Runic.Application.Views": 603, "System.Private.CoreLib": 100, AotSize: 627, "System.Net.Http": 24 },
+    types: 5, raxAsyncStateMachines: 0, assemblyBytes: { "RunicArtifex.Application.Views": 603, "System.Private.CoreLib": 100, AotSize: 627, "System.Net.Http": 24 },
   });
   expect(metrics["aot/framework/System.Net.Http"].value(build)).toBe(24);
   expect(metrics["aot/framework/System.Net.Security"].value(build)).toBe(0);
-  expect(metrics["aot/assembly/Runic.Application.Views"].value(build)).toBe(603);
+  expect(metrics["aot/assembly/RunicArtifex.Application.Views"].value(build)).toBe(603);
   expect(metrics["aot/bridge/view-model-methods"].value(build)).toBe(2);
   const source = viewModelsSource(2);
   expect(source.match(/public sealed partial class \w+ : ObservableObject/g)).toEqual([
@@ -165,21 +165,21 @@ test("the NativeAOT size measurement counts the records that name a fixture View
 test("the NativeAOT size check counts Runic's async state machines that a builder or box is instantiated over (#1460)", () => {
   const records = [
     // An async method's state machine, its box and its builder's Start: counted once.
-    "Types\t40\tRunic.Desktop\tRunic.Desktop.WebUiWindow+<ShowAsync>d__12",
-    "Methods\t300\tRunic.Desktop\tRunic.Desktop.WebUiWindow+<ShowAsync>d__12.MoveNext",
-    "Types\t80\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1<Boolean,Runic.Desktop.WebUiWindow+<ShowAsync>d__12>",
-    "Methods\t60\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<Runic.Desktop.WebUiWindow+<ShowAsync>d__12>",
+    "Types\t40\tRunicArtifex.Desktop\tRunicArtifex.Desktop.WebUiWindow+<ShowAsync>d__12",
+    "Methods\t300\tRunicArtifex.Desktop\tRunicArtifex.Desktop.WebUiWindow+<ShowAsync>d__12.MoveNext",
+    "Types\t80\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder`1+AsyncStateMachineBox`1<Boolean,RunicArtifex.Desktop.WebUiWindow+<ShowAsync>d__12>",
+    "Methods\t60\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncMethodBuilderCore.Start<RunicArtifex.Desktop.WebUiWindow+<ShowAsync>d__12>",
     // An async iterator's, which runtime async keeps.
-    "Types\t40\tRunic.Platform\tRunic.Platform.DesktopSettings+<WatchAsync>d__7",
-    "Methods\t20\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncIteratorMethodBuilder.MoveNext<Runic.Platform.DesktopSettings+<WatchAsync>d__7>",
+    "Types\t40\tRunicArtifex.Platform\tRunicArtifex.Platform.DesktopSettings+<WatchAsync>d__7",
+    "Methods\t20\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncIteratorMethodBuilder.MoveNext<RunicArtifex.Platform.DesktopSettings+<WatchAsync>d__7>",
     // A synchronous iterator's state machine and an application's async state machine are not Runic's async ones.
-    "Types\t30\tRunic.Navigation\tRunic.Navigation.RegionPath+<Segments>d__3",
+    "Types\t30\tRunicArtifex.Navigation\tRunicArtifex.Navigation.RegionPath+<Segments>d__3",
     "Types\t40\tAotSizeNet11\tAotSize.Models.Shell+<LoadAsync>d__30",
     "Types\t80\tSystem.Private.CoreLib\tSystem.Runtime.CompilerServices.AsyncTaskMethodBuilder+AsyncStateMachineBox`1<AotSize.Models.Shell+<LoadAsync>d__30>",
   ].join("\n");
   const build = measurement(1000, records);
-  expect(build.runicAsyncStateMachines).toBe(2);
-  expect(metrics["aot/desktop-net11/runic-async-state-machines"].value(build)).toBe(2);
+  expect(build.raxAsyncStateMachines).toBe(2);
+  expect(metrics["aot/desktop-net11/rax-async-state-machines"].value(build)).toBe(2);
 });
 
 test("the NativeAOT size check adds its noise before the class factor and at the larger size", () => {
@@ -232,61 +232,61 @@ test("the framework-dependent publish's files are attributed as attribute.py doe
   expect(nativeFormat(Buffer.from("{}"))).toBeNull();
   expect(category("AotSize", "AotSize", true)).toBe("apphost");
   expect(category("AotSize.dll", "AotSize")).toBe("app");
-  expect(category("Runic.Desktop.dll", "AotSize")).toBe("runic");
-  expect(category("Runic.Desktop.xml", "AotSize")).toBe("xml-doc");
+  expect(category("RunicArtifex.Desktop.dll", "AotSize")).toBe("rax");
+  expect(category("RunicArtifex.Desktop.xml", "AotSize")).toBe("xml-doc");
   expect(category("BridgeCodegen.deps.json", "AotSize")).toBe("tool");
   expect(category("AotSize.deps.json", "AotSize")).toBe("deps-runtimeconfig");
-  expect(category("www/runic-views.js", "AotSize")).toBe("www");
+  expect(category("www/rax-views.js", "AotSize")).toBe("www");
   expect(category("libwebui-2.so", "AotSize", true)).toBe("native");
   expect(category("Microsoft.Extensions.DependencyInjection.dll", "AotSize")).toBe("ms-extensions");
   expect(category("Tmds.DBus.Protocol.dll", "AotSize")).toBe("third-party");
   // FD5 keeps the XML docs, referenced projects' PDBs and BridgeCodegen out of project-reference publishes, so every
   // file counts, as in a package consumer's publish; one that comes back makes the folder grow.
   expect(folderBytes([
-    { path: "AotSize.dll", bytes: 10 }, { path: "Runic.Views.xml", bytes: 100 }, { path: "AotSize.pdb", bytes: 1000 }, { path: "www/a.js", bytes: 5 },
+    { path: "AotSize.dll", bytes: 10 }, { path: "RunicArtifex.Views.xml", bytes: 100 }, { path: "AotSize.pdb", bytes: 1000 }, { path: "www/a.js", bytes: 5 },
   ])).toBe(1115);
 });
 
 test("a linux-x64 framework-dependent publish counts the files that FD1 assigns to another OS", () => {
   const file = (path, native = null) => ({ path, bytes: 1, native });
-  expect(fileOs(file("Runic.Platform.Windows.dll"))).toBe("windows");
-  expect(fileOs(file("Runic.Platform.MacOS.dll"))).toBe("macos");
-  expect(fileOs(file("Runic.Platform.Linux.Portal.dll"))).toBe("linux");
+  expect(fileOs(file("RunicArtifex.Platform.Windows.dll"))).toBe("windows");
+  expect(fileOs(file("RunicArtifex.Platform.MacOS.dll"))).toBe("macos");
+  expect(fileOs(file("RunicArtifex.Platform.Linux.Portal.dll"))).toBe("linux");
   expect(fileOs(file("Tmds.DBus.Protocol.dll"))).toBe("linux");
   expect(fileOs(file("GirCore.Gtk-4.0.dll"))).toBe("linux");
   expect(fileOs(file("runtimes/win-x64/native/WebView2Loader.dll", "pe"))).toBe("windows");
   expect(fileOs(file("runtimes/osx-arm64/native/libx.dylib", "macho"))).toBe("macos");
   expect(fileOs(file("rax_server.dll", "pe"))).toBe("windows");
   expect(fileOs(file("libwebui-2.so", "elf"))).toBe("linux");
-  // Not another OS's: shared assemblies, a managed .dll, and Runic.Desktop.Gtk4, which FD1 copies everywhere (sdk#1150).
-  for (const path of ["Runic.Platform.dll", "Runic.Platform.Runtime.dll", "CsWebUi.Native.dll", "Runic.Desktop.Gtk4.dll"]) expect(fileOs(file(path)), path).toBeNull();
-  const files = [file("Runic.Platform.dll"), file("Runic.Platform.Linux.dll"), file("Runic.Platform.Windows.dll"), file("libwebui-2.so", "elf"), file("x.dylib", "macho")];
-  expect(otherOsFiles(files, "linux").map(entry => entry.path)).toEqual(["Runic.Platform.Windows.dll", "x.dylib"]);
-  expect(otherOsFiles(files, "windows").map(entry => entry.path)).toEqual(["Runic.Platform.Linux.dll", "libwebui-2.so", "x.dylib"]);
+  // Not another OS's: shared assemblies, a managed .dll, and RunicArtifex.Desktop.Gtk4, which FD1 copies everywhere (sdk#1150).
+  for (const path of ["RunicArtifex.Platform.dll", "RunicArtifex.Platform.Runtime.dll", "CsWebUi.Native.dll", "RunicArtifex.Desktop.Gtk4.dll"]) expect(fileOs(file(path)), path).toBeNull();
+  const files = [file("RunicArtifex.Platform.dll"), file("RunicArtifex.Platform.Linux.dll"), file("RunicArtifex.Platform.Windows.dll"), file("libwebui-2.so", "elf"), file("x.dylib", "macho")];
+  expect(otherOsFiles(files, "linux").map(entry => entry.path)).toEqual(["RunicArtifex.Platform.Windows.dll", "x.dylib"]);
+  expect(otherOsFiles(files, "windows").map(entry => entry.path)).toEqual(["RunicArtifex.Platform.Linux.dll", "libwebui-2.so", "x.dylib"]);
 });
 
 test("a framework-dependent metric that fails names the files behind it", () => {
   const build = { files: [
-    { path: "Runic.Platform.Windows.dll", bytes: 1945088, native: null },
-    { path: "Runic.Desktop.dll", bytes: 1600000, native: null },
-    { path: "Runic.Views.xml", bytes: 999999, native: null },
+    { path: "RunicArtifex.Platform.Windows.dll", bytes: 1945088, native: null },
+    { path: "RunicArtifex.Desktop.dll", bytes: 1600000, native: null },
+    { path: "RunicArtifex.Views.xml", bytes: 999999, native: null },
     { path: "runtimes/win-x64/native/WebView2Loader.dll", bytes: 160000, native: "pe" },
   ] };
   // A non-zero other-OS byte count fails its limit 0 and names every such file.
   const otherOs = { class: "total", sizes: [0, 0], limit: 0 };
   const failed = frameworkDependentCheck("fdd/desktop/other-os-bytes", otherOs, metrics["fdd/desktop/other-os-bytes"].files(build, otherOs));
   expect(failed.result.status).toBe("failed");
-  expect(failed.failure).toBe("fdd/desktop/other-os-bytes is 2105088 at 0, over its limit 0. Files of another OS: Runic.Platform.Windows.dll (1945088 B), runtimes/win-x64/native/WebView2Loader.dll (160000 B).");
+  expect(failed.failure).toBe("fdd/desktop/other-os-bytes is 2105088 at 0, over its limit 0. Files of another OS: RunicArtifex.Platform.Windows.dll (1945088 B), runtimes/win-x64/native/WebView2Loader.dll (160000 B).");
   const none = frameworkDependentCheck("fdd/other-os-bytes", otherOs, []);
   expect(none.result.status).toBe("ok");
   expect(none.result.files).toBeUndefined();
   // A folder over its limit names the files that grew against the recorded bytes per file, new ones included, largest
   // growth first: an XML doc that a publish carries again is named too.
-  const folder = { class: "total", sizes: [0, 0], limit: 3600000, margin: 0.02, files: { "Runic.Platform.Windows.dll": 1945088, "Runic.Desktop.dll": 1500000 } };
+  const folder = { class: "total", sizes: [0, 0], limit: 3600000, margin: 0.02, files: { "RunicArtifex.Platform.Windows.dll": 1945088, "RunicArtifex.Desktop.dll": 1500000 } };
   const grown = frameworkDependentCheck("fdd/desktop/folder-bytes", folder, metrics["fdd/desktop/folder-bytes"].files(build, folder));
   expect(grown.result.values).toEqual([4705087, 4705087]);
-  expect(grown.failure).toBe("fdd/desktop/folder-bytes is 4705087 at 0, over its limit 3600000. Files that grew: Runic.Views.xml new, 999999 B, runtimes/win-x64/native/WebView2Loader.dll new, 160000 B, Runic.Desktop.dll 1500000 → 1600000 B (+100000).");
-  expect(grown.result.files["Runic.Views.xml"]).toBe(999999);
+  expect(grown.failure).toBe("fdd/desktop/folder-bytes is 4705087 at 0, over its limit 3600000. Files that grew: RunicArtifex.Views.xml new, 999999 B, runtimes/win-x64/native/WebView2Loader.dll new, 160000 B, RunicArtifex.Desktop.dll 1500000 → 1600000 B (+100000).");
+  expect(grown.result.files["RunicArtifex.Views.xml"]).toBe(999999);
   expect(frameworkDependentCheck("fdd/desktop/folder-bytes", { ...folder, limit: 4800000 }, metrics["fdd/desktop/folder-bytes"].files(build, folder)).result.status).toBe("ok");
   // --update records instead of failing.
   expect(frameworkDependentCheck("fdd/desktop/folder-bytes", folder, metrics["fdd/desktop/folder-bytes"].files(build, folder), true).failure).toBeNull();

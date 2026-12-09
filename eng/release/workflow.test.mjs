@@ -14,7 +14,7 @@ test('publication reuses the package artifact of the successful CI push run with
   expect(release.jobs.preflight.if).toContain("github.ref == 'refs/heads/main'");
   expect(release.jobs.preflight.permissions).toEqual({contents: 'read', actions: 'read'});
   const uploaded = ci.jobs.build.steps.filter(s => s.uses?.startsWith('actions/upload-artifact@')).map(s => s.with.name);
-  expect(uploaded).toContain('runic-sdk-${{ github.run_id }}');
+  expect(uploaded).toContain('rax-sdk-${{ github.run_id }}');
   for (const name of ['candidate', 'publish']) {
     const job = release.jobs[name];
     expect(job.needs).toContain('preflight');
@@ -57,18 +57,18 @@ test('publishing needs train gate row P-sdk on this CI run with the published Co
   expect(train.permissions).toEqual({contents: 'read', actions: 'read'});
   expect(train.with).toEqual({row: 'P-sdk', cli: 'published:${{ needs.preflight.outputs.command-line-version }}',
     translations: 'published:${{ needs.preflight.outputs.translations-version }}', sdk: 'run:${{ needs.preflight.outputs.ci-run-id }}'});
-  expect(train.secrets).toEqual({RUNIC_TRAIN_TOKEN: '${{ secrets.RUNIC_TRAIN_TOKEN }}'});
+  expect(train.secrets).toEqual({RAX_TRAIN_TOKEN: '${{ secrets.RAX_TRAIN_TOKEN }}'});
   expect(publish.needs).toContain('train');
   expect(preflight.outputs['command-line-version']).toBe('${{ steps.train.outputs.cli }}');
   expect(preflight.outputs['translations-version']).toBe('${{ steps.train.outputs.translations }}');
   const step = preflight.steps.find(s => s.id === 'train');
-  const output = join(mkdtempSync(join(tmpdir(), 'runic-train-versions-')), 'output');
+  const output = join(mkdtempSync(join(tmpdir(), 'rax-train-versions-')), 'output');
   try {
     const result = spawnSync('bash', ['-e', '-c', step.run], {cwd: new URL('../..', import.meta.url).pathname, encoding: 'utf8', env: {...process.env, GITHUB_OUTPUT: output}});
     expect(result.status).toBe(0);
     const props = readFileSync(new URL('../../Directory.Packages.props', import.meta.url), 'utf8');
     const version = id => new RegExp(`Include="${id}" Version="([^"]+)"`).exec(props)[1];
-    expect(readFileSync(output, 'utf8')).toBe(`cli=${version('Runic\\.CommandLine')}\ntranslations=${version('Runic\\.Translations')}\n`);
+    expect(readFileSync(output, 'utf8')).toBe(`cli=${version('RunicArtifex\\.CommandLine')}\ntranslations=${version('RunicArtifex\\.Translations')}\n`);
   } finally { rmSync(join(output, '..'), {recursive: true, force: true}); }
 });
 test('only the publish job attests, after verifying and before publishing, every package and release asset', () => {
@@ -81,7 +81,7 @@ test('only the publish job attests, after verifying and before publishing, every
   for (const step of attest) expect(step.uses).toMatch(/@[0-9a-f]{40}$/);
   const lines = step => step.with['subject-path'].trim().split('\n');
   const packages = ['artifacts/packages/nuget/*.nupkg', 'artifacts/packages/npm/*.tgz'];
-  const bundle = 'artifacts/release/runic-sdk-${{ inputs.version }}-packages.tar.gz', sbom = 'artifacts/release/runic-sdk-${{ inputs.version }}.cdx.json';
+  const bundle = 'artifacts/release/rax-sdk-${{ inputs.version }}-packages.tar.gz', sbom = 'artifacts/release/rax-sdk-${{ inputs.version }}.cdx.json';
   expect(lines(attest[0])).toEqual([...packages, bundle, sbom, 'artifacts/release/SHA256SUMS']);
   expect(lines(attest[1])).toEqual([...packages, bundle]);
   expect(attest[1].with['sbom-path']).toBe(sbom);
@@ -161,7 +161,7 @@ test('npm latest follows a 0.y.z preview or a stable release after its GitHub re
 // Runs the preflight version check, as the workflow does, over a checkout that commits `committed`.
 function versionCheck(committed, requested) {
   const step = workflow('publish-preview.yml').jobs.preflight.steps.find(s => s.name === 'Check requested version');
-  const directory = mkdtempSync(join(tmpdir(), 'runic-version-check-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-version-check-'));
   try {
     mkdirSync(join(directory, 'eng'));
     writeFileSync(join(directory, 'eng/workspace.json'), JSON.stringify({version: committed}));

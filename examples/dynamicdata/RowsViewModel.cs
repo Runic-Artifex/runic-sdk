@@ -6,9 +6,9 @@ using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
 using ReactiveUI.Primitives.Signals;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
 
 namespace DynamicDataExample;
 
@@ -54,7 +54,7 @@ public sealed class RowsViewModel : ReactiveObject, IDisposable
     private int _totalCount;
     private int _start;
 
-    public RowsViewModel(RowStore store, IRunicModelContext context)
+    public RowsViewModel(RowStore store, IRaxModelContext context)
         : this(store, ReactiveSchedulers.For(context), 30)
     {
     }
@@ -80,7 +80,7 @@ public sealed class RowsViewModel : ReactiveObject, IDisposable
         UpdateCommand = ReactiveCommand.Create(() => store.Update(100), sequencer);
     }
 
-    [RunicCollection(nameof(Row.Id))]
+    [RaxCollection(nameof(Row.Id))]
     public ReadOnlyObservableCollection<Row> Rows { get; }
     public int TotalCount { get => _totalCount; private set => this.RaiseAndSetIfChanged(ref _totalCount, value); }
     public int Start { get => _start; private set => this.RaiseAndSetIfChanged(ref _start, value); }

@@ -9,7 +9,7 @@
   },
   "workspaces": [
     "packages/web/angular",
-    "packages/web/vite-plugin-runic",
+    "packages/web/vite-plugin-rax",
     "packages/web/svelte",
     "packages/web/sveltekit",
     "packages/web/views",
@@ -32,8 +32,8 @@
     "verify:templates": "bun eng/verify-templates.mjs",
     "verify:candidate": "bun eng/run.mjs verify:candidate",
     "version:bump": "bun eng/version.mjs bump",
-    "regen": "bun tools/dotnet-runic/metadata/generate.mjs --write && bun eng/generate-shipping-projects.mjs && bun eng/run.mjs build",
-    "lock:nuget": "dotnet restore RunicSdk.Core.slnx --force-evaluate -p:RunicUpdateLockFiles=true",
+    "regen": "bun tools/RunicArtifex.Tool/metadata/generate.mjs --write && bun eng/generate-shipping-projects.mjs && bun eng/run.mjs build",
+    "lock:nuget": "dotnet restore RunicArtifexSdk.Core.slnx --force-evaluate -p:RaxUpdateLockFiles=true",
     "ci": "bun eng/ci/local.mjs",
     "conformance": "bun eng/conformance/cli.ts",
     "dependencies:audit": "bun eng/dependencies/audit.mjs",
@@ -46,7 +46,7 @@
     "effect": "4.2.1",
     "esbuild": "0.28.2",
     "playwright-core": "1.65.2",
-    "@runic-artifex/vite-plugin-runic": "workspace:*",
+    "@runic-artifex/vite-plugin-rax": "workspace:*",
     "vite": "8.4.1",
     "@runic-artifex/angular": "workspace:*"
   }

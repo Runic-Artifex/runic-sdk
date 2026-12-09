@@ -5,11 +5,11 @@ import { bridgeProtocol } from "./version.js";
 import { bridgeOf, currentSlots, isDisposedSlots, type Slots } from "./scope.js";
 
 /**
- * The host bridge a host script installs as `globalThis.__runicBridge` (Views protocol 4, specs/application,
- * "Host bridge"), or that `createRunicInstance` is given. Messages cross it as JSON text; the Views runtime parses each
+ * The host bridge a host script installs as `globalThis.__raxBridge` (Views protocol 4, specs/application,
+ * "Host bridge"), or that `createRaxInstance` is given. Messages cross it as JSON text; the Views runtime parses each
  * one once.
  */
-export interface RunicBridgeClient {
+export interface RaxBridgeClient {
   /** Whether the host connection is open and authenticated. */
   isConnected(): boolean;
   /**
@@ -43,27 +43,27 @@ export interface WaitForBridgeOptions {
 }
 
 const defaultTimeout = 5_000;
-const unavailableReported = Symbol.for("runic.views.unavailableReported");
+const unavailableReported = Symbol.for("rax.views.unavailableReported");
 
 // The message of an `unavailable` BridgeError, with the usual remediation.
 const missingBridgeMessage =
-  "No Runic Bridge is installed: window.__runicBridge is undefined. Open this page through its .NET host " +
-  "(`dotnet runic dev` or the running application) instead of a plain Vite server, or install a mock with " +
+  "No Runic Bridge is installed: window.__raxBridge is undefined. Open this page through its .NET host " +
+  "(`dotnet rax dev` or the running application) instead of a plain Vite server, or install a mock with " +
   "installMockBridge() from @runic-artifex/views/mock before the first connect call.";
 
 /**
- * Waits for the current instance's host Bridge (the installed `__runicBridge` on the page) to report a connection to .NET.
+ * Waits for the current instance's host Bridge (the installed `__raxBridge` on the page) to report a connection to .NET.
  * Rejects with an `unavailable` BridgeError when no host installed
- * `window.__runicBridge`, with a `timeout` BridgeError when it did not connect in time,
+ * `window.__raxBridge`, with a `timeout` BridgeError when it did not connect in time,
  * with a `failed` BridgeError (and a `protocol` diagnostic) when the host implements Views protocol 3 or
  * earlier, and with the abort reason when `options.signal` aborts first.
  */
-export function waitForBridge(options: WaitForBridgeOptions = {}): Promise<RunicBridgeClient> {
+export function waitForBridge(options: WaitForBridgeOptions = {}): Promise<RaxBridgeClient> {
   return waitForBridgeIn(currentSlots(), options);
 }
 
 /** @internal `waitForBridge` in the instance with `slots`. */
-export async function waitForBridgeIn(slots: Slots, options: WaitForBridgeOptions = {}): Promise<RunicBridgeClient> {
+export async function waitForBridgeIn(slots: Slots, options: WaitForBridgeOptions = {}): Promise<RaxBridgeClient> {
   const timeout = options.timeout ?? defaultTimeout;
   if (!Number.isFinite(timeout) || timeout < 0) throw new RangeError("The Bridge timeout must be a non-negative number of milliseconds.");
   const { signal } = options;
@@ -99,7 +99,7 @@ const checkInterval = 50;
  * Resolves when an installed Bridge reports a connection, so a page connects as soon as its host does, or after
  * `checkInterval` to look again, as for a Bridge that is not installed yet.
  */
-function nextCheck(bridge: RunicBridgeClient | undefined): { readonly promise: Promise<void>; cancel(): void } {
+function nextCheck(bridge: RaxBridgeClient | undefined): { readonly promise: Promise<void>; cancel(): void } {
   let timer: ReturnType<typeof setTimeout> | undefined;
   let stop: (() => void) | undefined;
   const promise = new Promise<void>(resolve => {
@@ -130,13 +130,13 @@ export function reportProtocolMismatch(slots: Slots, error: BridgeError, bridge:
 /** The error of a host that speaks another protocol. `host` describes it, such as "uses Views protocol 5". */
 export function protocolMismatchError(host: string): BridgeError {
   return new BridgeError("failed", `The .NET host ${host}, but this client implements protocol ${bridgeProtocol}, so the View ` +
-    "cannot connect. Use Runic.Application.Views and @runic-artifex/views of one release, rebuild so the generated clients " +
+    "cannot connect. Use RunicArtifex.Application.Views and @runic-artifex/views of one release, rebuild so the generated clients " +
     "are regenerated, and reload the page.", { reason: "protocol-mismatch" });
 }
 
 // A host script of protocol 3 or earlier installs `call(name, …args)` instead of `request(message)`.
-function assertMessageBridge(slots: Slots, bridge: RunicBridgeClient): void {
-  if (typeof (bridge as Partial<RunicBridgeClient>).request === "function") return;
+function assertMessageBridge(slots: Slots, bridge: RaxBridgeClient): void {
+  if (typeof (bridge as Partial<RaxBridgeClient>).request === "function") return;
   const error = protocolMismatchError("implements Views protocol 3 or earlier (its host bridge has no `request`)");
   reportProtocolMismatch(slots, error, bridge);
   throw error;
@@ -144,7 +144,7 @@ function assertMessageBridge(slots: Slots, bridge: RunicBridgeClient): void {
 
 // A View the page or .NET released, as `released` while the Bridge is connected
 // and as `disconnected` when it is not.
-export function notConnectedError(bridge: RunicBridgeClient, message: string, route?: string): BridgeError {
+export function notConnectedError(bridge: RaxBridgeClient, message: string, route?: string): BridgeError {
   return bridge.isConnected()
     ? new BridgeError("released", message, route === undefined ? {} : { route })
     : new BridgeError("disconnected", "The Bridge is disconnected.", route === undefined ? {} : { route });
@@ -154,7 +154,7 @@ export function notConnectedError(bridge: RunicBridgeClient, message: string, ro
  * client-errors/1: the reporter of `installErrorReporting` (error-reporting.ts), in a slot of the instance that every
  * copy of this package shares, so the runtime of one copy reports to the reporter another copy installed.
  */
-export const clientErrorObserverKey = Symbol.for("runic.views.client-error-observer");
+export const clientErrorObserverKey = Symbol.for("rax.views.client-error-observer");
 export type RuntimeErrorObserver = (error: unknown, route?: string) => void;
 
 // A throwing subscriber or an undecodable push must not stop delivery to

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.duplicate-and-identity-conflict.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer"],
   "description": "A start with a known operation id is a duplicate when member and input are canonically equal (member order and 1.0 versus 1 do not matter), and an identity conflict otherwise.",

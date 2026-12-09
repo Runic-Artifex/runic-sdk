@@ -1,6 +1,6 @@
 // The widget's Angular component (Widget/Angular, `-p:WidgetFrontend=Angular`) in a host page, in Chromium and, when
 // Playwright's WebKit is installed, WebKit: the component conformance checks of the `component` build target
-// (packages/web/vite-plugin-runic/test/component.browser.test.mjs) for an Angular guest built with Vite and the Analog
+// (packages/web/vite-plugin-rax/test/component.browser.test.mjs) for an Angular guest built with Vite and the Analog
 // plugin. Build it first:
 //
 //   (cd examples/hosted-components/Widget/Angular && bun install --frozen-lockfile && bun run build)
@@ -8,7 +8,7 @@
 //
 // The host page stands in for the dashboard: its Content-Security-Policy admits the guests' origin for scripts and no
 // inline styles, it sets --dashboard-accent, and it connects each element to a mock Bridge of the widget's ViewModel.
-// The guest servers stand in for the widget's surface: they serve _runic_component/ with CORS for the host's origin
+// The guest servers stand in for the widget's surface: they serve _rax_component/ with CORS for the host's origin
 // only. Two servers serve the same build, as the dashboard's two widget processes do.
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
@@ -21,8 +21,8 @@ import { scaled } from "../../tests/support/timeouts.mjs";
 
 const dist = fileURLToPath(new URL("./Widget/Angular/dist/", import.meta.url));
 const viewsDist = fileURLToPath(new URL("../../packages/web/views/dist/", import.meta.url));
-const component = join(dist, "_runic_component");
-if (!existsSync(join(component, "runic-component.json"))) {
+const component = join(dist, "_rax_component");
+if (!existsSync(join(component, "rax-component.json"))) {
   throw new Error(`${component} has no component build. Run bun run build in examples/hosted-components/Widget/Angular first.`);
 }
 const types = { ".js": "text/javascript", ".json": "application/json", ".css": "text/css" };
@@ -43,7 +43,7 @@ const engines = [
 
 // 1. The build: a module, a manifest and a generated tag; Angular and the Runic packages bundled and linked ahead of
 // time (the APF build of @runic-artifex/angular, no partial declarations left for a JIT compiler); no stylesheet file.
-const manifest = JSON.parse(await readFile(join(component, "runic-component.json"), "utf8"));
+const manifest = JSON.parse(await readFile(join(component, "rax-component.json"), "utf8"));
 assert.deepEqual(Object.keys(manifest), ["version", "name", "module", "tag"]);
 assert.equal(manifest.module, "component.js");
 assert.match(manifest.tag, /^service-widget-[0-9a-f]{8}$/);
@@ -193,8 +193,8 @@ try {
       const wait = (predicate, argument) => page.waitForFunction(predicate, argument, { timeout: scaled(20_000) });
 
       // 2. Tags: the build's, and the same build from the second widget's origin gets the next free name.
-      const indexerTag = await page.evaluate(([url]) => widgetTest.mount("indexer", url, "Indexer"), [`${indexer}/_runic_component/component.js`]);
-      const syncTag = await page.evaluate(([url]) => widgetTest.mount("sync", url, "Sync"), [`${sync}/_runic_component/component.js`]);
+      const indexerTag = await page.evaluate(([url]) => widgetTest.mount("indexer", url, "Indexer"), [`${indexer}/_rax_component/component.js`]);
+      const syncTag = await page.evaluate(([url]) => widgetTest.mount("sync", url, "Sync"), [`${sync}/_rax_component/component.js`]);
       assert.equal(indexerTag, manifest.tag);
       assert.equal(syncTag, `${manifest.tag}-2`);
 

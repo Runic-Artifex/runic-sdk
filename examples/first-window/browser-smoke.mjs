@@ -2,19 +2,19 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { assertBlobsOff, launchChromium, pause, tail, waitFor } from "../shared/smoke.mjs";
 
-// RUNIC_SMOKE_BLOBS_OFF=1: the host is a trimmed or NativeAOT publish of this example, whose Bridges use no blobs, so
-// the publish turned blobs/1 off (runic-sdk#1193): the page still connects and calls, upload rejects with unavailable,
+// RAX_SMOKE_BLOBS_OFF=1: the host is a trimmed or NativeAOT publish of this example, whose Bridges use no blobs, so
+// the publish turned blobs/1 off (sdk#1193): the page still connects and calls, upload rejects with unavailable,
 // and neither the page (at startup) nor the host reports an error.
-const blobsOff = process.env.RUNIC_SMOKE_BLOBS_OFF === "1";
+const blobsOff = process.env.RAX_SMOKE_BLOBS_OFF === "1";
 const hostErrors = text => text.split(/\r?\n/).filter(line => /\b(error|fail|crit|exception|unhandled)\b/i.test(line));
 
-const dll = process.env.RUNIC_FIRST_WINDOW_DLL
+const dll = process.env.RAX_FIRST_WINDOW_DLL
   ?? fileURLToPath(new URL("./bin/Release/net10.0/FirstWindow.dll", import.meta.url));
-const native = process.env.RUNIC_FIRST_WINDOW_EXECUTABLE;
-// RUNIC_APPLICATION_SERVE_ONLY makes the unchanged example start its server
-// without launching a browser and print RUNIC_APPLICATION_URL=<url>.
+const native = process.env.RAX_FIRST_WINDOW_EXECUTABLE;
+// RAX_APPLICATION_SERVE_ONLY makes the unchanged example start its server
+// without launching a browser and print RAX_APPLICATION_URL=<url>.
 const host = spawn(native ?? "dotnet", native ? [] : [dll],
-  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1", ...(blobsOff ? { RUNIC_SMOKE_TRACE: "1" } : {}) } });
+  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1", ...(blobsOff ? { RAX_SMOKE_TRACE: "1" } : {}) } });
 let output = "", errors = "", browser;
 host.stdout.on("data", chunk => { output += chunk; });
 host.stderr.on("data", chunk => { errors += chunk; });
@@ -26,7 +26,7 @@ try {
     if (host.exitCode !== null) throw new Error(`Host exited: ${errors}`);
     return output.match(/https?:\/\/[^\s]+/)?.[0];
   }, "host URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-first-window-", timeout: 20_000 });
+  browser = await launchChromium(url, { profilePrefix: "rax-first-window-", timeout: 20_000 });
   const { evaluate } = browser;
   const state = () => evaluate(`({count: document.querySelector("#count")?.textContent,
     step: document.querySelector("#step")?.value,
@@ -45,7 +45,7 @@ try {
       globalThis.policyViolations.push(\`\${event.effectiveDirective} \${event.blockedURI}\`));
     // Views protocol 4: the counter's states and frames reach every message listener of the host bridge.
     globalThis.statePushes = 0;
-    window.__runicBridge.onMessage(message => {
+    window.__raxBridge.onMessage(message => {
       const push = JSON.parse(message);
       if (push.route === "counter" && (push.kind === "frame" || push.kind === "state")) globalThis.statePushes++;
     });

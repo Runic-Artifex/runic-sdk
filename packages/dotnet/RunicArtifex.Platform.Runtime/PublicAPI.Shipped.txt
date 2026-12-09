@@ -1,0 +1,128 @@
+#nullable enable
+override RunicArtifex.Platform.Runtime.NativeFileSelection.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Runtime.NativeFileSelection.GetHashCode() -> int
+override RunicArtifex.Platform.Runtime.NativeFileSelection.ToString() -> string!
+RunicArtifex.Platform.Runtime.INativeFilePicker
+RunicArtifex.Platform.Runtime.INativeFilePicker.SupportsAtomicReplace.get -> bool
+RunicArtifex.Platform.Runtime.IPickerBackend
+RunicArtifex.Platform.Runtime.IPickerBackend.IsAvailable.get -> bool
+RunicArtifex.Platform.Runtime.IPickerBackend.SupportsAtomicReplace.get -> bool
+RunicArtifex.Platform.Runtime.NativeBackendUnavailableException
+RunicArtifex.Platform.Runtime.NativeBackendUnavailableException.NativeBackendUnavailableException() -> void
+RunicArtifex.Platform.Runtime.NativeFileSelection
+RunicArtifex.Platform.Runtime.NativeFileSelection.<Clone>$() -> RunicArtifex.Platform.Runtime.NativeFileSelection!
+RunicArtifex.Platform.Runtime.NativeFileSelection.Access.get -> System.IAsyncDisposable?
+RunicArtifex.Platform.Runtime.NativeFileSelection.Access.init -> void
+RunicArtifex.Platform.Runtime.NativeFileSelection.AllowsSiblingReplacement.get -> bool
+RunicArtifex.Platform.Runtime.NativeFileSelection.AllowsSiblingReplacement.init -> void
+RunicArtifex.Platform.Runtime.NativeFileSelection.Deconstruct(out string! Path, out System.IAsyncDisposable? Access, out bool AllowsSiblingReplacement) -> void
+RunicArtifex.Platform.Runtime.NativeFileSelection.Equals(RunicArtifex.Platform.Runtime.NativeFileSelection? other) -> bool
+RunicArtifex.Platform.Runtime.NativeFileSelection.NativeFileSelection(string! Path, System.IAsyncDisposable? Access, bool AllowsSiblingReplacement) -> void
+RunicArtifex.Platform.Runtime.NativeFileSelection.Path.get -> string!
+RunicArtifex.Platform.Runtime.NativeFileSelection.Path.init -> void
+RunicArtifex.Platform.Runtime.NativePickerBackend
+RunicArtifex.Platform.Runtime.NativePickerBackend.IsAvailable.get -> bool
+RunicArtifex.Platform.Runtime.NativePickerBackend.OpenFileAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLease!>!>
+RunicArtifex.Platform.Runtime.NativePickerBackend.SaveFileAsync(RunicArtifex.Platform.SaveFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.ISaveFileLease!>!>
+RunicArtifex.Platform.Runtime.NativePickerBackend.SupportsAtomicReplace.get -> bool
+RunicArtifex.Platform.Runtime.OwnerClosedException
+RunicArtifex.Platform.Runtime.OwnerClosedException.OwnerClosedException() -> void
+static RunicArtifex.Platform.Runtime.NativeFileSelection.operator !=(RunicArtifex.Platform.Runtime.NativeFileSelection? left, RunicArtifex.Platform.Runtime.NativeFileSelection? right) -> bool
+static RunicArtifex.Platform.Runtime.NativeFileSelection.operator ==(RunicArtifex.Platform.Runtime.NativeFileSelection? left, RunicArtifex.Platform.Runtime.NativeFileSelection? right) -> bool
+override RunicArtifex.Platform.Runtime.NativeDirectorySelection.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Runtime.NativeDirectorySelection.GetHashCode() -> int
+override RunicArtifex.Platform.Runtime.NativeDirectorySelection.ToString() -> string!
+RunicArtifex.Platform.Runtime.NativeDirectorySelection
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.<Clone>$() -> RunicArtifex.Platform.Runtime.NativeDirectorySelection!
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.Access.get -> System.IAsyncDisposable?
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.Access.init -> void
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.Deconstruct(out string! Path, out System.IAsyncDisposable? Access) -> void
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.Equals(RunicArtifex.Platform.Runtime.NativeDirectorySelection? other) -> bool
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.NativeDirectorySelection(string! Path, System.IAsyncDisposable? Access) -> void
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.Path.get -> string!
+RunicArtifex.Platform.Runtime.NativeDirectorySelection.Path.init -> void
+static RunicArtifex.Platform.Runtime.NativeDirectorySelection.operator !=(RunicArtifex.Platform.Runtime.NativeDirectorySelection? left, RunicArtifex.Platform.Runtime.NativeDirectorySelection? right) -> bool
+static RunicArtifex.Platform.Runtime.NativeDirectorySelection.operator ==(RunicArtifex.Platform.Runtime.NativeDirectorySelection? left, RunicArtifex.Platform.Runtime.NativeDirectorySelection? right) -> bool
+RunicArtifex.Platform.Runtime.INativeDirectoryPicker
+RunicArtifex.Platform.Runtime.IPickerBackend.SupportsDirectorySelection.get -> bool
+RunicArtifex.Platform.Runtime.NativePickerBackend.SupportsDirectorySelection.get -> bool
+RunicArtifex.Platform.Runtime.NativePickerBackend.OpenDirectoryAsync(RunicArtifex.Platform.OpenDirectoryOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLease!>!>
+RunicArtifex.Platform.Runtime.NativeFileLocation
+RunicArtifex.Platform.Runtime.NativeFileLocation.DocumentPortal = 1 -> RunicArtifex.Platform.Runtime.NativeFileLocation
+RunicArtifex.Platform.Runtime.NativeFileLocation.Host = 0 -> RunicArtifex.Platform.Runtime.NativeFileLocation
+RunicArtifex.Platform.Runtime.NativeFileSelection.Location.get -> RunicArtifex.Platform.Runtime.NativeFileLocation
+RunicArtifex.Platform.Runtime.NativeFileSelection.Location.init -> void
+RunicArtifex.Platform.Runtime.ApplicationInstance
+static RunicArtifex.Platform.Runtime.ApplicationInstance.ClaimAsync(string! applicationId, RunicArtifex.Platform.ApplicationLaunch! launch, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.ApplicationInstanceClaim!>!>
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.ApplicationInstanceOptions() -> void
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.ReplyToLaunches.get -> bool
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.ReplyToLaunches.init -> void
+static RunicArtifex.Platform.Runtime.ApplicationInstance.ClaimAsync(string! applicationId, RunicArtifex.Platform.ApplicationLaunch! launch, RunicArtifex.Platform.Runtime.ApplicationInstanceOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.ApplicationInstanceClaim!>!>
+override RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.GetHashCode() -> int
+override RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.ToString() -> string!
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.<Clone>$() -> RunicArtifex.Platform.Runtime.ApplicationInstanceOptions!
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.Equals(RunicArtifex.Platform.Runtime.ApplicationInstanceOptions? other) -> bool
+static RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.operator !=(RunicArtifex.Platform.Runtime.ApplicationInstanceOptions? left, RunicArtifex.Platform.Runtime.ApplicationInstanceOptions? right) -> bool
+static RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.operator ==(RunicArtifex.Platform.Runtime.ApplicationInstanceOptions? left, RunicArtifex.Platform.Runtime.ApplicationInstanceOptions? right) -> bool
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.ForwardOnly.get -> bool
+RunicArtifex.Platform.Runtime.ApplicationInstanceOptions.ForwardOnly.init -> void
+override RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Runtime.NativeFileDialogRequest.GetHashCode() -> int
+override RunicArtifex.Platform.Runtime.NativeFileDialogRequest.ToString() -> string!
+RunicArtifex.Platform.Runtime.INativeDirectoryPicker.SelectDirectoryAsync(string? initialDirectory, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Runtime.NativeDirectorySelection?>
+RunicArtifex.Platform.Runtime.INativeFilePicker.SelectAsync(RunicArtifex.Platform.Runtime.NativeFileDialogRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.Runtime.NativeFileSelection!>?>
+RunicArtifex.Platform.Runtime.INativeFilePicker.SupportsMultipleSelection.get -> bool
+RunicArtifex.Platform.Runtime.IPickerBackend.SupportsMultipleSelection.get -> bool
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.AllowMultiple.get -> bool
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.AllowMultiple.init -> void
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.<Clone>$() -> RunicArtifex.Platform.Runtime.NativeFileDialogRequest!
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Deconstruct(out bool Save, out string? SuggestedName) -> void
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Equals(RunicArtifex.Platform.Runtime.NativeFileDialogRequest? other) -> bool
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Filters.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.FileDialogFilter!>
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Filters.init -> void
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.InitialDirectory.get -> string?
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.InitialDirectory.init -> void
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.NativeFileDialogRequest(bool Save, string? SuggestedName) -> void
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Save.get -> bool
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Save.init -> void
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.SuggestedName.get -> string?
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.SuggestedName.init -> void
+RunicArtifex.Platform.Runtime.NativePickerBackend.OpenFilesAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLeaseList!>!>
+RunicArtifex.Platform.Runtime.NativePickerBackend.SupportsMultipleSelection.get -> bool
+static RunicArtifex.Platform.Runtime.NativeFileDialogRequest.operator !=(RunicArtifex.Platform.Runtime.NativeFileDialogRequest? left, RunicArtifex.Platform.Runtime.NativeFileDialogRequest? right) -> bool
+static RunicArtifex.Platform.Runtime.NativeFileDialogRequest.operator ==(RunicArtifex.Platform.Runtime.NativeFileDialogRequest? left, RunicArtifex.Platform.Runtime.NativeFileDialogRequest? right) -> bool
+RunicArtifex.Platform.Runtime.LocalFileTransfers
+static RunicArtifex.Platform.Runtime.LocalFileTransfers.Create() -> RunicArtifex.Platform.IDesktopFileTransfers!
+RunicArtifex.Platform.Runtime.INativeWindowOwner
+RunicArtifex.Platform.Runtime.INativeWindowOwner.Generation.get -> System.Guid
+RunicArtifex.Platform.Runtime.INativeWindowOwner.InvokeAsync(System.Action<nint>! action, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Platform.Runtime.INativeWindowOwner.IsAvailable.get -> bool
+RunicArtifex.Platform.Runtime.NativeBackendUnavailableException.NativeBackendUnavailableException(string? message) -> void
+RunicArtifex.Platform.Runtime.NativeBackendUnavailableException.NativeBackendUnavailableException(string? message, System.Exception? innerException) -> void
+RunicArtifex.Platform.Runtime.NativePickerBackend.NativePickerBackend(RunicArtifex.Platform.Runtime.INativeWindowOwner! owner, RunicArtifex.Platform.Runtime.INativeFilePicker! picker) -> void
+RunicArtifex.Platform.Runtime.OwnerClosedException.OwnerClosedException(string? message) -> void
+RunicArtifex.Platform.Runtime.OwnerClosedException.OwnerClosedException(string? message, System.Exception? innerException) -> void
+static RunicArtifex.Platform.Runtime.ApplicationInstance.CreateOpenRequests(RunicArtifex.Platform.DesktopOpenOptions! options, RunicArtifex.Platform.IApplicationInstance? instance = null, RunicArtifex.Platform.ApplicationLaunch? launch = null) -> RunicArtifex.Platform.IDesktopOpenRequests!
+static RunicArtifex.Platform.Runtime.ApplicationInstance.ClaimAsync(string! applicationId, string![]! args, RunicArtifex.Platform.Runtime.ApplicationInstanceOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.ApplicationInstanceClaim!>!>
+static RunicArtifex.Platform.Runtime.ApplicationInstance.ClaimAsync(string! applicationId, string![]! args, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.ApplicationInstanceClaim!>!>
+RunicArtifex.Platform.Runtime.INativeDirectoryPicker.SelectDirectoriesAsync(string? initialDirectory, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.Runtime.NativeDirectorySelection!>?>
+RunicArtifex.Platform.Runtime.INativeDirectoryPicker.SupportsMultipleDirectorySelection.get -> bool
+RunicArtifex.Platform.Runtime.IPickerBackend.SupportsMultipleDirectorySelection.get -> bool
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.ShowFilterChoice.get -> bool
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.ShowFilterChoice.init -> void
+RunicArtifex.Platform.Runtime.NativeFileSelection.SelectedFilter.get -> RunicArtifex.Platform.FileDialogFilter?
+RunicArtifex.Platform.Runtime.NativeFileSelection.SelectedFilter.init -> void
+RunicArtifex.Platform.Runtime.NativePickerBackend.OpenDirectoriesAsync(RunicArtifex.Platform.OpenDirectoryOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLeaseList!>!>
+RunicArtifex.Platform.Runtime.NativePickerBackend.SupportsMultipleDirectorySelection.get -> bool
+RunicArtifex.Platform.Runtime.IPickerBackend.SupportsDocumentAccess.get -> bool
+RunicArtifex.Platform.Runtime.NativePickerBackend.OpenDocumentAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDocumentFileLease!>!>
+RunicArtifex.Platform.Runtime.NativePickerBackend.SaveDocumentAsync(RunicArtifex.Platform.SaveFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDocumentFileLease!>!>
+RunicArtifex.Platform.Runtime.NativePickerBackend.SupportsDocumentAccess.get -> bool
+RunicArtifex.Platform.Runtime.INativeDirectoryPicker.IsDirectorySelectionAvailable.get -> bool
+RunicArtifex.Platform.Runtime.INativeDirectoryPicker.SelectDirectoriesAsync(RunicArtifex.Platform.Runtime.NativeFileDialogRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.Runtime.NativeDirectorySelection!>?>
+RunicArtifex.Platform.Runtime.INativeDirectoryPicker.SelectDirectoryAsync(RunicArtifex.Platform.Runtime.NativeFileDialogRequest! request, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Runtime.NativeDirectorySelection?>
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Title.get -> string?
+RunicArtifex.Platform.Runtime.NativeFileDialogRequest.Title.init -> void

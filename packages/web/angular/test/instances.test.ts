@@ -9,9 +9,9 @@ import { connectView } from "@runic-artifex/views/generated";
 import * as bridgeWire from "@runic-artifex/views/generated/wire";
 import { createMockBridge, type MockBridge, type MockView } from "@runic-artifex/views/mock";
 import {
-  configureTranslatedText, createRunicInstance, injectBridgeConnection, injectRunicInstance, injectText, injectView,
-  injectTextLocale, injectWindowLocale, pageInstance, provideRunicInstance, RUNIC_INSTANCE, RunicTextPipe, textLocaleSignal,
-  type RunicInstance, type TextReference,
+  configureTranslatedText, createRaxInstance, injectBridgeConnection, injectRaxInstance, injectText, injectView,
+  injectTextLocale, injectWindowLocale, pageInstance, provideRaxInstance, RAX_INSTANCE, RaxTextPipe, textLocaleSignal,
+  type RaxInstance, type TextReference,
 } from "@runic-artifex/angular";
 
 type Counter = { readonly count: number; readonly status: TextReference };
@@ -28,30 +28,30 @@ afterEach(() => {
   for (const step of cleanup.splice(0).reverse()) step();
 });
 
-interface Guest { readonly bridge: MockBridge; readonly view: MockView; readonly instance: RunicInstance }
+interface Guest { readonly bridge: MockBridge; readonly view: MockView; readonly instance: RaxInstance }
 function guest(count: number, key: string): Guest {
   const bridge = createMockBridge();
   const view = bridge.view("counter", { state: { count, status: status(key) } });
-  const instance = createRunicInstance({ bridge });
+  const instance = createRaxInstance({ bridge });
   cleanup.push(() => instance.dispose());
   return { bridge, view, instance };
 }
 
 // A component that shows what it reads through its instance; `instance` undefined provides none.
-function widget(instance: RunicInstance | undefined): Type<unknown> {
+function widget(instance: RaxInstance | undefined): Type<unknown> {
   class Widget {
     readonly view = injectView(counter);
     readonly text = injectText(() => this.view.state()?.status);
     readonly locale = injectWindowLocale();
     readonly connection = injectBridgeConnection();
-    readonly page = injectRunicInstance().page;
+    readonly page = injectRaxInstance().page;
   }
   Component({
     selector: "test-widget",
     standalone: true,
-    imports: [RunicTextPipe],
-    providers: instance ? [provideRunicInstance(instance)] : [],
-    template: `{{ view.state()?.count ?? "…" }}|{{ text() }}|{{ view.state()?.status | runicText }}|{{ locale() ?? "-" }}|`
+    imports: [RaxTextPipe],
+    providers: instance ? [provideRaxInstance(instance)] : [],
+    template: `{{ view.state()?.count ?? "…" }}|{{ text() }}|{{ view.state()?.status | raxText }}|{{ locale() ?? "-" }}|`
       + `{{ connection.state() }}|{{ page ? "page" : "guest" }}`,
   })(Widget);
   return Widget;
@@ -87,7 +87,7 @@ describe("Runic instances", () => {
     expect(textLocaleSignal(a.instance)()).toBe("en");
     expect(textLocaleSignal(b.instance)()).toBe("de");
     expect(textLocaleSignal(a.instance), "one signal per instance").toBe(textLocaleSignal(a.instance));
-    const environment = createEnvironmentInjector([provideRunicInstance(b.instance)], TestBed.inject(EnvironmentInjector));
+    const environment = createEnvironmentInjector([provideRaxInstance(b.instance)], TestBed.inject(EnvironmentInjector));
     cleanup.push(() => environment.destroy());
     expect(injectTextLocale({ injector: environment }), "injectTextLocale is the instance's signal").toBe(textLocaleSignal(b.instance));
     expect(runInInjectionContext(environment, () => injectTextLocale())()).toBe("de");
@@ -102,10 +102,10 @@ describe("Runic instances", () => {
 
   test("an environment injector's instance applies to injectors passed as options", async () => {
     const a = guest(3, "gamma");
-    const injector = createEnvironmentInjector([provideRunicInstance(a.instance)], TestBed.inject(EnvironmentInjector));
+    const injector = createEnvironmentInjector([provideRaxInstance(a.instance)], TestBed.inject(EnvironmentInjector));
     cleanup.push(() => injector.destroy());
-    expect(injectRunicInstance({ injector })).toBe(a.instance);
-    expect(runInInjectionContext(injector, () => injectRunicInstance())).toBe(a.instance);
+    expect(injectRaxInstance({ injector })).toBe(a.instance);
+    expect(runInInjectionContext(injector, () => injectRaxInstance())).toBe(a.instance);
     const view = injectView(counter, { injector });
     TestBed.tick();
     for (let round = 0; round < 5 && view.state() === undefined; round++) {
@@ -121,8 +121,8 @@ describe("Runic instances", () => {
     const fixture = TestBed.createComponent(widget(undefined));
     fixture.detectChanges();
     expect(text(fixture)).toMatch(/\|page$/);
-    expect(TestBed.inject(RUNIC_INSTANCE)).toBe(pageInstance());
-    expect(TestBed.runInInjectionContext(() => injectRunicInstance())).toBe(pageInstance());
+    expect(TestBed.inject(RAX_INSTANCE)).toBe(pageInstance());
+    expect(TestBed.runInInjectionContext(() => injectRaxInstance())).toBe(pageInstance());
     expect(textLocaleSignal()).toBe(textLocaleSignal(pageInstance()));
     expect(TestBed.runInInjectionContext(() => injectTextLocale())).toBe(textLocaleSignal(pageInstance()));
     expect(() => injectTextLocale(), "outside an injection context without an injector").toThrow();

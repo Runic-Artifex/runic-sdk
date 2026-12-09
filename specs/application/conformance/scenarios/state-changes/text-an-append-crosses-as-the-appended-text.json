@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.text-an-append-crosses-as-the-appended-text.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "An append-only text field publishes a text change: drop trim UTF-16 code units from the start of the length code units the client has, then append text. Case: an append crosses as the appended text.",

@@ -1,6 +1,6 @@
 {
-  "format": "runic.desktop.conformance-operations/1",
-  "contract": { "id": "runic.desktop.presentation", "version": 1 },
+  "format": "rax.desktop.conformance-operations/1",
+  "contract": { "id": "rax.desktop.presentation", "version": 1 },
   "kinds": ["host", "listener", "surface", "stream", "request", "session", "invocation"],
   "operations": {
     "host.create": {

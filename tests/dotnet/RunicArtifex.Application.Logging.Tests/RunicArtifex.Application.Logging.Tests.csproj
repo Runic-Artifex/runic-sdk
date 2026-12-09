@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <OutputType Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">Library</OutputType>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <!-- The hosted-mode cases use the experimental rax-host/1 API. -->
+    <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
+    <!-- Program.cs is hand-written: the case starts this executable as the application it checks. -->
+    <GenerateTestingPlatformEntryPoint>false</GenerateTestingPlatformEntryPoint>
+    <!-- The application's Bridges and AddRaxViews() are generated as in an application; the page is www/index.html. -->
+    <RaxApplicationFrontendCompositionType>RunicArtifex.Application.Logging.Tests.RaxViewsComposition</RaxApplicationFrontendCompositionType>
+    <RaxApplicationFrontendGenerationEnabled>true</RaxApplicationFrontendGenerationEnabled>
+    <RaxApplicationFrontendBuildCommand>dotnet --version</RaxApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/obj/bridge-frontend</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendGeneratedDirectory>$(RaxApplicationFrontendDirectory)/generated</RaxApplicationFrontendGeneratedDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <!-- The application logs the way a production application does: Microsoft.Extensions.Logging with Serilog. -->
+    <PackageReference Include="Serilog" />
+    <PackageReference Include="Serilog.Extensions.Logging" />
+    <!-- The application also starts from a RunicArtifex.CommandLine command (CommandLineApplication.cs). -->
+    <PackageReference Include="RunicArtifex.CommandLine" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+    <!-- RaxServeOnlyApplication starts this suite's application in serve-only mode. -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="www/index.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
+    <Compile Remove="Program.cs" />
+    <Compile Remove="*Tests.cs" />
+  </ItemGroup>
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/build/RunicArtifex.Application.Views.Desktop.targets" />
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

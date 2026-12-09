@@ -1,15 +1,15 @@
 // Drives the CS-WebUI menu bar probe (CsWebUiWindowProbes --probe-menu-bar) from headless Chromium through the reserved
-// route runic.menu-bar on the Views channel (specs/desktop/menu-bar-page.md, "Protocol 2"): the state reaches the page
+// route rax.menu-bar on the Views channel (specs/desktop/menu-bar-page.md, "Protocol 2"): the state reaches the page
 // in the platform's order, enabled follows the declaration and CanExecuteChanged, invoke answers executed, disabled and
 // stale, SetMenuBar reaches a watching page through the connection's mailbox, and the shortcut lease belongs to the
 // connection. The probe then checks what its commands ran.
-// RUNIC_PROBE_EXECUTABLE selects a published probe; otherwise the Release build runs with dotnet.
+// RAX_PROBE_EXECUTABLE selects a published probe; otherwise the Release build runs with dotnet.
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { launchChromium, pause, tail, waitFor } from "../../../../examples/shared/smoke.mjs";
 
-const executable = process.env.RUNIC_PROBE_EXECUTABLE;
+const executable = process.env.RAX_PROBE_EXECUTABLE;
 const dll = fileURLToPath(new URL("./bin/Release/net10.0/CsWebUiWindowProbes.dll", import.meta.url));
 const host = spawn(executable ?? "dotnet", [...(executable ? [] : [dll]), "--probe-menu-bar"], { stdio: ["pipe", "pipe", "pipe"] });
 let output = "", errors = "", browser;
@@ -26,23 +26,23 @@ const check = (condition, message, value) => {
 try {
   const url = await retry(() => {
     if (host.exitCode !== null) throw new Error(`Probe exited: ${errors}`);
-    return output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    return output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
   }, "probe URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-cswebui-menu-", timeout: 20_000 });
-  await retry(() => browser.evaluate("window.__runicBridge?.isConnected() === true"), "the CS-WebUI connection");
-  // The page keeps the menu-bar pushes, which runic-cswebui.js drains from the connection's mailbox.
+  browser = await launchChromium(url, { profilePrefix: "rax-cswebui-menu-", timeout: 20_000 });
+  await retry(() => browser.evaluate("window.__raxBridge?.isConnected() === true"), "the CS-WebUI connection");
+  // The page keeps the menu-bar pushes, which rax-cswebui.js drains from the connection's mailbox.
   await browser.evaluate(`(() => {
     window.__menuBarStates = [];
-    window.__runicBridge.onMessage(text => {
+    window.__raxBridge.onMessage(text => {
       const message = JSON.parse(text);
-      if (message.kind === "menu-bar" && message.route === "runic.menu-bar") window.__menuBarStates.push(message.state);
+      if (message.kind === "menu-bar" && message.route === "rax.menu-bar") window.__menuBarStates.push(message.state);
     });
   })()`);
-  const send = message => browser.evaluate(`(async () => JSON.parse(await window.__runicBridge.request(${JSON.stringify(JSON.stringify(message))})))()`);
+  const send = message => browser.evaluate(`(async () => JSON.parse(await window.__raxBridge.request(${JSON.stringify(JSON.stringify(message))})))()`);
   const hello = await send({ kind: "hello", protocol: 4, session: randomUUID(), client: { name: "menu-bar-probe", version: "0" } });
   check(hello.ok === true && hello.protocol === 4, "The hello", hello);
   const request = async (kind, members = {}) => {
-    const reply = await send({ kind, route: "runic.menu-bar", ...members });
+    const reply = await send({ kind, route: "rax.menu-bar", ...members });
     check(reply.ok === true, `The ${kind} request`, reply);
     return reply;
   };
@@ -91,12 +91,12 @@ try {
   check(item(state, "Mode A").checked === false && item(state, "Save").enabled === false, "The replaced bar", items(state));
   check(await invoke(before, "Lock") === "stale", "Invoking an item of the older bar", before);
   check((await request("menu-bar-invoke", { revision: state.revision, key: "9m/9i" })).result === "stale", "Invoking an unknown key", state);
-  const invalid = await send({ kind: "menu-bar-invoke", route: "runic.menu-bar", revision: "x" });
+  const invalid = await send({ kind: "menu-bar-invoke", route: "rax.menu-bar", revision: "x" });
   check(invalid.ok === false && invalid.error?.kind === "rejected" && invalid.error?.reason === "invalid-request", "An invalid invoke", invalid);
 
-  // The "app" lease belongs to this connection and is returned with "runic".
+  // The "app" lease belongs to this connection and is returned with "rax".
   check((await request("menu-bar-shortcuts", { shortcuts: "app" })).state.shortcuts === "app", "Taking the app lease", state);
-  check((await request("menu-bar-shortcuts", { shortcuts: "runic" })).state.shortcuts === "page", "Returning the app lease", state);
+  check((await request("menu-bar-shortcuts", { shortcuts: "rax" })).state.shortcuts === "page", "Returning the app lease", state);
   check((await request("menu-bar-unwatch")).ok === true, "Unwatching the bar", state);
 
   // A reload is a new connection: its receive loop starts again, a hello reusing the closed connection's session is
@@ -105,13 +105,13 @@ try {
   check((await send({ kind: "hello", protocol: 4, session: "probe-reload-check", client: { name: "menu-bar-probe", version: "0" } })).ok === false,
     "A second hello on the connection", state);
   await browser.evaluate("location.reload()").catch(() => undefined);
-  await retry(() => browser.evaluate("window.__runicBridge?.isConnected() === true && window.__menuBarStates === undefined"),
+  await retry(() => browser.evaluate("window.__raxBridge?.isConnected() === true && window.__menuBarStates === undefined"),
     "the reloaded page's connection");
   await browser.evaluate(`(() => {
     window.__menuBarStates = [];
-    window.__runicBridge.onMessage(text => {
+    window.__raxBridge.onMessage(text => {
       const message = JSON.parse(text);
-      if (message.kind === "menu-bar" && message.route === "runic.menu-bar") window.__menuBarStates.push(message.state);
+      if (message.kind === "menu-bar" && message.route === "rax.menu-bar") window.__menuBarStates.push(message.state);
     });
   })()`);
   const reloaded = await send({ kind: "hello", protocol: 4, session, client: { name: "menu-bar-probe", version: "0" } });

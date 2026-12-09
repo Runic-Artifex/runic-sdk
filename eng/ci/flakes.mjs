@@ -419,7 +419,7 @@ const retriesOf = (repository, json) => async run => {
   const names = (await json(`repos/${repository}/actions/runs/${run.id}/artifacts?per_page=100`))
     .filter(artifact => /^flaky-tests-/.test(artifact.name) && !artifact.expired).map(artifact => artifact.name);
   return Promise.all(names.map(async name => {
-    const directory = mkdtempSync(join(tmpdir(), "runic-flaky-tests-"));
+    const directory = mkdtempSync(join(tmpdir(), "rax-flaky-tests-"));
     try {
       await exec("gh", ["run", "download", String(run.id), "--repo", repository, "--name", name, "--dir", directory]);
       return { name, text: readdirSync(directory).map(file => readFileSync(join(directory, file), "utf8")).join("\n") };

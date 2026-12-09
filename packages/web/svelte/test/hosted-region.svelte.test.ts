@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// Hosted regions (experimental): RunicHostedRegion renders <runic-hosted-region> with its fallback snippet per state.
+// Hosted regions (experimental): RaxHostedRegion renders <rax-hosted-region> with its fallback snippet per state.
 import { flushSync, mount, unmount } from "svelte";
 import { expect, test } from "vitest";
 import HostedRegionOwner from "./fixtures/HostedRegionOwner.svelte";
@@ -29,7 +29,7 @@ const shown = (region: Element) => {
 // pushes.
 const listeners = new Set<(message: string) => void>();
 const requests: Record<string, unknown>[] = [];
-(globalThis as { __runicBridge?: unknown }).__runicBridge = {
+(globalThis as { __raxBridge?: unknown }).__raxBridge = {
   isConnected: () => true,
   async request(text: string) {
     const message = JSON.parse(text) as Record<string, unknown>;
@@ -52,7 +52,7 @@ test("renders the element, declares the region and renders the fallback of each 
   const target = document.body.appendChild(document.createElement("div"));
   const component = mount(HostedRegionOwner, { target, props: { states } });
   flushSync();
-  const region = target.querySelector("runic-hosted-region")!;
+  const region = target.querySelector("rax-hosted-region")!;
   expect([region.getAttribute("name"), region.getAttribute("sizing"), region.getAttribute("label"), region.className]).toEqual(["check", "content-height", "System check", "step"]);
   await until(() => requests.some(request => request["kind"] === "hosted-region-declare" && request["sizing"] === "content-height"));
   expect(region.querySelector("[slot=fallback]")!.textContent).toBe("fallback waiting");
@@ -63,14 +63,14 @@ test("renders the element, declares the region and renders the fallback of each 
   await until(() => requests.some(request => request["kind"] === "hosted-region-remove"));
 });
 
-const frame = (name: string) => ({ kind: "hosted-region-content", name, embedding: "frame", src: `http://127.0.0.1:9/_runic_frame/${name}`, title: null, allow: "" });
+const frame = (name: string) => ({ kind: "hosted-region-content", name, embedding: "frame", src: `http://127.0.0.1:9/_rax_frame/${name}`, title: null, allow: "" });
 
 test("renders the stalled and failed snippets, retry asks the host, and a region without them shows its fallback", async () => {
   const details: unknown[] = [];
   const target = document.body.appendChild(document.createElement("div"));
   const component = mount(HostedRegionStatusOwner, { target, props: { details } });
   flushSync();
-  const [withSnippets, without] = [...target.querySelectorAll("runic-hosted-region")];
+  const [withSnippets, without] = [...target.querySelectorAll("rax-hosted-region")];
   await until(() => ["with", "without"].every(name => requests.some(request => request["kind"] === "hosted-region-declare" && request["name"] === name)));
   expect(component.retry()).toBe(false);
 

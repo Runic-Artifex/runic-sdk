@@ -13,14 +13,14 @@ import { emitMock } from "./mock.js";
 import { OWNER, PARAMETER, type SharedParts } from "./shared.js";
 
 // D072.13: the TSDoc of development-only members, which a trimmed or NativeAOT publish leaves out.
-const DEVELOPMENT_ONLY_STATE = "Development-only (`[RunicDevelopmentOnly]`): absent in a trimmed or NativeAOT publish, which leaves it out.";
-const DEVELOPMENT_ONLY_CALL = "Development-only (`[RunicDevelopmentOnly]`): a trimmed or NativeAOT publish leaves the member out and rejects the call.";
-const DEVELOPMENT_ONLY_COMMAND = "Development-only (`[RunicDevelopmentOnly]`): a trimmed or NativeAOT publish rejects it with a `BridgeError` of kind `rejected` and reason `unavailable`.";
+const DEVELOPMENT_ONLY_STATE = "Development-only (`[RaxDevelopmentOnly]`): absent in a trimmed or NativeAOT publish, which leaves it out.";
+const DEVELOPMENT_ONLY_CALL = "Development-only (`[RaxDevelopmentOnly]`): a trimmed or NativeAOT publish leaves the member out and rejects the call.";
+const DEVELOPMENT_ONLY_COMMAND = "Development-only (`[RaxDevelopmentOnly]`): a trimmed or NativeAOT publish rejects it with a `BridgeError` of kind `rejected` and reason `unavailable`.";
 
 const withNote = (documentation: string | undefined, note: string) =>
   documentation === undefined || documentation.trim().length === 0 ? note : documentation + "\n\n" + note;
 
-const UPLOAD_DOCUMENTATION = "Uploads a file to the window's .NET host over HTTP (blobs/1) and resolves with the reference that a command's\n`RunicUpload` input takes. `options.onProgress` reports the bytes sent; `options.signal` aborts the upload.";
+const UPLOAD_DOCUMENTATION = "Uploads a file to the window's .NET host over HTTP (blobs/1) and resolves with the reference that a command's\n`RaxUpload` input takes. `options.onProgress` reports the bytes sent; `options.signal` aborts the upload.";
 const UPLOAD_DECLARATION = 'upload(content: Blob, options?: import("@runic-artifex/views").UploadOptions): Promise<import("@runic-artifex/views").BlobRef>;';
 
 type ContentBinding = ContentMember | ContentListMember | RegionCollectionMember;
@@ -119,7 +119,7 @@ export function emitView(context: ViewContext, view: View): void {
     }
   for (const [name, kinds] of pageKinds)
     contentImports.push({ module: lowerFirst(name), functions: kinds.map(kind => `page${upperFirst(kind)}`), references: kinds.map(kind => `${upperFirst(kind)}PageReference`) });
-  // region-collections/1: select{Name}(key) and close{Name}(key); RUNICBRIDGE071 when one collides with another member.
+  // region-collections/1: select{Name}(key) and close{Name}(key); RAXBRIDGE071 when one collides with another member.
   const clientMembers = new Set(["snapshot", "subscribe", "dispose", "interactions", "fieldBaseline"]);
   for (const member of settable) clientMembers.add(`set${member.name}`);
   for (const member of checked) clientMembers.add(`write${member.name}`);
@@ -291,7 +291,7 @@ export function emitView(context: ViewContext, view: View): void {
     let availability = !command.keyed ? undefined
       : `Whether \`${command.wire}\` can run for \`${command.parameter}\`: false when .NET finds no object for it.`;
     if (developmentOnly(command) && hasArgument(command))
-      availability = withNote(availability, "Development-only (`[RunicDevelopmentOnly]`): false in a trimmed or NativeAOT publish, which leaves the command out.");
+      availability = withNote(availability, "Development-only (`[RaxDevelopmentOnly]`): false in a trimmed or NativeAOT publish, which leaves the command out.");
     dts.doc("  ", availability);
     if (hasArgument(command)) {
       dts.line(`  can${command.name}(${input}): Promise<boolean>;${mapped("command", command.wire, `can${command.name}`)}`);
@@ -316,7 +316,7 @@ export function emitView(context: ViewContext, view: View): void {
     dts.line(`   * Starts \`${operation.name}\` as an operation that the page can observe, cancel and recover. \`options.requestId\` names it;`);
     dts.line("   * the default is a random id. A start with a request id that .NET already admitted returns that operation.");
     if (command.keyed) dts.line(`   * A new start is rejected with reason \`unresolved-key\` when .NET finds no object for \`${command.parameter}\`.`);
-    if (developmentOnly(command)) dts.line("   * Development-only (`[RunicDevelopmentOnly]`): a trimmed or NativeAOT publish rejects it with reason `unavailable`.");
+    if (developmentOnly(command)) dts.line("   * Development-only (`[RaxDevelopmentOnly]`): a trimmed or NativeAOT publish rejects it with reason `unavailable`.");
     dts.line("   */");
     dts.line(`  start${operation.name}(${input}options?: ${Ref("BridgeOperationStartOptions")}): Promise<${shortName}${operation.name}Operation>;${mapped("command", command.wire, `start${operation.name}`)}`);
     dts.line(`  /** Returns the \`${operation.name}\` operation started with \`requestId\`, for example after the page reloaded. */`);
@@ -353,7 +353,7 @@ export function emitView(context: ViewContext, view: View): void {
     dts.line(`  readonly kind: "${kind}";`);
     dts.line(`  connect(): Promise<${clientName}>;`);
     if (sharedReferences.length > 0) {
-      dts.line("  /** Type-only: the shared page references (`[RunicSharedClient]`) whose components a `ViewRegistry` accepts for this kind. */");
+      dts.line("  /** Type-only: the shared page references (`[RaxSharedClient]`) whose components a `ViewRegistry` accepts for this kind. */");
       dts.line(`  readonly [${Ref("sharedPageReferences")}]?: ${sharedReferences.join(" | ")};`);
     }
     dts.line("}");

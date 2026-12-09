@@ -1,4 +1,4 @@
-# Evaluates buildRunicApplication's spellingDictionaries without building: the dictionaries' share directories go on
+# Evaluates buildRunicArtifexApplication's spellingDictionaries without building: the dictionaries' share directories go on
 # the wrapper's XDG_DATA_DIRS for both GTK hosts, nothing is added without them, and a host without WebKitGTK rejects
 # them.
 { pkgs, self }:
@@ -10,7 +10,7 @@ let
   ];
   build =
     host: spellingDictionaries:
-    self.lib.buildRunicApplication pkgs {
+    self.lib.buildRunicArtifexApplication pkgs {
       pname = "spelling-dictionaries-check";
       version = "1";
       src = ./.;
@@ -34,7 +34,7 @@ let
 in
 assert lib.assertMsg (!(builtins.tryEval (build "cswebui" dictionaries).makeWrapperArgs).success)
   "cswebui accepted spellingDictionaries";
-pkgs.runCommand "runic-builder-spelling-dictionaries" {
+pkgs.runCommand "rax-builder-spelling-dictionaries" {
   checked = [
     (check "desktop")
     (check "desktop-gtk4")

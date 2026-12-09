@@ -1,26 +1,26 @@
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Testing;
-using Runic.Application.Views;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
 
 namespace SidePanelSample.Tests;
 
-// Drives MainViewModel's debug panel as the page would, with RunicTestWindowPresentation as the Window: an 860-wide
+// Drives MainViewModel's debug panel as the page would, with RaxTestWindowPresentation as the Window: an 860-wide
 // window at x 530 on a 1920-wide work area that grows by the panel's width, or refuses as a desktop window does.
 public sealed class SidePanelTests : IAsyncDisposable
 {
     private readonly ServiceProvider _services;
     private readonly AsyncServiceScope _scope;
-    private readonly RunicWindowTestHost<MainViewModel> _host;
+    private readonly RaxWindowTestHost<MainViewModel> _host;
 
     public SidePanelTests()
     {
-        _services = new ServiceCollection().AddSidePanelSample().AddRunicViews().AddRunicTestWindowPresentation()
+        _services = new ServiceCollection().AddSidePanelSample().AddRaxViews().AddRaxTestWindowPresentation()
             .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
         _scope = _services.CreateAsyncScope();
-        _host = RunicWindowTestHost.Create<MainViewModel>(_scope.ServiceProvider);
+        _host = RaxWindowTestHost.Create<MainViewModel>(_scope.ServiceProvider);
     }
 
-    private RunicTestWindowPresentation Window => _host.Presentation!;
+    private RaxTestWindowPresentation Window => _host.Presentation!;
 
     private MainViewModel ViewModel => _host.ViewModel;
 
@@ -32,9 +32,9 @@ public sealed class SidePanelTests : IAsyncDisposable
         await Assert.That(ViewModel.IsDebugPanelOpen).IsTrue();
         await Assert.That(ViewModel.ShowDebugOverlay).IsFalse();
         await Assert.That((Window.WindowX, Window.WindowWidth)).IsEqualTo((530, 860 + MainViewModel.PanelWidth));
-        var open = Window.Requests.Single(request => request.Kind == RunicWindowPresentationRequestKind.OpenSidePanel);
+        var open = Window.Requests.Single(request => request.Kind == RaxWindowPresentationRequestKind.OpenSidePanel);
         await Assert.That(open.SidePanel!.Path).IsEqualTo(MainViewModel.PanelPath);
-        await Assert.That(open.SidePanel.Edge).IsEqualTo(RunicSidePanelEdge.Right);
+        await Assert.That(open.SidePanel.Edge).IsEqualTo(RaxSidePanelEdge.Right);
 
         await ExecuteAsync(vm => vm.ToggleDebugCommand);
 
@@ -51,25 +51,25 @@ public sealed class SidePanelTests : IAsyncDisposable
         await ExecuteAsync(vm => vm.MoveDebugCommand);
 
         await Assert.That(ViewModel.IsDebugPanelOnLeft).IsTrue();
-        await Assert.That(Window.SidePanel!.Edge).IsEqualTo(RunicSidePanelEdge.Left);
+        await Assert.That(Window.SidePanel!.Edge).IsEqualTo(RaxSidePanelEdge.Left);
         await Assert.That((Window.WindowX, Window.WindowWidth)).IsEqualTo((530 - MainViewModel.PanelWidth, 860 + MainViewModel.PanelWidth));
 
         // The next panel opens on the edge the user chose last.
         await ExecuteAsync(vm => vm.CloseDebugCommand);
         await ExecuteAsync(vm => vm.ToggleDebugCommand);
-        await Assert.That(Window.SidePanel!.Edge).IsEqualTo(RunicSidePanelEdge.Left);
+        await Assert.That(Window.SidePanel!.Edge).IsEqualTo(RaxSidePanelEdge.Left);
     }
 
     [Test]
-    [Arguments(RunicSidePanelRefusal.Maximized)]
-    [Arguments(RunicSidePanelRefusal.FullScreen)]
-    [Arguments(RunicSidePanelRefusal.Snapped)]
-    [Arguments(RunicSidePanelRefusal.NoRoom)]
-    [Arguments(RunicSidePanelRefusal.Unsupported)]
-    [Arguments(RunicSidePanelRefusal.PositionUnavailable)]
-    [Arguments(RunicSidePanelRefusal.LoadFailed)]
+    [Arguments(RaxSidePanelRefusal.Maximized)]
+    [Arguments(RaxSidePanelRefusal.FullScreen)]
+    [Arguments(RaxSidePanelRefusal.Snapped)]
+    [Arguments(RaxSidePanelRefusal.NoRoom)]
+    [Arguments(RaxSidePanelRefusal.Unsupported)]
+    [Arguments(RaxSidePanelRefusal.PositionUnavailable)]
+    [Arguments(RaxSidePanelRefusal.LoadFailed)]
     [DisplayName("A window that cannot grow ($reason) shows the panel as an overlay")]
-    public async Task A_window_that_cannot_grow_shows_the_panel_as_an_overlay(RunicSidePanelRefusal reason)
+    public async Task A_window_that_cannot_grow_shows_the_panel_as_an_overlay(RaxSidePanelRefusal reason)
     {
         await RefuseAsync(reason);
 
@@ -91,22 +91,22 @@ public sealed class SidePanelTests : IAsyncDisposable
     public async Task Wayland_refuses_the_left_edge_and_the_panel_stays_on_the_right()
     {
         await ExecuteAsync(vm => vm.ToggleDebugCommand);
-        Window.SetSidePanelRefusal(RunicSidePanelRefusal.PositionUnavailable);
+        Window.SetSidePanelRefusal(RaxSidePanelRefusal.PositionUnavailable);
 
         await ExecuteAsync(vm => vm.MoveDebugCommand);
 
         await Assert.That(ViewModel.IsDebugPanelOpen).IsTrue();
         await Assert.That(ViewModel.IsDebugPanelOnLeft).IsFalse();
-        await Assert.That(ViewModel.Refusal).IsEqualTo(nameof(RunicSidePanelRefusal.PositionUnavailable));
-        await Assert.That(Window.SidePanel!.Edge).IsEqualTo(RunicSidePanelEdge.Right);
+        await Assert.That(ViewModel.Refusal).IsEqualTo(nameof(RaxSidePanelRefusal.PositionUnavailable));
+        await Assert.That(Window.SidePanel!.Edge).IsEqualTo(RaxSidePanelEdge.Right);
     }
 
     [Test]
-    [Arguments(RunicSidePanelCloseReason.Closed)]
-    [Arguments(RunicSidePanelCloseReason.Crashed)]
-    [Arguments(RunicSidePanelCloseReason.WindowClosed)]
+    [Arguments(RaxSidePanelCloseReason.Closed)]
+    [Arguments(RaxSidePanelCloseReason.Crashed)]
+    [Arguments(RaxSidePanelCloseReason.WindowClosed)]
     [DisplayName("A panel closed by its page, a crash or the window ($reason) leaves the page without it")]
-    public async Task A_panel_closed_elsewhere_leaves_the_page_without_it(RunicSidePanelCloseReason reason)
+    public async Task A_panel_closed_elsewhere_leaves_the_page_without_it(RaxSidePanelCloseReason reason)
     {
         await ExecuteAsync(vm => vm.ToggleDebugCommand);
 
@@ -132,15 +132,15 @@ public sealed class SidePanelTests : IAsyncDisposable
         await Assert.That(state.Get(vm => vm.Log).GetArrayLength()).IsEqualTo(2);
     }
 
-    private async Task RefuseAsync(RunicSidePanelRefusal reason)
+    private async Task RefuseAsync(RaxSidePanelRefusal reason)
     {
         switch (reason)
         {
-            case RunicSidePanelRefusal.Maximized: Window.IsMaximized = true; break;
-            case RunicSidePanelRefusal.FullScreen: await Window.SetFullScreenAsync(true); break;
-            case RunicSidePanelRefusal.Snapped: Window.IsSnapped = true; break;
-            case RunicSidePanelRefusal.NoRoom: Window.WorkAreaWidth = 1200; break;
-            case RunicSidePanelRefusal.Unsupported: Window.Features &= ~RunicWindowPresentationFeatures.SidePanel; break;
+            case RaxSidePanelRefusal.Maximized: Window.IsMaximized = true; break;
+            case RaxSidePanelRefusal.FullScreen: await Window.SetFullScreenAsync(true); break;
+            case RaxSidePanelRefusal.Snapped: Window.IsSnapped = true; break;
+            case RaxSidePanelRefusal.NoRoom: Window.WorkAreaWidth = 1200; break;
+            case RaxSidePanelRefusal.Unsupported: Window.Features &= ~RaxWindowPresentationFeatures.SidePanel; break;
             default: Window.SetSidePanelRefusal(reason); break;
         }
     }

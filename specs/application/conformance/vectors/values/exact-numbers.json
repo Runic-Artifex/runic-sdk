@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "values.exact-numbers",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "values",
   "description": "int64, uint64, big-integer and decimal travel as strings.",
   "cases": [

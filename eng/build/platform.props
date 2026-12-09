@@ -1,7 +1,7 @@
 <Project>
   <!-- Platform services belong to Runic Desktop, so their packages carry its icon. -->
   <PropertyGroup>
-    <RunicPolicyIcon>$(MSBuildThisFileDirectory)../branding/desktop/icon.png</RunicPolicyIcon>
+    <RaxPolicyIcon>$(MSBuildThisFileDirectory)../branding/desktop/icon.png</RaxPolicyIcon>
   </PropertyGroup>
   <Import Project="application.props" />
 </Project>

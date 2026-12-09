@@ -1,0 +1,62 @@
+#nullable enable
+RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeExtensions
+RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeWindow<TViewModel>
+RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeWindow<TViewModel>.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeWindow<TViewModel>.ViewModel.get -> TViewModel!
+RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeWindow<TViewModel>.WaitForCloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Views.CsWebUi.CsWebUiPlatformServiceCollectionExtensions
+static RunicArtifex.Application.Views.CsWebUi.CsWebUiPlatformServiceCollectionExtensions.AddRaxPlatformServices(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.ConfigureWindow.get -> System.Action<CsWebUi.WebUiWindow!>?
+static RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.Run(System.IServiceProvider! services, System.Func<RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost!, System.Threading.Tasks.Task<int>!>! application) -> int
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.RaxCsWebUiHost(System.IServiceProvider! services) -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.Services.get -> System.IServiceProvider!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.ShowWindow.get -> System.Action<CsWebUi.WebUiWindow!, string!>?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.UseWebView.get -> bool
+RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeWindow<TViewModel>.CloseAsync(System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.RaxWindowCloseResult!>
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions
+override RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.ToString() -> string!
+static RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.operator !=(RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions? left, RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions? right) -> bool
+static RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.operator ==(RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions? left, RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions? right) -> bool
+override RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.GetHashCode() -> int
+override RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.Equals(object? obj) -> bool
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.Equals(RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions? other) -> bool
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.<Clone>$() -> RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.RaxCsWebUiHostOptions() -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.UseWebView.get -> bool
+static RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeExtensions.CreateBridgeSession(this CsWebUi.WebUiWindow! window) -> RunicArtifex.Application.Views.IBridgeTransport!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.UseWebView.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.ConfigureWindow.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.ConfigureWindow.get -> System.Action<CsWebUi.WebUiWindow!>?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.ShowWindow.get -> System.Action<CsWebUi.WebUiWindow!, string!>?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.IncludeFailureDetail.get -> bool?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.IncludeFailureDetail.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.RaxCsWebUiHost(System.IServiceProvider! services, RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions! options) -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.ShowWindow.init -> void
+static RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.Run(System.IServiceProvider! services, RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions! options, System.Func<RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost!, System.Threading.Tasks.Task<int>!>! application) -> int
+RunicArtifex.Application.Views.CsWebUi.CsWebUiBridgeWindow<TViewModel>.Window.get -> CsWebUi.WebUiWindow!
+RunicArtifex.Application.Views.CsWebUi.CsWebUiPlatformServices
+static RunicArtifex.Application.Views.CsWebUi.CsWebUiPlatformServices.GetWebUiWindow(RunicArtifex.Application.Views.IRaxWindow! window) -> CsWebUi.WebUiWindow?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumInputBytes.get -> int?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumInputBytes.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.MenuBar.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.SetMenuBar(System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>! menus) -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MenuBar.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMenu!>!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MenuBar.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.Assets.get -> RunicArtifex.Assets.IAssetSource?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.Assets.init -> void
+const RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.OwnerUnsupportedCode = "window-owner-unsupported" -> string!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumUploadBytes.get -> long?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumUploadBytes.init -> void
+static RunicArtifex.Application.Views.CsWebUi.CsWebUiPlatformServiceCollectionExtensions.AddRaxPlatformServices(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, RunicArtifex.Platform.Runtime.IPickerBackend! unownedFileDialogs) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.FlowCultureFromLocale.get -> bool?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.FlowCultureFromLocale.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumPendingUploadBytes.get -> long?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumPendingUploadBytes.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHost.Placement.get -> System.Func<RunicArtifex.Application.Views.IRaxWindow!, RunicArtifex.Application.Views.RaxWindowPlacement?>?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.CloseDrain.get -> RunicArtifex.Application.Views.RaxCloseDrain?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.CloseDrain.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.Placement.get -> System.Func<RunicArtifex.Application.Views.IRaxWindow!, RunicArtifex.Application.Views.RaxWindowPlacement?>?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.Placement.init -> void
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumPendingUploads.get -> int?
+RunicArtifex.Application.Views.CsWebUi.RaxCsWebUiHostOptions.MaximumPendingUploads.init -> void

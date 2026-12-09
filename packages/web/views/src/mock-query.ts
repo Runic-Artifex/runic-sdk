@@ -1,6 +1,6 @@
 // The mock's row source of a query collection (query-collections/1): wire rows that it filters, sorts and serves by
-// range, as a .NET RunicQueryableRowSource does.
-import { normalizeQuery, type QueryCollectionQuery, type RunicQuery } from "./query.js";
+// range, as a .NET RaxQueryableRowSource does.
+import { normalizeQuery, type QueryCollectionQuery, type RaxQuery } from "./query.js";
 
 /** The rows of a mock query collection, in wire form, and how the mock serves them. */
 export interface MockQuerySource {
@@ -16,7 +16,7 @@ export interface MockQuerySource {
   /** Custom filters by name: whether a row passes with the filter's `value`. A query with another custom filter is rejected. */
   readonly custom?: Readonly<Record<string, (row: unknown, value: unknown) => boolean>>;
   /** The query the collection starts with. */
-  readonly query?: RunicQuery;
+  readonly query?: RaxQuery;
 }
 
 /** One `query-rows` request the mock served. */
@@ -73,7 +73,7 @@ const json = (value: unknown) => JSON.stringify(value);
  * The rows of `source` that match `query`, in its order, then by key. Throws a `RangeError` for a custom filter the
  * source does not define.
  */
-export function evaluateMockQuery(rows: readonly unknown[], query: RunicQuery, source: Pick<MockQuerySource, "key" | "custom">): unknown[] {
+export function evaluateMockQuery(rows: readonly unknown[], query: RaxQuery, source: Pick<MockQuerySource, "key" | "custom">): unknown[] {
   const normalized = normalizeQuery(query);
   let result = rows.filter(row => normalized.filters.every(filter => {
     const value = fieldOf(row, filter.field);

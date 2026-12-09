@@ -2,24 +2,24 @@ using CsWebUi;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NavigationConsumer;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
+using RunicArtifex.Navigation;
 
-// A minimal consumer of the packed packages: AddRunicNavigation, a generated
+// A minimal consumer of the packed packages: AddRaxNavigation, a generated
 // region slot, a guard and Back through a CS-WebUI Bridge window. The same
 // program runs with JIT and as a NativeAOT publish (package-smoke.mjs).
 var log = new ErrorLog();
 var services = new ServiceCollection();
 services.AddSingleton<ILoggerFactory>(log);
-services.AddRunicNavigation();
+services.AddRaxNavigation();
 services.AddScoped<HomeViewModel>();
 services.AddScoped<ShellViewModel>();
-services.AddRunicViews();
+services.AddRaxViews();
 await using (var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true }))
 {
     // The checks drive the Bridge in process, so the window is opened without being shown.
-    var host = new RunicCsWebUiHost(provider, new RunicCsWebUiHostOptions { ShowWindow = static (_, _) => { } });
+    var host = new RaxCsWebUiHost(provider, new RaxCsWebUiHostOptions { ShowWindow = static (_, _) => { } });
     host.ValidateWindow<ShellWindow>().ThrowIfInvalid();
     var window = await host.OpenWindowAsync<ShellWindow>();
     var shell = window.DataContext!;
@@ -29,7 +29,7 @@ await using (var provider = services.BuildServiceProvider(new ServiceProviderOpt
     // The window session and the navigator share the scoped model context. The generated
     // Bridge binds the session as the presentation; the checks below observe that binding
     // through the routes and leases it sets and releases.
-    var context = RunicModelContextRegistry.Shared.GetRequired(shell);
+    var context = RaxModelContextRegistry.Shared.GetRequired(shell);
     Require(Throws<ArgumentException>(() => navigator.CreateRegion<object>(new object(), NavigationTarget.Borrow<object>(new InputPage()))),
         "An initializable initial target was accepted.");
 
@@ -39,7 +39,7 @@ await using (var provider = services.BuildServiceProvider(new ServiceProviderOpt
         editor = new EditorViewModel(window.GetRequiredService<HomeViewModel>() == home ? "editor" : "wrong scope")));
     Require(pushed is NavigationResult<IPageViewModel>.Committed { Current.Content.Title: "editor" },
         $"The push did not commit: {pushed}");
-    Require(shell.Main.CanGoBack && RunicModelContextRegistry.Shared.TryGet(editor!, out var bound) && bound == context,
+    Require(shell.Main.CanGoBack && RaxModelContextRegistry.Shared.TryGet(editor!, out var bound) && bound == context,
         "The owned editor was not bound to the window's model context.");
 
     // The guard vetoes the first Back; history is unchanged.
@@ -50,12 +50,12 @@ await using (var provider = services.BuildServiceProvider(new ServiceProviderOpt
     var back = await shell.Main.BackAsync();
     Require(back is NavigationResult<IPageViewModel>.Committed && shell.Main.Current == home && editor.Disposed,
         $"Back did not retire the owned editor: {back}");
-    Require(!RunicModelContextRegistry.Shared.TryGet(editor, out _),
+    Require(!RaxModelContextRegistry.Shared.TryGet(editor, out _),
         "Back did not release the editor's lease from the window's model context.");
 
     // The window's next capture presents the borrowed home through the session,
     // which binds it to the window's context (the navigator never binds borrowed content).
-    await Until(() => RunicModelContextRegistry.Shared.TryGet(home, out var presented) && presented == context,
+    await Until(() => RaxModelContextRegistry.Shared.TryGet(home, out var presented) && presented == context,
         "The Bridge window did not present the region's current content.");
 
     // Closing the window disposes its scope: the navigator retires the owned

@@ -8,8 +8,8 @@ command is written per cell.
 
 - The [ViewModel](InvoiceViewModel.cs) uses CommunityToolkit.Mvvm. `Address` is
   an immutable record with a public setter, so the page can write
-  `address.street` alone. `Lines` is a `[RunicCollection]` of immutable records,
-  and the `[RunicRowEditor]` method `UpdateLine(int id, InvoiceLine line)` is
+  `address.street` alone. `Lines` is a `[RaxCollection]` of immutable records,
+  and the `[RaxRowEditor]` method `UpdateLine(int id, InvoiceLine line)` is
   the one place that accepts a changed line: it normalizes it, replaces it and
   updates the total.
 - A line implements `INotifyDataErrorInfo`, so its messages travel at the
@@ -21,7 +21,7 @@ command is written per cell.
 
 The protocol side is the feature `field-paths/1`
 ([field paths](../../specs/application/README.md#field-paths)); the .NET side is
-described in [Editable rows and nested fields](../../packages/dotnet/Runic.Application.Views/README.md#editable-rows-and-nested-fields).
+described in [Editable rows and nested fields](../../packages/dotnet/RunicArtifex.Application.Views/README.md#editable-rows-and-nested-fields).
 
 ## Run it from this repository
 
@@ -31,4 +31,4 @@ dotnet run --project examples/invoice-grid/InvoiceGrid.csproj
 ```
 
 Open the window twice (or edit the same cell from a test with
-`RunicViewDriver.WritePathAsync`) to see a conflict.
+`RaxViewDriver.WritePathAsync`) to see a conflict.

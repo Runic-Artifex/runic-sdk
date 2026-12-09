@@ -4,12 +4,12 @@
 # without disabling AppArmor or WebKit's sandbox, then prove bwrap can start.
 set -euo pipefail
 test "$(command -v bwrap)" = /usr/bin/bwrap
-sudo tee /etc/apparmor.d/runic-ci-bwrap > /dev/null <<'PROFILE'
+sudo tee /etc/apparmor.d/rax-ci-bwrap > /dev/null <<'PROFILE'
 abi <abi/4.0>,
 include <tunables/global>
-profile runic-ci-bwrap /usr/bin/bwrap flags=(unconfined) {
+profile rax-ci-bwrap /usr/bin/bwrap flags=(unconfined) {
   userns,
 }
 PROFILE
-sudo apparmor_parser -r /etc/apparmor.d/runic-ci-bwrap
+sudo apparmor_parser -r /etc/apparmor.d/rax-ci-bwrap
 bwrap --unshare-user --unshare-net --ro-bind / / --proc /proc --dev /dev true

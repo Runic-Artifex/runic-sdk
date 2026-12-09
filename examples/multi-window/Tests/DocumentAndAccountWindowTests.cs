@@ -1,17 +1,17 @@
 using Microsoft.Extensions.DependencyInjection;
 using MultiWindow;
-using Runic.Application.Testing;
-using Runic.Application.Views;
-using Runic.Platform;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Platform;
 
 namespace MultiWindow.Tests;
 
-// Opens the project Window with the window-level test host, so the application's own IRunicWindowService opens the
+// Opens the project Window with the window-level test host, so the application's own IRaxWindowService opens the
 // document and account Windows as test Windows: a document opens once per path, and the account dialog is window-modal
 // and returns the chosen account.
 public sealed class DocumentAndAccountWindowTests : IAsyncDisposable
 {
-    private readonly string _settingsPath = Path.Combine(Path.GetTempPath(), $"runic-multi-window-{Guid.NewGuid():N}", "settings.json");
+    private readonly string _settingsPath = Path.Combine(Path.GetTempPath(), $"rax-multi-window-{Guid.NewGuid():N}", "settings.json");
     private readonly ServiceProvider _services;
 
     public DocumentAndAccountWindowTests() => _services = new ServiceCollection()
@@ -23,7 +23,7 @@ public sealed class DocumentAndAccountWindowTests : IAsyncDisposable
     [Test]
     public async Task Opening_a_document_twice_focuses_its_window()
     {
-        await using var project = await RunicWindowTestHost.CreateWindowAsync<ProjectWindow>(_services);
+        await using var project = await RaxWindowTestHost.CreateWindowAsync<ProjectWindow>(_services);
         var root = project.Root<ProjectViewModel>();
         (await root.ExecuteAsync(vm => vm.OpenDocumentCommand, "\"notes.md\"")).ThrowIfFailed();
         (await root.ExecuteAsync(vm => vm.OpenDocumentCommand, "\"plan.md\"")).ThrowIfFailed();
@@ -45,7 +45,7 @@ public sealed class DocumentAndAccountWindowTests : IAsyncDisposable
     [Test]
     public async Task The_account_dialog_blocks_the_project_and_returns_the_choice()
     {
-        await using var project = await RunicWindowTestHost.CreateWindowAsync<ProjectWindow>(_services);
+        await using var project = await RaxWindowTestHost.CreateWindowAsync<ProjectWindow>(_services);
         var root = project.Root<ProjectViewModel>();
         var choosing = root.ExecuteAsync(vm => vm.ChooseAccountCommand);
         var dialog = await project.WaitForOpenedWindowAsync<AccountWindow>();

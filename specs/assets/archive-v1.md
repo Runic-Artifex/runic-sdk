@@ -1,10 +1,10 @@
 # Runic Assets archive versions 1 and 2
 
-Identities: `runic.assets.archive/1` and `runic.assets.archive/2` (since 0.22)
+Identities: `rax.assets.archive/1` and `rax.assets.archive/2` (since 0.22)
 
 A Runic Assets archive is a ZIP file with two kinds of entries:
 
-- `runic-assets.json` is the canonical UTF-8 JSON manifest.
+- `rax-assets.json` is the canonical UTF-8 JSON manifest.
 - `assets/<relative-path>` contains each manifest-declared asset.
 
 The manifest object contains `version` and an `assets` array. Each asset records
@@ -21,7 +21,7 @@ field, so each path keeps its media type, entry-point flag and cache mode, and
 its entity tag stays derived from its digest. Writers store each distinct
 content (length and digest) once, under the first of its paths in ordinal
 order, and name that path in the others' `contentPath`. A writer declares
-`runic.assets.archive/2` only when some asset has `contentPath`; an archive
+`rax.assets.archive/2` only when some asset has `contentPath`; an archive
 without duplicate content is written as schema 1, byte for byte as before, so
 older readers still load it. Readers reject `contentPath` in a schema-1
 manifest.
@@ -53,7 +53,7 @@ one is invalid, and the reader serves none of it, except as [lazy reading](#eage
 names the error code that the [vectors](vectors/README.md) use for it. The vectors have an archive for every code
 except `limit-exceeded`, whose limits are configurable. Split archives and nesting depth have none.
 
-Archives that `runic.assets.archive` writers produce satisfy every rule. Some were added in 0.24 for archives that no
+Archives that `rax.assets.archive` writers produce satisfy every rule. Some were added in 0.24 for archives that no
 writer produces: the CRC-32 check, the encryption flag, cache modes by name only, the JSON profile (duplicate member
 names, UTF-8 and lone surrogates), local headers that match the central directory, compression methods 0 and 8 only,
 and deflate data that ends at `length`.
@@ -100,7 +100,7 @@ An archive comment is valid and ignored.
 
 ### Manifest JSON profile
 
-`runic-assets.json` must exist (`manifest-missing`). Its bytes are read under this profile, and anything outside it is
+`rax-assets.json` must exist (`manifest-missing`). Its bytes are read under this profile, and anything outside it is
 invalid (`manifest-not-json`):
 
 - The bytes are UTF-8 (RFC 3629), all of them, including the strings of members that the reader ignores. One leading
@@ -117,7 +117,7 @@ Members that this specification does not define are ignored, at every level.
 ### Manifest and assets
 
 - **Shape and version.** The manifest is an object with a string `version` and an array `assets`. `version` is
-  `runic.assets.archive/1` or `runic.assets.archive/2` (`manifest-version`).
+  `rax.assets.archive/1` or `rax.assets.archive/2` (`manifest-version`).
 - **Asset members.** Each element of `assets` is an object with these members (`asset-invalid`):
 
   | Member | Value |
@@ -196,7 +196,7 @@ An archive over a limit is invalid (`limit-exceeded`). The vectors stay far belo
 | `zip-encrypted` | ZIP container: encryption |
 | `zip-duplicate-entry` | ZIP container: duplicates |
 | `crc-mismatch` | ZIP container: CRC-32 |
-| `manifest-missing` | [Manifest JSON profile](#manifest-json-profile): no `runic-assets.json` |
+| `manifest-missing` | [Manifest JSON profile](#manifest-json-profile): no `rax-assets.json` |
 | `manifest-not-json` | Manifest JSON profile |
 | `manifest-version` | [Manifest and assets](#manifest-and-assets): shape and version |
 | `asset-invalid` | Manifest and assets: asset members |
@@ -217,7 +217,7 @@ conformance adapter maps it to these codes.
 
 ## Notes for .NET
 
-`AssetArchive.CurrentVersion` remains `runic.assets.archive/1`, the schema of
+`AssetArchive.CurrentVersion` remains `rax.assets.archive/1`, the schema of
 an archive without shared content. `AssetArchive.Inspect` provides a
 deterministic validated manifest report of the canonical form: the schema and
 `contentPath` fields the writer would produce for the same assets, so a

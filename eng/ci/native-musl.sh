@@ -58,7 +58,7 @@ owner=$(stat -c %u .)
 if [ "$owner" = 0 ]; then echo "native-musl.sh: the checkout must not be owned by root in the container; see the usage above." >&2; exit 2; fi
 # Podman's keep-id adds a passwd entry for the uid; a docker run does not.
 user=$(awk -F: -v uid="$owner" '$3 == uid { print $1; exit }' /etc/passwd)
-if [ -z "$user" ]; then user=runic; adduser -D -H -u "$owner" "$user"; fi
+if [ -z "$user" ]; then user=rax; adduser -D -H -u "$owner" "$user"; fi
 home=$(mktemp -d)
 chown "$owner" "$home"
 echo "::endgroup::"
@@ -68,11 +68,11 @@ fi
 echo "::group::Prove the WebKit sandbox can start as $(id -un)"
 bwrap --unshare-user --unshare-net --ro-bind / / --proc /proc --dev /dev true
 
-smoke=tests/native/Runic.Desktop.WebViewSmoke/bin/Release/net10.0/Runic.Desktop.WebViewSmoke.dll
+smoke=tests/native/RunicArtifex.Desktop.WebViewSmoke/bin/Release/net10.0/RunicArtifex.Desktop.WebViewSmoke.dll
 aot="-c Release -r $rid --self-contained true -p:PublishAot=true -p:IlcTreatWarningsAsErrors=true"
 
 step "Exercise the GTK 3 native window and event loop with JIT"
-dotnet build tests/native/Runic.Desktop.WebViewSmoke -c Release
+dotnet build tests/native/RunicArtifex.Desktop.WebViewSmoke -c Release
 xvfb-run -a dotnet "$smoke"
 xvfb-run -a dotnet "$smoke" --event-loop
 # The glibc Linux jobs run the keyboard driver. Its zoom checks read devicePixelRatio, which
@@ -80,36 +80,36 @@ xvfb-run -a dotnet "$smoke" --event-loop
 
 step "Exercise the GTK 3 native window with NativeAOT"
 # shellcheck disable=SC2086
-dotnet publish tests/native/Runic.Desktop.WebViewSmoke $aot -p:TrimmerSingleWarn=false -o artifacts/webview-aot
-xvfb-run -a artifacts/webview-aot/Runic.Desktop.WebViewSmoke
-xvfb-run -a artifacts/webview-aot/Runic.Desktop.WebViewSmoke --event-loop
+dotnet publish tests/native/RunicArtifex.Desktop.WebViewSmoke $aot -p:TrimmerSingleWarn=false -o artifacts/webview-aot
+xvfb-run -a artifacts/webview-aot/RunicArtifex.Desktop.WebViewSmoke
+xvfb-run -a artifacts/webview-aot/RunicArtifex.Desktop.WebViewSmoke --event-loop
 
 step "Verify the native GTK clipboard and directory chooser with JIT"
-dotnet build tests/dotnet/Runic.Platform.Linux.Tests -c Release -p:TreatWarningsAsErrors=true
-linux_tests=tests/dotnet/Runic.Platform.Linux.Tests/bin/Release/net10.0/Runic.Platform.Linux.Tests.dll
+dotnet build tests/dotnet/RunicArtifex.Platform.Linux.Tests -c Release -p:TreatWarningsAsErrors=true
+linux_tests=tests/dotnet/RunicArtifex.Platform.Linux.Tests/bin/Release/net10.0/RunicArtifex.Platform.Linux.Tests.dll
 xvfb-run -a dotnet "$linux_tests" --treenode-filter "/*/*/*/*[Category=Native]"
 GSETTINGS_BACKEND=memory xvfb-run -a dotnet "$linux_tests" --treenode-filter "/*/*/*/*[Category=DirectoryNative]"
 GSETTINGS_BACKEND=memory xvfb-run -a dotnet "$linux_tests" --treenode-filter "/*/*/*/*[Category=DirectoryLoopStopped]"
 
 step "Verify the GTK clipboard with NativeAOT"
 # shellcheck disable=SC2086
-dotnet publish tests/dotnet/Runic.Platform.Linux.Tests $aot -p:TrimmerSingleWarn=false -o artifacts/clipboard-aot
-artifacts/clipboard-aot/Runic.Platform.Linux.Tests
-xvfb-run -a artifacts/clipboard-aot/Runic.Platform.Linux.Tests --treenode-filter "/*/*/*/*[Category=Native]"
+dotnet publish tests/dotnet/RunicArtifex.Platform.Linux.Tests $aot -p:TrimmerSingleWarn=false -o artifacts/clipboard-aot
+artifacts/clipboard-aot/RunicArtifex.Platform.Linux.Tests
+xvfb-run -a artifacts/clipboard-aot/RunicArtifex.Platform.Linux.Tests --treenode-filter "/*/*/*/*[Category=Native]"
 
 step "Exercise the direct portal protocol with JIT and NativeAOT"
-dbus-run-session -- dotnet run --project tests/dotnet/Runic.Platform.Linux.Portal.Tests -c Release -- --treenode-filter "/*/*/*/*[Category=DBus]"
+dbus-run-session -- dotnet run --project tests/dotnet/RunicArtifex.Platform.Linux.Portal.Tests -c Release -- --treenode-filter "/*/*/*/*[Category=DBus]"
 # shellcheck disable=SC2086
-dotnet publish tests/dotnet/Runic.Platform.Linux.Portal.Tests $aot -o artifacts/portal-aot
-dbus-run-session -- artifacts/portal-aot/Runic.Platform.Linux.Portal.Tests
-dbus-run-session -- artifacts/portal-aot/Runic.Platform.Linux.Portal.Tests --treenode-filter "/*/*/*/*[Category=DBus]"
+dotnet publish tests/dotnet/RunicArtifex.Platform.Linux.Portal.Tests $aot -o artifacts/portal-aot
+dbus-run-session -- artifacts/portal-aot/RunicArtifex.Platform.Linux.Portal.Tests
+dbus-run-session -- artifacts/portal-aot/RunicArtifex.Platform.Linux.Portal.Tests --treenode-filter "/*/*/*/*[Category=DBus]"
 
 step "Verify privileged actions and platform runtime conformance with NativeAOT"
 # shellcheck disable=SC2086
-dotnet publish tests/dotnet/Runic.Platform.Linux.Polkit.Tests -f net10.0 $aot -o artifacts/polkit-aot
-artifacts/polkit-aot/Runic.Platform.Linux.Polkit.Tests
+dotnet publish tests/dotnet/RunicArtifex.Platform.Linux.Polkit.Tests -f net10.0 $aot -o artifacts/polkit-aot
+artifacts/polkit-aot/RunicArtifex.Platform.Linux.Polkit.Tests
 # shellcheck disable=SC2086
-dotnet publish tests/dotnet/Runic.Platform.Runtime.Tests/Runic.Platform.Runtime.Tests.csproj $aot -o artifacts/platform-runtime-aot
-artifacts/platform-runtime-aot/Runic.Platform.Runtime.Tests
+dotnet publish tests/dotnet/RunicArtifex.Platform.Runtime.Tests/RunicArtifex.Platform.Runtime.Tests.csproj $aot -o artifacts/platform-runtime-aot
+artifacts/platform-runtime-aot/RunicArtifex.Platform.Runtime.Tests
 echo "::endgroup::"
 echo "Native checks passed on $rid."

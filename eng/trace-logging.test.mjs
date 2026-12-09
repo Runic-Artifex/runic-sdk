@@ -14,25 +14,25 @@ const traceImport = /\busing\s+(static\s+)?(\w+\s*=\s*)?(global::)?System\s*\.\s
 
 // The fallback loggers: ILogger implementations that write to Trace only when there is no ILoggerFactory.
 export const fallbackLoggers = [
-  ['packages/dotnet/Runic.Application.Views.Desktop/LentLoggerFactory.cs', 'DesktopTraceFallbackLogger'],
-  ['packages/dotnet/Runic.Application.Views.ReactiveUI/ReactiveLog.cs', 'TraceLogger'],
-  ['packages/dotnet/Runic.Application.Views.Wpf/WpfViewsLog.cs', 'TraceFallbackLogger'],
-  ['packages/dotnet/Runic.Navigation/NavigationTelemetry.cs', 'TraceFallbackLogger'],
-  ['packages/dotnet/Runic.Navigation.Wpf/WpfNavigationLog.cs', 'TraceFallbackLogger'],
+  ['packages/dotnet/RunicArtifex.Application.Views.Desktop/LentLoggerFactory.cs', 'DesktopTraceFallbackLogger'],
+  ['packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/ReactiveLog.cs', 'TraceLogger'],
+  ['packages/dotnet/RunicArtifex.Application.Views.Wpf/WpfViewsLog.cs', 'TraceFallbackLogger'],
+  ['packages/dotnet/RunicArtifex.Navigation/NavigationTelemetry.cs', 'TraceFallbackLogger'],
+  ['packages/dotnet/RunicArtifex.Navigation.Wpf/WpfNavigationLog.cs', 'TraceFallbackLogger'],
 ].map(([file, type]) => ({ file, type }));
 
 // Packages that reuse another package's fallback logger instead of compiling their own (D072.2, S5): a type whose body
 // hands out the target's Instance and writes nothing itself (a Trace call in it is a direct call, checked below).
 export const fallbackLoggerForwards = [
-  { file: 'packages/dotnet/Runic.Application.Views/RunicViewsTelemetry.cs', type: 'TraceFallbackLogger',
-    target: { file: 'packages/dotnet/Runic.Navigation/NavigationTelemetry.cs', type: 'TraceFallbackLogger' },
-    instance: 'Runic.Navigation.TraceFallbackLogger.Instance' },
+  { file: 'packages/dotnet/RunicArtifex.Application.Views/RaxViewsTelemetry.cs', type: 'TraceFallbackLogger',
+    target: { file: 'packages/dotnet/RunicArtifex.Navigation/NavigationTelemetry.cs', type: 'TraceFallbackLogger' },
+    instance: 'RunicArtifex.Navigation.TraceFallbackLogger.Instance' },
 ];
 
 // Direct calls outside a fallback logger, by file and a fragment of the call with its whitespace collapsed. Each
-// entry matches exactly one call: the no-logger branch of a call that uses the logger first. Runic.Desktop has no
+// entry matches exactly one call: the no-logger branch of a call that uses the logger first. RunicArtifex.Desktop has no
 // fallback logger: without DesktopHostOptions.LoggerFactory these keep their earlier Trace text, which
-// Runic.Desktop.Tests reads (BrowserHostTests.StalledLaunchListener), and the shutdown notice stays at Information.
+// RunicArtifex.Desktop.Tests reads (BrowserHostTests.StalledLaunchListener), and the shutdown notice stays at Information.
 export const traceAllowList = [
   ...[
     'TraceInformation($"{reason} received; closing Desktop windows.',
@@ -46,38 +46,38 @@ export const traceAllowList = [
     'TraceWarning($"{diagnostic.Code}: {diagnostic.Message}")',
     // A declared fallback that opened, with the options it ignores (event 3045, sdk#1455).
     'TraceWarning($"The window opened in {fallback} instead of {instead}; {notApplied}.")',
-  ].map(fragment => ({ file: 'packages/dotnet/Runic.Desktop/DesktopHost.cs', fragment })),
+  ].map(fragment => ({ file: 'packages/dotnet/RunicArtifex.Desktop/DesktopHost.cs', fragment })),
   ...[
     'TraceError($"A window close cancellation callback failed: {error}")',
     'TraceError($"Window close confirmation failed; the window was kept open: {error}")',
     // The native close after a window's close drain (sdk#900), logged as 3001 with a logger.
     'TraceError($"Window close after its drain failed: {error}")',
-  ].map(fragment => ({ file: 'packages/dotnet/Runic.Desktop/Internal/WindowCloseController.cs', fragment })),
+  ].map(fragment => ({ file: 'packages/dotnet/RunicArtifex.Desktop/Internal/WindowCloseController.cs', fragment })),
   // A DesktopWindowOptions.CloseDrainAsync that threw, or a cancellation callback of its token (event 3022).
   ...[
     'TraceError($"A window\'s close drain failed with',
     'TraceError($"A cancellation callback of a window\'s close drain failed with',
-  ].map(fragment => ({ file: 'packages/dotnet/Runic.Desktop/DesktopWindow.CloseDrain.cs', fragment })),
+  ].map(fragment => ({ file: 'packages/dotnet/RunicArtifex.Desktop/DesktopWindow.CloseDrain.cs', fragment })),
   // A DesktopWindow.StateChanged handler that threw (event 3011).
-  { file: 'packages/dotnet/Runic.Desktop/DesktopSurface.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs',
     fragment: 'TraceError($"A DesktopWindow.StateChanged handler failed with' },
   // A DesktopWindow.FilesDropped handler that threw (event 3012).
-  { file: 'packages/dotnet/Runic.Desktop/DesktopSurface.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs',
     fragment: 'TraceError($"A DesktopWindow.FilesDropped handler failed with' },
   // A DesktopWindow.Closed handler that threw (event 3013).
-  { file: 'packages/dotnet/Runic.Desktop/DesktopSurface.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs',
     fragment: 'TraceError($"A DesktopWindow.Closed handler failed with' },
   // A DesktopWindow.MenuBarPlacementChanged handler that threw (event 3017).
-  { file: 'packages/dotnet/Runic.Desktop/DesktopSurface.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs',
     fragment: 'TraceError($"A DesktopWindow.MenuBarPlacementChanged handler failed with' },
   // A DesktopSidePanel.Closed handler that threw (event 3041).
-  { file: 'packages/dotnet/Runic.Desktop/DesktopSidePanel.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/DesktopSidePanel.cs',
     fragment: 'TraceError($"A DesktopSidePanel.Closed handler failed with' },
   // A DesktopWindow.ActivityChanged handler that threw (event 3040).
-  { file: 'packages/dotnet/Runic.Desktop/DesktopSurface.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/DesktopSurface.cs',
     fragment: 'TraceError($"A DesktopWindow.ActivityChanged handler failed with' },
   // A menu command target that threw (event 3014).
-  { file: 'packages/dotnet/Runic.Desktop/Internal/MenuCommandChain.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/Internal/MenuCommandChain.cs',
     fragment: 'TraceError($"A menu command target\'s {member} failed for' },
   ...[
     'TraceWarning($"{BridgeHandshakeExpiredCode}: Bridge WebSocket {connectionId} sent no token check',
@@ -94,18 +94,18 @@ export const traceAllowList = [
     // (event 3043; D070.7, DEV-SEC-51/54).
     'TraceWarning($"The browser\'s DevTools Protocol endpoint on 127.0.0.1:{port} is not reported',
     'TraceWarning($"Port {port} for the browser\'s DevTools Protocol endpoint is taken',
-  ].map(fragment => ({ file: 'packages/dotnet/Runic.Desktop/WebUiWindow.cs', fragment })),
+  ].map(fragment => ({ file: 'packages/dotnet/RunicArtifex.Desktop/WebUiWindow.cs', fragment })),
   // Reporting an expired handshake failed, typically because the application's logger threw (I-081).
-  { file: 'packages/dotnet/Runic.Desktop/Internal/WebUiSession.cs',
+  { file: 'packages/dotnet/RunicArtifex.Desktop/Internal/WebUiSession.cs',
     fragment: 'TraceWarning($"Reporting the expired Bridge WebSocket {ConnectionId} failed: {exception}")' },
   // A CS-WebUI window that could not be shown, without an ILoggerFactory in the Window's scope.
-  { file: 'packages/dotnet/Runic.Application.Views.CsWebUi/CsWebUiLog.cs',
+  { file: 'packages/dotnet/RunicArtifex.Application.Views.CsWebUi/CsWebUiLog.cs',
     fragment: 'TraceError($"CS-WebUI could not show {window} ({code}): {error.Message}")' },
   // An application-selected WebUI library (SEC-23), without an ILoggerFactory in the Window's scope.
-  { file: 'packages/dotnet/Runic.Application.Views.CsWebUi/CsWebUiLog.cs',
+  { file: 'packages/dotnet/RunicArtifex.Application.Views.CsWebUi/CsWebUiLog.cs',
     fragment: 'TraceWarning($"CS-WebUI loads the WebUI library {path}, whose version Runic cannot check' },
   // The public DesktopBridgeTransport(surface) constructor takes no logger; Runic's hosts pass one.
-  { file: 'packages/dotnet/Runic.Application.Views.Desktop/DesktopBridgeTransport.cs',
+  { file: 'packages/dotnet/RunicArtifex.Application.Views.Desktop/DesktopBridgeTransport.cs',
     fragment: 'TraceError($"Views push delivery failed: {error}")' },
 ];
 
@@ -193,7 +193,7 @@ test('the scan finds every fallback logger and the calls split across lines', ()
     expect(forwardBodies.some(body => body.forward === forward && body.text.includes(forward.instance)),
       `${forward.file}: ${forward.type} hands out ${forward.instance}`).toBe(true);
   }
-  expect(calls.some(call => call.file === 'packages/dotnet/Runic.Desktop/WebUiWindow.cs'
+  expect(calls.some(call => call.file === 'packages/dotnet/RunicArtifex.Desktop/WebUiWindow.cs'
     && call.text.includes('BridgeHandshakeExpiredCode'))).toBe(true);
 });
 

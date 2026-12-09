@@ -8,36 +8,36 @@ import { join } from 'node:path';
 import { cleanScript, editorsRunOf, encodedPowerShell, machineBunfig, machineNpmrc, machineNugetConfig, scpPath, sshOptions, windowsPath } from './candidate-feed.mjs';
 import { bindNpmLock } from './candidate-feed/bind-npm-lock.mjs';
 
-const remote = 'C:/Users/TestUser/runic-candidate';
+const remote = 'C:/Users/TestUser/rax-candidate';
 
-test('the machine NuGet.config adds the candidate folder for runic-sdk ids next to nuget.org, with its own packages folder', () => {
+test('the machine NuGet.config adds the candidate folder for rax-sdk ids next to nuget.org, with its own packages folder', () => {
   const config = machineNugetConfig(remote);
-  assert.match(config, /<add key="globalPackagesFolder" value="C:\/Users\/TestUser\/runic-candidate\/packages" \/>/);
+  assert.match(config, /<add key="globalPackagesFolder" value="C:\/Users\/TestUser\/rax-candidate\/packages" \/>/);
   assert.match(config, /<clear \/>/);
-  assert.match(config, /<add key="runic-candidate" value="C:\/Users\/TestUser\/runic-candidate\/nuget" \/>/);
+  assert.match(config, /<add key="rax-candidate" value="C:\/Users\/TestUser\/rax-candidate\/nuget" \/>/);
   const sources = Object.fromEntries([...config.matchAll(/<packageSource key="([^"]+)">([\s\S]*?)<\/packageSource>/g)]
     .map(([, key, body]) => [key, [...body.matchAll(/pattern="([^"]+)"/g)].map(match => match[1])]));
-  // The editors' fixtures restore published Runic releases, so nuget.org serves runic-sdk's ids too; only the folder has
+  // The editors' fixtures restore published Runic releases, so nuget.org serves rax-sdk's ids too; only the folder has
   // the candidate's version until the publish.
-  for (const pattern of ['Runic.*', 'dotnet-runic']) {
-    assert.ok(sources['runic-candidate'].includes(pattern), pattern);
+  for (const pattern of ['RunicArtifex.*', 'RunicArtifex.Tool']) {
+    assert.ok(sources['rax-candidate'].includes(pattern), pattern);
     assert.ok(sources['nuget.org'].includes(pattern), pattern);
   }
   // Command Line and Translations come from nuget.org only (the train's other repositories).
-  for (const pattern of ['Runic.Translations.*', 'Runic.CommandLine.*', 'dotnet-runic-translations', '*'])
-    assert.ok(sources['nuget.org'].includes(pattern) && !sources['runic-candidate'].includes(pattern), pattern);
+  for (const pattern of ['RunicArtifex.Translations.*', 'RunicArtifex.CommandLine.*', 'RunicArtifex.Translations.Tool', '*'])
+    assert.ok(sources['nuget.org'].includes(pattern) && !sources['rax-candidate'].includes(pattern), pattern);
 });
 
 test('the npm configuration scopes @runic-artifex to the forwarded registry and keeps npm and Bun caches in the folder', () => {
   assert.equal(machineNpmrc(remote, 48731),
-    '@runic-artifex:registry=http://127.0.0.1:48731/\ncache=C:/Users/TestUser/runic-candidate/npm-cache\nfetch-timeout=60000\n');
-  assert.equal(machineBunfig(remote), '[install.cache]\ndir = "C:/Users/TestUser/runic-candidate/bun-cache"\n');
+    '@runic-artifex:registry=http://127.0.0.1:48731/\ncache=C:/Users/TestUser/rax-candidate/npm-cache\nfetch-timeout=60000\n');
+  assert.equal(machineBunfig(remote), '[install.cache]\ndir = "C:/Users/TestUser/rax-candidate/bun-cache"\n');
 });
 
 test('paths and SSH options', () => {
-  assert.equal(windowsPath('C:\\Users\\TestUser\\runic-candidate\\'), remote);
+  assert.equal(windowsPath('C:\\Users\\TestUser\\rax-candidate\\'), remote);
   assert.equal(scpPath(remote), `/${remote}`);
-  assert.equal(scpPath('runic-candidate'), 'runic-candidate');
+  assert.equal(scpPath('rax-candidate'), 'rax-candidate');
   const options = sshOptions({ identity: '/keys/vm', knownHosts: '/tmp/known_hosts' });
   assert.ok(options.includes('StrictHostKeyChecking=yes') && options.includes('BatchMode=yes') && options.includes('UserKnownHostsFile=/tmp/known_hosts'));
   assert.ok(!options.some(item => /StrictHostKeyChecking=(no|accept-new)/.test(item)));
@@ -46,8 +46,8 @@ test('paths and SSH options', () => {
 
 test('clean removes only a candidate folder and the resolver cache entries inside it', () => {
   const script = cleanScript(remote);
-  assert.match(script, /\[IO\.Path\]::GetFullPath\('C:\/Users\/TestUser\/runic-candidate'\)/);
-  assert.match(script, /-notmatch '"runic\.sdk\.candidate-feed\/1"'\) \{ throw/);
+  assert.match(script, /\[IO\.Path\]::GetFullPath\('C:\/Users\/TestUser\/rax-candidate'\)/);
+  assert.match(script, /-notmatch '"rax\.sdk\.candidate-feed\/1"'\) \{ throw/);
   // Windows PowerShell emits a JSON array as one pipeline object; the entries must be enumerated before filtering.
   assert.match(script, /\$entries = @\(\$parsed \| ForEach-Object \{ \$_ \}\)/);
   assert.match(script, /WriteAllText/);
@@ -70,14 +70,14 @@ test('an npm lock binds every @runic-artifex entry to the registry and checks th
     'node_modules/@runic-artifex/react': entry('@runic-artifex/react', '0.24.0', 'sha512-react'),
     'node_modules/@runic-artifex/views': entry('@runic-artifex/views', '0.24.0', 'sha512-views'),
     // Released by Translations: npm serves it through the registry's pass-through.
-    'node_modules/@runic-artifex/vite-plugin-runic-translations': entry('@runic-artifex/vite-plugin-runic-translations', '0.15.1', 'sha512-tr'),
+    'node_modules/@runic-artifex/vite-plugin-rax-translations': entry('@runic-artifex/vite-plugin-rax-translations', '0.15.1', 'sha512-tr'),
     'node_modules/react': entry('react', '19.3.0', 'sha512-r'),
   }), candidates, 'http://127.0.0.1:48731');
   const packages = JSON.parse(text).packages;
   assert.equal(bound, 3);
   assert.equal(packages['node_modules/@runic-artifex/react'].resolved, 'http://127.0.0.1:48731/@runic-artifex/react/-/react-0.24.0.tgz');
-  assert.equal(packages['node_modules/@runic-artifex/vite-plugin-runic-translations'].resolved,
-    'http://127.0.0.1:48731/@runic-artifex/vite-plugin-runic-translations/-/vite-plugin-runic-translations-0.15.1.tgz');
+  assert.equal(packages['node_modules/@runic-artifex/vite-plugin-rax-translations'].resolved,
+    'http://127.0.0.1:48731/@runic-artifex/vite-plugin-rax-translations/-/vite-plugin-rax-translations-0.15.1.tgz');
   assert.equal(packages['node_modules/react'].resolved, 'https://registry.npmjs.org/react/-/react-19.3.0.tgz');
   assert.throws(() => bindNpmLock(lock({ 'node_modules/@runic-artifex/react': entry('@runic-artifex/react', '0.23.0', 'sha512-react') }), candidates, 'http://x'),
     /locks @runic-artifex\/react 0.23.0, but the candidate is 0.24.0/);
@@ -95,15 +95,15 @@ test('an npm lock entry that pins no bytes is bound to the candidate\'s; an unpi
     { version: '0.24.0', license: 'MIT', integrity: 'sha512-views', resolved: 'http://127.0.0.1:48731/@runic-artifex/views/-/views-0.24.0.tgz' });
   assert.throws(() => bindNpmLock(lock({ 'node_modules/@runic-artifex/views': { version: '0.23.0' } }), candidates, 'http://x'),
     /locks @runic-artifex\/views 0.23.0, but the candidate is 0.24.0/);
-  assert.throws(() => bindNpmLock(lock({ 'node_modules/@runic-artifex/vite-plugin-runic-translations': { version: '0.15.1' } }), candidates, 'http://x'),
-    /locks no integrity for @runic-artifex\/vite-plugin-runic-translations 0.15.1, which is not a candidate/);
+  assert.throws(() => bindNpmLock(lock({ 'node_modules/@runic-artifex/vite-plugin-rax-translations': { version: '0.15.1' } }), candidates, 'http://x'),
+    /locks no integrity for @runic-artifex\/vite-plugin-rax-translations 0.15.1, which is not a candidate/);
 });
 
 const pwsh = spawnSync('pwsh', ['-NoProfile', '-Command', 'exit 0']).status === 0;
 test('Use-Candidate.ps1 -Path takes a project whose bunfig.toml is the candidate\'s with CRLF line endings, and refuses another', { skip: !pwsh && 'pwsh is not on PATH' }, () => {
   const work = mkdtempSync(join(tmpdir(), 'use-candidate-'));
   try {
-    const feed = join(work, 'runic-candidate');
+    const feed = join(work, 'rax-candidate');
     mkdirSync(feed);
     copyFileSync(join(import.meta.dirname, 'candidate-feed', 'Use-Candidate.ps1'), join(feed, 'Use-Candidate.ps1'));
     writeFileSync(join(feed, 'candidate.json'), JSON.stringify({ sdk: { version: '0.24.0', run: { id: 1, headSha: 'abc' } }, machine: { port: 48731 } }));

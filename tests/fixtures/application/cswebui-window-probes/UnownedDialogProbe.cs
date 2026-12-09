@@ -1,14 +1,14 @@
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
-using Runic.Platform;
-using Runic.Platform.MacOS;
-using Runic.Platform.Runtime;
-using Runic.Platform.Windows;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
+using RunicArtifex.Platform;
+using RunicArtifex.Platform.MacOS;
+using RunicArtifex.Platform.Runtime;
+using RunicArtifex.Platform.Windows;
 
 namespace CsWebUiWindowProbes;
 
-// The platforms' unowned file dialogs inside RunicCsWebUiHost.Run, on Windows and macOS (--probe-unowned-dialogs): two
+// The platforms' unowned file dialogs inside RaxCsWebUiHost.Run, on Windows and macOS (--probe-unowned-dialogs): two
 // windows' dialogs each close on their own, and closing the first leaves the second. Windows shows both at once, each on
 // an STA thread of its own. On macOS no AppKit event loop runs with browser windows, so each panel runs modally (runModal)
 // on the main thread the host serves, one at a time: the second request waits until the first panel has closed, cleanup
@@ -37,12 +37,12 @@ internal static class UnownedDialogProbe
             Environment.Exit(3);
         })
         { IsBackground = true }.Start();
-        Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", null);
+        Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", null);
         var services = new ServiceCollection();
-        services.AddRunicViews();
-        services.AddRunicPlatformServices(dialogs);
+        services.AddRaxViews();
+        services.AddRaxPlatformServices(dialogs);
         using var provider = services.BuildServiceProvider();
-        var result = RunicCsWebUiHost.Run(provider, async _ =>
+        var result = RaxCsWebUiHost.Run(provider, async _ =>
         {
             // The first dialog closes while the second is shown, or on macOS waits for it: they do not nest, and the first
             // completes without waiting for the second.

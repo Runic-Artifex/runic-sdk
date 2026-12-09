@@ -1,0 +1,83 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <RaxFlakyTests>true</RaxFlakyTests>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <OutputType Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">Library</OutputType>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <!-- NavOrphanViewModel deliberately has no View; the data-shape and validation fixtures keep small observable lists
+         of DTO rows without keys. -->
+    <NoWarn>$(NoWarn);RAXBRIDGE013;RAXBRIDGE032</NoWarn>
+    <RaxApplicationFrontendGenerationEnabled>true</RaxApplicationFrontendGenerationEnabled>
+    <RaxApplicationFrontendBuildCommand>dotnet --version</RaxApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/obj/bridge-frontend</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendGeneratedDirectory>$(RaxApplicationFrontendDirectory)/generated</RaxApplicationFrontendGeneratedDirectory>
+    <!-- Map PDB source paths to /_/ as a CI build does, so local runs also
+         check that the generator resolves them to the source it documents. -->
+    <DeterministicSourcePaths>true</DeterministicSourcePaths>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The tests construct generated-code support types directly. -->
+    <Using Include="RunicArtifex.Application.Views.Generated" />
+    <!-- The generated bridges, which the bootstrap pass does not have yet. -->
+    <Using Include="RunicArtifex.Application.Views.Generated.Bridges" Condition="'$(RaxApplicationFrontendBootstrap)' != 'true'" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The build-time opt-in of AddRaxServeOnlyTestPlatform, as an application's test build adds it. -->
+    <AssemblyAttribute Include="RunicArtifex.Application.Testing.RaxServeOnlyTestPlatformAttribute" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <!-- #478: a ReactiveValidationObject read through its ValidationContext. -->
+    <PackageReference Include="RunicArtifex.ReactiveUI.Validation" />
+    <!-- translation-text/1: TranslationReference crosses the Bridge without a Views dependency on it. -->
+    <PackageReference Include="RunicArtifex.Translations" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <!-- Compiles small invalid ViewModel assemblies for generator diagnostics tests. -->
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj" />
+    <!-- The navigation adapter is a separate package since W250-014. -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Navigation.ReactiveUI/RunicArtifex.Navigation.ReactiveUI.csproj" />
+    <!-- The file transfer engine, for watching what a transfer writes. -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- WIN-09: the generator's file replacement, tested with a simulated Windows refusal (CodegenWriteRetryTests). -->
+    <Compile Include="../../../tools/RunicArtifex.Application.Views.Codegen/GeneratedFile.cs" Link="Codegen/GeneratedFile.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The test Views' contract IR, from which ConformanceContracts derives their contracts. -->
+    <EmbeddedResource Include="../../../specs/application/conformance/views.ir.json" LogicalName="ConformanceViews.ir.json" Link="Conformance/views.ir.json" />
+    <None Include="../../../specs/application/fixtures/collection-deltas/*.json" Link="fixtures/collection-deltas/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../specs/application/fixtures/domain-failures/*.json" Link="fixtures/domain-failures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <!-- RFC 8785 canonical-form vectors (rax.views.vector/1): this suite's own, and the
+         protocol 4 conformance corpus's once it is on this branch. -->
+    <None Include="vectors/canonical/*.json" Link="vectors/canonical/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../../specs/application/conformance/vectors/canonical/*.json" Link="vectors/canonical/conformance-%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
+    <Compile Remove="*Tests.cs" />
+    <!-- The live generated-client harness instantiates generated bridge types, which
+         do not exist during the source-only bootstrap compilation. -->
+    <Compile Remove="GeneratedClientHarness.cs" />
+  </ItemGroup>
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
+  <Import Project="../../../eng/build/application.targets" />
+  <!-- The protocol-3 generated-client fixture exporter; P6 replaces it with a live generated-client harness. -->
+  <ItemGroup>
+    <Compile Remove="ToolkitGeneratedClientFixture.cs" />
+    <Compile Remove="GeneratedClientFixtureExporter.cs" />
+    <Compile Remove="FailureGeneratedClientFixture.cs" />
+  </ItemGroup>
+</Project>

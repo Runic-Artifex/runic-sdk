@@ -1,9 +1,9 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 
 namespace HostedShell;
 
@@ -14,13 +14,13 @@ public sealed class ShellViewModel : ReactiveObject, IDisposable
     // The shell's languages; the counter's catalog has the same.
     public static readonly IReadOnlyList<string> Languages = ["en", "de"];
 
-    private readonly IRunicModelContext _context;
-    private RunicHostedApplication? _counter;
+    private readonly IRaxModelContext _context;
+    private RaxHostedApplication? _counter;
     private string _language;
     private string _theme;
     private string _counterState = "stopped";
 
-    public ShellViewModel(IRunicHostedApplications applications, IRunicApplicationLocale locale, ShellTheme theme, IRunicModelContext context)
+    public ShellViewModel(IRaxHostedApplications applications, IRaxApplicationLocale locale, ShellTheme theme, IRaxModelContext context)
     {
         _context = context;
         _language = locale.Locale ?? "en";
@@ -50,11 +50,11 @@ public sealed class ShellViewModel : ReactiveObject, IDisposable
             try
             {
                 var counter = await applications.StartAsync(Guests.Counter,
-                    new RunicHostedApplicationOptions { HostName = "Hosted windows shell", Policy = new CounterPolicy() }, token);
+                    new RaxHostedApplicationOptions { HostName = "Hosted windows shell", Policy = new CounterPolicy() }, token);
                 _context.TryPost(() => { _counter = counter; CounterState = "running"; });
                 _ = WatchAsync(counter);
             }
-            catch (RunicHostedApplicationException error)
+            catch (RaxHostedApplicationException error)
             {
                 _context.TryPost(() => CounterState = $"failed: {error.Code}");
             }
@@ -82,7 +82,7 @@ public sealed class ShellViewModel : ReactiveObject, IDisposable
     public ReactiveCommand<RxVoid, RxVoid> StopCounterCommand { get; }
 
     // The counter can exit by itself, when the user closes its last window, or crash; the shell then closes its windows.
-    private async Task WatchAsync(RunicHostedApplication counter)
+    private async Task WatchAsync(RaxHostedApplication counter)
     {
         var exitCode = await counter.Exited;
         _context.TryPost(() =>

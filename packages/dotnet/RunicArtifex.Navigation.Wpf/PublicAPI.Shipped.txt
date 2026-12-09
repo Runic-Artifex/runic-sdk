@@ -1,0 +1,98 @@
+#nullable enable
+RunicArtifex.Navigation.Wpf.DispatcherModelContext
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.Closed.get -> System.Threading.CancellationToken
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.Dispatcher.get -> System.Windows.Threading.Dispatcher!
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.DispatcherModelContext(System.Windows.Threading.Dispatcher! dispatcher, System.Windows.Threading.DispatcherPriority priority = System.Windows.Threading.DispatcherPriority.Normal, Microsoft.Extensions.Logging.ILogger<RunicArtifex.Navigation.Wpf.DispatcherModelContext!>? logger = null) -> void
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.Dispose() -> void
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.InvokeAsync(System.Action! turn, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.InvokeAsync<T>(System.Func<T>! turn, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<T>
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.IsExecuting.get -> bool
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.TryPost(System.Action! turn) -> bool
+RunicArtifex.Navigation.Wpf.INavigationViewLocator
+RunicArtifex.Navigation.Wpf.NavigationDialogHost
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.CloseOnEscape.get -> bool
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.CloseOnEscape.set -> void
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.Modality.get -> RunicArtifex.Navigation.Wpf.NavigationDialogModality
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.Modality.set -> void
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.NavigationDialogHost() -> void
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.Region.set -> void
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.ViewLocator.get -> RunicArtifex.Navigation.Wpf.INavigationViewLocator?
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.ViewLocator.set -> void
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.WindowStyle.get -> System.Windows.Style?
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.WindowStyle.set -> void
+RunicArtifex.Navigation.Wpf.NavigationDialogModality
+RunicArtifex.Navigation.Wpf.NavigationDialogModality.Application = 0 -> RunicArtifex.Navigation.Wpf.NavigationDialogModality
+RunicArtifex.Navigation.Wpf.NavigationDialogModality.Owner = 1 -> RunicArtifex.Navigation.Wpf.NavigationDialogModality
+RunicArtifex.Navigation.Wpf.NavigationHost
+RunicArtifex.Navigation.Wpf.NavigationHost.EmptyContent.get -> object?
+RunicArtifex.Navigation.Wpf.NavigationHost.EmptyContent.set -> void
+RunicArtifex.Navigation.Wpf.NavigationHost.HandlesBrowseBack.get -> bool
+RunicArtifex.Navigation.Wpf.NavigationHost.HandlesBrowseBack.set -> void
+RunicArtifex.Navigation.Wpf.NavigationHost.IsTransitioning.get -> bool
+RunicArtifex.Navigation.Wpf.NavigationHost.NavigationHost() -> void
+RunicArtifex.Navigation.Wpf.NavigationHost.Region.set -> void
+RunicArtifex.Navigation.Wpf.NavigationHost.ViewLocator.get -> RunicArtifex.Navigation.Wpf.INavigationViewLocator?
+RunicArtifex.Navigation.Wpf.NavigationHost.ViewLocator.set -> void
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.CreateEntryScopes.get -> bool?
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.CreateEntryScopes.set -> void
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.Dispatcher.get -> System.Windows.Threading.Dispatcher?
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.Dispatcher.set -> void
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.MapView<TViewModel, TView>() -> RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions!
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.NavigatorLifetime.get -> Microsoft.Extensions.DependencyInjection.ServiceLifetime
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.NavigatorLifetime.set -> void
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.Priority.get -> System.Windows.Threading.DispatcherPriority
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.Priority.set -> void
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.RaxWpfNavigationOptions() -> void
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions.UseViewNamingConvention(params System.Reflection.Assembly![]! viewAssemblies) -> RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions!
+RunicArtifex.Navigation.Wpf.RaxWpfNavigationServiceCollectionExtensions
+static readonly RunicArtifex.Navigation.Wpf.NavigationDialogHost.CloseOnEscapeProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationDialogHost.ModalityProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationDialogHost.RegionProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationDialogHost.ViewLocatorProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationDialogHost.WindowStyleProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.EmptyContentProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.HandlesBrowseBackProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.IsTransitioningProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.RegionProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.ViewLocatorProperty -> System.Windows.DependencyProperty!
+static RunicArtifex.Navigation.Wpf.RaxWpfNavigationServiceCollectionExtensions.AddRaxWpfNavigation(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<RunicArtifex.Navigation.Wpf.RaxWpfNavigationOptions!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Navigation.Wpf.INavigationViewLocator.ResolveView(object! content, System.IServiceProvider! services) -> System.Windows.FrameworkElement?
+RunicArtifex.Navigation.Wpf.NavigationSelector
+static readonly RunicArtifex.Navigation.Wpf.NavigationSelector.RegionProperty -> System.Windows.DependencyProperty!
+RunicArtifex.Navigation.Wpf.ViewHost
+RunicArtifex.Navigation.Wpf.ViewHost.ViewHost() -> void
+RunicArtifex.Navigation.Wpf.ViewHost.Content.get -> object?
+RunicArtifex.Navigation.Wpf.ViewHost.Content.set -> void
+RunicArtifex.Navigation.Wpf.ViewHost.ViewLocator.get -> RunicArtifex.Navigation.Wpf.INavigationViewLocator?
+RunicArtifex.Navigation.Wpf.ViewHost.ViewLocator.set -> void
+RunicArtifex.Navigation.Wpf.ViewHost.Services.get -> System.IServiceProvider?
+RunicArtifex.Navigation.Wpf.ViewHost.Services.set -> void
+static readonly RunicArtifex.Navigation.Wpf.ViewHost.ContentProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.ViewHost.ViewLocatorProperty -> System.Windows.DependencyProperty!
+static readonly RunicArtifex.Navigation.Wpf.ViewHost.ServicesProperty -> System.Windows.DependencyProperty!
+RunicArtifex.Navigation.Wpf.NavigationHost.GuardWindowClose.get -> bool
+RunicArtifex.Navigation.Wpf.NavigationHost.GuardWindowClose.set -> void
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.GuardWindowCloseProperty -> System.Windows.DependencyProperty!
+RunicArtifex.Navigation.Wpf.NavigationHost.IsBusy.get -> bool
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.IsBusyProperty -> System.Windows.DependencyProperty!
+RunicArtifex.Navigation.Wpf.NavigationHost.RetainViews.get -> bool
+RunicArtifex.Navigation.Wpf.NavigationHost.RetainViews.set -> void
+static RunicArtifex.Navigation.Wpf.NavigationHost.GetRetainViews(System.Windows.DependencyObject! element) -> bool
+static RunicArtifex.Navigation.Wpf.NavigationHost.SetRetainViews(System.Windows.DependencyObject! element, bool value) -> void
+static readonly RunicArtifex.Navigation.Wpf.NavigationHost.RetainViewsProperty -> System.Windows.DependencyProperty!
+RunicArtifex.Navigation.Wpf.DispatcherModelContext.UnhandledTurnException -> System.EventHandler<RunicArtifex.Navigation.RaxModelTurnExceptionEventArgs!>?
+RunicArtifex.Navigation.Wpf.INavigationViewLocator.ResolveView(RunicArtifex.Navigation.NavigationEntry! entry) -> System.Windows.FrameworkElement?
+RunicArtifex.Navigation.Wpf.NavigationDialogHost.Region.get -> RunicArtifex.Navigation.NavigationRegion?
+RunicArtifex.Navigation.Wpf.NavigationHost.Region.get -> RunicArtifex.Navigation.NavigationRegion?
+static RunicArtifex.Navigation.Wpf.NavigationSelector.GetRegion(System.Windows.Controls.Primitives.Selector! selector) -> RunicArtifex.Navigation.NavigationRegion?
+static RunicArtifex.Navigation.Wpf.NavigationSelector.SetRegion(System.Windows.Controls.Primitives.Selector! selector, RunicArtifex.Navigation.NavigationRegion? region) -> void
+static RunicArtifex.Navigation.Wpf.ViewHost.GetServices(System.Windows.DependencyObject! element) -> System.IServiceProvider?
+static RunicArtifex.Navigation.Wpf.ViewHost.SetServices(System.Windows.DependencyObject! element, System.IServiceProvider? services) -> void
+RunicArtifex.Navigation.Wpf.WindowCloseConfirmation
+static RunicArtifex.Navigation.Wpf.WindowCloseConfirmation.Create(System.Func<RunicArtifex.Navigation.NavigationRegionDeparture!, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! confirm) -> RunicArtifex.Navigation.INavigationRegionGuard!
+static RunicArtifex.Navigation.Wpf.WindowCloseConfirmation.OncePerClose(RunicArtifex.Navigation.INavigationRegionGuard! guard) -> RunicArtifex.Navigation.INavigationRegionGuard!
+static readonly RunicArtifex.Navigation.Wpf.NavigationSelector.SelectionProperty -> System.Windows.DependencyProperty!
+static RunicArtifex.Navigation.Wpf.NavigationSelector.GetSelection(System.Windows.Controls.Primitives.Selector! selector) -> RunicArtifex.Navigation.NavigationSelection?
+static RunicArtifex.Navigation.Wpf.NavigationSelector.SetSelection(System.Windows.Controls.Primitives.Selector! selector, RunicArtifex.Navigation.NavigationSelection? selection) -> void

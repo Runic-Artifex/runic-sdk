@@ -9,7 +9,7 @@ import { packNpm } from './pack-npm.mjs';
 import { inspect } from './artifacts.mjs';
 
 function scratch(callback) {
-  const directory = mkdtempSync(join(tmpdir(), 'runic-stage-test-'));
+  const directory = mkdtempSync(join(tmpdir(), 'rax-stage-test-'));
   try { return callback(directory); } finally { rmSync(directory, { recursive: true, force: true }); }
 }
 const tree = path => readdirSync(path, { recursive: true }).sort();
@@ -50,7 +50,7 @@ test('npm packing stamps gitHead into the archive without writing the source man
   const source = join(directory, 'source'), output = join(directory, 'out'), revision = 'a'.repeat(40);
   mkdirSync(join(source, 'dist'), { recursive: true });
   mkdirSync(output);
-  const manifestText = '{ "name": "@runic-artifex/stage-test", "version": "1.0.0",\n  "repository": "https://github.com/Runic-Artifex/runic-sdk", "files": ["dist"] }\n';
+  const manifestText = '{ "name": "@runic-artifex/stage-test", "version": "1.0.0",\n  "repository": "https://github.com/Runic-Artifex/sdk", "files": ["dist"] }\n';
   writeFileSync(join(source, 'package.json'), manifestText);
   writeFileSync(join(source, 'dist', 'index.js'), 'export const value = 1;\n'.repeat(100));
   const archive = packNpm(source, output, revision);
@@ -65,20 +65,20 @@ test('npm packing points the README and homepage at the release tag and rejects 
   const source = join(directory, 'source'), output = join(directory, 'out'), revision = 'a'.repeat(40);
   mkdirSync(source);
   mkdirSync(output);
-  const manifest = { name: '@runic-artifex/stage-test', version: '1.0.0', repository: 'https://github.com/Runic-Artifex/runic-sdk',
-    homepage: 'https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/stage-test#readme', files: ['README.md'] };
+  const manifest = { name: '@runic-artifex/stage-test', version: '1.0.0', repository: 'https://github.com/Runic-Artifex/sdk',
+    homepage: 'https://github.com/Runic-Artifex/sdk/tree/main/packages/web/stage-test#readme', files: ['README.md'] };
   writeFileSync(join(source, 'package.json'), JSON.stringify(manifest));
-  const readme = '[Views](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#readme)\n';
+  const readme = '[Views](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#readme)\n';
   writeFileSync(join(source, 'README.md'), readme);
   const archive = packNpm(source, output, revision);
   expect(readFileSync(join(source, 'README.md'), 'utf8')).toBe(readme);
   expect(execFileSync('tar', ['-xzOf', archive, 'package/README.md'], { encoding: 'utf8' }))
-    .toBe('[Views](https://github.com/Runic-Artifex/runic-sdk/tree/v1.0.0/packages/web/views#readme)\n');
+    .toBe('[Views](https://github.com/Runic-Artifex/sdk/tree/v1.0.0/packages/web/views#readme)\n');
   expect(JSON.parse(execFileSync('tar', ['-xzOf', archive, 'package/package.json'], { encoding: 'utf8' })).homepage)
-    .toBe('https://github.com/Runic-Artifex/runic-sdk/tree/v1.0.0/packages/web/stage-test#readme');
+    .toBe('https://github.com/Runic-Artifex/sdk/tree/v1.0.0/packages/web/stage-test#readme');
   expect(inspect(archive, 'npm').readme).toContain('/tree/v1.0.0/');
 
-  writeFileSync(join(source, 'README.md'), '[Translations](https://github.com/Runic-Artifex/runic-translations-sdk/tree/main/docs)\n');
+  writeFileSync(join(source, 'README.md'), '[Translations](https://github.com/Runic-Artifex/translations/tree/main/docs)\n');
   expect(() => packNpm(source, output, revision)).toThrow('@runic-artifex/stage-test README.md links to a main branch');
 }));
 

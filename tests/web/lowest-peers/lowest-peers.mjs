@@ -6,7 +6,7 @@
 // plugin runs only its plugin tests: its browser and packed-consumer tests do not depend on the Vite
 // version. Usage: bun tests/web/lowest-peers/lowest-peers.mjs [package...]; package names are directory
 // names under packages/web, and names without a lowest-peer run are ignored. Without arguments the
-// packages come from RUNIC_LOWEST_PEER_PACKAGES, a JSON array (CI passes the plan's web list), or are all.
+// packages come from RAX_LOWEST_PEER_PACKAGES, a JSON array (CI passes the plan's web list), or are all.
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -22,13 +22,13 @@ const frameworks = {
   "views-effect": "react",
   vue: "vue",
   svelte: "svelte",
-  "vite-plugin-runic": "vite",
+  "vite-plugin-rax": "vite",
   sveltekit: "vite",
   angular: "@angular/core",
 };
 // The commands run in the copied package; the default is its `test` script.
 const commands = {
-  "vite-plugin-runic": [["run", "--bun", "build"], ["test", "--timeout", "120000", "test/plugin.test.mjs"]],
+  "vite-plugin-rax": [["run", "--bun", "build"], ["test", "--timeout", "120000", "test/plugin.test.mjs"]],
 };
 const companions = {
   // react-dom has the same version as react; the type packages follow its minor.
@@ -81,7 +81,7 @@ function trackedFiles(directory) {
 }
 
 // Copies the package's tracked files and makes `extends` of its tsconfig files, imports of the shared test helpers
-// (tests/support, such as timeouts.mjs for RUNIC_TEST_TIMEOUT_SCALE) and of the shared build scripts (eng/web, such as
+// (tests/support, such as timeouts.mjs for RAX_TEST_TIMEOUT_SCALE) and of the shared build scripts (eng/web, such as
 // the development build of views, react and vue) absolute, since they point into the repository.
 function copyPackage(name, target) {
   const source = join("packages/web", name);
@@ -109,7 +109,7 @@ function main(names) {
   }
   if (!existsSync(join(views, "dist/index.js"))) run(process.execPath, ["run", "--bun", "build"], views);
   const bun = process.execPath;
-  const temporary = mkdtempSync(join(tmpdir(), "runic-lowest-peers-"));
+  const temporary = mkdtempSync(join(tmpdir(), "rax-lowest-peers-"));
   try {
     // The copies sit side by side like packages/web, so a test that reads `../views/dist` finds the workspace build.
     symlinkSync(views, join(temporary, "views"), "dir");
@@ -134,5 +134,5 @@ function main(names) {
 
 if (import.meta.main) {
   const names = process.argv.slice(2);
-  main(names.length || !process.env.RUNIC_LOWEST_PEER_PACKAGES ? names : JSON.parse(process.env.RUNIC_LOWEST_PEER_PACKAGES));
+  main(names.length || !process.env.RAX_LOWEST_PEER_PACKAGES ? names : JSON.parse(process.env.RAX_LOWEST_PEER_PACKAGES));
 }

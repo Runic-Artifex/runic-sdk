@@ -1,18 +1,18 @@
-// The Vue DevTools integration (#1041), in the development build only (`__RUNIC_DEVELOPMENT__`): a "Runic Views" custom
+// The Vue DevTools integration (#1041), in the development build only (`__RAX_DEVELOPMENT__`): a "Runic Views" custom
 // inspector that lists the page's Views with their state and recent calls, and a "Runic Bridge calls" timeline layer.
 // It is a reader of two development channels that every copy of @runic-artifex/views shares on the page
-// (specs/application/README.md, "Shared globals"): the state inspector (`runic.views.inspector`) and the Bridge-call
-// channel (`runic.views.calls`, development build of views only).
+// (specs/application/README.md, "Shared globals"): the state inspector (`rax.views.inspector`) and the Bridge-call
+// channel (`rax.views.calls`, development build of views only).
 //
 // It attaches when the first composable of an app runs and Vue DevTools is on the page (its global hook), and loads
 // `@vue/devtools-api`, an optional peer dependency, with a dynamic import: an app without Vue DevTools, or without the
 // package, loads nothing more. The production build does not contain this module.
 import type { App } from "vue";
 
-const inspectorKey = Symbol.for("runic.views.inspector");
-const callsKey = Symbol.for("runic.views.calls");
-const inspectorId = "runic-views";
-const layerId = "runic-bridge-calls";
+const inspectorKey = Symbol.for("rax.views.inspector");
+const callsKey = Symbol.for("rax.views.calls");
+const inspectorId = "rax-views";
+const layerId = "rax-bridge-calls";
 /** Calls kept per View for the inspector. */
 const recentCalls = 20;
 
@@ -210,7 +210,7 @@ export function attachDevtools(app: App, load: () => Promise<{ setupDevtoolsPlug
   load().then(({ setupDevtoolsPlugin }) => {
     setupDevtoolsPlugin({
       id: "dev.runic-artifex.views", label: "Runic Views", packageName: "@runic-artifex/vue",
-      homepage: "https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/vue#vue-devtools", app,
+      homepage: "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/vue#vue-devtools", app,
     }, api => {
       api.addInspector({ id: inspectorId, label: "Runic Views", icon: "view_quilt", treeFilterPlaceholder: "Route or view model" });
       api.addTimelineLayer({ id: layerId, label: "Runic Bridge calls", color: 0x6d28d9 });

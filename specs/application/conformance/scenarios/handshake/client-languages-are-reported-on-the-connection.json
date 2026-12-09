@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.client-languages-are-reported-on-the-connection.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer","client"],
   "description": "With client-languages/1, the hello's languages are the connection's languages: the language tags in order, in BCP 47 case, each once, without other strings such as a tag longer than 64 characters. A client sends its browser's languages.",

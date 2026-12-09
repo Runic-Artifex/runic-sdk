@@ -2,7 +2,7 @@
 // descriptor (InvoiceFields.address.street, InvoiceFields.lines.at(id).quantity). Each field keeps its draft while
 // the user types, writes it after a pause or on blur, shows the validation messages .NET reports for it, and stops
 // with a conflict when someone else changed the same cell meanwhile. No command per cell: the ViewModel's
-// [RunicRowEditor] method applies a line's changed cell.
+// [RaxRowEditor] method applies a line's changed cell.
 import { bindField, type BoundField } from "@runic-artifex/views";
 import { connectInvoice, InvoiceFields, type InvoiceClient, type InvoiceState } from "./generated/invoice.js";
 

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Navigation.ReactiveUI</PackageId>
+    <Description>ReactiveUI observables, commands and interaction leave confirmation for RunicArtifex.Navigation regions and entries.</Description>
+    <PackageTags>runic-artifex;navigation;reactiveui;mvvm;dotnet</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Packs buildTransitive/$(PackageId).props with the diagnostics help links (eng/build/release-links.targets). -->
+    <RaxPackDiagnosticsHelpLinks>true</RaxPackDiagnosticsHelpLinks>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ReactiveUI" />
+    <!-- Direct references bound every package whose types the public API exposes (eng/release/README.md). -->
+    <PackageReference Include="ReactiveUI.Binding" />
+    <PackageReference Include="ReactiveUI.Disposables" />
+    <PackageReference Include="ReactiveUI.Primitives" />
+    <ProjectReference Include="../RunicArtifex.Navigation/RunicArtifex.Navigation.csproj" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <!-- RAXNAV002: both navigation flavors in one application. -->
+    <None Include="buildTransitive/RunicArtifex.Navigation.ReactiveUI.targets" Pack="true" PackagePath="buildTransitive/RunicArtifex.Navigation.ReactiveUI.targets" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

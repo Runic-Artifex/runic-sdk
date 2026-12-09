@@ -1,5 +1,5 @@
 # The frontend's node_modules, installed offline from its lock file. The result has node_modules at its root,
-# with patched shebangs, for RunicApplicationFrontendNodeModulesDirectory.
+# with patched shebangs, for RaxApplicationFrontendNodeModulesDirectory.
 #
 #   npm:  without a hash, importNpmLock fetches every package from package-lock.json by its integrity;
 #         with a hash, fetchNpmDeps fetches the npm cache as one fixed-output derivation.
@@ -48,7 +48,7 @@ let
       hash
     else
       hashes.${system} or (throw ''
-        buildRunicApplication: frontend.hash has no hash for ${system}, only for ${lib.concatStringsSep ", " (lib.attrNames hashes)}.
+        buildRunicArtifexApplication: frontend.hash has no hash for ${system}, only for ${lib.concatStringsSep ", " (lib.attrNames hashes)}.
         Add ${system} = lib.fakeHash; and build: Nix reports the hash. `nix run .#<package>.fixedOutputHashes` prints every hash.'');
   install = ''
     runHook preInstall
@@ -58,7 +58,7 @@ let
   '';
   requireHash =
     assert lib.assertMsg (hash' != null)
-      "buildRunicApplication: frontend.hash is required for ${packageManager}; set it to lib.fakeHash, build, and copy the hash Nix reports, or run `nix run .#<package>.fixedOutputHashes`, which prints every hash.";
+      "buildRunicArtifexApplication: frontend.hash is required for ${packageManager}; set it to lib.fakeHash, build, and copy the hash Nix reports, or run `nix run .#<package>.fixedOutputHashes`, which prints every hash.";
     hash';
 in
 if packageManager == "npm" && hash' == null then
@@ -143,7 +143,7 @@ else if packageManager == "bun" then
           export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
           bun install --frozen-lockfile --ignore-scripts --no-progress --no-summary --backend=copyfile \
             --os=linux --cpu=${
-              bunCpu.${target} or (throw "buildRunicApplication: Bun frontend dependencies for ${target} are not supported")
+              bunCpu.${target} or (throw "buildRunicArtifexApplication: Bun frontend dependencies for ${target} are not supported")
             }
           # Bun's own bookkeeping and the cache-specific files differ between runs.
           rm -rf node_modules/.cache node_modules/.bun-tag
@@ -193,4 +193,4 @@ else if packageManager == "bun" then
     };
   }
 else
-  throw "buildRunicApplication: frontend.packageManager must be npm, pnpm or bun, not ${toString packageManager}"
+  throw "buildRunicArtifexApplication: frontend.packageManager must be npm, pnpm or bun, not ${toString packageManager}"

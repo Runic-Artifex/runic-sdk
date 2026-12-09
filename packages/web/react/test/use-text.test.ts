@@ -125,7 +125,7 @@ describe("useTextLocale", () => {
 
 // The Runic Translations text-change channel as the Vite plugin's development client creates it (Translations 0.12.0):
 // an in-place update swaps the message's text, increments `revision` and calls every listener.
-const textChannelKey = Symbol.for("runic.translations.text");
+const textChannelKey = Symbol.for("rax.translations.text");
 function installTextChannel() {
   const channel = { version: 1, revision: 0, listeners: new Set<() => void>() };
   (globalThis as Record<symbol, unknown>)[textChannelKey] = channel;

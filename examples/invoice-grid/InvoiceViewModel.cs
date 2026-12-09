@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace InvoiceGrid;
 
@@ -21,7 +21,7 @@ public sealed record InvoiceAddress(
 /// </summary>
 public sealed record InvoiceLine(int Id, string Product, int Quantity, decimal Price) : INotifyDataErrorInfo
 {
-    [RunicIgnore]
+    [RaxIgnore]
     public bool HasErrors => GetErrors(nameof(Quantity)).Cast<object>().Any() || GetErrors(nameof(Price)).Cast<object>().Any();
 
     event EventHandler<DataErrorsChangedEventArgs>? INotifyDataErrorInfo.ErrorsChanged { add { } remove { } }
@@ -44,7 +44,7 @@ public sealed partial class InvoiceViewModel : ObservableObject
     [ObservableProperty]
     public partial InvoiceAddress Address { get; set; } = new("Bahnhofstrasse 1", "8001", "Zürich");
 
-    [RunicCollection(nameof(InvoiceLine.Id))]
+    [RaxCollection(nameof(InvoiceLine.Id))]
     public ObservableCollection<InvoiceLine> Lines { get; } =
     [
         new(1, "Notebook", 3, 4.50m),
@@ -59,7 +59,7 @@ public sealed partial class InvoiceViewModel : ObservableObject
     /// The row editor: the page changed one cell of a line, and this replaces the line. It is the one place that
     /// accepts the page's edits of rows, so it normalizes them and keeps the total in step. Throw to refuse an edit.
     /// </summary>
-    [RunicRowEditor]
+    [RaxRowEditor]
     internal void UpdateLine(int id, InvoiceLine line)
     {
         if (line.Quantity > 10_000) throw new ArgumentException("At most 10,000 per line.");

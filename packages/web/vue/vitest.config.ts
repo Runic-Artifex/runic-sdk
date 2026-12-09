@@ -1,5 +1,5 @@
 import { defineConfig } from "vitest/config";
-// Harness bounds only, scaled by RUNIC_TEST_TIMEOUT_SCALE on slow runners (eng/ci/README.md, "Test timeouts").
+// Harness bounds only, scaled by RAX_TEST_TIMEOUT_SCALE on slow runners (eng/ci/README.md, "Test timeouts").
 import { scaled } from "../../../tests/support/timeouts.mjs";
 
 export default defineConfig({

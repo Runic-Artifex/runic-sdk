@@ -13,7 +13,7 @@ import * as bridgeWire from "../dist/wire.js";
 // The page instance's slots, which internal functions take.
 const page = globalThis as never;
 
-const channelKey = Symbol.for("runic.views.appearance");
+const channelKey = Symbol.for("rax.views.appearance");
 const globals = globalThis as unknown as Record<string | symbol, unknown>;
 
 // A matchMedia whose answers the test sets, with change listeners like MediaQueryList's.

@@ -7,5 +7,5 @@ protocol 4**, and an implementation of protocol 4 does not run them. The normati
 
 | Directory | Kept for |
 | --- | --- |
-| [`collection-deltas`](collection-deltas) | `TrackerConformanceTests` in `tests/dotnet/Runic.Application.Testing.Tests`, which translates them to protocol-4 pushes ([collection deltas](../collection-deltas.md), protocol 3) |
+| [`collection-deltas`](collection-deltas) | `TrackerConformanceTests` in `tests/dotnet/RunicArtifex.Application.Testing.Tests`, which translates them to protocol-4 pushes ([collection deltas](../collection-deltas.md), protocol 3) |
 | [`domain-failures`](domain-failures) | The .NET and TypeScript tests of declared failures (`DomainFailureTests`, `DomainFailureCodegenTests`, `outcomes.test.ts`) |

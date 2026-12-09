@@ -7,7 +7,7 @@ const npm = (name) =>
   resolve(root, "artifacts/packages/npm", `${name}-${workspace.version}.tgz`);
 const archives = workspace.npm.map(p => npm(p.name.replace("@", "").replace("/", "-")));
 const checked = verifyPackagedTemplateLocks(
-  resolve(root, "artifacts/packages/nuget", `Runic.Application.Templates.${workspace.version}.nupkg`), archives,
+  resolve(root, "artifacts/packages/nuget", `RunicArtifex.Application.Templates.${workspace.version}.nupkg`), archives,
 );
 console.log(`Verified ${checked.entries} immutable Runic resolutions in ${checked.locks} shipped template locks.`);
 run(
@@ -19,5 +19,5 @@ run(
     ...archives,
   ],
   root,
-  { ...nodeCompatibility().env, RUNIC_VERIFICATION_FEED: resolve(root, "artifacts/packages/nuget") },
+  { ...nodeCompatibility().env, RAX_VERIFICATION_FEED: resolve(root, "artifacts/packages/nuget") },
 );

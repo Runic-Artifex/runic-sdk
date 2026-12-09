@@ -22,8 +22,8 @@ export {
   useText, useTextLocale, useWindowLocale, type TextHandle, type TextLocaleHandle, type WindowLocaleHandle,
 } from "./use-text.svelte.js";
 export { useAppearance, type AppearanceHandle } from "./use-appearance.svelte.js";
-export { getRunicInstance, setRunicInstance } from "./instance.js";
-export { createRunicInstance, pageInstance, type RunicInstance, type RunicInstanceOptions } from "@runic-artifex/views";
+export { getRaxInstance, setRaxInstance } from "./instance.js";
+export { createRaxInstance, pageInstance, type RaxInstance, type RaxInstanceOptions } from "@runic-artifex/views";
 export {
   configureFieldErrorText, configureTranslatedText, fieldErrorText, resolveText, syncDocumentLocale, textDirection,
   windowLocale, type DocumentLocaleOptions, type FieldErrorArguments, type FieldErrorReason, type FieldErrorText,
@@ -34,7 +34,7 @@ export {
   type HostAppearance,
 } from "@runic-artifex/views";
 // blobs/1: uploads from the page and the blob values of state.
-export { upload, type BlobRef, type RunicBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
+export { upload, type BlobRef, type RaxBlob, type UploadOptions, type UploadProgress } from "@runic-artifex/views";
 export {
   regionEntries,
   selectedRegion,

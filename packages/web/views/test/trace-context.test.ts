@@ -6,14 +6,14 @@
 // checks that the production build lists neither feature and sends neither member.
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import type { BridgeCallEvent, BridgeCallTrace, RunicBridgeClient } from "../dist/index.js";
+import type { BridgeCallEvent, BridgeCallTrace, RaxBridgeClient } from "../dist/index.js";
 import * as production from "../dist/generated.js";
 import { developmentGenerated, developmentWire as bridgeWire } from "./support/development.js";
 
 const { bridgeOperations, connectView } = developmentGenerated;
 
-const callsKey = Symbol.for("runic.views.calls");
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const callsKey = Symbol.for("rax.views.calls");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const contract = "Demo.EditorViewModel:ABC";
 const traceparent = "00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-01";
@@ -26,7 +26,7 @@ function reset(): void {
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
   delete host[callsKey];
-  delete host["__runicBridge"];
+  delete host["__raxBridge"];
 }
 
 afterEach(reset);
@@ -37,7 +37,7 @@ afterEach(reset);
  */
 function installBridge(features: readonly string[], handler?: { name: string; duration: number }) {
   const requests: Record<string, unknown>[] = [];
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => true,
     onConnectionChange(report) { report(true); return () => {}; },
     onMessage() { return () => {}; },
@@ -52,7 +52,7 @@ function installBridge(features: readonly string[], handler?: { name: string; du
       return JSON.stringify({ ok: true, revision: 1, ...timed });
     },
   };
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   return { requests, calls: () => requests.filter(request => !["hello", "open", "close", "presented"].includes(request["kind"] as string)) };
 }
 
@@ -69,15 +69,15 @@ const connect = () => connectView<State>({ contract, route: "editor", members, o
 
 test("a followed call carries its trace context and asks for timing; the end event names the C# handler", async () => {
   const { calls } = installBridge([...baseFeatures, "trace-context/1", "handler-timing/1"], { name: "EditorViewModel.Save", duration: 3.5 });
-  const reader = listen(() => ({ traceparent, tracestate: "runic=1" }));
+  const reader = listen(() => ({ traceparent, tracestate: "rax=1" }));
   const client = await connect();
   await client.command("save");
   const [request] = calls();
-  assert.deepEqual(request!["trace"], { traceparent, tracestate: "runic=1" });
+  assert.deepEqual(request!["trace"], { traceparent, tracestate: "rax=1" });
   assert.equal(request!["timing"], true);
   const [start, end] = reader.events;
   assert.equal(start!.phase, "start");
-  assert.deepEqual(start!.trace, { traceparent, tracestate: "runic=1" });
+  assert.deepEqual(start!.trace, { traceparent, tracestate: "rax=1" });
   const ended = end as End;
   assert.equal(ended.phase, "end");
   assert.deepEqual(ended.trace, start!.trace);

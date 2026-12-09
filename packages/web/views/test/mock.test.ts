@@ -542,7 +542,7 @@ test("commands and interactions work again after a reconnect opens the View agai
   client.dispose();
 });
 
-// What a generated mock of a [RunicCommandKey] command passes to the shared runtime.
+// What a generated mock of a [RaxCommandKey] command passes to the shared runtime.
 test("a keyed command's mock resolves the key before availability and rejects with unresolved-key", async () => {
   const bridge = fresh();
   const items = new Set(["a", "b"]);

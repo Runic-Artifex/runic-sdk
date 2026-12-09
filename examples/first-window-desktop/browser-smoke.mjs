@@ -2,20 +2,20 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { assertBlobsOff, launchChromium, pause, tail, waitFor } from "../shared/smoke.mjs";
 
-// RUNIC_SMOKE_BLOBS_OFF=1: the host is a trimmed or NativeAOT publish of this example, whose Bridges use no blobs, so
-// the publish turned blobs/1 off (runic-sdk#1193): the page still connects and calls, upload rejects with unavailable,
+// RAX_SMOKE_BLOBS_OFF=1: the host is a trimmed or NativeAOT publish of this example, whose Bridges use no blobs, so
+// the publish turned blobs/1 off (sdk#1193): the page still connects and calls, upload rejects with unavailable,
 // and neither the page (at startup) nor the host reports an error.
-const blobsOff = process.env.RUNIC_SMOKE_BLOBS_OFF === "1";
+const blobsOff = process.env.RAX_SMOKE_BLOBS_OFF === "1";
 const hostErrors = text => text.split(/\r?\n/).filter(line => /\b(error|fail|crit|exception|unhandled)\b/i.test(line));
 
-// RUNIC_DESKTOP_VIEWS_EXECUTABLE runs a self-contained publish, such as the trimmed one in CI, instead of the DLL.
-const executable = process.env.RUNIC_DESKTOP_VIEWS_EXECUTABLE;
-const dll = process.env.RUNIC_DESKTOP_VIEWS_DLL
+// RAX_DESKTOP_VIEWS_EXECUTABLE runs a self-contained publish, such as the trimmed one in CI, instead of the DLL.
+const executable = process.env.RAX_DESKTOP_VIEWS_EXECUTABLE;
+const dll = process.env.RAX_DESKTOP_VIEWS_DLL
   ?? fileURLToPath(new URL("./bin/Release/net10.0/FirstWindowDesktop.dll", import.meta.url));
-// RUNIC_APPLICATION_SERVE_ONLY makes RunicDesktopHost serve the unchanged example's surface without a window
-// and print RUNIC_APPLICATION_URL=<url>, as CS-WebUI does.
+// RAX_APPLICATION_SERVE_ONLY makes RaxDesktopHost serve the unchanged example's surface without a window
+// and print RAX_APPLICATION_URL=<url>, as CS-WebUI does.
 const host = spawn(executable ?? "dotnet", executable ? [] : [dll],
-  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" } });
+  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" } });
 let output = "", errors = "", browser;
 host.stdout.on("data", chunk => { output += chunk; });
 host.stderr.on("data", chunk => { errors += chunk; });
@@ -25,9 +25,9 @@ const retry = (condition, label) => waitFor(condition, { label, detail });
 try {
   const url = await retry(() => {
     if (host.exitCode !== null) throw new Error(`Host exited: ${errors}`);
-    return output.match(/RUNIC_APPLICATION_URL=(\S+)/)?.[1];
+    return output.match(/RAX_APPLICATION_URL=(\S+)/)?.[1];
   }, "Desktop surface URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-desktop-views-" });
+  browser = await launchChromium(url, { profilePrefix: "rax-desktop-views-" });
   const { evaluate } = browser;
   const count = () => evaluate('document.querySelector("#count")?.value');
   await retry(async () => (await count()) === "0", "initial generated snapshot");
@@ -46,9 +46,9 @@ try {
   const states = () => evaluate("JSON.stringify(globalThis.connectionStates ?? null)");
   // A reload may still be replacing the document; register in the document that has the Bridge.
   const listen = () => evaluate(`(() => {
-    if (globalThis.connectionStates || !window.__runicBridge) return;
+    if (globalThis.connectionStates || !window.__raxBridge) return;
     globalThis.connectionStates = [];
-    window.__runicBridge.onConnectionChange(connected => connectionStates.push(connected));
+    window.__raxBridge.onConnectionChange(connected => connectionStates.push(connected));
   })()`);
   // A listener gets the host script's last reported state at once and each change after it. When a View
   // subscribed first, that state can lag the WebSocket by one 250 ms poll, so wait for the latest to be true.

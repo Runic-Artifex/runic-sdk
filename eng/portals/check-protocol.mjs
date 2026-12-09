@@ -1,7 +1,7 @@
 // Offline integrity check. Updating the pin and hashes is an explicit source change.
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-const root = new URL('../../packages/dotnet/Runic.Platform.Linux.Portal/Protocol/', import.meta.url);
+const root = new URL('../../packages/dotnet/RunicArtifex.Platform.Linux.Portal/Protocol/', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('upstream.json', root), 'utf8'));
 if (!/^[0-9a-f]{40}$/.test(manifest.revision)) throw new Error('Pin an exact upstream commit.');
 for (const file of manifest.files) {

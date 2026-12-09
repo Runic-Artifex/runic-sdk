@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.write-splice-against-an-older-version-is-a-conflict.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer","client"],
   "description": "A checked write with a splice whose expectedVersion is not the field's version is a conflict with the field's value in incoming, as a write with expectedValue and value is; the splice is not applied.",

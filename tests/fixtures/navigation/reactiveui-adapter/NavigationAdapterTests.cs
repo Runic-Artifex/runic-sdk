@@ -1,14 +1,14 @@
-// Behavioral conformance of the Runic.Navigation ReactiveUI adapter, once per flavor. It references
-// only the navigation adapter package, so it also proves the adapter needs no Runic.Application.Views.
+// Behavioral conformance of the RunicArtifex.Navigation ReactiveUI adapter, once per flavor. It references
+// only the navigation adapter package, so it also proves the adapter needs no RunicArtifex.Application.Views.
 using System.Windows.Input;
 using Microsoft.Extensions.Logging;
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 using TUnit.Core;
 #if SYSTEM_REACTIVE
 using ReactiveUI.Reactive;
 using System.Reactive.Linq;
 using ReactiveUI.Binding.Reactive;
-using Runic.Navigation.ReactiveUI.Reactive;
+using RunicArtifex.Navigation.ReactiveUI.Reactive;
 using FlavorUnit = System.Reactive.Unit;
 using FlavorScheduler = System.Reactive.Concurrency.IScheduler;
 #else
@@ -16,7 +16,7 @@ using ReactiveUI;
 using ReactiveUI.Binding;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Navigation.ReactiveUI;
+using RunicArtifex.Navigation.ReactiveUI;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 using FlavorScheduler = ReactiveUI.Primitives.Concurrency.ISequencer;
 #endif
@@ -26,9 +26,9 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 1)]
     public async Task NavigationAdapterSemanticsAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ContextScheduler.For(context);
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var home = new NavigationPage("home");
         var region = navigator.CreateRegion<NavigationPage>(new object(), NavigationTarget.Borrow(home));
 
@@ -125,9 +125,9 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 7)]
     public async Task StartedRegionSemanticsAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ContextScheduler.For(context);
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var region = navigator.CreateRegion<NavigationPage>(new object());
         var currents = new Recorder<NavigationPage?>();
         var history = new Recorder<bool>();
@@ -158,8 +158,8 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 2)]
     public async Task NavigationStateCompositionAsync()
     {
-        await using var context = new RunicModelContext();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var context = new RaxModelContext();
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var region = navigator.CreateRegion<NavigationPage>(new object(), NavigationTarget.Borrow(new NavigationPage("home")));
         var history = new Recorder<bool>();
         var busy = new Recorder<bool>();
@@ -209,8 +209,8 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 8)]
     public async Task BusyStateAsync()
     {
-        await using var context = new RunicModelContext();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var context = new RaxModelContext();
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var strict = navigator.CreateRegion<object>(new object(), NavigationTarget.Borrow<object>(new NavigationPage("home")),
             new NavigationRegionOptions { Admission = NavigationAdmission.RejectWhileBusy });
         var lenient = navigator.CreateRegion<object>(new object(), NavigationTarget.Borrow<object>(new NavigationPage("home")));
@@ -283,10 +283,10 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 3)]
     public async Task DuplicateBackCommandKeepsOneConfirmationAsync()
     {
-        await using var context = new RunicModelContext();
-        await using var outputContext = new RunicModelContext();
+        await using var context = new RaxModelContext();
+        await using var outputContext = new RaxModelContext();
         using var logs = new BackJoinLog();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context, LoggerFactory = logs });
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context, LoggerFactory = logs });
         var home = new NavigationPage("home");
         var main = navigator.CreateRegion<NavigationPage>(new object(), NavigationTarget.Borrow(home));
         var dialogs = navigator.CreateRegion<ConfirmPage>(new object());
@@ -329,8 +329,8 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 4)]
     public async Task EntryLifecycleAsync()
     {
-        await using var context = new RunicModelContext();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var context = new RaxModelContext();
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var region = navigator.CreateRegion<object>(new object(), NavigationTarget.Borrow<object>(new NavigationPage("home")));
         var arrivals = new List<(NavigationArrival Resume, bool InTurn)>();
         var scopes = new List<DisposeProbe>();
@@ -402,8 +402,8 @@ internal sealed class NavigationAdapterTests
         Require(probes.Count == 1, "A disposed WhenNavigatedTo subscription was called again.");
 
         // A context that closes before the departure is raised still disposes the scope when the entry retires.
-        var closing = new RunicModelContext();
-        var closingNavigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = closing });
+        var closing = new RaxModelContext();
+        var closingNavigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = closing });
         var closingRegion = closingNavigator.CreateRegion<object>(new object());
         DisposeProbe? closingProbe = null;
         await closingRegion.PushAsync(NavigationTarget.Create((_, entry) =>
@@ -420,8 +420,8 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 5)]
     public async Task ResultCommandsAsync()
     {
-        await using var context = new RunicModelContext();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var context = new RaxModelContext();
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var home = new NavigationPage("home");
         var region = navigator.CreateRegion<object>(new object(), NavigationTarget.Borrow<object>(home));
 
@@ -533,8 +533,8 @@ internal sealed class NavigationAdapterTests
         Require(typeof(ReactiveNavigationRegionExtensions).Assembly.GetTypes().All(type => type.Name is not ("ReactiveNavigation" or "ReactiveNavigationEntry"))
             && typeof(ReactiveNavigationEntryExtensions).IsAbstract && typeof(ReactiveNavigationEntryExtensions).IsSealed,
             "The extension holders still use their old names.");
-        await using var context = new RunicModelContext();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var context = new RaxModelContext();
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var region = navigator.CreateRegion<NavigationPage>(new object(), NavigationTarget.Borrow(new NavigationPage("home")));
         var notSaving = new Availability();
         using var back = region.CreateBackCommand(notSaving, ContextScheduler.For(context));
@@ -613,9 +613,9 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 6)]
     public async Task InteractionLeaveConfirmationAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         using var log = new EventLog();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context, LoggerFactory = log });
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context, LoggerFactory = log });
         var home = new NavigationPage("home");
         var region = navigator.CreateRegion<object>(new object(), NavigationTarget.Borrow<object>(home));
         await region.PushAsync(NavigationTarget.Create((_, entry) => new EntryPage(entry)));
@@ -721,8 +721,8 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 10)]
     public async Task HistorySemanticsAsync()
     {
-        await using var context = new RunicModelContext();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var context = new RaxModelContext();
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var home = new NavigationPage("home");
         var region = navigator.CreateRegion<NavigationPage>(new object(), NavigationTarget.Borrow(home));
         var histories = new Recorder<IReadOnlyList<NavigationEntry<NavigationPage>>>();
@@ -763,9 +763,9 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 11)]
     public async Task InteractionRegionGuardAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         using var log = new EventLog();
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context, LoggerFactory = log });
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context, LoggerFactory = log });
         var home = new NavigationPage("home");
         var region = navigator.CreateRegion<NavigationPage>(new object(), NavigationTarget.Borrow(home));
         var confirm = new Interaction<string, bool>();
@@ -844,9 +844,9 @@ internal sealed class NavigationAdapterTests
     [Test, NotInParallel(Order = 12)]
     public async Task SelectionSemanticsAsync()
     {
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ContextScheduler.For(context);
-        await using var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context });
+        await using var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context });
         var owner = new object();
         var second = new NavigationPage("second");
         var first = navigator.CreateRegion<NavigationPage>(owner, NavigationTarget.Borrow(new NavigationPage("first")));
@@ -1047,18 +1047,18 @@ static class ReactiveCommandExecution
     }
 }
 
-// A scheduler that posts to a model context. Runic.Application.Views.ReactiveUI provides the production one; the
-// navigation adapter takes any scheduler, so this fixture keeps to Runic.Navigation.
+// A scheduler that posts to a model context. RunicArtifex.Application.Views.ReactiveUI provides the production one; the
+// navigation adapter takes any scheduler, so this fixture keeps to RunicArtifex.Navigation.
 static class ContextScheduler
 {
-    public static FlavorScheduler For(IRunicModelContext context) =>
+    public static FlavorScheduler For(IRaxModelContext context) =>
 #if SYSTEM_REACTIVE
         new System.Reactive.Concurrency.SynchronizationContextScheduler(new ContextPost(context), alwaysPost: true);
 #else
         new SynchronizationContextSequencer(new ContextPost(context));
 #endif
 
-    private sealed class ContextPost(IRunicModelContext context) : SynchronizationContext
+    private sealed class ContextPost(IRaxModelContext context) : SynchronizationContext
     {
         public override void Post(SendOrPostCallback callback, object? state) => context.TryPost(() => callback(state));
 
@@ -1090,7 +1090,7 @@ sealed class EntryInitializePage : INavigationInitialize
     }
 }
 
-sealed class DisposeProbe(RunicModelContext context) : IDisposable
+sealed class DisposeProbe(RaxModelContext context) : IDisposable
 {
     private int _disposed;
     public int Disposed => Volatile.Read(ref _disposed);

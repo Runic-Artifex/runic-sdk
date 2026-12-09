@@ -1,5 +1,5 @@
 using System.Reflection;
-using Runic.Application.Views.Desktop;
+using RunicArtifex.Application.Views.Desktop;
 
 namespace HostedInstaller;
 
@@ -12,7 +12,7 @@ public static class Guests
     // never through a shell. AllowElevatedGuest lets an elevated installer host the check, which then runs elevated too
     // and checks that its parent is this installer, elevated and the same user. An installer that does not run elevated
     // cannot allow it: the start fails with host-not-elevated.
-    public static RunicGuestStartInfo Check(bool elevated) => new(CheckPath(), ["hosted"])
+    public static RaxGuestStartInfo Check(bool elevated) => new(CheckPath(), ["hosted"])
     {
         AllowElevatedGuest = elevated,
         // The user asked for the check by entering its step.

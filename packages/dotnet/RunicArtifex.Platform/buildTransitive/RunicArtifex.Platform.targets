@@ -1,0 +1,527 @@
+<Project>
+  <!--
+    Privileged actions are declared once, as RaxPrivilegedAction items:
+
+      <RaxPrivilegedAction Include="org.example.app.activate"
+                             Program="/usr/libexec/example/example-helper"
+                             Verb="activate"
+                             Description="Activate a configuration"
+                             Message="Authentication is required to activate the configuration."
+                             MaximumArguments="1"
+                             ArgumentPattern="/nix/store/[a-z0-9]{32}-[A-Za-z0-9._+-]+" />
+
+    Several operations of one program can share one action, and so one authorization that auth_admin_keep retains,
+    as RaxPrivilegedCommand items. The first argument after the verb names the command, and each further argument
+    matches the pattern at its position (patterns separated by ';', \x3B for a semicolon in a pattern):
+
+      <RaxPrivilegedCommand Include="activate" Action="org.example.app.system" Arguments="switch|boot;/nix/store/[a-z0-9]{32}-[A-Za-z0-9._+-]+" />
+      <RaxPrivilegedCommand Include="gc" Action="org.example.app.system" Arguments="[1-9][0-9]{0,2}" MinimumArguments="0" />
+
+    An action with commands accepts only them; its MaximumArguments defaults to the most any command takes.
+
+    These targets validate the platform-neutral part of every item (RAXPA001 to RAXPA009, RAXPA011 and RAXPA015) in
+    RaxValidatePrivilegedActions, and write a C# class with one PrivilegedActionDeclaration per item in
+    RaxGeneratePrivilegedActions. A platform package adds its own artifacts and checks with a target that depends
+    on RaxValidatePrivilegedActions, and appends that target to RaxPrivilegedActionsDependsOn so the class is
+    written only after it succeeded: RunicArtifex.Platform.Linux.Polkit writes the Polkit policy.
+
+    Per-platform metadata that only a platform package reads, such as WindowsProgram and MacProgram, is passed
+    through untouched; see the RunicArtifex.Platform README.
+  -->
+
+  <!--
+    Evaluated after the project file, so these defaults see the project's own RootNamespace (a .props file would be
+    evaluated before it). NuGet imports this file before the targets of the packages that depend on RunicArtifex.Platform,
+    so their evaluation sees the final values.
+  -->
+  <PropertyGroup>
+    <!-- The repository's Directory.Build.targets imports this file into its executables, except those that import it
+         themselves. -->
+    <_RaxPlatformTargetsImported>true</_RaxPlatformTargetsImported>
+    <RaxPrivilegedActionsClassName Condition="'$(RaxPrivilegedActionsClassName)' == ''">PrivilegedActions</RaxPrivilegedActionsClassName>
+    <RaxPrivilegedActionsNamespace Condition="'$(RaxPrivilegedActionsNamespace)' == ''">$(RootNamespace)</RaxPrivilegedActionsNamespace>
+    <!-- Property names a platform package generates in another part of the partial class; an action's Name cannot use them. -->
+    <RaxPrivilegedActionsReservedNames>All;MacOSDaemon;WindowsElevation;$(RaxPrivilegedActionsReservedNames)</RaxPrivilegedActionsReservedNames>
+  </PropertyGroup>
+
+  <UsingTask TaskName="RaxWritePrivilegedActionDeclarations" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Actions ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <Commands ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
+      <SourceFile ParameterType="System.String" />
+      <Namespace ParameterType="System.String" />
+      <ClassName ParameterType="System.String" Required="true" />
+      <ReservedNames ParameterType="System.String[]" />
+      <ProjectFile ParameterType="System.String" />
+      <HelpLinkBase ParameterType="System.String" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Class" Language="cs"><![CDATA[
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+using Microsoft.Build.Framework;
+using Microsoft.Build.Utilities;
+
+// Validates RaxPrivilegedAction items and, with a SourceFile, writes their declarations. Without a SourceFile it
+// only validates (RaxValidatePrivilegedActions).
+public sealed class RaxWritePrivilegedActionDeclarations : Task
+{
+    private static readonly Regex Identifier = new Regex("^[A-Za-z_][A-Za-z0-9_]*$");
+
+    [Required] public ITaskItem[] Actions { get; set; } = Array.Empty<ITaskItem>();
+    public ITaskItem[] Commands { get; set; } = Array.Empty<ITaskItem>();
+    public string SourceFile { get; set; } = "";
+    public string Namespace { get; set; } = "";
+    [Required] public string ClassName { get; set; } = "";
+    public string[] ReservedNames { get; set; } = Array.Empty<string>();
+    public string ProjectFile { get; set; } = "";
+    public string HelpLinkBase { get; set; } = "";
+
+    private sealed class Action
+    {
+        public string Id = "", Name = "", Program = "", Description = "";
+        public string Verb, ArgumentPattern;
+        public int MaximumArguments;
+        public bool MaximumSet;
+        public List<Command> Commands = new List<Command>();
+    }
+
+    private sealed class Command
+    {
+        public string Name = "";
+        public string[] Patterns = Array.Empty<string>();
+        public int MinimumArguments;
+    }
+
+    public override bool Execute()
+    {
+        if (!Identifier.IsMatch(ClassName)) Error("RAXPA001", $"RaxPrivilegedActionsClassName '{ClassName}' is not a C# identifier.");
+        if (!string.IsNullOrEmpty(Namespace) && !Namespace.Split('.').All(Identifier.IsMatch))
+            Error("RAXPA001", $"RaxPrivilegedActionsNamespace '{Namespace}' is not a C# namespace.");
+
+        var actions = new List<Action>();
+        foreach (var item in Actions)
+        {
+            var action = Read(item);
+            if (action is null) continue;
+            if (actions.Any(a => a.Id == action.Id)) Error("RAXPA002", $"Privileged action '{action.Id}' is declared twice.");
+            if (actions.Any(a => a.Name == action.Name)) Error("RAXPA002", $"Privileged actions '{action.Id}' and '{actions.First(a => a.Name == action.Name).Id}' both generate the property '{action.Name}'; set Name on one of them.");
+            // pkexec selects the action by the program's real path and argv[1], but the privileged program sees only
+            // argv[1]: one executable can be installed under several paths (wrapper scripts). So a verb names one
+            // action across all programs, and an action without a verb must be the only one. The other platforms'
+            // helpers select the action the same way.
+            var clash = actions.FirstOrDefault(a => a.Verb == action.Verb || a.Verb == null || action.Verb == null);
+            if (clash != null)
+                Error("RAXPA003", $"Privileged actions '{clash.Id}' and '{action.Id}' cannot be told apart by their first argument; give every action its own Verb, and use an action without a Verb only on its own.");
+            actions.Add(action);
+        }
+        foreach (var item in Commands ?? Array.Empty<ITaskItem>()) ReadCommand(item, actions);
+        foreach (var action in actions.Where(a => a.Commands.Count > 0))
+        {
+            // The command name counts as an argument after the verb.
+            var needed = action.Commands.Max(c => c.Patterns.Length) + 1;
+            if (!action.MaximumSet) action.MaximumArguments = needed;
+            else if (action.MaximumArguments < needed)
+                Error("RAXPA015", $"Privileged action '{action.Id}' has MaximumArguments {action.MaximumArguments.ToString(CultureInfo.InvariantCulture)}, but its command '{action.Commands.First(c => c.Patterns.Length + 1 > action.MaximumArguments).Name}' takes {needed.ToString(CultureInfo.InvariantCulture)} arguments with its name; remove MaximumArguments or raise it.");
+        }
+        if (Log.HasLoggedErrors) return false;
+        if (string.IsNullOrEmpty(SourceFile)) return true;
+
+        Directory.CreateDirectory(Path.GetDirectoryName(SourceFile));
+        WriteIfChanged(SourceFile, Source(actions));
+        return true;
+    }
+
+    private Action Read(ITaskItem item)
+    {
+        var action = new Action { Id = item.ItemSpec };
+        string Get(string name) { var value = item.GetMetadata(name); return string.IsNullOrEmpty(value) ? null : value; }
+        if (!IsValidId(action.Id))
+        {
+            Error("RAXPA004", $"Privileged action ID '{action.Id}' must be a lowercase reverse-DNS name such as org.example.app.activate.");
+            return null;
+        }
+        action.Program = Get("Program") ?? "";
+        if (!IsNormalizedAbsolutePath(action.Program))
+            Error("RAXPA005", $"Privileged action '{action.Id}' needs Program, the absolute, normalized path the program is installed at.");
+        action.Description = Get("Description") ?? "";
+        if (action.Description.Length == 0 || (Get("Message") ?? "").Length == 0)
+            Error("RAXPA006", $"Privileged action '{action.Id}' needs a Description and a Message for the authentication dialog.");
+        action.Verb = Get("Verb");
+        if (action.Verb != null && (action.Verb.Length > 4096 || action.Verb.IndexOf('\0') >= 0))
+            Error("RAXPA007", $"Privileged action '{action.Id}' has an invalid Verb.");
+        action.ArgumentPattern = Get("ArgumentPattern");
+        if (action.ArgumentPattern != null) CheckPattern(action.ArgumentPattern, $"Privileged action '{action.Id}' has", "ArgumentPattern");
+        action.MaximumSet = Get("MaximumArguments") != null;
+        var maximum = Get("MaximumArguments") ?? "0";
+        if (!int.TryParse(maximum, NumberStyles.None, CultureInfo.InvariantCulture, out action.MaximumArguments) || action.MaximumArguments > 64)
+            Error("RAXPA009", $"Privileged action '{action.Id}' has MaximumArguments '{maximum}'; use a number from 0 to 64.");
+        action.Name = Get("Name") ?? PropertyName(action.Id);
+        if (!Identifier.IsMatch(action.Name) || action.Name == ClassName || ReservedNames.Contains(action.Name))
+            Error("RAXPA011", $"Privileged action '{action.Id}' generates the property '{action.Name}', which is not usable; set Name. Reserved names: {string.Join(", ", ReservedNames)}.");
+        return action;
+    }
+
+    // The options of PrivilegedActionDeclaration.PatternOptions: NonBacktracking (1024) rejects backreferences and
+    // lookarounds here rather than when the application starts. MSBuild on .NET Framework has no NonBacktracking;
+    // there the pattern is checked without it. Alone and anchored, as PrivilegedActionDeclaration compiles it:
+    // "(?x)[a-z]+ # letters" is valid alone, but its comment swallows the anchoring group's end.
+    private void CheckPattern(string value, string subject, string what)
+    {
+        try
+        {
+            foreach (var pattern in new[] { value, "^(?:" + value + ")\\z" })
+            {
+                try { _ = new Regex(pattern, (RegexOptions)1024 | RegexOptions.CultureInvariant); }
+                catch (ArgumentOutOfRangeException) { _ = new Regex(pattern, RegexOptions.CultureInvariant); }
+            }
+        }
+        catch (ArgumentException e) { Error("RAXPA008", $"{subject} an invalid {what}: {e.Message}"); }
+        catch (NotSupportedException e) { Error("RAXPA008", $"{subject} {(what.StartsWith("A", StringComparison.Ordinal) ? "an" : "a")} {what} that needs backtracking: {e.Message}"); }
+    }
+
+    private void ReadCommand(ITaskItem item, List<Action> actions)
+    {
+        var command = new Command { Name = item.ItemSpec };
+        var actionId = item.GetMetadata("Action");
+        var action = actions.FirstOrDefault(a => a.Id == actionId);
+        if (action == null)
+        {
+            Error("RAXPA015", $"Privileged command '{command.Name}' names the action '{actionId}', which no RaxPrivilegedAction item declares; set Action to the ID of one.");
+            return;
+        }
+        var subject = $"Privileged command '{command.Name}' of '{action.Id}'";
+        if (command.Name.Length == 0 || command.Name.Length > 4096 || command.Name.IndexOf('\0') >= 0)
+        {
+            Error("RAXPA015", $"{subject} has an invalid name.");
+            return;
+        }
+        if (action.Commands.Any(c => c.Name == command.Name))
+        {
+            Error("RAXPA015", $"{subject} is declared twice.");
+            return;
+        }
+        var arguments = item.GetMetadata("Arguments");
+        command.Patterns = arguments.Length == 0 ? Array.Empty<string>() : arguments.Split(';');
+        for (var i = 0; i < command.Patterns.Length; i++)
+        {
+            if (command.Patterns[i].Length == 0) Error("RAXPA015", $"{subject} has an empty pattern for argument {(i + 1).ToString(CultureInfo.InvariantCulture)}; write one pattern per argument, separated by ';'.");
+            else CheckPattern(command.Patterns[i], subject + " has", $"pattern for argument {(i + 1).ToString(CultureInfo.InvariantCulture)}");
+        }
+        if (command.Patterns.Length > 63) Error("RAXPA015", $"{subject} takes {command.Patterns.Length.ToString(CultureInfo.InvariantCulture)} arguments; at most 63 can follow its name.");
+        var minimum = item.GetMetadata("MinimumArguments");
+        command.MinimumArguments = command.Patterns.Length;
+        if (minimum.Length > 0 && (!int.TryParse(minimum, NumberStyles.None, CultureInfo.InvariantCulture, out command.MinimumArguments) || command.MinimumArguments > command.Patterns.Length))
+            Error("RAXPA015", $"{subject} has MinimumArguments '{minimum}'; use a number from 0 to the number of patterns in Arguments ({command.Patterns.Length.ToString(CultureInfo.InvariantCulture)}).");
+        action.Commands.Add(command);
+    }
+
+    private string Source(List<Action> actions)
+    {
+        var s = new StringBuilder();
+        s.Append("// <auto-generated>Generated by RunicArtifex.Platform from RaxPrivilegedAction items.</auto-generated>\n");
+        s.Append("#nullable enable\n");
+        if (!string.IsNullOrEmpty(Namespace)) s.Append("namespace ").Append(Namespace).Append(";\n");
+        s.Append("\n/// <summary>The privileged actions declared by this project's RaxPrivilegedAction items.</summary>\n");
+        s.Append("[global::System.CodeDom.Compiler.GeneratedCode(\"RunicArtifex.Platform\", \"1\")]\n");
+        s.Append("internal static partial class ").Append(ClassName).Append("\n{\n");
+        foreach (var action in actions)
+        {
+            s.Append("    /// <summary><c>").Append(Escape(action.Id)).Append("</c>: ").Append(Escape(action.Description)).Append("</summary>\n");
+            s.Append("    public static global::RunicArtifex.Platform.PrivilegedActionDeclaration ").Append(action.Name)
+             .Append(" { get; } = new(").Append(Literal(action.Id)).Append(", ").Append(Literal(action.Program)).Append(")\n    {\n");
+            if (action.Verb != null) s.Append("        Verb = ").Append(Literal(action.Verb)).Append(",\n");
+            s.Append("        MaximumArguments = ").Append(action.MaximumArguments.ToString(CultureInfo.InvariantCulture)).Append(",\n");
+            if (action.ArgumentPattern != null) s.Append("        ArgumentPattern = ").Append(Literal(action.ArgumentPattern)).Append(",\n");
+            if (action.Commands.Count > 0)
+            {
+                s.Append("        Commands = global::System.Collections.Immutable.ImmutableArray.Create(\n");
+                for (var i = 0; i < action.Commands.Count; i++)
+                {
+                    var command = action.Commands[i];
+                    s.Append("            new global::RunicArtifex.Platform.PrivilegedActionCommand(").Append(Literal(command.Name));
+                    foreach (var pattern in command.Patterns) s.Append(", ").Append(Literal(pattern));
+                    s.Append(')');
+                    if (command.MinimumArguments != command.Patterns.Length)
+                        s.Append(" { MinimumArguments = ").Append(command.MinimumArguments.ToString(CultureInfo.InvariantCulture)).Append(" }");
+                    s.Append(i + 1 < action.Commands.Count ? ",\n" : "),\n");
+                }
+            }
+            s.Append("    };\n\n");
+        }
+        s.Append("    /// <summary>Every declared action, for the provider and for the privileged program's own check.</summary>\n");
+        s.Append("    public static global::System.Collections.Generic.IReadOnlyList<global::RunicArtifex.Platform.PrivilegedActionDeclaration> All { get; } =\n");
+        s.Append("        new global::RunicArtifex.Platform.PrivilegedActionDeclaration[] { ")
+         .Append(string.Join(", ", actions.Select(a => a.Name))).Append(" };\n}\n");
+        return s.ToString();
+    }
+
+    private static string Literal(string value)
+    {
+        var s = new StringBuilder("\"");
+        foreach (var c in value)
+        {
+            if (c == '"' || c == '\\') s.Append('\\').Append(c);
+            else if (c < ' ' || c == 0x7F || c == (char)0x2028 || c == (char)0x2029 || char.IsSurrogate(c)) s.Append("\\u").Append(((int)c).ToString("x4", CultureInfo.InvariantCulture));
+            else s.Append(c);
+        }
+        return s.Append('"').ToString();
+    }
+
+    private static string Escape(string value) =>
+        value.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;").Replace('\r', ' ').Replace('\n', ' ');
+
+    private static string PropertyName(string id)
+    {
+        var last = id.Substring(id.LastIndexOf('.') + 1);
+        var name = new StringBuilder();
+        foreach (var part in last.Split('-'))
+            if (part.Length > 0) name.Append(char.ToUpperInvariant(part[0])).Append(part.Substring(1));
+        return name.Length > 0 && char.IsDigit(name[0]) ? "_" + name : name.ToString();
+    }
+
+    // The same rules as PrivilegedActionDeclaration.IsValidId.
+    private static bool IsValidId(string id)
+    {
+        if (id.Length == 0 || id.Length > 255 || id[0] < 'a' || id[0] > 'z') return false;
+        var segments = id.Split('.');
+        return segments.Length >= 2 && segments.All(s => s.Length > 0 && s[0] != '-' && s.All(c => (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-'));
+    }
+
+    private static bool IsNormalizedAbsolutePath(string path) =>
+        path.Length >= 2 && path.Length <= 4096 && path[0] == '/' && path[path.Length - 1] != '/' && path.IndexOf('\0') < 0
+        && path.Substring(1).Split('/').All(s => s.Length > 0 && s != "." && s != "..");
+
+    private static void WriteIfChanged(string path, string content)
+    {
+        if (File.Exists(path) && File.ReadAllText(path) == content) return;
+        File.WriteAllText(path, content, new UTF8Encoding(false));
+    }
+
+    private void Error(string code, string message) =>
+        Log.LogError(null, code, null, string.IsNullOrEmpty(HelpLinkBase) ? null : HelpLinkBase + code.ToLowerInvariant(), ProjectFile, 0, 0, 0, 0, message);
+}
+]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- Validates every item once; platform targets that read the items depend on it. -->
+  <Target Name="RaxValidatePrivilegedActions" Condition="'@(RaxPrivilegedAction)' != ''">
+    <RaxWritePrivilegedActionDeclarations Actions="@(RaxPrivilegedAction)"
+                                            Commands="@(RaxPrivilegedCommand)"
+                                            Namespace="$(RaxPrivilegedActionsNamespace)"
+                                            ClassName="$(RaxPrivilegedActionsClassName)"
+                                            ReservedNames="$(RaxPrivilegedActionsReservedNames)"
+                                            ProjectFile="$(MSBuildProjectFullPath)"
+                                            HelpLinkBase="$(_RaxDiagnosticsHelpLinkBase)" />
+  </Target>
+
+  <!-- Writes the declarations after the platform targets in RaxPrivilegedActionsDependsOn succeeded. -->
+  <Target Name="RaxGeneratePrivilegedActions"
+          BeforeTargets="AssignTargetPaths;CoreCompile"
+          DependsOnTargets="RaxValidatePrivilegedActions;$(RaxPrivilegedActionsDependsOn)"
+          Condition="'@(RaxPrivilegedAction)' != ''">
+    <PropertyGroup>
+      <!-- Set here, when the target runs: a project that imports this file in its body has no IntermediateOutputPath yet. -->
+      <_RaxPrivilegedActionsIntermediateDirectory Condition="'$(_RaxPrivilegedActionsIntermediateDirectory)' == ''">$(IntermediateOutputPath)rax-privileged/</_RaxPrivilegedActionsIntermediateDirectory>
+    </PropertyGroup>
+    <RaxWritePrivilegedActionDeclarations Actions="@(RaxPrivilegedAction)"
+                                            Commands="@(RaxPrivilegedCommand)"
+                                            SourceFile="$(_RaxPrivilegedActionsIntermediateDirectory)PrivilegedActions.g.cs"
+                                            Namespace="$(RaxPrivilegedActionsNamespace)"
+                                            ClassName="$(RaxPrivilegedActionsClassName)"
+                                            ReservedNames="$(RaxPrivilegedActionsReservedNames)"
+                                            ProjectFile="$(MSBuildProjectFullPath)"
+                                            HelpLinkBase="$(_RaxDiagnosticsHelpLinkBase)" />
+    <ItemGroup>
+      <Compile Remove="$(_RaxPrivilegedActionsIntermediateDirectory)PrivilegedActions.g.cs" />
+      <Compile Include="$(_RaxPrivilegedActionsIntermediateDirectory)PrivilegedActions.g.cs" />
+      <FileWrites Include="$(_RaxPrivilegedActionsIntermediateDirectory)PrivilegedActions.g.cs" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    Other operating systems' platform assemblies (D072.9). A publish for a RuntimeIdentifier of Windows (win-*), macOS
+    (osx-*) or Linux (linux-*) copies only that operating system's RunicArtifex.Platform providers: RunicArtifex.Platform.Windows on
+    Windows, RunicArtifex.Platform.MacOS on macOS, and RunicArtifex.Platform.Linux, .Linux.Portal, .Linux.DBus, .Linux.Gtk4 and
+    .Linux.Polkit on Linux, with the Linux-only libraries they and RunicArtifex.Desktop.Gtk4 bring (Tmds.DBus.Protocol and the
+    GirCore GTK 4 bindings). The publish's deps.json leaves them out too. Runic selects a provider with
+    OperatingSystem.IsWindows() and the like, and calls another operating system's provider only from methods that run
+    on it, so the missing assemblies are never loaded.
+
+    It applies to framework-dependent and untrimmed self-contained publishes, with or without ReadyToRun or
+    PublishSingleFile. A build,
+    dotnet run and a publish without a RuntimeIdentifier (portable) keep every assembly, as do trimmed and NativeAOT
+    publishes (and so dotnet rax package, which publishes with NativeAOT), whose trimmer already removes the code
+    that the running operating system cannot reach. An
+    application that calls another operating system's RunicArtifex.Platform API from a method that runs on this one (the JIT
+    loads every assembly a method uses when it compiles the method, even behind an OperatingSystem check) sets
+    RaxPublishAllPlatformAssemblies to true; without it, such a call throws FileNotFoundException in a RID-specific
+    publish.
+  -->
+  <PropertyGroup>
+    <RaxPublishAllPlatformAssemblies Condition="'$(RaxPublishAllPlatformAssemblies)' == ''">false</RaxPublishAllPlatformAssemblies>
+    <_RaxLinuxPlatformPackages>RunicArtifex.Platform.Linux;RunicArtifex.Platform.Linux.Portal;RunicArtifex.Platform.Linux.DBus;RunicArtifex.Platform.Linux.Gtk4;RunicArtifex.Platform.Linux.Polkit;Tmds.DBus.Protocol</_RaxLinuxPlatformPackages>
+  </PropertyGroup>
+
+  <!-- After ResolvePackageAssets, so the copy-local items that ResolveLockFileCopyLocalFiles derives from them carry the
+       metadata; CopyToPublishDirectory affects only the publish, never the build output. -->
+  <Target Name="_RaxSelectPublishPlatformAssemblies" AfterTargets="ResolvePackageAssets"
+          Condition="'$(RuntimeIdentifier)' != '' and '$(RaxPublishAllPlatformAssemblies)' != 'true' and '$(PublishAot)' != 'true' and '$(PublishTrimmed)' != 'true'">
+    <PropertyGroup>
+      <_RaxPublishPlatformPackages Condition="$(RuntimeIdentifier.StartsWith('win'))">;RunicArtifex.Platform.MacOS;$(_RaxLinuxPlatformPackages);</_RaxPublishPlatformPackages>
+      <_RaxPublishPlatformPackages Condition="$(RuntimeIdentifier.StartsWith('osx'))">;RunicArtifex.Platform.Windows;$(_RaxLinuxPlatformPackages);</_RaxPublishPlatformPackages>
+      <_RaxPublishPlatformPackages Condition="$(RuntimeIdentifier.StartsWith('linux'))">;RunicArtifex.Platform.Windows;RunicArtifex.Platform.MacOS;</_RaxPublishPlatformPackages>
+      <_RaxPublishPlatformLinuxOnly Condition="$(RuntimeIdentifier.StartsWith('win')) or $(RuntimeIdentifier.StartsWith('osx'))">true</_RaxPublishPlatformLinuxOnly>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(_RaxPublishPlatformPackages)' != ''">
+      <RuntimeCopyLocalItems Condition="$(_RaxPublishPlatformPackages.Contains(';%(RuntimeCopyLocalItems.NuGetPackageId);')) or ('$(_RaxPublishPlatformLinuxOnly)' == 'true' and $([System.String]::Copy('%(RuntimeCopyLocalItems.NuGetPackageId)').StartsWith('GirCore.')))">
+        <CopyToPublishDirectory>false</CopyToPublishDirectory>
+      </RuntimeCopyLocalItems>
+      <ResourceCopyLocalItems Condition="$(_RaxPublishPlatformPackages.Contains(';%(ResourceCopyLocalItems.NuGetPackageId);')) or ('$(_RaxPublishPlatformLinuxOnly)' == 'true' and $([System.String]::Copy('%(ResourceCopyLocalItems.NuGetPackageId)').StartsWith('GirCore.')))">
+        <CopyToPublishDirectory>false</CopyToPublishDirectory>
+      </ResourceCopyLocalItems>
+      <_RaxOtherPlatformAsset Include="@(RuntimeCopyLocalItems)" Condition="'%(RuntimeCopyLocalItems.CopyToPublishDirectory)' == 'false'" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The same selection for project references (sdk#1151), which the one above does not see: an application built
+       inside the rax-sdk repository reaches the RunicArtifex.Platform providers through ProjectReference items, whose files
+       (the assembly, its PDB and XML doc) are ReferenceCopyLocalPaths items. They are matched by assembly name, the
+       providers' package IDs. The build output keeps them; only the publish leaves them out, below.
+       ResolveAssemblyReferences runs after ResolvePackageAssets, so the selection above has run. -->
+  <Target Name="_RaxSelectPublishPlatformReferences" AfterTargets="ResolveAssemblyReferences"
+          Condition="'$(_RaxPublishPlatformPackages)' != ''">
+    <ItemGroup>
+      <_RaxOtherPlatformReference Include="@(ReferenceCopyLocalPaths)" Condition="'%(ReferenceCopyLocalPaths.ReferenceSourceTarget)' == 'ProjectReference' and $(_RaxPublishPlatformPackages.Contains(';%(ReferenceCopyLocalPaths.Filename);'))" />
+      <_RaxOtherPlatformReferencePath Include="@(ReferencePath)" Condition="'%(ReferencePath.ReferenceSourceTarget)' == 'ProjectReference' and $(_RaxPublishPlatformPackages.Contains(';%(ReferencePath.Filename);'))" />
+      <_RaxOtherPlatformDependencyPath Include="@(ReferenceDependencyPaths)" Condition="'%(ReferenceDependencyPaths.ReferenceSourceTarget)' == 'ProjectReference' and $(_RaxPublishPlatformPackages.Contains(';%(ReferenceDependencyPaths.Filename);'))" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="_RaxRemovePublishPlatformReferences" AfterTargets="_ComputeResolvedCopyLocalPublishAssets"
+          Condition="'@(_RaxOtherPlatformReference)' != ''">
+    <ItemGroup>
+      <_ResolvedCopyLocalPublishAssets Remove="@(_RaxOtherPlatformReference)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The publish's own deps.json is written from ReferencePath and ReferenceDependencyPaths, which list the project
+       references' assemblies; they are left out while it is written, and restored after it. -->
+  <Target Name="_RaxHidePublishPlatformReferences" BeforeTargets="GeneratePublishDependencyFile"
+          Condition="'@(_RaxOtherPlatformReferencePath)@(_RaxOtherPlatformDependencyPath)' != ''">
+    <ItemGroup>
+      <ReferencePath Remove="@(_RaxOtherPlatformReferencePath)" />
+      <ReferenceDependencyPaths Remove="@(_RaxOtherPlatformDependencyPath)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_RaxRestorePublishPlatformReferences" AfterTargets="GeneratePublishDependencyFile"
+          Condition="'@(_RaxOtherPlatformReferencePath)@(_RaxOtherPlatformDependencyPath)' != ''">
+    <ItemGroup>
+      <ReferencePath Include="@(_RaxOtherPlatformReferencePath)" />
+      <ReferenceDependencyPaths Include="@(_RaxOtherPlatformDependencyPath)" />
+    </ItemGroup>
+  </Target>
+
+  <!-- The build's deps.json lists every assembly, and the host refuses to start when one it lists is missing, so a
+       publish that leaves any out writes its own deps.json, from the assets it copies (as for Publish="false"). -->
+  <Target Name="_RaxPublishPlatformDependencyFile" AfterTargets="_ComputeUseBuildDependencyFile"
+          Condition="'@(_RaxOtherPlatformAsset)' != '' or '@(_RaxOtherPlatformReference)' != ''">
+    <PropertyGroup>
+      <_UseBuildDependencyFile>false</_UseBuildDependencyFile>
+    </PropertyGroup>
+  </Target>
+
+  <!-- GeneratePublishDependencyFile is incremental and keeps the deps.json it wrote while its inputs hash is unchanged.
+       The assemblies left out are part of that hash, so a publish that leaves out others (a different RID, or
+       RaxPublishAllPlatformAssemblies changed) writes it again instead of reusing one that lists missing files. -->
+  <Target Name="_RaxPublishPlatformDependencyFileInputs" BeforeTargets="_GeneratePublishDependencyFileInputCache">
+    <PropertyGroup>
+      <_RaxPlatformAssembliesLeftOut>@(_RaxOtherPlatformAsset->'%(NuGetPackageId)', ',');@(_RaxOtherPlatformReference->'%(Filename)%(Extension)', ',')</_RaxPlatformAssembliesLeftOut>
+    </PropertyGroup>
+    <ItemGroup>
+      <_GeneratePublishDependencyFilePropertyInputsCacheToHash Include="RaxPlatformAssembliesLeftOut=$(_RaxPlatformAssembliesLeftOut)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    The application icon (sdk#1207, D078.1). An application supplies one icon, the package icon of
+    dotnet rax package: RaxPackageIcon, by default icons/icon.png, a square PNG of at least 256 px (512 px
+    recommended). When the project sets no ApplicationIcon (and no Win32Resource), the build writes the Windows icon
+    from it, $(IntermediateOutputPath)rax-icon/application.ico with 16, 20, 24, 32, 40, 48, 64 and 256 px, and uses
+    it as ApplicationIcon, so the executable and the managed assembly carry it as their icon resource on every
+    operating system. RunicArtifex.Platform.MacOS writes the development bundle's .icns with the same task, and
+    RunicArtifex.Desktop's windows use the application's icon when they set no IconFile.
+
+    The task is managed code only (RaxApplicationIcon.cs beside this file): the same bytes on Linux, Windows, macOS
+    and in Nix builds. A PNG it cannot read, an icon that is not square or one smaller than 256 px is a warning
+    (RAXICON001 to RAXICON003), and the build goes on without the generated icon.
+    RaxApplicationIconGenerationEnabled=false turns all of it off.
+  -->
+  <PropertyGroup>
+    <RaxApplicationIconGenerationEnabled Condition="'$(RaxApplicationIconGenerationEnabled)' == ''">true</RaxApplicationIconGenerationEnabled>
+    <_RaxApplicationIconTaskSource>$(MSBuildThisFileDirectory)RaxApplicationIcon.cs</_RaxApplicationIconTaskSource>
+  </PropertyGroup>
+  <!-- The task's source is part of the package, not of the application: when the package folder lies below the project
+       (a RestorePackagesPath such as nuget-cache/), the default Compile glob would take it into the application. -->
+  <ItemGroup>
+    <Compile Remove="$(_RaxApplicationIconTaskSource)" />
+  </ItemGroup>
+
+  <UsingTask TaskName="RaxWriteApplicationIcon" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Source ParameterType="System.String" Required="true" />
+      <Destination ParameterType="System.String" Required="true" />
+      <Format ParameterType="System.String" Required="true" />
+      <Problem ParameterType="System.String" Output="true" />
+      <Detail ParameterType="System.String" Output="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)RaxApplicationIcon.cs" />
+    </Task>
+  </UsingTask>
+
+  <!-- The package icon as dotnet rax package resolves it: RaxPackageIcon relative to the project, else icons/icon.png. -->
+  <Target Name="_RaxResolveApplicationIcon">
+    <PropertyGroup>
+      <_RaxApplicationIconSource>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$([MSBuild]::ValueOrDefault('$(RaxPackageIcon)', 'icons/icon.png'))'))</_RaxApplicationIconSource>
+      <_RaxApplicationIconSource Condition="!Exists('$(_RaxApplicationIconSource)')"></_RaxApplicationIconSource>
+      <_RaxApplicationIconFile>$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$(IntermediateOutputPath)', 'rax-icon', 'application.ico'))</_RaxApplicationIconFile>
+    </PropertyGroup>
+  </Target>
+
+  <Target Name="RaxGenerateApplicationIcon" BeforeTargets="CoreCompile" DependsOnTargets="_RaxResolveApplicationIcon;_RaxWriteWindowsIcon"
+          Condition="'$(RaxApplicationIconGenerationEnabled)' == 'true' and '$(ApplicationIcon)' == '' and '$(Win32Resource)' == '' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(IsTestProject)' != 'true'">
+    <PropertyGroup Condition="'$(_RaxApplicationIconSource)' != '' and Exists('$(_RaxApplicationIconFile)')">
+      <ApplicationIcon>$(_RaxApplicationIconFile)</ApplicationIcon>
+    </PropertyGroup>
+  </Target>
+
+  <!-- Incremental: the icon is written again only when the PNG or the task changed. A refused icon leaves no file, so the
+       warning returns with every build until the icon is fixed. -->
+  <Target Name="_RaxWriteWindowsIcon" Condition="'$(_RaxApplicationIconSource)' != ''" Inputs="$(_RaxApplicationIconSource);$(_RaxApplicationIconTaskSource)" Outputs="$(_RaxApplicationIconFile)">
+    <RaxWriteApplicationIcon Source="$(_RaxApplicationIconSource)" Destination="$(_RaxApplicationIconFile)" Format="ico">
+      <Output TaskParameter="Problem" PropertyName="_RaxApplicationIconProblem" />
+      <Output TaskParameter="Detail" PropertyName="_RaxApplicationIconDetail" />
+    </RaxWriteApplicationIcon>
+    <Warning Code="RAXICON001" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxicon001"
+             Condition="'$(_RaxApplicationIconProblem)' == 'unreadable'"
+             Text="The application icon $(_RaxApplicationIconSource) is not a PNG that Runic can read: $(_RaxApplicationIconDetail) The build uses no generated icon. Save it as a PNG again, or set RaxPackageIcon to another file." />
+    <Warning Code="RAXICON002" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxicon002"
+             Condition="'$(_RaxApplicationIconProblem)' == 'not-square'"
+             Text="The application icon $(_RaxApplicationIconSource) is $(_RaxApplicationIconDetail); it must be square. The build uses no generated icon." />
+    <Warning Code="RAXICON003" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxicon003"
+             Condition="'$(_RaxApplicationIconProblem)' == 'too-small'"
+             Text="The application icon $(_RaxApplicationIconSource) is $(_RaxApplicationIconDetail); it must be at least 256 px (512 px recommended). The build uses no generated icon." />
+    <ItemGroup Condition="'$(_RaxApplicationIconProblem)' == ''">
+      <FileWrites Include="$(_RaxApplicationIconFile)" />
+    </ItemGroup>
+  </Target>
+</Project>

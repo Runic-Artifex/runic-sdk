@@ -1,7 +1,7 @@
 // What a framework binding's DevTools labels show for a View client (#1041): in the development build only, each
 // connected client's `dispose` function carries a description function on a registered symbol, which every copy of
 // this package on the page shares. The production build does not contain this module and describes nothing.
-const describeKey = Symbol.for("runic.views.describe");
+const describeKey = Symbol.for("rax.views.describe");
 
 /** A connected View client as the development tools describe it. */
 export interface ViewDescription {

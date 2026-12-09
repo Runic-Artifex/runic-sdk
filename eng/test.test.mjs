@@ -6,21 +6,21 @@ test('focused selections include only their managed suite or web package', () =>
   const assets = selection('assets');
   expect(assets.kind).toBe('managed');
   expect(assets.paths.length).toBeGreaterThan(0);
-  expect(assets.paths.every(p => p.includes('Runic.Assets'))).toBe(true);
+  expect(assets.paths.every(p => p.includes('RunicArtifex.Assets'))).toBe(true);
   expect(selection('web/svelte')).toEqual({kind: 'web', paths: ['packages/web/svelte']});
   expect(() => selection('command-line')).toThrow('Unknown test scope');
 });
 test('single file and single .NET test project avoid full workspace execution', () => {
   expect(selection('eng/release/contracts.test.mjs').paths).toHaveLength(1);
-  expect(selection('tests/dotnet/Runic.Desktop.Tests/Runic.Desktop.Tests.csproj')).toEqual({kind: 'managed',
-    paths: [resolve(root, 'tests/dotnet/Runic.Desktop.Tests/Runic.Desktop.Tests.csproj')]});
-  expect(() => selection('packages/dotnet/Runic.Desktop/Runic.Desktop.csproj')).toThrow('is not a test executable');
+  expect(selection('tests/dotnet/RunicArtifex.Desktop.Tests/RunicArtifex.Desktop.Tests.csproj')).toEqual({kind: 'managed',
+    paths: [resolve(root, 'tests/dotnet/RunicArtifex.Desktop.Tests/RunicArtifex.Desktop.Tests.csproj')]});
+  expect(() => selection('packages/dotnet/RunicArtifex.Desktop/RunicArtifex.Desktop.csproj')).toThrow('is not a test executable');
 });
 test('application checks run both ReactiveUI flavors through the shared conformance suite', () => {
   const application = selection('application');
   expect(application.kind).toBe('managed');
   for (const flavor of ['ReactiveUI', 'ReactiveUI.Reactive']) {
-    expect(application.paths).toContain(`tests/fixtures/application/reactiveui-behavioral-conformance/Runic.Application.Views.${flavor}.Conformance.Tests.csproj`);
+    expect(application.paths).toContain(`tests/fixtures/application/reactiveui-behavioral-conformance/RunicArtifex.Application.Views.${flavor}.Conformance.Tests.csproj`);
   }
 });
 test('application checks also build and run the fixtures outside the core solution', () => {

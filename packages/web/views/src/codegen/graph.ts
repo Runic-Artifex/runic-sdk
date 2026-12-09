@@ -78,7 +78,7 @@ export class Emitter {
       case "map": type = `Readonly<Record<string, ${this.type(node.value!)}>>`; break;
       case "custom": type = (node.typeRef as { typescript: { type: string } }).typescript.type; break;
       case "text-reference": type = "bridgeWire.TextReference"; break;
-      case "blob": type = 'import("@runic-artifex/views").RunicBlob'; break;
+      case "blob": type = 'import("@runic-artifex/views").RaxBlob'; break;
       case "upload": type = 'import("@runic-artifex/views").BlobRef'; break;
       case "json": type = jsonNull(node) ? "unknown" : "NonNullable<unknown>"; break;
       default: throw new Error(`No TypeScript form exists for ${node.kind}.`);

@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
 
 namespace HostedDashboard;
 
@@ -13,7 +13,7 @@ internal static class DashboardProbe
 {
     private static readonly TimeSpan Wait = TimeSpan.FromSeconds(90);
 
-    public static async Task<int> RunAsync(RunicDesktopHost host, RunicWindowOptions options, ProbeLog failures, bool elevated)
+    public static async Task<int> RunAsync(RaxDesktopHost host, RaxWindowOptions options, ProbeLog failures, bool elevated)
     {
         try
         {
@@ -36,7 +36,7 @@ internal static class DashboardProbe
         }
     }
 
-    private static async Task<string> RunCoreAsync(RunicDesktopHost host, RunicWindowOptions options, ProbeLog failures)
+    private static async Task<string> RunCoreAsync(RaxDesktopHost host, RaxWindowOptions options, ProbeLog failures)
     {
         using var timeout = new CancellationTokenSource(Wait);
         var step = "";
@@ -59,7 +59,7 @@ internal static class DashboardProbe
             foreach (var (name, _) in Guests.Widgets)
             {
                 At($"show the {name} widget as a component");
-                var region = await UntilAsync(() => dashboard.Region(name) is { State: RunicHostedRegionState.Attached } attached ? attached : null,
+                var region = await UntilAsync(() => dashboard.Region(name) is { State: RaxHostedRegionState.Attached } attached ? attached : null,
                     failures, timeout.Token);
                 Check(region.IsComponent, $"The {name} widget shows in a frame, not as a component.");
             }
@@ -72,7 +72,7 @@ internal static class DashboardProbe
             foreach (var (name, _) in Guests.Widgets)
             {
                 At($"end the {name} widget's region");
-                await UntilAsync(() => dashboard.Region(name) is { State: RunicHostedRegionState.Ended } ended ? ended : null, failures, timeout.Token);
+                await UntilAsync(() => dashboard.Region(name) is { State: RaxHostedRegionState.Ended } ended ? ended : null, failures, timeout.Token);
             }
             return finding;
         }
@@ -135,7 +135,7 @@ internal sealed class ProbeLog : ILoggerProvider
 
         // Debug for the hosting category, whose debug events are the guests' output lines.
         public bool IsEnabled(LogLevel logLevel) =>
-            logLevel >= (category.StartsWith("Runic.Application.Views.Desktop", StringComparison.Ordinal) ? LogLevel.Debug : LogLevel.Information);
+            logLevel >= (category.StartsWith("RunicArtifex.Application.Views.Desktop", StringComparison.Ordinal) ? LogLevel.Debug : LogLevel.Information);
 
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {

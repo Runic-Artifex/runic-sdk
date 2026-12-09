@@ -1,4 +1,4 @@
-# WebKitGTK without speech synthesis (the Web Speech API's speechSynthesis), for buildRunicApplication's
+# WebKitGTK without speech synthesis (the Web Speech API's speechSynthesis), for buildRunicArtifexApplication's
 # withSpeechSynthesis = false. Speech synthesis links flite, which with the audio libraries only it needs adds about
 # 70 MiB to an application's closure. nixpkgs' binary cache has no such build: WebKitGTK then builds from source,
 # which takes hours and needs the big-parallel system feature.

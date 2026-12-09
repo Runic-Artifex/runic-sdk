@@ -15,7 +15,7 @@ export class Modules {
   /** @param owners The module specifier of each generated module that a client library owns, by module name. */
   constructor(private readonly owners: ReadonlyMap<string, string>) {}
 
-  /** Adds a module; `source` is the `sources` id that a RUNICBRIDGE004 about it names. */
+  /** Adds a module; `source` is the `sources` id that a RAXBRIDGE004 about it names. */
   add(path: string, text: string, source?: string): void {
     const resolved = resolveBindings(text, path, source);
     if (!this.discarding) this.pending.push({ path, text: resolved });

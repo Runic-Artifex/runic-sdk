@@ -1,8 +1,8 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
 
 namespace QueryCollectionsExample;
 
@@ -51,18 +51,18 @@ public sealed class CatalogViewModel : ReactiveObject, IDisposable
 {
     private readonly ProductStore _store;
 
-    public CatalogViewModel(ProductStore store, IRunicModelContext context)
+    public CatalogViewModel(ProductStore store, IRaxModelContext context)
     {
         _store = store;
-        var fields = new RunicQueryFields<Product>()
+        var fields = new RaxQueryFields<Product>()
             .Add("id", product => product.Id)
             .AddText("name", product => product.Name)
             .AddText("category", product => product.Category)
             .Add("price", product => product.Price)
             .Add("stock", product => product.Stock)
             .AddCustom("inStock", (products, _) => products.Where(product => product.Stock > 0));
-        Products = new(new RunicQueryableRowSource<Product, int>(() => store.Products, fields, product => product.Id),
-            product => product.Id, new RunicQueryCollectionOptions { ModelContext = context });
+        Products = new(new RaxQueryableRowSource<Product, int>(() => store.Products, fields, product => product.Id),
+            product => product.Id, new RaxQueryCollectionOptions { ModelContext = context });
         var scheduler = ReactiveSchedulers.For(context);
         // A change in place keeps the row where it is: the page reloads only the page of rows that holds it.
         RestockCommand = ReactiveCommand.Create<int>(id => Products.Invalidate(_store.Restock(id).Id), scheduler);
@@ -71,7 +71,7 @@ public sealed class CatalogViewModel : ReactiveObject, IDisposable
     }
 
     /// <summary>Every product, as the page sorts and filters it.</summary>
-    public RunicQueryCollection<Product, int> Products { get; }
+    public RaxQueryCollection<Product, int> Products { get; }
 
     /// <summary>Adds ten to a product's stock.</summary>
     public ReactiveCommand<int, RxVoid> RestockCommand { get; }

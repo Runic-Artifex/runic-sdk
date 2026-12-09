@@ -5,9 +5,9 @@ import { resolve } from "node:path";
 import { test } from "node:test";
 import { root } from "../../eng/run.mjs";
 
-// docs/environment.md lists every RUNIC_* name that shipped code reads or writes: the settings, the handshakes between
+// docs/environment.md lists every RAX_* name that shipped code reads or writes: the settings, the handshakes between
 // Runic processes, and the names that are not environment variables (line prefixes, compile-time symbols), API-22 and
-// API-27 of the 0.23 API review. This test scans the tracked sources of packages/ and tools/, which ship, for RUNIC_*
+// API-27 of the 0.23 API review. This test scans the tracked sources of packages/ and tools/, which ship, for RAX_*
 // literals and fails for a name the page does not mention, as tests/engineering/msbuild-properties.test.mjs does for
 // docs/msbuild.md. Tests, test fixtures and documentation are not scanned; the repository's own build and test
 // variables (eng/, tests/) are listed on the page by hand.
@@ -15,17 +15,17 @@ const page = readFileSync(resolve(root, "docs/environment.md"), "utf8");
 
 // Names in shipped code that are neither variables nor line prefixes nor symbols that the page describes.
 const notOnThePage = new Map([
-  ["RUNIC_INSTANCE", "the Angular package's injection token, an exported identifier"],
+  ["RAX_INSTANCE", "the Angular package's injection token, an exported identifier"],
 ]);
 
-// The runic-app template's placeholders (__RUNIC_NPM_VERSION__ and the like), which `dotnet new` replaces.
+// The rax-app template's placeholders (__RAX_NPM_VERSION__ and the like), which `dotnet new` replaces.
 function templatePlaceholders() {
   const template = JSON.parse(readFileSync(
-    resolve(root, "tools/Runic.Application.Templates/content/runic-app/.template.config/template.json"), "utf8"));
+    resolve(root, "tools/RunicArtifex.Application.Templates/content/rax-app/.template.config/template.json"), "utf8"));
   const names = new Set();
   for (const symbol of Object.values(template.symbols ?? {})) {
     for (const text of [symbol.replaces, symbol.parameters?.value]) {
-      if (typeof text === "string") for (const [name] of text.matchAll(/RUNIC_[A-Z0-9_]*[A-Z0-9]/g)) names.add(name);
+      if (typeof text === "string") for (const [name] of text.matchAll(/RAX_[A-Z0-9_]*[A-Z0-9]/g)) names.add(name);
     }
   }
   return names;
@@ -39,22 +39,22 @@ function shippedSources() {
     .filter(file => !/\.(md|png|ico|icns|jpg|gif|webp|svg|woff2?|ttf|dll|so|dylib|nupkg|zip)$/i.test(file));
 }
 
-test("docs/environment.md names every RUNIC_* name that the shipped sources use", () => {
+test("docs/environment.md names every RAX_* name that the shipped sources use", () => {
   const files = shippedSources();
   assert.ok(files.length > 500, `expected the shipped sources, found ${files.length}`);
   const placeholders = templatePlaceholders();
-  assert.ok(placeholders.has("RUNIC_NPM_VERSION"), "expected the template's version placeholders");
+  assert.ok(placeholders.has("RAX_NPM_VERSION"), "expected the template's version placeholders");
   const uses = new Map();
   for (const file of files) {
     const text = readFileSync(resolve(root, file), "utf8");
-    // The leading underscores of __RUNIC_DEVELOPMENT__ stay out of the name; the page's `__RUNIC_DEVELOPMENT__`
+    // The leading underscores of __RAX_DEVELOPMENT__ stay out of the name; the page's `__RAX_DEVELOPMENT__`
     // contains it.
-    for (const [name] of text.matchAll(/(?<![A-Za-z0-9])RUNIC_[A-Z0-9_]*[A-Z0-9]/g)) {
+    for (const [name] of text.matchAll(/(?<![A-Za-z0-9])RAX_[A-Z0-9_]*[A-Z0-9]/g)) {
       if (!uses.has(name)) uses.set(name, new Set());
       uses.get(name).add(file);
     }
   }
-  assert.ok(uses.has("RUNIC_APPLICATION_SERVE_ONLY"), "expected the scan to find the documented names");
+  assert.ok(uses.has("RAX_APPLICATION_SERVE_ONLY"), "expected the scan to find the documented names");
   const missing = [...uses]
     .filter(([name]) => !notOnThePage.has(name) && !placeholders.has(name))
     .filter(([name]) => !new RegExp(`\`_*${name}(?![A-Z0-9_]*[A-Z0-9])`).test(page))

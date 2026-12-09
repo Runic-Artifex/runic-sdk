@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.write-splice-the-producer-refuses-is-sent-in-full.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["client"],
   "description": "When the producer answers a checked write's splice with splice-base, the client sends the same write with expectedValue and value and the same requestId, and the write's call settles with that request.",

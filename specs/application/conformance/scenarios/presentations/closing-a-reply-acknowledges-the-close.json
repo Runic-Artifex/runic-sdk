@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "presentations.closing-a-reply-acknowledges-the-close.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "presentations",
   "roles": ["producer","client"],
   "description": "With presented/1, closing the window pushes closing; the client replies with closing-reply, which acknowledges the close, and reports that the producer closed the window, also after the connection drops.",

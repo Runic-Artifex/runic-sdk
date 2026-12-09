@@ -1,11 +1,11 @@
-// The development Bridge-call channel (`runic.views.calls`, specs/application/README.md, "Shared globals"), of the
+// The development Bridge-call channel (`rax.views.calls`, specs/application/README.md, "Shared globals"), of the
 // development build: one start and
 // one end event per generated client call while a reader listens, with timing, outcome and the reply's revision, each
 // call run in an async stack task; and nothing at all, including no task, without one. Drawing the calls (the
 // Performance track) is the reader's: views itself makes no Performance entries.
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { BridgeCallEvent, BridgeCallListener, QueryCollectionState, RunicBridgeClient } from "../dist/index.js";
+import type { BridgeCallEvent, BridgeCallListener, QueryCollectionState, RaxBridgeClient } from "../dist/index.js";
 import type { MockBridge } from "../dist/mock.js";
 import * as production from "../dist/generated.js";
 import { development, developmentGenerated, developmentMock, developmentWire as bridgeWire } from "./support/development.js";
@@ -16,7 +16,7 @@ const { BridgeError } = development;
 const { bridgeOperations, connectView, decodeQueryCollectionState, defineQueryCollection } = developmentGenerated;
 const { createMockBridge, installMockBridge, mockFailure } = developmentMock;
 
-const callsKey = Symbol.for("runic.views.calls");
+const callsKey = Symbol.for("rax.views.calls");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const contract = "Demo.NotesViewModel:ABC";
 
@@ -206,10 +206,10 @@ test("a released View's call and a superseded command end cancelled; a command t
     // The producer answered `superseded`: the call resolves like one that ran, but nothing ran.
     const bridge = createMockBridge();
     const second = await connect(bridge);
-    const installed = host["__runicBridge"] as RunicBridgeClient;
+    const installed = host["__raxBridge"] as RaxBridgeClient;
     const request = installed.request.bind(installed);
     let extra: Record<string, unknown> = { superseded: true };
-    (installed as { request: RunicBridgeClient["request"] }).request = async text => {
+    (installed as { request: RaxBridgeClient["request"] }).request = async text => {
       const reply = await request(text);
       return (JSON.parse(text) as { kind: string }).kind === "command" ? JSON.stringify({ ...JSON.parse(reply), ...extra }) : reply;
     };
@@ -271,7 +271,7 @@ test("the production build reports nothing and tags nothing, also while a reader
     assert.deepEqual(events.map(event => [event.phase, event.member]), [["start", "save"], ["end", "save"]]);
     assert.equal(plain.snapshot.count, 2, "and the production client the development client's");
     // A keep-alive pool of one build refreshes a client of the other (connection.ts, refreshPresentation).
-    const refresh = (traced.dispose as unknown as Record<symbol, unknown>)[Symbol.for("runic.views.presentation-refresh")];
+    const refresh = (traced.dispose as unknown as Record<symbol, unknown>)[Symbol.for("rax.views.presentation-refresh")];
     assert.equal(typeof refresh, "function");
     const { refreshPresentation } = await import("../dist/connection.js");
     refreshPresentation(traced);

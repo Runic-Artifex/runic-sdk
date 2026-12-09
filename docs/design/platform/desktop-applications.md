@@ -3,8 +3,8 @@
 A file manager or launcher asks the desktop what a file is, which installed
 applications open it, which one is the user's default, and what icon to show,
 then opens the file with the application the user picks (planning item
-W310-002). `IDesktopApplications` in Runic.Platform is the contract: the
-desktop's application database. `AddRunicPlatformServices()` registers the
+W310-002). `IDesktopApplications` in RunicArtifex.Platform is the contract: the
+desktop's application database. `AddRaxPlatformServices()` registers the
 provider for the operating system. It extends the owned file opening of
 `IDesktopFileLauncher`, which lets the desktop choose; registering the
 application's own types is [opening files and URLs](open-activation.md).
@@ -13,11 +13,11 @@ application's own types is [opening files and URLs](open-activation.md).
 
 | Platform | Delivery state | Validation |
 | --- | --- | --- |
-| Linux | Implemented in Runic.Platform.Linux.Portal, without GIO: the freedesktop.org [Desktop Entry 1.5](https://specifications.freedesktop.org/desktop-entry/latest/), [Shared MIME-info 0.21](https://specifications.freedesktop.org/shared-mime-info/latest/), [MIME Apps 1.0.1](https://specifications.freedesktop.org/mime-apps/latest/) and [Icon Theme 0.13](https://specifications.freedesktop.org/icon-theme/latest/) specifications. | Fixture trees in temporary directories, in the formats `update-mime-database` and `update-desktop-database` write, never the user's directories, MIME database, defaults, icon themes or session bus: entries, name and content detection, associations at every level, the byte-preserving `mimeapps.list` write, launches checked by a probe executable that records its argument vector, and icon lookup. D-Bus activation against a fake `org.freedesktop.Application` on a private bus. JIT and NativeAOT, locally on x64 and in CI. Against a real desktop: unverified. |
+| Linux | Implemented in RunicArtifex.Platform.Linux.Portal, without GIO: the freedesktop.org [Desktop Entry 1.5](https://specifications.freedesktop.org/desktop-entry/latest/), [Shared MIME-info 0.21](https://specifications.freedesktop.org/shared-mime-info/latest/), [MIME Apps 1.0.1](https://specifications.freedesktop.org/mime-apps/latest/) and [Icon Theme 0.13](https://specifications.freedesktop.org/icon-theme/latest/) specifications. | Fixture trees in temporary directories, in the formats `update-mime-database` and `update-desktop-database` write, never the user's directories, MIME database, defaults, icon themes or session bus: entries, name and content detection, associations at every level, the byte-preserving `mimeapps.list` write, launches checked by a probe executable that records its argument vector, and icon lookup. D-Bus activation against a fake `org.freedesktop.Application` on a private bus. JIT and NativeAOT, locally on x64 and in CI. Against a real desktop: unverified. |
 | Sandboxed Linux | The host's applications and defaults are out of reach: application methods report `Unavailable(BackendUnavailable)`; content types and icons come from the sandbox's own data. | Portable tests. Inside a real Flatpak or Snap: unverified. |
-| Windows | Implemented in Runic.Platform.Windows: the registry's extension keys and MIME database, `AssocQueryString`, `SHAssocEnumHandlers` and `IAssocHandler::Invoke`, `shell:AppsFolder`, and shell icons. Defaults are the user's to choose: `SetDefaultApplicationAsync` reports `PermissionDenied`. | Portable tests of the type rules, launch grouping and PNG encoding on every OS. In CI on Windows x64 and ARM64, JIT and NativeAOT: the runner's associations read-only, then an extension, MIME type and URL protocol unique to the run, registered under `HKEY_CURRENT_USER\Software\Classes` with the test executable as handler, which records its argument vector; the keys are removed afterwards. |
-| macOS | Implemented in Runic.Platform.MacOS: `UTType`, `NSWorkspace` (Launch Services) and the Applications folders. | Portable tests of the type forms, supertype order and bundle scan. In CI on macOS arm64, JIT and NativeAOT: the runner's Launch Services database read-only, then two app bundles unique to the run that declare a type and a URL scheme, registered with Launch Services, launched (their executable records each start), and unregistered afterwards. Unverified: delivery of the opened items to the application (Apple events), and `SetDefaultApplicationAsync`'s outcome, because macOS asks the user to confirm even the test type's default and the runner cannot answer. |
-| CS-WebUI | `Unavailable(ProviderNotConfigured)`; register `new PortalApplication().CreateApplications()` before `AddRunicPlatformServices()` to use it. | — |
+| Windows | Implemented in RunicArtifex.Platform.Windows: the registry's extension keys and MIME database, `AssocQueryString`, `SHAssocEnumHandlers` and `IAssocHandler::Invoke`, `shell:AppsFolder`, and shell icons. Defaults are the user's to choose: `SetDefaultApplicationAsync` reports `PermissionDenied`. | Portable tests of the type rules, launch grouping and PNG encoding on every OS. In CI on Windows x64 and ARM64, JIT and NativeAOT: the runner's associations read-only, then an extension, MIME type and URL protocol unique to the run, registered under `HKEY_CURRENT_USER\Software\Classes` with the test executable as handler, which records its argument vector; the keys are removed afterwards. |
+| macOS | Implemented in RunicArtifex.Platform.MacOS: `UTType`, `NSWorkspace` (Launch Services) and the Applications folders. | Portable tests of the type forms, supertype order and bundle scan. In CI on macOS arm64, JIT and NativeAOT: the runner's Launch Services database read-only, then two app bundles unique to the run that declare a type and a URL scheme, registered with Launch Services, launched (their executable records each start), and unregistered afterwards. Unverified: delivery of the opened items to the application (Apple events), and `SetDefaultApplicationAsync`'s outcome, because macOS asks the user to confirm even the test type's default and the runner cannot answer. |
+| CS-WebUI | `Unavailable(ProviderNotConfigured)`; register `new PortalApplication().CreateApplications()` before `AddRaxPlatformServices()` to use it. | — |
 
 ## Contract
 
@@ -62,9 +62,9 @@ public interface IDesktopApplications
     ValueTask<PlatformResult<DesktopIconData?>> GetIconAsync(DesktopIconRequest request, CancellationToken cancellationToken = default);
 }
 public static class DesktopApplications { public static IDesktopApplications Unavailable(PlatformUnavailableReason reason); }
-// Runic.Platform.Linux.Portal
+// RunicArtifex.Platform.Linux.Portal
 public IDesktopApplications PortalApplication.CreateApplications();
-// Runic.Application.Views.Desktop: the provider for the operating system
+// RunicArtifex.Application.Views.Desktop: the provider for the operating system
 public static IDesktopApplications DesktopPlatformServices.CreateApplications();
 ```
 

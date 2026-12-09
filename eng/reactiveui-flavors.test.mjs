@@ -19,8 +19,8 @@ export function declaredApi(project) {
 // Maps a System.Reactive flavor line to the default flavor's spelling.
 export function toDefaultFlavor(line) {
   return line
-    .replaceAll('Runic.Application.Views.ReactiveUI.Reactive.', 'Runic.Application.Views.ReactiveUI.')
-    .replaceAll('Runic.Navigation.ReactiveUI.Reactive.', 'Runic.Navigation.ReactiveUI.')
+    .replaceAll('RunicArtifex.Application.Views.ReactiveUI.Reactive.', 'RunicArtifex.Application.Views.ReactiveUI.')
+    .replaceAll('RunicArtifex.Navigation.ReactiveUI.Reactive.', 'RunicArtifex.Navigation.ReactiveUI.')
     .replaceAll('System.Reactive.Concurrency.IScheduler', 'ReactiveUI.Primitives.Concurrency.ISequencer')
     .replaceAll('System.Reactive.Unit', 'ReactiveUI.Primitives.RxVoid')
     .replaceAll('ReactiveUI.Primitives.Reactive.Disposables.ContainerDisposable', 'ReactiveUI.Primitives.Disposables.MultipleDisposable')
@@ -28,7 +28,7 @@ export function toDefaultFlavor(line) {
     .replaceAll('ReactiveUI.Reactive.', 'ReactiveUI.');
 }
 
-for (const project of ['Runic.Application.Views.ReactiveUI', 'Runic.Navigation.ReactiveUI']) {
+for (const project of ['RunicArtifex.Application.Views.ReactiveUI', 'RunicArtifex.Navigation.ReactiveUI']) {
   test(`${project}.Reactive declares the same API as ${project}`, () => {
     const primitives = declaredApi(project).sort();
     const reactive = declaredApi(`${project}.Reactive`).map(toDefaultFlavor).sort();
@@ -38,23 +38,23 @@ for (const project of ['Runic.Application.Views.ReactiveUI', 'Runic.Navigation.R
 }
 
 test('the flavor mapping changes only flavor spellings', () => {
-  expect(toDefaultFlavor('static Runic.Navigation.ReactiveUI.Reactive.X.F(System.Reactive.Concurrency.IScheduler? s) -> ReactiveUI.Reactive.ReactiveCommand<System.Reactive.Unit, Runic.Navigation.NavigationOutcome!>!'))
-    .toBe('static Runic.Navigation.ReactiveUI.X.F(ReactiveUI.Primitives.Concurrency.ISequencer? s) -> ReactiveUI.ReactiveCommand<ReactiveUI.Primitives.RxVoid, Runic.Navigation.NavigationOutcome!>!');
-  expect(toDefaultFlavor('Runic.Navigation.NavigationArrival')).toBe('Runic.Navigation.NavigationArrival');
+  expect(toDefaultFlavor('static RunicArtifex.Navigation.ReactiveUI.Reactive.X.F(System.Reactive.Concurrency.IScheduler? s) -> ReactiveUI.Reactive.ReactiveCommand<System.Reactive.Unit, RunicArtifex.Navigation.NavigationOutcome!>!'))
+    .toBe('static RunicArtifex.Navigation.ReactiveUI.X.F(ReactiveUI.Primitives.Concurrency.ISequencer? s) -> ReactiveUI.ReactiveCommand<ReactiveUI.Primitives.RxVoid, RunicArtifex.Navigation.NavigationOutcome!>!');
+  expect(toDefaultFlavor('RunicArtifex.Navigation.NavigationArrival')).toBe('RunicArtifex.Navigation.NavigationArrival');
 });
 
 // I-004: the generated code's ReactiveUI flavor is inferred from the Runic ReactiveUI adapter the project compiles
-// against, not set. The removed RunicApplicationFrontendReactiveUiFlavor property is reported as RUNICBRIDGE017.
-// Without an adapter the generator gets "none" and reports ReactiveUI members as RUNICBRIDGE025.
+// against, not set. The removed RunicApplicationFrontendReactiveUiFlavor property is reported as RAXBRIDGE017.
+// Without an adapter the generator gets "none" and reports ReactiveUI members as RAXBRIDGE025.
 test('the ReactiveUI flavor is inferred from the referenced adapter', () => {
-  const views = readFileSync(resolve(root, 'packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets'), 'utf8');
-  expect(views).toMatch(/<_RunicBridgeReactiveUiReactiveAdapter Include="@\(ReferencePath\)" Condition="'%\(Filename\)' == 'Runic\.Application\.Views\.ReactiveUI\.Reactive'"/);
-  expect(views).toMatch(/<_RunicApplicationFrontendRemovedName Include="RunicApplicationFrontendReactiveUiFlavor"/);
-  expect(views).toContain('--reactiveui-flavor $(_RunicBridgeReactiveUiFlavor)');
+  const views = readFileSync(resolve(root, 'packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets'), 'utf8');
+  expect(views).toMatch(/<_RaxBridgeReactiveUiReactiveAdapter Include="@\(ReferencePath\)" Condition="'%\(Filename\)' == 'RunicArtifex\.Application\.Views\.ReactiveUI\.Reactive'"/);
+  expect(views).toMatch(/<_RaxApplicationFrontendRemovedName Include="RunicApplicationFrontendReactiveUiFlavor"/);
+  expect(views).toContain('--reactiveui-flavor $(_RaxBridgeReactiveUiFlavor)');
   expect(views).not.toContain('--reactiveui-flavor &quot;$(RunicApplicationFrontendReactiveUiFlavor)');
-  expect(views).toContain('<_RunicBridgeReactiveUiFlavor>none</_RunicBridgeReactiveUiFlavor>');
-  // RUNICBRIDGE023 moved to the Views targets, on the resolved references; the adapter ships no targets of its own.
-  expect(views).toMatch(/<Target Name="RunicViewsRejectMixedReactiveUiFlavors" AfterTargets="ResolveAssemblyReferences"/);
+  expect(views).toContain('<_RaxBridgeReactiveUiFlavor>none</_RaxBridgeReactiveUiFlavor>');
+  // RAXBRIDGE023 moved to the Views targets, on the resolved references; the adapter ships no targets of its own.
+  expect(views).toMatch(/<Target Name="RaxViewsRejectMixedReactiveUiFlavors" AfterTargets="ResolveAssemblyReferences"/);
   expect(existsSync(resolve(root,
-    'packages/dotnet/Runic.Application.Views.ReactiveUI.Reactive/buildTransitive/Runic.Application.Views.ReactiveUI.Reactive.targets'))).toBe(false);
+    'packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive/buildTransitive/RunicArtifex.Application.Views.ReactiveUI.Reactive.targets'))).toBe(false);
 });

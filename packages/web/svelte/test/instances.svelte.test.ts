@@ -1,10 +1,10 @@
 // @vitest-environment happy-dom
-// Runic instances: two guests in one document, each under its own setRunicInstance, connect the same route to their
+// Runic instances: two guests in one document, each under its own setRaxInstance, connect the same route to their
 // own Bridges and show their own state, connection state, translated text and window locale.
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, describe, expect, test } from "vitest";
 import { createMockBridge, type MockBridge, type MockView } from "@runic-artifex/views/mock";
-import { configureTranslatedText, createRunicInstance, getRunicInstance, pageInstance, type RunicInstance, type TextReference } from "../src/index.js";
+import { configureTranslatedText, createRaxInstance, getRaxInstance, pageInstance, type RaxInstance, type TextReference } from "../src/index.js";
 import InstanceHost from "./fixtures/InstanceHost.svelte";
 import { instanceCounter } from "./fixtures/instance-counter.js";
 
@@ -18,16 +18,16 @@ afterEach(async () => {
 
 const status = (key: string): TextReference => ({ version: 2, catalog: "app", contractFingerprint: "sha256:1", key, arguments: {}, fallbackText: key });
 
-interface Guest { readonly bridge: MockBridge; readonly view: MockView; readonly instance: RunicInstance }
+interface Guest { readonly bridge: MockBridge; readonly view: MockView; readonly instance: RaxInstance }
 function guest(count: number, key: string): Guest {
   const bridge = createMockBridge();
   const view = bridge.view("counter", { state: { count, status: status(key) } });
-  const instance = createRunicInstance({ bridge });
+  const instance = createRaxInstance({ bridge });
   cleanup.push(() => instance.dispose());
   return { bridge, view, instance };
 }
 
-function show(instance: RunicInstance | undefined): HTMLElement {
+function show(instance: RaxInstance | undefined): HTMLElement {
   const target = document.body.appendChild(document.createElement("div"));
   mounted.push(mount(InstanceHost, { target, props: { instance, source: instanceCounter } }));
   flushSync();
@@ -68,9 +68,9 @@ describe("Runic instances", () => {
     expect(b.bridge.calls.filter(call => call.kind === "open")).toHaveLength(1);
   });
 
-  test("without setRunicInstance a component uses the page instance", () => {
+  test("without setRaxInstance a component uses the page instance", () => {
     const target = show(undefined);
     expect(target.textContent).toMatch(/\|page$/);
-    expect(getRunicInstance()).toBe(pageInstance());
+    expect(getRaxInstance()).toBe(pageInstance());
   });
 });

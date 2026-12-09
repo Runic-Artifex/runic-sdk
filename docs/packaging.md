@@ -1,11 +1,11 @@
 # Packaging a Runic application
 
-`dotnet runic package <target>` publishes a Runic application with NativeAOT
+`dotnet rax package <target>` publishes a Runic application with NativeAOT
 and packages it for one platform. This guide lists what each target needs on
 the machine that builds it and on the machines that install it, and how you
 sign the result with your own credentials. The command's options, manifests,
-JSON output and `RAPPPKG` codes are in the
-[dotnet-runic README](../tools/dotnet-runic/README.md#package-the-application).
+JSON output and `RAXPKG` codes are in the
+[RunicArtifex.Tool README](../tools/RunicArtifex.Tool/README.md#package-the-application).
 
 Runic signs nothing for you: the packages are unsigned, or ad-hoc signed on
 macOS, until you pass your certificate, Developer ID or key. That is enough to
@@ -23,17 +23,17 @@ below.
 | `flathub` | Any OS; `--build` on Linux | A manifest directory for a Flathub submission | From Flathub, once accepted |
 
 Each target refuses to run on another operating system, and takes one runtime
-identifier of its operating system that Runic supports (`RAPPPKG1004`); a
-missing tool stops it before it builds anything (`RAPPPKG1002`, which names the
+identifier of its operating system that Runic supports (`RAXPKG1004`); a
+missing tool stops it before it builds anything (`RAXPKG1002`, which names the
 package that provides the tool). Run every target in a CI job of its operating
 system to ship all of them.
 
 That job needs no Node.js or Bun when a Linux job builds the frontends: write
-a web bundle there with `dotnet runic bundle`, upload it as an artifact, and
+a web bundle there with `dotnet rax bundle`, upload it as an artifact, and
 package from it with `--frontend-bundle` (since 0.24). The publish checks that
 the bundle was built from the same ViewModels. `-p:NAME=VALUE` passes MSBuild
 properties, such as `Version`, to every target but `flathub`. See
-[Write a web bundle](../tools/dotnet-runic/README.md#write-a-web-bundle), and the
+[Write a web bundle](../tools/RunicArtifex.Tool/README.md#write-a-web-bundle), and the
 [split CI example](../examples/split-ci/README.md) for workflows that test and bundle on Linux and package
 for Windows and Linux from the bundle.
 
@@ -53,11 +53,11 @@ so a Runic package can't set it. Put it in the application's own
 </PropertyGroup>
 ```
 
-`dotnet runic doctor` on Linux or macOS reports a Windows target framework
+`dotnet rax doctor` on Linux or macOS reports a Windows target framework
 without it as its
-[`windows-targeting`](../tools/dotnet-runic/README.md#windows-targeting) check.
+[`windows-targeting`](../tools/RunicArtifex.Tool/README.md#windows-targeting) check.
 With the property, a Linux CI job builds and tests such a project, writes its
-[web bundle](../tools/dotnet-runic/README.md#write-a-web-bundle), and can
+[web bundle](../tools/RunicArtifex.Tool/README.md#write-a-web-bundle), and can
 publish it framework-dependent for `win-x64`. The application still runs only
 on Windows, so WPF and WebView2 tests, a NativeAOT `win-x64` publish, MSIX
 packaging and signing need a Windows runner.
@@ -69,7 +69,7 @@ self-contained, self-contained trimmed (`-p:PublishTrimmed=true`) or NativeAOT
 (`-p:PublishAot=true`) build of a Runic Desktop or CS-WebUI application. CI
 publishes the Runic Desktop example self-contained and trimmed for `linux-x64`
 and drives it in a browser. WPF can't be trimmed, so neither can an application
-that uses `Runic.Application.Views.Wpf` or `Runic.Navigation.Wpf`: the .NET SDK
+that uses `RunicArtifex.Application.Views.Wpf` or `RunicArtifex.Navigation.Wpf`: the .NET SDK
 stops a trimmed WPF publish with `NETSDK1168`. Publish those framework-dependent,
 or self-contained without `PublishTrimmed`.
 
@@ -84,18 +84,18 @@ dotnet publish -c Release -r linux-x64 --self-contained false
 
 Since 0.22 such a publish, framework-dependent or self-contained without
 trimming, also with ReadyToRun or single-file, ships only its own operating
-system's `Runic.Platform` assemblies, and the Linux-only libraries (the GirCore
-GTK 4 bindings and `Tmds.DBus.Protocol`) only for Linux. `Runic.Desktop.Gtk4`
+system's `RunicArtifex.Platform` assemblies, and the Linux-only libraries (the GirCore
+GTK 4 bindings and `Tmds.DBus.Protocol`) only for Linux. `RunicArtifex.Desktop.Gtk4`
 ships for every OS, since an application calls its `WithGtk4()` on each one.
-Code that calls another operating system's `Runic.Platform` API directly, from
+Code that calls another operating system's `RunicArtifex.Platform` API directly, from
 a method that also runs on this one, then gets `FileNotFoundException` instead
-of the platform guard. `RunicPublishAllPlatformAssemblies=true` keeps every
+of the platform guard. `RaxPublishAllPlatformAssemblies=true` keeps every
 operating system's assemblies
-([MSBuild](msbuild.md#runicplatform-and-the-privileged-action-packages)).
+([MSBuild](msbuild.md#runicartifexplatform-and-the-privileged-action-packages)).
 
 Without `-r`, `dotnet publish` writes a portable framework-dependent folder.
 It runs on every operating system with the .NET runtime, so it carries every
-operating system's `Runic.Platform` assemblies and the native libraries of
+operating system's `RunicArtifex.Platform` assemblies and the native libraries of
 every runtime identifier under `runtimes/`: the Runic Desktop native server for
 seven, the WebView2 loader for three, and CS-WebUI's native library for each
 runtime identifier it supports. Measured for the templates, that adds 8.5 MB to
@@ -103,17 +103,17 @@ a Runic Desktop application (6.1 MB of native libraries and 2.4 MB of other
 operating systems' assemblies) and 1.6 MB to a CS-WebUI application, compared
 with a `linux-x64` publish. A portable folder is a valid choice when one folder
 must serve every OS; otherwise publish once per runtime identifier.
-`dotnet runic package` always publishes for one runtime identifier (the host's
-architecture unless you pass `--runtime`), and `dotnet runic size` requires
+`dotnet rax package` always publishes for one runtime identifier (the host's
+architecture unless you pass `--runtime`), and `dotnet rax size` requires
 one.
 
 ### Size and cost of each publish mode
 
 Each mode trades size for something else. The sizes below were measured on
-2026-11-18 on runic-sdk `main` at 2a2aee3f, the 0.22 development line (.NET SDK
+2026-11-18 on rax-sdk `main` at 2a2aee3f, the 0.22 development line (.NET SDK
 10.0.403, Release, `linux-x64` unless noted; `win-x64` and `osx-arm64`
 cross-published from Linux), for applications created with
-`dotnet new runic-app` from packages: the Runic Desktop template with its
+`dotnet new rax-app` from packages: the Runic Desktop template with its
 defaults (React, ReactiveUI, native server) and the CS-WebUI template
 (`--host cswebui`). They count every published file except PDBs, in MB of
 1,000,000 bytes. They change with every release, with .NET and with your own
@@ -135,7 +135,7 @@ Desktop template as well:
 | Choice | Desktop | Cost |
 | --- | ---: | --- |
 | `--desktop-server kestrel` | 9.2 | Smaller folder: no native server, and ASP.NET Core and `Microsoft.Extensions.*` come from the shared ASP.NET Core runtime, which the machine must have in addition to the .NET runtime. Its NativeAOT executable is 15.5 MB. |
-| `--linux-gtk 4` | 17.7 | The GirCore GTK 4 bindings add 6.8 MB and `Runic.Desktop.Gtk4` 0.2 MB. Windows and macOS publishes leave the bindings out (`win-x64`: 11.3) but keep `Runic.Desktop.Gtk4`, whose `WithGtk4()` the application calls on every OS. NativeAOT keeps about 1.5 MB of them: the executable is 13.9 MB. |
+| `--linux-gtk 4` | 17.7 | The GirCore GTK 4 bindings add 6.8 MB and `RunicArtifex.Desktop.Gtk4` 0.2 MB. Windows and macOS publishes leave the bindings out (`win-x64`: 11.3) but keep `RunicArtifex.Desktop.Gtk4`, whose `WithGtk4()` the application calls on every OS. NativeAOT keeps about 1.5 MB of them: the executable is 13.9 MB. |
 | `--view-models toolkit` | 8.6 | CommunityToolkit.Mvvm instead of the default ReactiveUI saves 2.1 MB on either host (CS-WebUI: 4.0 MB), almost all of it ReactiveUI's and Splat's assemblies. |
 
 ### Startup: ReadyToRun and invariant globalization
@@ -176,24 +176,24 @@ of yours:
   the Runic code an application does not reach, including the platform
   backends of other operating systems.
 - Development-only code sits behind feature switches that are turned off in
-  trimmed or NativeAOT publishes, such as `Runic.Application.DevelopmentServerForwarding`
+  trimmed or NativeAOT publishes, such as `RunicArtifex.Application.DevelopmentServerForwarding`
   ([Security](security.md)), Runic Desktop's CS-WebUI remote-debugging
-  endpoint (`Runic.Desktop.WebUiRemoteDebugging`) and `dotnet runic dev`'s live
-  frontend directory (`Runic.Application.Views.Desktop.DevelopmentAssets`), so
+  endpoint (`RunicArtifex.Desktop.WebUiRemoteDebugging`) and `dotnet rax dev`'s live
+  frontend directory (`RunicArtifex.Application.Views.Desktop.DevelopmentAssets`), so
   the trimmer removes it. Only the publish turns them off: builds and
   `dotnet run` keep them, also when the project sets `PublishAot`.
-- Runic Desktop keeps only the presentation server that `RunicDesktopServer`
+- Runic Desktop keeps only the presentation server that `RaxDesktopServer`
   selects, and none for `None`. An application that is never a hosted guest
   does not keep hosted mode, and one whose pages declare no hosted regions can
-  leave the region host out with `RunicDesktopRegionHost=false`
-  ([MSBuild](msbuild.md#runicapplicationviewsdesktop)).
-- An application whose Bridges hold no `RunicBlob` and take no `RunicUpload`
+  leave the region host out with `RaxDesktopRegionHost=false`
+  ([MSBuild](msbuild.md#runicartifexapplicationviewsdesktop)).
+- An application whose Bridges hold no `RaxBlob` and take no `RaxUpload`
   does not keep the Window's blob store, the upload folder or the hosts' blob
   endpoints: the generated codecs of a blob or upload member mark their
   assembly, and a trimmed or NativeAOT publish in which no assembly is marked
-  or names `RunicBlob` or `RunicUpload` in its metadata turns `blobs/1` off (`Runic.Application.Views.Blobs`, 0.23). Its pages then
+  or names `RaxBlob` or `RaxUpload` in its metadata turns `blobs/1` off (`RunicArtifex.Application.Views.Blobs`, 0.23). Its pages then
   get no upload grant, and `client.upload` rejects with `unavailable`.
-  `RunicBridgeBlobs=true` keeps blobs in every publish ([MSBuild](msbuild.md)).
+  `RaxBridgeBlobs=true` keeps blobs in every publish ([MSBuild](msbuild.md)).
 - On Linux and macOS, the CS-WebUI host serves blobs and uploads from a small
   loopback HTTP/1.1 server of its own instead of .NET's `HttpListener`, so the
   executable has no HTTP client, TLS or X.509 code for it (0.22).
@@ -250,16 +250,16 @@ differ, so measure it ([below](#measuring-your-own-application)).
 
 | Choice or setting | Default | Saving | Where it is described |
 | --- | --- | ---: | --- |
-| The native server (`Runic.Desktop.NativeServer`) instead of `Runic.Desktop.Kestrel` | the native server in new applications | 3.1 MB (Desktop template: 12.4 instead of 15.5 MB) | [Size and cost of each publish mode](#size-and-cost-of-each-publish-mode), [Runic.Desktop.NativeServer](../packages/dotnet/Runic.Desktop.NativeServer/README.md) |
-| `RunicDesktopServer=None` for an executable that opens no Runic Desktop window | the referenced server | 46 KB without a server package; 4.6 MB when `Runic.Desktop.Kestrel` is referenced | [MSBuild](msbuild.md#runicdesktop) |
-| GTK 3 instead of `Runic.Desktop.Gtk4` (`--linux-gtk 4`) | GTK 3 | 1.5 MB (13.9 instead of 12.4 MB) | [Size and cost of each publish mode](#size-and-cost-of-each-publish-mode) |
-| `RunicDesktopRegionHost=false` for pages without hosted regions | `true` | 17 KB | [MSBuild](msbuild.md#runicapplicationviewsdesktop), [Hosted regions](hosted-regions.md) |
-| An application that never starts as a hosted guest (`RunicGuestOptions.FromStandardInput()`) leaves the guest out | automatic | 509 KB | [Hosted applications](../packages/dotnet/Runic.Application.Views.Desktop/README.md#hosted-applications) |
-| An application whose Bridges use no `RunicBlob` or `RunicUpload` leaves blobs and uploads out | automatic | 365 KB on CS-WebUI, 163 KB on Runic Desktop | [above](#making-the-executable-smaller), [Blobs and uploads](../packages/dotnet/Runic.Application.Views/README.md#blobs-and-uploads) |
-| `dotnet runic dev`'s live frontend directory (`Runic.Application.Views.Desktop.DevelopmentAssets`) is off in a publish | automatic | 155 KB | [above](#making-the-executable-smaller) |
-| Runic Desktop's CS-WebUI remote-debugging endpoint (`Runic.Desktop.WebUiRemoteDebugging`) is off in a publish | automatic | 50 KB | [above](#making-the-executable-smaller) |
-| `[RunicDevelopmentOnly]` on a ViewModel that only development needs (`RunicDevelopmentOnlyViews`) | nothing marked | 15 KB per ViewModel | [Development-only views and members](#development-only-views-and-members) |
-| An application that never creates a Runic Translations overlay leaves overlays out | automatic | 280 KB | [Ship translation updates without a release](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/docs/guides/translations/ota.md) |
+| The native server (`RunicArtifex.Desktop.NativeServer`) instead of `RunicArtifex.Desktop.Kestrel` | the native server in new applications | 3.1 MB (Desktop template: 12.4 instead of 15.5 MB) | [Size and cost of each publish mode](#size-and-cost-of-each-publish-mode), [RunicArtifex.Desktop.NativeServer](../packages/dotnet/RunicArtifex.Desktop.NativeServer/README.md) |
+| `RaxDesktopServer=None` for an executable that opens no Runic Desktop window | the referenced server | 46 KB without a server package; 4.6 MB when `RunicArtifex.Desktop.Kestrel` is referenced | [MSBuild](msbuild.md#runicartifexdesktop) |
+| GTK 3 instead of `RunicArtifex.Desktop.Gtk4` (`--linux-gtk 4`) | GTK 3 | 1.5 MB (13.9 instead of 12.4 MB) | [Size and cost of each publish mode](#size-and-cost-of-each-publish-mode) |
+| `RaxDesktopRegionHost=false` for pages without hosted regions | `true` | 17 KB | [MSBuild](msbuild.md#runicartifexapplicationviewsdesktop), [Hosted regions](hosted-regions.md) |
+| An application that never starts as a hosted guest (`RaxGuestOptions.FromStandardInput()`) leaves the guest out | automatic | 509 KB | [Hosted applications](../packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#hosted-applications) |
+| An application whose Bridges use no `RaxBlob` or `RaxUpload` leaves blobs and uploads out | automatic | 365 KB on CS-WebUI, 163 KB on Runic Desktop | [above](#making-the-executable-smaller), [Blobs and uploads](../packages/dotnet/RunicArtifex.Application.Views/README.md#blobs-and-uploads) |
+| `dotnet rax dev`'s live frontend directory (`RunicArtifex.Application.Views.Desktop.DevelopmentAssets`) is off in a publish | automatic | 155 KB | [above](#making-the-executable-smaller) |
+| Runic Desktop's CS-WebUI remote-debugging endpoint (`RunicArtifex.Desktop.WebUiRemoteDebugging`) is off in a publish | automatic | 50 KB | [above](#making-the-executable-smaller) |
+| `[RaxDevelopmentOnly]` on a ViewModel that only development needs (`RaxDevelopmentOnlyViews`) | nothing marked | 15 KB per ViewModel | [Development-only views and members](#development-only-views-and-members) |
+| An application that never creates a Runic Translations overlay leaves overlays out | automatic | 280 KB | [Ship translation updates without a release](https://github.com/Runic-Artifex/translations/blob/main/docs/guides/translations/ota.md) |
 | `StackTraceSupport=false` | `true` | 574 KB | [above](#making-the-executable-smaller) |
 | `InvariantGlobalization=true` | `false` | 222 KB | [above](#making-the-executable-smaller), [Startup](#startup-readytorun-and-invariant-globalization) |
 | `OptimizationPreference=Size` | none (speed) | 213 KB | [above](#making-the-executable-smaller) |
@@ -273,7 +273,7 @@ Runic Desktop executable, combine them:
 <PropertyGroup>
   <PublishAot>true</PublishAot>
   <!-- Runic: only when the pages declare no hosted regions. -->
-  <RunicDesktopRegionHost>false</RunicDesktopRegionHost>
+  <RaxDesktopRegionHost>false</RaxDesktopRegionHost>
   <!-- .NET: each gives something up, see the table above. -->
   <StackTraceSupport>false</StackTraceSupport>
   <InvariantGlobalization>true</InvariantGlobalization>
@@ -282,25 +282,25 @@ Runic Desktop executable, combine them:
 </PropertyGroup>
 ```
 
-with a reference to `Runic.Desktop.NativeServer` rather than `Runic.Desktop.Kestrel`, as the
+with a reference to `RunicArtifex.Desktop.NativeServer` rather than `RunicArtifex.Desktop.Kestrel`, as the
 template has.
 
 #### Development-only views and members
 
 A view that only development needs, such as a mock-control or diagnostics
 panel, can stay out of the published executable. Mark its ViewModel, or single
-properties and commands of another ViewModel, with `[RunicDevelopmentOnly]`
+properties and commands of another ViewModel, with `[RaxDevelopmentOnly]`
 (0.22):
 
 ```csharp
-[RunicDevelopmentOnly]
+[RaxDevelopmentOnly]
 public sealed partial class MockControlsViewModel : ObservableObject { /* ... */ }
 
 public sealed partial class OrdersViewModel : ObservableObject
 {
-    [ObservableProperty, RunicDevelopmentOnly] public partial string Diagnostics { get; set; } = "";
+    [ObservableProperty, RaxDevelopmentOnly] public partial string Diagnostics { get; set; } = "";
 
-    [RelayCommand, RunicDevelopmentOnly] private void InjectFault() { /* ... */ }
+    [RelayCommand, RaxDevelopmentOnly] private void InjectFault() { /* ... */ }
 }
 ```
 
@@ -314,11 +314,11 @@ when nothing else uses them (about 15 KB per ViewModel in the measurements of
 
 - Opening a Window or View of a marked ViewModel, or presenting it as content,
   throws an `InvalidOperationException` that names it and
-  `RunicDevelopmentOnlyViews`. Presenting it as content writes that exception
+  `RaxDevelopmentOnlyViews`. Presenting it as content writes that exception
   to the application's log once per window (event 1027
   `BridgeDevelopmentOnlyViewRemoved`), and the page's read of the presenting
   View fails with its message, which the page's error state shows. Present it
-  only when `RunicDevelopmentOnly.IsSupported`, which your own
+  only when `RaxDevelopmentOnly.IsSupported`, which your own
   development-only code can test as well.
 - A marked property is absent from the state, and the page cannot set or write
   it. A marked command, on its property or its `[RelayCommand]` method, and its
@@ -330,22 +330,22 @@ a publish may do: a marked member is an optional state member, and the
 documentation of a marked command notes that it may be unavailable. Marking a
 member changes the View's contract; marking a ViewModel does not.
 
-The MSBuild property `RunicDevelopmentOnlyViews` controls it: `auto`, the
+The MSBuild property `RaxDevelopmentOnlyViews` controls it: `auto`, the
 default, leaves the marked code out of optimized trimmed and NativeAOT publishes
 only (`Optimize` `true`, which Release sets), so a Debug NativeAOT build for
 testers keeps its development tools (since 0.25; before, `auto` left them out of
 every trimmed or NativeAOT publish); `true` keeps it in every publish. To leave
 the tools out of a Debug publish too, publish Release, or set `Optimize` to
 `true` for that publish. The feature switch is
-`Runic.Application.Views.DevelopmentOnlyViews`. Interactions and view requests
-cannot be development-only on their own (`RUNICBRIDGE072`): mark their
+`RunicArtifex.Application.Views.DevelopmentOnlyViews`. Interactions and view requests
+cannot be development-only on their own (`RAXBRIDGE072`): mark their
 ViewModel.
 
 #### Measuring your own application
 
-`dotnet runic size` publishes the application and writes a JSON report with
+`dotnet rax size` publishes the application and writes a JSON report with
 every published file and its size
-([Measure size](../tools/dotnet-runic/README.md#measure-size)). It publishes
+([Measure size](../tools/RunicArtifex.Tool/README.md#measure-size)). It publishes
 with `OptimizationPreference=Size` unless you pass
 `--property OptimizationPreference=Speed`; pass the other settings the same way
 to compare, for example `--property StackTraceSupport=false`.
@@ -361,14 +361,14 @@ two builds.
 
 The command fills manifests from the project file's identity: `ApplicationId`,
 `ApplicationTitle`, `Version`, `Description`, `PackageProjectUrl`,
-`RunicApplicationPublisher`, and the activation properties
-`RunicApplicationUrlSchemes`, `RunicApplicationFileTypes`,
-`RunicApplicationWebLinkHosts` and `RunicApplicationDBusActivatable`. It has a
+`RaxApplicationPublisher`, and the activation properties
+`RaxApplicationUrlSchemes`, `RaxApplicationFileTypes`,
+`RaxApplicationWebLinkHosts` and `RaxApplicationDBusActivatable`. It has a
 built-in copy of each manifest. A file with the same path in the project's
-`packaging/` directory (`RunicPackagingDirectory`) replaces the built-in one:
+`packaging/` directory (`RaxPackagingDirectory`) replaces the built-in one:
 `windows/AppxManifest.xml`, `macos/Info.plist`, `macos/entitlements.plist`,
 `linux/app.desktop`, `linux/app.metainfo.xml`, `linux/app.service` and
-`linux/flatpak.yml`. A project created with `dotnet new runic-app --packaging`
+`linux/flatpak.yml`. A project created with `dotnet new rax-app --packaging`
 has a copy of all of them to edit.
 
 Before you publish a Linux package, edit `linux/app.metainfo.xml`: set the
@@ -389,11 +389,11 @@ translated into, the first being its development language:
 
 ```xml
 <PropertyGroup>
-  <RunicApplicationLocales>en;de;pt-BR</RunicApplicationLocales>
+  <RaxApplicationLocales>en;de;pt-BR</RaxApplicationLocales>
 </PropertyGroup>
 <ItemGroup>
   <!-- Optional: the application's name and description in a language. -->
-  <RunicApplicationLocale Include="de" Name="Notizen" Description="Notizen für alle" />
+  <RaxApplicationLocale Include="de" Name="Notizen" Description="Notizen für alle" />
 </ItemGroup>
 ```
 
@@ -426,53 +426,53 @@ When two tags have the same Linux locale, the desktop entry and the metainfo
 still name it once. Its name is the `Name` of the first of those tags that has
 one, where the tags whose mapping keeps the whole tag (`zh-TW`, `es`) come
 before the others (`zh-Hant`, `es-419`), each in the order of
-`RunicApplicationLocales` and then the items. The description is chosen the same
+`RaxApplicationLocales` and then the items. The description is chosen the same
 way. So `zh-TW` wins over `zh-Hant` and `es` over `es-419`, and `zh-Hant` still
 names `zh_TW` when `zh-TW` has no name.
 
 A project created before 0.17 has manifests in `packaging/` without these
-fields. Once it sets the languages, the command fails with `RAPPPKG1006`,
+fields. Once it sets the languages, the command fails with `RAXPKG1006`,
 names the override file and the field, and says where to add it, rather than shipping a package that declares English
 only.
 
 An application that uses Runic Translations 0.15 or later needs no list: when
-the project doesn't set `RunicApplicationLocales`, Runic.Translations.Build adds
-the languages of its `runic.json` as `RunicApplicationLocale` items,
+the project doesn't set `RaxApplicationLocales`, RunicArtifex.Translations.Build adds
+the languages of its `rax.json` as `RaxApplicationLocale` items,
 `baseLocale` first as the development language, then `locales`, without
 `pseudoLocales`. A project that sets the property keeps exactly its value, its
 own items still give a language its name and description, and several
-`runic.json` files add their languages in item order. Set
-`RunicTranslationsFillApplicationLocales` to `false` to turn this off
-([Runic.Translations.Build](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/packages/dotnet/Runic.Translations.Build/README.md)).
+`rax.json` files add their languages in item order. Set
+`RaxTranslationsFillApplicationLocales` to `false` to turn this off
+([RunicArtifex.Translations.Build](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/packages/dotnet/Runic.Translations.Build/README.md)).
 
 ## The application icon
 
-An application supplies one icon: `RunicPackageIcon`, by default
+An application supplies one icon: `RaxPackageIcon`, by default
 `icons/icon.png`, a square PNG of 512 px (at least 256 px; 1024 px for the Mac
 App Store), with an optional `icon.svg` beside it for Linux. The packages make
 their icons from it, and since 0.23 the build derives the rest:
 
 | Where | What Runic derives | When |
 | --- | --- | --- |
-| Windows executable | `obj/<configuration>/<framework>/runic-icon/application.ico` with 16, 20, 24, 32, 40, 48 and 64 px as 32-bit bitmaps and 256 px as PNG, used as `ApplicationIcon`: the icon in Explorer and on the taskbar, embedded in the managed assembly, the application host and the NativeAOT executable | Every build of an executable whose project sets no `ApplicationIcon` or `Win32Resource` |
+| Windows executable | `obj/<configuration>/<framework>/rax-icon/application.ico` with 16, 20, 24, 32, 40, 48 and 64 px as 32-bit bitmaps and 256 px as PNG, used as `ApplicationIcon`: the icon in Explorer and on the taskbar, embedded in the managed assembly, the application host and the NativeAOT executable | Every build of an executable whose project sets no `ApplicationIcon` or `Win32Resource` |
 | Windows windows | A Runic Desktop window without `IconFile` takes its large and small icon from the executable's icon resource, or from the application's assembly when the process is `dotnet app.dll`; nothing is shipped for it | At run time |
-| macOS development bundle | `Contents/Resources/icon.icns` with `CFBundleIconFile`, PNG entries of the sizes `iconutil` writes, up to the icon's size, so the Dock shows the icon during `dotnet run` | `dotnet run` on a Mac ([development bundle](../packages/dotnet/Runic.Platform.MacOS/README.md#development-bundle)) |
-| macOS outside a bundle | A Runic Desktop window without `IconFile` sets the PNG, copied beside the executable as `runic-application-icon.png`, as the application's icon when the process has no bundle icon, such as `dotnet app.dll` | Builds that can run on macOS (no `RuntimeIdentifier`, or `osx-*`) |
+| macOS development bundle | `Contents/Resources/icon.icns` with `CFBundleIconFile`, PNG entries of the sizes `iconutil` writes, up to the icon's size, so the Dock shows the icon during `dotnet run` | `dotnet run` on a Mac ([development bundle](../packages/dotnet/RunicArtifex.Platform.MacOS/README.md#development-bundle)) |
+| macOS outside a bundle | A Runic Desktop window without `IconFile` sets the PNG, copied beside the executable as `rax-application-icon.png`, as the application's icon when the process has no bundle icon, such as `dotnet app.dll` | Builds that can run on macOS (no `RuntimeIdentifier`, or `osx-*`) |
 
-The `.ico` and `.icns` are written by managed code in `Runic.Platform`'s build
+The `.ico` and `.icns` are written by managed code in `RunicArtifex.Platform`'s build
 files, without native libraries or tools such as ImageMagick, `sips` or
 `iconutil`, so a Linux build, a Windows build, a Mac and a Nix build write the
 same bytes. Every standard PNG works: each colour type and bit depth, palette
 transparency (`tRNS`) and interlaced images. The sizes are scaled down with an
 area filter in premultiplied alpha, so transparent pixels add no colour to the
 edges. An icon that is not square, smaller than 256 px or no readable PNG is a
-build warning ([`RUNICICON001`](diagnostics.md#runicicon001) to
-[`RUNICICON003`](diagnostics.md#runicicon003)), and the build goes on without
+build warning ([`RAXICON001`](diagnostics.md#raxicon001) to
+[`RAXICON003`](diagnostics.md#raxicon003)), and the build goes on without
 it.
 
 GTK takes a window's icon from the icon theme by the application ID, as before:
 the installed packages put the icon there. To use an `.ico` of your own, set
-`ApplicationIcon`; `RunicApplicationIconGenerationEnabled=false` turns all of
+`ApplicationIcon`; `RaxApplicationIconGenerationEnabled=false` turns all of
 the above off.
 
 ## Windows
@@ -482,11 +482,11 @@ finds them on `PATH` or in the newest `Windows Kits\10\bin\<version>\<arch>`
 folder.
 
 Windows installs only signed MSIX packages. The package's `Publisher`
-(`RunicApplicationPublisher`, or `--publisher`) must equal the subject of the
+(`RaxApplicationPublisher`, or `--publisher`) must equal the subject of the
 certificate that signs it:
 
 - **A PFX file:** `--certificate app.pfx`, with its password in the
-  `RUNIC_SIGNING_PASSWORD` environment variable. The command never prints the
+  `RAX_SIGNING_PASSWORD` environment variable. The command never prints the
   password.
 - **The certificate store or a hardware token:** `--thumbprint <sha1>`.
 - **A timestamp,** so the signature outlives the certificate:
@@ -534,9 +534,9 @@ In CI, import the certificate into a temporary keychain first (for example with
 and the notarization key in your CI system's secrets.
 The bundle is for Apple silicon (`osx-arm64`). Runic does not target Intel
 Macs: `--runtime osx-x64` and universal bundles (`osx-arm64,osx-x64`), which
-0.11 made with `lipo`, are refused with `RAPPPKG1004`.
+0.11 made with `lipo`, are refused with `RAXPKG1004`.
 
-Universal links for `RunicApplicationWebLinkHosts` need the
+Universal links for `RaxApplicationWebLinkHosts` need the
 `com.apple.developer.associated-domains` entitlement and a provisioning
 profile, which an ad-hoc signature cannot carry. Add the entitlement to your
 `macos/entitlements.plist` override and pass the profile with
@@ -544,7 +544,7 @@ profile, which an ad-hoc signature cannot carry. Add the entitlement to your
 
 ### File types
 
-Each extension in `RunicApplicationFileTypes` becomes a document type in
+Each extension in `RaxApplicationFileTypes` becomes a document type in
 `Info.plist`. A type the application does not own must not claim the `Owner`
 rank, or macOS treats the application as the creator of every `.txt` or `.png`
 file. The command therefore distinguishes:
@@ -565,8 +565,8 @@ Two properties adjust it:
 
 | Property | Default | Purpose |
 | --- | --- | --- |
-| `RunicMacFileTypeIdentifiers` | none | `.extension=identifier` pairs, separated by `;`, for types that another application or the system declares but the list above does not know, such as `.log=public.log` or `.sketch=com.bohemiancoding.sketch.drawing.single`. The bundle imports their declaration (unless it is one of the system types above) and uses the handler rank. |
-| `RunicMacFileTypeHandlerRank` | `Alternate` | `Default` asks to be the default application for the types the application does not own. |
+| `RaxMacFileTypeIdentifiers` | none | `.extension=identifier` pairs, separated by `;`, for types that another application or the system declares but the list above does not know, such as `.log=public.log` or `.sketch=com.bohemiancoding.sketch.drawing.single`. The bundle imports their declaration (unless it is one of the system types above) and uses the handler rank. |
+| `RaxMacFileTypeHandlerRank` | `Alternate` | `Default` asks to be the default application for the types the application does not own. |
 
 ### Camera and microphone
 
@@ -578,15 +578,15 @@ entitlement. Set the explanation, which macOS shows when it first asks the
 user:
 
 ```xml
-<RunicMacCameraUsageDescription>Notes shows your camera in video notes.</RunicMacCameraUsageDescription>
-<RunicMacMicrophoneUsageDescription>Notes records voice notes.</RunicMacMicrophoneUsageDescription>
+<RaxMacCameraUsageDescription>Notes shows your camera in video notes.</RaxMacCameraUsageDescription>
+<RaxMacMicrophoneUsageDescription>Notes records voice notes.</RaxMacMicrophoneUsageDescription>
 ```
 
 Each adds `NSCameraUsageDescription` or `NSMicrophoneUsageDescription`
 (the `{{UsageDescriptions}}` field of `macos/Info.plist`) and
 `com.apple.security.device.camera` or `com.apple.security.device.audio-input`
 (the `{{Entitlements}}` field of `macos/entitlements.plist`). An override
-without the field fails with `RAPPPKG1006` rather than shipping a bundle that
+without the field fails with `RAXPKG1006` rather than shipping a bundle that
 cannot use the device. Without the properties, WKWebView rejects
 `getUserMedia` with `NotAllowedError` and macOS never asks the user, even with
 the `MediaCapture` grant; an application whose own code opens the device
@@ -594,7 +594,7 @@ without a usage description is terminated by macOS.
 
 ### App Sandbox and the Mac App Store
 
-Sandboxing is opt-in. `--sandbox`, or `<RunicMacSandbox>true</RunicMacSandbox>`
+Sandboxing is opt-in. `--sandbox`, or `<RaxMacSandbox>true</RaxMacSandbox>`
 in the project, signs the bundle with these entitlements:
 
 | Entitlement | Why Runic needs it |
@@ -607,7 +607,7 @@ in the project, signs the bundle with these entitlements:
 
 The command fills them into `macos/entitlements.plist` where the template has
 `{{Entitlements}}`. An override without that field must list the keys itself:
-with `--sandbox`, a missing key is `RAPPPKG1006` rather than a bundle that
+with `--sandbox`, a missing key is `RAXPKG1006` rather than a bundle that
 silently runs unsandboxed. Add other entitlements your application needs to the
 override; the camera and microphone entitlements come
 from their usage descriptions (see above). A window whose
@@ -620,16 +620,16 @@ them. Without it a download fails and nothing is saved.
 In the sandbox the application reaches its container, the files the user
 selected or dropped, and bookmarked files; privileged actions and volume
 management are not available, and a document app cannot create sibling files
-such as lock files ([Runic.Platform.MacOS: App Sandbox](../packages/dotnet/Runic.Platform.MacOS/README.md#app-sandbox)).
+such as lock files ([RunicArtifex.Platform.MacOS: App Sandbox](../packages/dotnet/RunicArtifex.Platform.MacOS/README.md#app-sandbox)).
 Sandbox an application when it needs none of those, or when you ship it in the
 Mac App Store.
 
 For the Mac App Store, add these to the sandboxed build:
 
-1. `<RunicMacApplicationCategory>public.app-category.productivity</RunicMacApplicationCategory>`
+1. `<RaxMacApplicationCategory>public.app-category.productivity</RaxMacApplicationCategory>`
    (one of Apple's `public.app-category.*` identifiers), which becomes
    `LSApplicationCategoryType`; App Store Connect rejects a bundle without it.
-2. A 1024 px `RunicPackageIcon`: the icon set includes the 512 px icon at 2x,
+2. A 1024 px `RaxPackageIcon`: the icon set includes the 512 px icon at 2x,
    which the App Store requires, scaled up from a 512 px source.
 3. An **Apple Distribution** certificate (or **3rd Party Mac Developer
    Application**) for `--sign`, and a Mac App Store provisioning profile for
@@ -638,14 +638,14 @@ For the Mac App Store, add these to the sandboxed build:
    `Contents/embedded.provisionprofile` and adds its
    `com.apple.application-identifier` and
    `com.apple.developer.team-identifier` to the entitlements; a profile for
-   another application is `RAPPPKG1006`.
+   another application is `RAXPKG1006`.
 4. `--pkg` with `--installer-sign "3rd Party Mac Developer Installer: …"`:
    `productbuild` writes `<name>-<version>.pkg`, which installs the bundle in
    `/Applications`, signed with your installer certificate. Upload it with
    Apple's Transporter app; Runic uploads nothing.
 
 ```sh
-dotnet runic package macos --sandbox \
+dotnet rax package macos --sandbox \
   --sign "Apple Distribution: Example Ltd (TEAMID)" \
   --provisioning-profile Notes_Mac_App_Store.provisionprofile \
   --pkg --installer-sign "3rd Party Mac Developer Installer: Example Ltd (TEAMID)"
@@ -660,7 +660,7 @@ not set it.
 Outside the App Store, `--pkg` with a **Developer ID Installer** identity
 writes an installer package that `--notary-profile` notarizes and staples like
 the disk image. A `.pkg` without `--installer-sign` is unsigned
-(`RAPPPKG2001`): it installs on the Mac that built it, for testing.
+(`RAXPKG2001`): it installs on the Mac that built it, for testing.
 
 Runic's CI packages a sandboxed Runic Desktop application with `--pkg`,
 ad-hoc signed and with an unsigned installer package, and runs it in the
@@ -680,7 +680,7 @@ flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/fl
 ```
 
 The GNOME runtime provides GTK 4 and WebKitGTK 6, so the project needs the GTK 4
-backend (`Runic.Desktop.Gtk4`, `dotnet new runic-app --linux-gtk 4`). The sandbox
+backend (`RunicArtifex.Desktop.Gtk4`, `dotnet new rax-app --linux-gtk 4`). The sandbox
 gets network access because Runic serves the page to the WebView over loopback.
 
 `--gpg-sign <key id>` signs the repository and the bundle with your key. Serve
@@ -694,11 +694,11 @@ Install `appimagetool` from the
 `PATH`, and put the matching AppImage runtime (`runtime-x86_64` or
 `runtime-aarch64` from the
 [type2-runtime releases](https://github.com/AppImage/type2-runtime/releases))
-beside it, or name the runtime file with `RUNIC_APPIMAGE_RUNTIME`. The command
+beside it, or name the runtime file with `RAX_APPIMAGE_RUNTIME`. The command
 then downloads nothing while packaging. If `appstreamcli` is installed, the
 command validates the metainfo with `appstreamcli validate --no-net`, as the
-Flatpak target does, and a rejected metainfo is `RAPPPKG1006`; without it the
-metainfo is not validated (`RAPPPKG2003`). appimagetool's own AppStream check,
+Flatpak target does, and a rejected metainfo is `RAXPKG1006`; without it the
+metainfo is not validated (`RAXPKG2003`). appimagetool's own AppStream check,
 which fetches the metainfo's URLs, is turned off (`--no-appstream`), so an
 offline machine or an unreachable URL does not fail the package. On a machine
 without FUSE 2, set
@@ -725,7 +725,7 @@ file with GPG and publish the signature beside it.
 Install `dpkg` (Debian and Ubuntu have it; `desktop-file-utils` adds the desktop
 entry check). The package depends on the distribution's GTK and WebKitGTK:
 `libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0`, or `libgtk-4-1,
-libwebkitgtk-6.0-4` for a project that references `Runic.Desktop.Gtk4`. Ubuntu
+libwebkitgtk-6.0-4` for a project that references `RunicArtifex.Desktop.Gtk4`. Ubuntu
 24.04 and Debian 13 have these packages.
 
 A deb itself is not signed: apt checks the signature of the repository that
@@ -747,7 +747,7 @@ with `rpm --import`.
 ## Flathub
 
 Flathub builds every application from source in its own sandbox, without
-network access, and signs its repository itself. `dotnet runic package flathub`
+network access, and signs its repository itself. `dotnet rax package flathub`
 writes the manifest for that build; you submit it from your own account (Runic
 submits nothing). The manifest directory holds:
 
@@ -778,8 +778,8 @@ The project needs lock files that list everything the build restores:
 Then generate the manifest for the commit or tag you submit:
 
 ```sh
-dotnet runic package flathub --git-url https://github.com/example/notes.git --git-tag v1.2.0
-dotnet runic package flathub --git-url https://github.com/example/notes.git --git-tag v1.2.0 --build   # on Linux
+dotnet rax package flathub --git-url https://github.com/example/notes.git --git-tag v1.2.0
+dotnet rax package flathub --git-url https://github.com/example/notes.git --git-tag v1.2.0 --build   # on Linux
 ```
 
 The command restores the NativeAOT graph for both architectures in locked mode
@@ -811,9 +811,9 @@ restore the project to find its packages.
 
 ## Snap
 
-Snap is not a `dotnet runic package` target. This recipe packs the deb's staged
+Snap is not a `dotnet rax package` target. This recipe packs the deb's staged
 tree into a strict snap on `core24` with the `gnome` extension, which provides
-GTK 3, GTK 4 and WebKitGTK. Run `dotnet runic package deb` first, then extract
+GTK 3, GTK 4 and WebKitGTK. Run `dotnet rax package deb` first, then extract
 the package next to `snap/snapcraft.yaml`:
 
 ```sh
@@ -880,14 +880,14 @@ depends on how it was installed:
 For a direct download, [Velopack](https://docs.velopack.io/) installs, updates
 and restarts a .NET application on Windows, macOS and Linux. It packs a
 `dotnet publish` output, which includes the frontend's `www/` web root, instead
-of `dotnet runic package`, so ship one or the other for a given platform. Run
+of `dotnet rax package`, so ship one or the other for a given platform. Run
 Velopack's hooks first in `Main`, before the Runic host starts:
 
 ```csharp
 using Velopack;
 
 VelopackApp.Build().Run();
-return RunicDesktopHost.Run(provider, async host => { /* windows */ });
+return RaxDesktopHost.Run(provider, async host => { /* windows */ });
 ```
 
 Check for an update from a ViewModel command or a background service, and let

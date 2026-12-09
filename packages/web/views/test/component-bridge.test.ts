@@ -22,7 +22,7 @@ test("connectComponentBridge offers the token as its subprotocol, sends requests
     await until(() => bridge.isConnected(), "The bridge did not connect.");
     assert.deepEqual(states, [false, true]);
     assert.equal(guest.upgrades.length, 1);
-    assert.equal(guest.upgrades[0]!.protocols, `runic-desktop.${guest.token}`);
+    assert.equal(guest.upgrades[0]!.protocols, `rax-desktop.${guest.token}`);
     // The token check carries no window token: the component token admitted the socket.
     await until(() => guest.checks.length === 1, "No token check arrived.");
     assert.deepEqual(guest.checks, [0]);

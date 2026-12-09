@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 // A dialog answers through its entry: CompleteAsync(true) is the result, DismissAsync ends it without one.
 public sealed class ConfirmViewModel : ObservableObject, INavigationInitialize<string>

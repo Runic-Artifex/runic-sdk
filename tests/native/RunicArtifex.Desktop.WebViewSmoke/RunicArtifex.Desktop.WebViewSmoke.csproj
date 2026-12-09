@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+    <!-- The application icon (sdk#1207): without an ApplicationIcon, the build derives the window icons from it. -->
+    <RaxPackageIcon>../../../tools/RunicArtifex.Application.Templates/content/rax-app/icons/icon.png</RaxPackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="windows-loopback.cs" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop/RunicArtifex.Desktop.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Windows/RunicArtifex.Platform.Windows.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.MacOS/RunicArtifex.Platform.MacOS.csproj" />
+  </ItemGroup>
+</Project>

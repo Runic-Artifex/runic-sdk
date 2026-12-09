@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { caseHash, sameFormat, type Case } from "../core";
 
-export const VECTOR_FORMAT = "runic.assets.vector/1";
+export const VECTOR_FORMAT = "rax.assets.vector/1";
 
 export function loadAssetsCorpus(root: string): Case[] {
   const cases: Case[] = [];

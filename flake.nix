@@ -15,28 +15,28 @@
       forAllSystems = nixpkgs.lib.genAttrs supportedSystems;
     in
     {
-      # Packaging Runic applications: buildRunicApplication, mkDevShell and the NixOS and Home Manager modules.
+      # Packaging Runic applications: buildRunicArtifexApplication, mkDevShell and the NixOS and Home Manager modules.
       # See nix/README.md.
       lib = import ./nix/lib;
-      # nix run github:Runic-Artifex/runic-sdk/v<version>#create -- MyApp --nix: Runic.Create without a .NET SDK on the
+      # nix run github:Runic-Artifex/sdk/v<version>#create -- MyApp --nix: RunicArtifex.Create without a .NET SDK on the
       # machine. See nix/README.md.
       apps = forAllSystems (system: {
         create = {
           type = "app";
           program = nixpkgs.lib.getExe self.packages.${system}.create;
-          meta.description = "Create a Runic application with Runic.Create";
+          meta.description = "Create a Runic application with RunicArtifex.Create";
         };
       });
-      overlays.default = final: prev: { buildRunicApplication = self.lib.buildRunicApplication final; };
-      nixosModules.runic-applications = import ./nix/modules/nixos.nix;
-      homeManagerModules.runic-applications = import ./nix/modules/home-manager.nix;
+      overlays.default = final: prev: { buildRunicArtifexApplication = self.lib.buildRunicArtifexApplication final; };
+      nixosModules.rax-applications = import ./nix/modules/nixos.nix;
+      homeManagerModules.rax-applications = import ./nix/modules/home-manager.nix;
 
-      # The status-icon example built with buildRunicApplication, under JIT and NativeAOT.
+      # The status-icon example built with buildRunicArtifexApplication, under JIT and NativeAOT.
       checks.x86_64-linux =
         let
           examples = import ./nix/examples.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
-            runic = self.lib;
+            runic-artifex = self.lib;
           };
         in
         {
@@ -48,19 +48,19 @@
           example-privileged-smoke = examples.privileged-smoke;
           builder-test-runner = import ./nix/tests/test-runner.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
-            runic = self.lib;
+            runic-artifex = self.lib;
           };
         }
         // nixpkgs.lib.mapAttrs' (name: nixpkgs.lib.nameValuePair (if name == "default" then "builder-dotnet-tools" else "builder-dotnet-tools-${name}")) (
           import ./nix/tests/dotnet-tools.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
-            runic = self.lib;
+            runic-artifex = self.lib;
           }
         )
         // {
           builder-completions = import ./nix/tests/completions.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
-            runic = self.lib;
+            runic-artifex = self.lib;
           };
           home-manager-module = import ./nix/tests/modules.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
@@ -70,17 +70,17 @@
           # run that creates a project, which needs nuget.org.
           create = self.packages.x86_64-linux.create;
           # Builds the experimental native Desktop server and runs its Rust tests (X1).
-          native-server = self.packages.x86_64-linux.runic-server;
+          native-server = self.packages.x86_64-linux.runic-artifex-server;
           builder-file-types = import ./nix/tests/file-types.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
-            runic = self.lib;
+            runic-artifex = self.lib;
           };
           builder-desktop-integration = import ./nix/tests/desktop-integration.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
           };
           builder-locks = import ./nix/tests/locks.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
-            runic = self.lib;
+            runic-artifex = self.lib;
           };
           builder-without-speech-synthesis = import ./nix/tests/speech-synthesis.nix {
             pkgs = import nixpkgs { system = "x86_64-linux"; };
@@ -96,7 +96,7 @@
       # or notification therefore cannot accidentally be served by the host
       # desktop's preferred backend.
       nixosConfigurations = {
-        runic-headless-gnome = nixpkgs.lib.nixosSystem {
+        runic-artifex-headless-gnome = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           modules = [
             "${nixpkgs}/nixos/modules/virtualisation/nspawn-container"
@@ -104,18 +104,18 @@
             ./nixos/portal-container/gnome.nix
           ];
         };
-        runic-headless-kde = nixpkgs.lib.nixosSystem {
+        runic-artifex-headless-kde = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs.runicXorg = false;
+          specialArgs.runicArtifexXorg = false;
           modules = [
             "${nixpkgs}/nixos/modules/virtualisation/nspawn-container"
             "${nixpkgs}/nixos/modules/virtualisation/guest-networking-options.nix"
             ./nixos/portal-container/kde.nix
           ];
         };
-        runic-headless-kde-xorg = nixpkgs.lib.nixosSystem {
+        runic-artifex-headless-kde-xorg = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs.runicXorg = true;
+          specialArgs.runicArtifexXorg = true;
           modules = [
             "${nixpkgs}/nixos/modules/virtualisation/nspawn-container"
             "${nixpkgs}/nixos/modules/virtualisation/guest-networking-options.nix"
@@ -129,10 +129,10 @@
       packages = forAllSystems (system:
         let pkgs = import nixpkgs { inherit system; };
         in {
-          # Runic.Create with a .NET SDK from nixpkgs, for `nix run .#create`; see nix/create.nix.
+          # RunicArtifex.Create with a .NET SDK from nixpkgs, for `nix run .#create`; see nix/create.nix.
           create = import ./nix/create.nix { inherit pkgs; };
-          # The experimental native Desktop server (native/, X1) from source; see nix/runic-server.nix.
-          runic-server = import ./nix/runic-server.nix { inherit pkgs; };
+          # The experimental native Desktop server (native/, X1) from source; see nix/runic-artifex-server.nix.
+          runic-artifex-server = import ./nix/runic-artifex-server.nix { inherit pkgs; };
           # Status icon checks on Plasma and Waybar; see nixos/status-icon.
           status-icon-plasma = (import ./nixos/status-icon { inherit pkgs; }).plasma;
           status-icon-waybar = (import ./nixos/status-icon { inherit pkgs; }).waybar;
@@ -151,7 +151,7 @@
           # A packaged application installed through the NixOS module; see nixos/packaging.
           packaging-nixos = import ./nixos/packaging { inherit pkgs self; };
           desktop-flatpak-tools = pkgs.buildEnv {
-            name = "runic-desktop-flatpak-tools";
+            name = "runic-artifex-desktop-flatpak-tools";
             paths = [ pkgs.flatpak pkgs.bash pkgs.coreutils pkgs.nix ];
           };
           vm-whisper-model = pkgs.fetchurl {
@@ -185,7 +185,7 @@
           # AT-SPI 2.60.6 leaks a DBusMessage whenever WebKit embeds an accessibility
           # tree. Preserve accessibility and release the sender's owned reference.
           # Remove this patch when the locked upstream source includes the fix.
-          atSpiForRunic = pkgs.at-spi2-core.overrideAttrs (old: {
+          atSpiForRax = pkgs.at-spi2-core.overrideAttrs (old: {
             patches = (old.patches or [ ]) ++ [ ./eng/native/at-spi2-core-release-embedded-message.patch ];
           });
           bunArchive =
@@ -255,7 +255,7 @@
             '';
           };
           linuxRuntimePackages = with pkgs; lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-            atSpiForRunic
+            atSpiForRax
             chromium
             gtk3
             gtk4
@@ -322,7 +322,7 @@
             DOTNET_CLI_TELEMETRY_OPTOUT = "1";
             DOTNET_NOLOGO = "1";
             DOTNET_ROOT = "${dotnet}/share/dotnet";
-            RUNIC_CI_ACT = "${actForCi}/bin/act";
+            RAX_CI_ACT = "${actForCi}/bin/act";
             DisableImplicitLibraryPacksFolder = "true";
             # Browser and WebKit tests lay out text and fail without fonts (elements without text have no size).
             # Pin them instead of reading the host's fontconfig, which a container or CI image may not have.

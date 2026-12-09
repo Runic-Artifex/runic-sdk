@@ -8,7 +8,7 @@ import {
   type MenuBarState,
 } from "@runic-artifex/views";
 import { releaseWithScope } from "./scope.js";
-import { useRunicInstance } from "./instance.js";
+import { useRaxInstance } from "./instance.js";
 
 export type {
   MenuBarEntry,
@@ -59,12 +59,12 @@ export function useMenuBar(options: UseMenuBarOptions = {}): MenuBarHandle {
     }));
     return {
       state,
-      invoke: () => Promise.reject(new BridgeError("unavailable", "The menu bar is not followed during server rendering.", { route: "runic.menu-bar" })),
+      invoke: () => Promise.reject(new BridgeError("unavailable", "The menu bar is not followed during server rendering.", { route: "rax.menu-bar" })),
       handleKeyDown: () => false,
     };
   }
   // The menu bar of the component's Runic instance.
-  const controller = useRunicInstance().run(() => createMenuBarController(controllerOptions));
+  const controller = useRaxInstance().run(() => createMenuBarController(controllerOptions));
   const state = shallowRef(controller.current);
   controller.subscribe(() => { state.value = controller.current; });
   if (onRequest) controller.onRequest(onRequest);

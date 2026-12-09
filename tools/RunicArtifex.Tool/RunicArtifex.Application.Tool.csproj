@@ -1,0 +1,80 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../eng/build/application.props" />
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <AssemblyName>RunicArtifex.Tool</AssemblyName>
+    <RootNamespace>RunicArtifex.Application.Tool</RootNamespace>
+    <PackageId>RunicArtifex.Tool</PackageId>
+    <Description>Generated-command development coordination for Runic Views Window projects.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>rax</ToolCommandName>
+    <!-- Build tool: run on a newer .NET runtime when the 10.0 runtime is absent (#614). With 10.0 installed it still runs on 10.0. -->
+    <RollForward>Major</RollForward>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Faults link to their catalog entry at the release tag. -->
+    <RaxGenerateReleaseLinks>true</RaxGenerateReleaseLinks>
+    <!-- LibraryImport for the signals that stop the application gracefully. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- assets pack compiles the packer's command source as a subcommand (AssetPackCommand.cs). -->
+    <DefineConstants>$(DefineConstants);RAX_ASSETS_PACK_SUBCOMMAND</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Update="README.md" Pack="true" PackagePath="\" />
+    <!-- The unpacked Runic DevTools extension (DevToolsExtension.cs): beside the tool's assembly, so its path is stable.
+         Its manifest is stamped with the package version (RaxStampDevToolsExtensionManifest). -->
+    <None Update="devtools-extension/**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Remove="devtools-extension/manifest.json" />
+    <EmbeddedResource Include="metadata/rax.compatibility-set.json"
+                      LogicalName="RunicArtifex.Application.Tool.rax.compatibility-set.json" />
+    <PackageReference Include="RunicArtifex.CommandLine" />
+    <ProjectReference Include="../../packages/dotnet/RunicArtifex.Assets/RunicArtifex.Assets.csproj" />
+    <Compile Include="../RunicArtifex.Assets.Packer/AssetPackCommand.cs" Link="Shared/AssetPackCommand.cs" />
+  </ItemGroup>
+  <!-- package: the rax-app template's manifests are the embedded defaults that a project's packaging directory overrides. -->
+  <ItemGroup>
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/windows/AppxManifest.xml" LogicalName="RunicArtifex.Application.Tool.Packaging.windows.AppxManifest.xml" />
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/macos/Info.plist" LogicalName="RunicArtifex.Application.Tool.Packaging.macos.Info.plist" />
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/macos/entitlements.plist" LogicalName="RunicArtifex.Application.Tool.Packaging.macos.entitlements.plist" />
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/linux/app.desktop" LogicalName="RunicArtifex.Application.Tool.Packaging.linux.app.desktop" />
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/linux/app.metainfo.xml" LogicalName="RunicArtifex.Application.Tool.Packaging.linux.app.metainfo.xml" />
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/linux/app.service" LogicalName="RunicArtifex.Application.Tool.Packaging.linux.app.service" />
+    <EmbeddedResource Include="../RunicArtifex.Application.Templates/content/rax-app/packaging/linux/flatpak.yml" LogicalName="RunicArtifex.Application.Tool.Packaging.linux.flatpak.yml" />
+    <Compile Include="../../packages/dotnet/RunicArtifex.Desktop/Internal/Gtk4NativeLibraries.cs" Link="Shared/Gtk4NativeLibraries.cs" />
+    <Compile Include="../../packages/dotnet/RunicArtifex.Desktop/Internal/Gtk3NativeLibraries.cs" Link="Shared/Gtk3NativeLibraries.cs" />
+  </ItemGroup>
+  <Import Project="../../eng/build/application.targets" />
+  <!--
+    The DevTools extension's manifest with the package version. A Chrome manifest version is one to four dot-separated
+    integers (0-65535), so X.Y.Z stays X.Y.Z and a prerelease X.Y.Z-label.N becomes X.Y.Z.N (its last numeric
+    identifier, else 0); "version_name", which chrome://extensions shows, keeps the full package version. The source
+    manifest's "0.0.0" is the placeholder this replaces.
+  -->
+  <Target Name="RaxStampDevToolsExtensionManifest" BeforeTargets="AssignTargetPaths">
+    <PropertyGroup>
+      <_RaxDevToolsManifestSource>$(MSBuildProjectDirectory)/devtools-extension/manifest.json</_RaxDevToolsManifestSource>
+      <_RaxDevToolsManifest>$(IntermediateOutputPath)devtools-extension/manifest.json</_RaxDevToolsManifest>
+      <_RaxDevToolsCore>$([System.Text.RegularExpressions.Regex]::Match('$(PackageVersion)', '^\d+\.\d+\.\d+').Value)</_RaxDevToolsCore>
+      <_RaxDevToolsPrerelease>$([System.Text.RegularExpressions.Regex]::Replace('$(PackageVersion)', '^\d+\.\d+\.\d+-(?:.*?\.)?(\d+)(?:\+.*)?$', '$1'))</_RaxDevToolsPrerelease>
+      <_RaxDevToolsVersion Condition="'$(_RaxDevToolsPrerelease)' != '$(PackageVersion)'">$(_RaxDevToolsCore).$(_RaxDevToolsPrerelease)</_RaxDevToolsVersion>
+      <_RaxDevToolsVersion Condition="'$(_RaxDevToolsVersion)' == '' and $(PackageVersion.Contains('-'))">$(_RaxDevToolsCore).0</_RaxDevToolsVersion>
+      <_RaxDevToolsVersion Condition="'$(_RaxDevToolsVersion)' == ''">$(_RaxDevToolsCore)</_RaxDevToolsVersion>
+      <_RaxDevToolsManifestText>$([System.IO.File]::ReadAllText('$(_RaxDevToolsManifestSource)').Replace('"version": "0.0.0",', '"version": "$(_RaxDevToolsVersion)",
+  "version_name": "$(PackageVersion)",'))</_RaxDevToolsManifestText>
+    </PropertyGroup>
+    <Error Condition="'$(_RaxDevToolsCore)' == '' or !$(_RaxDevToolsManifestText.Contains('&quot;version_name&quot;'))"
+           Text="The DevTools extension's manifest could not be stamped with version '$(PackageVersion)'." />
+    <WriteLinesToFile File="$(_RaxDevToolsManifest)" Lines="$(_RaxDevToolsManifestText)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+    <ItemGroup>
+      <None Include="$(_RaxDevToolsManifest)" Link="devtools-extension/manifest.json"
+            CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+      <FileWrites Include="$(_RaxDevToolsManifest)" />
+    </ItemGroup>
+  </Target>
+  <ItemGroup>
+    <PackageReference Include="RunicArtifex.CommandLine.Spectre" />
+  </ItemGroup>
+</Project>

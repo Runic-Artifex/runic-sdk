@@ -1,12 +1,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { waitForBridge, type RunicBridgeClient } from "../dist/index.js";
+import { waitForBridge, type RaxBridgeClient } from "../dist/index.js";
 import { connectView } from "../dist/generated.js";
 import * as bridgeWire from "../dist/wire.js";
 
 type State = { readonly count: number; readonly title: string };
 const members = { count: (value: unknown) => bridgeWire.integer(value, 0, 1000), title: bridgeWire.string };
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 const tick = (ms = 0) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -18,7 +18,7 @@ function installBridge() {
   let revision = 0;
   // A command's reply: its revision, after the frame that published it.
   const commandReplies: ((value: string) => void)[] = [];
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => connected,
     onConnectionChange(report) { connection.add(report); report(connected); return () => { connection.delete(report); }; },
     onMessage(next) { listener = next; return () => { listener = undefined; }; },
@@ -35,7 +35,7 @@ function installBridge() {
   };
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   const frame = (changes: object[]) => {
     listener!(JSON.stringify({ kind: "frame", route: "page", baseRevision: revision, revision: revision + 1, changes }));
     revision++;

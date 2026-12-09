@@ -6,7 +6,7 @@ using DynamicData.Reactive;
 using DynamicData.Reactive.Binding;
 using ReactiveUI;
 using ReactiveUI.Reactive;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace DynamicDataReactiveProof;
 
@@ -34,7 +34,7 @@ public sealed class ReactiveRowsViewModel : ReactiveObject, IDisposable
             .Subscribe();
     }
 
-    [RunicCollection(nameof(ReactiveRow.Id))]
+    [RaxCollection(nameof(ReactiveRow.Id))]
     public ReadOnlyObservableCollection<ReactiveRow> Rows { get; }
 
     public int TotalCount { get => _totalCount; private set => this.RaiseAndSetIfChanged(ref _totalCount, value); }
@@ -48,4 +48,4 @@ public sealed class ReactiveRowsViewModel : ReactiveObject, IDisposable
     }
 }
 
-public sealed partial class ReactiveRowsWindow : RunicWindow<ReactiveRowsViewModel>;
+public sealed partial class ReactiveRowsWindow : RaxWindow<ReactiveRowsViewModel>;

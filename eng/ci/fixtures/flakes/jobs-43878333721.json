@@ -6,10 +6,10 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-16T13:50:16Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43878333721/job/133340701096",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43878333721/job/133340701096",
    "steps": [
     {
-     "name": "Test vite-plugin-runic on Node 26",
+     "name": "Test vite-plugin-rax on Node 26",
      "conclusion": "failure"
     }
    ]
@@ -20,10 +20,10 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-16T13:51:07Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43878333721/job/133340701141",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43878333721/job/133340701141",
    "steps": [
     {
-     "name": "Test vite-plugin-runic",
+     "name": "Test vite-plugin-rax",
      "conclusion": "failure"
     }
    ]
@@ -34,7 +34,7 @@
    "run_attempt": 1,
    "conclusion": "failure",
    "started_at": "2026-11-16T14:18:04Z",
-   "html_url": "https://github.com/Runic-Artifex/runic-sdk/actions/runs/43878333721/job/133358037110",
+   "html_url": "https://github.com/Runic-Artifex/sdk/actions/runs/43878333721/job/133358037110",
    "steps": [
     {
      "name": "Require every planned verification job to pass",

@@ -37,11 +37,11 @@ test("the emitter reproduces the committed clients of every corpus IR byte for b
 });
 
 test("the emitter reproduces the TypeScript goldens of the generator tests from their IR goldens", () => {
-  // tests/dotnet/Runic.Application.Testing.Tests/golden/<set>: the IR golden pins the set's Views without source
+  // tests/dotnet/RunicArtifex.Application.Testing.Tests/golden/<set>: the IR golden pins the set's Views without source
   // locations, so the client goldens are compared without their sourceMappingURL line. Both write the placeholder
   // <fingerprint> for the contract fingerprint, which the mock quotes. types.ts holds the named types of every View
   // of the test assembly, more than one set's IR has, so it is not compared.
-  const goldens = join(root, "tests/dotnet/Runic.Application.Testing.Tests/golden");
+  const goldens = join(root, "tests/dotnet/RunicArtifex.Application.Testing.Tests/golden");
   let compared = 0;
   for (const set of readdirSync(goldens)) {
     const path = join(goldens, set, "contract.ir.json.golden");
@@ -62,7 +62,7 @@ test("the emitter reproduces the TypeScript goldens of the generator tests from 
 // A minimal IR around Views; the tests below cover what no corpus IR has.
 function document(views: View[], extra: Partial<ContractIr> = {}): ContractIr {
   return {
-    format: "runic.views.contract-ir/1",
+    format: "rax.views.contract-ir/1",
     producer: { language: "rust", tool: "test", unit: "app" },
     views, types: {}, sources: {}, ...extra,
   };
@@ -122,35 +122,35 @@ test("a shared client has the members its implementing Views publish alike", () 
     "setTitle(value: string): Promise<OrdersState>;"]) assert.ok(orders.includes(expected), `${expected}\n${orders}`);
 });
 
-test("RUNICBRIDGE036: the Views of a shared client publish a member differently", () => {
+test("RAXBRIDGE036: the Views of a shared client publish a member differently", () => {
   const ir = resultPages();
   const invoices = ir.views[0]!;
   const changed = { ...ir, views: [{ ...invoices, members: invoices.members.map(member => member.wire !== "title" ? member
     : { ...member, value: { direction: "to-page" as const, type: { kind: "string" as const, nullable: true as const } } }) }, ir.views[1]!] };
   assert.throws(() => generate(changed, { outputDirectory: "/generated" }),
-    (error: unknown) => error instanceof ContractIrDiagnostic && error.code === "RUNICBRIDGE036" && /Title/.test(error.message));
+    (error: unknown) => error instanceof ContractIrDiagnostic && error.code === "RAXBRIDGE036" && /Title/.test(error.message));
 });
 
-test("RUNICBRIDGE071: a region collection's method collides with another client member", () => {
+test("RAXBRIDGE071: a region collection's method collides with another client member", () => {
   const ir = document([view("Tabs", {
     members: [{ name: "Documents", wire: "documents", kind: "region-collection", pages: [{ view: "app::Tabs", name: "Tabs", kind: "tabs" }], pageCanClose: true }],
     commands: [{ name: "CloseDocuments", wire: "closeDocuments" }],
   })]);
   assert.throws(() => generate(ir, { outputDirectory: "/generated" }),
-    (error: unknown) => error instanceof ContractIrDiagnostic && error.code === "RUNICBRIDGE071" && error.source === "app::Tabs/state/documents");
+    (error: unknown) => error instanceof ContractIrDiagnostic && error.code === "RAXBRIDGE071" && error.source === "app::Tabs/state/documents");
 });
 
-test("RUNICBRIDGE004: a generated module declares a name twice", () => {
+test("RAXBRIDGE004: a generated module declares a name twice", () => {
   // A View that presents its own kind imports its own page function.
   const ir = document([view("Node", {
     members: [{ name: "Child", wire: "child", kind: "content", pages: [{ view: "app::Node", name: "Node", kind: "node" }], nullable: true }],
   })]);
   assert.throws(() => generate(ir, { outputDirectory: "/generated" }),
-    (error: unknown) => error instanceof ContractIrDiagnostic && error.code === "RUNICBRIDGE004" && /pageNode/.test(error.message));
+    (error: unknown) => error instanceof ContractIrDiagnostic && error.code === "RAXBRIDGE004" && /pageNode/.test(error.message));
 });
 
 test("an IR of another format is rejected", () => {
-  assert.throws(() => generate({ ...document([view("Counter")]), format: "runic.views.contract-ir/0" }, { outputDirectory: "/generated" }), /format/);
+  assert.throws(() => generate({ ...document([view("Counter")]), format: "rax.views.contract-ir/0" }, { outputDirectory: "/generated" }), /format/);
 });
 
 // Development-only members, keyed and custom-codec commands, view requests, streams and named-type collisions, which no
@@ -185,7 +185,7 @@ test("the output of the remaining surface compiles against the package's declara
   const files = generate(surface(), { outputDirectory: "/generated" });
   const contract = files.get("panel.contract.d.ts")!;
   assert.ok(contract.includes("  readonly count?: bigint;"), contract);
-  assert.ok(contract.includes("Development-only (`[RunicDevelopmentOnly]`)"), contract);
+  assert.ok(contract.includes("Development-only (`[RaxDevelopmentOnly]`)"), contract);
   assert.ok(contract.includes("export type PanelCommandName = \"open\" | \"watch\" | \"legacy\";"), contract);
   assert.ok(contract.includes("reason `unresolved-key`"), contract);
   assert.ok(files.get("types.ts")!.includes("export interface ANote {") && files.get("types.ts")!.includes("export interface BNote {"));
@@ -198,7 +198,7 @@ test("the output of the remaining surface compiles against the package's declara
 
 /** The diagnostics of compiling generated modules under --strict against the package's declarations. */
 function compile(files: ReadonlyMap<string, string>): string[] {
-  const directory = mkdtempSync(join(tmpdir(), "runic-views-codegen-"));
+  const directory = mkdtempSync(join(tmpdir(), "rax-views-codegen-"));
   try {
     // Generated modules are ES modules, as in a frontend package.
     writeFileSync(join(directory, "package.json"), '{ "type": "module" }\n');
@@ -226,18 +226,18 @@ function compile(files: ReadonlyMap<string, string>): string[] {
 // sdk#1395: a checked member's fields and a row's cells named like a field descriptor's own members (name, read, write,
 // checked, baseline, errors, validating, container). test/fixtures/field-names keeps the client for field-names.test.ts;
 // the React adapter's test keeps the same client under its own test/fixtures, so that it imports @runic-artifex/views
-// from its own node_modules (as the lowest-peer run installs it). RUNIC_UPDATE_GOLDEN=1 rewrites both.
+// from its own node_modules (as the lowest-peer run installs it). RAX_UPDATE_GOLDEN=1 rewrites both.
 test("fields named like a descriptor's own members compile under --strict", () => {
   const fixture = fileURLToPath(new URL("./fixtures/field-names", import.meta.url));
   const directory = join(fixture, "generated");
   const files = generate(readJson(join(fixture, "invoice.ir.json")) as ContractIr, { outputDirectory: directory });
   const react = fileURLToPath(new URL("../../react/test/fixtures/field-names/generated", import.meta.url));
   for (const [target, label] of [[directory, "test/fixtures/field-names/generated"], [react, "packages/web/react/test/fixtures/field-names/generated"]] as const) {
-    if (process.env.RUNIC_UPDATE_GOLDEN === "1") for (const [name, text] of files) writeFileSync(join(target, name), text);
+    if (process.env.RAX_UPDATE_GOLDEN === "1") for (const [name, text] of files) writeFileSync(join(target, name), text);
     const names = [...new Set([...files.keys(), ...readdirSync(target)])].sort();
     const differences = names.map(name => difference(name, files.get(name),
       existsSync(join(target, name)) ? readFileSync(join(target, name), "utf8") : undefined)).filter(item => item !== null);
-    assert.deepEqual(differences, [], `${label} is stale; run with RUNIC_UPDATE_GOLDEN=1`);
+    assert.deepEqual(differences, [], `${label} is stale; run with RAX_UPDATE_GOLDEN=1`);
   }
   const client = files.get("invoice.ts")!;
   assert.ok(client.includes("    name: fieldPath<") && client.includes("    [fieldMembers]: {"), client);
@@ -292,9 +292,9 @@ test("a View whose name starts with a non-ASCII letter imports and re-exports it
     assert.ok(client.includes(expected), `${expected}\n${client}`);
 });
 
-// The generated files of one unit are compared without case, as on Windows and macOS (RUNICBRIDGE004).
-test("two outputs that are one file without case are RUNICBRIDGE004", () => {
+// The generated files of one unit are compared without case, as on Windows and macOS (RAXBRIDGE004).
+test("two outputs that are one file without case are RAXBRIDGE004", () => {
   assert.throws(() => generate(document([view("Types")]), { outputDirectory: "/generated" }), (error: unknown) =>
-    error instanceof ContractIrDiagnostic && error.code === "RUNICBRIDGE004" && error.source === "app::Types"
-    && error.message === "RUNICBRIDGE004: generated file 'types.ts' would be written by app::Types and the generated named types. Rename one type.");
+    error instanceof ContractIrDiagnostic && error.code === "RAXBRIDGE004" && error.source === "app::Types"
+    && error.message === "RAXBRIDGE004: generated file 'types.ts' would be written by app::Types and the generated named types. Rename one type.");
 });

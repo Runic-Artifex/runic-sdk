@@ -1,9 +1,9 @@
 // @vitest-environment happy-dom
-// Hosted regions (experimental): RunicHostedRegion renders <runic-hosted-region> with its fallback slot per state.
+// Hosted regions (experimental): RaxHostedRegion renders <rax-hosted-region> with its fallback slot per state.
 import { createApp, createSSRApp, h, nextTick, ref } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { expect, test } from "vitest";
-import { RunicHostedRegion } from "../dist/experimental.js";
+import { RaxHostedRegion } from "../dist/experimental.js";
 
 // The element's shadow roots are closed: keep them, to load a region's frame and read what its slots show.
 const shadows = new WeakMap<Element, ShadowRoot>();
@@ -29,7 +29,7 @@ const shown = (region: Element) => {
 // pushes.
 const listeners = new Set<(message: string) => void>();
 const requests: Record<string, unknown>[] = [];
-(globalThis as { __runicBridge?: unknown }).__runicBridge = {
+(globalThis as { __raxBridge?: unknown }).__raxBridge = {
   isConnected: () => true,
   async request(text: string) {
     const message = JSON.parse(text) as Record<string, unknown>;
@@ -51,11 +51,11 @@ test("renders the element, declares the region and renders the fallback slot of 
   const states: string[] = [];
   const container = document.body.appendChild(document.createElement("div"));
   const app = createApp({
-    render: () => h(RunicHostedRegion, { name: "check", sizing: "content-height", label: "System check", class: "step", onStateChange: (state: string) => states.push(state) },
+    render: () => h(RaxHostedRegion, { name: "check", sizing: "content-height", label: "System check", class: "step", onStateChange: (state: string) => states.push(state) },
       { fallback: ({ state }: { state: string }) => h("p", `fallback ${state}`) }),
   });
   app.mount(container);
-  const region = container.querySelector("runic-hosted-region")!;
+  const region = container.querySelector("rax-hosted-region")!;
   expect([region.getAttribute("name"), region.getAttribute("sizing"), region.getAttribute("label"), region.className]).toEqual(["check", "content-height", "System check", "step"]);
   await until(() => requests.some(request => request["kind"] === "hosted-region-declare" && request["sizing"] === "content-height"));
   expect(region.querySelector("[slot=fallback]")!.textContent).toBe("fallback waiting");
@@ -68,7 +68,7 @@ test("renders the element, declares the region and renders the fallback slot of 
   await until(() => requests.some(request => request["kind"] === "hosted-region-remove"));
 });
 
-const frame = (name: string) => ({ kind: "hosted-region-content", name, embedding: "frame", src: `http://127.0.0.1:9/_runic_frame/${name}`, title: null, allow: "" });
+const frame = (name: string) => ({ kind: "hosted-region-content", name, embedding: "frame", src: `http://127.0.0.1:9/_rax_frame/${name}`, title: null, allow: "" });
 type Status = { state: string; stalled: boolean; failureReason: string | null; retry: () => boolean };
 
 test("renders the stalled slot of a stalled region, and its fallback slot for loading without it", async () => {
@@ -78,13 +78,13 @@ test("renders the stalled slot of a stalled region, and its fallback slot for lo
   const container = document.body.appendChild(document.createElement("div"));
   const app = createApp({
     render: () => h("div", [
-      h(RunicHostedRegion, { name: "stalled", ref: exposed, onStateChange: (_state: string, _previous: string, detail: unknown) => details.push(detail) },
+      h(RaxHostedRegion, { name: "stalled", ref: exposed, onStateChange: (_state: string, _previous: string, detail: unknown) => details.push(detail) },
         { fallback, stalled: () => h("p", "taking longer") }),
-      h(RunicHostedRegion, { name: "loading" }, { fallback }),
+      h(RaxHostedRegion, { name: "loading" }, { fallback }),
     ]),
   });
   app.mount(container);
-  const [withSlot, without] = [...container.querySelectorAll("runic-hosted-region")];
+  const [withSlot, without] = [...container.querySelectorAll("rax-hosted-region")];
   await until(() => ["stalled", "loading"].every(name => requests.some(request => request["kind"] === "hosted-region-declare" && request["name"] === name)));
   push(frame("stalled"));
   push(frame("loading"));
@@ -108,15 +108,15 @@ test("renders the failed slot with its reason, retry asks the host, and a region
   const container = document.body.appendChild(document.createElement("div"));
   const app = createApp({
     render: () => h("div", [
-      h(RunicHostedRegion, { name: "failed", ref: exposed }, {
+      h(RaxHostedRegion, { name: "failed", ref: exposed }, {
         fallback: () => h("p", "fallback"),
         failed: ({ failureReason, retry }: Status) => h("button", { type: "button", onClick: () => retry() }, `failed: ${failureReason}`),
       }),
-      h(RunicHostedRegion, { name: "fallback" }, { fallback: ({ state, failureReason }: Status) => h("p", `fallback ${state} ${failureReason}`) }),
+      h(RaxHostedRegion, { name: "fallback" }, { fallback: ({ state, failureReason }: Status) => h("p", `fallback ${state} ${failureReason}`) }),
     ]),
   });
   app.mount(container);
-  const [withSlot, without] = [...container.querySelectorAll("runic-hosted-region")];
+  const [withSlot, without] = [...container.querySelectorAll("rax-hosted-region")];
   await until(() => ["failed", "fallback"].every(name => requests.some(request => request["kind"] === "hosted-region-declare" && request["name"] === name)));
   expect(exposed.value!.retry()).toBe(false);
   push({ kind: "hosted-region-empty", name: "failed", reason: "failed", failure: "unreachable" });
@@ -135,6 +135,6 @@ test("renders the failed slot with its reason, retry asks the host, and a region
 });
 
 test("renders on the server", async () => {
-  const html = await renderToString(createSSRApp({ render: () => h(RunicHostedRegion, { name: "check" }, { fallback: () => h("p", "Not running") }) }));
-  expect(html.replace(/<!--\[-->|<!--\]-->/g, "")).toBe('<runic-hosted-region name="check"><div slot="fallback" style="display:contents;"><p>Not running</p></div></runic-hosted-region>');
+  const html = await renderToString(createSSRApp({ render: () => h(RaxHostedRegion, { name: "check" }, { fallback: () => h("p", "Not running") }) }));
+  expect(html.replace(/<!--\[-->|<!--\]-->/g, "")).toBe('<rax-hosted-region name="check"><div slot="fallback" style="display:contents;"><p>Not running</p></div></rax-hosted-region>');
 });

@@ -1,8 +1,8 @@
-# Home Manager module: programs.runic.applications.<name> installs a Runic application for one user and,
+# Home Manager module: programs.runic-artifex.applications.<name> installs a Runic application for one user and,
 # optionally, starts it in the graphical session.
 #
-#   imports = [ runic-sdk.homeManagerModules.runic-applications ];
-#   programs.runic.applications.my-app = {
+#   imports = [ rax-sdk.homeManagerModules.rax-applications ];
+#   programs.runic-artifex.applications.my-app = {
 #     package = my-app.packages.${pkgs.system}.default;
 #     userService.enable = true;
 #   };
@@ -16,11 +16,11 @@
 }:
 let
   quoting = import ./systemd-quoting.nix lib;
-  enabled = lib.filterAttrs (_: application: application.enable) config.programs.runic.applications;
+  enabled = lib.filterAttrs (_: application: application.enable) config.programs.runic-artifex.applications;
   services = lib.filterAttrs (_: application: application.userService.enable) enabled;
 in
 {
-  options.programs.runic.applications = lib.mkOption {
+  options.programs.runic-artifex.applications = lib.mkOption {
     type = lib.types.attrsOf (
       lib.types.submodule [
         (import ./application-options.nix { inherit lib; })

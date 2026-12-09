@@ -6,30 +6,30 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const sample = join(root, "examples/first-window-desktop");
-const temporary = await mkdtemp(join(tmpdir(), "runic-desktop-views-package-"));
+const temporary = await mkdtemp(join(tmpdir(), "rax-desktop-views-package-"));
 const feed = join(temporary, "feed");
 const consumer = join(temporary, "consumer");
 const projects = [
-  ["Runic.Desktop", "Runic.Desktop"],
-  ["Runic.Navigation", "Runic.Navigation"],
-  ["Runic.Application.Views", "Runic.Application.Views"],
-  ["Runic.Application.Views.ReactiveUI", "Runic.Application.Views.ReactiveUI"],
-  // Runic.Application.Views.Desktop depends on Runic.Platform.Runtime (DesktopNativeOwner) and on every platform provider
-  // package, which AddRunicPlatformServices selects from at run time.
-  ["Runic.Platform", "Runic.Platform"],
-  ["Runic.Platform.Runtime", "Runic.Platform.Runtime"],
-  ["Runic.Platform.Windows", "Runic.Platform.Windows"],
-  ["Runic.Platform.MacOS", "Runic.Platform.MacOS"],
-  ["Runic.Platform.Linux.DBus", "Runic.Platform.Linux.DBus"],
-  ["Runic.Platform.Linux.Portal", "Runic.Platform.Linux.Portal"],
-  ["Runic.Platform.Linux", "Runic.Platform.Linux"],
-  ["Runic.Platform.Linux.Gtk4", "Runic.Platform.Linux.Gtk4"],
-  // dotnet runic dev without a development server serves the frontend output through Runic.Assets.Desktop.
-  ["Runic.Assets", "Runic.Assets"],
-  ["Runic.Assets.Desktop", "Runic.Assets.Desktop"],
-  ["Runic.Application.Views.Desktop", "Runic.Application.Views.Desktop"],
+  ["RunicArtifex.Desktop", "RunicArtifex.Desktop"],
+  ["RunicArtifex.Navigation", "RunicArtifex.Navigation"],
+  ["RunicArtifex.Application.Views", "RunicArtifex.Application.Views"],
+  ["RunicArtifex.Application.Views.ReactiveUI", "RunicArtifex.Application.Views.ReactiveUI"],
+  // RunicArtifex.Application.Views.Desktop depends on RunicArtifex.Platform.Runtime (DesktopNativeOwner) and on every platform provider
+  // package, which AddRaxPlatformServices selects from at run time.
+  ["RunicArtifex.Platform", "RunicArtifex.Platform"],
+  ["RunicArtifex.Platform.Runtime", "RunicArtifex.Platform.Runtime"],
+  ["RunicArtifex.Platform.Windows", "RunicArtifex.Platform.Windows"],
+  ["RunicArtifex.Platform.MacOS", "RunicArtifex.Platform.MacOS"],
+  ["RunicArtifex.Platform.Linux.DBus", "RunicArtifex.Platform.Linux.DBus"],
+  ["RunicArtifex.Platform.Linux.Portal", "RunicArtifex.Platform.Linux.Portal"],
+  ["RunicArtifex.Platform.Linux", "RunicArtifex.Platform.Linux"],
+  ["RunicArtifex.Platform.Linux.Gtk4", "RunicArtifex.Platform.Linux.Gtk4"],
+  // dotnet rax dev without a development server serves the frontend output through RunicArtifex.Assets.Desktop.
+  ["RunicArtifex.Assets", "RunicArtifex.Assets"],
+  ["RunicArtifex.Assets.Desktop", "RunicArtifex.Assets.Desktop"],
+  ["RunicArtifex.Application.Views.Desktop", "RunicArtifex.Application.Views.Desktop"],
   // The presentation server (since 0.15).
-  ["Runic.Desktop.Kestrel", "Runic.Desktop.Kestrel"],
+  ["RunicArtifex.Desktop.Kestrel", "RunicArtifex.Desktop.Kestrel"],
 ];
 const version = JSON.parse(await readFile(join(root, "eng/workspace.json"), "utf8")).version;
 // A unique package version keeps restore from resolving the published release of the
@@ -55,16 +55,16 @@ function run(command, args, cwd = root, env = process.env) {
 try {
   await run("dotnet", ["build", "examples/first-window-desktop/FirstWindowDesktop.csproj", "-c", "Release"]);
   // The example builds only the net10.0 assemblies; the packages also have the net11.0 ones (#1460) and
-  // Runic.Application.Views.Desktop the -windows ones.
+  // RunicArtifex.Application.Views.Desktop the -windows ones.
   for (const [, project] of projects)
     await run("dotnet", ["build", `packages/dotnet/${project}/${project}.csproj`, "-c", "Release"]);
-  // The Runic.Assets package carries the packer, which packing with --no-build does not build.
-  await run("dotnet", ["build", "tools/Runic.Assets.Packer/Runic.Assets.Packer.csproj", "-c", "Release"]);
+  // The RunicArtifex.Assets package carries the packer, which packing with --no-build does not build.
+  await run("dotnet", ["build", "tools/RunicArtifex.Assets.Packer/RunicArtifex.Assets.Packer.csproj", "-c", "Release"]);
   await mkdir(feed);
   for (const [identity, project] of projects) {
     await run("dotnet", ["pack", `packages/dotnet/${project}/${project}.csproj`,
       "-c", "Release", "--no-build", "-o", feed, `-p:Version=${testVersion}`, `-p:PackageVersion=${testVersion}`]);
-    if (identity === "Runic.Application.Views.Desktop")
+    if (identity === "RunicArtifex.Application.Views.Desktop")
       await readFile(join(feed, `${identity}.${testVersion}.nupkg`));
   }
   await mkdir(join(consumer, "Frontend/src"), { recursive: true });
@@ -85,18 +85,18 @@ try {
   <PropertyGroup>
     <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings>
-    <RunicApplicationFrontendCompositionType>FirstWindowDesktop.RunicViewsComposition</RunicApplicationFrontendCompositionType>
-    <RunicApplicationFrontendBuildCommand>bun run --bun build</RunicApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendCompositionType>FirstWindowDesktop.RaxViewsComposition</RaxApplicationFrontendCompositionType>
+    <RaxApplicationFrontendBuildCommand>bun run --bun build</RaxApplicationFrontendBuildCommand>
     <RestoreAdditionalProjectSources>${feed}</RestoreAdditionalProjectSources>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'"><OutputType>Library</OutputType></PropertyGroup>
+  <PropertyGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'"><OutputType>Library</OutputType></PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="${dependencyInjection}" />
-    <PackageReference Include="Runic.Application.Views.Desktop" Version="${testVersion}" />
-    <PackageReference Include="Runic.Desktop.Kestrel" Version="${testVersion}" />
-    <PackageReference Include="Runic.Application.Views.ReactiveUI" Version="${testVersion}" />
+    <PackageReference Include="RunicArtifex.Application.Views.Desktop" Version="${testVersion}" />
+    <PackageReference Include="RunicArtifex.Desktop.Kestrel" Version="${testVersion}" />
+    <PackageReference Include="RunicArtifex.Application.Views.ReactiveUI" Version="${testVersion}" />
   </ItemGroup>
-  <ItemGroup Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'"><Compile Remove="Program.cs" /></ItemGroup>
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'"><Compile Remove="Program.cs" /></ItemGroup>
 </Project>
 `);
   await run("dotnet", ["build", "FirstWindowDesktop.csproj", "-c", "Release"], consumer);
@@ -104,7 +104,7 @@ try {
   const owner = await run("xvfb-run", ["-a", "dotnet", dll, "--probe-owner"], consumer);
   if (!owner.includes("DESKTOP_VIEWS_OWNER_OK")) throw new Error(`Packaged Desktop owner failed:\n${owner}`);
   const browser = await run("node", [join(sample, "browser-smoke.mjs")], root,
-    { ...process.env, RUNIC_DESKTOP_VIEWS_DLL: dll });
+    { ...process.env, RAX_DESKTOP_VIEWS_DLL: dll });
   if (!browser.includes("DESKTOP_VIEWS_BROWSER_OK")) throw new Error(`Packaged Desktop browser failed:\n${browser}`);
   console.log("DESKTOP_VIEWS_PACKAGE_OK|restore|generate|owner|browser");
 } finally {

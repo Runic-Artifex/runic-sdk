@@ -8,11 +8,11 @@ let
   };
   home = lib.evalModules {
     modules = [
-      self.homeManagerModules.runic-applications
+      self.homeManagerModules.rax-applications
       {
         options.home.packages = lib.mkOption { type = lib.types.listOf lib.types.package; };
         options.systemd.user.services = lib.mkOption { type = lib.types.attrsOf lib.types.attrs; };
-        config.programs.runic.applications = {
+        config.programs.runic-artifex.applications = {
           my-app = {
             inherit package;
             userService = {
@@ -51,4 +51,4 @@ assert lib.assertMsg (
   ]
 ) "Environment is ${toString service.Service.Environment}";
 assert lib.assertMsg (service.Install.WantedBy == [ "graphical-session.target" ]) "started with the graphical session";
-pkgs.writeText "runic-home-manager-module" (builtins.toJSON service)
+pkgs.writeText "rax-home-manager-module" (builtins.toJSON service)

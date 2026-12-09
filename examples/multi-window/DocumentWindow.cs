@@ -1,21 +1,21 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace MultiWindow;
 
 // The document a DocumentWindow shows: its path is the Window's key, so a second request for it focuses the open one.
 public sealed record DocumentRequest(string Path);
 
-// A document in a Window of its own. ProjectViewModel opens it with IRunicWindowService.FindOrOpenAsync.
+// A document in a Window of its own. ProjectViewModel opens it with IRaxWindowService.FindOrOpenAsync.
 public sealed class DocumentViewModel : ReactiveObject, IDisposable
 {
     private readonly ProjectService _project;
-    private readonly Runic.Navigation.IRunicModelContext _context;
+    private readonly RunicArtifex.Navigation.IRaxModelContext _context;
     private string _projectTitle;
 
-    public DocumentViewModel(IRunicWindowParameter<DocumentRequest> document, ProjectService project, IRunicWindowContext window,
-        Runic.Navigation.IRunicModelContext context)
+    public DocumentViewModel(IRaxWindowParameter<DocumentRequest> document, ProjectService project, IRaxWindowContext window,
+        RunicArtifex.Navigation.IRaxModelContext context)
     {
         _project = project;
         _context = context;
@@ -36,4 +36,4 @@ public sealed class DocumentViewModel : ReactiveObject, IDisposable
     public void Dispose() => _project.Renamed -= OnRenamed;
 }
 
-public sealed partial class DocumentWindow : RunicWindow<DocumentViewModel>;
+public sealed partial class DocumentWindow : RaxWindow<DocumentViewModel>;

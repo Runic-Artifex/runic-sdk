@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.batch-ordered-changes-and-baseline-continuation.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer","client"],
   "description": "One publication unit publishes one frame whose changes of a field apply in order. The next frame's baseRevision is the previous frame's revision. Case: ordered changes and baseline continuation.",

@@ -1,9 +1,9 @@
 using System.Windows;
 using System.Windows.Controls;
-using Runic.Navigation.Wpf;
-using static Runic.Navigation.Examples.Notes.Tests.Scene;
+using RunicArtifex.Navigation.Wpf;
+using static RunicArtifex.Navigation.Examples.Notes.Tests.Scene;
 
-namespace Runic.Navigation.Examples.Notes.Tests;
+namespace RunicArtifex.Navigation.Examples.Notes.Tests;
 
 // The four comparison scenarios, plus the failure modes the comparison found in other libraries
 // (examples/wpf-navigation/COMPARISON.md). Each test starts the app's own container and window.

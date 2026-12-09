@@ -2,17 +2,17 @@
 
 A file browser shows pictures, videos and documents as the desktop's file
 manager does, as thumbnails, without decoding every format itself (planning
-item W310-003). `IDesktopThumbnails` in Runic.Platform is the contract;
-`AddRunicPlatformServices()` registers the provider for the operating system.
+item W310-003). `IDesktopThumbnails` in RunicArtifex.Platform is the contract;
+`AddRaxPlatformServices()` registers the provider for the operating system.
 
 ## Delivery matrix — 2026-10-19
 
 | Platform | Delivery state | Validation |
 | --- | --- | --- |
-| Linux | Implemented: the [freedesktop.org Thumbnail Managing Standard](https://specifications.freedesktop.org/thumbnail-spec/latest/) cache, and on a miss `org.freedesktop.thumbnails.Thumbnailer1` on the session bus, in Runic.Platform.Linux.Portal. | Tests against a temporary cache, never the user's: the URI escaping against GIO's, MD5 against OpenSSL and the specification's example, flavour choice, `Thumb::URI`, `Thumb::MTime` and `Thumb::Size` validation, `tEXt` and `iTXt` keys, failure entries, links, directories, missing files and the sandbox diagnostic. A fake Thumbnailer1 on a private bus: the queued URI, MIME type, flavour and scheduler, signals before the reply, another client's job, `Error`, a failure entry, the timeout and cancellation with `Dequeue`, the service quitting, no service. JIT in CI on x64 and arm64, and JIT and NativeAOT on musl. Tumbler itself: unverified. |
+| Linux | Implemented: the [freedesktop.org Thumbnail Managing Standard](https://specifications.freedesktop.org/thumbnail-spec/latest/) cache, and on a miss `org.freedesktop.thumbnails.Thumbnailer1` on the session bus, in RunicArtifex.Platform.Linux.Portal. | Tests against a temporary cache, never the user's: the URI escaping against GIO's, MD5 against OpenSSL and the specification's example, flavour choice, `Thumb::URI`, `Thumb::MTime` and `Thumb::Size` validation, `tEXt` and `iTXt` keys, failure entries, links, directories, missing files and the sandbox diagnostic. A fake Thumbnailer1 on a private bus: the queued URI, MIME type, flavour and scheduler, signals before the reply, another client's job, `Error`, a failure entry, the timeout and cancellation with `Dequeue`, the service quitting, no service. JIT in CI on x64 and arm64, and JIT and NativeAOT on musl. Tumbler itself: unverified. |
 | Sandboxed Linux | Implemented: the host's cache and thumbnailer, with the permissions below. | The missing-cache diagnostic. Inside a real Flatpak: unverified. |
-| Windows | Implemented: `IShellItemImageFactory::GetImage` with `SIIGBF_THUMBNAILONLY`, encoded by WIC, in Runic.Platform.Windows. | Portable tests for error mapping and the alpha check. CI on the windows-latest and windows-11-arm runners, JIT and NativeAOT: a generated BMP's thumbnail has the requested bounds, the aspect ratio and the image's opaque colour; a file of an unknown type has none; a missing file is `NotFound`. |
-| macOS | Implemented: `QLThumbnailGenerator` with the thumbnail representation only, encoded by ImageIO, in Runic.Platform.MacOS. | Portable tests for error mapping. CI on the macos-26 runner, JIT and NativeAOT: the same image, unknown type and missing file, and cancellation. |
+| Windows | Implemented: `IShellItemImageFactory::GetImage` with `SIIGBF_THUMBNAILONLY`, encoded by WIC, in RunicArtifex.Platform.Windows. | Portable tests for error mapping and the alpha check. CI on the windows-latest and windows-11-arm runners, JIT and NativeAOT: a generated BMP's thumbnail has the requested bounds, the aspect ratio and the image's opaque colour; a file of an unknown type has none; a missing file is `NotFound`. |
+| macOS | Implemented: `QLThumbnailGenerator` with the thumbnail representation only, encoded by ImageIO, in RunicArtifex.Platform.MacOS. | Portable tests for error mapping. CI on the macos-26 runner, JIT and NativeAOT: the same image, unknown type and missing file, and cancellation. |
 
 ## Contract
 

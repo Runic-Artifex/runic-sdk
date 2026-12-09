@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates `dotnet new runic-app --nix` projects and builds each project's flake in the Nix sandbox. Each built
+# Creates `dotnet new rax-app --nix` projects and builds each project's flake in the Nix sandbox. Each built
 # application is then served without a window and its page fetched.
 #
 #   tests/templates/Test-NixTemplate.sh candidates <package-directory> [npm|pnpm|bun|aot ...]
@@ -8,23 +8,23 @@
 # candidates: the packages packed from this checkout (`bun eng/run.mjs pack` or the CI artifact), with the
 #   layout of artifacts/packages: nuget/ with the template and NuGet packages, npm/ with the npm archives. The
 #   projects are created from that template, whose locks are bound to those archives, and built with this
-#   checkout's buildRunicApplication and the SDK's locked nixpkgs. The sandbox's fixed-output downloads cannot
+#   checkout's buildRunicArtifexApplication and the SDK's locked nixpkgs. The sandbox's fixed-output downloads cannot
 #   reach the candidates in the registries, so:
 #   - NuGet: the projects restore the Runic packages from the candidate feed (a NuGet.config above them maps
 #     their IDs to it), and each locked candidate is added to the store as the fixed-output path that
-#     buildRunicApplication would download, which Nix then does not download.
+#     buildRunicArtifexApplication would download, which Nix then does not download.
 #   - npm: a loopback registry (template-npm-registry.mjs) serves the candidate archives. The projects' .npmrc
 #     points @runic-artifex at it, and the npm project's package-lock.json at its archives
 #     (bind-template-candidate-integrities.mjs, which first checks the locks against the archives). On Linux,
 #     fixed-output derivations share the host's network, so the sandbox reaches the loopback address.
 #   Pull requests and main run this mode, so it tests the code a change makes.
-# published: what a user downloads. The template is the published Runic.Application.Templates <version> from
-#   nuget.org, its NuGet and npm packages come from the registries, and its flake uses its own runic-sdk input
+# published: what a user downloads. The template is the published RunicArtifex.Application.Templates <version> from
+#   nuget.org, its NuGet and npm packages come from the registries, and its flake uses its own rax-sdk input
 #   (the v<version> tag) with that tag's locked nixpkgs. The Nix workflow runs this mode after a preview is
 #   published, weekly and on request.
 #
 # "aot" builds the npm project's native-aot package as well. The npm project has the TUnit test project
-# (--tests), which both of its packages build and run. With RUNIC_NIX_TEMPLATE_WINDOW=1 each application
+# (--tests), which both of its packages build and run. With RAX_NIX_TEMPLATE_WINDOW=1 each application
 # also opens its window under Xvfb (xvfb-run and dbus-run-session from the development shell) with only the
 # wrapper's environment, and must have loaded GTK 3 and WebKitGTK 4.1 from the Nix store and started WebKit's
 # web process. Run it in the SDK's packaging shell (nix develop .#packaging); it needs network access and Nix
@@ -39,7 +39,7 @@ cases=("$@")
 [[ ${#cases[@]} -gt 0 ]] || cases=(npm pnpm bun)
 
 sdk="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-work="$(mktemp -d -t runic-nix-template.XXXXXX)"
+work="$(mktemp -d -t rax-nix-template.XXXXXX)"
 served=""
 registry=""
 cleanup() {
@@ -60,7 +60,7 @@ case "$mode" in
   candidates)
     packages="$(cd "$source_argument" && pwd)"
     version="$(jq -r .version "$sdk/eng/workspace.json")"
-    template="$packages/nuget/Runic.Application.Templates.$version.nupkg"
+    template="$packages/nuget/RunicArtifex.Application.Templates.$version.nupkg"
     npm_archives=()
     for name in $(jq -r '.npm[].name' "$sdk/eng/workspace.json"); do
       archive="${name#@}"
@@ -77,11 +77,11 @@ case "$mode" in
       echo '<configuration>'
       echo '  <packageSources>'
       echo '    <clear />'
-      echo "    <add key=\"runic-candidate\" value=\"$packages/nuget\" />"
+      echo "    <add key=\"rax-candidate\" value=\"$packages/nuget\" />"
       echo '    <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />'
       echo '  </packageSources>'
       echo '  <packageSourceMapping>'
-      echo '    <packageSource key="runic-candidate">'
+      echo '    <packageSource key="rax-candidate">'
       for package in "$packages"/nuget/*.nupkg; do
         id="$(basename "$package" | sed -E 's/\.[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?\.nupkg$//')"
         echo "      <package pattern=\"$id\" />"
@@ -103,13 +103,13 @@ case "$mode" in
     registry_url="$(<"$work/registry.url")"
     dotnet new install "$template" --debug:custom-hive "$work/hive" > /dev/null
     nixpkgs="github:NixOS/nixpkgs/$(jq -r .nodes.nixpkgs.locked.rev "$sdk/flake.lock")"
-    flake=(--override-input runic-sdk "git+file://$sdk?shallow=1" --override-input nixpkgs "$nixpkgs")
+    flake=(--override-input rax-sdk "git+file://$sdk?shallow=1" --override-input nixpkgs "$nixpkgs")
     ;;
   published)
     version="$source_argument"
     echo "Using the published $version template and packages"
-    dotnet new install "Runic.Application.Templates::$version" --debug:custom-hive "$work/hive" > /dev/null
-    rev="$(nix flake metadata "github:Runic-Artifex/runic-sdk/v$version" --json | jq -r .locks.nodes.nixpkgs.locked.rev)"
+    dotnet new install "RunicArtifex.Application.Templates::$version" --debug:custom-hive "$work/hive" > /dev/null
+    rev="$(nix flake metadata "github:Runic-Artifex/sdk/v$version" --json | jq -r .locks.nodes.nixpkgs.locked.rev)"
     flake=(--override-input nixpkgs "github:NixOS/nixpkgs/$rev")
     ;;
   *)
@@ -151,15 +151,15 @@ serve() {
   # Every lane serves into the same log. Empty it first: the background job truncates it only once it starts, so the
   # loop below could otherwise read the URL of the previous lane's application, which was killed.
   : > "$log"
-  setsid env RUNIC_APPLICATION_SERVE_ONLY=1 "$program" > "$log" 2>&1 < /dev/null &
+  setsid env RAX_APPLICATION_SERVE_ONLY=1 "$program" > "$log" 2>&1 < /dev/null &
   served=$!
   local url="" started=$SECONDS
-  # I-223: the host writes RUNIC_APPLICATION_URL=<url> once the Window's server listens. Only a complete line
+  # I-223: the host writes RAX_APPLICATION_URL=<url> once the Window's server listens. Only a complete line
   # counts (read skips an unterminated last line), so a URL caught mid-write is not fetched.
   reported_url() {
     local line
     while IFS= read -r line; do
-      if [[ "$line" =~ RUNIC_APPLICATION_URL=([^[:space:]]+) ]]; then
+      if [[ "$line" =~ RAX_APPLICATION_URL=([^[:space:]]+) ]]; then
         printf '%s\n' "${BASH_REMATCH[1]}"
         return 0
       fi
@@ -219,12 +219,12 @@ use_candidate_registry() {
   local project="$1" manager="$2"
   printf '@runic-artifex:registry=%s/\n' "$registry_url" >> "$project/Frontend/.npmrc"
   if [[ "$manager" == npm ]]; then
-    RUNIC_TEMPLATE_NPM_REGISTRY="$registry_url" bun "$sdk/tests/templates/bind-template-candidate-integrities.mjs" \
+    RAX_TEMPLATE_NPM_REGISTRY="$registry_url" bun "$sdk/tests/templates/bind-template-candidate-integrities.mjs" \
       "$project/Frontend/package-lock.json" "${npm_archives[@]}"
   fi
 }
 
-# Candidates: adds each locked candidate package to the store as the fixed-output path that buildRunicApplication
+# Candidates: adds each locked candidate package to the store as the fixed-output path that buildRunicArtifexApplication
 # fetches it to (nix/lib/nuget-lock-deps.nix: named <id>.<version>.nupkg, with the lock's contentHash).
 store_candidates() {
   local project="$1" lock name resolved hash package stored=0
@@ -272,7 +272,7 @@ for case in "${cases[@]}"; do
     echo "Creating a --nix project with $manager"
     options=()
     [[ "$manager" == npm ]] && options=(--tests)
-    quiet dotnet new runic-app --name NixApp --output "$project" --nix --package-manager "$manager" "${options[@]}" \
+    quiet dotnet new rax-app --name NixApp --output "$project" --nix --package-manager "$manager" "${options[@]}" \
       --debug:custom-hive "$work/hive"
     grep -q '<RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>' "$project/NixApp.csproj"
     grep -qx '/result' "$project/.gitignore"
@@ -315,7 +315,7 @@ for case in "${cases[@]}"; do
   test -f "$project/result-$output/share/icons/hicolor/scalable/apps/com.example.NixApp.svg"
   test -f "$project/result-$output/share/icons/hicolor/512x512/apps/com.example.NixApp.png"
   serve "$project/result-$output/bin/NixApp"
-  if [[ "${RUNIC_NIX_TEMPLATE_WINDOW:-}" == 1 ]]; then window "$project/result-$output/bin/NixApp"; fi
+  if [[ "${RAX_NIX_TEMPLATE_WINDOW:-}" == 1 ]]; then window "$project/result-$output/bin/NixApp"; fi
   echo "  $case: built and served"
   if [[ "$case" == npm ]]; then locked "$project"; fi
 done

@@ -1,0 +1,136 @@
+#nullable enable
+const RunicArtifex.Spelling.SpellChecker.AcronymLength = 6 -> int
+const RunicArtifex.Spelling.SpellingDictionaries.DirectoryEnvironmentVariable = "RAX_SPELLING_DICTIONARIES" -> string!
+~override RunicArtifex.Spelling.Misspelling.Equals(object obj) -> bool
+override RunicArtifex.Spelling.Misspelling.GetHashCode() -> int
+~override RunicArtifex.Spelling.Misspelling.ToString() -> string
+override RunicArtifex.Spelling.SpellingCatalogEntry.ToString() -> string!
+override RunicArtifex.Spelling.SpellingDictionary.ToString() -> string!
+~override RunicArtifex.Spelling.SpellingDownloadProgress.Equals(object obj) -> bool
+override RunicArtifex.Spelling.SpellingDownloadProgress.GetHashCode() -> int
+~override RunicArtifex.Spelling.SpellingDownloadProgress.ToString() -> string
+~override RunicArtifex.Spelling.SpellingRange.Equals(object obj) -> bool
+override RunicArtifex.Spelling.SpellingRange.GetHashCode() -> int
+~override RunicArtifex.Spelling.SpellingRange.ToString() -> string
+RunicArtifex.Spelling.Misspelling
+RunicArtifex.Spelling.Misspelling.Deconstruct(out int Start, out int Length, out string! Word) -> void
+RunicArtifex.Spelling.Misspelling.Equals(RunicArtifex.Spelling.Misspelling other) -> bool
+RunicArtifex.Spelling.Misspelling.Length.get -> int
+RunicArtifex.Spelling.Misspelling.Length.init -> void
+RunicArtifex.Spelling.Misspelling.Misspelling(int Start, int Length, string! Word) -> void
+RunicArtifex.Spelling.Misspelling.Misspelling() -> void
+RunicArtifex.Spelling.Misspelling.Start.get -> int
+RunicArtifex.Spelling.Misspelling.Start.init -> void
+RunicArtifex.Spelling.Misspelling.Word.get -> string!
+RunicArtifex.Spelling.Misspelling.Word.init -> void
+RunicArtifex.Spelling.SpellChecker
+RunicArtifex.Spelling.SpellChecker.Check(string! text, System.Collections.Generic.IReadOnlyList<RunicArtifex.Spelling.SpellingRange>? skip = null) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Spelling.Misspelling>!
+RunicArtifex.Spelling.SpellChecker.Dictionary.get -> RunicArtifex.Spelling.SpellingDictionary!
+RunicArtifex.Spelling.SpellChecker.IsKnown(string! word) -> bool
+RunicArtifex.Spelling.SpellCheckerOptions
+RunicArtifex.Spelling.SpellCheckerOptions.KnownWords.get -> System.Collections.Generic.IEnumerable<string!>?
+RunicArtifex.Spelling.SpellCheckerOptions.KnownWords.init -> void
+RunicArtifex.Spelling.SpellCheckerOptions.SpellCheckerOptions() -> void
+RunicArtifex.Spelling.SpellCheckerOptions.UserWords.get -> RunicArtifex.Spelling.SpellingUserWords?
+RunicArtifex.Spelling.SpellCheckerOptions.UserWords.init -> void
+RunicArtifex.Spelling.SpellChecker.Suggest(string! word) -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Spelling.SpellChecker.WithKnownWords(System.Collections.Generic.IEnumerable<string!>! knownWords) -> RunicArtifex.Spelling.SpellChecker!
+RunicArtifex.Spelling.SpellingAvailability
+RunicArtifex.Spelling.SpellingAvailability.Download.get -> RunicArtifex.Spelling.SpellingCatalogEntry?
+RunicArtifex.Spelling.SpellingAvailability.DownloadSize.get -> long?
+RunicArtifex.Spelling.SpellingAvailability.Installed.get -> RunicArtifex.Spelling.SpellingDictionary?
+RunicArtifex.Spelling.SpellingAvailability.LanguageTag.get -> string!
+RunicArtifex.Spelling.SpellingAvailabilityStatus
+RunicArtifex.Spelling.SpellingAvailabilityStatus.Bundled = 2 -> RunicArtifex.Spelling.SpellingAvailabilityStatus
+RunicArtifex.Spelling.SpellingAvailabilityStatus.Downloadable = 1 -> RunicArtifex.Spelling.SpellingAvailabilityStatus
+RunicArtifex.Spelling.SpellingAvailabilityStatus.Downloaded = 3 -> RunicArtifex.Spelling.SpellingAvailabilityStatus
+RunicArtifex.Spelling.SpellingAvailability.Status.get -> RunicArtifex.Spelling.SpellingAvailabilityStatus
+RunicArtifex.Spelling.SpellingAvailabilityStatus.System = 4 -> RunicArtifex.Spelling.SpellingAvailabilityStatus
+RunicArtifex.Spelling.SpellingAvailabilityStatus.Unavailable = 0 -> RunicArtifex.Spelling.SpellingAvailabilityStatus
+RunicArtifex.Spelling.SpellingCatalog
+RunicArtifex.Spelling.SpellingCatalog.Entries.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Spelling.SpellingCatalogEntry!>!
+RunicArtifex.Spelling.SpellingCatalogEntry
+RunicArtifex.Spelling.SpellingCatalogEntry.Commit.get -> string!
+RunicArtifex.Spelling.SpellingCatalogEntry.Files.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Spelling.SpellingCatalogFile!>!
+RunicArtifex.Spelling.SpellingCatalogEntry.LanguageTag.get -> string!
+RunicArtifex.Spelling.SpellingCatalogEntry.License.get -> string!
+RunicArtifex.Spelling.SpellingCatalogEntry.Name.get -> string!
+RunicArtifex.Spelling.SpellingCatalogEntry.Size.get -> long
+RunicArtifex.Spelling.SpellingCatalogEntry.Source.get -> System.Uri!
+RunicArtifex.Spelling.SpellingCatalogFile
+RunicArtifex.Spelling.SpellingCatalogFileKind
+RunicArtifex.Spelling.SpellingCatalogFileKind.Affix = 1 -> RunicArtifex.Spelling.SpellingCatalogFileKind
+RunicArtifex.Spelling.SpellingCatalogFileKind.Dictionary = 0 -> RunicArtifex.Spelling.SpellingCatalogFileKind
+RunicArtifex.Spelling.SpellingCatalogFile.Kind.get -> RunicArtifex.Spelling.SpellingCatalogFileKind
+RunicArtifex.Spelling.SpellingCatalogFileKind.License = 3 -> RunicArtifex.Spelling.SpellingCatalogFileKind
+RunicArtifex.Spelling.SpellingCatalogFileKind.Readme = 2 -> RunicArtifex.Spelling.SpellingCatalogFileKind
+RunicArtifex.Spelling.SpellingCatalogFile.Sha256.get -> string!
+RunicArtifex.Spelling.SpellingCatalogFile.Size.get -> long
+RunicArtifex.Spelling.SpellingCatalogFile.Url.get -> System.Uri!
+RunicArtifex.Spelling.SpellingCatalog.Find(string! name) -> RunicArtifex.Spelling.SpellingCatalogEntry?
+RunicArtifex.Spelling.SpellingDictionaries
+RunicArtifex.Spelling.SpellingDictionaries.Catalog.get -> RunicArtifex.Spelling.SpellingCatalog!
+RunicArtifex.Spelling.SpellingDictionaries.DownloadAsync(RunicArtifex.Spelling.SpellingCatalogEntry! entry, System.IProgress<RunicArtifex.Spelling.SpellingDownloadProgress>? progress = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Spelling.SpellingDictionary!>!
+RunicArtifex.Spelling.SpellingDictionaries.DownloadDirectory.get -> string!
+RunicArtifex.Spelling.SpellingDictionaries.Find(string! languageTag) -> RunicArtifex.Spelling.SpellingDictionary?
+RunicArtifex.Spelling.SpellingDictionaries.GetAvailability(string! languageTag) -> RunicArtifex.Spelling.SpellingAvailability!
+RunicArtifex.Spelling.SpellingDictionaries.GetInstalled() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Spelling.SpellingDictionary!>!
+RunicArtifex.Spelling.SpellingDictionariesOptions
+RunicArtifex.Spelling.SpellingDictionariesOptions.ApplicationDirectories.get -> System.Collections.Generic.IReadOnlyList<string!>?
+RunicArtifex.Spelling.SpellingDictionariesOptions.ApplicationDirectories.init -> void
+RunicArtifex.Spelling.SpellingDictionariesOptions.DownloadDirectory.get -> string?
+RunicArtifex.Spelling.SpellingDictionariesOptions.DownloadDirectory.init -> void
+RunicArtifex.Spelling.SpellingDictionariesOptions.HttpClient.get -> System.Net.Http.HttpClient?
+RunicArtifex.Spelling.SpellingDictionariesOptions.HttpClient.init -> void
+RunicArtifex.Spelling.SpellingDictionariesOptions.SpellingDictionariesOptions() -> void
+RunicArtifex.Spelling.SpellingDictionariesOptions.UserLanguages.get -> System.Collections.Generic.IReadOnlyList<string!>?
+RunicArtifex.Spelling.SpellingDictionariesOptions.UserLanguages.init -> void
+RunicArtifex.Spelling.SpellingDictionariesOptions.UseSystemDictionaries.get -> bool
+RunicArtifex.Spelling.SpellingDictionariesOptions.UseSystemDictionaries.init -> void
+RunicArtifex.Spelling.SpellingDictionaries.SpellingDictionaries(RunicArtifex.Spelling.SpellingDictionariesOptions? options = null) -> void
+RunicArtifex.Spelling.SpellingDictionary
+RunicArtifex.Spelling.SpellingDictionary.AffixPath.get -> string!
+RunicArtifex.Spelling.SpellingDictionary.DictionaryPath.get -> string!
+RunicArtifex.Spelling.SpellingDictionary.LanguageTag.get -> string!
+RunicArtifex.Spelling.SpellingDictionary.Name.get -> string!
+RunicArtifex.Spelling.SpellingDictionarySource
+RunicArtifex.Spelling.SpellingDictionarySource.Bundled = 0 -> RunicArtifex.Spelling.SpellingDictionarySource
+RunicArtifex.Spelling.SpellingDictionarySource.Downloaded = 1 -> RunicArtifex.Spelling.SpellingDictionarySource
+RunicArtifex.Spelling.SpellingDictionary.Source.get -> RunicArtifex.Spelling.SpellingDictionarySource
+RunicArtifex.Spelling.SpellingDictionarySource.System = 2 -> RunicArtifex.Spelling.SpellingDictionarySource
+RunicArtifex.Spelling.SpellingDownloadProgress
+RunicArtifex.Spelling.SpellingDownloadProgress.BytesReceived.get -> long
+RunicArtifex.Spelling.SpellingDownloadProgress.BytesReceived.init -> void
+RunicArtifex.Spelling.SpellingDownloadProgress.Deconstruct(out long BytesReceived, out long TotalBytes) -> void
+RunicArtifex.Spelling.SpellingDownloadProgress.Equals(RunicArtifex.Spelling.SpellingDownloadProgress other) -> bool
+RunicArtifex.Spelling.SpellingDownloadProgress.SpellingDownloadProgress(long BytesReceived, long TotalBytes) -> void
+RunicArtifex.Spelling.SpellingDownloadProgress.SpellingDownloadProgress() -> void
+RunicArtifex.Spelling.SpellingDownloadProgress.TotalBytes.get -> long
+RunicArtifex.Spelling.SpellingDownloadProgress.TotalBytes.init -> void
+RunicArtifex.Spelling.SpellingRange
+RunicArtifex.Spelling.SpellingRange.Deconstruct(out int Start, out int Length) -> void
+RunicArtifex.Spelling.SpellingRange.Equals(RunicArtifex.Spelling.SpellingRange other) -> bool
+RunicArtifex.Spelling.SpellingRange.Length.get -> int
+RunicArtifex.Spelling.SpellingRange.Length.init -> void
+RunicArtifex.Spelling.SpellingRange.SpellingRange(int Start, int Length) -> void
+RunicArtifex.Spelling.SpellingRange.SpellingRange() -> void
+RunicArtifex.Spelling.SpellingRange.Start.get -> int
+RunicArtifex.Spelling.SpellingRange.Start.init -> void
+RunicArtifex.Spelling.SpellingUserWords
+RunicArtifex.Spelling.SpellingUserWords.AddAsync(string! word, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+RunicArtifex.Spelling.SpellingUserWords.Contains(string! word) -> bool
+RunicArtifex.Spelling.SpellingUserWords.Path.get -> string!
+RunicArtifex.Spelling.SpellingUserWords.ReloadAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RunicArtifex.Spelling.SpellingUserWords.RemoveAsync(string! word, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+RunicArtifex.Spelling.SpellingUserWords.Words.get -> System.Collections.Generic.IReadOnlyList<string!>!
+static RunicArtifex.Spelling.Misspelling.operator !=(RunicArtifex.Spelling.Misspelling left, RunicArtifex.Spelling.Misspelling right) -> bool
+static RunicArtifex.Spelling.Misspelling.operator ==(RunicArtifex.Spelling.Misspelling left, RunicArtifex.Spelling.Misspelling right) -> bool
+static RunicArtifex.Spelling.SpellChecker.LoadAsync(RunicArtifex.Spelling.SpellingDictionary! dictionary, RunicArtifex.Spelling.SpellCheckerOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Spelling.SpellChecker!>!
+static RunicArtifex.Spelling.SpellingCatalog.Default.get -> RunicArtifex.Spelling.SpellingCatalog!
+static RunicArtifex.Spelling.SpellingDictionaries.SharedDownloadDirectory.get -> string!
+static RunicArtifex.Spelling.SpellingDownloadProgress.operator !=(RunicArtifex.Spelling.SpellingDownloadProgress left, RunicArtifex.Spelling.SpellingDownloadProgress right) -> bool
+static RunicArtifex.Spelling.SpellingDownloadProgress.operator ==(RunicArtifex.Spelling.SpellingDownloadProgress left, RunicArtifex.Spelling.SpellingDownloadProgress right) -> bool
+static RunicArtifex.Spelling.SpellingRange.operator !=(RunicArtifex.Spelling.SpellingRange left, RunicArtifex.Spelling.SpellingRange right) -> bool
+static RunicArtifex.Spelling.SpellingRange.operator ==(RunicArtifex.Spelling.SpellingRange left, RunicArtifex.Spelling.SpellingRange right) -> bool
+static RunicArtifex.Spelling.SpellingUserWords.OpenAsync(string? path = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Spelling.SpellingUserWords!>!
+static RunicArtifex.Spelling.SpellingUserWords.SharedPath.get -> string!

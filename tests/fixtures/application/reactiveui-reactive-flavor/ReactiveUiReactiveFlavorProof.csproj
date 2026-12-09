@@ -1,24 +1,24 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <Import Project="../../../../packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets" />
+  <Import Project="../../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <OutputType Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'">Library</OutputType>
+    <OutputType Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">Library</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <RunicApplicationFrontendGenerationEnabled>true</RunicApplicationFrontendGenerationEnabled>
-    <RunicApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)runic-bridge/typescript</RunicApplicationFrontendGeneratedDirectory>
-    <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)</RunicApplicationFrontendDirectory>
-    <RunicApplicationFrontendBuildCommand>dotnet --version</RunicApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendGenerationEnabled>true</RaxApplicationFrontendGenerationEnabled>
+    <RaxApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)rax-bridge/typescript</RaxApplicationFrontendGeneratedDirectory>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendBuildCommand>dotnet --version</RaxApplicationFrontendBuildCommand>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="SourceGeneratorProgram.cs" />
-    <Compile Remove="Program.cs" Condition="'$(RunicApplicationFrontendBootstrap)' == 'true'" />
+    <Compile Remove="Program.cs" Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'" />
     <PackageReference Include="ReactiveUI.Reactive" />
     <!-- #478: the generated ValidationContext reader for the System.Reactive flavor. -->
     <PackageReference Include="RunicArtifex.ReactiveUI.Validation.Reactive" />
-    <ProjectReference Include="../../../../packages/dotnet/Runic.Application.Views/Runic.Application.Views.csproj" />
-    <ProjectReference Include="../../../../packages/dotnet/Runic.Application.Testing/Runic.Application.Testing.csproj" />
-    <ProjectReference Include="../../../../packages/dotnet/Runic.Application.Views.ReactiveUI.Reactive/Runic.Application.Views.ReactiveUI.Reactive.csproj" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <ProjectReference Include="../../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI.Reactive/RunicArtifex.Application.Views.ReactiveUI.Reactive.csproj" />
   </ItemGroup>
 </Project>

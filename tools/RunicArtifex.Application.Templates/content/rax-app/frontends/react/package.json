@@ -1,0 +1,33 @@
+{
+  "name": "@runic-artifex/rax-app-starter",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "__PACKAGE_MANAGER__",
+  "engines": {
+    "node": "^24.18.0 || ^26.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "vite build && tsc --noEmit",
+    "dev": "vite",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@runic-artifex/react": "__RAX_NPM_VERSION__",
+    "@runic-artifex/views": "__RAX_NPM_VERSION__",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@runic-artifex/vite-plugin-rax": "__RAX_NPM_VERSION__",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/devtools": "0.7.6",
+    "@vitejs/plugin-react": "6.3.1",
+    "happy-dom": "21.0.4",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2"
+  }
+}

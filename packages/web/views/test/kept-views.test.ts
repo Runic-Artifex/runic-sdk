@@ -43,7 +43,7 @@ const controllers: ViewController<Counter>[] = [];
 afterEach(() => {
   for (const controller of controllers.splice(0)) controller.dispose();
   releaseKeptViews();
-  delete (globalThis as { __runicBridge?: unknown }).__runicBridge;
+  delete (globalThis as { __raxBridge?: unknown }).__raxBridge;
 });
 
 test("two consecutive tests with new mock Bridges do not share a kept client", async () => {
@@ -71,14 +71,14 @@ test("two consecutive tests with new mock Bridges do not share a kept client", a
 });
 
 test("a page whose Bridge is replaced does not hand a client of the previous Bridge over", async () => {
-  // Not through installMockBridge: the host replaces `__runicBridge`, so only taking over checks the Bridge.
+  // Not through installMockBridge: the host replaces `__raxBridge`, so only taking over checks the Bridge.
   const first = serve(1);
   const before = await mount();
   const kept = before.current.client!;
   before.dispose();
   const second = createMockBridge();
   second.view("counter", { state: { count: 20 } });
-  (globalThis as { __runicBridge?: unknown }).__runicBridge = second;
+  (globalThis as { __raxBridge?: unknown }).__raxBridge = second;
   assert.equal(viewSourcePreview(counter), undefined);
   const after = createViewController<Counter>();
   controllers.push(after);

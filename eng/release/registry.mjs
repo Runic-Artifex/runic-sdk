@@ -53,7 +53,7 @@ export async function registryMatches(p, options={}) {
   const bytes=Buffer.from(await response.arrayBuffer());
   if(p.registry==='npm') assert.equal(sha256(bytes),p.sha256,`Registry bytes differ: ${p.name}; use a new preview`);
   else {
-    const dir=mkdtempSync(join(tmpdir(),'runic-registry-'));
+    const dir=mkdtempSync(join(tmpdir(),'rax-registry-'));
     try { const path=join(dir,'package.nupkg'); writeFileSync(path,bytes); const actual=inspect(path,'nuget');
       assert.deepEqual(actual.content,p.content,`Registry contents differ: ${p.name}; use a new preview`);
       assert.equal(actual.source,p.source); assert.equal(actual.version,p.version);

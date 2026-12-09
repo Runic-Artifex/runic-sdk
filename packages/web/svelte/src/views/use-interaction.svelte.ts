@@ -8,7 +8,7 @@ import {
   type InteractionRequest,
   type ViewClient,
 } from "@runic-artifex/views";
-import { getRunicInstance } from "./instance.js";
+import { getRaxInstance } from "./instance.js";
 
 /** The View whose interaction is answered: a `useView` handle, or any client. */
 export interface InteractionView<TClient extends ViewClient> {
@@ -52,7 +52,7 @@ export function useInteraction<TClient extends ViewClient & { readonly interacti
 ): InteractionHandle<InteractionInput<TClient, TName>, InteractionOutput<TClient, TName>> {
   type TInput = InteractionInput<TClient, TName>;
   type TOutput = InteractionOutput<TClient, TName>;
-  const controller = getRunicInstance().run(() => createInteractionController<TInput, TOutput>());
+  const controller = getRaxInstance().run(() => createInteractionController<TInput, TOutput>());
   let request = $state.raw<InteractionRequest<TInput, TOutput> | undefined>(undefined);
   const unsubscribe = controller.subscribe(() => { request = controller.request; });
   // A pre effect runs when it is created, so the teardown exists even if the owner is destroyed before its first

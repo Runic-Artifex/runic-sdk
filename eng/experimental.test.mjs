@@ -15,13 +15,13 @@ test("every Experimental attribute sets a documentation UrlFormat", () => {
   const attributes = sources.flatMap(([file, text]) =>
     [...text.matchAll(/\[(?:System\.Diagnostics\.CodeAnalysis\.)?Experimental\(([^\]]*)\)\]/g)].map(([, args]) => ({ file, args })));
   const missing = attributes.filter(({ args }) =>
-    !/UrlFormat = RunicReleaseLinks\.ExperimentalUrlFormat$/.test(args));
-  assert.deepEqual(missing, [], "Set UrlFormat = RunicReleaseLinks.ExperimentalUrlFormat");
+    !/UrlFormat = RaxReleaseLinks\.ExperimentalUrlFormat$/.test(args));
+  assert.deepEqual(missing, [], "Set UrlFormat = RaxReleaseLinks.ExperimentalUrlFormat");
 });
 
 test("docs/experimental.md has an entry for every experimental diagnostic ID, or says there is none", () => {
   // A constant counts only where an [Experimental] attribute names it; other diagnostic IDs (for example a runtime
-  // error's RunicBridgeContractException.DiagnosticId) are not experimental.
+  // error's RaxBridgeContractException.DiagnosticId) are not experimental.
   const constants = sources.flatMap(([, text]) => [...text.matchAll(/const string (\w*Id) = "(RUNIC[A-Z]+\d{3})"/g)]
     .map(([, name, id]) => ({ name, id })));
   const ids = new Set([
@@ -29,10 +29,10 @@ test("docs/experimental.md has an entry for every experimental diagnostic ID, or
       .map(({ id }) => id),
     ...sources.flatMap(([, text]) => [...text.matchAll(/Experimental\("(RUNIC[A-Z]+\d{3})"/g)].map(match => match[1])),
   ]);
-  // RUNICASSETS001 graduated in 0.10.0 (D029.3); RUNICDESK103 (hosted application windows) is experimental through 1.0
-  // (D055.8); RUNICDESK104 (the side panel) and RUNICDESK105 (the close drain) graduated in 0.22.0 (D068.8). A new
+  // RAXASSETS001 graduated in 0.10.0 (D029.3); RAXDESK103 (hosted application windows) is experimental through 1.0
+  // (D055.8); RAXDESK104 (the side panel) and RAXDESK105 (the close drain) graduated in 0.22.0 (D068.8). A new
   // family adds its ID here.
-  assert.deepEqual([...ids].sort(), ["RUNICDESK103"]);
+  assert.deepEqual([...ids].sort(), ["RAXDESK103"]);
   if (ids.size === 0) assert.match(docs, /^No \.NET API is experimental\./m);
   for (const id of ids) {
     // The anchor keeps the ID's case, which the compiler substitutes into UrlFormat.
@@ -43,13 +43,13 @@ test("docs/experimental.md has an entry for every experimental diagnostic ID, or
 
 test("experimental help links name the release tag, not main", () => {
   const targets = readFileSync(resolve(root, "eng/build/release-links.targets"), "utf8");
-  assert.match(targets, /<RunicReleaseTag [^>]*>v\$\(PackageVersion\)<\/RunicReleaseTag>/);
-  assert.match(targets, /<RunicReleaseSourceUrl [^>]*>\$\(RepositoryUrl\)\/blob\/\$\(RunicReleaseTag\)\/<\/RunicReleaseSourceUrl>/);
-  assert.match(targets, /<RunicExperimentalHelpLinkBase [^>]*>\$\(RunicReleaseSourceUrl\)docs\/experimental\.md#<\/RunicExperimentalHelpLinkBase>/);
+  assert.match(targets, /<RaxReleaseTag [^>]*>v\$\(PackageVersion\)<\/RaxReleaseTag>/);
+  assert.match(targets, /<RaxReleaseSourceUrl [^>]*>\$\(RepositoryUrl\)\/blob\/\$\(RaxReleaseTag\)\/<\/RaxReleaseSourceUrl>/);
+  assert.match(targets, /<RaxExperimentalHelpLinkBase [^>]*>\$\(RaxReleaseSourceUrl\)docs\/experimental\.md#<\/RaxExperimentalHelpLinkBase>/);
 });
 
 // A graduated family's ID is never reused: it stays listed as retired and no source marks an API with it.
-const retired = ["RUNICASSETS001", "RUNICDESK100", "RUNICDESK101", "RUNICDESK102", "RUNICDESK104", "RUNICDESK105", "RUNICNAV001", "RUNICWPF001"];
+const retired = ["RAXASSETS001", "RAXDESK100", "RAXDESK101", "RAXDESK102", "RAXDESK104", "RAXDESK105", "RAXNAV001", "RAXWPF001"];
 
 test("graduated diagnostic IDs are retired, not reused", () => {
   const section = docs.slice(docs.indexOf('<a id="retired"></a>'));
@@ -62,12 +62,12 @@ test("graduated diagnostic IDs are retired, not reused", () => {
 });
 
 test("the WPF Views package graduated: no experimental attribute and no suppression targets", () => {
-  const project = "Runic.Application.Views.Wpf";
+  const project = "RunicArtifex.Application.Views.Wpf";
   const files = execFileSync("git", ["ls-files", `packages/dotnet/${project}`], { cwd: root, encoding: "utf8" }).trim().split("\n");
-  assert.ok(!files.includes(`packages/dotnet/${project}/buildTransitive/${project}.targets`), "the RUNICWPF001 suppression targets came back");
+  assert.ok(!files.includes(`packages/dotnet/${project}/buildTransitive/${project}.targets`), "the RAXWPF001 suppression targets came back");
   const csproj = readFileSync(resolve(root, `packages/dotnet/${project}/${project}.csproj`), "utf8");
-  assert.doesNotMatch(csproj, /RUNICWPF001|\.targets" Pack/);
-  // RunicWebView.CreateWindowHostFactory() graduated with Runic.Desktop's custom window hosts (RUNICDESK100) in 0.10.0.
+  assert.doesNotMatch(csproj, /RAXWPF001|\.targets" Pack/);
+  // RaxWebView.CreateWindowHostFactory() graduated with RunicArtifex.Desktop's custom window hosts (RAXDESK100) in 0.10.0.
   const marked = sources.filter(([file]) => file.startsWith(`packages/dotnet/${project}/`))
     .flatMap(([file, text]) => [...text.matchAll(/\[Experimental\("(\w+)"[^\]]*\]\s*(?:\/\/\/.*\s*)*public [^(]*?(\w+)\(/g)]
       .map(([, id, member]) => `${file.split("/").pop()} ${member} ${id}`));

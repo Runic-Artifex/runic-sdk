@@ -25,15 +25,15 @@ export type {
 } from "./calls.js";
 export { bridgeFailure, bridgeSuccess, isBridgeOutcome, matchCase, type BridgeOutcome } from "./outcome.js";
 export type { BridgeValidationMessage, BridgeValidationState } from "./validation.js";
-export { runicTextKeys, type RunicTextKey } from "./runic-text.js";
+export { raxTextKeys, type RaxTextKey } from "./rax-text.js";
 export {
   configureFieldErrorText,
-  configureRunicText,
+  configureRaxText,
   configureTranslatedText,
   fieldErrorText,
   onWindowLocale,
   resolveText,
-  runicText,
+  raxText,
   subscribeText,
   syncDocumentLocale,
   textDirection,
@@ -42,7 +42,7 @@ export {
   windowLocale,
   type DocumentLocaleOptions,
   type FieldErrorText,
-  type RunicText,
+  type RaxText,
   type TextReference,
   type TextTranslations,
 } from "./translated-text.js";
@@ -58,15 +58,15 @@ export {
   type EngineAppearance,
   type HostAppearance,
 } from "./appearance.js";
-export { waitForBridge, type RunicBridgeClient, type WaitForBridgeOptions } from "./transport.js";
-export { createRunicInstance, currentInstance, defaultInstance, pageInstance, type RunicInstance, type RunicInstanceOptions } from "./scope.js";
+export { waitForBridge, type RaxBridgeClient, type WaitForBridgeOptions } from "./transport.js";
+export { createRaxInstance, currentInstance, defaultInstance, pageInstance, type RaxInstance, type RaxInstanceOptions } from "./scope.js";
 export {
   blobsFeature,
   upload,
   type BlobRef,
   type HostUploadRequest,
   type HostUploads,
-  type RunicBlob,
+  type RaxBlob,
   type UploadOptions,
   type UploadProgress,
 } from "./blobs.js";
@@ -198,9 +198,9 @@ export {
   type QueryCollectionSnapshot,
   type QueryCollectionState,
   type QueryRow,
-  type RunicFilter,
-  type RunicQuery,
-  type RunicSortKey,
+  type RaxFilter,
+  type RaxQuery,
+  type RaxSortKey,
 } from "./query.js";
 export {
   createQueryViewportController,
@@ -250,7 +250,7 @@ export interface PageReference<TClient = unknown> {
 
 /**
  * The type-only key under which a generated `{Name}PageReference` names the shared page references it extends, such as
- * `ResultPagePageReference` for a ViewModel that implements a .NET `[RunicSharedClient]` interface `IResultPage`. The
+ * `ResultPagePageReference` for a ViewModel that implements a .NET `[RaxSharedClient]` interface `IResultPage`. The
  * frameworks' `ViewRegistry` types read it, so a shared component registers for each kind without a cast. It exists
  * only in the types: import it with `import type`; no reference has the property and the package has no such value at
  * run time.
@@ -258,7 +258,7 @@ export interface PageReference<TClient = unknown> {
 declare const sharedPageReferences: unique symbol;
 export type { sharedPageReferences };
 
-/** The shared page references (`[RunicSharedClient]`) that a generated page reference extends; `never` when it has none. */
+/** The shared page references (`[RaxSharedClient]`) that a generated page reference extends; `never` when it has none. */
 export type SharedPageReferences<R> = R extends unknown
   ? typeof sharedPageReferences extends keyof R ? Exclude<R[typeof sharedPageReferences], undefined> : never
   : never;

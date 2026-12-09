@@ -2,7 +2,7 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using DynamicData;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace DynamicDataExample;
 
@@ -16,9 +16,9 @@ public sealed class KeyProofViewModel : INotifyPropertyChanged, IDisposable
         _binding = Source.Connect().Bind(out var rows).Subscribe();
         Rows = rows;
     }
-    [RunicIgnore]
+    [RaxIgnore]
     public SourceList<Row> Source { get; } = new();
-    [RunicCollection(nameof(Row.Id))]
+    [RaxCollection(nameof(Row.Id))]
     public ReadOnlyObservableCollection<Row> Rows { get; }
     public event PropertyChangedEventHandler? PropertyChanged { add { } remove { } }
     public void Dispose()
@@ -28,4 +28,4 @@ public sealed class KeyProofViewModel : INotifyPropertyChanged, IDisposable
     }
 }
 
-public sealed partial class KeyProofWindow : RunicWindow<KeyProofViewModel>;
+public sealed partial class KeyProofWindow : RaxWindow<KeyProofViewModel>;

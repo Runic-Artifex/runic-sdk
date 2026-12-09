@@ -1,4 +1,4 @@
-// Shared by the test and smoke projects that set RunicTestPorts=true (eng/build/test-timeouts.targets).
+// Shared by the test and smoke projects that set RaxTestPorts=true (eng/build/test-timeouts.targets).
 #nullable enable
 using System;
 using System.Globalization;

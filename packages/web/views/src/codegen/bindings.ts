@@ -24,7 +24,7 @@ export function* declaredTopLevel(module: string): Generator<string> {
     }
 }
 
-/** Assigns the own bindings of a module; RUNICBRIDGE004 when a top-level name is still bound twice. */
+/** Assigns the own bindings of a module; RAXBRIDGE004 when a top-level name is still bound twice. */
 export function resolveBindings(module: string, path: string, source?: string): string {
   const taken = new Set(declaredTopLevel(module.replace(marked, "")));
   const resolved = module.replace(marked, (_, marker: string, name: string) => {

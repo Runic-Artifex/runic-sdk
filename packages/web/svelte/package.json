@@ -2,9 +2,9 @@
   "name": "@runic-artifex/svelte",
   "version": "0.25.0",
   "description": "Svelte 5 Application Views helpers for Runic",
-  "homepage": "https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/svelte#readme",
+  "homepage": "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/svelte#readme",
   "bugs": {
-    "url": "https://github.com/Runic-Artifex/runic-sdk/issues"
+    "url": "https://github.com/Runic-Artifex/sdk/issues"
   },
   "keywords": [
     "runic-artifex",
@@ -54,7 +54,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Runic-Artifex/runic-sdk.git",
+    "url": "git+https://github.com/Runic-Artifex/sdk.git",
     "directory": "packages/web/svelte"
   },
   "packageManager": "bun@1.4.4",

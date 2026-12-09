@@ -2,21 +2,21 @@
 // without making a call, and tells a dead host from a released View.
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
-import { onBridgeConnection, type BridgeConnectionState, type RunicBridgeClient } from "../dist/index.js";
+import { onBridgeConnection, type BridgeConnectionState, type RaxBridgeClient } from "../dist/index.js";
 import { createMockBridge, installMockBridge } from "../dist/mock.js";
 
-type Host = typeof globalThis & { __runicBridge?: RunicBridgeClient };
+type Host = typeof globalThis & { __raxBridge?: RaxBridgeClient };
 const host = globalThis as Host;
 const delay = (milliseconds: number) => new Promise<void>(resolve => setTimeout(resolve, milliseconds));
 
-afterEach(() => { delete host.__runicBridge; });
+afterEach(() => { delete host.__raxBridge; });
 
 // A host script's Bridge: `onConnectionChange` reports the current state, then each change.
 function hostBridge(initial: boolean) {
   let connected = initial;
   const listeners = new Set<(connected: boolean) => void>();
   let isConnectedCalls = 0;
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => { isConnectedCalls++; return connected; },
     request: () => Promise.reject(new Error("not used")),
     onMessage: () => () => {},
@@ -45,7 +45,7 @@ function observe(options?: { lostAfter?: number }) {
 
 test("a dropped connection is reconnecting at once and connected again after the reconnect", () => {
   const fake = hostBridge(true);
-  host.__runicBridge = fake.bridge;
+  host.__raxBridge = fake.bridge;
   const { states, stop } = observe();
   assert.deepEqual(states, ["connected"]);
   fake.set(false);
@@ -62,7 +62,7 @@ test("a dropped connection is reconnecting at once and connected again after the
 
 test("a connection that stays down for lostAfter is lost, and lost is not terminal", async () => {
   const fake = hostBridge(true);
-  host.__runicBridge = fake.bridge;
+  host.__raxBridge = fake.bridge;
   const { states, stop } = observe({ lostAfter: 20 });
   fake.set(false);
   await delay(60);
@@ -79,7 +79,7 @@ test("a connection that stays down for lostAfter is lost, and lost is not termin
 
 test("lostAfter 0 is lost as soon as the connection drops", () => {
   const fake = hostBridge(true);
-  host.__runicBridge = fake.bridge;
+  host.__raxBridge = fake.bridge;
   const { states, stop } = observe({ lostAfter: 0 });
   fake.set(false);
   assert.deepEqual(states, ["connected", "lost"]);
@@ -93,7 +93,7 @@ test("lostAfter must be a non-negative finite number", () => {
 
 test("a Bridge that has not connected yet is connecting, then connected", async () => {
   const fake = hostBridge(false);
-  host.__runicBridge = fake.bridge;
+  host.__raxBridge = fake.bridge;
   const { states, stop } = observe({ lostAfter: 1_000 });
   assert.deepEqual(states, ["connecting"]);
   fake.set(true);
@@ -106,7 +106,7 @@ test("without an installed Bridge the page is connecting, lost after lostAfter, 
   assert.deepEqual(states, ["connecting"]);
   await delay(60);
   assert.deepEqual(states, ["connecting", "lost"]);
-  host.__runicBridge = hostBridge(true).bridge;
+  host.__raxBridge = hostBridge(true).bridge;
   await delay(120);
   assert.deepEqual(states, ["connecting", "lost", "connected"]);
   stop();
@@ -117,10 +117,10 @@ test("without an installed Bridge the page is connecting, lost after lostAfter, 
 test("a host without onConnectionChange reports its first connection", async () => {
   let connected = false;
   let isConnectedCalls = 0;
-  host.__runicBridge = {
+  host.__raxBridge = {
     isConnected: () => { isConnectedCalls++; return connected; },
     call: () => Promise.reject(new Error("not used")),
-  } as unknown as RunicBridgeClient;
+  } as unknown as RaxBridgeClient;
   const { states, stop } = observe({ lostAfter: 1_000 });
   assert.deepEqual(states, ["connecting"]);
   connected = true;
@@ -134,7 +134,7 @@ test("a host without onConnectionChange reports its first connection", async () 
 
 test("an unloading page does not report the socket closing", () => {
   const fake = hostBridge(true);
-  host.__runicBridge = fake.bridge;
+  host.__raxBridge = fake.bridge;
   const { states, stop } = observe();
   globalThis.dispatchEvent(new Event("pagehide"));
   fake.set(false);
@@ -147,7 +147,7 @@ test("an unloading page does not report the socket closing", () => {
 
 test("a throwing listener does not stop the subscription", () => {
   const fake = hostBridge(true);
-  host.__runicBridge = fake.bridge;
+  host.__raxBridge = fake.bridge;
   const states: BridgeConnectionState[] = [];
   const report = (globalThis as { reportError?: unknown }).reportError;
   (globalThis as { reportError?: unknown }).reportError = () => {};
@@ -174,7 +174,7 @@ test("the mock Bridge reports disconnect() and reconnect()", () => {
 // which the Vite plugin's development client forwards to its dock.
 test("connecting a View publishes the connection on the shared channel", async () => {
   const { connectView } = await import("../dist/generated.js");
-  const key = Symbol.for("runic.views.connection");
+  const key = Symbol.for("rax.views.connection");
   const page = globalThis as unknown as Record<symbol, { listeners: Set<(state: string) => void>; state?: string } | undefined>;
   const seen: string[] = [];
   page[key] = { listeners: new Set([state => seen.push(state)]) };
@@ -184,7 +184,7 @@ test("connecting a View publishes the connection on the shared channel", async (
     open: { ok: true, revision: 1, state: {}, presentation: "ok" },
     close: { ok: true, presentation: "ok" },
   };
-  host.__runicBridge = { ...fake.bridge, request: async text => JSON.stringify(replies[(JSON.parse(text) as { kind: string }).kind]) };
+  host.__raxBridge = { ...fake.bridge, request: async text => JSON.stringify(replies[(JSON.parse(text) as { kind: string }).kind]) };
   const client = await connectView({ contract: "Tests.Shared:1", route: "shared", members: {} });
   assert.equal(page[key]!.state, "connected");
   fake.set(false);

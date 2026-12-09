@@ -12,7 +12,7 @@ export interface ViewFailureFields {
   readonly cause: BridgeError;
 }
 
-/** No host installed `window.__runicBridge`, for example a page opened from a plain Vite server (`unavailable`). */
+/** No host installed `window.__raxBridge`, for example a page opened from a plain Vite server (`unavailable`). */
 export class ViewUnavailable extends Data.TaggedError("ViewUnavailable")<ViewFailureFields> {}
 /**
  * The Bridge is not connected to .NET: the transport closed or the host ended (`disconnected`).
@@ -86,7 +86,7 @@ export class ViewOperationTimedOut extends Data.TaggedError("ViewOperationTimedO
 }> {}
 
 /**
- * The declared failure of a command or operation (`[RunicFailure]` in .NET):
+ * The declared failure of a command or operation (`[RaxFailure]` in .NET):
  * `failure` is the value the generated client decoded, such as
  * `{ $case: "titleRequired" }`. Handle it with `Effect.catchTag("ViewDomainFailure", ...)`
  * or, for a `$case` union, with {@link catchCase}.

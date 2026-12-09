@@ -3,7 +3,7 @@
 # - A Bun frontend whose lock file changed while its hash did not fails. Nix names a fixed-output derivation by
 #   its name and hash alone, so the install of the earlier lock file is reused; here the copy of the current install
 #   is given the changed lock file, as such a reuse does.
-# - Through buildRunicApplication, with src a path, the install is named after a digest of the lock files instead:
+# - Through buildRunicArtifexApplication, with src a path, the install is named after a digest of the lock files instead:
 #   the changed lock file names another install, which Nix fetches and reports with its hash.
 # - The Bun install for another system is a fixed-output derivation that this system can build.
 # - An npm frontend without a hash in a lib.fileset.toSource source installs from package-lock.json, which the
@@ -12,14 +12,14 @@
 #   empty store that the Nix workflow runs it on.
 # - nugetLockFiles keyed by runtime identifier selects this runtime's lock files, and a locked restore rejects a
 #   lock file with another runtime's section at evaluation.
-{ pkgs, runic }:
+{ pkgs, runic-artifex }:
 let
   inherit (pkgs) lib;
   fixtures = ../../tests/fixtures/nix;
   bunFrontend =
     directory:
-    runic.frontendNodeModules pkgs {
-      pname = "runic-frontend-lock-fixture";
+    runic-artifex.frontendNodeModules pkgs {
+      pname = "runic-artifex-frontend-lock-fixture";
       version = "0.0.0";
       src = fixtures + "/frontend-lock/${directory}";
       packageManager = "bun";
@@ -31,11 +31,11 @@ let
   current = bunFrontend "current";
   stale = pkgs.testers.testBuildFailure (current.overrideAttrs { src = fixtures + "/frontend-lock/changed"; });
 
-  # The install's name, through buildRunicApplication, for the frontend in tests/fixtures/nix/frontend-lock/<directory>.
+  # The install's name, through buildRunicArtifexApplication, for the frontend in tests/fixtures/nix/frontend-lock/<directory>.
   installName =
     directory:
-    (runic.buildRunicApplication pkgs {
-      pname = "runic-frontend-lock-fixture";
+    (runic-artifex.buildRunicArtifexApplication pkgs {
+      pname = "runic-artifex-frontend-lock-fixture";
       version = "0.0.0";
       src = fixtures + "/frontend-lock";
       projectFile = "App.csproj";
@@ -48,8 +48,8 @@ let
     }).frontendNodeModules.fetched.name;
 
   npmFiltered =
-    (runic.buildRunicApplication pkgs {
-      pname = "runic-frontend-npm-fixture";
+    (runic-artifex.buildRunicArtifexApplication pkgs {
+      pname = "runic-artifex-frontend-npm-fixture";
       version = "0.0.0";
       src = lib.fileset.toSource {
         root = fixtures + "/frontend-npm";
@@ -62,8 +62,8 @@ let
 
   application =
     nugetLockFiles:
-    runic.buildRunicApplication pkgs {
-      pname = "runic-lock-fixture";
+    runic-artifex.buildRunicArtifexApplication pkgs {
+      pname = "runic-artifex-lock-fixture";
       version = "0.0.0";
       src = fixtures + "/lock-files";
       projectFile = "App.csproj";
@@ -86,8 +86,8 @@ assert !evaluates [ locks.both ];
 assert !evaluates { linux-arm64 = [ locks.linux-arm64 ]; };
 assert !evaluates { linux-x64 = [ locks.linux-arm64 ]; };
 assert installName "current" != installName "changed";
-assert lib.hasPrefix "runic-frontend-lock-fixture-frontend-node-modules-" (installName "current");
-pkgs.runCommand "runic-builder-locks" { } ''
+assert lib.hasPrefix "rax-frontend-lock-fixture-frontend-node-modules-" (installName "current");
+pkgs.runCommand "rax-builder-locks" { } ''
   grep -q 'frontend.hash is out of date' ${stale}/testBuildFailure.log
   test -d ${current}/node_modules/is-number
   test -d ${current.fetchedFor.aarch64-linux}/node_modules/is-number

@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/assets.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <TargetFrameworks>$(RaxNet11TestTargetFrameworks)</TargetFrameworks>
+    <IsPackable>false</IsPackable>
+    <NoWarn>$(NoWarn);CA1861</NoWarn>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Assets/RunicArtifex.Assets.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Assets.AspNetCore/RunicArtifex.Assets.AspNetCore.csproj" />
+    <ProjectReference Include="../../../tools/RunicArtifex.Assets.Packer/RunicArtifex.Assets.Packer.csproj" />
+    <EmbeddedResource Include="TestAssets/index.html" LogicalName="RunicArtifex.Assets.Tests.index.html" />
+    <EmbeddedResource Include="TestAssets/app.css" LogicalName="RunicArtifex.Assets.Tests.app.css" />
+    <!-- The archive vectors, which ArchiveVectorTests reads, without the schema and the driver's case list. -->
+    <None Include="../../../specs/assets/vectors/*.json" Exclude="../../../specs/assets/vectors/vector.schema.json;../../../specs/assets/vectors/cases.json" Link="vectors/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <!-- The in-repo RunicArtifex.Assets targets pack TestAssets/archive with the packer built above and embed it, as a
+       package consumer's build does, for the AssetArchive.ReadEmbedded tests. -->
+  <PropertyGroup>
+    <RaxAssetsDist>$(MSBuildProjectDirectory)/TestAssets/archive</RaxAssetsDist>
+    <RaxAssetsEmbeddedResourceName>RunicArtifex.Assets.Tests.Archive</RaxAssetsEmbeddedResourceName>
+  </PropertyGroup>
+  <Import Project="../../../packages/dotnet/RunicArtifex.Assets/buildTransitive/RunicArtifex.Assets.props" />
+  <Import Project="../../../packages/dotnet/RunicArtifex.Assets/buildTransitive/RunicArtifex.Assets.targets" />
+  <Import Project="../../../eng/build/assets.targets" />
+</Project>

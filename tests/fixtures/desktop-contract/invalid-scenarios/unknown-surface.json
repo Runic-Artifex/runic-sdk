@@ -1,7 +1,7 @@
 {
-  "format": "runic.desktop.conformance-scenario/1",
+  "format": "rax.desktop.conformance-scenario/1",
   "id": "errors.unknown-surface.v1",
-  "contract": { "id": "runic.desktop.presentation", "version": 1 },
+  "contract": { "id": "rax.desktop.presentation", "version": 1 },
   "area": "errors",
   "ids": { "session": "session-1", "invocation": "invocation-1" },
   "arrange": [

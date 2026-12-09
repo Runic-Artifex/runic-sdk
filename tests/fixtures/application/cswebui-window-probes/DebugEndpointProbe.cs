@@ -1,15 +1,15 @@
 using System.Text;
 using CsWebUi;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
 
 namespace CsWebUiWindowProbes;
 
-// sdk#1221, --probe-debug-endpoint [--fixed-port]: under dotnet runic dev --debug-endpoint (DOTNET_ENVIRONMENT=Development,
-// RUNIC_WEBUI_REMOTE_DEBUGGING_PORT=0, or a free fixed port with --fixed-port), a CS-WebUI browser window's Chromium or
-// Edge opens a DevTools Protocol endpoint on loopback, and the Window prints RUNIC_APPLICATION_DEBUG_ENDPOINT=chromium cdp
-// <url>, which dev reads. Untrimmed, the probe also checks DEV-SEC-84/85: the browser runs in a new runic-cswebui-devtools-*
+// sdk#1221, --probe-debug-endpoint [--fixed-port]: under dotnet rax dev --debug-endpoint (DOTNET_ENVIRONMENT=Development,
+// RAX_WEBUI_REMOTE_DEBUGGING_PORT=0, or a free fixed port with --fixed-port), a CS-WebUI browser window's Chromium or
+// Edge opens a DevTools Protocol endpoint on loopback, and the Window prints RAX_APPLICATION_DEBUG_ENDPOINT=chromium cdp
+// <url>, which dev reads. Untrimmed, the probe also checks DEV-SEC-84/85: the browser runs in a new rax-cswebui-devtools-*
 // profile, a second window joins that browser (its page is on the same endpoint, and it prints no second line), and once
 // both windows closed the Window prints the closed line and the profile is gone. Uses the browser that
 // CSWEBUI_BROWSER_PATH names, or WebUI's choice; a browser that is not Chromium-based reports itself skipped. A trimmed
@@ -21,7 +21,7 @@ internal static class DebugEndpointProbe
 
     // WebUI's own wait for a started browser's page to connect, its default when showing. On CI this is the job's first
     // start of the installed Chrome, with a new WebUI profile: about 2 s on linux-x64 and 7 s on win-x64 in passing runs,
-    // past 15 s on a slow runner (sdk#1311). A wait for a condition, so it scales with RUNIC_TEST_TIMEOUT_SCALE
+    // past 15 s on a slow runner (sdk#1311). A wait for a condition, so it scales with RAX_TEST_TIMEOUT_SCALE
     // (eng/ci/README.md, "Test timeouts"); WebUI caps it at 60 s.
     private static readonly TimeSpan ConnectionTimeout = TimeSpan.FromSeconds(15);
 
@@ -34,7 +34,7 @@ internal static class DebugEndpointProbe
             Environment.Exit(3);
         })
         { IsBackground = true }.Start();
-        Environment.SetEnvironmentVariable("RUNIC_APPLICATION_SERVE_ONLY", null);
+        Environment.SetEnvironmentVariable("RAX_APPLICATION_SERVE_ONLY", null);
         Environment.SetEnvironmentVariable("DOTNET_ENVIRONMENT", "Development");
         var requested = 0;
         if (fixedPort)
@@ -43,9 +43,9 @@ internal static class DebugEndpointProbe
             free.Start();
             requested = ((System.Net.IPEndPoint)free.LocalEndpoint).Port;
         }
-        Environment.SetEnvironmentVariable("RUNIC_WEBUI_REMOTE_DEBUGGING_PORT", requested.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        Environment.SetEnvironmentVariable("RAX_WEBUI_REMOTE_DEBUGGING_PORT", requested.ToString(System.Globalization.CultureInfo.InvariantCulture));
         var startedAt = DateTime.UtcNow - TimeSpan.FromSeconds(1);
-        var root = Directory.CreateTempSubdirectory("runic-cswebui-debug-").FullName;
+        var root = Directory.CreateTempSubdirectory("rax-cswebui-debug-").FullName;
         File.WriteAllText(Path.Combine(root, "index.html"),
             "<!doctype html><html><head><meta charset=\"utf-8\"><title>Probe</title><script src=\"/webui.js\"></script></head><body>Probe</body></html>");
         var output = new LineCapture(Console.Out);
@@ -54,18 +54,18 @@ internal static class DebugEndpointProbe
         Console.SetError(errors);
         var services = new ServiceCollection();
         services.AddScoped<ProbeViewModel>();
-        services.AddRunicViews();
+        services.AddRaxViews();
         using var provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true });
         string? endpoint = null;
         var skipped = false;
-        var trimmed = AppContext.TryGetSwitch("Runic.Desktop.WebUiRemoteDebugging", out var enabled) && !enabled;
+        var trimmed = AppContext.TryGetSwitch("RunicArtifex.Desktop.WebUiRemoteDebugging", out var enabled) && !enabled;
         try
         {
-            var result = RunicCsWebUiHost.Run(provider, async host =>
+            var result = RaxCsWebUiHost.Run(provider, async host =>
             {
                 var connect = TestTimeouts.Start(ConnectionTimeout);
                 WebUiApplication.SetConnectionTimeout((nuint)Math.Ceiling(connect.Limit.TotalSeconds));
-                var window = await host.OpenWindowAsync<ProbeWindow>(new RunicWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
+                var window = await host.OpenWindowAsync<ProbeWindow>(new RaxWindowOptions { ContentRoot = root, Width = 640, Height = 480 });
                 connect.Succeeded();
                 var native = CsWebUiPlatformServices.GetWebUiWindow(window) ?? throw new InvalidOperationException("The Window has no WebUI window.");
                 if (native.BrowserProcessId == 0 && !OperatingSystem.IsMacOS())
@@ -76,15 +76,15 @@ internal static class DebugEndpointProbe
                 if (trimmed && !skipped)
                 {
                     await Task.Delay(TimeSpan.FromSeconds(5));
-                    if (output.Find("RUNIC_APPLICATION_DEBUG_ENDPOINT=") is { } line)
+                    if (output.Find("RAX_APPLICATION_DEBUG_ENDPOINT=") is { } line)
                         throw new InvalidOperationException($"A trimmed build opened a DevTools Protocol endpoint: {line}");
                     skipped = true;
                 }
                 var deadline = DateTime.UtcNow + Limit;
-                while (!skipped && (endpoint = output.Find("RUNIC_APPLICATION_DEBUG_ENDPOINT=")) is null)
+                while (!skipped && (endpoint = output.Find("RAX_APPLICATION_DEBUG_ENDPOINT=")) is null)
                 {
                     if (DateTime.UtcNow > deadline)
-                        throw new InvalidOperationException("The CS-WebUI window printed no RUNIC_APPLICATION_DEBUG_ENDPOINT line. Output:\n" + output);
+                        throw new InvalidOperationException("The CS-WebUI window printed no RAX_APPLICATION_DEBUG_ENDPOINT line. Output:\n" + output);
                     await Task.Delay(100);
                 }
                 if (endpoint is null)
@@ -92,7 +92,7 @@ internal static class DebugEndpointProbe
                     await window.DisposeAsync();
                     return 7;
                 }
-                var url = endpoint["RUNIC_APPLICATION_DEBUG_ENDPOINT=chromium cdp ".Length..].Trim();
+                var url = endpoint["RAX_APPLICATION_DEBUG_ENDPOINT=chromium cdp ".Length..].Trim();
                 if (!url.StartsWith("http://127.0.0.1:", StringComparison.Ordinal))
                     throw new InvalidOperationException($"The endpoint is not on 127.0.0.1: {endpoint}");
                 if (fixedPort && url != $"http://127.0.0.1:{requested}/")
@@ -102,12 +102,12 @@ internal static class DebugEndpointProbe
                 if (!version.Contains("\"webSocketDebuggerUrl\"", StringComparison.Ordinal))
                     throw new InvalidOperationException($"{url}json/version answered without a debugger URL: {version}");
                 // DEV-SEC-85: a profile of this run's own, not WebUI's shared .WebUI one.
-                var profile = new DirectoryInfo(Path.GetTempPath()).EnumerateDirectories("runic-cswebui-devtools-*")
+                var profile = new DirectoryInfo(Path.GetTempPath()).EnumerateDirectories("rax-cswebui-devtools-*")
                     .Where(directory => directory.CreationTimeUtc >= startedAt && File.Exists(Path.Combine(directory.FullName, "Local State")))
                     .OrderByDescending(static directory => directory.CreationTimeUtc).FirstOrDefault()?.FullName
-                    ?? throw new InvalidOperationException("The browser runs in no runic-cswebui-devtools-* profile of this run.");
+                    ?? throw new InvalidOperationException("The browser runs in no rax-cswebui-devtools-* profile of this run.");
                 // A second window joins the browser: its page is on the first endpoint, and no second endpoint is reported.
-                var second = await host.OpenWindowAsync<ProbeWindow>(new RunicWindowOptions { ContentRoot = root, Width = 480, Height = 360 });
+                var second = await host.OpenWindowAsync<ProbeWindow>(new RaxWindowOptions { ContentRoot = root, Width = 480, Height = 360 });
                 var pages = 0;
                 while ((pages = CountPages(await client.GetStringAsync(new Uri(new Uri(url), "json/list")))) < 2)
                 {
@@ -115,16 +115,16 @@ internal static class DebugEndpointProbe
                         throw new InvalidOperationException($"The second window's page is not on {url} ({pages} page).");
                     await Task.Delay(100);
                 }
-                if (output.Count("RUNIC_APPLICATION_DEBUG_ENDPOINT=") != 1 || errors.ToString().Contains("warning: Runic:", StringComparison.Ordinal))
+                if (output.Count("RAX_APPLICATION_DEBUG_ENDPOINT=") != 1 || errors.ToString().Contains("warning: Runic:", StringComparison.Ordinal))
                     throw new InvalidOperationException($"The second window reported an endpoint or a warning of its own. Output:\n{output}\nErrors:\n{errors}");
                 await second.DisposeAsync();
                 await window.DisposeAsync();
                 // The browser exits with its last window: the closed line, and the profile is deleted.
                 var closedDeadline = DateTime.UtcNow + Limit;
-                while (output.Find("RUNIC_APPLICATION_DEBUG_ENDPOINT_CLOSED=") is null || Directory.Exists(profile))
+                while (output.Find("RAX_APPLICATION_DEBUG_ENDPOINT_CLOSED=") is null || Directory.Exists(profile))
                 {
                     if (DateTime.UtcNow > closedDeadline)
-                        throw new InvalidOperationException($"After both windows closed: closed line {output.Find("RUNIC_APPLICATION_DEBUG_ENDPOINT_CLOSED=") ?? "missing"}, profile {(Directory.Exists(profile) ? "kept" : "deleted")}.");
+                        throw new InvalidOperationException($"After both windows closed: closed line {output.Find("RAX_APPLICATION_DEBUG_ENDPOINT_CLOSED=") ?? "missing"}, profile {(Directory.Exists(profile) ? "kept" : "deleted")}.");
                     await Task.Delay(100);
                 }
                 return 7;

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.a-set-of-a-checked-field-counts-its-announcements.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer"],
   "description": "A checked field's version counts the changes the model announces, and a set raises it through its setter's announcement: the notes View's setter announces also an equal value, so a set of the same value raises the version, and a set of a new value raises it once, not once for the set and once for the announcement.",

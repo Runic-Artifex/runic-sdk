@@ -1,5 +1,5 @@
 // The experimental entry (docs/experimental.md, "npm packages"): importing it is the opt-in. Hosted regions (0.18): the
-// .NET side is the experimental family RUNICDESK103.
+// .NET side is the experimental family RAXDESK103.
 import { computed, defineComponent, h, ref, type PropType, type SlotsType, type VNodeChild } from "vue";
 import {
   defineHostedRegion,
@@ -8,11 +8,11 @@ import {
   type HostedRegionState,
   type HostedRegionStateChangeDetail,
   type HostedRegionTitleChangeDetail,
-  type RunicHostedRegionElement,
+  type RaxHostedRegionElement,
 } from "@runic-artifex/views/experimental";
 
 export type {
-  HostedRegionSizing, HostedRegionState, HostedRegionStateChangeDetail, RunicHostedRegionElement,
+  HostedRegionSizing, HostedRegionState, HostedRegionStateChangeDetail, RaxHostedRegionElement,
 } from "@runic-artifex/views/experimental";
 
 /** How a region's loading goes: the props of its `failed` slot, and of its `fallback` slot with `state`. */
@@ -29,27 +29,27 @@ export interface HostedRegionStatus {
 }
 
 /**
- * A region where the host application shows a hosted guest's Window (`<runic-hosted-region>`), in a frame the page never
+ * A region where the host application shows a hosted guest's Window (`<rax-hosted-region>`), in a frame the page never
  * gets a reference to. The `fallback` slot, scoped with the region's `state` and status, shows while no guest page shows
  * in it; the `stalled` slot shows in its place while the region is stalled, and the `failed` slot, scoped with the
  * status, while it is failed:
  *
  * ```vue
- * <RunicHostedRegion name="check" style="height: 420px" @state-change="onState">
+ * <RaxHostedRegion name="check" style="height: 420px" @state-change="onState">
  *   <template #fallback="{ state }"><RunAgain v-if="state === 'ended'" /><p v-else>Starting the check…</p></template>
  *   <template #stalled><p>The check is taking longer than usual…</p></template>
  *   <template #failed="{ failureReason, retry }">
  *     <p>The check could not start ({{ failureReason }}). <button @click="retry()">Try again</button></p>
  *   </template>
- * </RunicHostedRegion>
+ * </RaxHostedRegion>
  * ```
  *
  * Like the element, a stalled region without a `stalled` slot shows its `fallback` slot for `loading`, and a failed one
  * without a `failed` slot its `fallback` slot for `failed`. A template ref reads `state`, `stalled` and `failureReason`,
  * and calls `retry()`.
  */
-export const RunicHostedRegion = defineComponent({
-  name: "RunicHostedRegion",
+export const RaxHostedRegion = defineComponent({
+  name: "RaxHostedRegion",
   props: {
     /** The region's name, which the host application's policy embeds a guest's Window in. */
     name: { type: String, required: true },
@@ -71,7 +71,7 @@ export const RunicHostedRegion = defineComponent({
   }>,
   setup(props, { emit, slots, expose }) {
     defineHostedRegion();
-    const element = ref<RunicHostedRegionElement>();
+    const element = ref<RaxHostedRegionElement>();
     const state = ref<HostedRegionState>("waiting");
     const stalled = ref(false);
     const failureReason = ref<string | null>(null);
@@ -95,8 +95,8 @@ export const RunicHostedRegion = defineComponent({
         name: props.name,
         ...(props.sizing === undefined ? {} : { sizing: props.sizing }),
         ...(props.label === undefined ? {} : { label: props.label }),
-        onRunicregionstatechange: stateChanged,
-        onRunicregiontitlechange: titleChanged,
+        onRaxregionstatechange: stateChanged,
+        onRaxregiontitlechange: titleChanged,
       }, [
         ...slotted("fallback", slots.fallback?.({ state: state.value, ...status })),
         ...slotted("stalled", slots.stalled?.()),

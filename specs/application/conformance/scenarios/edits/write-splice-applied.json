@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.write-splice-applied.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer","client"],
   "description": "With text-splice/1, a checked write of a long text member sends a splice of the field's value at expectedVersion instead of expectedValue and value; the producer writes the rebuilt value, and the receipt carries it in full.",

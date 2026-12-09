@@ -1,19 +1,19 @@
 // #471 (I-015): RunAsync runs a command from hand-written code with the generated path's semantics. I-034:
 // ReactiveSchedulers.For(object viewModel) schedules on the context the ViewModel is bound to when the work is scheduled.
 // These cases run after PlainExecuteTests, with the model-context main-thread scheduler installed.
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 using TUnit.Core;
 
 #if SYSTEM_REACTIVE
 using ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive.Generated;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
 using FlavorUnit = System.Reactive.Unit;
 using FlavorScheduler = System.Reactive.Concurrency.IScheduler;
 #else
 using ReactiveUI;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Application.Views.ReactiveUI.Generated;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views.ReactiveUI.Generated;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 using FlavorScheduler = ReactiveUI.Primitives.Concurrency.ISequencer;
 #endif
@@ -24,7 +24,7 @@ internal sealed class RunAsyncTests
     public async Task RunAsyncSemanticsAsync()
     {
         Require(ReactiveSchedulers.InstallMainThreadScheduler(), "The model-context main-thread scheduler is not installed.");
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
 
         // Completion after zero or more values; the values are not returned.
         var empty = ReactiveCommand.CreateFromObservable<int, int>(_ => new Values<int>());
@@ -84,13 +84,13 @@ internal sealed class RunAsyncTests
         Require(Volatile.Read(ref runs) == 0, "RunAsync with a cancelled token started the execution.");
 
         // A token-taking command started in a turn delivers its result on that turn's context.
-        var delivered = new TaskCompletionSource<RunicModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
+        var delivered = new TaskCompletionSource<RaxModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
         var delayed = ReactiveCommand.CreateFromTask<int, int>(async (value, token) =>
         {
             await Task.Delay(10, token);
             return value;
         });
-        using (delayed.Subscribe(new Observer<int>(_ => delivered.TrySetResult(RunicModelContext.Current))))
+        using (delayed.Subscribe(new Observer<int>(_ => delivered.TrySetResult(RaxModelContext.Current))))
         {
             Task? run = null;
             await context.InvokeAsync(() => run = delayed.RunAsync(2));
@@ -116,8 +116,8 @@ internal sealed class RunAsyncTests
     {
         var logs = new RecordingLoggerFactory();
         Require(ReactiveSchedulers.InstallMainThreadScheduler(logs), "The model-context main-thread scheduler is not installed.");
-        await using var first = new RunicModelContext();
-        await using var second = new RunicModelContext();
+        await using var first = new RaxModelContext();
+        await using var second = new RaxModelContext();
         var firstModel = new BoundViewModel();
         var secondModel = new BoundViewModel();
         var scheduler = ReactiveSchedulers.For(firstModel);
@@ -128,8 +128,8 @@ internal sealed class RunAsyncTests
         Require(await ObserveAsync(scheduler) is null, "Work for an unbound ViewModel ran on a model context.");
 
         // Bound: the context, resolved when the work is scheduled; each ViewModel on its own context.
-        using (RunicModelContextRegistry.Shared.Bind(first, firstModel))
-        using (RunicModelContextRegistry.Shared.Bind(second, secondModel))
+        using (RaxModelContextRegistry.Shared.Bind(first, firstModel))
+        using (RaxModelContextRegistry.Shared.Bind(second, secondModel))
         {
             Require(await ObserveAsync(scheduler) == first, "Work for a bound ViewModel did not run on its context.");
             Require(await ObserveAsync(ReactiveSchedulers.For(secondModel)) == second, "Work for the second ViewModel did not run on its context.");
@@ -151,17 +151,17 @@ internal sealed class RunAsyncTests
         Require(await ObserveAsync(scheduler) is null, "Work for a released ViewModel ran on its former context.");
 
         // A closed context is not a target.
-        var closing = new RunicModelContext();
-        using (RunicModelContextRegistry.Shared.Bind(closing, firstModel))
+        var closing = new RaxModelContext();
+        using (RaxModelContextRegistry.Shared.Bind(closing, firstModel))
         {
             await closing.DisposeAsync();
             Require(await ObserveAsync(scheduler) is null, "Work for a ViewModel of a closed context ran on a model context.");
         }
 
-        static async Task<RunicModelContext?> ObserveAsync(FlavorScheduler scheduler)
+        static async Task<RaxModelContext?> ObserveAsync(FlavorScheduler scheduler)
         {
-            var observed = new TaskCompletionSource<RunicModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
-            await Task.Run(() => ConformanceTests.Schedule(scheduler, 0, _ => observed.TrySetResult(RunicModelContext.Current)));
+            var observed = new TaskCompletionSource<RaxModelContext?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            await Task.Run(() => ConformanceTests.Schedule(scheduler, 0, _ => observed.TrySetResult(RaxModelContext.Current)));
             return await observed.Task.WaitAsync(TimeSpan.FromSeconds(5));
         }
     }

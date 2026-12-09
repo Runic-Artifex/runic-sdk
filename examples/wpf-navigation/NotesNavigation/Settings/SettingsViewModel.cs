@@ -1,13 +1,13 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 // The page owns a child region for the selected tab. It closes with the page, and leaving the page asks the
 // current tab's guard too.
 public sealed class SettingsViewModel : ObservableObject
 {
-    public SettingsViewModel(RunicNavigator navigator)
+    public SettingsViewModel(RaxNavigator navigator)
     {
         var advanced = new AdvancedTabViewModel();
         Tabs = [new GeneralTabViewModel(ShowAdvanced), advanced];

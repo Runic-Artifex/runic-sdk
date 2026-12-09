@@ -1,7 +1,7 @@
 {
-  "description": "A worked example of runic.views.fingerprint/1 (contract-ir.md, \"Fingerprint\"): an IR document whose first View presents the second, the canonical form of the first View's projection, its fingerprint, and the contracts derived from it. The presented View appears in the projection by its kind alone.",
+  "description": "A worked example of rax.views.fingerprint/1 (contract-ir.md, \"Fingerprint\"): an IR document whose first View presents the second, the canonical form of the first View's projection, its fingerprint, and the contracts derived from it. The presented View appears in the projection by its kind alone.",
   "document": {
-    "format": "runic.views.contract-ir/1",
+    "format": "rax.views.contract-ir/1",
     "producer": {
       "language": "rust",
       "tool": "example",
@@ -149,7 +149,7 @@
     },
     "sources": {}
   },
-  "canonical": "{\"format\":\"runic.views.fingerprint/1\",\"view\":{\"commands\":[{\"executionState\":true,\"name\":\"Increment\",\"wire\":\"increment\"},{\"async\":true,\"input\":{\"direction\":\"from-page\",\"type\":{\"kind\":\"int32\"}},\"name\":\"Add\",\"wire\":\"add\"}],\"interactions\":[{\"input\":{\"direction\":\"to-page\",\"type\":{\"kind\":\"string\"}},\"name\":\"Confirm\",\"output\":{\"direction\":\"from-page\",\"type\":{\"kind\":\"boolean\"}},\"wire\":\"confirm\"}],\"kinds\":[\"counter\"],\"members\":[{\"kind\":\"value\",\"value\":{\"direction\":\"to-page\",\"type\":{\"kind\":\"int32\"}},\"wire\":\"count\"},{\"kind\":\"value\",\"settable\":true,\"value\":{\"direction\":\"both\",\"type\":{\"definition\":{\"cases\":[{\"value\":\"0\",\"wire\":\"fast\"},{\"value\":\"1\",\"wire\":\"slow\"}],\"kind\":\"enum\"},\"kind\":\"named\",\"nullable\":true}},\"wire\":\"mode\"},{\"kind\":\"content\",\"nullable\":true,\"pages\":[{\"kind\":\"detail\"}],\"wire\":\"detail\"}],\"route\":\"counter\"}}",
+  "canonical": "{\"format\":\"rax.views.fingerprint/1\",\"view\":{\"commands\":[{\"executionState\":true,\"name\":\"Increment\",\"wire\":\"increment\"},{\"async\":true,\"input\":{\"direction\":\"from-page\",\"type\":{\"kind\":\"int32\"}},\"name\":\"Add\",\"wire\":\"add\"}],\"interactions\":[{\"input\":{\"direction\":\"to-page\",\"type\":{\"kind\":\"string\"}},\"name\":\"Confirm\",\"output\":{\"direction\":\"from-page\",\"type\":{\"kind\":\"boolean\"}},\"wire\":\"confirm\"}],\"kinds\":[\"counter\"],\"members\":[{\"kind\":\"value\",\"value\":{\"direction\":\"to-page\",\"type\":{\"kind\":\"int32\"}},\"wire\":\"count\"},{\"kind\":\"value\",\"settable\":true,\"value\":{\"direction\":\"both\",\"type\":{\"definition\":{\"cases\":[{\"value\":\"0\",\"wire\":\"fast\"},{\"value\":\"1\",\"wire\":\"slow\"}],\"kind\":\"enum\"},\"kind\":\"named\",\"nullable\":true}},\"wire\":\"mode\"},{\"kind\":\"content\",\"nullable\":true,\"pages\":[{\"kind\":\"detail\"}],\"wire\":\"detail\"}],\"route\":\"counter\"}}",
   "fingerprint": "AEE4E877A0801B169AF0DB7ECEF22B81F7607DDFD666B6EB32A8B7C92E580309",
   "contracts": {
     "operation": "demo::Counter:AEE4E877A0801B169AF0DB7ECEF22B81F7607DDFD666B6EB32A8B7C92E580309",

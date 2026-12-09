@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <!-- Not named *Tests: the managed CI groups must not run benchmarks. -->
+    <OutputType>Exe</OutputType>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <TargetFramework>$(RaxApplicationDefaultTargetFramework)</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- BenchmarkDotNet requires public, non-sealed benchmark classes. -->
+    <NoWarn>$(NoWarn);CA1001;CA1515;CA1822;CA1852</NoWarn>
+    <!-- BridgeCreationBenchmarks: Bridges generated for BridgeCreationModels.cs, without a frontend to build. -->
+    <RaxApplicationFrontendGenerationEnabled>true</RaxApplicationFrontendGenerationEnabled>
+    <RaxApplicationFrontendBuildCommand>dotnet --version</RaxApplicationFrontendBuildCommand>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/obj/bridge-frontend</RaxApplicationFrontendDirectory>
+    <RaxApplicationFrontendGeneratedDirectory>$(RaxApplicationFrontendDirectory)/generated</RaxApplicationFrontendGeneratedDirectory>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(RaxApplicationFrontendBootstrap)' == 'true'">
+    <!-- It names the generated Bridges, which the bootstrap pass does not have yet. -->
+    <Compile Remove="BridgeCreationBenchmarks.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The tests construct generated-code support types directly. -->
+    <Using Include="RunicArtifex.Application.Views.Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BenchmarkDotNet" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Desktop/RunicArtifex.Application.Views.Desktop.csproj" />
+  </ItemGroup>
+  <Import Project="../../../packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets" />
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

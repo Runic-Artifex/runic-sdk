@@ -3,12 +3,12 @@
 // only on a connection that uses the feature.
 import assert from "node:assert/strict";
 import { after, afterEach, test } from "node:test";
-import { installErrorReporting, type RunicBridgeClient } from "../dist/index.js";
+import { installErrorReporting, type RaxBridgeClient } from "../dist/index.js";
 import { sharedRuntimeFor } from "../dist/runtime.js";
 import { reportBridgeError } from "../dist/transport.js";
 import { createMockBridge, installMockBridge } from "../dist/mock.js";
 
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 const host = globalThis as unknown as Record<string | symbol, unknown>;
 // The page instance's slots, which internal functions take.
 const page = globalThis as never;
@@ -52,7 +52,7 @@ function rejection(reason: unknown): Event {
 function installBridge(features: readonly string[]) {
   const reports: Record<string, unknown>[] = [];
   let hello: string | undefined;
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => true,
     onConnectionChange(report) { report(true); return () => undefined; },
     onMessage() { return () => undefined; },
@@ -68,7 +68,7 @@ function installBridge(features: readonly string[]) {
   };
   (host[runtimeKey] as { dispose?: () => void } | undefined)?.dispose?.();
   delete host[runtimeKey];
-  host["__runicBridge"] = bridge;
+  host["__raxBridge"] = bridge;
   sharedRuntimeFor(page, bridge);
   return reports;
 }
@@ -172,5 +172,5 @@ test("the mock bridge records client errors", async () => {
     for (let round = 0; round < 50 && mock.clientErrors.length === 0; round++) { await mock.flush(); await tick(1); }
     assert.equal(mock.clientErrors.length, 1);
     assert.deepEqual([mock.clientErrors[0]!.source, mock.clientErrors[0]!.name, mock.clientErrors[0]!.message], ["error", "RangeError", "out of range"]);
-  } finally { delete host["__runicBridge"]; }
+  } finally { delete host["__raxBridge"]; }
 });

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- The ReactiveUI variant of ../NotesNavigation: the same app with ReactiveUI ViewModels and the
-       Runic.Navigation.ReactiveUI adapter. Files that don't depend on the MVVM library are linked from
+       RunicArtifex.Navigation.ReactiveUI adapter. Files that don't depend on the MVVM library are linked from
        ../NotesNavigation rather than copied. -->
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <!-- Builds on Linux and macOS too; it runs on Windows only. -->
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
-    <RootNamespace>Runic.Navigation.Examples.Notes</RootNamespace>
+    <RootNamespace>RunicArtifex.Navigation.Examples.Notes</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <IsPackable>false</IsPackable>
@@ -18,11 +18,11 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
     <PackageReference Include="ReactiveUI.WPF" />
   </ItemGroup>
-  <!-- In your own project: <PackageReference Include="Runic.Navigation.Wpf" /> and
-       <PackageReference Include="Runic.Navigation.ReactiveUI" />. -->
+  <!-- In your own project: <PackageReference Include="RunicArtifex.Navigation.Wpf" /> and
+       <PackageReference Include="RunicArtifex.Navigation.ReactiveUI" />. -->
   <ItemGroup>
-    <ProjectReference Include="../../../packages/dotnet/Runic.Navigation.Wpf/Runic.Navigation.Wpf.csproj" />
-    <ProjectReference Include="../../../packages/dotnet/Runic.Navigation.ReactiveUI/Runic.Navigation.ReactiveUI.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Navigation.Wpf/RunicArtifex.Navigation.Wpf.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Navigation.ReactiveUI/RunicArtifex.Navigation.ReactiveUI.csproj" />
   </ItemGroup>
   <!-- Shared with ../NotesNavigation unchanged: the domain, the shell, and the Views that only bind. -->
   <ItemGroup>

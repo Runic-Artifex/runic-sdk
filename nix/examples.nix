@@ -1,6 +1,6 @@
-# SDK examples packaged with buildRunicApplication from this checkout. They reference the SDK's projects, so
+# SDK examples packaged with buildRunicArtifexApplication from this checkout. They reference the SDK's projects, so
 # their source is the SDK tree and their NuGet packages come from its lock files.
-{ pkgs, runic }:
+{ pkgs, runic-artifex }:
 let
   inherit (pkgs) lib;
   # The SDK tree's global.json pins the .NET SDK without roll-forward, so build with the repository's toolchain.
@@ -20,12 +20,12 @@ let
           ../eng/Versions.props
           ../eng/build
           ../packages/dotnet
-          ../tools/Runic.Application.Views.Codegen
+          ../tools/RunicArtifex.Application.Views.Codegen
           # The TypeScript emitter that the generator's build bundles with Bun (codegen/index.js); it imports nothing
           # outside this directory.
           ../packages/web/views/src/codegen
-          ../tools/Runic.Application.Views.Codegen.ReactiveUI
-          ../tools/Runic.Application.Views.Codegen.Toolkit
+          ../tools/RunicArtifex.Application.Views.Codegen.ReactiveUI
+          ../tools/RunicArtifex.Application.Views.Codegen.Toolkit
           ../examples/Directory.Build.props
           ../examples/Directory.Build.targets
           ../examples/Directory.Packages.props
@@ -34,21 +34,21 @@ let
         ++ extra
       );
     };
-  # Every SDK package's lock file except Runic.Application.Views.Translations': it is the only one with Runic
+  # Every SDK package's lock file except RunicArtifex.Application.Views.Translations': it is the only one with Runic
   # Translations, which no example here uses and which releases on its own. A train builds the SDK against a Translations
   # release before nuget.org has it (eng/train/README.md, "Train feed"), and these fetches come from nuget.org.
   sdkLockFiles =
     lib.filter lib.pathExists (
       map (name: ../packages/dotnet/${name}/packages.lock.json) (
-        lib.filter (name: name != "Runic.Application.Views.Translations") (
+        lib.filter (name: name != "RunicArtifex.Application.Views.Translations") (
           lib.attrNames (builtins.readDir ../packages/dotnet)
         )
       )
     )
     ++ [
-      ../tools/Runic.Application.Views.Codegen/packages.lock.json
-      ../tools/Runic.Application.Views.Codegen.ReactiveUI/packages.lock.json
-      ../tools/Runic.Application.Views.Codegen.Toolkit/packages.lock.json
+      ../tools/RunicArtifex.Application.Views.Codegen/packages.lock.json
+      ../tools/RunicArtifex.Application.Views.Codegen.ReactiveUI/packages.lock.json
+      ../tools/RunicArtifex.Application.Views.Codegen.Toolkit/packages.lock.json
     ];
 
   # The SDK's projects also target net10.0-windows and net11.0-windows (#1460), whose targeting packs the .NET SDK does
@@ -98,9 +98,9 @@ let
       nativeAot,
       nativeServer ? false,
     }:
-    runic.buildRunicApplication pkgs (
+    runic-artifex.buildRunicArtifexApplication pkgs (
       {
-        pname = "runic-status-icon${lib.optionalString nativeServer "-native-server"}${lib.optionalString nativeAot "-aot"}";
+        pname = "runic-artifex-status-icon${lib.optionalString nativeServer "-native-server"}${lib.optionalString nativeAot "-aot"}";
         version = "0.0.0";
         src = sdkSource [ ../examples/status-icon ];
         projectFile = "examples/status-icon/StatusIconSample.csproj";
@@ -113,8 +113,8 @@ let
         dotnetFlags = [
           "-p:EnablePackageValidation=false"
         ]
-        # The native Desktop server, from source (nix/runic-server.nix): no ASP.NET Core.
-        ++ lib.optional nativeServer "-p:RunicDesktopServer=Native";
+        # The native Desktop server, from source (nix/runic-artifex-server.nix): no ASP.NET Core.
+        ++ lib.optional nativeServer "-p:RaxDesktopServer=Native";
         inherit nativeServer;
         frontend = {
           packageManager = "bun";
@@ -124,38 +124,38 @@ let
         executables = [ "StatusIconSample" ];
         desktopItems = [
           (pkgs.makeDesktopItem {
-            name = "dev.runic.examples.StatusIcon";
+            name = "dev.rax.examples.StatusIcon";
             desktopName = "Status icon sample";
             exec = "StatusIconSample";
-            icon = "dev.runic.examples.StatusIcon";
+            icon = "dev.rax.examples.StatusIcon";
             categories = [ "Utility" ];
           })
         ];
         icons."512x512" = ../eng/branding/desktop/icon.png;
-        iconName = "dev.runic.examples.StatusIcon";
+        iconName = "dev.rax.examples.StatusIcon";
         meta.mainProgram = "StatusIconSample";
       }
     );
 
   # Both sides of a privileged action, from tests/native: its policy names the installed program.
-  privilegedSmoke = runic.buildRunicApplication pkgs {
-    pname = "runic-privileged-smoke";
+  privilegedSmoke = runic-artifex.buildRunicArtifexApplication pkgs {
+    pname = "runic-artifex-privileged-smoke";
     version = "0.0.0";
-    src = sdkSource [ ../tests/native/Runic.Privileged.Smoke ];
-    projectFile = "tests/native/Runic.Privileged.Smoke/Runic.Privileged.Smoke.csproj";
-    nugetLockFiles = sdkLockFiles ++ [ ../tests/native/Runic.Privileged.Smoke/packages.lock.json ];
+    src = sdkSource [ ../tests/native/RunicArtifex.Privileged.Smoke ];
+    projectFile = "tests/native/RunicArtifex.Privileged.Smoke/RunicArtifex.Privileged.Smoke.csproj";
+    nugetLockFiles = sdkLockFiles ++ [ ../tests/native/RunicArtifex.Privileged.Smoke/packages.lock.json ];
     nugetDeps = windowsTargetingPack;
     inherit dotnet-sdk;
     nugetLockedMode = false;
     dotnetFlags = [ "-p:EnablePackageValidation=false" ];
     host = null;
     nativeAot = true;
-    executables = [ "Runic.Privileged.Smoke" ];
-    # The smoke's Program property; an application writes $(RunicApplicationInstallPrefix)/bin/<name> itself.
+    executables = [ "RunicArtifex.Privileged.Smoke" ];
+    # The smoke's Program property; an application writes $(RaxApplicationInstallPrefix)/bin/<name> itself.
     preConfigure = ''
-      export RunicPrivilegedSmokeProgram=$out/bin/Runic.Privileged.Smoke
+      export RaxPrivilegedSmokeProgram=$out/bin/RunicArtifex.Privileged.Smoke
     '';
-    meta.mainProgram = "Runic.Privileged.Smoke";
+    meta.mainProgram = "RunicArtifex.Privileged.Smoke";
   };
 in
 {

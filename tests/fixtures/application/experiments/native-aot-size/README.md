@@ -3,13 +3,13 @@
 This experiment compares two matched minimal desktop applications:
 
 - `CsWebUiBaseline` uses cs-webui and its native WebUI library.
-- `RunicDesktopBaseline` uses Runic Desktop and its ASP.NET Core/Kestrel host.
+- `RaxDesktopBaseline` uses Runic Desktop and its ASP.NET Core/Kestrel host.
 
 Both open their page in an installed browser, make one `ping` round trip
 between JavaScript and .NET, verify the returned value, and close
 automatically. `CsWebUiBaseline` calls a bound .NET function from JavaScript.
 Runic Desktop keeps its capability transport internal since 0.10.0, so
-`RunicDesktopBaseline` runs the page's `ping` from .NET with
+`RaxDesktopBaseline` runs the page's `ping` from .NET with
 `ExecuteJavaScriptAsync` once the page has connected. The September 3 result
 below was measured with the earlier JavaScript-to-.NET version.
 
@@ -19,7 +19,7 @@ ASP.NET Core NativeAOT floor.
 
 ## Run on Linux x64
 
-From the `runic-sdk` repository, with the independent CS-WebUI source checkout
+From the `sdk` repository, with the independent CS-WebUI source checkout
 and its Linux native library already available:
 
 ~~~sh
@@ -42,7 +42,7 @@ revisions. The normalized runtime payload includes the cs-webui executable and
 and native binaries for other RIDs that cannot participate in a Linux run.
 
 The script smoke-runs both primary binaries under Xvfb after publishing. Set
-`RUNIC_NATIVE_AOT_SKIP_SMOKE=1` only when the environment cannot launch an
+`RAX_NATIVE_AOT_SKIP_SMOKE=1` only when the environment cannot launch an
 installed browser.
 
 Smoke the two primary binaries under a virtual display with:
@@ -52,7 +52,7 @@ nix develop --command \
   xvfb-run -a artifacts/native-aot-size/linux-x64/<run-directory>/cs-webui/DesktopSizeBaseline
 
 nix develop --command \
-  xvfb-run -a artifacts/native-aot-size/linux-x64/<run-directory>/runic-desktop/DesktopSizeBaseline
+  xvfb-run -a artifacts/native-aot-size/linux-x64/<run-directory>/rax-desktop/DesktopSizeBaseline
 ~~~
 
 Select one concrete `run.*` directory when more than one result exists.

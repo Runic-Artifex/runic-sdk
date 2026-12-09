@@ -3,9 +3,9 @@
 import assert from "node:assert/strict";
 import { afterEach, test } from "node:test";
 import {
-  appearance, commitAllFields, configureTranslatedText, createFieldController, createRunicInstance, createViewController,
+  appearance, commitAllFields, configureTranslatedText, createFieldController, createRaxInstance, createViewController,
   currentInstance, defaultInstance, onBridgeConnection, onBridgeDiagnostic, pageInstance, resolveText, textLocale, windowLocale,
-  type BridgeConnectionState, type BridgeDiagnostic, type RunicBridgeClient, type RunicInstance, type TextReference,
+  type BridgeConnectionState, type BridgeDiagnostic, type RaxBridgeClient, type RaxInstance, type TextReference,
   type TextTranslations,
 } from "../dist/index.js";
 import { connectView } from "../dist/generated.js";
@@ -15,25 +15,25 @@ import { createMockBridge, type MockBridge, type MockView } from "../dist/mock.j
 const { detachedSlots, setDefaultSlots, slotsOf } = await import("../dist/scope.js") as unknown as {
   detachedSlots(): object;
   setDefaultSlots(resolve: (() => object) | undefined): void;
-  slotsOf(instance: RunicInstance): object;
+  slotsOf(instance: RaxInstance): object;
 };
 
-type Host = typeof globalThis & { __runicBridge?: RunicBridgeClient };
+type Host = typeof globalThis & { __raxBridge?: RaxBridgeClient };
 const host = globalThis as Host;
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 
 const disposals: (() => void)[] = [];
 afterEach(() => {
   for (const step of disposals.splice(0).reverse()) step();
-  delete host.__runicBridge;
+  delete host.__raxBridge;
 });
 
-interface Guest { readonly bridge: MockBridge; readonly counter: MockView; readonly instance: RunicInstance }
+interface Guest { readonly bridge: MockBridge; readonly counter: MockView; readonly instance: RaxInstance }
 
 function guest(count = 0): Guest {
   const bridge = createMockBridge();
   const counter = bridge.view("counter", { state: { count } });
-  const instance = createRunicInstance({ bridge });
+  const instance = createRaxInstance({ bridge });
   disposals.push(() => instance.dispose());
   return { bridge, counter, instance };
 }
@@ -60,7 +60,7 @@ test("the page instance is the default one and keeps its state on globalThis", a
   assert.throws(() => page.dispose(), TypeError);
   const bridge = createMockBridge();
   bridge.view("counter", { state: { count: 3 } });
-  host.__runicBridge = bridge;
+  host.__raxBridge = bridge;
   assert.equal(page.bridge, bridge);
   const client = await connectCounter();
   disposals.push(() => { client.dispose(); (host[runtimeKey as never] as { dispose(): void } | undefined)?.dispose(); });
@@ -240,25 +240,25 @@ test("a disposed instance releases its Views and refuses new ones; the other kee
   assert.equal(clientB.snapshot.count, 3);
 });
 
-test("createRunicInstance needs a Bridge", () => {
-  assert.throws(() => createRunicInstance({} as never), TypeError);
-  assert.throws(() => createRunicInstance({ bridge: { request() {} } } as never), TypeError);
+test("createRaxInstance needs a Bridge", () => {
+  assert.throws(() => createRaxInstance({} as never), TypeError);
+  assert.throws(() => createRaxInstance({ bridge: { request() {} } } as never), TypeError);
 });
 
 test("a component bundle's default instance replaces the page instance outside run, and the page is still reachable", async () => {
   const a = guest(4);
-  host.__runicBridge = createMockBridge();
+  host.__raxBridge = createMockBridge();
   setDefaultSlots(() => slotsOf(a.instance));
   disposals.push(() => setDefaultSlots(undefined));
   assert.equal(defaultInstance(), a.instance);
   assert.equal(currentInstance(), a.instance);
   assert.equal(pageInstance().run(() => currentInstance()), pageInstance());
   assert.equal(pageInstance().run(() => a.instance.run(() => currentInstance())), a.instance);
-  // A connect call outside run goes to the default instance, not to the page's __runicBridge.
+  // A connect call outside run goes to the default instance, not to the page's __raxBridge.
   const client = await connectCounter();
   disposals.push(() => client.dispose());
   assert.equal(client.snapshot.count, 4);
-  assert.equal((host.__runicBridge as MockBridge).calls.length, 0);
+  assert.equal((host.__raxBridge as MockBridge).calls.length, 0);
 
   // Without exactly one element, a component bundle's default instance has no Bridge and is disposed.
   setDefaultSlots(() => detachedSlots());

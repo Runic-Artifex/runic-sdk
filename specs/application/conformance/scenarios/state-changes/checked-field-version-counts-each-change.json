@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "state-changes.checked-field-version-counts-each-change.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "state-changes",
   "roles": ["producer"],
   "description": "A checked field's version counts the field's changes, not revisions: it starts at 0 and takes 1 more for each change the model announces, also of an equal value, and for each write the producer applies. Two announced changes in one unit publish one set with the version 2 more (state-changes.md, \"Members\").",

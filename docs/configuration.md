@@ -1,9 +1,9 @@
 # Configuration and settings
 
-Runic has no configuration or settings API. `RunicDesktopHost.Run` and
-`RunicCsWebUiHost.Run` take any `IServiceProvider`, so an application configures
+Runic has no configuration or settings API. `RaxDesktopHost.Run` and
+`RaxCsWebUiHost.Run` take any `IServiceProvider`, so an application configures
 itself with standard .NET and passes its services to the host: a plain
-`ServiceCollection`, as the `runic-app` template does, or Generic Host
+`ServiceCollection`, as the `rax-app` template does, or Generic Host
 (`Microsoft.Extensions.Hosting`) with `Microsoft.Extensions.Configuration`,
 options and hosted services. This guide shows the Generic Host setup that suits a
 desktop application, how to ship configuration files, and where to store what the
@@ -11,10 +11,10 @@ user changes.
 
 ## Generic Host with a Runic host
 
-A Runic Desktop application on `Runic.Desktop.Kestrel` already has
+A Runic Desktop application on `RunicArtifex.Desktop.Kestrel` already has
 `Microsoft.Extensions.Hosting`: Kestrel references the ASP.NET Core shared
 framework, which contains it. An application on the native server
-(`Runic.Desktop.NativeServer`) or on CS-WebUI adds the
+(`RunicArtifex.Desktop.NativeServer`) or on CS-WebUI adds the
 [Microsoft.Extensions.Hosting](https://www.nuget.org/packages/Microsoft.Extensions.Hosting)
 package.
 
@@ -22,8 +22,8 @@ package.
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
 
 var settings = new HostApplicationBuilderSettings
 {
@@ -40,16 +40,16 @@ builder.Services.AddSingleton<IHostLifetime, DesktopLifetime>();
 builder.Services.Configure<EditorOptions>(builder.Configuration.GetSection("Editor"));
 builder.Services.AddHostedService<SyncService>();
 builder.Services.AddScoped<MainViewModel>();
-builder.Services.AddRunicViews();
+builder.Services.AddRaxViews();
 using var host = builder.Build();
 
 // No await before Run: it needs the process main thread.
-return RunicDesktopHost.Run(host.Services, async runic =>
+return RaxDesktopHost.Run(host.Services, async runic =>
 {
     await host.StartAsync();
     try
     {
-        await using var window = await runic.OpenWindowAsync<MainWindow>();
+        await using var window = await rax.OpenWindowAsync<MainWindow>();
         var lifetime = host.Services.GetRequiredService<IHostApplicationLifetime>();
         using var stopping = lifetime.ApplicationStopping.Register(
             () => _ = window.CloseAsync(TimeSpan.FromSeconds(5)).AsTask());
@@ -73,7 +73,7 @@ sealed class DesktopLifetime : IHostLifetime
   directory. A desktop application started from a launcher, Finder or a terminal
   in `$HOME` would look for `appsettings.json` there, and with reloading on,
   watch that whole directory tree, which can exhaust Linux's inotify watches
-  ([#606](https://github.com/Runic-Artifex/runic-sdk/issues/606)).
+  ([#606](https://github.com/Runic-Artifex/sdk/issues/606)).
   `ContentRootPath = AppContext.BaseDirectory` reads the files next to the
   application wherever it was started.
 - **No reloading.** `hostBuilder:reloadConfigOnChange` set to `false` makes the
@@ -101,17 +101,17 @@ sealed class DesktopLifetime : IHostLifetime
   in this setup, so the registration closes the Window when a service calls it;
   `WaitForCloseAsync` then returns and the application stops as above.
 
-`RunicCsWebUiHost.Run(host.Services, async runic => ...)` takes the same callback.
-`RunicDesktopHost.Run` logs through the `ILoggerFactory` that Generic Host
+`RaxCsWebUiHost.Run(host.Services, async runic => ...)` takes the same callback.
+`RaxDesktopHost.Run` logs through the `ILoggerFactory` that Generic Host
 registers, until it returns.
 `GenericHostChecks` in
-[Runic.Application.Views.Desktop.Tests](../tests/dotnet/Runic.Application.Views.Desktop.Tests/GenericHostChecks.cs)
+[RunicArtifex.Application.Views.Desktop.Tests](../tests/dotnet/RunicArtifex.Application.Views.Desktop.Tests/GenericHostChecks.cs)
 runs this setup.
 
 ## Shipping appsettings.json
 
 Copy the files next to the application. Items with `CopyToOutputDirectory` are
-also published, so the packages of `dotnet runic package` contain them:
+also published, so the packages of `dotnet rax package` contain them:
 
 ```xml
 <ItemGroup>
@@ -121,7 +121,7 @@ also published, so the packages of `dotnet runic package` contain them:
 
 Generic Host reads `appsettings.{Environment}.json` after `appsettings.json`.
 The environment comes from `DOTNET_ENVIRONMENT` and is `Production` when it is
-not set; `dotnet runic dev` sets `Development` unless you chose one. Environment
+not set; `dotnet rax dev` sets `Development` unless you chose one. Environment
 variables and the command line override both files.
 
 To keep the defaults inside the executable, for example with a single-file
@@ -206,17 +206,17 @@ File.Move(temporary, path, overwrite: true);
 `File.Move` with `overwrite: true` replaces the file in one step on the same
 volume. Read the file with a fallback to defaults when it is missing or cannot be
 parsed, and serialize with a `JsonSerializerContext` for trimming and NativeAOT.
-`ApplicationIdentity.Id` is the `runic-app` template's copy of `ApplicationId`.
+`ApplicationIdentity.Id` is the `rax-app` template's copy of `ApplicationId`.
 
 ## Window placement
 
 Runic Desktop restores a Window's size, position, maximized and full-screen
 state from a `DesktopWindowPlacement` that the application saves with its
-per-user state: `RunicDesktopHostOptions.Placement` supplies it when a Window
+per-user state: `RaxDesktopHostOptions.Placement` supplies it when a Window
 opens, and `DesktopPlatformServices.GetWindowState(window)` reads it after the
 Window closed. See
-[`RunicDesktopHost.Placement`](../packages/dotnet/Runic.Application.Views.Desktop/README.md#entry-points)
-and [Window state and restore](../packages/dotnet/Runic.Desktop/README.md#window-state-and-restore).
+[`RaxDesktopHost.Placement`](../packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#entry-points)
+and [Window state and restore](../packages/dotnet/RunicArtifex.Desktop/README.md#window-state-and-restore).
 `DesktopWindowPlacement` is a record that `System.Text.Json` serializes as is.
 On Linux the position is restored on X11, with GTK 3 and GTK 4; on Wayland the
 compositor places every window, so a Window restores its size, maximized and

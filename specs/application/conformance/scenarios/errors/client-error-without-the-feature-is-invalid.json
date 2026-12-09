@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "errors.client-error-without-the-feature-is-invalid.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "errors",
   "roles": ["producer"],
   "description": "On a connection that does not use client-errors/1, client-error is a request kind its features do not define: invalid-request.",

@@ -1,5 +1,5 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "uploads.origin-missing.v1",
   "contract": {"id":"desktop-application","version":1},
   "set": "uploads",
@@ -17,7 +17,7 @@
     {"line":{"application":"URL"}},
     {"load":"p1"},
     {"connect":"c1","page":"p1","features":["blobs/1"]},
-    {"note":"The head names 1,000 bytes and the runner sends 5: the answer comes before the body ended.","request":{"connection":"c1","method":"POST","target":"upload","headers":{"X-Runic-Upload-Token":{"$upload":"token"},"X-Runic-Upload-Name":"notes.txt","Content-Type":"text/plain"},"contentLength":1000,"send":"hello",
+    {"note":"The head names 1,000 bytes and the runner sends 5: the answer comes before the body ended.","request":{"connection":"c1","method":"POST","target":"upload","headers":{"X-Rax-Upload-Token":{"$upload":"token"},"X-Rax-Upload-Name":"notes.txt","Content-Type":"text/plain"},"contentLength":1000,"send":"hello",
       "answer":{"status":403,"headers":{"content-security-policy":{"$contains":"frame-ancestors 'self'"},"x-frame-options":"SAMEORIGIN"},"closed":true}}}
   ]
 }

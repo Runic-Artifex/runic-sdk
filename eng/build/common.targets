@@ -1,18 +1,18 @@
 <Project>
-  <!-- Wrappers map their Runic<Component>ShippingProject flag to RunicPolicyShippingProject. -->
-  <!-- RunicTrimmable=false opts a test-only shipping package out of trimming and its analyzers. -->
-  <PropertyGroup Condition="'$(RunicPolicyShippingProject)' == 'true' and '$(RunicTrimmable)' != 'false'">
-    <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == '' and ('$(RunicVerificationBuild)' == 'true' or '$(PublishTrimmed)' == 'true' or '$(PublishAot)' == 'true')">true</EnableTrimAnalyzer>
+  <!-- Wrappers map their Runic<Component>ShippingProject flag to RaxPolicyShippingProject. -->
+  <!-- RaxTrimmable=false opts a test-only shipping package out of trimming and its analyzers. -->
+  <PropertyGroup Condition="'$(RaxPolicyShippingProject)' == 'true' and '$(RaxTrimmable)' != 'false'">
+    <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == '' and ('$(RaxVerificationBuild)' == 'true' or '$(PublishTrimmed)' == 'true' or '$(PublishAot)' == 'true')">true</EnableTrimAnalyzer>
     <EnableTrimAnalyzer Condition="'$(EnableTrimAnalyzer)' == ''">false</EnableTrimAnalyzer>
-    <EnableAotAnalyzer Condition="'$(EnableAotAnalyzer)' == '' and ('$(RunicVerificationBuild)' == 'true' or '$(PublishAot)' == 'true')">true</EnableAotAnalyzer>
+    <EnableAotAnalyzer Condition="'$(EnableAotAnalyzer)' == '' and ('$(RaxVerificationBuild)' == 'true' or '$(PublishAot)' == 'true')">true</EnableAotAnalyzer>
     <EnableAotAnalyzer Condition="'$(EnableAotAnalyzer)' == ''">false</EnableAotAnalyzer>
     <IsTrimmable>true</IsTrimmable>
     <IsAotCompatible>true</IsAotCompatible>
   </PropertyGroup>
 
-  <Target Name="ValidateRunicBuildMode" BeforeTargets="PrepareForBuild">
+  <Target Name="ValidateRaxBuildMode" BeforeTargets="PrepareForBuild">
     <Error
-      Condition="'$(RunicBuildMode)' != 'Development' and '$(RunicBuildMode)' != 'Verification'"
-      Text="$(RunicBuildModeProperty) must be either Development or Verification." />
+      Condition="'$(RaxBuildMode)' != 'Development' and '$(RaxBuildMode)' != 'Verification'"
+      Text="$(RaxBuildModeProperty) must be either Development or Verification." />
   </Target>
 </Project>

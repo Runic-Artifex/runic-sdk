@@ -5,7 +5,7 @@ import { BrowserTestingModule, platformBrowserTesting } from "@angular/platform-
 import { afterEach, beforeAll, describe, expect, test, expectTypeOf, vi } from "vitest";
 import {
   injectBridgeConnection, injectCollectionViewport, injectCommand, injectQueryCollection, injectLatestOperation, injectMenuBar, injectOperation, injectView,
-  RunicViewOutlet, ViewOutlet, RegionOutlets, regionEntries, selectedRegion, type BridgeConnectionHandle, type MenuBarHandle, type LatestOperationHandle,
+  RaxViewOutlet, ViewOutlet, RegionOutlets, regionEntries, selectedRegion, type BridgeConnectionHandle, type MenuBarHandle, type LatestOperationHandle,
   type RegionCollection, type RegionOutletsMode, type RegionPanelAttributes, type ViewRegistry,
 } from "@runic-artifex/angular";
 import * as root from "@runic-artifex/angular";
@@ -13,7 +13,7 @@ import { regionEntries as viewsRegionEntries, selectedRegion as viewsSelectedReg
 import { onBridgeConnection as viewsOnBridgeConnection, type BridgeConnectionOptions as ViewsBridgeConnectionOptions, type BridgeConnectionState as ViewsBridgeConnectionState } from "@runic-artifex/views";
 import {
   BridgeError, bridgeFailure, bridgeSuccess, type BridgeConnectionState, type BridgeOperation, type BridgeOperationStatus, type BridgeOutcome,
-  type MenuBarMenu, type MenuBarRequest, type MenuBarState, type RunicBridgeClient,
+  type MenuBarMenu, type MenuBarRequest, type MenuBarState, type RaxBridgeClient,
 } from "@runic-artifex/views";
 import { connectView, decodeQueryCollectionState, defineQueryCollection } from "@runic-artifex/views/generated";
 import type { QueryCollectionState } from "@runic-artifex/views";
@@ -66,7 +66,7 @@ Component({
   selector: "test-host",
   standalone: true,
   imports: [ViewOutlet],
-  template: `<runic-view-outlet [content]="content()" [registry]="registry()" />`,
+  template: `<rax-view-outlet [content]="content()" [registry]="registry()" />`,
 })(Host);
 
 // angular-03: projected content is the fallback while there is no reference.
@@ -78,7 +78,7 @@ Component({
   selector: "test-fallback-host",
   standalone: true,
   imports: [ViewOutlet],
-  template: `<runic-view-outlet [content]="content()" [registry]="registry"><span class="fallback">Loading</span></runic-view-outlet>`,
+  template: `<rax-view-outlet [content]="content()" [registry]="registry"><span class="fallback">Loading</span></rax-view-outlet>`,
 })(FallbackHost);
 
 // X10: a missing template replaces the English alert.
@@ -90,7 +90,7 @@ Component({
   selector: "test-missing-host",
   standalone: true,
   imports: [ViewOutlet],
-  template: `<runic-view-outlet [content]="content()" [registry]="registry()" [missing]="missingView" />
+  template: `<rax-view-outlet [content]="content()" [registry]="registry()" [missing]="missingView" />
     <ng-template #missingView let-page let-same="content"><output>Keine Ansicht für {{ page.kind }}/{{ same.kind }}</output></ng-template>`,
 })(MissingHost);
 
@@ -102,8 +102,8 @@ class LegacyHost {
 Component({
   selector: "test-legacy-host",
   standalone: true,
-  imports: [RunicViewOutlet],
-  template: `<runic-view-outlet [content]="content()" [registry]="registry" />`,
+  imports: [RaxViewOutlet],
+  template: `<rax-view-outlet [content]="content()" [registry]="registry" />`,
 })(LegacyHost);
 
 // Region collections: one outlet per region, keyed by the region's key.
@@ -117,7 +117,7 @@ Component({
   selector: "test-regions-host",
   standalone: true,
   imports: [RegionOutlets],
-  template: `<runic-region-outlets [collection]="collection()" [registry]="registry" [mode]="mode()" [panelProps]="panelProps()"><span class="fallback">No documents</span></runic-region-outlets>`,
+  template: `<rax-region-outlets [collection]="collection()" [registry]="registry" [mode]="mode()" [panelProps]="panelProps()"><span class="fallback">No documents</span></rax-region-outlets>`,
 })(RegionsHost);
 
 beforeAll(() => {
@@ -218,14 +218,14 @@ describe("ViewOutlet", () => {
     client.dispose();
   });
 
-  test("the deprecated RunicViewOutlet alias renders the same outlet", () => {
+  test("the deprecated RaxViewOutlet alias renders the same outlet", () => {
     const fixture = TestBed.createComponent(LegacyHost);
     fixture.detectChanges();
     expect((fixture.nativeElement as HTMLElement).textContent?.trim()).toBe("welcome:welcome");
     // #643: the alias is the same class, not a second component with the same selector.
-    expect(RunicViewOutlet).toBe(ViewOutlet);
-    expectTypeOf<RunicViewOutlet<Page>>().toEqualTypeOf<ViewOutlet<Page>>();
-    expectTypeOf<RunicViewOutlet>().toEqualTypeOf<ViewOutlet>();
+    expect(RaxViewOutlet).toBe(ViewOutlet);
+    expectTypeOf<RaxViewOutlet<Page>>().toEqualTypeOf<ViewOutlet<Page>>();
+    expectTypeOf<RaxViewOutlet>().toEqualTypeOf<ViewOutlet>();
   });
 
   test("importing and rendering both outlet names logs no component ID collision (#643)", () => {
@@ -555,7 +555,7 @@ describe("injectLatestOperation", () => {
 function hostBridge(initial: boolean) {
   let connected = initial;
   const listeners = new Set<(connected: boolean) => void>();
-  const bridge: RunicBridgeClient = {
+  const bridge: RaxBridgeClient = {
     isConnected: () => connected,
     request: () => Promise.reject(new Error("not used")),
     onMessage: () => () => {},
@@ -573,12 +573,12 @@ function hostBridge(initial: boolean) {
 }
 
 describe("injectBridgeConnection", () => {
-  const host = globalThis as typeof globalThis & { __runicBridge?: RunicBridgeClient };
-  afterEach(() => { delete host.__runicBridge; });
+  const host = globalThis as typeof globalThis & { __raxBridge?: RaxBridgeClient };
+  afterEach(() => { delete host.__raxBridge; });
 
   test("follows the connection as a signal and unsubscribes when the injector is destroyed", () => {
     const fake = hostBridge(true);
-    host.__runicBridge = fake.bridge;
+    host.__raxBridge = fake.bridge;
     const injector = createEnvironmentInjector([], TestBed.inject(EnvironmentInjector));
     const connection = injectBridgeConnection({ injector });
     expectTypeOf(connection).toEqualTypeOf<BridgeConnectionHandle>();
@@ -614,7 +614,7 @@ describe("injectBridgeConnection", () => {
 
   test("a component's connection ends with the component; lostAfter is forwarded", () => {
     const fake = hostBridge(false);
-    host.__runicBridge = fake.bridge;
+    host.__raxBridge = fake.bridge;
     class Status { readonly connection = injectBridgeConnection({ lostAfter: 0 }); }
     Component({ selector: "test-status", standalone: true, template: "<output>{{ connection.state() }}</output>" })(Status);
     const fixture = TestBed.createComponent(Status);
@@ -630,7 +630,7 @@ describe("injectBridgeConnection", () => {
 
   test("does not observe under server rendering", () => {
     const fake = hostBridge(true);
-    host.__runicBridge = fake.bridge;
+    host.__raxBridge = fake.bridge;
     const injector = createEnvironmentInjector([{ provide: PLATFORM_ID, useValue: "server" }], TestBed.inject(EnvironmentInjector));
     const connection = injectBridgeConnection({ injector });
     expect(connection.state()).toBe("connecting");
@@ -641,12 +641,12 @@ describe("injectBridgeConnection", () => {
   test("requires an injection context or an injector, and is a root export (0.11)", () => {
     expect(() => injectBridgeConnection()).toThrow();
     expect(Object.keys(root).sort()).toEqual([
-      "FieldError", "RUNIC_INSTANCE", "RegionOutlets", "RunicTextPipe", "RunicViewOutlet", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
-      "configureTranslatedText", "createRunicInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "injectAppearance", "injectBridgeConnection", "injectCollectionViewport", "injectCommand", "injectCommands", "injectField", "injectForm", "injectInteraction",
-      "injectLatestOperation", "injectMenuBar", "injectOperation", "injectQueryCollection", "injectRunicInstance", "injectText",
+      "FieldError", "RAX_INSTANCE", "RegionOutlets", "RaxTextPipe", "RaxViewOutlet", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
+      "configureTranslatedText", "createRaxInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "injectAppearance", "injectBridgeConnection", "injectCollectionViewport", "injectCommand", "injectCommands", "injectField", "injectForm", "injectInteraction",
+      "injectLatestOperation", "injectMenuBar", "injectOperation", "injectQueryCollection", "injectRaxInstance", "injectText",
       "injectTextField", "injectTextLocale", "injectView", "injectViewResource", "injectWindowLocale", "installBackNavigation",
       "installNavigationPath", "navigateBack", "onAppearance", "onBridgeConnection", "onNavigationPath", "openNavigationPath",
-      "pageInstance", "provideRunicInstance", "regionEntries", "resolveText", "selectedRegion", "syncDocumentLocale", "textDirection", "textLocaleSignal", "upload",
+      "pageInstance", "provideRaxInstance", "regionEntries", "resolveText", "selectedRegion", "syncDocumentLocale", "textDirection", "textLocaleSignal", "upload",
       "windowLocale",
     ]);
     // The connection API that useBridgeConnection wraps is re-exported, as the menu-bar types are (0.11).
@@ -689,8 +689,8 @@ async function until(condition: () => boolean) {
 const keyDown = (init: KeyboardEventInit) => window.dispatchEvent(new KeyboardEvent("keydown", { cancelable: true, ...init }));
 
 describe("injectMenuBar", () => {
-  const host = globalThis as typeof globalThis & { __runicBridge?: RunicBridgeClient };
-  afterEach(() => { delete host.__runicBridge; });
+  const host = globalThis as typeof globalThis & { __raxBridge?: RaxBridgeClient };
+  afterEach(() => { delete host.__raxBridge; });
 
   test("follows the host as a signal, invokes, delivers requests and disposes with the injector", async () => {
     const mock = installMockMenuBar(menuBarFixture, { platform: "linux" });

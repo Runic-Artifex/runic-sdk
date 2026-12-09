@@ -192,15 +192,15 @@ handle also has `value` and `text`, which `bind:value={title.value}` reads and s
 `errors` holds the member's validation messages from the descriptor (`[]` when valid), `error` why the latest write
 or text failed (a `BridgeError` or a `FieldError`, whose `kind` is `rejected`, `conflict`, `committed-with-error` or
 `invalid-text`). `FieldError`, `FieldOptions`, `FieldState`, `BridgeField`, `fieldMembers` and `fieldDefinition` are exported from this package. See the
-[field controller](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#fields) for the receipts
+[field controller](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#fields) for the receipts
 and text forms. An `invalid-text` error has a `reason` and `arguments`: render `useText(() => name.error).current` after
 `configureFieldErrorText` to show your own text for it in the window's language
-([Translating field errors](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#translating-field-errors)).
+([Translating field errors](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#translating-field-errors)).
 
 #### Row cells and nested members
 
 Since 0.16, `InvoiceFields.address.street` and `InvoiceFields.lines.at(line.id).quantity` are fields too
-(`field-paths/1`): a member of an object member, and a cell of a row that .NET edits with `[RunicRowEditor]`. Call
+(`field-paths/1`): a member of an object member, and a cell of a row that .NET edits with `[RaxRowEditor]`. Call
 `useField(() => view, InvoiceFields.lines.at(line.id).quantity)` in the row's component and `{@attach quantity.attach}`
 its input; `at(key)` returns the same descriptor for the same key. Such a field always writes checked, conflicts only
 when another writer changed the same cell, and shows the messages .NET reports at the cell's validation path. See
@@ -220,7 +220,7 @@ const form = useForm(() => ({ title, step }), { dirty: () => editor.state?.isDir
 
 Call during component initialization to bind a text input to a member through the
 framework-neutral
-[text field controller](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#text-inputs):
+[text field controller](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#text-inputs):
 
 ```svelte
 <script lang="ts">
@@ -280,7 +280,7 @@ the reference as its `page` prop:
 The outlet is generic over the reference union, so the registry must have a
 component for every kind with a matching `page` prop. A component whose `page`
 is a shared page reference, such as `ResultPagePageReference` of a .NET
-[`[RunicSharedClient]`](../../dotnet/Runic.Application.Views/README.md#shared-clients)
+[`[RaxSharedClient]`](../../dotnet/RunicArtifex.Application.Views/README.md#shared-clients)
 interface, registers for each of its kinds:
 `{ ...registryEntries(resultPageKinds, ResultPage), settings: Settings }`. A different reference
 remounts the component, and the optional `fallback` snippet renders while
@@ -302,7 +302,7 @@ text. It receives the reference whose kind has no component, and its markup
 
 ### Region collections
 
-A .NET `[RunicRegionCollection]` member, such as `state.documents`, lists
+A .NET `[RaxRegionCollection]` member, such as `state.documents`, lists
 regions that each keep their own back stack. `<RegionOutlets>` renders a
 `ViewOutlet` for each region, keyed by the region's key, inside a
 `<div data-region-key>`. The default `mode="keep-mounted"` keeps every region mounted
@@ -381,7 +381,7 @@ the View's state: a command without an argument publishes `can<Name>` (such as
 `state.canSave`), so disable a button while either says no. A command with an
 argument has the `can<Name>(input)` query on the client instead.
 
-For a command that declares a failure (`[RunicFailure]` in .NET), `run` resolves the
+For a command that declares a failure (`[RaxFailure]` in .NET), `run` resolves the
 `BridgeOutcome`, and `failure` holds the declared failure of the latest run, typed
 from the outcome, while `error` keeps unexpected failures. Starting a run and
 `reset()` clear both, and a run superseded by a later run or by `reset()` sets
@@ -436,7 +436,7 @@ The result exposes reactive `pending`, `admitting`, `operation`, `status`, `prog
 `failure`, `error`, `cancelled`, `cancellationRequested`, `cancelling`, `cancellation`
 and `cancelError`, with `run(...args)`, `cancel()` and `reset()`. `progress` is how far
 the running operation got, from 0 to 1, when its command reports progress
-(`RunicOperationProgress.Report` in .NET); it is `undefined` while unknown and after the run. Both async methods never
+(`RaxOperationProgress.Report` in .NET); it is `undefined` while unknown and after the run. Both async methods never
 reject. A run that ends with a `cancelled` status sets `cancelled` and leaves `error`
 undefined; `failed` and `timed-out` statuses are still `error`. Cancel before a delayed Start receipt is retained for that captured run;
 its response does not release pending state. `reset()` clears feedback while
@@ -453,7 +453,7 @@ Cancel and other callbacks responsive during observation.
 ## `useLatestOperation()`
 
 For rapid read selection, `useLatestOperation()` wraps the framework-neutral
-[latest-operation controller](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#operation-feedback-and-latest-selection)
+[latest-operation controller](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#operation-feedback-and-latest-selection)
 for the component's lifetime. It coalesces the latest intent across delayed receipts
 and orders the next admission after terminal observation and any application drain
 barrier:
@@ -484,7 +484,7 @@ establish that replacement boundary and own the old work's drain. Lost terminal
 observation blocks further Starts instead of retrying blindly, with its reason in
 `error`; ordinary Cancel does not clear this block. Component destruction settles
 observation without cancelling accepted work. The
-[operations package consumer](https://github.com/Runic-Artifex/runic-sdk/tree/main/tests/fixtures/application/operations-consumer)
+[operations package consumer](https://github.com/Runic-Artifex/sdk/tree/main/tests/fixtures/application/operations-consumer)
 runs this hook against the packed packages and the desktop transport.
 
 ## `useBridgeConnection(options?)`
@@ -494,7 +494,7 @@ from `@runic-artifex/views` (re-exported here since 0.11, with the
 `BridgeConnectionState` and `BridgeConnectionOptions` types) and returns `{ state }`, a reactive
 `BridgeConnectionState`: `connecting`, `connected`, `reconnecting`, `lost` or `closed` (the
 application closed the window, since 0.15; a closed set, see
-[Connection state](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#connection-state)):
+[Connection state](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#connection-state)):
 
 ```svelte
 <script lang="ts">
@@ -516,7 +516,7 @@ server render does not observe, and destroying the owner unsubscribes. An invali
 Follows the declared menu bar of a Runic Desktop window that leaves it to the
 page (`DesktopMenuBarPresentation.Page`) while its owner lives. It wraps
 `createMenuBarController` from `@runic-artifex/views` (see
-[In-page menu bar](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#in-page-menu-bar)) and returns `{ state, invoke, handleKeyDown }`, where `state` is a
+[In-page menu bar](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#in-page-menu-bar)) and returns `{ state, invoke, handleKeyDown }`, where `state` is a
 reactive `MenuBarState` property. The bar is rendered by the menubar component
 of the application's own UI library. Runic ships no menubar component.
 
@@ -545,7 +545,7 @@ the `shortcuts: "app"` lease.
 ### With Bits UI
 
 Bits UI's `Menubar.Root bind:value`; the
-[Notes example](https://github.com/Runic-Artifex/runic-sdk/tree/main/examples/notes-view-first#in-page-menu-bar) adds submenus, check and radio
+[Notes example](https://github.com/Runic-Artifex/sdk/tree/main/examples/notes-view-first#in-page-menu-bar) adds submenus, check and radio
 items and is tested with real keys:
 
 ```svelte
@@ -601,7 +601,7 @@ Shows a text reference that a ViewModel produced, such as a status line or a
 validation error's `text`, in the window's language, and renders again when the
 language changes. A string shows as it is; `null` and `undefined` show
 `fallback`. Connect the page's Translations runtime once with
-`configureTranslatedText` ([Translated text](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)).
+`configureTranslatedText` ([Translated text](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)).
 `useWindowLocale()` reads the window's locale.
 
 `useTextLocale().current` is the locale that text is shown in, as a reactive
@@ -611,7 +611,7 @@ language switch, and in `vite dev` with the Translations Vite plugin 0.12.0 or
 later also when you save an edited message: the new text shows in place and
 components keep their state (SvelteKit's server-rendered pages included). An
 added, removed or renamed message, or changed inputs or markup, still reload
-the page ([Edited messages in `vite dev`](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views/README.md#translated-text)). `syncDocumentLocale()` keeps `<html lang dir>` on that locale:
+the page ([Edited messages in `vite dev`](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views/README.md#translated-text)). `syncDocumentLocale()` keeps `<html lang dir>` on that locale:
 
 ```ts
 // main.ts
@@ -636,7 +636,7 @@ const status = useText(() => view.state?.status);
 Follows the page's appearance while its owner lives, as the reactive property
 `current`: the colour scheme, contrast and reduced motion of the page's engine,
 combined with the desktop's text scale, accent colour, forced-colours palette,
-contrast and motion that a Runic host pushes ([Appearance](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/web/views/README.md#appearance)).
+contrast and motion that a Runic host pushes ([Appearance](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#appearance)).
 Every member is `null` under server rendering, so a SvelteKit page renders the
 same on the server and in the browser until the browser's first effect.
 
@@ -653,7 +653,7 @@ same on the server and in the browser until the browser's first effect.
 The `error` of `useView` and of a command or operation helper is typed
 `unknown`: it holds whatever the connection or the call rejected with. A Bridge
 failure is a `BridgeError` from `@runic-artifex/views`. Show it with
-`describeBridgeError(error)`, one sentence (in the window's language with `configureRunicViewsText()`), instead of `String(error)`,
+`describeBridgeError(error)`, one sentence (in the window's language with `configureRaxViewsText()`), instead of `String(error)`,
 and narrow it with `isBridgeError` (or `instanceof`) before reading `kind`,
 `route` or `detail`:
 
@@ -665,7 +665,7 @@ const message = $derived(describeBridgeError(view.error));
 ```
 
 `instanceof` holds for errors from every copy of the package on the page.
-[Errors and diagnostics](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#errors-and-diagnostics)
+[Errors and diagnostics](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#errors-and-diagnostics)
 lists the kinds. Any other value, such as an exception that your own connect
 function or command callback throws, arrives unchanged.
 
@@ -736,10 +736,10 @@ client changes or the component is destroyed. Several open requests are answered
 whose input is empty (`Unit`) still has a request object while one is open. The
 input and the answer are typed from the generated interaction.
 
-The [ReactiveUI leave confirmation](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/dotnet/Runic.Application.Views.ReactiveUI/README.md#leave-confirmation-in-a-web-view)
+The [ReactiveUI leave confirmation](https://github.com/Runic-Artifex/sdk/blob/main/packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md#leave-confirmation-in-a-web-view)
 has the .NET side and which View answers which departure. In a frontend test,
 the generated mock's `interactions.<name>.request(input)` resolves with the
-registered handler's answer; see the [Testing guide](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#testing).
+registered handler's answer; see the [Testing guide](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#testing).
 
 ## View requests
 
@@ -771,14 +771,14 @@ the page painted the state the request was raised with, so the field of that
 state is rendered; `signal` aborts when the handler is replaced or removed, the
 client is disposed or the connection is lost. A request is never replayed: one
 raised before the effect ran, or while the page is disconnected, is not
-delivered later. See [View requests](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#view-requests) for the rules, and in a frontend
+delivered later. See [View requests](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#view-requests) for the rules, and in a frontend
 test raise one with the generated mock's `requests.<name>.raise(input)` (the
-[Testing guide](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#testing)).
+[Testing guide](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#testing)).
 
 ## `useCollectionViewport(options)`
 
 Follows a fixed-row-height scroll container and returns `{ viewport, attach }`.
-`viewport` is the reactive [`collectionViewport`](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#collectionviewportoptions)
+`viewport` is the reactive [`collectionViewport`](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#collectionviewportoptions)
 range; `attach` is an attachment for the container. Call it during component
 initialization and send the range to the ViewModel from an effect:
 
@@ -803,7 +803,7 @@ Import them from there instead of `@runic-artifex/svelte`.
 
 ## `useQueryCollection(collection, options)`
 
-Follows a scroll container for a [query collection](https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/views#query-collections) (`client.queries.{name}`), whose rows stay in .NET: it
+Follows a scroll container for a [query collection](https://github.com/Runic-Artifex/sdk/tree/main/packages/web/views#query-collections) (`client.queries.{name}`), whose rows stay in .NET: it
 loads the rows the container shows, with placeholders until they arrive, and lays them out with variable heights. Pass
 getters of the collection and the options. `viewport` is the `QueryViewport` (`items` with `top` and `size`,
 `totalSize`, `total`, `query`, `loading`, `error`); attach `attach` to the container and `measure(index)` to each row.
@@ -829,21 +829,21 @@ The package re-exports `installBackNavigation`, `installNavigationPath`,
 `@runic-artifex/views` (since 0.16). Call the installs once where the page
 starts, before or after mounting: the mouse's Back button and Alt+Left then go
 back in the .NET window, and `#/customers/42` follows its path region. See
-[Back and the URL](https://github.com/Runic-Artifex/runic-sdk/blob/main/packages/web/views/README.md#back-and-the-url).
+[Back and the URL](https://github.com/Runic-Artifex/sdk/blob/main/packages/web/views/README.md#back-and-the-url).
 
 ## Hosted regions (experimental)
 
-`RunicHostedRegion` from `@runic-artifex/svelte/experimental` renders
-`<runic-hosted-region>`, a region where the host application shows a hosted guest's
+`RaxHostedRegion` from `@runic-artifex/svelte/experimental` renders
+`<rax-hosted-region>`, a region where the host application shows a hosted guest's
 Window ([hosted regions](../views/README.md#hosted-regions-experimental)). Its `fallback` snippet takes the region's state and
 shows while no guest page shows in it:
 
 ```svelte
-<RunicHostedRegion name="check" style="height: 420px" onstatechange={onState}>
+<RaxHostedRegion name="check" style="height: 420px" onstatechange={onState}>
   {#snippet fallback(state)}
     {#if state === "ended"}<RunAgain />{:else}<p>Starting the check…</p>{/if}
   {/snippet}
-</RunicHostedRegion>
+</RaxHostedRegion>
 ```
 
 While the host waits for the guest's page, the `stalled` snippet shows in place of
@@ -860,11 +860,11 @@ detail (`{state, previous, stalled, reason}`), and is also called when only
 `stalled` or the reason changed.
 
 ```svelte
-<RunicHostedRegion name="check" style="height: 420px">
+<RaxHostedRegion name="check" style="height: 420px">
   {#snippet fallback()}<p>Starting the check…</p>{/snippet}
   {#snippet stalled()}<p>The check is taking longer than usual…</p>{/snippet}
   {#snippet failed(status)}
     <p>The check could not start ({status.failureReason}). <button onclick={status.retry}>Try again</button></p>
   {/snippet}
-</RunicHostedRegion>
+</RaxHostedRegion>
 ```

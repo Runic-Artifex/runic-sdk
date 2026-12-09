@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.start-with-another-contract.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer"],
   "description": "A start whose contract is not the route's comes from a generated client of another build: it is rejected with invalid-request and starts nothing, so the operation stays unknown.",

@@ -2,9 +2,9 @@ using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Navigation;
-using Runic.Platform;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
 
 namespace DocumentTabs;
 
@@ -17,7 +17,7 @@ public sealed partial class DocumentsViewModel : ObservableObject
     /// <summary>The URL scheme of the example's deep links, such as <c>document-tabs://documents/2/info</c>.</summary>
     public const string LinkScheme = "document-tabs";
 
-    private readonly RunicNavigator _navigator;
+    private readonly RaxNavigator _navigator;
     private readonly DocumentStore _store;
     private readonly NavigationRouteMap _routes;
     private readonly NavigationStateFile _state;
@@ -26,7 +26,7 @@ public sealed partial class DocumentsViewModel : ObservableObject
     // Set while RestoreNavigationAsync runs: the partly restored tabs are no state to save.
     private int _restoring;
 
-    public DocumentsViewModel(RunicNavigator navigator, DocumentStore store, NavigationRouteMap routes, NavigationStateFile state)
+    public DocumentsViewModel(RaxNavigator navigator, DocumentStore store, NavigationRouteMap routes, NavigationStateFile state)
     {
         _navigator = navigator;
         _store = store;
@@ -55,7 +55,7 @@ public sealed partial class DocumentsViewModel : ObservableObject
     /// The open documents. Each tab is a navigation region with its own back stack. The page selects and closes tabs
     /// by key; a close asks every page of the tab to retire.
     /// </summary>
-    [RunicRegionCollection(typeof(IDocumentPage))]
+    [RaxRegionCollection(typeof(IDocumentPage))]
     public NavigationSelection Documents { get; }
 
     /// <summary>Opens a new document in a tab of its own and selects it.</summary>
@@ -380,9 +380,9 @@ public static class DocumentTabsServices
     public static IServiceCollection AddDocumentTabs(this IServiceCollection services, string? stateFile = null)
     {
         // One model context and one navigator per Window scope.
-        services.AddRunicNavigation();
+        services.AddRaxNavigation();
         // The pages' routes: saved paths and deep links name pages by them.
-        services.AddRunicNavigationRoutes(routes => routes
+        services.AddRaxNavigationRoutes(routes => routes
             .Map<DocumentViewModel, int>("documents/{id:int}")
             .Map<DocumentInfoViewModel, int>("documents/{id:int}/info"));
         services.AddSingleton<DocumentStore>();

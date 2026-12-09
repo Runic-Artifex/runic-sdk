@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { createReadStream, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { basename, resolve } from "node:path";
-import { isIndependentRunicPackage } from "../../eng/release/template-locks.mjs";
+import { isIndependentRaxPackage } from "../../eng/release/template-locks.mjs";
 
 // The scope's registry serves the candidate archives. Runic packages that another Runic repository releases on its own,
 // such as the Translations Vite plugin of a --translations project, come from npm unless an archive here (a train
@@ -33,7 +33,7 @@ for (const archive of archives) {
 function independentPackage(path) {
   const decoded = decodeURIComponent(path.slice(1));
   const name = /^(@runic-artifex\/[^/]+)(?:\/-\/[^/]+\.tgz)?$/.exec(decoded)?.[1];
-  return name && isIndependentRunicPackage(name) && !packages.has(name) ? name : undefined;
+  return name && isIndependentRaxPackage(name) && !packages.has(name) ? name : undefined;
 }
 
 async function proxy(request, response, name, path) {

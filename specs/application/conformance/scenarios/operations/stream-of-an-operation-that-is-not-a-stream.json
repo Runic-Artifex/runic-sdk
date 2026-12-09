@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "operations.stream-of-an-operation-that-is-not-a-stream.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "operations",
   "roles": ["producer"],
   "description": "A stream request for an operation that publishes no stream answers a page without items: its kind is the operation's status kind, cursor the request's cursor, and completed whether the operation is terminal.",

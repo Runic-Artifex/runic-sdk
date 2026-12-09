@@ -12,13 +12,13 @@ const output = `${example}App/bin/Release/net10.0`;
 const generated = readdirSync(`${example}App/Frontend/src/generated`);
 for (const file of ["about.ts", "support.ts", "types.ts"])
   if (generated.includes(file)) throw new Error(`The application generated ${file}, which SharedUi owns.`);
-if (!generated.includes("runic-client-modules.ts")) throw new Error("The application has no runic-client-modules.ts.");
+if (!generated.includes("rax-client-modules.ts")) throw new Error("The application has no rax-client-modules.ts.");
 const webRoot = readdirSync(`${output}/www`, { recursive: true }).map(String);
-if (webRoot.some(file => /runic-clients|about-panel|shared-ui/.test(file)) || existsSync(`${output}/www/src`))
+if (webRoot.some(file => /rax-clients|about-panel|shared-ui/.test(file)) || existsSync(`${output}/www/src`))
   throw new Error(`The application copied the library's frontend: ${webRoot.join(", ")}`);
 
 const host = spawn("dotnet", [`${output}/SharedLibraryApp.dll`],
-  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RUNIC_APPLICATION_SERVE_ONLY: "1" } });
+  { stdio: ["pipe", "pipe", "pipe"], env: { ...process.env, RAX_APPLICATION_SERVE_ONLY: "1" } });
 let stdout = "", stderr = "", browser;
 host.stdout.on("data", chunk => { stdout += chunk; });
 host.stderr.on("data", chunk => { stderr += chunk; });
@@ -30,7 +30,7 @@ try {
     if (host.exitCode !== null) throw new Error(`Host exited: ${stderr}`);
     return stdout.match(/https?:\/\/[^\s]+/)?.[0];
   }, "host URL");
-  browser = await launchChromium(url, { profilePrefix: "runic-shared-library-", timeout: 20_000 });
+  browser = await launchChromium(url, { profilePrefix: "rax-shared-library-", timeout: 20_000 });
   const { evaluate } = browser;
   const state = () => evaluate(`({
     title: document.querySelector("#title")?.textContent,

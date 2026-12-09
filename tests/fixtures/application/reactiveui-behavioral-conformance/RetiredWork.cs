@@ -2,20 +2,20 @@
 // command's body can still run. When a retiring navigation entry cancels an operation declared Cancel (or waits for one
 // declared Drain), the page is released only after the execution that the call started ended: the registry tracks it
 // as the operation's work. A cancelled CreateFromObservable execution ends with its unsubscription.
-using Runic.Application.Views;
-using Runic.Application.Views.Generated;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Generated;
+using RunicArtifex.Navigation;
 using TUnit.Core;
 
 #if SYSTEM_REACTIVE
 using ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive.Generated;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
 using FlavorUnit = System.Reactive.Unit;
 #else
 using ReactiveUI;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Application.Views.ReactiveUI.Generated;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Application.Views.ReactiveUI.Generated;
 using FlavorUnit = ReactiveUI.Primitives.RxVoid;
 #endif
 
@@ -28,7 +28,7 @@ internal sealed class RetiredWorkTests
     {
         var handled = DefaultExceptionHandlerRecorder.Install();
         handled.Clear();
-        await using var context = new RunicModelContext();
+        await using var context = new RaxModelContext();
         var scheduler = ReactiveSchedulers.For(context);
         using var registry = new BridgeOperationRegistry("conformance");
         var page = new object();
@@ -71,12 +71,12 @@ internal sealed class RetiredWorkTests
         {
             await ReactiveCommandExecution.ExecuteCompletion(command, FlavorUnit.Default, cancellation).ConfigureAwait(false);
             return BridgeOperationResult.None;
-        }, new BridgeOperationRetirement(RunicOperationRetirement.Cancel, page, [], "page"));
+        }, new BridgeOperationRetirement(RaxOperationRetirement.Cancel, page, [], "page"));
         Require(admission.Kind is BridgeOperationAdmissionKind.Accepted, $"The operation was not admitted: {admission.Reason}.");
         return admission.RequestId;
     }
 
-    private static async Task TurnsAsync(RunicModelContext context)
+    private static async Task TurnsAsync(RaxModelContext context)
     {
         for (var turn = 0; turn < 3; turn++)
         {

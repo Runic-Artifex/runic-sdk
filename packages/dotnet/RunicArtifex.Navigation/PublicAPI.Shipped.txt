@@ -1,0 +1,675 @@
+#nullable enable
+RunicArtifex.Navigation.IRaxModelContext
+RunicArtifex.Navigation.IRaxModelContext.InvokeAsync(System.Action! turn, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.IRaxModelContext.InvokeAsync<T>(System.Func<T>! turn, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<T>
+RunicArtifex.Navigation.IRaxModelContext.IsExecuting.get -> bool
+RunicArtifex.Navigation.IRaxModelContext.TryPost(System.Action! turn) -> bool
+RunicArtifex.Navigation.IRaxModelContextLease
+RunicArtifex.Navigation.IRaxModelContextLease.Context.get -> RunicArtifex.Navigation.IRaxModelContext!
+RunicArtifex.Navigation.RaxModelContext
+RunicArtifex.Navigation.RaxModelContext.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.RaxModelContext.InvokeAsync(System.Action! turn, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.RaxModelContext.InvokeAsync<T>(System.Func<T>! turn, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<T>
+RunicArtifex.Navigation.RaxModelContext.IsExecuting.get -> bool
+RunicArtifex.Navigation.RaxModelContext.RaxModelContext() -> void
+RunicArtifex.Navigation.RaxModelContext.RaxModelContext(Microsoft.Extensions.Logging.ILogger<RunicArtifex.Navigation.RaxModelContext!>? logger) -> void
+RunicArtifex.Navigation.RaxModelContext.TryPost(System.Action! turn) -> bool
+RunicArtifex.Navigation.RaxModelContextRegistry
+RunicArtifex.Navigation.RaxModelContextRegistry.Acquire(System.Func<RunicArtifex.Navigation.IRaxModelContext!>! createContext, params object![]! models) -> RunicArtifex.Navigation.IRaxModelContextLease!
+RunicArtifex.Navigation.RaxModelContextRegistry.Bind(RunicArtifex.Navigation.IRaxModelContext! context, params object![]! models) -> RunicArtifex.Navigation.IRaxModelContextLease!
+RunicArtifex.Navigation.RaxModelContextRegistry.GetRequired(object! model) -> RunicArtifex.Navigation.IRaxModelContext!
+RunicArtifex.Navigation.RaxModelContextRegistry.TryGet(object! model, out RunicArtifex.Navigation.IRaxModelContext? context) -> bool
+RunicArtifex.Navigation.INavigationDepartureGuard
+RunicArtifex.Navigation.INavigationDepartureGuard.CanDepartAsync(RunicArtifex.Navigation.NavigationDeparture! departure, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Navigation.INavigationInitialize
+RunicArtifex.Navigation.INavigationInitialize.InitializeAsync(RunicArtifex.Navigation.NavigationEntryContext! entry, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.INavigationInitialize<TInput>
+RunicArtifex.Navigation.INavigationInitialize<TInput>.InitializeAsync(RunicArtifex.Navigation.NavigationEntryContext! entry, TInput input, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.INavigationInputInitialize
+RunicArtifex.Navigation.INavigationPresentation
+RunicArtifex.Navigation.INavigationPresentation.Forget(object! content) -> void
+RunicArtifex.Navigation.INavigationResume
+RunicArtifex.Navigation.INavigationTarget<TContent>
+RunicArtifex.Navigation.IRaxModelContextLifetime
+RunicArtifex.Navigation.IRaxModelContextLifetime.Closed.get -> System.Threading.CancellationToken
+RunicArtifex.Navigation.IRaxModelHookScheduler
+RunicArtifex.Navigation.IRaxModelHookScheduler.RunHookAsync<T>(System.Func<System.Threading.Tasks.Task<T>!>! hook, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task<T>!
+RunicArtifex.Navigation.LeaveConfirmation
+RunicArtifex.Navigation.LeaveConfirmation.CanDepartAsync(RunicArtifex.Navigation.NavigationDeparture! departure, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Navigation.LeaveConfirmation.LeaveConfirmation(System.Func<bool>! hasUnsavedChanges, System.Func<RunicArtifex.Navigation.NavigationDeparture!, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<bool>>! confirm, System.Action? discard = null, bool askOnRetain = false) -> void
+RunicArtifex.Navigation.NavigationChildRetention
+RunicArtifex.Navigation.NavigationChildRetention.Clear = 2 -> RunicArtifex.Navigation.NavigationChildRetention
+RunicArtifex.Navigation.NavigationChildRetention.Keep = 0 -> RunicArtifex.Navigation.NavigationChildRetention
+RunicArtifex.Navigation.NavigationChildRetention.ResetToRoot = 1 -> RunicArtifex.Navigation.NavigationChildRetention
+RunicArtifex.Navigation.NavigationCompletion<TResult>
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.Completed(TResult Value) -> void
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.Deconstruct(out TResult Value) -> void
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.Equals(RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed? other) -> bool
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.Value.get -> TResult
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.Value.init -> void
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.Dismissed() -> void
+RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.Equals(RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed? other) -> bool
+RunicArtifex.Navigation.NavigationCompletion<TResult>.NavigationCompletion(RunicArtifex.Navigation.NavigationCompletion<TResult>! original) -> void
+RunicArtifex.Navigation.NavigationDeparture
+RunicArtifex.Navigation.NavigationDeparture.Entry.get -> RunicArtifex.Navigation.NavigationEntryId
+RunicArtifex.Navigation.NavigationDeparture.Kind.get -> RunicArtifex.Navigation.NavigationDepartureKind
+RunicArtifex.Navigation.NavigationDeparture.ModelContext.get -> RunicArtifex.Navigation.IRaxModelContext!
+RunicArtifex.Navigation.NavigationDeparture.OnCommitted(System.Action! action) -> void
+RunicArtifex.Navigation.NavigationDeparture.Operation.get -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationDepartureKind
+RunicArtifex.Navigation.NavigationDepartureKind.Retain = 0 -> RunicArtifex.Navigation.NavigationDepartureKind
+RunicArtifex.Navigation.NavigationDepartureKind.Retire = 1 -> RunicArtifex.Navigation.NavigationDepartureKind
+RunicArtifex.Navigation.NavigationEntry<TContent>
+RunicArtifex.Navigation.NavigationEntry<TContent>.Content.get -> TContent!
+RunicArtifex.Navigation.NavigationEntryContext
+RunicArtifex.Navigation.NavigationEntryContext.BackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationEntryContext.CompleteAsync<TResult>(TResult result, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationEntryContext.DismissAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationEntryContext.Id.get -> RunicArtifex.Navigation.NavigationEntryId
+RunicArtifex.Navigation.NavigationEntryContext.ModelContext.get -> RunicArtifex.Navigation.IRaxModelContext!
+RunicArtifex.Navigation.NavigationEntryContext.Retirement.get -> System.Threading.CancellationToken
+RunicArtifex.Navigation.NavigationEntryContext.Services.get -> System.IServiceProvider!
+RunicArtifex.Navigation.NavigationEntryId
+RunicArtifex.Navigation.NavigationEntryId.Deconstruct(out long Value) -> void
+RunicArtifex.Navigation.NavigationEntryId.Equals(RunicArtifex.Navigation.NavigationEntryId other) -> bool
+RunicArtifex.Navigation.NavigationEntryId.NavigationEntryId() -> void
+RunicArtifex.Navigation.NavigationEntryId.NavigationEntryId(long Value) -> void
+RunicArtifex.Navigation.NavigationEntryId.Value.get -> long
+RunicArtifex.Navigation.NavigationEntryId.Value.init -> void
+RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationEntryState.Active = 1 -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationEntryState.Pending = 0 -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationEntryState.Retained = 2 -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationEntryState.Retired = 3 -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOperation.Back = 1 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOperation.BackTo = 2 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOperation.Clear = 6 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOperation.ClearHistory = 5 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOperation.Push = 0 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOperation.Replace = 3 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOperation.Reset = 4 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationOwnership
+RunicArtifex.Navigation.NavigationOwnership.Borrowed = 1 -> RunicArtifex.Navigation.NavigationOwnership
+RunicArtifex.Navigation.NavigationOwnership.Owned = 0 -> RunicArtifex.Navigation.NavigationOwnership
+RunicArtifex.Navigation.NavigationPhase
+RunicArtifex.Navigation.NavigationPhase.Committing = 2 -> RunicArtifex.Navigation.NavigationPhase
+RunicArtifex.Navigation.NavigationPhase.Guarding = 0 -> RunicArtifex.Navigation.NavigationPhase
+RunicArtifex.Navigation.NavigationPhase.Preparing = 1 -> RunicArtifex.Navigation.NavigationPhase
+RunicArtifex.Navigation.NavigationRegion<TContent>
+RunicArtifex.Navigation.NavigationRegion<TContent>.BackAsync(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.BackToAsync(RunicArtifex.Navigation.NavigationEntryId entry, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.ClearAsync(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.ClearHistoryAsync(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.Current.get -> TContent?
+RunicArtifex.Navigation.NavigationRegion<TContent>.CurrentEntry.get -> RunicArtifex.Navigation.NavigationEntry<TContent!>?
+RunicArtifex.Navigation.NavigationRegion<TContent>.History.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntry<TContent!>!>!
+RunicArtifex.Navigation.NavigationRegion<TContent>.PushAsync(RunicArtifex.Navigation.INavigationTarget<TContent!>! target, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.PushAsync<TViewModel, TInput>(TInput input, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.PushAsync<TViewModel>(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.PushForResult<TResult>(RunicArtifex.Navigation.INavigationTarget<TContent!>! target, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> RunicArtifex.Navigation.NavigationResultRequest<TContent!, TResult>!
+RunicArtifex.Navigation.NavigationRegion<TContent>.PushForResult<TViewModel, TResult>(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> RunicArtifex.Navigation.NavigationResultRequest<TContent!, TResult>!
+RunicArtifex.Navigation.NavigationRegion<TContent>.ReplaceAsync(RunicArtifex.Navigation.INavigationTarget<TContent!>! target, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.ReplaceAsync<TViewModel, TInput>(TInput input, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.ReplaceAsync<TViewModel>(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.ResetAsync(RunicArtifex.Navigation.INavigationTarget<TContent!>! target, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.ResetAsync<TViewModel, TInput>(TInput input, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegion<TContent>.ResetAsync<TViewModel>(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationRegionOptions
+RunicArtifex.Navigation.NavigationRegionOptions.<Clone>$() -> RunicArtifex.Navigation.NavigationRegionOptions!
+RunicArtifex.Navigation.NavigationRegionOptions.Deconstruct(out RunicArtifex.Navigation.NavigationChildRetention WhileParentRetained) -> void
+RunicArtifex.Navigation.NavigationRegionOptions.Equals(RunicArtifex.Navigation.NavigationRegionOptions? other) -> bool
+RunicArtifex.Navigation.NavigationRegionOptions.NavigationRegionOptions(RunicArtifex.Navigation.NavigationChildRetention WhileParentRetained = RunicArtifex.Navigation.NavigationChildRetention.Keep) -> void
+RunicArtifex.Navigation.NavigationRegionOptions.WhileParentRetained.get -> RunicArtifex.Navigation.NavigationChildRetention
+RunicArtifex.Navigation.NavigationRegionOptions.WhileParentRetained.init -> void
+RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRejection.Cancelled = 1 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRejection.Closed = 2 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRejection.EntryNotFound = 6 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRejection.Guard = 0 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRejection.NoHistory = 4 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRejection.NotCurrent = 5 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRejection.Reentrant = 3 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRequestOptions
+RunicArtifex.Navigation.NavigationRequestOptions.<Clone>$() -> RunicArtifex.Navigation.NavigationRequestOptions!
+RunicArtifex.Navigation.NavigationRequestOptions.Deconstruct(out RunicArtifex.Navigation.NavigationEntryId? ExpectedCurrent) -> void
+RunicArtifex.Navigation.NavigationRequestOptions.Equals(RunicArtifex.Navigation.NavigationRequestOptions? other) -> bool
+RunicArtifex.Navigation.NavigationRequestOptions.ExpectedCurrent.get -> RunicArtifex.Navigation.NavigationEntryId?
+RunicArtifex.Navigation.NavigationRequestOptions.ExpectedCurrent.init -> void
+RunicArtifex.Navigation.NavigationRequestOptions.NavigationRequestOptions(RunicArtifex.Navigation.NavigationEntryId? ExpectedCurrent = null) -> void
+RunicArtifex.Navigation.NavigationResult<TContent>
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Committed(RunicArtifex.Navigation.NavigationEntry<TContent!>? Current, System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntryId>! Retired) -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Current.get -> RunicArtifex.Navigation.NavigationEntry<TContent!>?
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Current.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Deconstruct(out RunicArtifex.Navigation.NavigationEntry<TContent!>? Current, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntryId>! Retired) -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Retired.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntryId>!
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Retired.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Failed
+RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Deconstruct(out System.Exception! Error, out RunicArtifex.Navigation.NavigationPhase Phase) -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Error.get -> System.Exception!
+RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Error.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Failed(System.Exception! Error, RunicArtifex.Navigation.NavigationPhase Phase) -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Phase.get -> RunicArtifex.Navigation.NavigationPhase
+RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Phase.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Rejected
+RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.By.get -> RunicArtifex.Navigation.NavigationEntryId?
+RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.By.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.Deconstruct(out RunicArtifex.Navigation.NavigationRejection Reason, out RunicArtifex.Navigation.NavigationEntryId? By) -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.Reason.get -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.Reason.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.Rejected(RunicArtifex.Navigation.NavigationRejection Reason, RunicArtifex.Navigation.NavigationEntryId? By) -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Superseded
+RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.Superseded() -> void
+RunicArtifex.Navigation.NavigationResultRequest<TContent, TResult>
+RunicArtifex.Navigation.NavigationResultRequest<TContent, TResult>.Completion.get -> System.Threading.Tasks.Task<RunicArtifex.Navigation.NavigationCompletion<TResult>!>!
+RunicArtifex.Navigation.NavigationResultRequest<TContent, TResult>.Transition.get -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<TContent!>!>
+RunicArtifex.Navigation.NavigationTarget
+RunicArtifex.Navigation.RaxNavigationServiceCollectionExtensions
+RunicArtifex.Navigation.RaxNavigator
+RunicArtifex.Navigation.RaxNavigator.AttachPresentation(RunicArtifex.Navigation.INavigationPresentation! presentation) -> System.IDisposable!
+RunicArtifex.Navigation.RaxNavigator.CreateRegion<TContent>(object! owner, RunicArtifex.Navigation.INavigationTarget<TContent!>? initial = null, RunicArtifex.Navigation.NavigationRegionOptions? options = null) -> RunicArtifex.Navigation.NavigationRegion<TContent!>!
+RunicArtifex.Navigation.RaxNavigator.Dispose() -> void
+RunicArtifex.Navigation.RaxNavigator.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.RaxNavigator.IsClosed.get -> bool
+RunicArtifex.Navigation.RaxNavigator.ModelContext.get -> RunicArtifex.Navigation.IRaxModelContext!
+RunicArtifex.Navigation.RaxNavigator.RaxNavigator(RunicArtifex.Navigation.RaxNavigatorOptions! options) -> void
+RunicArtifex.Navigation.RaxNavigator.Services.get -> System.IServiceProvider?
+RunicArtifex.Navigation.RaxNavigator.UnretiredEntryCount.get -> int
+RunicArtifex.Navigation.RaxNavigator.WhenIdleAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.RaxNavigatorOptions
+RunicArtifex.Navigation.RaxNavigatorOptions.CloseTimeout.get -> System.TimeSpan
+RunicArtifex.Navigation.RaxNavigatorOptions.CloseTimeout.init -> void
+RunicArtifex.Navigation.RaxNavigatorOptions.CreateEntryScopes.get -> bool
+RunicArtifex.Navigation.RaxNavigatorOptions.CreateEntryScopes.init -> void
+RunicArtifex.Navigation.RaxNavigatorOptions.LoggerFactory.get -> Microsoft.Extensions.Logging.ILoggerFactory?
+RunicArtifex.Navigation.RaxNavigatorOptions.LoggerFactory.init -> void
+RunicArtifex.Navigation.RaxNavigatorOptions.ModelContext.get -> RunicArtifex.Navigation.IRaxModelContext!
+RunicArtifex.Navigation.RaxNavigatorOptions.ModelContext.init -> void
+RunicArtifex.Navigation.RaxNavigatorOptions.RaxNavigatorOptions() -> void
+RunicArtifex.Navigation.RaxNavigatorOptions.Services.get -> System.IServiceProvider?
+RunicArtifex.Navigation.RaxNavigatorOptions.Services.init -> void
+RunicArtifex.Navigation.RaxNavigatorOptions.TimeProvider.get -> System.TimeProvider?
+RunicArtifex.Navigation.RaxNavigatorOptions.TimeProvider.init -> void
+abstract RunicArtifex.Navigation.NavigationCompletion<TResult>.<Clone>$() -> RunicArtifex.Navigation.NavigationCompletion<TResult>!
+const RunicArtifex.Navigation.RaxNavigator.LogCategory = "RunicArtifex.Navigation" -> string!
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.<Clone>$() -> RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed!
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.ToString() -> string!
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.<Clone>$() -> RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed!
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.ToString() -> string!
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationCompletion<TResult>.ToString() -> string!
+override RunicArtifex.Navigation.NavigationDeparture.ToString() -> string!
+override RunicArtifex.Navigation.NavigationEntryId.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRegion<TContent>.ToString() -> string!
+override RunicArtifex.Navigation.NavigationRegionOptions.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationRegionOptions.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRegionOptions.ToString() -> string!
+override RunicArtifex.Navigation.NavigationRequestOptions.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationRequestOptions.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRequestOptions.ToString() -> string!
+override RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationResult<TContent>.Committed.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationResult<TContent>.Committed.ToString() -> string!
+override RunicArtifex.Navigation.NavigationResult<TContent>.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationResult<TContent>.Failed.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationResult<TContent>.Failed.ToString() -> string!
+override RunicArtifex.Navigation.NavigationResult<TContent>.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.ToString() -> string!
+override RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.ToString() -> string!
+override RunicArtifex.Navigation.NavigationResult<TContent>.ToString() -> string!
+override sealed RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.Equals(RunicArtifex.Navigation.NavigationCompletion<TResult>? other) -> bool
+override sealed RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.Equals(RunicArtifex.Navigation.NavigationCompletion<TResult>? other) -> bool
+override sealed RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Equals(RunicArtifex.Navigation.NavigationResult<TContent!>? other) -> bool
+override sealed RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Equals(RunicArtifex.Navigation.NavigationResult<TContent!>? other) -> bool
+override sealed RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.Equals(RunicArtifex.Navigation.NavigationResult<TContent!>? other) -> bool
+override sealed RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.Equals(RunicArtifex.Navigation.NavigationResult<TContent!>? other) -> bool
+static RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.operator !=(RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed? left, RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed? right) -> bool
+static RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed.operator ==(RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed? left, RunicArtifex.Navigation.NavigationCompletion<TResult>.Completed? right) -> bool
+static RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.operator !=(RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed? left, RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed? right) -> bool
+static RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed.operator ==(RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed? left, RunicArtifex.Navigation.NavigationCompletion<TResult>.Dismissed? right) -> bool
+static RunicArtifex.Navigation.NavigationCompletion<TResult>.operator !=(RunicArtifex.Navigation.NavigationCompletion<TResult>? left, RunicArtifex.Navigation.NavigationCompletion<TResult>? right) -> bool
+static RunicArtifex.Navigation.NavigationCompletion<TResult>.operator ==(RunicArtifex.Navigation.NavigationCompletion<TResult>? left, RunicArtifex.Navigation.NavigationCompletion<TResult>? right) -> bool
+static RunicArtifex.Navigation.NavigationEntryId.operator !=(RunicArtifex.Navigation.NavigationEntryId left, RunicArtifex.Navigation.NavigationEntryId right) -> bool
+static RunicArtifex.Navigation.NavigationEntryId.operator ==(RunicArtifex.Navigation.NavigationEntryId left, RunicArtifex.Navigation.NavigationEntryId right) -> bool
+static RunicArtifex.Navigation.NavigationRegionOptions.operator !=(RunicArtifex.Navigation.NavigationRegionOptions? left, RunicArtifex.Navigation.NavigationRegionOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationRegionOptions.operator ==(RunicArtifex.Navigation.NavigationRegionOptions? left, RunicArtifex.Navigation.NavigationRegionOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationRequestOptions.operator !=(RunicArtifex.Navigation.NavigationRequestOptions? left, RunicArtifex.Navigation.NavigationRequestOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationRequestOptions.operator ==(RunicArtifex.Navigation.NavigationRequestOptions? left, RunicArtifex.Navigation.NavigationRequestOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationTarget.Borrow<T>(T! content) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.NavigationTarget.Create<T, TInput>(System.Func<System.IServiceProvider!, T!>! factory, TInput input) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.NavigationTarget.Create<T, TInput>(TInput input) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.NavigationTarget.Create<T>() -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.NavigationTarget.Create<T>(System.Func<System.IServiceProvider!, T!>! factory) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.NavigationTarget.Own<T>(T! content) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.RaxNavigationServiceCollectionExtensions.AddRaxNavigation(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+virtual RunicArtifex.Navigation.NavigationCompletion<TResult>.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Navigation.NavigationCompletion<TResult>.Equals(RunicArtifex.Navigation.NavigationCompletion<TResult>? other) -> bool
+virtual RunicArtifex.Navigation.NavigationCompletion<TResult>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+virtual RunicArtifex.Navigation.NavigationResult<TContent>.EqualityContract.get -> System.Type!
+virtual RunicArtifex.Navigation.NavigationResult<TContent>.PrintMembers(System.Text.StringBuilder! builder) -> bool
+static RunicArtifex.Navigation.RaxModelContextRegistry.Shared.get -> RunicArtifex.Navigation.RaxModelContextRegistry!
+~RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Equals(RunicArtifex.Navigation.NavigationResult<TContent>.Committed? other) -> bool
+~RunicArtifex.Navigation.NavigationResult<TContent>.Failed.Equals(RunicArtifex.Navigation.NavigationResult<TContent>.Failed? other) -> bool
+~RunicArtifex.Navigation.NavigationResult<TContent>.NavigationResult(RunicArtifex.Navigation.NavigationResult<TContent>! original) -> void
+~RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.Equals(RunicArtifex.Navigation.NavigationResult<TContent>.Rejected? other) -> bool
+~RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.Equals(RunicArtifex.Navigation.NavigationResult<TContent>.Superseded? other) -> bool
+~abstract RunicArtifex.Navigation.NavigationResult<TContent>.<Clone>$() -> RunicArtifex.Navigation.NavigationResult<TContent>!
+~override RunicArtifex.Navigation.NavigationEntryId.Equals(object obj) -> bool
+~override RunicArtifex.Navigation.NavigationEntryId.ToString() -> string
+~override RunicArtifex.Navigation.NavigationResult<TContent>.Committed.<Clone>$() -> RunicArtifex.Navigation.NavigationResult<TContent>.Committed!
+~override RunicArtifex.Navigation.NavigationResult<TContent>.Failed.<Clone>$() -> RunicArtifex.Navigation.NavigationResult<TContent>.Failed!
+~override RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.<Clone>$() -> RunicArtifex.Navigation.NavigationResult<TContent>.Rejected!
+~override RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.<Clone>$() -> RunicArtifex.Navigation.NavigationResult<TContent>.Superseded!
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Committed.operator !=(RunicArtifex.Navigation.NavigationResult<TContent>.Committed? left, RunicArtifex.Navigation.NavigationResult<TContent>.Committed? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Committed.operator ==(RunicArtifex.Navigation.NavigationResult<TContent>.Committed? left, RunicArtifex.Navigation.NavigationResult<TContent>.Committed? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Failed.operator !=(RunicArtifex.Navigation.NavigationResult<TContent>.Failed? left, RunicArtifex.Navigation.NavigationResult<TContent>.Failed? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Failed.operator ==(RunicArtifex.Navigation.NavigationResult<TContent>.Failed? left, RunicArtifex.Navigation.NavigationResult<TContent>.Failed? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.operator !=(RunicArtifex.Navigation.NavigationResult<TContent>.Rejected? left, RunicArtifex.Navigation.NavigationResult<TContent>.Rejected? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Rejected.operator ==(RunicArtifex.Navigation.NavigationResult<TContent>.Rejected? left, RunicArtifex.Navigation.NavigationResult<TContent>.Rejected? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.operator !=(RunicArtifex.Navigation.NavigationResult<TContent>.Superseded? left, RunicArtifex.Navigation.NavigationResult<TContent>.Superseded? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.Superseded.operator ==(RunicArtifex.Navigation.NavigationResult<TContent>.Superseded? left, RunicArtifex.Navigation.NavigationResult<TContent>.Superseded? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.operator !=(RunicArtifex.Navigation.NavigationResult<TContent>? left, RunicArtifex.Navigation.NavigationResult<TContent>? right) -> bool
+~static RunicArtifex.Navigation.NavigationResult<TContent>.operator ==(RunicArtifex.Navigation.NavigationResult<TContent>? left, RunicArtifex.Navigation.NavigationResult<TContent>? right) -> bool
+~virtual RunicArtifex.Navigation.NavigationResult<TContent>.Equals(RunicArtifex.Navigation.NavigationResult<TContent>? other) -> bool
+RunicArtifex.Navigation.RaxModelContext.Closed.get -> System.Threading.CancellationToken
+static RunicArtifex.Navigation.RaxModelContext.Current.get -> RunicArtifex.Navigation.RaxModelContext?
+override RunicArtifex.Navigation.NavigationOutcome.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationOutcome.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationOutcome.ToString() -> string!
+RunicArtifex.Navigation.NavigationOutcome
+RunicArtifex.Navigation.NavigationOutcome.<Clone>$() -> RunicArtifex.Navigation.NavigationOutcome!
+RunicArtifex.Navigation.NavigationOutcome.Deconstruct(out RunicArtifex.Navigation.NavigationOutcomeKind Kind, out RunicArtifex.Navigation.NavigationRejection? Rejection) -> void
+RunicArtifex.Navigation.NavigationOutcome.Equals(RunicArtifex.Navigation.NavigationOutcome? other) -> bool
+RunicArtifex.Navigation.NavigationOutcomeKind
+RunicArtifex.Navigation.NavigationOutcomeKind.Committed = 0 -> RunicArtifex.Navigation.NavigationOutcomeKind
+RunicArtifex.Navigation.NavigationOutcomeKind.Failed = 3 -> RunicArtifex.Navigation.NavigationOutcomeKind
+RunicArtifex.Navigation.NavigationOutcome.Kind.get -> RunicArtifex.Navigation.NavigationOutcomeKind
+RunicArtifex.Navigation.NavigationOutcome.Kind.init -> void
+RunicArtifex.Navigation.NavigationOutcomeKind.Rejected = 1 -> RunicArtifex.Navigation.NavigationOutcomeKind
+RunicArtifex.Navigation.NavigationOutcomeKind.Superseded = 2 -> RunicArtifex.Navigation.NavigationOutcomeKind
+RunicArtifex.Navigation.NavigationOutcome.NavigationOutcome(RunicArtifex.Navigation.NavigationOutcomeKind Kind, RunicArtifex.Navigation.NavigationRejection? Rejection = null) -> void
+RunicArtifex.Navigation.NavigationOutcome.Rejection.get -> RunicArtifex.Navigation.NavigationRejection?
+RunicArtifex.Navigation.NavigationOutcome.Rejection.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Outcome.get -> RunicArtifex.Navigation.NavigationOutcome!
+static RunicArtifex.Navigation.NavigationOutcome.operator !=(RunicArtifex.Navigation.NavigationOutcome? left, RunicArtifex.Navigation.NavigationOutcome? right) -> bool
+static RunicArtifex.Navigation.NavigationOutcome.operator ==(RunicArtifex.Navigation.NavigationOutcome? left, RunicArtifex.Navigation.NavigationOutcome? right) -> bool
+RunicArtifex.Navigation.NavigationResult<TContent>.IsCommitted.get -> bool
+RunicArtifex.Navigation.NavigationResult<TContent>.ThrowIfFailed() -> RunicArtifex.Navigation.NavigationResult<TContent!>!
+override RunicArtifex.Navigation.NavigationExit.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationExit.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationExit.ToString() -> string!
+RunicArtifex.Navigation.INavigationAware
+RunicArtifex.Navigation.INavigationAware.OnNavigatedFrom(RunicArtifex.Navigation.NavigationExit! exit) -> void
+RunicArtifex.Navigation.NavigationEntryContext.StateChanged -> System.EventHandler<RunicArtifex.Navigation.NavigationEntryStateChangedEventArgs!>?
+RunicArtifex.Navigation.NavigationEntryContext.State.get -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationEntryStateChangedEventArgs
+RunicArtifex.Navigation.NavigationEntryStateChangedEventArgs.NavigationEntryStateChangedEventArgs(RunicArtifex.Navigation.NavigationEntryState previousState, RunicArtifex.Navigation.NavigationEntryState state, RunicArtifex.Navigation.NavigationOperation operation) -> void
+RunicArtifex.Navigation.NavigationEntryStateChangedEventArgs.Operation.get -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationEntryStateChangedEventArgs.PreviousState.get -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationEntryStateChangedEventArgs.State.get -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationExit
+RunicArtifex.Navigation.NavigationExit.<Clone>$() -> RunicArtifex.Navigation.NavigationExit!
+RunicArtifex.Navigation.NavigationExit.Deconstruct(out RunicArtifex.Navigation.NavigationEntryId Entry, out RunicArtifex.Navigation.NavigationOperation Operation, out RunicArtifex.Navigation.NavigationDepartureKind Kind) -> void
+RunicArtifex.Navigation.NavigationExit.Entry.get -> RunicArtifex.Navigation.NavigationEntryId
+RunicArtifex.Navigation.NavigationExit.Entry.init -> void
+RunicArtifex.Navigation.NavigationExit.Equals(RunicArtifex.Navigation.NavigationExit? other) -> bool
+RunicArtifex.Navigation.NavigationExit.Kind.get -> RunicArtifex.Navigation.NavigationDepartureKind
+RunicArtifex.Navigation.NavigationExit.Kind.init -> void
+RunicArtifex.Navigation.NavigationExit.NavigationExit(RunicArtifex.Navigation.NavigationEntryId Entry, RunicArtifex.Navigation.NavigationOperation Operation, RunicArtifex.Navigation.NavigationDepartureKind Kind) -> void
+RunicArtifex.Navigation.NavigationExit.Operation.get -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationExit.Operation.init -> void
+static RunicArtifex.Navigation.NavigationExit.operator !=(RunicArtifex.Navigation.NavigationExit? left, RunicArtifex.Navigation.NavigationExit? right) -> bool
+static RunicArtifex.Navigation.NavigationExit.operator ==(RunicArtifex.Navigation.NavigationExit? left, RunicArtifex.Navigation.NavigationExit? right) -> bool
+static RunicArtifex.Navigation.NavigationTarget.Create<T>(System.Func<System.IServiceProvider!, RunicArtifex.Navigation.NavigationEntryContext!, T!>! factory) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.NavigationTarget.Create<T, TInput>(System.Func<System.IServiceProvider!, RunicArtifex.Navigation.NavigationEntryContext!, T!>! factory, TInput input) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+static RunicArtifex.Navigation.RaxNavigator.HookCancellationToken.get -> System.Threading.CancellationToken
+RunicArtifex.Navigation.NavigationRegion<TContent>.Start(RunicArtifex.Navigation.INavigationTarget<TContent!>! target) -> void
+RunicArtifex.Navigation.INavigationInput<TInput>
+RunicArtifex.Navigation.INavigationRegionGuard
+RunicArtifex.Navigation.IRaxModelPresentationYield
+RunicArtifex.Navigation.IRaxModelPresentationYield.YieldToPresentationAsync(System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationAdmission.RejectWhileBusy = 1 -> RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationAdmission.Supersede = 0 -> RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationDeparture.ContentContinues.get -> bool
+RunicArtifex.Navigation.NavigationOwnership.Shared = 2 -> RunicArtifex.Navigation.NavigationOwnership
+RunicArtifex.Navigation.NavigationRegionDeparture
+RunicArtifex.Navigation.NavigationRegionDeparture.Entries.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntryId>!
+RunicArtifex.Navigation.NavigationRegionDeparture.Kind.get -> RunicArtifex.Navigation.NavigationDepartureKind
+RunicArtifex.Navigation.NavigationRegionDeparture.ModelContext.get -> RunicArtifex.Navigation.IRaxModelContext!
+RunicArtifex.Navigation.NavigationRegionDeparture.OnCommitted(System.Action! action) -> void
+RunicArtifex.Navigation.NavigationRegionDeparture.Operation.get -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationRegionGuardOptions
+RunicArtifex.Navigation.NavigationRegionGuardOptions.<Clone>$() -> RunicArtifex.Navigation.NavigationRegionGuardOptions!
+RunicArtifex.Navigation.NavigationRegionGuardOptions.AskOnClearHistory.get -> bool
+RunicArtifex.Navigation.NavigationRegionGuardOptions.AskOnClearHistory.init -> void
+RunicArtifex.Navigation.NavigationRegionGuardOptions.AskOnRetain.get -> bool
+RunicArtifex.Navigation.NavigationRegionGuardOptions.AskOnRetain.init -> void
+RunicArtifex.Navigation.NavigationRegionGuardOptions.Equals(RunicArtifex.Navigation.NavigationRegionGuardOptions? other) -> bool
+RunicArtifex.Navigation.NavigationRegionGuardOptions.NavigationRegionGuardOptions() -> void
+RunicArtifex.Navigation.NavigationRegionOptions.Admission.get -> RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationRegionOptions.Admission.init -> void
+RunicArtifex.Navigation.NavigationRejection.Busy = 7 -> RunicArtifex.Navigation.NavigationRejection
+RunicArtifex.Navigation.NavigationRequestOptions.Admission.get -> RunicArtifex.Navigation.NavigationAdmission?
+RunicArtifex.Navigation.NavigationRequestOptions.Admission.init -> void
+RunicArtifex.Navigation.RaxNavigator.AddDepartureGuard(RunicArtifex.Navigation.INavigationRegionGuard! guard, RunicArtifex.Navigation.NavigationRegionGuardOptions? options = null) -> System.IDisposable!
+override RunicArtifex.Navigation.NavigationRegionDeparture.ToString() -> string!
+override RunicArtifex.Navigation.NavigationRegionGuardOptions.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationRegionGuardOptions.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRegionGuardOptions.ToString() -> string!
+static RunicArtifex.Navigation.NavigationRegionGuardOptions.operator !=(RunicArtifex.Navigation.NavigationRegionGuardOptions? left, RunicArtifex.Navigation.NavigationRegionGuardOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationRegionGuardOptions.operator ==(RunicArtifex.Navigation.NavigationRegionGuardOptions? left, RunicArtifex.Navigation.NavigationRegionGuardOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationTarget.Share<T>(T! content) -> RunicArtifex.Navigation.INavigationTarget<T!>!
+RunicArtifex.Navigation.NavigationRegionGuardOptions.Order.get -> RunicArtifex.Navigation.NavigationRegionGuardOrder
+RunicArtifex.Navigation.NavigationRegionGuardOptions.Order.init -> void
+RunicArtifex.Navigation.NavigationRegionGuardOrder
+RunicArtifex.Navigation.NavigationRegionGuardOrder.AfterEntries = 0 -> RunicArtifex.Navigation.NavigationRegionGuardOrder
+RunicArtifex.Navigation.NavigationRegionGuardOrder.BeforeEntries = 1 -> RunicArtifex.Navigation.NavigationRegionGuardOrder
+RunicArtifex.Navigation.INavigationArrived
+RunicArtifex.Navigation.INavigationArrived.OnArrivedAsync(RunicArtifex.Navigation.NavigationEntryContext! entry, RunicArtifex.Navigation.NavigationArrival! arrival, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.INavigationArrived<TInput>
+RunicArtifex.Navigation.INavigationArrived<TInput>.OnArrivedAsync(RunicArtifex.Navigation.NavigationEntryContext! entry, RunicArtifex.Navigation.NavigationArrival! arrival, TInput input, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.INavigationAware.OnNavigatedTo(RunicArtifex.Navigation.NavigationArrival! arrival) -> void
+RunicArtifex.Navigation.INavigationRegionGuard.CanDepartAsync(RunicArtifex.Navigation.NavigationRegionDeparture! departure, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Navigation.INavigationResume.ResumeAsync(RunicArtifex.Navigation.NavigationArrival! resume, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.IRaxModelContext.UnhandledTurnException -> System.EventHandler<RunicArtifex.Navigation.RaxModelTurnExceptionEventArgs!>?
+RunicArtifex.Navigation.NavigationArrival
+RunicArtifex.Navigation.NavigationArrival.<Clone>$() -> RunicArtifex.Navigation.NavigationArrival!
+RunicArtifex.Navigation.NavigationArrival.Deconstruct(out RunicArtifex.Navigation.NavigationEntryId Entry, out RunicArtifex.Navigation.NavigationOperation Operation) -> void
+RunicArtifex.Navigation.NavigationArrival.Entry.get -> RunicArtifex.Navigation.NavigationEntryId
+RunicArtifex.Navigation.NavigationArrival.Entry.init -> void
+RunicArtifex.Navigation.NavigationArrival.Equals(RunicArtifex.Navigation.NavigationArrival? other) -> bool
+RunicArtifex.Navigation.NavigationArrival.NavigationArrival(RunicArtifex.Navigation.NavigationEntryId Entry, RunicArtifex.Navigation.NavigationOperation Operation) -> void
+RunicArtifex.Navigation.NavigationArrival.Operation.get -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationArrival.Operation.init -> void
+RunicArtifex.Navigation.NavigationArrivalState
+RunicArtifex.Navigation.NavigationArrivalState.Cancelled = 3 -> RunicArtifex.Navigation.NavigationArrivalState
+RunicArtifex.Navigation.NavigationArrivalState.Completed = 1 -> RunicArtifex.Navigation.NavigationArrivalState
+RunicArtifex.Navigation.NavigationArrivalState.Failed = 2 -> RunicArtifex.Navigation.NavigationArrivalState
+RunicArtifex.Navigation.NavigationArrivalState.None = 0 -> RunicArtifex.Navigation.NavigationArrivalState
+RunicArtifex.Navigation.NavigationEntry
+RunicArtifex.Navigation.NavigationEntry.Content.get -> object!
+RunicArtifex.Navigation.NavigationEntry.Id.get -> RunicArtifex.Navigation.NavigationEntryId
+RunicArtifex.Navigation.NavigationEntry.Ownership.get -> RunicArtifex.Navigation.NavigationOwnership
+RunicArtifex.Navigation.NavigationEntry.Services.get -> System.IServiceProvider!
+RunicArtifex.Navigation.NavigationEntry.State.get -> RunicArtifex.Navigation.NavigationEntryState
+RunicArtifex.Navigation.NavigationOutcome.Arrival.get -> RunicArtifex.Navigation.NavigationArrivalState
+RunicArtifex.Navigation.NavigationOutcome.Arrival.init -> void
+RunicArtifex.Navigation.NavigationRegion
+RunicArtifex.Navigation.NavigationRegion.AddDepartureGuard(RunicArtifex.Navigation.INavigationRegionGuard! guard, RunicArtifex.Navigation.NavigationRegionGuardOptions? options = null) -> System.IDisposable!
+RunicArtifex.Navigation.NavigationRegion.Admission.get -> RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationRegion.BackAsync(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationRegion.CanGoBack.get -> bool
+RunicArtifex.Navigation.NavigationRegion.ClearAsync(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationRegion.ContentType.get -> System.Type!
+RunicArtifex.Navigation.NavigationRegion.Current.get -> object?
+RunicArtifex.Navigation.NavigationRegion.CurrentEntry.get -> RunicArtifex.Navigation.NavigationEntry?
+RunicArtifex.Navigation.NavigationRegion.History.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntry!>!
+RunicArtifex.Navigation.NavigationRegion.IsBusy.get -> bool
+RunicArtifex.Navigation.NavigationRegion.IsTransitioning.get -> bool
+RunicArtifex.Navigation.NavigationRegion.Navigator.get -> RunicArtifex.Navigation.RaxNavigator!
+RunicArtifex.Navigation.NavigationRegion.PropertyChanged -> System.ComponentModel.PropertyChangedEventHandler?
+RunicArtifex.Navigation.NavigationRegion.ReplaceBorrowedAsync(object! content, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationRegion.WhenIdleAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.NavigationRegionDeparture.Region.get -> RunicArtifex.Navigation.NavigationRegion!
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Arrival.get -> RunicArtifex.Navigation.NavigationArrivalState
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.Arrival.init -> void
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.ArrivalError.get -> System.Exception?
+RunicArtifex.Navigation.NavigationResult<TContent>.Committed.ArrivalError.init -> void
+RunicArtifex.Navigation.RaxModelContext.UnhandledTurnException -> System.EventHandler<RunicArtifex.Navigation.RaxModelTurnExceptionEventArgs!>?
+RunicArtifex.Navigation.RaxModelTurnExceptionEventArgs
+RunicArtifex.Navigation.RaxModelTurnExceptionEventArgs.Dropped.get -> bool
+RunicArtifex.Navigation.RaxModelTurnExceptionEventArgs.Exception.get -> System.Exception!
+RunicArtifex.Navigation.RaxModelTurnExceptionEventArgs.RaxModelTurnExceptionEventArgs(System.Exception! exception, bool dropped) -> void
+override RunicArtifex.Navigation.NavigationArrival.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationArrival.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationArrival.ToString() -> string!
+override RunicArtifex.Navigation.NavigationEntry.ToString() -> string!
+static RunicArtifex.Navigation.LeaveConfirmation.InDialog<TDialog>(RunicArtifex.Navigation.NavigationRegion<TDialog!>! dialogs, System.Func<RunicArtifex.Navigation.INavigationTarget<TDialog!>!>! dialog, System.Func<bool>! hasUnsavedChanges, System.Action? discard = null, bool askOnRetain = false) -> RunicArtifex.Navigation.LeaveConfirmation!
+static RunicArtifex.Navigation.NavigationArrival.operator !=(RunicArtifex.Navigation.NavigationArrival? left, RunicArtifex.Navigation.NavigationArrival? right) -> bool
+static RunicArtifex.Navigation.NavigationArrival.operator ==(RunicArtifex.Navigation.NavigationArrival? left, RunicArtifex.Navigation.NavigationArrival? right) -> bool
+RunicArtifex.Navigation.NavigationRegion.BackToAsync(RunicArtifex.Navigation.NavigationEntryId entry, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationRegion.ClearHistoryAsync(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.RaxNavigator.IsBusy.get -> bool
+RunicArtifex.Navigation.INavigationPresentation.ForgetAsync(object! content) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.NavigationRequestOptions.Requester.get -> RunicArtifex.Navigation.NavigationEntryId?
+RunicArtifex.Navigation.NavigationRequestOptions.Requester.init -> void
+RunicArtifex.Navigation.NavigationEntry.RetainView.get -> bool?
+RunicArtifex.Navigation.NavigationRequestOptions.RetainView.get -> bool?
+RunicArtifex.Navigation.NavigationRequestOptions.RetainView.init -> void
+override RunicArtifex.Navigation.NavigationSelection.ToString() -> string!
+override RunicArtifex.Navigation.NavigationSelectionOptions.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationSelectionOptions.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationSelectionOptions.ToString() -> string!
+RunicArtifex.Navigation.NavigationOperation.Select = 7 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationSelection
+RunicArtifex.Navigation.NavigationSelection.Add(RunicArtifex.Navigation.NavigationRegion! region) -> void
+RunicArtifex.Navigation.NavigationSelection.Admission.get -> RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationSelection.IsBusy.get -> bool
+RunicArtifex.Navigation.NavigationSelection.IsTransitioning.get -> bool
+RunicArtifex.Navigation.NavigationSelection.Navigator.get -> RunicArtifex.Navigation.RaxNavigator!
+RunicArtifex.Navigation.NavigationSelection.PropertyChanged -> System.ComponentModel.PropertyChangedEventHandler?
+RunicArtifex.Navigation.NavigationSelection.Regions.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegion!>!
+RunicArtifex.Navigation.NavigationSelection.RemoveAsync(RunicArtifex.Navigation.NavigationRegion! region, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationSelection.Selected.get -> RunicArtifex.Navigation.NavigationRegion?
+RunicArtifex.Navigation.NavigationSelection.SelectAsync(RunicArtifex.Navigation.NavigationRegion! region, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationSelection.SelectedIndex.get -> int
+RunicArtifex.Navigation.NavigationSelection.WhenIdleAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.NavigationSelectionOptions
+RunicArtifex.Navigation.NavigationSelectionOptions.<Clone>$() -> RunicArtifex.Navigation.NavigationSelectionOptions!
+RunicArtifex.Navigation.NavigationSelectionOptions.Admission.get -> RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationSelectionOptions.Admission.init -> void
+RunicArtifex.Navigation.NavigationSelectionOptions.Equals(RunicArtifex.Navigation.NavigationSelectionOptions? other) -> bool
+RunicArtifex.Navigation.NavigationSelectionOptions.NavigationSelectionOptions() -> void
+RunicArtifex.Navigation.NavigationSelectionOptions.SelectedIndex.get -> int
+RunicArtifex.Navigation.NavigationSelectionOptions.SelectedIndex.init -> void
+RunicArtifex.Navigation.RaxNavigator.CreateSelection(object! owner, System.Collections.Generic.IEnumerable<RunicArtifex.Navigation.NavigationRegion!>! regions, RunicArtifex.Navigation.NavigationSelectionOptions? options = null) -> RunicArtifex.Navigation.NavigationSelection!
+static RunicArtifex.Navigation.NavigationSelectionOptions.operator !=(RunicArtifex.Navigation.NavigationSelectionOptions? left, RunicArtifex.Navigation.NavigationSelectionOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationSelectionOptions.operator ==(RunicArtifex.Navigation.NavigationSelectionOptions? left, RunicArtifex.Navigation.NavigationSelectionOptions? right) -> bool
+RunicArtifex.Navigation.NavigationAdmission.Queue = 2 -> RunicArtifex.Navigation.NavigationAdmission
+RunicArtifex.Navigation.NavigationOperation.Confirm = 8 -> RunicArtifex.Navigation.NavigationOperation
+RunicArtifex.Navigation.NavigationRegion.ConfirmDepartureAsync(RunicArtifex.Navigation.NavigationDepartureKind kind, System.Action? onConfirmed = null, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+RunicArtifex.Navigation.NavigationRegionOptions.AskOnParentRetain.get -> bool
+RunicArtifex.Navigation.NavigationRegionOptions.AskOnParentRetain.init -> void
+const RunicArtifex.Navigation.NavigationPath.FormatVersion = 1 -> int
+override RunicArtifex.Navigation.NavigationEntryPath.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationEntryPath.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationEntryPath.ToString() -> string!
+override RunicArtifex.Navigation.NavigationPath.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationPath.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationPath.ToString() -> string!
+override RunicArtifex.Navigation.NavigationRegionPath.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationRegionPath.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRegionPath.ToString() -> string!
+override RunicArtifex.Navigation.NavigationRestoreIssue.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationRestoreIssue.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRestoreIssue.ToString() -> string!
+override RunicArtifex.Navigation.NavigationRestoreResult.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationRestoreResult.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRestoreResult.ToString() -> string!
+override RunicArtifex.Navigation.NavigationSelectionPath.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationSelectionPath.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationSelectionPath.ToString() -> string!
+RunicArtifex.Navigation.INavigationRouteMap
+RunicArtifex.Navigation.INavigationRouteMap.CreateTarget(RunicArtifex.Navigation.NavigationRegion! region, string! route) -> RunicArtifex.Navigation.INavigationTarget<object!>?
+RunicArtifex.Navigation.INavigationRouteMap.GetRoute(RunicArtifex.Navigation.NavigationEntry! entry) -> string?
+RunicArtifex.Navigation.NavigationEntryPath
+RunicArtifex.Navigation.NavigationEntryPath.<Clone>$() -> RunicArtifex.Navigation.NavigationEntryPath!
+RunicArtifex.Navigation.NavigationEntryPath.Deconstruct(out string? Route) -> void
+RunicArtifex.Navigation.NavigationEntryPath.Equals(RunicArtifex.Navigation.NavigationEntryPath? other) -> bool
+RunicArtifex.Navigation.NavigationEntryPath.NavigationEntryPath(string? Route) -> void
+RunicArtifex.Navigation.NavigationEntryPath.Regions.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegionPath!>!
+RunicArtifex.Navigation.NavigationEntryPath.Regions.init -> void
+RunicArtifex.Navigation.NavigationEntryPath.Route.get -> string?
+RunicArtifex.Navigation.NavigationEntryPath.Route.init -> void
+RunicArtifex.Navigation.NavigationEntryPath.Selections.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationSelectionPath!>!
+RunicArtifex.Navigation.NavigationEntryPath.Selections.init -> void
+RunicArtifex.Navigation.NavigationPath
+RunicArtifex.Navigation.NavigationPath.<Clone>$() -> RunicArtifex.Navigation.NavigationPath!
+RunicArtifex.Navigation.NavigationPath.Deconstruct(out System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegionPath!>! Regions, out System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationSelectionPath!>! Selections) -> void
+RunicArtifex.Navigation.NavigationPath.Equals(RunicArtifex.Navigation.NavigationPath? other) -> bool
+RunicArtifex.Navigation.NavigationPath.NavigationPath(System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegionPath!>! Regions, System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationSelectionPath!>! Selections) -> void
+RunicArtifex.Navigation.NavigationPath.Regions.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegionPath!>!
+RunicArtifex.Navigation.NavigationPath.Regions.init -> void
+RunicArtifex.Navigation.NavigationPath.Selections.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationSelectionPath!>!
+RunicArtifex.Navigation.NavigationPath.Selections.init -> void
+RunicArtifex.Navigation.NavigationPath.ToJson() -> string!
+RunicArtifex.Navigation.NavigationRegion.GetPath(RunicArtifex.Navigation.INavigationRouteMap? routes = null) -> RunicArtifex.Navigation.NavigationRegionPath!
+RunicArtifex.Navigation.NavigationRegion.OpenRouteAsync(string! route, RunicArtifex.Navigation.NavigationRouteOpen mode = RunicArtifex.Navigation.NavigationRouteOpen.Push, RunicArtifex.Navigation.INavigationRouteMap? routes = null, RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>?>
+RunicArtifex.Navigation.NavigationRegionPath
+RunicArtifex.Navigation.NavigationRegionPath.<Clone>$() -> RunicArtifex.Navigation.NavigationRegionPath!
+RunicArtifex.Navigation.NavigationRegionPath.Deconstruct(out System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntryPath!>! Entries) -> void
+RunicArtifex.Navigation.NavigationRegionPath.Entries.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntryPath!>!
+RunicArtifex.Navigation.NavigationRegionPath.Entries.init -> void
+RunicArtifex.Navigation.NavigationRegionPath.Equals(RunicArtifex.Navigation.NavigationRegionPath? other) -> bool
+RunicArtifex.Navigation.NavigationRegionPath.NavigationRegionPath(System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationEntryPath!>! Entries) -> void
+RunicArtifex.Navigation.NavigationRegionPath.ToJson() -> string!
+RunicArtifex.Navigation.NavigationRestoreIssue
+RunicArtifex.Navigation.NavigationRestoreIssue.<Clone>$() -> RunicArtifex.Navigation.NavigationRestoreIssue!
+RunicArtifex.Navigation.NavigationRestoreIssue.Deconstruct(out RunicArtifex.Navigation.NavigationRestoreIssueKind Kind, out string! Location, out string? Route, out RunicArtifex.Navigation.NavigationOutcome? Outcome) -> void
+RunicArtifex.Navigation.NavigationRestoreIssue.Equals(RunicArtifex.Navigation.NavigationRestoreIssue? other) -> bool
+RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssue.Kind.get -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssue.Kind.init -> void
+RunicArtifex.Navigation.NavigationRestoreIssueKind.MissingRegion = 1 -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssueKind.MissingSelection = 2 -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssueKind.MissingSelectionRegion = 3 -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssueKind.NotCommitted = 4 -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssueKind.UnmappedRoute = 0 -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssue.Location.get -> string!
+RunicArtifex.Navigation.NavigationRestoreIssue.Location.init -> void
+RunicArtifex.Navigation.NavigationRestoreIssue.NavigationRestoreIssue(RunicArtifex.Navigation.NavigationRestoreIssueKind Kind, string! Location, string? Route = null, RunicArtifex.Navigation.NavigationOutcome? Outcome = null) -> void
+RunicArtifex.Navigation.NavigationRestoreIssue.Outcome.get -> RunicArtifex.Navigation.NavigationOutcome?
+RunicArtifex.Navigation.NavigationRestoreIssue.Outcome.init -> void
+RunicArtifex.Navigation.NavigationRestoreIssue.Route.get -> string?
+RunicArtifex.Navigation.NavigationRestoreIssue.Route.init -> void
+RunicArtifex.Navigation.NavigationRestoreResult
+RunicArtifex.Navigation.NavigationRestoreResult.<Clone>$() -> RunicArtifex.Navigation.NavigationRestoreResult!
+RunicArtifex.Navigation.NavigationRestoreResult.Deconstruct(out System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRestoreIssue!>! Issues) -> void
+RunicArtifex.Navigation.NavigationRestoreResult.Equals(RunicArtifex.Navigation.NavigationRestoreResult? other) -> bool
+RunicArtifex.Navigation.NavigationRestoreResult.IsComplete.get -> bool
+RunicArtifex.Navigation.NavigationRestoreResult.Issues.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRestoreIssue!>!
+RunicArtifex.Navigation.NavigationRestoreResult.Issues.init -> void
+RunicArtifex.Navigation.NavigationRestoreResult.NavigationRestoreResult(System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRestoreIssue!>! Issues) -> void
+RunicArtifex.Navigation.NavigationRouteLinks
+RunicArtifex.Navigation.NavigationRouteMap
+RunicArtifex.Navigation.NavigationRouteMapBuilder
+RunicArtifex.Navigation.NavigationRouteMapBuilder.Build() -> RunicArtifex.Navigation.NavigationRouteMap!
+RunicArtifex.Navigation.NavigationRouteMapBuilder.Map<T>(string! template) -> RunicArtifex.Navigation.NavigationRouteMapBuilder!
+RunicArtifex.Navigation.NavigationRouteMapBuilder.Map<T, TInput>(string! template) -> RunicArtifex.Navigation.NavigationRouteMapBuilder!
+RunicArtifex.Navigation.NavigationRouteMapBuilder.NavigationRouteMapBuilder() -> void
+RunicArtifex.Navigation.NavigationRouteMap.CreateTarget(RunicArtifex.Navigation.NavigationRegion! region, string! route) -> RunicArtifex.Navigation.INavigationTarget<object!>?
+RunicArtifex.Navigation.NavigationRouteMap.GetRoute(RunicArtifex.Navigation.NavigationEntry! entry) -> string?
+RunicArtifex.Navigation.NavigationRouteMap.Templates.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Navigation.NavigationRouteOpen
+RunicArtifex.Navigation.NavigationRouteOpen.BackToOrPush = 3 -> RunicArtifex.Navigation.NavigationRouteOpen
+RunicArtifex.Navigation.NavigationRouteOpen.Push = 0 -> RunicArtifex.Navigation.NavigationRouteOpen
+RunicArtifex.Navigation.NavigationRouteOpen.Replace = 1 -> RunicArtifex.Navigation.NavigationRouteOpen
+RunicArtifex.Navigation.NavigationRouteOpen.Reset = 2 -> RunicArtifex.Navigation.NavigationRouteOpen
+RunicArtifex.Navigation.NavigationRouteOpen.Stack = 4 -> RunicArtifex.Navigation.NavigationRouteOpen
+RunicArtifex.Navigation.NavigationRouteServiceCollectionExtensions
+RunicArtifex.Navigation.NavigationSelection.GetPath(RunicArtifex.Navigation.INavigationRouteMap? routes = null) -> RunicArtifex.Navigation.NavigationSelectionPath!
+RunicArtifex.Navigation.NavigationSelectionOptions.RestoreRegion.get -> System.Func<RunicArtifex.Navigation.NavigationSelection!, RunicArtifex.Navigation.NavigationRegion!>?
+RunicArtifex.Navigation.NavigationSelectionOptions.RestoreRegion.init -> void
+RunicArtifex.Navigation.NavigationSelectionPath
+RunicArtifex.Navigation.NavigationSelectionPath.<Clone>$() -> RunicArtifex.Navigation.NavigationSelectionPath!
+RunicArtifex.Navigation.NavigationSelectionPath.Equals(RunicArtifex.Navigation.NavigationSelectionPath? other) -> bool
+RunicArtifex.Navigation.NavigationSelectionPath.Regions.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegionPath!>!
+RunicArtifex.Navigation.NavigationSelectionPath.Regions.init -> void
+RunicArtifex.Navigation.RaxNavigator.GetPath(RunicArtifex.Navigation.INavigationRouteMap? routes = null) -> RunicArtifex.Navigation.NavigationPath!
+static RunicArtifex.Navigation.NavigationEntryPath.operator !=(RunicArtifex.Navigation.NavigationEntryPath? left, RunicArtifex.Navigation.NavigationEntryPath? right) -> bool
+static RunicArtifex.Navigation.NavigationEntryPath.operator ==(RunicArtifex.Navigation.NavigationEntryPath? left, RunicArtifex.Navigation.NavigationEntryPath? right) -> bool
+static RunicArtifex.Navigation.NavigationPath.Empty.get -> RunicArtifex.Navigation.NavigationPath!
+static RunicArtifex.Navigation.NavigationPath.FromJson(string! json) -> RunicArtifex.Navigation.NavigationPath!
+static RunicArtifex.Navigation.NavigationPath.operator !=(RunicArtifex.Navigation.NavigationPath? left, RunicArtifex.Navigation.NavigationPath? right) -> bool
+static RunicArtifex.Navigation.NavigationPath.operator ==(RunicArtifex.Navigation.NavigationPath? left, RunicArtifex.Navigation.NavigationPath? right) -> bool
+static RunicArtifex.Navigation.NavigationRegionPath.FromJson(string! json) -> RunicArtifex.Navigation.NavigationRegionPath!
+static RunicArtifex.Navigation.NavigationRegionPath.operator !=(RunicArtifex.Navigation.NavigationRegionPath? left, RunicArtifex.Navigation.NavigationRegionPath? right) -> bool
+static RunicArtifex.Navigation.NavigationRegionPath.operator ==(RunicArtifex.Navigation.NavigationRegionPath? left, RunicArtifex.Navigation.NavigationRegionPath? right) -> bool
+static RunicArtifex.Navigation.NavigationRestoreIssue.operator !=(RunicArtifex.Navigation.NavigationRestoreIssue? left, RunicArtifex.Navigation.NavigationRestoreIssue? right) -> bool
+static RunicArtifex.Navigation.NavigationRestoreIssue.operator ==(RunicArtifex.Navigation.NavigationRestoreIssue? left, RunicArtifex.Navigation.NavigationRestoreIssue? right) -> bool
+static RunicArtifex.Navigation.NavigationRestoreResult.operator !=(RunicArtifex.Navigation.NavigationRestoreResult? left, RunicArtifex.Navigation.NavigationRestoreResult? right) -> bool
+static RunicArtifex.Navigation.NavigationRestoreResult.operator ==(RunicArtifex.Navigation.NavigationRestoreResult? left, RunicArtifex.Navigation.NavigationRestoreResult? right) -> bool
+static RunicArtifex.Navigation.NavigationRouteLinks.TryGetRoute(System.Uri! uri, System.Collections.Generic.IEnumerable<string!>! schemes, out string? route, System.Collections.Generic.IEnumerable<string!>? webLinkHosts = null) -> bool
+static RunicArtifex.Navigation.NavigationRouteServiceCollectionExtensions.AddRaxNavigationRoutes(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<RunicArtifex.Navigation.NavigationRouteMapBuilder!>! configure) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RunicArtifex.Navigation.NavigationSelectionPath.operator !=(RunicArtifex.Navigation.NavigationSelectionPath? left, RunicArtifex.Navigation.NavigationSelectionPath? right) -> bool
+static RunicArtifex.Navigation.NavigationSelectionPath.operator ==(RunicArtifex.Navigation.NavigationSelectionPath? left, RunicArtifex.Navigation.NavigationSelectionPath? right) -> bool
+RunicArtifex.Navigation.NavigationRouteMapBuilder.Map<T>(string! template, System.Func<System.IServiceProvider!, RunicArtifex.Navigation.NavigationRouteValues!, RunicArtifex.Navigation.INavigationTarget<T!>?>! target, System.Func<T!, RunicArtifex.Navigation.NavigationRouteValues?>! values) -> RunicArtifex.Navigation.NavigationRouteMapBuilder!
+RunicArtifex.Navigation.NavigationRouteMapBuilder.Map<T, TInput>(string! template, System.Func<RunicArtifex.Navigation.NavigationRouteValues!, TInput>! read, System.Func<TInput, RunicArtifex.Navigation.NavigationRouteValues?>! write) -> RunicArtifex.Navigation.NavigationRouteMapBuilder!
+RunicArtifex.Navigation.NavigationRouteMap.TryMatch(string! route, out string? canonical, out RunicArtifex.Navigation.NavigationRouteValues? values) -> bool
+RunicArtifex.Navigation.NavigationRouteValues
+RunicArtifex.Navigation.NavigationRouteValues.Count.get -> int
+RunicArtifex.Navigation.NavigationRouteValues.GetBoolean(string! name) -> bool
+RunicArtifex.Navigation.NavigationRouteValues.GetGuid(string! name) -> System.Guid
+RunicArtifex.Navigation.NavigationRouteValues.GetInt32(string! name) -> int
+RunicArtifex.Navigation.NavigationRouteValues.GetInt64(string! name) -> long
+RunicArtifex.Navigation.NavigationRouteValues.GetString(string! name) -> string!
+RunicArtifex.Navigation.NavigationRouteValues.Names.get -> System.Collections.Generic.IReadOnlyCollection<string!>!
+RunicArtifex.Navigation.NavigationRouteValues.NavigationRouteValues() -> void
+RunicArtifex.Navigation.NavigationRouteValues.Set(string! name, bool value) -> RunicArtifex.Navigation.NavigationRouteValues!
+RunicArtifex.Navigation.NavigationRouteValues.Set(string! name, int value) -> RunicArtifex.Navigation.NavigationRouteValues!
+RunicArtifex.Navigation.NavigationRouteValues.Set(string! name, long value) -> RunicArtifex.Navigation.NavigationRouteValues!
+RunicArtifex.Navigation.NavigationRouteValues.Set(string! name, string! value) -> RunicArtifex.Navigation.NavigationRouteValues!
+RunicArtifex.Navigation.NavigationRouteValues.Set(string! name, System.Guid value) -> RunicArtifex.Navigation.NavigationRouteValues!
+RunicArtifex.Navigation.NavigationRouteValues.this[string! name].get -> object!
+RunicArtifex.Navigation.NavigationRouteValues.TryGetValue(string! name, out object! value) -> bool
+RunicArtifex.Navigation.RaxNavigator.BackAsync(RunicArtifex.Navigation.NavigationRequestOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationResult<object!>!>
+override RunicArtifex.Navigation.NavigationRestoreOptions.Equals(object? obj) -> bool
+override RunicArtifex.Navigation.NavigationRestoreOptions.GetHashCode() -> int
+override RunicArtifex.Navigation.NavigationRestoreOptions.ToString() -> string!
+RunicArtifex.Navigation.NavigationRegion.RestoreAsync(RunicArtifex.Navigation.NavigationRegionPath! path, RunicArtifex.Navigation.NavigationRestoreOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationRestoreResult!>
+RunicArtifex.Navigation.NavigationRestoreIssueKind.AboveUnmapped = 5 -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreIssueKind.LimitExceeded = 6 -> RunicArtifex.Navigation.NavigationRestoreIssueKind
+RunicArtifex.Navigation.NavigationRestoreOptions
+RunicArtifex.Navigation.NavigationRestoreOptions.<Clone>$() -> RunicArtifex.Navigation.NavigationRestoreOptions!
+RunicArtifex.Navigation.NavigationRestoreOptions.Equals(RunicArtifex.Navigation.NavigationRestoreOptions? other) -> bool
+RunicArtifex.Navigation.NavigationRestoreOptions.MaximumEntriesPerRegion.get -> int
+RunicArtifex.Navigation.NavigationRestoreOptions.MaximumEntriesPerRegion.init -> void
+RunicArtifex.Navigation.NavigationRestoreOptions.MaximumRegionsPerSelection.get -> int
+RunicArtifex.Navigation.NavigationRestoreOptions.MaximumRegionsPerSelection.init -> void
+RunicArtifex.Navigation.NavigationRestoreOptions.NavigationRestoreOptions() -> void
+RunicArtifex.Navigation.NavigationRestoreOptions.Routes.get -> RunicArtifex.Navigation.INavigationRouteMap?
+RunicArtifex.Navigation.NavigationRestoreOptions.Routes.init -> void
+RunicArtifex.Navigation.NavigationRestoreOptions.UnmappedEntries.get -> RunicArtifex.Navigation.NavigationUnmappedEntries
+RunicArtifex.Navigation.NavigationRestoreOptions.UnmappedEntries.init -> void
+RunicArtifex.Navigation.NavigationSelection.RestoreAsync(RunicArtifex.Navigation.NavigationSelectionPath! path, RunicArtifex.Navigation.NavigationRestoreOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationRestoreResult!>
+RunicArtifex.Navigation.NavigationUnmappedEntries
+RunicArtifex.Navigation.NavigationUnmappedEntries.Skip = 1 -> RunicArtifex.Navigation.NavigationUnmappedEntries
+RunicArtifex.Navigation.NavigationUnmappedEntries.Stop = 0 -> RunicArtifex.Navigation.NavigationUnmappedEntries
+RunicArtifex.Navigation.RaxNavigator.DiscardRegionAsync(RunicArtifex.Navigation.NavigationRegion! region) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Navigation.RaxNavigator.RestoreAsync(RunicArtifex.Navigation.NavigationPath! path, RunicArtifex.Navigation.NavigationRestoreOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Navigation.NavigationRestoreResult!>
+static RunicArtifex.Navigation.NavigationRestoreOptions.operator !=(RunicArtifex.Navigation.NavigationRestoreOptions? left, RunicArtifex.Navigation.NavigationRestoreOptions? right) -> bool
+static RunicArtifex.Navigation.NavigationRestoreOptions.operator ==(RunicArtifex.Navigation.NavigationRestoreOptions? left, RunicArtifex.Navigation.NavigationRestoreOptions? right) -> bool
+RunicArtifex.Navigation.RaxEditSession<T>
+RunicArtifex.Navigation.RaxEditSession<T>.Accept(T baseline) -> void
+RunicArtifex.Navigation.RaxEditSession<T>.Accept() -> void
+RunicArtifex.Navigation.RaxEditSession<T>.Baseline.get -> T
+RunicArtifex.Navigation.RaxEditSession<T>.Current.get -> T
+RunicArtifex.Navigation.RaxEditSession<T>.Dispose() -> void
+RunicArtifex.Navigation.RaxEditSession<T>.IsDirty.get -> bool
+RunicArtifex.Navigation.RaxEditSession<T>.PropertyChanged -> System.ComponentModel.PropertyChangedEventHandler?
+RunicArtifex.Navigation.RaxEditSession<T>.Refresh() -> void
+RunicArtifex.Navigation.RaxEditSession<T>.Revert() -> void
+RunicArtifex.Navigation.RaxEditSession<T>.RaxEditSession(System.ComponentModel.INotifyPropertyChanged? owner, System.Func<T>! capture, System.Action<T>! restore, System.Collections.Generic.IEqualityComparer<T>? comparer = null) -> void
+RunicArtifex.Navigation.RaxDraftFlush
+static RunicArtifex.Navigation.RaxDraftFlush.FlushAsync(RunicArtifex.Navigation.IRaxModelContext! context, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.Navigation.RaxDraftFlush.Register(RunicArtifex.Navigation.IRaxModelContext! context, System.Func<System.Threading.CancellationToken, System.Threading.Tasks.ValueTask>! flush) -> System.IDisposable!
+RunicArtifex.Navigation.NavigationSelectionPath.Deconstruct(out System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegionPath!>! Regions, out int SelectedIndex) -> void
+RunicArtifex.Navigation.NavigationSelectionPath.NavigationSelectionPath(System.Collections.Generic.IReadOnlyList<RunicArtifex.Navigation.NavigationRegionPath!>! Regions, int SelectedIndex) -> void
+RunicArtifex.Navigation.NavigationSelectionPath.SelectedIndex.get -> int
+RunicArtifex.Navigation.NavigationSelectionPath.SelectedIndex.init -> void
+RunicArtifex.Navigation.NavigationSelectionPath.ToJson() -> string!
+static RunicArtifex.Navigation.NavigationSelectionPath.FromJson(string! json) -> RunicArtifex.Navigation.NavigationSelectionPath!

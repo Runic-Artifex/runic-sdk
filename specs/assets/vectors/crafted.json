@@ -1,7 +1,7 @@
 {
-  "format": "runic.assets.vector/1",
+  "format": "rax.assets.vector/1",
   "id": "assets.crafted",
-  "contract": {"id":"runic.assets.archive","versions":[1,2]},
+  "contract": {"id":"rax.assets.archive","versions":[1,2]},
   "description": "Archives built byte by byte by generate.mjs, with stored entries: valid ones, and invalid ones that each break one rule.",
   "cases": [
     {
@@ -125,7 +125,7 @@
     },
     {
       "id": "assets.crafted.manifest-missing",
-      "description": "No runic-assets.json.",
+      "description": "No rax-assets.json.",
       "operation": "read",
       "input": {"encoding":"base64","value":"UEsDBBQAAAAAAAAAIQAC0my5JQAAACUAAAARAAAAYXNzZXRzL2luZGV4Lmh0bWw8IWRvY3R5cGUgaHRtbD48dGl0bGU+Y29ycHVzPC90aXRsZT4KUEsBAhQAFAAAAAAAAAAhAALSbLklAAAAJQAAABEAAAAAAAAAAAAAAAAAAAAAAGFzc2V0cy9pbmRleC5odG1sUEsFBgAAAAABAAEAPwAAAFQAAAAAAA=="},
       "expect": {"result":"invalid","error":"manifest-missing"}

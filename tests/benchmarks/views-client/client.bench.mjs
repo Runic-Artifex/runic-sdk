@@ -24,7 +24,7 @@ function animationFrame() {
 
 let listener;
 let states = new Map();
-globalThis.__runicBridge = {
+globalThis.__raxBridge = {
   isConnected: () => true,
   onConnectionChange(report) { report(true); return () => {}; },
   onMessage(next) { listener = next; return () => { listener = undefined; }; },

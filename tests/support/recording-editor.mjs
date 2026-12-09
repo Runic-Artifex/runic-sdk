@@ -10,15 +10,15 @@ import { scaled } from "./timeouts.mjs";
 
 /**
  * Writes the recording editor into `directory`. Returns its path, the record's path and the environment that makes
- * launch-editor use it (`LAUNCH_EDITOR`, and `RUNIC_TEST_EDITOR_RECORD` for the script).
+ * launch-editor use it (`LAUNCH_EDITOR`, and `RAX_TEST_EDITOR_RECORD` for the script).
  */
 export async function recordingEditor(directory) {
   const editor = join(directory, "record-editor.sh");
   const record = join(directory, "editor-arguments.txt");
   await writeFile(editor,
-    '#!/bin/sh\nprintf "%s\\n" "$@" > "$RUNIC_TEST_EDITOR_RECORD.part" && mv -f "$RUNIC_TEST_EDITOR_RECORD.part" "$RUNIC_TEST_EDITOR_RECORD"\n');
+    '#!/bin/sh\nprintf "%s\\n" "$@" > "$RAX_TEST_EDITOR_RECORD.part" && mv -f "$RAX_TEST_EDITOR_RECORD.part" "$RAX_TEST_EDITOR_RECORD"\n');
   await chmod(editor, 0o755);
-  return { editor, record, environment: { LAUNCH_EDITOR: editor, RUNIC_TEST_EDITOR_RECORD: record } };
+  return { editor, record, environment: { LAUNCH_EDITOR: editor, RAX_TEST_EDITOR_RECORD: record } };
 }
 
 /**

@@ -1,0 +1,1205 @@
+#nullable enable
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Content.get -> RunicArtifex.Application.Views.WindowContentSession!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Dispose() -> void
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.RootRoute.get -> string!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.ViewModel.get -> TViewModel!
+override RunicArtifex.Application.Testing.RaxCallReply<TModel>.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxCollectionChange.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxCollectionChange.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxCollectionChange.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxOperationStatus.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxOperationStatus.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxOperationStatus.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxViewPublication.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxViewState<TModel>.ToString() -> string!
+RunicArtifex.Application.Testing.RaxCallReply<TModel>
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.ErrorKind.get -> string?
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.ErrorMessage.get -> string?
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.Json.get -> string!
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.Route.get -> string!
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.State.get -> RunicArtifex.Application.Testing.RaxViewState<TModel!>?
+RunicArtifex.Application.Testing.RaxCollectionChange
+RunicArtifex.Application.Testing.RaxCollectionChange.<Clone>$() -> RunicArtifex.Application.Testing.RaxCollectionChange!
+RunicArtifex.Application.Testing.RaxCollectionChange.Equals(RunicArtifex.Application.Testing.RaxCollectionChange? other) -> bool
+RunicArtifex.Application.Testing.RaxCollectionChange.Field.get -> string!
+RunicArtifex.Application.Testing.RaxCollectionChange.Field.init -> void
+RunicArtifex.Application.Testing.RaxCollectionChange.Index.get -> int
+RunicArtifex.Application.Testing.RaxCollectionChange.Index.init -> void
+RunicArtifex.Application.Testing.RaxCollectionChange.Items.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!
+RunicArtifex.Application.Testing.RaxCollectionChange.Items.init -> void
+RunicArtifex.Application.Testing.RaxCollectionChange.Keys.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Application.Testing.RaxCollectionChange.Keys.init -> void
+RunicArtifex.Application.Testing.RaxCollectionChange.Kind.init -> void
+RunicArtifex.Application.Testing.RaxCollectionChange.OldIndex.get -> int
+RunicArtifex.Application.Testing.RaxCollectionChange.OldIndex.init -> void
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.Json.get -> string!
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.Route.get -> string!
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.State.get -> RunicArtifex.Application.Testing.RaxViewState<TModel!>?
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.Value.get -> System.Text.Json.JsonElement?
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.Version.get -> long?
+RunicArtifex.Application.Testing.RaxOperationStatus
+RunicArtifex.Application.Testing.RaxOperationStatus.<Clone>$() -> RunicArtifex.Application.Testing.RaxOperationStatus!
+RunicArtifex.Application.Testing.RaxOperationStatus.Equals(RunicArtifex.Application.Testing.RaxOperationStatus? other) -> bool
+RunicArtifex.Application.Testing.RaxOperationStatus.ErrorMessage.get -> string?
+RunicArtifex.Application.Testing.RaxOperationStatus.ErrorMessage.init -> void
+RunicArtifex.Application.Testing.RaxOperationStatus.Json.get -> string!
+RunicArtifex.Application.Testing.RaxOperationStatus.Json.init -> void
+RunicArtifex.Application.Testing.RaxOperationStatus.Kind.init -> void
+RunicArtifex.Application.Testing.RaxOperationStatus.Result.get -> System.Text.Json.JsonElement?
+RunicArtifex.Application.Testing.RaxOperationStatus.Result.init -> void
+RunicArtifex.Application.Testing.RaxPublicationKind
+RunicArtifex.Application.Testing.RaxPublicationKind.Failure = 2 -> RunicArtifex.Application.Testing.RaxPublicationKind
+RunicArtifex.Application.Testing.RaxPublicationKind.State = 0 -> RunicArtifex.Application.Testing.RaxPublicationKind
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.Apply() -> int
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.Changes.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxCollectionChange!>!
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.Deltas.get -> int
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.Failures.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxViewPublication!>!
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.FullStates.get -> int
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.Revision.get -> long
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.State.get -> RunicArtifex.Application.Testing.RaxViewState<TModel!>!
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.Verify() -> void
+RunicArtifex.Application.Testing.RaxTestOperation
+RunicArtifex.Application.Testing.RaxTestOperation.AdmissionJson.get -> string!
+RunicArtifex.Application.Testing.RaxTestOperation.Contract.get -> string!
+RunicArtifex.Application.Testing.RaxTestOperation.Member.get -> string!
+RunicArtifex.Application.Testing.RaxTestOperation.Reason.get -> string?
+RunicArtifex.Application.Testing.RaxTestOperation.RequestId.get -> string!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.CanExecute(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, string! argumentJson) -> bool
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Reference.get -> RunicArtifex.Application.Views.PageReference?
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Route.get -> string!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.SetJson<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property, string! wireJson) -> RunicArtifex.Application.Testing.RaxCallReply<TModel!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Set<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property, TValue value) -> RunicArtifex.Application.Testing.RaxCallReply<TModel!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Snapshot() -> RunicArtifex.Application.Testing.RaxViewState<TModel!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Start(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, string? argumentJson = null, string? requestId = null) -> RunicArtifex.Application.Testing.RaxTestOperation!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.TakePublications() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxViewPublication!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Track() -> RunicArtifex.Application.Testing.RaxStateTracker<TModel!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Views<TContent>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! property) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxViewDriver<TContent!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.View<TContent>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! property) -> RunicArtifex.Application.Testing.RaxViewDriver<TContent!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Write<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property, TValue value, long? expectedVersion = null) -> RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel!>!
+RunicArtifex.Application.Testing.RaxViewPublication
+RunicArtifex.Application.Testing.RaxViewPublication.BaseRevision.get -> long?
+RunicArtifex.Application.Testing.RaxViewPublication.Changes.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxCollectionChange!>!
+RunicArtifex.Application.Testing.RaxViewPublication.ErrorKind.get -> string?
+RunicArtifex.Application.Testing.RaxViewPublication.ErrorMessage.get -> string?
+RunicArtifex.Application.Testing.RaxViewPublication.Json.get -> string!
+RunicArtifex.Application.Testing.RaxViewPublication.Kind.get -> RunicArtifex.Application.Testing.RaxPublicationKind
+RunicArtifex.Application.Testing.RaxViewPublication.Revision.get -> long
+RunicArtifex.Application.Testing.RaxViewPublication.Route.get -> string!
+RunicArtifex.Application.Testing.RaxViewPublication.State.get -> System.Text.Json.JsonElement?
+RunicArtifex.Application.Testing.RaxViewState<TModel>
+RunicArtifex.Application.Testing.RaxViewState<TModel>.CanExecute(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command) -> bool
+RunicArtifex.Application.Testing.RaxViewState<TModel>.FieldVersion<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property) -> long
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Get<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property) -> System.Text.Json.JsonElement
+RunicArtifex.Application.Testing.RaxViewState<TModel>.IsExecuting(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command) -> bool
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Json.get -> System.Text.Json.JsonElement
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Keys(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! collection) -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Read<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property) -> TValue
+RunicArtifex.Application.Testing.RaxViewState<TModel>.References(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! property) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Views.PageReference!>!
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Reference(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! property) -> RunicArtifex.Application.Views.PageReference?
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Revision.get -> long
+RunicArtifex.Application.Testing.RaxViewState<TModel>.this[string! field].get -> System.Text.Json.JsonElement
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.CreateId.get -> System.Func<string!>?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.CreateId.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.LoggerFactory.get -> Microsoft.Extensions.Logging.ILoggerFactory?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.LoggerFactory.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.ModelContext.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.OperationShutdown.get -> System.Threading.CancellationToken
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.OperationShutdown.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.PublicationTimeout.get -> System.TimeSpan
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.PublicationTimeout.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.RootRoute.get -> string?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.RootRoute.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.RaxWindowTestHostOptions() -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.TimeProvider.get -> System.TimeProvider?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.TimeProvider.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.ViewLocator.get -> RunicArtifex.Application.Views.IRaxViewLocator?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.ViewLocator.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Root.get -> RunicArtifex.Application.Testing.RaxViewDriver<TViewModel!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.RaxWindowTestHost(TViewModel! viewModel, System.Func<RunicArtifex.Application.Views.IBridgeTransport!, RunicArtifex.Application.Views.WindowContentSession!, TViewModel!, System.IDisposable!>! attach, RunicArtifex.Application.Testing.RaxWindowTestHostOptions? options) -> void
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.RaxWindowTestHost(TViewModel! viewModel, System.Func<RunicArtifex.Application.Views.IBridgeTransport!, RunicArtifex.Application.Views.WindowContentSession!, TViewModel!, System.IDisposable!>! attach) -> void
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Time.get -> System.TimeProvider!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.View<TContent>(RunicArtifex.Application.Views.PageReference! reference) -> RunicArtifex.Application.Testing.RaxViewDriver<TContent!>!
+static RunicArtifex.Application.Testing.RaxCollectionChange.operator !=(RunicArtifex.Application.Testing.RaxCollectionChange? left, RunicArtifex.Application.Testing.RaxCollectionChange? right) -> bool
+static RunicArtifex.Application.Testing.RaxCollectionChange.operator ==(RunicArtifex.Application.Testing.RaxCollectionChange? left, RunicArtifex.Application.Testing.RaxCollectionChange? right) -> bool
+static RunicArtifex.Application.Testing.RaxOperationStatus.operator !=(RunicArtifex.Application.Testing.RaxOperationStatus? left, RunicArtifex.Application.Testing.RaxOperationStatus? right) -> bool
+static RunicArtifex.Application.Testing.RaxOperationStatus.operator ==(RunicArtifex.Application.Testing.RaxOperationStatus? left, RunicArtifex.Application.Testing.RaxOperationStatus? right) -> bool
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.Failure.get -> System.Text.Json.JsonElement?
+RunicArtifex.Application.Testing.RaxOperationStatus.Failure.get -> System.Text.Json.JsonElement?
+RunicArtifex.Application.Testing.RaxOperationStatus.Failure.init -> void
+RunicArtifex.Application.Testing.RaxNavigationTestExtensions
+static RunicArtifex.Application.Testing.RaxNavigationTestExtensions.RetainedContentModelCount(this RunicArtifex.Application.Views.WindowContentSession! session) -> int
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.ModelContext.get -> RunicArtifex.Navigation.IRaxModelContext?
+RunicArtifex.Application.Testing.RaxWindowTestHost
+static RunicArtifex.Application.Testing.RaxWindowTestHost.Create<TViewModel>(System.IServiceProvider! services, RunicArtifex.Application.Testing.RaxWindowTestHostOptions? options = null) -> RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel!>!
+RunicArtifex.Application.Testing.RaxServeOnlyApplication
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.ProcessId.get -> int
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.StandardError.get -> string!
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.StandardOutput.get -> string!
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.StopAsync(System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.Url.get -> System.Uri!
+static RunicArtifex.Application.Testing.RaxServeOnlyApplication.StartAsync(System.Diagnostics.ProcessStartInfo! startInfo, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxServeOnlyApplication!>!
+static RunicArtifex.Application.Testing.RaxServeOnlyApplication.CreateStartInfo(string! applicationPath) -> System.Diagnostics.ProcessStartInfo!
+RunicArtifex.Application.Testing.RaxPathWatchTester
+RunicArtifex.Application.Testing.RaxPathWatchTester.ActiveWatchers.get -> int
+RunicArtifex.Application.Testing.RaxPathWatchTester.Options.get -> RunicArtifex.Application.Views.RaxPathWatcherOptions!
+RunicArtifex.Application.Testing.RaxPathWatchTester.RaxPathWatchTester(System.TimeSpan? debounce = null) -> void
+RunicArtifex.Application.Testing.RaxPathWatchTester.Time.get -> Microsoft.Extensions.Time.Testing.FakeTimeProvider!
+RunicArtifex.Application.Testing.InMemoryBridgeTransport
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.Dispose() -> void
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.InMemoryBridgeTransport() -> void
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.Succeeded.get -> bool
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.ThrowIfFailed() -> RunicArtifex.Application.Testing.RaxCallReply<TModel!>!
+RunicArtifex.Application.Testing.RaxCollectionChange.Deconstruct(out string! Field, out RunicArtifex.Application.Testing.RaxCollectionChangeKind Kind, out int Index, out int OldIndex, out System.Collections.Generic.IReadOnlyList<string!>! Keys, out System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>! Items) -> void
+RunicArtifex.Application.Testing.RaxCollectionChange.Kind.get -> RunicArtifex.Application.Testing.RaxCollectionChangeKind
+RunicArtifex.Application.Testing.RaxCollectionChange.RaxCollectionChange(string! Field, RunicArtifex.Application.Testing.RaxCollectionChangeKind Kind, int Index, int OldIndex, System.Collections.Generic.IReadOnlyList<string!>! Keys, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>! Items) -> void
+RunicArtifex.Application.Testing.RaxCollectionChangeKind
+RunicArtifex.Application.Testing.RaxCollectionChangeKind.Add = 0 -> RunicArtifex.Application.Testing.RaxCollectionChangeKind
+RunicArtifex.Application.Testing.RaxCollectionChangeKind.Move = 3 -> RunicArtifex.Application.Testing.RaxCollectionChangeKind
+RunicArtifex.Application.Testing.RaxCollectionChangeKind.Remove = 1 -> RunicArtifex.Application.Testing.RaxCollectionChangeKind
+RunicArtifex.Application.Testing.RaxCollectionChangeKind.Replace = 2 -> RunicArtifex.Application.Testing.RaxCollectionChangeKind
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.ErrorMessage.get -> string?
+RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel>.Kind.get -> RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind
+RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind
+RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind.Applied = 0 -> RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind
+RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind.CommittedWithError = 1 -> RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind
+RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind.Conflict = 2 -> RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind
+RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind.Failed = 4 -> RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind
+RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind.Rejected = 3 -> RunicArtifex.Application.Testing.RaxFieldWriteReceiptKind
+RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxOperationAdmissionKind.Accepted = 0 -> RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxOperationAdmissionKind.Cancelled = 5 -> RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxOperationAdmissionKind.Duplicate = 1 -> RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxOperationAdmissionKind.Expired = 2 -> RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxOperationAdmissionKind.Failed = 4 -> RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxOperationAdmissionKind.Rejected = 3 -> RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxOperationCancelKind
+RunicArtifex.Application.Testing.RaxOperationCancelKind.CancellationRequested = 0 -> RunicArtifex.Application.Testing.RaxOperationCancelKind
+RunicArtifex.Application.Testing.RaxOperationCancelKind.Expired = 3 -> RunicArtifex.Application.Testing.RaxOperationCancelKind
+RunicArtifex.Application.Testing.RaxOperationCancelKind.NotRunning = 1 -> RunicArtifex.Application.Testing.RaxOperationCancelKind
+RunicArtifex.Application.Testing.RaxOperationCancelKind.Unknown = 2 -> RunicArtifex.Application.Testing.RaxOperationCancelKind
+RunicArtifex.Application.Testing.RaxOperationStatus.Deconstruct(out RunicArtifex.Application.Testing.RaxOperationStatusKind Kind, out System.Text.Json.JsonElement? Result, out string? ErrorMessage, out string! Json) -> void
+RunicArtifex.Application.Testing.RaxOperationStatus.Kind.get -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatus.RaxOperationStatus(RunicArtifex.Application.Testing.RaxOperationStatusKind Kind, System.Text.Json.JsonElement? Result, string? ErrorMessage, string! Json) -> void
+RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatusKind.Cancelled = 5 -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatusKind.DomainFailed = 4 -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatusKind.Expired = 6 -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatusKind.Failed = 3 -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatusKind.Running = 1 -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatusKind.Succeeded = 2 -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxOperationStatusKind.Unknown = 0 -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxPathWatchTester.DrainAsync(System.TimeSpan? quiet = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Views.RaxPathChange!>!>!
+RunicArtifex.Application.Testing.RaxPathWatchTester.NextChangeAsync(System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Views.RaxPathChange!>!
+RunicArtifex.Application.Testing.RaxPathWatchTester.TriggerAsync(string! path, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Views.RaxPathChange!>!
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.WaitUntilAsync(System.Func<RunicArtifex.Application.Testing.RaxViewState<TModel!>!, bool>! predicate, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxViewState<TModel!>!>!
+RunicArtifex.Application.Testing.RaxTestOperation.Admission.get -> RunicArtifex.Application.Testing.RaxOperationAdmissionKind
+RunicArtifex.Application.Testing.RaxTestOperation.Cancel() -> RunicArtifex.Application.Testing.RaxOperationCancelKind
+RunicArtifex.Application.Testing.RaxTestOperation.GetStatus() -> RunicArtifex.Application.Testing.RaxOperationStatus!
+RunicArtifex.Application.Testing.RaxTestOperation.WaitAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxOperationStatus!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.ExecuteAsync(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, string? argumentJson = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxCallReply<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.NextPublicationAsync(System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxViewPublication!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.DrainAsync(System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Views.RaxWindowCloseResult!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Transport.get -> RunicArtifex.Application.Testing.InMemoryBridgeTransport!
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.IncludeFailureDetail.get -> bool?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.IncludeFailureDetail.init -> void
+override RunicArtifex.Application.Testing.RaxDescendantProcess.ToString() -> string!
+RunicArtifex.Application.Testing.RaxDescendantProcess
+RunicArtifex.Application.Testing.RaxDescendantProcess.HasExited() -> bool
+RunicArtifex.Application.Testing.RaxDescendantProcess.Id.get -> int
+RunicArtifex.Application.Testing.RaxDescendantProcess.StartTime.get -> System.DateTime?
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.GetDescendantProcesses() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxDescendantProcess!>!
+RunicArtifex.Application.Testing.RaxOperationStreamPage
+RunicArtifex.Application.Testing.RaxOperationStreamPage.Completed.get -> bool
+RunicArtifex.Application.Testing.RaxOperationStreamPage.Cursor.get -> long
+RunicArtifex.Application.Testing.RaxOperationStreamPage.DeliveryKind.get -> string?
+RunicArtifex.Application.Testing.RaxOperationStreamPage.DeliveryMessage.get -> string?
+RunicArtifex.Application.Testing.RaxOperationStreamPage.Items.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!
+RunicArtifex.Application.Testing.RaxOperationStreamPage.Json.get -> string!
+RunicArtifex.Application.Testing.RaxOperationStreamPage.Kind.get -> RunicArtifex.Application.Testing.RaxOperationStatusKind
+RunicArtifex.Application.Testing.RaxPathWatchTester.Dispose() -> void
+RunicArtifex.Application.Testing.RaxTestOperation.ReadStream(long cursor = 0) -> RunicArtifex.Application.Testing.RaxOperationStreamPage!
+override RunicArtifex.Application.Testing.RaxOperationStreamPage.ToString() -> string!
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumInputBytes.get -> int?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumInputBytes.init -> void
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.ErrorReason.get -> string?
+RunicArtifex.Application.Testing.RaxTestNavigationEntry
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.ActivateAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Navigation.NavigationResult<object!>!>!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.Completion.get -> System.Threading.Tasks.Task<RunicArtifex.Navigation.NavigationCompletion<object?>!>!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.Content.get -> TContent!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.Context.get -> RunicArtifex.Navigation.NavigationEntryContext!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.Entry.get -> RunicArtifex.Navigation.NavigationEntry<object!>!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.Navigator.get -> RunicArtifex.Navigation.RaxNavigator!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.Region.get -> RunicArtifex.Navigation.NavigationRegion<object!>!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.RetainAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Navigation.NavigationResult<object!>!>!
+RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent>.RetireAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Navigation.NavigationResult<object!>!>!
+static RunicArtifex.Application.Testing.RaxTestNavigationEntry.CreateAsync<TContent>(System.Func<RunicArtifex.Navigation.NavigationEntryContext!, TContent!>! create, System.IServiceProvider? services = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestNavigationEntry<TContent!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.CanExecuteAsync(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, string! argumentJson, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.StartAsync(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, string? argumentJson = null, string? requestId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestOperation!>!
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.BroadcastAsync(System.ReadOnlyMemory<byte> message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.CloseConnection(string! connectionKey = "connection-1") -> void
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.Messages.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxBridgeMessage!>!
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.Request(string! json, string! connectionKey = "connection-1", string? clientKey = null) -> string!
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.RequestAsync(string! json, string! connectionKey = "connection-1", string? clientKey = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<string!>
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.SendAsync(string! connectionKey, System.ReadOnlyMemory<byte> message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.Serve(RunicArtifex.Application.Views.IBridgeRequestHandler! handler) -> System.IDisposable!
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.TakeMessages() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxBridgeMessage!>!
+RunicArtifex.Application.Testing.RaxBridgeMessage
+RunicArtifex.Application.Testing.RaxBridgeMessage.<Clone>$() -> RunicArtifex.Application.Testing.RaxBridgeMessage!
+RunicArtifex.Application.Testing.RaxBridgeMessage.ConnectionKey.get -> string?
+RunicArtifex.Application.Testing.RaxBridgeMessage.ConnectionKey.init -> void
+RunicArtifex.Application.Testing.RaxBridgeMessage.Deconstruct(out string! Json, out string? ConnectionKey) -> void
+RunicArtifex.Application.Testing.RaxBridgeMessage.Equals(RunicArtifex.Application.Testing.RaxBridgeMessage? other) -> bool
+RunicArtifex.Application.Testing.RaxBridgeMessage.Json.get -> string!
+RunicArtifex.Application.Testing.RaxBridgeMessage.Json.init -> void
+RunicArtifex.Application.Testing.RaxBridgeMessage.RaxBridgeMessage(string! Json, string? ConnectionKey) -> void
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.Released.get -> bool
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.Revision.get -> long?
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.Superseded.get -> bool
+RunicArtifex.Application.Testing.RaxMemberSet
+RunicArtifex.Application.Testing.RaxMemberSet.<Clone>$() -> RunicArtifex.Application.Testing.RaxMemberSet!
+RunicArtifex.Application.Testing.RaxMemberSet.Deconstruct(out string! Field, out System.Text.Json.JsonElement Value, out long? Version) -> void
+RunicArtifex.Application.Testing.RaxMemberSet.Equals(RunicArtifex.Application.Testing.RaxMemberSet? other) -> bool
+RunicArtifex.Application.Testing.RaxMemberSet.Field.get -> string!
+RunicArtifex.Application.Testing.RaxMemberSet.Field.init -> void
+RunicArtifex.Application.Testing.RaxMemberSet.RaxMemberSet(string! Field, System.Text.Json.JsonElement Value, long? Version) -> void
+RunicArtifex.Application.Testing.RaxMemberSet.Value.get -> System.Text.Json.JsonElement
+RunicArtifex.Application.Testing.RaxMemberSet.Value.init -> void
+RunicArtifex.Application.Testing.RaxMemberSet.Version.get -> long?
+RunicArtifex.Application.Testing.RaxMemberSet.Version.init -> void
+RunicArtifex.Application.Testing.RaxPublicationKind.Frame = 1 -> RunicArtifex.Application.Testing.RaxPublicationKind
+RunicArtifex.Application.Testing.RaxTextChange
+RunicArtifex.Application.Testing.RaxTextChange.<Clone>$() -> RunicArtifex.Application.Testing.RaxTextChange!
+RunicArtifex.Application.Testing.RaxTextChange.Deconstruct(out string! Field, out int Length, out int Trim, out string! Text) -> void
+RunicArtifex.Application.Testing.RaxTextChange.Equals(RunicArtifex.Application.Testing.RaxTextChange? other) -> bool
+RunicArtifex.Application.Testing.RaxTextChange.Field.get -> string!
+RunicArtifex.Application.Testing.RaxTextChange.Field.init -> void
+RunicArtifex.Application.Testing.RaxTextChange.Length.get -> int
+RunicArtifex.Application.Testing.RaxTextChange.Length.init -> void
+RunicArtifex.Application.Testing.RaxTextChange.RaxTextChange(string! Field, int Length, int Trim, string! Text) -> void
+RunicArtifex.Application.Testing.RaxTextChange.Text.get -> string!
+RunicArtifex.Application.Testing.RaxTextChange.Text.init -> void
+RunicArtifex.Application.Testing.RaxTextChange.Trim.get -> int
+RunicArtifex.Application.Testing.RaxTextChange.Trim.init -> void
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Mount(string? presentation = null, string? clientKey = null, string? connectionKey = null) -> string!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Unmount(string! presentation, string? clientKey = null, string? connectionKey = null) -> void
+RunicArtifex.Application.Testing.RaxViewPublication.Fields.get -> System.Text.Json.JsonElement?
+RunicArtifex.Application.Testing.RaxViewPublication.Sets.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxMemberSet!>!
+RunicArtifex.Application.Testing.RaxViewPublication.Texts.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTextChange!>!
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Fields.get -> System.Text.Json.JsonElement?
+const RunicArtifex.Application.Testing.InMemoryBridgeTransport.DefaultClientKey = "client-1" -> string!
+const RunicArtifex.Application.Testing.InMemoryBridgeTransport.DefaultConnectionKey = "connection-1" -> string!
+override RunicArtifex.Application.Testing.RaxBridgeMessage.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxBridgeMessage.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxBridgeMessage.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxMemberSet.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxMemberSet.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxMemberSet.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxTextChange.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxTextChange.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxTextChange.ToString() -> string!
+static RunicArtifex.Application.Testing.RaxBridgeMessage.operator !=(RunicArtifex.Application.Testing.RaxBridgeMessage? left, RunicArtifex.Application.Testing.RaxBridgeMessage? right) -> bool
+static RunicArtifex.Application.Testing.RaxBridgeMessage.operator ==(RunicArtifex.Application.Testing.RaxBridgeMessage? left, RunicArtifex.Application.Testing.RaxBridgeMessage? right) -> bool
+static RunicArtifex.Application.Testing.RaxMemberSet.operator !=(RunicArtifex.Application.Testing.RaxMemberSet? left, RunicArtifex.Application.Testing.RaxMemberSet? right) -> bool
+static RunicArtifex.Application.Testing.RaxMemberSet.operator ==(RunicArtifex.Application.Testing.RaxMemberSet? left, RunicArtifex.Application.Testing.RaxMemberSet? right) -> bool
+static RunicArtifex.Application.Testing.RaxTextChange.operator !=(RunicArtifex.Application.Testing.RaxTextChange? left, RunicArtifex.Application.Testing.RaxTextChange? right) -> bool
+static RunicArtifex.Application.Testing.RaxTextChange.operator ==(RunicArtifex.Application.Testing.RaxTextChange? left, RunicArtifex.Application.Testing.RaxTextChange? right) -> bool
+RunicArtifex.Application.Testing.RaxTextSplice
+RunicArtifex.Application.Testing.RaxTextSplice.<Clone>$() -> RunicArtifex.Application.Testing.RaxTextSplice!
+RunicArtifex.Application.Testing.RaxTextSplice.Deconstruct(out string! Field, out int Length, out int Index, out int Delete, out string! Text, out long? Version) -> void
+RunicArtifex.Application.Testing.RaxTextSplice.Delete.get -> int
+RunicArtifex.Application.Testing.RaxTextSplice.Delete.init -> void
+RunicArtifex.Application.Testing.RaxTextSplice.Equals(RunicArtifex.Application.Testing.RaxTextSplice? other) -> bool
+RunicArtifex.Application.Testing.RaxTextSplice.Field.get -> string!
+RunicArtifex.Application.Testing.RaxTextSplice.Field.init -> void
+RunicArtifex.Application.Testing.RaxTextSplice.Index.get -> int
+RunicArtifex.Application.Testing.RaxTextSplice.Index.init -> void
+RunicArtifex.Application.Testing.RaxTextSplice.Length.get -> int
+RunicArtifex.Application.Testing.RaxTextSplice.Length.init -> void
+RunicArtifex.Application.Testing.RaxTextSplice.RaxTextSplice(string! Field, int Length, int Index, int Delete, string! Text, long? Version) -> void
+RunicArtifex.Application.Testing.RaxTextSplice.Text.get -> string!
+RunicArtifex.Application.Testing.RaxTextSplice.Text.init -> void
+RunicArtifex.Application.Testing.RaxTextSplice.Version.get -> long?
+RunicArtifex.Application.Testing.RaxTextSplice.Version.init -> void
+RunicArtifex.Application.Testing.RaxViewPublication.Splices.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTextSplice!>!
+override RunicArtifex.Application.Testing.RaxTextSplice.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxTextSplice.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxTextSplice.ToString() -> string!
+static RunicArtifex.Application.Testing.RaxTextSplice.operator !=(RunicArtifex.Application.Testing.RaxTextSplice? left, RunicArtifex.Application.Testing.RaxTextSplice? right) -> bool
+static RunicArtifex.Application.Testing.RaxTextSplice.operator ==(RunicArtifex.Application.Testing.RaxTextSplice? left, RunicArtifex.Application.Testing.RaxTextSplice? right) -> bool
+RunicArtifex.Application.Testing.RaxBridgeMessage.Kind.get -> string?
+RunicArtifex.Application.Testing.RaxBridgeMessage.Route.get -> string?
+RunicArtifex.Application.Testing.RaxStateTracker<TModel>.VerifyAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RunicArtifex.Application.Testing.RaxTestOperation.CancelAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxOperationCancelKind>!
+RunicArtifex.Application.Testing.RaxTestOperation.GetStatusAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxOperationStatus!>!
+RunicArtifex.Application.Testing.RaxTestOperation.ReadStreamAsync(long cursor = 0, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxOperationStreamPage!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.CanExecuteAsync<TArgument>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, TArgument argument, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.ExecuteAsync<TArgument>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, TArgument argument, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxCallReply<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.MountAsync(string? presentation = null, string? clientKey = null, string? connectionKey = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<string!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.SetAsync<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property, TValue value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxCallReply<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.SetJsonAsync<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property, string! wireJson, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxCallReply<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.SnapshotAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxViewState<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.StartAsync<TArgument>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! command, TArgument argument, string? requestId = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestOperation!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.TrackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxStateTracker<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.UnmountAsync(string! presentation, string? clientKey = null, string? connectionKey = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.ViewAsync<TContent>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! property, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxViewDriver<TContent!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.ViewsAsync<TContent>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! property, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxViewDriver<TContent!>!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.WriteAsync<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property, TValue value, long? expectedVersion = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel!>!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Services.get -> System.IServiceProvider?
+static RunicArtifex.Application.Testing.RaxWindowTestHost.Create<TViewModel>(System.IServiceProvider! services, TViewModel! viewModel, RunicArtifex.Application.Testing.RaxWindowTestHostOptions? options = null) -> RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel!>!
+RunicArtifex.Application.Testing.RaxViewState<TModel>.IsValidating<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, TValue>!>! property) -> bool
+RunicArtifex.Application.Testing.RaxViewState<TModel>.PendingValidation.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Generic.IReadOnlyList<object!>!>!
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.FieldFlush.get -> System.Func<string!, System.Threading.Tasks.ValueTask>?
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.FieldFlush.set -> void
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.WritePath<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! member, System.Collections.Generic.IReadOnlyList<string!>! path, TValue value, long? expectedVersion = null) -> RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.WritePathAsync<TValue>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! member, System.Collections.Generic.IReadOnlyList<string!>! path, TValue value, long? expectedVersion = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxFieldWriteReceipt<TModel!>!>!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.ClientKey.get -> string?
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.ConnectionKey.get -> string?
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.Dispose() -> void
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.Handle<TInput, TOutput>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! interaction, System.Func<TInput, TOutput>! answer) -> RunicArtifex.Application.Testing.RaxTestPresentation<TModel!>!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.Handle<TInput, TOutput>(System.Linq.Expressions.Expression<System.Func<TModel!, RunicArtifex.Application.Views.ViewQuestion<TInput, TOutput>!>!>! question, System.Func<TInput, TOutput>! answer) -> RunicArtifex.Application.Testing.RaxTestPresentation<TModel!>!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.HandleAsync<TInput, TOutput>(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! interaction, System.Func<TInput, System.Threading.CancellationToken, System.Threading.Tasks.ValueTask<TOutput>>! answer, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestPresentation<TModel!>!>!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.Id.get -> string!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.NextViewRequestAsync(System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxViewRequest!>!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.Route.get -> string!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.TakeViewRequests(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>? request = null) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxViewRequest!>!
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.Unmount() -> void
+RunicArtifex.Application.Testing.RaxTestPresentation<TModel>.UnmountAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.MountPresentation(string? presentation = null, string? clientKey = null, string? connectionKey = null) -> RunicArtifex.Application.Testing.RaxTestPresentation<TModel!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.MountPresentationAsync(string? presentation = null, string? clientKey = null, string? connectionKey = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestPresentation<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewRequest
+RunicArtifex.Application.Testing.RaxViewRequest.InputJson.get -> string!
+RunicArtifex.Application.Testing.RaxViewRequest.Input<T>() -> T
+RunicArtifex.Application.Testing.RaxViewRequest.Name.get -> string!
+RunicArtifex.Application.Testing.RaxViewRequest.Presentation.get -> string!
+RunicArtifex.Application.Testing.RaxViewRequest.Revision.get -> long
+RunicArtifex.Application.Testing.RaxViewRequest.Route.get -> string!
+RunicArtifex.Application.Testing.RaxViewRequest.RaxViewRequest(string! Name, string! Route, string! Presentation, long Revision, string! InputJson) -> void
+override RunicArtifex.Application.Testing.RaxViewRequest.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxViewRequest.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxViewRequest.ToString() -> string!
+RunicArtifex.Application.Testing.RaxViewRequest.<Clone>$() -> RunicArtifex.Application.Testing.RaxViewRequest!
+RunicArtifex.Application.Testing.RaxViewRequest.Deconstruct(out string! Name, out string! Route, out string! Presentation, out long Revision, out string! InputJson) -> void
+RunicArtifex.Application.Testing.RaxViewRequest.Equals(RunicArtifex.Application.Testing.RaxViewRequest? other) -> bool
+RunicArtifex.Application.Testing.RaxViewRequest.InputJson.init -> void
+RunicArtifex.Application.Testing.RaxViewRequest.Name.init -> void
+RunicArtifex.Application.Testing.RaxViewRequest.Presentation.init -> void
+RunicArtifex.Application.Testing.RaxViewRequest.Revision.init -> void
+RunicArtifex.Application.Testing.RaxViewRequest.Route.init -> void
+static RunicArtifex.Application.Testing.RaxViewRequest.operator !=(RunicArtifex.Application.Testing.RaxViewRequest? left, RunicArtifex.Application.Testing.RaxViewRequest? right) -> bool
+static RunicArtifex.Application.Testing.RaxViewRequest.operator ==(RunicArtifex.Application.Testing.RaxViewRequest? left, RunicArtifex.Application.Testing.RaxViewRequest? right) -> bool
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.ClientKey.get -> string!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.ConnectionKey.get -> string!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.ForConnection(string! connectionKey, string? clientKey = null) -> RunicArtifex.Application.Testing.RaxViewDriver<TModel!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Connections.get -> RunicArtifex.Application.Views.IRaxConnections!
+RunicArtifex.Application.Testing.RaxTestWindowPresentation
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.Activity.get -> RunicArtifex.Application.Views.RaxWindowActivity!
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.ActivityChanged -> System.EventHandler<RunicArtifex.Application.Views.RaxWindowActivityChangedEventArgs!>?
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.ClearRequests() -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.Features.get -> RunicArtifex.Application.Views.RaxWindowPresentationFeatures
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.Features.set -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsActive.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsDocumentEdited.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsFullScreen.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsMinimized.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsVisible.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.MinimizeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.PresentAsync(RunicArtifex.Platform.DesktopActivationContext? activation = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.PresentCount.get -> int
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.PropertyChanged -> System.ComponentModel.PropertyChangedEventHandler?
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.Requests.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxWindowPresentationRequest!>!
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.Respond.get -> System.Func<RunicArtifex.Application.Testing.RaxWindowPresentationRequest!, RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>?>?
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.Respond.set -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.RaxTestWindowPresentation() -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.RaxTestWindowPresentation(RunicArtifex.Application.Views.RaxWindowPresentationFeatures features, RunicArtifex.Application.Views.RaxWindowActivity! activity) -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetActive(bool active) -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetActivity(RunicArtifex.Application.Views.RaxWindowActivity! activity) -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetColorSchemeAsync(RunicArtifex.Platform.DesktopColorScheme colorScheme, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetDocumentEditedAsync(bool edited, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetFullScreenAsync(bool fullScreen, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetVisibleAsync(bool visible, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentationServiceCollectionExtensions
+static RunicArtifex.Application.Testing.RaxTestWindowPresentationServiceCollectionExtensions.AddRaxTestWindowPresentation(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, bool immediate = false) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.<Clone>$() -> RunicArtifex.Application.Testing.RaxWindowPresentationRequest!
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Activation.get -> RunicArtifex.Platform.DesktopActivationContext?
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Activation.init -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.ColorScheme.get -> RunicArtifex.Platform.DesktopColorScheme?
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.ColorScheme.init -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Deconstruct(out RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind Kind) -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Equals(RunicArtifex.Application.Testing.RaxWindowPresentationRequest? other) -> bool
+override RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxWindowPresentationRequest.GetHashCode() -> int
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Kind.get -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Kind.init -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.RaxWindowPresentationRequest(RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind Kind) -> void
+override RunicArtifex.Application.Testing.RaxWindowPresentationRequest.ToString() -> string!
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Value.get -> bool?
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Value.init -> void
+static RunicArtifex.Application.Testing.RaxWindowPresentationRequest.operator !=(RunicArtifex.Application.Testing.RaxWindowPresentationRequest? left, RunicArtifex.Application.Testing.RaxWindowPresentationRequest? right) -> bool
+static RunicArtifex.Application.Testing.RaxWindowPresentationRequest.operator ==(RunicArtifex.Application.Testing.RaxWindowPresentationRequest? left, RunicArtifex.Application.Testing.RaxWindowPresentationRequest? right) -> bool
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.Minimize = 1 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.Present = 0 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.SetColorScheme = 5 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.SetDocumentEdited = 4 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.SetFullScreen = 3 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.SetVisible = 2 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.FlushWindowPresentationAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Presentation.get -> RunicArtifex.Application.Testing.RaxTestWindowPresentation?
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.SetWindowActivityAsync(RunicArtifex.Application.Views.RaxWindowActivity! activity, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.Urls.get -> System.Collections.Generic.IReadOnlyList<System.Uri!>!
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.WaitForWindowUrlAsync(int index, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Uri!>!
+RunicArtifex.Application.Testing.RaxServeOnlyApplication.WaitForWindowUrlAsync(string! windowType, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Uri!>!
+const RunicArtifex.Application.Testing.RaxTestPlatformServiceCollectionExtensions.DirectoryEnvironmentVariable = "RAX_TEST_PLATFORM_DIRECTORY" -> string!
+override RunicArtifex.Application.Testing.RaxAnnouncementCall.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxAnnouncementCall.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxAnnouncementCall.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxContextMenuCall.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxContextMenuCall.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxContextMenuCall.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxFileDialogCall.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxFileDialogCall.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxFileDialogCall.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxLaunchCall.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxLaunchCall.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxLaunchCall.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxMessageBoxCall.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxMessageBoxCall.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxMessageBoxCall.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxTestPlatformEvent.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxTestPlatformEvent.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxTestPlatformEvent.ToString() -> string!
+RunicArtifex.Application.Testing.RaxAnnouncementCall
+RunicArtifex.Application.Testing.RaxAnnouncementCall.<Clone>$() -> RunicArtifex.Application.Testing.RaxAnnouncementCall!
+RunicArtifex.Application.Testing.RaxAnnouncementCall.Deconstruct(out string! Message, out RunicArtifex.Platform.PlatformAnnouncementPriority Priority) -> void
+RunicArtifex.Application.Testing.RaxAnnouncementCall.Equals(RunicArtifex.Application.Testing.RaxAnnouncementCall? other) -> bool
+RunicArtifex.Application.Testing.RaxAnnouncementCall.Message.get -> string!
+RunicArtifex.Application.Testing.RaxAnnouncementCall.Message.init -> void
+RunicArtifex.Application.Testing.RaxAnnouncementCall.Priority.get -> RunicArtifex.Platform.PlatformAnnouncementPriority
+RunicArtifex.Application.Testing.RaxAnnouncementCall.Priority.init -> void
+RunicArtifex.Application.Testing.RaxAnnouncementCall.RaxAnnouncementCall(string! Message, RunicArtifex.Platform.PlatformAnnouncementPriority Priority) -> void
+RunicArtifex.Application.Testing.RaxContextMenuCall
+RunicArtifex.Application.Testing.RaxContextMenuCall.<Clone>$() -> RunicArtifex.Application.Testing.RaxContextMenuCall!
+RunicArtifex.Application.Testing.RaxContextMenuCall.Chosen.get -> RunicArtifex.Platform.DesktopMenuItem?
+RunicArtifex.Application.Testing.RaxContextMenuCall.Chosen.init -> void
+RunicArtifex.Application.Testing.RaxContextMenuCall.Deconstruct(out System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> Items, out RunicArtifex.Platform.DesktopContextMenuOptions? Options, out RunicArtifex.Application.Testing.RaxTestOutcome Outcome, out RunicArtifex.Platform.DesktopMenuItem? Chosen, out bool Scripted) -> void
+RunicArtifex.Application.Testing.RaxContextMenuCall.Equals(RunicArtifex.Application.Testing.RaxContextMenuCall? other) -> bool
+RunicArtifex.Application.Testing.RaxContextMenuCall.Items.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!>
+RunicArtifex.Application.Testing.RaxContextMenuCall.Items.init -> void
+RunicArtifex.Application.Testing.RaxContextMenuCall.Options.get -> RunicArtifex.Platform.DesktopContextMenuOptions?
+RunicArtifex.Application.Testing.RaxContextMenuCall.Options.init -> void
+RunicArtifex.Application.Testing.RaxContextMenuCall.Outcome.get -> RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxContextMenuCall.Outcome.init -> void
+RunicArtifex.Application.Testing.RaxContextMenuCall.RaxContextMenuCall(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> Items, RunicArtifex.Platform.DesktopContextMenuOptions? Options, RunicArtifex.Application.Testing.RaxTestOutcome Outcome, RunicArtifex.Platform.DesktopMenuItem? Chosen, bool Scripted) -> void
+RunicArtifex.Application.Testing.RaxContextMenuCall.Scripted.get -> bool
+RunicArtifex.Application.Testing.RaxContextMenuCall.Scripted.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall
+RunicArtifex.Application.Testing.RaxFileDialogCall.<Clone>$() -> RunicArtifex.Application.Testing.RaxFileDialogCall!
+RunicArtifex.Application.Testing.RaxFileDialogCall.Deconstruct(out RunicArtifex.Application.Testing.RaxFileDialogKind Kind, out RunicArtifex.Application.Testing.RaxTestOutcome Outcome) -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.Directories.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Application.Testing.RaxFileDialogCall.Directories.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.DirectoryOptions.get -> RunicArtifex.Platform.OpenDirectoryOptions?
+RunicArtifex.Application.Testing.RaxFileDialogCall.DirectoryOptions.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.Equals(RunicArtifex.Application.Testing.RaxFileDialogCall? other) -> bool
+RunicArtifex.Application.Testing.RaxFileDialogCall.Files.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Application.Testing.RaxTestFile!>
+RunicArtifex.Application.Testing.RaxFileDialogCall.Files.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.Kind.get -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogCall.Kind.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.OpenOptions.get -> RunicArtifex.Platform.OpenFileOptions?
+RunicArtifex.Application.Testing.RaxFileDialogCall.OpenOptions.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.Outcome.get -> RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxFileDialogCall.Outcome.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.RaxFileDialogCall(RunicArtifex.Application.Testing.RaxFileDialogKind Kind, RunicArtifex.Application.Testing.RaxTestOutcome Outcome) -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.SaveOptions.get -> RunicArtifex.Platform.SaveFileOptions?
+RunicArtifex.Application.Testing.RaxFileDialogCall.SaveOptions.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogCall.Scripted.get -> bool
+RunicArtifex.Application.Testing.RaxFileDialogCall.Scripted.init -> void
+RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogKind.OpenDirectories = 6 -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogKind.OpenDirectory = 5 -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogKind.OpenDocument = 2 -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogKind.OpenFile = 0 -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogKind.OpenFiles = 1 -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogKind.SaveDocument = 4 -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxFileDialogKind.SaveFile = 3 -> RunicArtifex.Application.Testing.RaxFileDialogKind
+RunicArtifex.Application.Testing.RaxLaunchCall
+RunicArtifex.Application.Testing.RaxLaunchCall.<Clone>$() -> RunicArtifex.Application.Testing.RaxLaunchCall!
+RunicArtifex.Application.Testing.RaxLaunchCall.Deconstruct(out string? Path, out System.Uri? Uri, out RunicArtifex.Platform.DesktopFileOperation Operation) -> void
+RunicArtifex.Application.Testing.RaxLaunchCall.Equals(RunicArtifex.Application.Testing.RaxLaunchCall? other) -> bool
+RunicArtifex.Application.Testing.RaxLaunchCall.Operation.get -> RunicArtifex.Platform.DesktopFileOperation
+RunicArtifex.Application.Testing.RaxLaunchCall.Operation.init -> void
+RunicArtifex.Application.Testing.RaxLaunchCall.Path.get -> string?
+RunicArtifex.Application.Testing.RaxLaunchCall.Path.init -> void
+RunicArtifex.Application.Testing.RaxLaunchCall.RaxLaunchCall(string? Path, System.Uri? Uri, RunicArtifex.Platform.DesktopFileOperation Operation) -> void
+RunicArtifex.Application.Testing.RaxLaunchCall.Uri.get -> System.Uri?
+RunicArtifex.Application.Testing.RaxLaunchCall.Uri.init -> void
+RunicArtifex.Application.Testing.RaxMessageBoxCall
+RunicArtifex.Application.Testing.RaxMessageBoxCall.<Clone>$() -> RunicArtifex.Application.Testing.RaxMessageBoxCall!
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Answer.get -> RunicArtifex.Platform.DesktopMessageBoxButton?
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Answer.init -> void
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Deconstruct(out RunicArtifex.Platform.DesktopMessageBox! MessageBox, out RunicArtifex.Application.Testing.RaxTestOutcome Outcome, out RunicArtifex.Platform.DesktopMessageBoxButton? Answer, out bool Scripted) -> void
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Equals(RunicArtifex.Application.Testing.RaxMessageBoxCall? other) -> bool
+RunicArtifex.Application.Testing.RaxMessageBoxCall.MessageBox.get -> RunicArtifex.Platform.DesktopMessageBox!
+RunicArtifex.Application.Testing.RaxMessageBoxCall.MessageBox.init -> void
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Outcome.get -> RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Outcome.init -> void
+RunicArtifex.Application.Testing.RaxMessageBoxCall.RaxMessageBoxCall(RunicArtifex.Platform.DesktopMessageBox! MessageBox, RunicArtifex.Application.Testing.RaxTestOutcome Outcome, RunicArtifex.Platform.DesktopMessageBoxButton? Answer, bool Scripted) -> void
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Scripted.get -> bool
+RunicArtifex.Application.Testing.RaxMessageBoxCall.Scripted.init -> void
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.Configure(System.Diagnostics.ProcessStartInfo! startInfo) -> System.Diagnostics.ProcessStartInfo!
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.Directory.get -> string!
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.Dispose() -> void
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.ReadEvents() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTestPlatformEvent!>!
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.WaitForEventAsync(System.Func<RunicArtifex.Application.Testing.RaxTestPlatformEvent!, bool>! match, System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestPlatformEvent!>!
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatformAttribute
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatformAttribute.RaxServeOnlyTestPlatformAttribute() -> void
+RunicArtifex.Application.Testing.RaxServedBlob
+RunicArtifex.Application.Testing.RaxServedBlob.<Clone>$() -> RunicArtifex.Application.Testing.RaxServedBlob!
+RunicArtifex.Application.Testing.RaxServedBlob.Content.get -> byte[]!
+RunicArtifex.Application.Testing.RaxServedBlob.Content.init -> void
+RunicArtifex.Application.Testing.RaxServedBlob.ContentDisposition.get -> string?
+RunicArtifex.Application.Testing.RaxServedBlob.ContentType.get -> string?
+RunicArtifex.Application.Testing.RaxServedBlob.Deconstruct(out int StatusCode, out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Headers, out byte[]! Content) -> void
+RunicArtifex.Application.Testing.RaxServedBlob.Equals(RunicArtifex.Application.Testing.RaxServedBlob? other) -> bool
+RunicArtifex.Application.Testing.RaxServedBlob.Headers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RunicArtifex.Application.Testing.RaxServedBlob.Headers.init -> void
+RunicArtifex.Application.Testing.RaxServedBlob.RaxServedBlob(int StatusCode, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Headers, byte[]! Content) -> void
+RunicArtifex.Application.Testing.RaxServedBlob.StatusCode.get -> int
+RunicArtifex.Application.Testing.RaxServedBlob.StatusCode.init -> void
+RunicArtifex.Application.Testing.RaxTestClipboard
+RunicArtifex.Application.Testing.RaxTestClipboard.Content.get -> RunicArtifex.Platform.DesktopClipboardContent?
+RunicArtifex.Application.Testing.RaxTestClipboard.GetFormatsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopClipboardFormats>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.ReadFilesAsync(int maximumCount, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<System.Collections.Immutable.ImmutableArray<string!>>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.ReadHtmlAsync(int maximumCharacters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<string?>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.ReadImageAsync(int maximumBytes, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<byte[]?>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.ReadRtfAsync(int maximumCharacters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<string?>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.ReadTextAsync(int maximumCharacters, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<string?>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.SetContent(RunicArtifex.Platform.DesktopClipboardContent? content) -> void
+RunicArtifex.Application.Testing.RaxTestClipboard.SetText(string! text) -> void
+RunicArtifex.Application.Testing.RaxTestClipboard.UnavailableReason.get -> RunicArtifex.Platform.PlatformUnavailableReason?
+RunicArtifex.Application.Testing.RaxTestClipboard.UnavailableReason.set -> void
+RunicArtifex.Application.Testing.RaxTestClipboard.WatchAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopClipboardFormats>!>!
+RunicArtifex.Application.Testing.RaxTestClipboard.WriteAsync(RunicArtifex.Platform.DesktopClipboardContent! content, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.WriteTextAsync(string! text, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestClipboard.Writes.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopClipboardContent!>!
+RunicArtifex.Application.Testing.RaxTestContextMenus
+RunicArtifex.Application.Testing.RaxTestContextMenus.Calls.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxContextMenuCall!>!
+RunicArtifex.Application.Testing.RaxTestContextMenus.EnqueueChoice(string! commandId, string? commandParameter = null) -> void
+RunicArtifex.Application.Testing.RaxTestContextMenus.EnqueueDismissed() -> void
+RunicArtifex.Application.Testing.RaxTestContextMenus.UnavailableReason.get -> RunicArtifex.Platform.PlatformUnavailableReason?
+RunicArtifex.Application.Testing.RaxTestContextMenus.UnavailableReason.set -> void
+RunicArtifex.Application.Testing.RaxTestFile
+RunicArtifex.Application.Testing.RaxTestFile.CommittedWrites.get -> System.Collections.Generic.IReadOnlyList<System.Collections.Immutable.ImmutableArray<byte>>!
+RunicArtifex.Application.Testing.RaxTestFile.Delete() -> void
+RunicArtifex.Application.Testing.RaxTestFile.DisplayName.get -> string!
+RunicArtifex.Application.Testing.RaxTestFile.EnqueueCommitResult(RunicArtifex.Platform.FileCommitResult! result) -> void
+RunicArtifex.Application.Testing.RaxTestFile.EnqueueCommitResult(RunicArtifex.Platform.FileCommitResult! result, bool applied) -> void
+RunicArtifex.Application.Testing.RaxTestFile.Exists.get -> bool
+RunicArtifex.Application.Testing.RaxTestFile.LocalPath.get -> string!
+RunicArtifex.Application.Testing.RaxTestFile.ReadAllBytes() -> byte[]!
+RunicArtifex.Application.Testing.RaxTestFile.ReadAllText() -> string!
+RunicArtifex.Application.Testing.RaxTestFile.RaxTestFile(string! name, System.ReadOnlySpan<byte> content) -> void
+RunicArtifex.Application.Testing.RaxTestFile.Write(System.ReadOnlySpan<byte> content) -> void
+RunicArtifex.Application.Testing.RaxTestFile.WriteText(string! text) -> void
+RunicArtifex.Application.Testing.RaxTestFile.WriteUnavailable.get -> RunicArtifex.Platform.PlatformUnavailableReason?
+RunicArtifex.Application.Testing.RaxTestFile.WriteUnavailable.set -> void
+RunicArtifex.Application.Testing.RaxTestFileDialogs
+RunicArtifex.Application.Testing.RaxTestFileDialogs.Calls.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxFileDialogCall!>!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueDismissed() -> void
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueFailed(RunicArtifex.Platform.PlatformFailureCode code) -> void
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueOpen(RunicArtifex.Application.Testing.RaxTestFile! file) -> RunicArtifex.Application.Testing.RaxTestFile!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueOpen(RunicArtifex.Application.Testing.RaxTestFile! file, RunicArtifex.Platform.FileDialogFilter? selectedFilter) -> RunicArtifex.Application.Testing.RaxTestFile!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueOpen(string! name, System.ReadOnlySpan<byte> content) -> RunicArtifex.Application.Testing.RaxTestFile!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueOpen(string! name, string! text) -> RunicArtifex.Application.Testing.RaxTestFile!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueOpenDirectory(params string![]! paths) -> void
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueOpenFiles(params RunicArtifex.Application.Testing.RaxTestFile![]! files) -> void
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueSave(RunicArtifex.Application.Testing.RaxTestFile! file) -> RunicArtifex.Application.Testing.RaxTestFile!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueSave(RunicArtifex.Application.Testing.RaxTestFile! file, RunicArtifex.Platform.FileDialogFilter? selectedFilter) -> RunicArtifex.Application.Testing.RaxTestFile!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueSave(string! name) -> RunicArtifex.Application.Testing.RaxTestFile!
+RunicArtifex.Application.Testing.RaxTestFileDialogs.EnqueueUnavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> void
+RunicArtifex.Application.Testing.RaxTestFileDialogs.OpenDirectoriesAsync(RunicArtifex.Platform.OpenDirectoryOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLeaseList!>!>
+RunicArtifex.Application.Testing.RaxTestFileDialogs.OpenDirectoryAsync(RunicArtifex.Platform.OpenDirectoryOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDirectoryLease!>!>
+RunicArtifex.Application.Testing.RaxTestFileDialogs.OpenDocumentAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDocumentFileLease!>!>
+RunicArtifex.Application.Testing.RaxTestFileDialogs.OpenFileAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLease!>!>
+RunicArtifex.Application.Testing.RaxTestFileDialogs.OpenFilesAsync(RunicArtifex.Platform.OpenFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IReadFileLeaseList!>!>
+RunicArtifex.Application.Testing.RaxTestFileDialogs.Pending.get -> int
+RunicArtifex.Application.Testing.RaxTestFileDialogs.SaveDocumentAsync(RunicArtifex.Platform.SaveFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.IDocumentFileLease!>!>
+RunicArtifex.Application.Testing.RaxTestFileDialogs.SaveFileAsync(RunicArtifex.Platform.SaveFileOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PickerResult<RunicArtifex.Platform.ISaveFileLease!>!>
+RunicArtifex.Application.Testing.RaxTestMessageBoxes
+RunicArtifex.Application.Testing.RaxTestMessageBoxes.Calls.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxMessageBoxCall!>!
+RunicArtifex.Application.Testing.RaxTestMessageBoxes.EnqueueAnswer(string? buttonId) -> void
+RunicArtifex.Application.Testing.RaxTestMessageBoxes.EnqueueFailed(RunicArtifex.Platform.PlatformFailureCode code) -> void
+RunicArtifex.Application.Testing.RaxTestMessageBoxes.EnqueueUnavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> void
+RunicArtifex.Application.Testing.RaxTestMessageBoxes.Pending.get -> int
+RunicArtifex.Application.Testing.RaxTestMessageBoxes.ShowAsync(RunicArtifex.Platform.DesktopMessageBox! messageBox, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopMessageBoxButton?>!>
+RunicArtifex.Application.Testing.RaxTestNotifications
+RunicArtifex.Application.Testing.RaxTestNotifications.Activate(string! notificationId, string? actionId = null, bool trusted = true) -> RunicArtifex.Platform.DesktopNotificationActivation!
+RunicArtifex.Application.Testing.RaxTestNotifications.Activated -> System.EventHandler<RunicArtifex.Platform.DesktopNotificationActivation!>?
+RunicArtifex.Application.Testing.RaxTestNotifications.Current.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopNotification!>!
+RunicArtifex.Application.Testing.RaxTestNotifications.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Testing.RaxTestNotifications.PermissionRequests.get -> int
+RunicArtifex.Application.Testing.RaxTestNotifications.PermissionResult.get -> RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!
+RunicArtifex.Application.Testing.RaxTestNotifications.PermissionResult.set -> void
+RunicArtifex.Application.Testing.RaxTestNotifications.RemoveAsync(string! id, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestNotifications.Removed.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Application.Testing.RaxTestNotifications.RequestPermissionAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestNotifications.RaxTestNotifications() -> void
+RunicArtifex.Application.Testing.RaxTestNotifications.ShowAsync(RunicArtifex.Platform.DesktopNotification! notification, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestNotifications.Shown.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopNotification!>!
+RunicArtifex.Application.Testing.RaxTestNotifications.Status.get -> RunicArtifex.Platform.CapabilityStatus!
+RunicArtifex.Application.Testing.RaxTestNotifications.UnavailableReason.get -> RunicArtifex.Platform.PlatformUnavailableReason?
+RunicArtifex.Application.Testing.RaxTestNotifications.UnavailableReason.set -> void
+RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxTestOutcome.Dismissed = 1 -> RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxTestOutcome.Failed = 3 -> RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxTestOutcome.Selected = 0 -> RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxTestOutcome.Unavailable = 2 -> RunicArtifex.Application.Testing.RaxTestOutcome
+RunicArtifex.Application.Testing.RaxTestPlatform
+RunicArtifex.Application.Testing.RaxTestPlatform.AnnounceAsync(string! message, RunicArtifex.Platform.PlatformAnnouncementPriority priority = RunicArtifex.Platform.PlatformAnnouncementPriority.Polite, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestPlatform.Announcements.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxAnnouncementCall!>!
+RunicArtifex.Application.Testing.RaxTestPlatform.Clipboard.get -> RunicArtifex.Application.Testing.RaxTestClipboard!
+RunicArtifex.Application.Testing.RaxTestPlatform.Close() -> void
+RunicArtifex.Application.Testing.RaxTestPlatform.ContextMenus.get -> RunicArtifex.Application.Testing.RaxTestContextMenus!
+RunicArtifex.Application.Testing.RaxTestPlatform.Dispose() -> void
+RunicArtifex.Application.Testing.RaxTestPlatform.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Testing.RaxTestPlatform.FileDialogs.get -> RunicArtifex.Application.Testing.RaxTestFileDialogs!
+RunicArtifex.Application.Testing.RaxTestPlatform.GetSnapshot() -> RunicArtifex.Platform.CapabilitySnapshot!
+RunicArtifex.Application.Testing.RaxTestPlatform.IsClosed.get -> bool
+RunicArtifex.Application.Testing.RaxTestPlatform.LaunchAsync(string! path, RunicArtifex.Platform.DesktopFileOperation operation = RunicArtifex.Platform.DesktopFileOperation.Open, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestPlatform.LaunchResult.get -> RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!
+RunicArtifex.Application.Testing.RaxTestPlatform.LaunchResult.set -> void
+RunicArtifex.Application.Testing.RaxTestPlatform.LaunchUriAsync(System.Uri! uri, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestPlatform.Launches.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxLaunchCall!>!
+RunicArtifex.Application.Testing.RaxTestPlatform.MessageBoxes.get -> RunicArtifex.Application.Testing.RaxTestMessageBoxes!
+RunicArtifex.Application.Testing.RaxTestPlatform.Notifications.get -> RunicArtifex.Application.Testing.RaxTestNotifications!
+RunicArtifex.Application.Testing.RaxTestPlatform.RaxTestPlatform() -> void
+RunicArtifex.Application.Testing.RaxTestPlatform.RaxTestPlatform(RunicArtifex.Application.Testing.RaxTestNotifications! notifications) -> void
+RunicArtifex.Application.Testing.RaxTestPlatform.SetBadgeAsync(RunicArtifex.Platform.DesktopBadge? badge, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestPlatform.SetProgressAsync(RunicArtifex.Platform.DesktopProgress? progress, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestPlatform.ShowContextMenuAsync(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.DesktopMenuEntry!> items, RunicArtifex.Platform.DesktopContextMenuOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopMenuItem?>!>
+RunicArtifex.Application.Testing.RaxTestPlatform.StartDragAsync(RunicArtifex.Platform.DesktopDragData! data, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.DesktopDragEffects>!>
+RunicArtifex.Application.Testing.RaxTestPlatformEvent
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.<Clone>$() -> RunicArtifex.Application.Testing.RaxTestPlatformEvent!
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Deconstruct(out long Sequence, out string! Service, out string! Operation, out System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Values) -> void
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Equals(RunicArtifex.Application.Testing.RaxTestPlatformEvent? other) -> bool
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Get(string! name) -> string?
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.GetBytes(string! name) -> byte[]?
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.GetText(string! name) -> string?
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Operation.get -> string!
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Operation.init -> void
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.RaxTestPlatformEvent(long Sequence, string! Service, string! Operation, System.Collections.Generic.IReadOnlyDictionary<string!, string!>! Values) -> void
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Sequence.get -> long
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Sequence.init -> void
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Service.get -> string!
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Service.init -> void
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Values.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RunicArtifex.Application.Testing.RaxTestPlatformEvent.Values.init -> void
+RunicArtifex.Application.Testing.RaxTestPlatformServiceCollectionExtensions
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.PendingUploadCount.get -> int
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.Platform.get -> RunicArtifex.Application.Testing.RaxTestPlatform?
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.ReadBlobAsync(string! url, string? range = null, bool head = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxServedBlob!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.ServedBlobCount.get -> int
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.UploadAsync(System.ReadOnlyMemory<byte> content, string! fileName = "upload", string! contentType = "application/octet-stream", string! connectionKey = "connection-1", System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Views.RaxUpload!>!
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumUploadBytes.get -> long?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumUploadBytes.init -> void
+override RunicArtifex.Application.Testing.RaxServedBlob.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxServedBlob.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxServedBlob.ToString() -> string!
+static RunicArtifex.Application.Testing.RaxAnnouncementCall.operator !=(RunicArtifex.Application.Testing.RaxAnnouncementCall? left, RunicArtifex.Application.Testing.RaxAnnouncementCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxAnnouncementCall.operator ==(RunicArtifex.Application.Testing.RaxAnnouncementCall? left, RunicArtifex.Application.Testing.RaxAnnouncementCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxContextMenuCall.operator !=(RunicArtifex.Application.Testing.RaxContextMenuCall? left, RunicArtifex.Application.Testing.RaxContextMenuCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxContextMenuCall.operator ==(RunicArtifex.Application.Testing.RaxContextMenuCall? left, RunicArtifex.Application.Testing.RaxContextMenuCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxFileDialogCall.operator !=(RunicArtifex.Application.Testing.RaxFileDialogCall? left, RunicArtifex.Application.Testing.RaxFileDialogCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxFileDialogCall.operator ==(RunicArtifex.Application.Testing.RaxFileDialogCall? left, RunicArtifex.Application.Testing.RaxFileDialogCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxLaunchCall.operator !=(RunicArtifex.Application.Testing.RaxLaunchCall? left, RunicArtifex.Application.Testing.RaxLaunchCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxLaunchCall.operator ==(RunicArtifex.Application.Testing.RaxLaunchCall? left, RunicArtifex.Application.Testing.RaxLaunchCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxMessageBoxCall.operator !=(RunicArtifex.Application.Testing.RaxMessageBoxCall? left, RunicArtifex.Application.Testing.RaxMessageBoxCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxMessageBoxCall.operator ==(RunicArtifex.Application.Testing.RaxMessageBoxCall? left, RunicArtifex.Application.Testing.RaxMessageBoxCall? right) -> bool
+static RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.Create() -> RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform!
+static RunicArtifex.Application.Testing.RaxServedBlob.operator !=(RunicArtifex.Application.Testing.RaxServedBlob? left, RunicArtifex.Application.Testing.RaxServedBlob? right) -> bool
+static RunicArtifex.Application.Testing.RaxServedBlob.operator ==(RunicArtifex.Application.Testing.RaxServedBlob? left, RunicArtifex.Application.Testing.RaxServedBlob? right) -> bool
+static RunicArtifex.Application.Testing.RaxTestFile.FromText(string! name, string! text) -> RunicArtifex.Application.Testing.RaxTestFile!
+static RunicArtifex.Application.Testing.RaxTestFile.Missing(string! name) -> RunicArtifex.Application.Testing.RaxTestFile!
+static RunicArtifex.Application.Testing.RaxTestPlatformEvent.operator !=(RunicArtifex.Application.Testing.RaxTestPlatformEvent? left, RunicArtifex.Application.Testing.RaxTestPlatformEvent? right) -> bool
+static RunicArtifex.Application.Testing.RaxTestPlatformEvent.operator ==(RunicArtifex.Application.Testing.RaxTestPlatformEvent? left, RunicArtifex.Application.Testing.RaxTestPlatformEvent? right) -> bool
+static RunicArtifex.Application.Testing.RaxTestPlatformServiceCollectionExtensions.AddRaxServeOnlyTestPlatform(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RunicArtifex.Application.Testing.RaxTestPlatformServiceCollectionExtensions.AddRaxTestPlatform(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+override RunicArtifex.Application.Testing.RaxNavigationRestore.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxNavigationRestore.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxNavigationRestore.ToString() -> string!
+RunicArtifex.Application.Testing.RaxNavigationPathTesting
+RunicArtifex.Application.Testing.RaxNavigationRestore
+RunicArtifex.Application.Testing.RaxNavigationRestore.<Clone>$() -> RunicArtifex.Application.Testing.RaxNavigationRestore!
+RunicArtifex.Application.Testing.RaxNavigationRestore.Deconstruct(out RunicArtifex.Navigation.NavigationRestoreResult! Result, out string! Saved, out string! Restored) -> void
+RunicArtifex.Application.Testing.RaxNavigationRestore.Equals(RunicArtifex.Application.Testing.RaxNavigationRestore? other) -> bool
+RunicArtifex.Application.Testing.RaxNavigationRestore.IsExact.get -> bool
+RunicArtifex.Application.Testing.RaxNavigationRestore.Restored.get -> string!
+RunicArtifex.Application.Testing.RaxNavigationRestore.Restored.init -> void
+RunicArtifex.Application.Testing.RaxNavigationRestore.Result.get -> RunicArtifex.Navigation.NavigationRestoreResult!
+RunicArtifex.Application.Testing.RaxNavigationRestore.Result.init -> void
+RunicArtifex.Application.Testing.RaxNavigationRestore.RaxNavigationRestore(RunicArtifex.Navigation.NavigationRestoreResult! Result, string! Saved, string! Restored) -> void
+RunicArtifex.Application.Testing.RaxNavigationRestore.Saved.get -> string!
+RunicArtifex.Application.Testing.RaxNavigationRestore.Saved.init -> void
+static RunicArtifex.Application.Testing.RaxNavigationPathTesting.SavePath(this RunicArtifex.Navigation.RaxNavigator! navigator, RunicArtifex.Navigation.INavigationRouteMap? routes = null) -> string!
+static RunicArtifex.Application.Testing.RaxNavigationRestore.operator !=(RunicArtifex.Application.Testing.RaxNavigationRestore? left, RunicArtifex.Application.Testing.RaxNavigationRestore? right) -> bool
+static RunicArtifex.Application.Testing.RaxNavigationRestore.operator ==(RunicArtifex.Application.Testing.RaxNavigationRestore? left, RunicArtifex.Application.Testing.RaxNavigationRestore? right) -> bool
+override RunicArtifex.Application.Testing.RaxNavigationPathPush.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxNavigationPathPush.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxNavigationPathPush.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxNavigationReply.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxNavigationReply.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxNavigationReply.ToString() -> string!
+RunicArtifex.Application.Testing.RaxNavigationPathPush
+RunicArtifex.Application.Testing.RaxNavigationPathPush.<Clone>$() -> RunicArtifex.Application.Testing.RaxNavigationPathPush!
+RunicArtifex.Application.Testing.RaxNavigationPathPush.Deconstruct(out string? Path, out string! Operation) -> void
+RunicArtifex.Application.Testing.RaxNavigationPathPush.Equals(RunicArtifex.Application.Testing.RaxNavigationPathPush? other) -> bool
+RunicArtifex.Application.Testing.RaxNavigationPathPush.Operation.get -> string!
+RunicArtifex.Application.Testing.RaxNavigationPathPush.Operation.init -> void
+RunicArtifex.Application.Testing.RaxNavigationPathPush.Path.get -> string?
+RunicArtifex.Application.Testing.RaxNavigationPathPush.Path.init -> void
+RunicArtifex.Application.Testing.RaxNavigationPathPush.RaxNavigationPathPush(string? Path, string! Operation) -> void
+RunicArtifex.Application.Testing.RaxNavigationReply
+RunicArtifex.Application.Testing.RaxNavigationReply.<Clone>$() -> RunicArtifex.Application.Testing.RaxNavigationReply!
+RunicArtifex.Application.Testing.RaxNavigationReply.Equals(RunicArtifex.Application.Testing.RaxNavigationReply? other) -> bool
+RunicArtifex.Application.Testing.RaxNavigationReply.ErrorReason.get -> string?
+RunicArtifex.Application.Testing.RaxNavigationReply.HasPath.get -> bool
+RunicArtifex.Application.Testing.RaxNavigationReply.Json.get -> string!
+RunicArtifex.Application.Testing.RaxNavigationReply.Outcome.get -> RunicArtifex.Navigation.NavigationOutcome?
+RunicArtifex.Application.Testing.RaxNavigationReply.Path.get -> string?
+RunicArtifex.Application.Testing.RaxNavigationReply.Succeeded.get -> bool
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.NavigateBackAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxNavigationReply!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.NavigationPathPushes.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxNavigationPathPush!>!
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.OpenNavigationPathAsync(string! path, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxNavigationReply!>!
+static RunicArtifex.Application.Testing.RaxNavigationPathPush.operator !=(RunicArtifex.Application.Testing.RaxNavigationPathPush? left, RunicArtifex.Application.Testing.RaxNavigationPathPush? right) -> bool
+static RunicArtifex.Application.Testing.RaxNavigationPathPush.operator ==(RunicArtifex.Application.Testing.RaxNavigationPathPush? left, RunicArtifex.Application.Testing.RaxNavigationPathPush? right) -> bool
+static RunicArtifex.Application.Testing.RaxNavigationReply.operator !=(RunicArtifex.Application.Testing.RaxNavigationReply? left, RunicArtifex.Application.Testing.RaxNavigationReply? right) -> bool
+static RunicArtifex.Application.Testing.RaxNavigationReply.operator ==(RunicArtifex.Application.Testing.RaxNavigationReply? left, RunicArtifex.Application.Testing.RaxNavigationReply? right) -> bool
+static RunicArtifex.Application.Testing.RaxNavigationPathTesting.RestorePathAsync(this RunicArtifex.Navigation.RaxNavigator! navigator, string! saved, RunicArtifex.Navigation.NavigationRestoreOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxNavigationRestore!>!
+RunicArtifex.Application.Testing.RaxTestWindow
+RunicArtifex.Application.Testing.RaxTestWindow.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Application.Testing.RaxTestWindow.Host<TViewModel>() -> RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel!>!
+RunicArtifex.Application.Testing.RaxTestWindow.IsBlocked.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindow.IsOpen.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindow.Key.get -> object?
+RunicArtifex.Application.Testing.RaxTestWindow.Modality.get -> RunicArtifex.Application.Views.RaxWindowModality
+RunicArtifex.Application.Testing.RaxTestWindow.OpenedWindows.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTestWindow!>!
+RunicArtifex.Application.Testing.RaxTestWindow.Options.get -> RunicArtifex.Application.Views.RaxWindowOptions!
+RunicArtifex.Application.Testing.RaxTestWindow.Owner.get -> RunicArtifex.Application.Testing.RaxTestWindow?
+RunicArtifex.Application.Testing.RaxTestWindow.Parameter.get -> object?
+RunicArtifex.Application.Testing.RaxTestWindow.Presentation.get -> RunicArtifex.Application.Testing.RaxTestWindowPresentation!
+RunicArtifex.Application.Testing.RaxTestWindow.RequestUserCloseAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+RunicArtifex.Application.Testing.RaxTestWindow.Root<TViewModel>() -> RunicArtifex.Application.Testing.RaxViewDriver<TViewModel!>!
+RunicArtifex.Application.Testing.RaxTestWindow.Services.get -> System.IServiceProvider!
+RunicArtifex.Application.Testing.RaxTestWindow.ViewModel.get -> object!
+RunicArtifex.Application.Testing.RaxTestWindow.WaitForOpenedWindowAsync<TWindow>(System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestWindow!>!
+RunicArtifex.Application.Testing.RaxTestWindow.Window.get -> RunicArtifex.Application.Views.IRaxWindow!
+static RunicArtifex.Application.Testing.RaxWindowTestHost.CreateWindowAsync<TWindow>(System.IServiceProvider! services, RunicArtifex.Application.Views.RaxWindowOptions? options = null, RunicArtifex.Application.Testing.RaxWindowTestHostOptions? hostOptions = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestWindow!>!
+RunicArtifex.Application.Testing.RaxQueryRows
+RunicArtifex.Application.Testing.RaxQueryRows.<Clone>$() -> RunicArtifex.Application.Testing.RaxQueryRows!
+RunicArtifex.Application.Testing.RaxQueryRows.Deconstruct(out long Version, out int? Total, out int Start, out System.Collections.Generic.IReadOnlyList<string!>! Keys, out System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>! Rows) -> void
+RunicArtifex.Application.Testing.RaxQueryRows.Equals(RunicArtifex.Application.Testing.RaxQueryRows? other) -> bool
+RunicArtifex.Application.Testing.RaxQueryRows.Keys.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Application.Testing.RaxQueryRows.Keys.init -> void
+RunicArtifex.Application.Testing.RaxQueryRows.Rows.get -> System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>!
+RunicArtifex.Application.Testing.RaxQueryRows.Rows.init -> void
+RunicArtifex.Application.Testing.RaxQueryRows.RaxQueryRows(long Version, int? Total, int Start, System.Collections.Generic.IReadOnlyList<string!>! Keys, System.Collections.Generic.IReadOnlyList<System.Text.Json.JsonElement>! Rows) -> void
+RunicArtifex.Application.Testing.RaxQueryRows.Start.get -> int
+RunicArtifex.Application.Testing.RaxQueryRows.Start.init -> void
+RunicArtifex.Application.Testing.RaxQueryRows.Total.get -> int?
+RunicArtifex.Application.Testing.RaxQueryRows.Total.init -> void
+RunicArtifex.Application.Testing.RaxQueryRows.Version.get -> long
+RunicArtifex.Application.Testing.RaxQueryRows.Version.init -> void
+RunicArtifex.Application.Testing.RaxRowLoad
+RunicArtifex.Application.Testing.RaxRowLoad.Deconstruct(out RunicArtifex.Application.Views.RaxQuery! Query, out RunicArtifex.Application.Views.RaxRowRange Range, out int Returned) -> void
+RunicArtifex.Application.Testing.RaxRowLoad.Equals(RunicArtifex.Application.Testing.RaxRowLoad other) -> bool
+RunicArtifex.Application.Testing.RaxRowLoad.Query.get -> RunicArtifex.Application.Views.RaxQuery!
+RunicArtifex.Application.Testing.RaxRowLoad.Query.init -> void
+RunicArtifex.Application.Testing.RaxRowLoad.Range.get -> RunicArtifex.Application.Views.RaxRowRange
+RunicArtifex.Application.Testing.RaxRowLoad.Range.init -> void
+RunicArtifex.Application.Testing.RaxRowLoad.Returned.get -> int
+RunicArtifex.Application.Testing.RaxRowLoad.Returned.init -> void
+RunicArtifex.Application.Testing.RaxRowLoad.RaxRowLoad() -> void
+RunicArtifex.Application.Testing.RaxRowLoad.RaxRowLoad(RunicArtifex.Application.Views.RaxQuery! Query, RunicArtifex.Application.Views.RaxRowRange Range, int Returned) -> void
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.CountAsync(RunicArtifex.Application.Views.RaxQuery! query, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<int>
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.Counts.get -> int
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.FailNext(System.Exception! failure) -> void
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.IndexOfAsync(RunicArtifex.Application.Views.RaxQuery! query, TKey key, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<int>
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.Latency.get -> System.TimeSpan
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.Latency.set -> void
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.LoadAsync(RunicArtifex.Application.Views.RaxQuery! query, RunicArtifex.Application.Views.RaxRowRange range, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.RaxRowPage<TRow>!>
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.Loads.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxRowLoad>!
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.MaximumConcurrency.get -> int
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.RowsLoaded.get -> long
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.RaxTestRowSource(System.Collections.Generic.IEnumerable<TRow>! rows, RunicArtifex.Application.Views.RaxQueryFields<TRow>! fields, System.Linq.Expressions.Expression<System.Func<TRow, TKey>!>! key, System.TimeProvider? timeProvider = null) -> void
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.Searches.get -> int
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.SetRows(System.Collections.Generic.IEnumerable<TRow>! rows) -> void
+RunicArtifex.Application.Testing.RaxTestRowSource<TRow, TKey>.Validate(RunicArtifex.Application.Views.RaxQuery! query) -> void
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.IndexOfAsync<TRow, TKey>(System.Linq.Expressions.Expression<System.Func<TModel!, RunicArtifex.Application.Views.RaxQueryCollection<TRow, TKey>!>!>! collection, string! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.QueryRowsAsync<TRow, TKey>(System.Linq.Expressions.Expression<System.Func<TModel!, RunicArtifex.Application.Views.RaxQueryCollection<TRow, TKey>!>!>! collection, int start, int count, string? connectionKey = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxQueryRows!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.SetQueryAsync<TRow, TKey>(System.Linq.Expressions.Expression<System.Func<TModel!, RunicArtifex.Application.Views.RaxQueryCollection<TRow, TKey>!>!>! collection, RunicArtifex.Application.Views.RaxQuery! query, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxCallReply<TModel!>!>!
+override RunicArtifex.Application.Testing.RaxQueryRows.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxQueryRows.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxQueryRows.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxRowLoad.GetHashCode() -> int
+static RunicArtifex.Application.Testing.RaxQueryRows.operator !=(RunicArtifex.Application.Testing.RaxQueryRows? left, RunicArtifex.Application.Testing.RaxQueryRows? right) -> bool
+static RunicArtifex.Application.Testing.RaxQueryRows.operator ==(RunicArtifex.Application.Testing.RaxQueryRows? left, RunicArtifex.Application.Testing.RaxQueryRows? right) -> bool
+static RunicArtifex.Application.Testing.RaxRowLoad.operator !=(RunicArtifex.Application.Testing.RaxRowLoad left, RunicArtifex.Application.Testing.RaxRowLoad right) -> bool
+static RunicArtifex.Application.Testing.RaxRowLoad.operator ==(RunicArtifex.Application.Testing.RaxRowLoad left, RunicArtifex.Application.Testing.RaxRowLoad right) -> bool
+~override RunicArtifex.Application.Testing.RaxRowLoad.Equals(object obj) -> bool
+~override RunicArtifex.Application.Testing.RaxRowLoad.ToString() -> string
+override RunicArtifex.Application.Testing.RaxRegionCollectionState.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxRegionCollectionState.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxRegionCollectionState.ToString() -> string!
+override RunicArtifex.Application.Testing.RaxRegionSlot.Equals(object? obj) -> bool
+override RunicArtifex.Application.Testing.RaxRegionSlot.GetHashCode() -> int
+override RunicArtifex.Application.Testing.RaxRegionSlot.ToString() -> string!
+RunicArtifex.Application.Testing.RaxCallReply<TModel>.RegionOutcome.get -> RunicArtifex.Navigation.NavigationOutcome?
+RunicArtifex.Application.Testing.RaxRegionCollectionState
+RunicArtifex.Application.Testing.RaxRegionCollectionState.<Clone>$() -> RunicArtifex.Application.Testing.RaxRegionCollectionState!
+RunicArtifex.Application.Testing.RaxRegionCollectionState.Equals(RunicArtifex.Application.Testing.RaxRegionCollectionState? other) -> bool
+RunicArtifex.Application.Testing.RaxRegionCollectionState.Keys.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Application.Testing.RaxRegionCollectionState.Regions.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxRegionSlot!>!
+RunicArtifex.Application.Testing.RaxRegionCollectionState.Regions.init -> void
+RunicArtifex.Application.Testing.RaxRegionCollectionState.SelectedRegion.get -> RunicArtifex.Application.Testing.RaxRegionSlot?
+RunicArtifex.Application.Testing.RaxRegionSlot
+RunicArtifex.Application.Testing.RaxRegionSlot.<Clone>$() -> RunicArtifex.Application.Testing.RaxRegionSlot!
+RunicArtifex.Application.Testing.RaxRegionSlot.Content.get -> RunicArtifex.Application.Views.PageReference?
+RunicArtifex.Application.Testing.RaxRegionSlot.Content.init -> void
+RunicArtifex.Application.Testing.RaxRegionSlot.Deconstruct(out string! Key, out RunicArtifex.Application.Views.PageReference? Content) -> void
+RunicArtifex.Application.Testing.RaxRegionSlot.Equals(RunicArtifex.Application.Testing.RaxRegionSlot? other) -> bool
+RunicArtifex.Application.Testing.RaxRegionSlot.Key.get -> string!
+RunicArtifex.Application.Testing.RaxRegionSlot.Key.init -> void
+RunicArtifex.Application.Testing.RaxRegionSlot.RaxRegionSlot(string! Key, RunicArtifex.Application.Views.PageReference? Content) -> void
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.CloseRegionAsync(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! collection, string! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxCallReply<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.SelectRegionAsync(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! collection, string! key, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxCallReply<TModel!>!>!
+RunicArtifex.Application.Testing.RaxViewState<TModel>.Regions(System.Linq.Expressions.Expression<System.Func<TModel!, object?>!>! collection) -> RunicArtifex.Application.Testing.RaxRegionCollectionState!
+static RunicArtifex.Application.Testing.RaxRegionCollectionState.operator !=(RunicArtifex.Application.Testing.RaxRegionCollectionState? left, RunicArtifex.Application.Testing.RaxRegionCollectionState? right) -> bool
+static RunicArtifex.Application.Testing.RaxRegionCollectionState.operator ==(RunicArtifex.Application.Testing.RaxRegionCollectionState? left, RunicArtifex.Application.Testing.RaxRegionCollectionState? right) -> bool
+static RunicArtifex.Application.Testing.RaxRegionSlot.operator !=(RunicArtifex.Application.Testing.RaxRegionSlot? left, RunicArtifex.Application.Testing.RaxRegionSlot? right) -> bool
+static RunicArtifex.Application.Testing.RaxRegionSlot.operator ==(RunicArtifex.Application.Testing.RaxRegionSlot? left, RunicArtifex.Application.Testing.RaxRegionSlot? right) -> bool
+RunicArtifex.Application.Testing.RaxViewDriver<TModel>.Connection.get -> RunicArtifex.Application.Views.RaxConnection?
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.AppearancePushes.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopAppearance?>!
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.Validation.get -> RunicArtifex.Application.Views.RaxValidationOptions?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.Validation.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHost<TViewModel>.ApplicationLocale.get -> RunicArtifex.Application.Views.IRaxApplicationLocale!
+RunicArtifex.Application.Testing.InMemoryBridgeTransport.SetLanguages(string! connectionKey, System.Collections.Generic.IReadOnlyList<string!>! languages) -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.FlowCultureFromLocale.get -> bool?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.FlowCultureFromLocale.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.Locale.get -> string?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.Locale.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.ApplicationLocale.get -> string?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.ApplicationLocale.init -> void
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestGuest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestGuest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestGuest.ToString() -> string!
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestHostOptions.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestHostOptions.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestHostOptions.ToString() -> string!
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestPresentationRequest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestPresentationRequest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestPresentationRequest.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.ApplicationId.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.ApplicationId.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.<Clone>$() -> RunicArtifex.Application.Testing.RaxTestGuest!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.Deconstruct(out string! Name, out string! Version, out string? ApplicationId) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.Equals(RunicArtifex.Application.Testing.RaxTestGuest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.Name.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.Name.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.RaxTestGuest(string! Name, string! Version, string? ApplicationId) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.Version.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestGuest.Version.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.DisposeAsync() -> System.Threading.Tasks.ValueTask
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Closed.get -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.GuardsClose.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Height.get -> int?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Id.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.IsClosed.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.IsModal.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.LaunchUrl.get -> System.Uri!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.OwnerId.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.PresentationRequests.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTestPresentationRequest!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Refused.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.RequestCloseAsync(bool force = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<bool>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.SetActivityAsync(RunicArtifex.Application.Views.RaxWindowActivity! activity, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Type.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Width.get -> int?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.Exited.get -> System.Threading.Tasks.Task<int>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.Features.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.Guest.get -> RunicArtifex.Application.Testing.RaxTestGuest!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.<Clone>$() -> RunicArtifex.Application.Testing.RaxTestHostOptions!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Equals(RunicArtifex.Application.Testing.RaxTestHostOptions? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.HostName.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.HostName.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.HostVersion.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.HostVersion.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.OpenWindow.get -> System.Func<RunicArtifex.Application.Testing.RaxTestHostedWindow!, bool>?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.OpenWindow.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Presentation.get -> System.Func<RunicArtifex.Application.Testing.RaxTestPresentationRequest!, RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Presentation.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Protocols.get -> System.Collections.Generic.IReadOnlyList<int>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Protocols.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.RaxTestHostOptions() -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.StartTimeout.get -> System.TimeSpan
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.StartTimeout.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.WindowFeatures.get -> RunicArtifex.Application.Views.RaxWindowPresentationFeatures
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.WindowFeatures.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.ProcessId.get -> int
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.StandardError.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.StandardOutput.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.WaitForWindowAsync(string! windowType, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestHostedWindow!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.Windows.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTestHostedWindow!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.<Clone>$() -> RunicArtifex.Application.Testing.RaxTestPresentationRequest!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.Equals(RunicArtifex.Application.Testing.RaxTestPresentationRequest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.Kind.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.Message.get -> System.Text.Json.JsonElement
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.Message.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.WindowId.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.WindowId.init -> void
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestGuest.operator !=(RunicArtifex.Application.Testing.RaxTestGuest? left, RunicArtifex.Application.Testing.RaxTestGuest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestGuest.operator ==(RunicArtifex.Application.Testing.RaxTestGuest? left, RunicArtifex.Application.Testing.RaxTestGuest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestHostOptions.operator !=(RunicArtifex.Application.Testing.RaxTestHostOptions? left, RunicArtifex.Application.Testing.RaxTestHostOptions? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestHostOptions.operator ==(RunicArtifex.Application.Testing.RaxTestHostOptions? left, RunicArtifex.Application.Testing.RaxTestHostOptions? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestHost.StartGuestAsync(System.Diagnostics.ProcessStartInfo! startInfo, RunicArtifex.Application.Testing.RaxTestHostOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestHost!>!
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestPresentationRequest.operator !=(RunicArtifex.Application.Testing.RaxTestPresentationRequest? left, RunicArtifex.Application.Testing.RaxTestPresentationRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestPresentationRequest.operator ==(RunicArtifex.Application.Testing.RaxTestPresentationRequest? left, RunicArtifex.Application.Testing.RaxTestPresentationRequest? right) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.StopAsync(System.TimeSpan? timeout = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<int>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.WaitForNthWindowAsync(string! windowType, int index, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestHostedWindow!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.WaitForMatchingWindowAsync(System.Func<RunicArtifex.Application.Testing.RaxTestHostedWindow!, bool>! match, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestHostedWindow!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.SetAppearanceAsync(RunicArtifex.Platform.DesktopAppearance? appearance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Features.get -> RunicArtifex.Application.Views.RaxWindowPresentationFeatures
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Opened.get -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.SetColorSchemeAsync(RunicArtifex.Platform.DesktopColorScheme colorScheme, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestDialogRequest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestDialogRequest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestDialogRequest.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.<Clone>$() -> RunicArtifex.Application.Testing.RaxTestDialogRequest!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Equals(RunicArtifex.Application.Testing.RaxTestDialogRequest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Kind.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Message.get -> System.Text.Json.JsonElement
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Message.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.WindowId.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.WindowId.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.DialogRequests.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTestDialogRequest!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.FindMenuItem(params string![]! titles) -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.InvokeMenuItemAsync(string! itemId, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.MenuBar.get -> System.Text.Json.JsonElement?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.WaitForMenuBarAsync(System.Func<System.Text.Json.JsonElement, bool>! match, System.TimeSpan timeout, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Text.Json.JsonElement>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.ContextMenu.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Features.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Features.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.FileDialog.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.MessageBox.init -> void
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogRequest.operator !=(RunicArtifex.Application.Testing.RaxTestDialogRequest? left, RunicArtifex.Application.Testing.RaxTestDialogRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogRequest.operator ==(RunicArtifex.Application.Testing.RaxTestDialogRequest? left, RunicArtifex.Application.Testing.RaxTestDialogRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestHostedWindow.FindMenuItem(System.Text.Json.JsonElement menu, params string![]! titles) -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogAnswer
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind.ContextMenu = 6 -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind.MessageBox = 5 -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind.OpenFile = 0 -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind.OpenFiles = 1 -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind.SaveFile = 2 -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.ButtonIds.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Detail.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.FilterNames.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.InitialDirectory.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.SuggestedName.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Text.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Title.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.ContextMenu.get -> System.Func<RunicArtifex.Application.Testing.RaxTestDialogRequest!, System.Threading.CancellationToken, System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestDialogAnswer!>!>?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.FileDialog.get -> System.Func<RunicArtifex.Application.Testing.RaxTestDialogRequest!, System.Threading.CancellationToken, System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestDialogAnswer!>!>?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.MessageBox.get -> System.Func<RunicArtifex.Application.Testing.RaxTestDialogRequest!, System.Threading.CancellationToken, System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestDialogAnswer!>!>?
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogAnswer.Choose(string? id) -> RunicArtifex.Application.Testing.RaxTestDialogAnswer!
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogAnswer.Dismiss() -> RunicArtifex.Application.Testing.RaxTestDialogAnswer!
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogAnswer.Fail(RunicArtifex.Platform.PlatformFailureCode code) -> RunicArtifex.Application.Testing.RaxTestDialogAnswer!
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogAnswer.Refuse(string? message = null) -> RunicArtifex.Application.Testing.RaxTestDialogAnswer!
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogAnswer.Select(System.Collections.Generic.IReadOnlyList<string!>! paths, int? filter = null) -> RunicArtifex.Application.Testing.RaxTestDialogAnswer!
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestDialogAnswer.Unavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> RunicArtifex.Application.Testing.RaxTestDialogAnswer!
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestLaunchRequest.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestLaunchRequest.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestLaunchRequest.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.Clipboard.get -> RunicArtifex.Application.Testing.RaxTestClipboard!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.AcceptsFileDrops.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.DropFilesAsync(System.Collections.Generic.IReadOnlyList<string!>! paths, string? target = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.LaunchRequests.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxTestLaunchRequest!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Locale.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.Monitors.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMonitor!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Appearance.get -> RunicArtifex.Platform.DesktopAppearance?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Appearance.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.ClipboardReadsOnlyActiveWindow.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.ClipboardReadsOnlyActiveWindow.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Languages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Languages.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Launch.get -> System.Func<RunicArtifex.Application.Testing.RaxTestLaunchRequest!, RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Launch.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Locale.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Locale.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Monitors.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMonitor!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.Monitors.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.SetLocaleAsync(string? locale, System.Collections.Generic.IReadOnlyList<string!>? languages = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.SetMonitorsAsync(System.Collections.Generic.IReadOnlyList<RunicArtifex.Platform.DesktopMonitor!>! monitors, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.<Clone>$() -> RunicArtifex.Application.Testing.RaxTestLaunchRequest!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Deconstruct(out string! WindowId, out System.Uri? Uri, out string? Path, out RunicArtifex.Platform.DesktopFileOperation Operation) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Equals(RunicArtifex.Application.Testing.RaxTestLaunchRequest? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Operation.get -> RunicArtifex.Platform.DesktopFileOperation
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Operation.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Path.get -> string?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Path.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.RaxTestLaunchRequest(string! WindowId, System.Uri? Uri, string? Path, RunicArtifex.Platform.DesktopFileOperation Operation) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Uri.get -> System.Uri?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.Uri.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.WindowId.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestLaunchRequest.WindowId.init -> void
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestLaunchRequest.operator !=(RunicArtifex.Application.Testing.RaxTestLaunchRequest? left, RunicArtifex.Application.Testing.RaxTestLaunchRequest? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestLaunchRequest.operator ==(RunicArtifex.Application.Testing.RaxTestLaunchRequest? left, RunicArtifex.Application.Testing.RaxTestLaunchRequest? right) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.AllowElevatedGuest.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.AllowElevatedGuest.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.EmbedWindow.get -> System.Func<RunicArtifex.Application.Testing.RaxTestHostedWindow!, bool>?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.EmbedWindow.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.AttachRegionAsync(string! embedder, int width = 800, int height = 600, double scale = 1, string! sizing = "fill", bool allowSameSite = false, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<System.Uri!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.DetachRegionAsync(string! reason = "removed", System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.FocusRegionAsync(string! direction = "forward", System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.FrameIsSameSite.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.IsAttached.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.IsRegion.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.RegionPages.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.SetRegionBoundsAsync(int width, int height, double scale = 1, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.Titles.get -> System.Collections.Generic.IReadOnlyList<string!>!
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestComponent.Equals(object? obj) -> bool
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestComponent.GetHashCode() -> int
+[RAXDESK103]override RunicArtifex.Application.Testing.RaxTestComponent.ToString() -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.<Clone>$() -> RunicArtifex.Application.Testing.RaxTestComponent!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Deconstruct(out System.Uri! Module, out System.Uri! Url, out string! Token, out bool SameSite) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Equals(RunicArtifex.Application.Testing.RaxTestComponent? other) -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Module.get -> System.Uri!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Module.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.RaxTestComponent(System.Uri! Module, System.Uri! Url, string! Token, bool SameSite) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.SameSite.get -> bool
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.SameSite.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Token.get -> string!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Token.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Url.get -> System.Uri!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestComponent.Url.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.AttachComponentAsync(string! embedder, bool allowSameSite = true, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task<RunicArtifex.Application.Testing.RaxTestComponent!>!
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestComponent.operator !=(RunicArtifex.Application.Testing.RaxTestComponent? left, RunicArtifex.Application.Testing.RaxTestComponent? right) -> bool
+[RAXDESK103]static RunicArtifex.Application.Testing.RaxTestComponent.operator ==(RunicArtifex.Application.Testing.RaxTestComponent? left, RunicArtifex.Application.Testing.RaxTestComponent? right) -> bool
+const RunicArtifex.Application.Testing.RaxTestWindowPresentation.AllFeatures = RunicArtifex.Application.Views.RaxWindowPresentationFeatures.Present | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.Minimize | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.Visibility | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.FullScreen | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.DocumentEdited | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.ColorScheme | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.Activity | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.PerWindowColorScheme | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.OwnedWindows | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.SidePanel | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.Maximize | RunicArtifex.Application.Views.RaxWindowPresentationFeatures.Placement -> RunicArtifex.Application.Views.RaxWindowPresentationFeatures
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.MaximizeAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.Placement.get -> RunicArtifex.Application.Views.RaxWindowPlacement?
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.RestoreAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetPlacement(RunicArtifex.Application.Views.RaxWindowPlacement! placement) -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetPlacementAsync(RunicArtifex.Application.Views.RaxWindowPlacement! placement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.PlatformUnit>!>
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Placement.get -> RunicArtifex.Application.Views.RaxWindowPlacement?
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Placement.init -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.Maximize = 11 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.Restore = 12 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.SetPlacement = 13 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostedWindow.SetPlacementAsync(RunicArtifex.Application.Views.RaxWindowPlacement! placement, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHost.SetRegionAppearanceAsync(RunicArtifex.Application.Testing.RaxTestHostedWindow! window, RunicArtifex.Platform.DesktopAppearance? appearance, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.RegionAppearance.get -> System.Func<RunicArtifex.Application.Testing.RaxTestHostedWindow!, RunicArtifex.Platform.DesktopAppearance?>?
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestHostOptions.RegionAppearance.init -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind.OpenDirectories = 4 -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogKind.OpenDirectory = 3 -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Deconstruct(out string! WindowId, out RunicArtifex.Application.Testing.RaxTestDialogKind Kind, out System.Text.Json.JsonElement Message) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.Kind.get -> RunicArtifex.Application.Testing.RaxTestDialogKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestDialogRequest.RaxTestDialogRequest(string! WindowId, RunicArtifex.Application.Testing.RaxTestDialogKind Kind, System.Text.Json.JsonElement Message) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.Announce = 14 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.Maximize = 7 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.Minimize = 1 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.Move = 11 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.Present = 0 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.RegionFocus = 16 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.Resize = 10 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.Restore = 8 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetColorScheme = 5 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetDocumentEdited = 4 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetFullScreen = 3 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetLayoutDirection = 13 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetPlacement = 9 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetRepresentedFile = 12 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetTitle = 15 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.SetVisible = 2 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationKind.ToggleMaximized = 6 -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.Deconstruct(out string! WindowId, out RunicArtifex.Application.Testing.RaxTestPresentationKind Kind, out System.Text.Json.JsonElement Message) -> void
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.Kind.get -> RunicArtifex.Application.Testing.RaxTestPresentationKind
+[RAXDESK103]RunicArtifex.Application.Testing.RaxTestPresentationRequest.RaxTestPresentationRequest(string! WindowId, RunicArtifex.Application.Testing.RaxTestPresentationKind Kind, System.Text.Json.JsonElement Message) -> void
+RunicArtifex.Application.Testing.RaxRegionCollectionState.Deconstruct(out System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxRegionSlot!>! Regions, out int? SelectedIndex) -> void
+RunicArtifex.Application.Testing.RaxRegionCollectionState.RaxRegionCollectionState(System.Collections.Generic.IReadOnlyList<RunicArtifex.Application.Testing.RaxRegionSlot!>! Regions, int? SelectedIndex) -> void
+RunicArtifex.Application.Testing.RaxRegionCollectionState.SelectedIndex.get -> int?
+RunicArtifex.Application.Testing.RaxRegionCollectionState.SelectedIndex.init -> void
+RunicArtifex.Application.Testing.RaxServeOnlyClipboard
+RunicArtifex.Application.Testing.RaxServeOnlyClipboard.SetContent(RunicArtifex.Platform.DesktopClipboardContent? content) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyClipboard.SetText(string! text) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyContextMenus
+RunicArtifex.Application.Testing.RaxServeOnlyContextMenus.EnqueueChoice(string! commandId, string? commandParameter = null) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyContextMenus.EnqueueDismissed() -> void
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs.EnqueueDismissed() -> void
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs.EnqueueFailed(RunicArtifex.Platform.PlatformFailureCode code) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs.EnqueueOpen(string! name, string! text) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs.EnqueueOpen(string! name, System.ReadOnlySpan<byte> content) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs.EnqueueOpenDirectory(params string![]! paths) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs.EnqueueSave(string! name) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs.EnqueueUnavailable(RunicArtifex.Platform.PlatformUnavailableReason reason) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyMessageBoxes
+RunicArtifex.Application.Testing.RaxServeOnlyMessageBoxes.EnqueueAnswer(string? buttonId) -> void
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.Clipboard.get -> RunicArtifex.Application.Testing.RaxServeOnlyClipboard!
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.ContextMenus.get -> RunicArtifex.Application.Testing.RaxServeOnlyContextMenus!
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.FileDialogs.get -> RunicArtifex.Application.Testing.RaxServeOnlyFileDialogs!
+RunicArtifex.Application.Testing.RaxServeOnlyTestPlatform.MessageBoxes.get -> RunicArtifex.Application.Testing.RaxServeOnlyMessageBoxes!
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumPendingUploadBytes.get -> long?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumPendingUploadBytes.init -> void
+RunicArtifex.Application.Testing.RaxTestWindow.IsDraining.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.CloseSidePanel(RunicArtifex.Application.Views.RaxSidePanelCloseReason reason) -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsMaximized.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsMaximized.set -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsRightToLeft.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsRightToLeft.set -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsSnapped.get -> bool
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.IsSnapped.set -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.OpenSidePanelAsync(RunicArtifex.Application.Views.RaxSidePanelOptions! options, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Application.Views.RaxSidePanelResult!>
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SetSidePanelRefusal(RunicArtifex.Application.Views.RaxSidePanelRefusal? reason) -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.SidePanel.get -> RunicArtifex.Application.Views.IRaxSidePanel?
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.WindowWidth.get -> int
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.WindowWidth.set -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.WindowX.get -> int
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.WindowX.set -> void
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.WorkAreaWidth.get -> int
+RunicArtifex.Application.Testing.RaxTestWindowPresentation.WorkAreaWidth.set -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Edge.get -> RunicArtifex.Application.Views.RaxSidePanelEdge?
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Edge.init -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.SidePanel.get -> RunicArtifex.Application.Views.RaxSidePanelOptions?
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.SidePanel.init -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Width.get -> int?
+RunicArtifex.Application.Testing.RaxWindowPresentationRequest.Width.init -> void
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.CloseSidePanel = 10 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.FocusSidePanel = 9 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.MoveSidePanel = 7 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.OpenSidePanel = 6 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind.SetSidePanelWidth = 8 -> RunicArtifex.Application.Testing.RaxWindowPresentationRequestKind
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.CloseDrain.get -> RunicArtifex.Application.Views.RaxCloseDrain?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.CloseDrain.init -> void
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumPendingUploads.get -> int?
+RunicArtifex.Application.Testing.RaxWindowTestHostOptions.MaximumPendingUploads.init -> void

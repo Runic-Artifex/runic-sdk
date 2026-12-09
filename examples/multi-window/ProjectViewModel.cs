@@ -2,28 +2,28 @@ using System.Collections;
 using System.ComponentModel;
 using ReactiveUI;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Navigation;
-using Runic.Platform;
-using Runic.Translations;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
+using RunicArtifex.Translations;
 
 namespace MultiWindow;
 
-// The root ViewModel of each Window. The singletons it takes are shared by every Window; IRunicModelContext is this
-// Window's own. The commands take no scheduler: AddRunicReactiveModelContext delivers their notifications on the
+// The root ViewModel of each Window. The singletons it takes are shared by every Window; IRaxModelContext is this
+// Window's own. The commands take no scheduler: AddRaxReactiveModelContext delivers their notifications on the
 // model context of the Window that runs them.
 //
 // The status line and the title's validation message are text references of the generated ProjectText catalog
 // (Frontend/translations), which the page shows in the application's language. The language is the application's
-// (IRunicApplicationLocale): a switch in one Window, from the page or the menu bar, switches every Window.
-public sealed class ProjectViewModel : ReactiveObject, INotifyDataErrorInfo, IRunicMenuCommandSource, IDisposable
+// (IRaxApplicationLocale): a switch in one Window, from the page or the menu bar, switches every Window.
+public sealed class ProjectViewModel : ReactiveObject, INotifyDataErrorInfo, IRaxMenuCommandSource, IDisposable
 {
     public const int MaximumTitleLength = 40;
 
     private readonly ProjectService _project;
-    private readonly IRunicModelContext _context;
+    private readonly IRaxModelContext _context;
     private readonly CancellationTokenSource _stop = new();
-    private readonly IRunicWindowLocale _locale;
+    private readonly IRaxWindowLocale _locale;
     private string _title;
     private string _theme;
     private string _desktopScheme = nameof(DesktopColorScheme.NoPreference);
@@ -33,8 +33,8 @@ public sealed class ProjectViewModel : ReactiveObject, INotifyDataErrorInfo, IRu
     private string _account = "Household";
 
     public ProjectViewModel(ProjectService project, SettingsStore settings, IDesktopSettings desktop,
-        IRunicWindowService windows, IRunicWindowContext window, IRunicModelContext context,
-        IRunicApplicationLocale application, IRunicWindowLocale locale, TranslationContext translations)
+        IRaxWindowService windows, IRaxWindowContext window, IRaxModelContext context,
+        IRaxApplicationLocale application, IRaxWindowLocale locale, TranslationContext translations)
     {
         _project = project;
         _context = context;
@@ -68,19 +68,19 @@ public sealed class ProjectViewModel : ReactiveObject, INotifyDataErrorInfo, IRu
         OpenDocumentCommand = ReactiveCommand.CreateFromTask<string>(async (path, token) =>
         {
             await windows.FindOrOpenAsync<DocumentWindow, DocumentRequest>(path, new DocumentRequest(path),
-                new RunicWindowOptions { StartPage = "document.html", Width = 480, Height = 320 }, cancellationToken: token);
+                new RaxWindowOptions { StartPage = "document.html", Width = 480, Height = 320 }, cancellationToken: token);
         });
         // A dialog over this Window: it blocks this Window until it closes, and returns the account chosen, if any.
         ChooseAccountCommand = ReactiveCommand.CreateFromTask(async token =>
         {
             var chosen = await windows.OpenForResultAsync<AccountWindow, AccountRequest, string>(new AccountRequest(Account),
-                new RunicWindowOptions
+                new RaxWindowOptions
                 {
                     StartPage = "account.html",
                     Width = 360,
                     Height = 280,
                     Owner = window.Window,
-                    Modality = RunicWindowModality.Window,
+                    Modality = RaxWindowModality.Window,
                 }, token);
             if (chosen.TryGetValue(out var account)) Account = account;
         });
@@ -120,7 +120,7 @@ public sealed class ProjectViewModel : ReactiveObject, INotifyDataErrorInfo, IRu
         }
     }
 
-    [RunicIgnore]
+    [RaxIgnore]
     public bool HasErrors => _draft.Length > MaximumTitleLength;
 
     public event EventHandler<DataErrorsChangedEventArgs>? ErrorsChanged;
@@ -132,12 +132,12 @@ public sealed class ProjectViewModel : ReactiveObject, INotifyDataErrorInfo, IRu
     public IEnumerable GetErrors(string? propertyName) => propertyName == nameof(Draft) && HasErrors
         ? new[]
         {
-            new RunicValidationMessage(TitleTooLong.FallbackText!, "title-too-long")
+            new RaxValidationMessage(TitleTooLong.FallbackText!, "title-too-long")
             {
-                Text = RunicTextReference.Create(TitleTooLong, TranslationReferenceJsonContext.Default.TranslationReference),
+                Text = RaxTextReference.Create(TitleTooLong, TranslationReferenceJsonContext.Default.TranslationReference),
             },
         }
-        : Array.Empty<RunicValidationMessage>();
+        : Array.Empty<RaxValidationMessage>();
 
     public ReactiveCommand<string, RxVoid> RenameCommand { get; }
     public ReactiveCommand<RxVoid, RxVoid> NewWindowCommand { get; }
@@ -155,7 +155,7 @@ public sealed class ProjectViewModel : ReactiveObject, INotifyDataErrorInfo, IRu
     // Raised in a turn of this Window's model context when the application's language reaches it.
     private void OnLocaleChanged(object? sender, PropertyChangedEventArgs e)
     {
-        if (e.PropertyName == nameof(IRunicWindowLocale.Locale)) Language = _locale.Locale ?? ProjectTextCatalog.DefaultLocale;
+        if (e.PropertyName == nameof(IRaxWindowLocale.Locale)) Language = _locale.Locale ?? ProjectTextCatalog.DefaultLocale;
     }
 
     // Raised on the renaming Window's thread: apply it in this Window's turn.

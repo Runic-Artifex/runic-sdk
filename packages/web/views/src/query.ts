@@ -8,8 +8,8 @@ import { replyError, type Message, type Reply } from "./protocol.js";
 import { errorMessage } from "./runtime.js";
 import { delay } from "./clock.js";
 
-/** One sort key of a {@link RunicQuery}. */
-export interface RunicSortKey {
+/** One sort key of a {@link RaxQuery}. */
+export interface RaxSortKey {
   /** The field, normally a row member's wire name. */
   readonly field: string;
   /** Whether larger values come first. */
@@ -17,25 +17,25 @@ export interface RunicSortKey {
 }
 
 /**
- * One filter of a {@link RunicQuery}. Values are encoded as the field's wire type (an `int64` as a decimal string).
+ * One filter of a {@link RaxQuery}. Values are encoded as the field's wire type (an `int64` as a decimal string).
  * `range` bounds are inclusive and either may be absent. A `custom` filter is one the .NET row source defines, by name.
  */
-export type RunicFilter =
+export type RaxFilter =
   | { readonly field: string; readonly op: "equals"; readonly value: unknown }
   | { readonly field: string; readonly op: "contains"; readonly value: string }
   | { readonly field: string; readonly op: "range"; readonly min?: unknown; readonly max?: unknown }
   | { readonly field: string; readonly op: "custom"; readonly value?: unknown };
 
 /** The sort and filter of a query collection. Filters all apply. */
-export interface RunicQuery {
-  readonly sort?: readonly RunicSortKey[];
-  readonly filters?: readonly RunicFilter[];
+export interface RaxQuery {
+  readonly sort?: readonly RaxSortKey[];
+  readonly filters?: readonly RaxFilter[];
 }
 
 /** A query as the producer publishes it: every member present. */
 export interface QueryCollectionQuery {
   readonly sort: readonly { readonly field: string; readonly descending: boolean }[];
-  readonly filters: readonly RunicFilter[];
+  readonly filters: readonly RaxFilter[];
 }
 
 /** The state member of a query collection: its query, the number of matching rows, and its version. */
@@ -93,7 +93,7 @@ export interface QueryCollection<TRow> {
    * Changes the collection's sort and filter, which is ViewModel state that every presentation shares. Resolves once
    * the state includes it; rejects with a `BridgeError` (`rejected`, reason `invalid-input`) for a query .NET rejects.
    */
-  setQuery(query: RunicQuery): Promise<void>;
+  setQuery(query: RaxQuery): Promise<void>;
   /** The position of the row with `key` in the current query's order, or `undefined` when no row has it. */
   indexOf(key: string): Promise<number | undefined>;
   /**
@@ -148,11 +148,11 @@ const isSafe = (value: unknown): value is number => typeof value === "number" &&
 export function decodeQueryCollectionState(wire: unknown): QueryCollectionState {
   if (!isRecord(wire) || !isRecord(wire["query"]) || !isSafe(wire["version"]) || !(wire["total"] === null || isSafe(wire["total"])))
     throw new TypeError("Expected a query collection state.");
-  return { query: normalizeQuery(wire["query"] as RunicQuery), total: wire["total"] as number | null, version: wire["version"] };
+  return { query: normalizeQuery(wire["query"] as RaxQuery), total: wire["total"] as number | null, version: wire["version"] };
 }
 
 /** The canonical wire form of a query: `sort` and `filters` present, members in the producer's order. */
-export function normalizeQuery(query: RunicQuery): QueryCollectionQuery {
+export function normalizeQuery(query: RaxQuery): QueryCollectionQuery {
   if (!isRecord(query)) throw new TypeError("A query is an object.");
   const sort = query.sort ?? [];
   const filters = query.filters ?? [];
@@ -164,7 +164,7 @@ export function normalizeQuery(query: RunicQuery): QueryCollectionQuery {
   };
   return {
     sort: sort.map(key => ({ field: field(key.field), descending: key.descending === true })),
-    filters: filters.map((filter): RunicFilter => {
+    filters: filters.map((filter): RaxFilter => {
       const name = field(filter.field);
       switch (filter.op) {
         case "equals": return { field: name, op: "equals", value: filter.value };

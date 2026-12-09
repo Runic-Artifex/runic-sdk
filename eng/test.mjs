@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { root, run, configuration, workspace, viewsRuntime, engineeringTestDirectories } from './run.mjs';
 import { managedGroups, managedTests, applicationFixtureCommands, testReportArguments } from './ci/plan.mjs';
 export function selection(scope) {
-  // The application group also builds and runs the fixtures outside RunicSdk.Core.slnx, as CI does.
+  // The application group also builds and runs the fixtures outside RunicArtifexSdk.Core.slnx, as CI does.
   if (managedGroups.includes(scope)) return {kind: 'managed', paths: managedTests().filter(p => p.group === scope).map(p => p.path),
     frameworks: Object.fromEntries(managedTests().filter(p => p.group === scope).map(p => [p.path, p.frameworks])),
     commands: scope === 'application' ? applicationFixtureCommands(configuration) : []};

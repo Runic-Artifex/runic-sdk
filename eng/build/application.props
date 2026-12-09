@@ -1,13 +1,13 @@
 <Project>
   <PropertyGroup>
-    <RunicBuildModeProperty>RunicApplicationBuildMode</RunicBuildModeProperty>
-    <RunicBuildMode>$(RunicApplicationBuildMode)</RunicBuildMode>
-    <RunicPolicyIcon Condition="'$(RunicPolicyIcon)' == ''">$(MSBuildThisFileDirectory)../branding/application/icon.png</RunicPolicyIcon>
+    <RaxBuildModeProperty>RaxApplicationBuildMode</RaxBuildModeProperty>
+    <RaxBuildMode>$(RaxApplicationBuildMode)</RaxBuildMode>
+    <RaxPolicyIcon Condition="'$(RaxPolicyIcon)' == ''">$(MSBuildThisFileDirectory)../branding/application/icon.png</RaxPolicyIcon>
     <PackageTags Condition="'$(PackageTags)' == ''">runic-artifex;application;webui;desktop;dotnet;nativeaot</PackageTags>
   </PropertyGroup>
   <Import Project="common.props" />
   <PropertyGroup>
-    <RunicApplicationBuildMode>$(RunicBuildMode)</RunicApplicationBuildMode>
-    <RunicApplicationDefaultTargetFramework>$(RunicTargetFramework)</RunicApplicationDefaultTargetFramework>
+    <RaxApplicationBuildMode>$(RaxBuildMode)</RaxApplicationBuildMode>
+    <RaxApplicationDefaultTargetFramework>$(RaxTargetFramework)</RaxApplicationDefaultTargetFramework>
   </PropertyGroup>
 </Project>

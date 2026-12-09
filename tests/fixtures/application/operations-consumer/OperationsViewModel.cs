@@ -1,8 +1,8 @@
 using ReactiveUI;
 using ReactiveUI.Primitives;
 using ReactiveUI.Primitives.Concurrency;
-using Runic.Application.Views;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
 using SharedContracts;
 using System.Text.Json.Serialization;
 
@@ -10,8 +10,8 @@ namespace OperationsConsumer;
 
 public sealed class OperationsViewModel : ReactiveObject, IAsyncDisposable
 {
-    private readonly IRunicModelContext _context;
-    private readonly IRunicModelContextLease _lease;
+    private readonly IRaxModelContext _context;
+    private readonly IRaxModelContextLease _lease;
     private readonly AcceptedWorkScope _accepted = new();
     private readonly TaskCompletionSource _recoveryRelease = NewGate();
     private TaskCompletionSource _readRelease = NewGate();
@@ -23,10 +23,10 @@ public sealed class OperationsViewModel : ReactiveObject, IAsyncDisposable
     private int _session, _cancelReadCalls;
     private bool _longActive, _readActive, _mutationActive, _recoveryStarted, _recoveryPublished;
 
-    public OperationsViewModel(IRunicModelContext context, ISequencer scheduler)
+    public OperationsViewModel(IRaxModelContext context, ISequencer scheduler)
     {
         _context = context;
-        _lease = RunicModelContextRegistry.Shared.Bind(context, this);
+        _lease = RaxModelContextRegistry.Shared.Bind(context, this);
         LongCommand = ReactiveCommand.CreateFromTask<RxVoid, string>((_, token) => LongAsync(token), scheduler);
         CancelLongCommand = ReactiveCommand.Create(() => _longCancellation?.Cancel(), scheduler);
         SetDraftCommand = ReactiveCommand.Create<string>(value => Draft = value, scheduler);
@@ -71,7 +71,7 @@ public sealed class OperationsViewModel : ReactiveObject, IAsyncDisposable
     public bool MutationActive { get => _mutationActive; private set => this.RaiseAndSetIfChanged(ref _mutationActive, value); }
     public bool RecoveryStarted { get => _recoveryStarted; private set => this.RaiseAndSetIfChanged(ref _recoveryStarted, value); }
     public bool RecoveryPublished { get => _recoveryPublished; private set => this.RaiseAndSetIfChanged(ref _recoveryPublished, value); }
-    [RunicIgnore] public bool Disposed { get; private set; }
+    [RaxIgnore] public bool Disposed { get; private set; }
     public ReactiveCommand<RxVoid, string> LongCommand { get; }
     public ReactiveCommand<RxVoid, RxVoid> CancelLongCommand { get; }
     public ReactiveCommand<string, RxVoid> SetDraftCommand { get; }
@@ -83,7 +83,7 @@ public sealed class OperationsViewModel : ReactiveObject, IAsyncDisposable
     public ReactiveCommand<RxVoid, string> MutationCommand { get; }
 
     // #472: a command whose parameter has no wire form; the page sends the key and the Bridge resolves the entry.
-    [RunicCommandKey(nameof(FindEntry))]
+    [RaxCommandKey(nameof(FindEntry))]
     public ReactiveCommand<HistoryEntry, RxVoid> ArchiveEntryCommand { get; }
     public string Archived { get => _archived; private set => this.RaiseAndSetIfChanged(ref _archived, value); }
     public HistoryEntry? FindEntry(ulong entryId) => entryId == 1 ? new HistoryEntry(1) : null;

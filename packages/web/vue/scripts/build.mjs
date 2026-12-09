@@ -8,5 +8,5 @@ import { buildDevelopment } from "../../../../eng/web/development-build.mjs";
 
 await buildDevelopment({
   root: fileURLToPath(new URL("..", import.meta.url)),
-  markers: ["@vue/devtools-api", "runic.views.calls", "runic.views.inspector", "attachDevtools"],
+  markers: ["@vue/devtools-api", "rax.views.calls", "rax.views.inspector", "attachDevtools"],
 });

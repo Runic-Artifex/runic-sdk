@@ -178,7 +178,7 @@ failed `package-manager` below npm 12.2.0. On an older SDK or Bun, such as SDK 1
 1.4.2, `dotnet runic doctor` fails its `dotnet-sdk`, `javascript-runtime` or
 `package-manager` check, and so exits 1 under the default `--fail-on fail`.
 Since 0.14 the build warns too
-([`RUNICBRIDGE033`](diagnostics.md#runicbridge033)): for the SDK on every build,
+([`RUNICBRIDGE033`](diagnostics.md#raxbridge033)): for the SDK on every build,
 for Bun when it builds a Bun frontend. Under Nix, `buildRunicApplication`
 builds with your nixpkgs' SDK and Bun, which may still be older.
 
@@ -196,7 +196,7 @@ so code that uses them no longer compiles. The tables name each type or
 package; member renames in the same areas are in the 0.9.0
 [Upgrading](../eng/release/notes/0.9.0.md#upgrading) tables, and the Window
 and build property renames of 0.7.0-preview.7 in
-[Moved and renamed since 0.7.0-preview.6](../packages/dotnet/Runic.Application.Views/README.md#moved-and-renamed-since-070-preview6).
+[Moved and renamed since 0.7.0-preview.6](../packages/dotnet/RunicArtifex.Application.Views/README.md#moved-and-renamed-since-070-preview6).
 
 The old package IDs end at 0.7.0-preview.6; changing only the version fails
 restore with `NU1101` or `NU1102`. Namespaces are unchanged (0.7.0-preview.7):
@@ -365,7 +365,7 @@ page owns the tab regions and a `NavigationSelection` among them
 Switching tabs then asks the pages of the tab left, and retiring the page or
 closing the window asks every tab. Keep `NavigationSelector.Region` for
 borrowed models without stacks of their own, such as settings pages. See
-[Selecting tabs](../packages/dotnet/Runic.Navigation.Wpf/README.md#selecting-tabs).
+[Selecting tabs](../packages/dotnet/RunicArtifex.Navigation.Wpf/README.md#selecting-tabs).
 
 ## Desktop and hosts
 
@@ -830,7 +830,7 @@ client implements protocol 3 …") and its calls fail.
 | --- | --- |
 | Views protocol 3: one host route per member (`counterSetStep`), a `Snapshot` and `Mount`/`Unmount` per View, `__{route}Changed` pushes, long-poll routes for operations, interactions and the menu bar | Protocol 4: one request endpoint and one push channel per connection, a `hello` handshake, `open`/`close`, frames with member changes, replies that name a revision, `watch` pushes. Nothing to change in code that uses generated clients |
 | `TimeSpan` values as `"1.02:03:04.5000000"` (.NET `c` format) | ISO 8601 durations, `"P1DT2H3M4.5S"`, `"PT0S"`, `"-PT1.5S"`. The TypeScript type stays `string`: parse it with `Temporal.Duration.from` or your own code, and update stored or compared strings |
-| A custom `IBridgeTransport` with `Bind`/`BindAsync`/`Publish`, `IAsyncBridgeTransport` or `IBridgeUtf8Transport` | `Serve(IBridgeRequestHandler)` and `BroadcastAsync`, plus `IBridgeConnectionTransport.SendAsync` if the transport can address one connection; report closed connections with `ConnectionClosed`. See [Custom window hosts](../packages/dotnet/Runic.Application.Testing/README.md#custom-window-hosts) |
+| A custom `IBridgeTransport` with `Bind`/`BindAsync`/`Publish`, `IAsyncBridgeTransport` or `IBridgeUtf8Transport` | `Serve(IBridgeRequestHandler)` and `BroadcastAsync`, plus `IBridgeConnectionTransport.SendAsync` if the transport can address one connection; report closed connections with `ConnectionClosed`. See [Custom window hosts](../packages/dotnet/RunicArtifex.Application.Testing/README.md#custom-window-hosts) |
 | Code that reads `IBridgeArguments` | Removed; generated descriptors read the request's JSON value |
 | A custom `__runicBridge` or a test double with `call(name, …args)` and `onReconnect`, or code that wraps the host's `__runicBridge`, such as a wrapper that intercepts or logs its `call`s | `request(message): Promise<string>`, `onMessage(listener)` and the now required `onConnectionChange(listener)` ([Host bridge](../specs/application/README.md#host-bridge-page)). A wrapper wraps `request`, `onMessage` and `onConnectionChange` instead of `call`, and passes each through: a 0.13 client never calls `call`, so a wrapper of `call` sees nothing |
 | A copy of `runic-desktop-views.js` or `runic-cswebui.js` kept outside the web content | Take the 0.13 copy; a 0.12 copy speaks protocol 3 |
@@ -902,7 +902,7 @@ do not both mark words. Off means `spellcheck="false"` on each document's
 `<html>`, which the fields inherit; an element with its own
 `spellcheck="true"` is still checked by the native checker, so leave the
 attribute off the editor. See
-[Spell checking](../packages/dotnet/Runic.Desktop/README.md#spell-checking).
+[Spell checking](../packages/dotnet/RunicArtifex.Desktop/README.md#spell-checking).
 
 Details: 0.13.0 [Breaking changes](../eng/release/notes/0.13.0.md#breaking-changes),
 [Behaviour changes](../eng/release/notes/0.13.0.md#behaviour-changes) and
@@ -1071,7 +1071,7 @@ together and rebuild so that the generated clients are regenerated.
 
 | 0.14 | 0.15 |
 | --- | --- |
-| A presentation number in state, stamped on the root and every page and compared in each command, so that a late Next or Back does nothing | `[RunicPresentationScoped]` on the command and `RunicPresentation.Renew(this)` where the page changes; a call from an earlier page resolves without running ([Commands scoped to their page](../packages/dotnet/Runic.Application.Views/README.md#commands-scoped-to-their-page)) |
+| A presentation number in state, stamped on the root and every page and compared in each command, so that a late Next or Back does nothing | `[RunicPresentationScoped]` on the command and `RunicPresentation.Renew(this)` where the page changes; a call from an earlier page resolves without running ([Commands scoped to their page](../packages/dotnet/RunicArtifex.Application.Views/README.md#commands-scoped-to-their-page)) |
 | A `UiRendered(id)` command called from the page after the next animation frame | `await RunicPresentation.WaitForPresentedAsync(viewModel, timeout)` |
 | A close token and a close-acknowledged command with a timeout of its own | `CloseAsync(timeout)` waits for the page's acknowledgement within its timeout (at most 5 seconds); read `RunicWindowCloseResult.PagesAcknowledged` |
 | A `switch` over `BridgeConnectionState` with `connecting`, `connected`, `reconnecting` and `lost` | Handle `"closed"` too: the application closed the window. It stays `closed` when the connection then drops |
@@ -1086,7 +1086,7 @@ Details: 0.15.0 [Views protocol (V5)](../eng/release/notes/0.15.0.md#views-proto
 | --- | --- |
 | A retained result entry whose caller cancelled, or that called `DismissAsync` while covered, was resumed by the Back of the entry above it, showing its answered question again | That Back retires it too and resumes the entry below it; a return from a result entry may leave the region empty. Code that waited for the dismissed dialog to reappear and then called its `CompleteAsync`/`DismissAsync` to leave it can drop that step |
 | A page with tabs kept an application-defined `CanLeaveTabAsync()` beside its pages' departure guards, to ask the shown tab before a push covered the page or before work that dropped the tabs | `NavigationRegionOptions.AskOnParentRetain` on the tab regions for the push; `tab.ConfirmDepartureAsync(kind, onConfirmed)` for work outside navigation. Delete the second interface |
-| An application kept its own prompt stack beside a dialog region, because `Supersede` dropped the first prompt and `RejectWhileBusy` the second | `new NavigationRegionOptions { Admission = NavigationAdmission.Queue }`: prompts stack above each other in order ([Queueing requests](../packages/dotnet/Runic.Navigation/README.md#queueing-requests)) |
+| An application kept its own prompt stack beside a dialog region, because `Supersede` dropped the first prompt and `RejectWhileBusy` the second | `new NavigationRegionOptions { Admission = NavigationAdmission.Queue }`: prompts stack above each other in order ([Queueing requests](../packages/dotnet/RunicArtifex.Navigation/README.md#queueing-requests)) |
 
 Details: 0.15.0 [Navigation (N1)](../eng/release/notes/0.15.0.md#navigation-n1).
 
@@ -1167,7 +1167,7 @@ Details: 0.15.0 [Runic Desktop: an ordered list of fallback presentations](../en
 package, `Runic.Desktop.Kestrel`, and an application references the server it uses: the native server
 `Runic.Desktop.NativeServer`, which needs no ASP.NET Core at all and is the default Desktop server from 1.0 on, or
 `Runic.Desktop.Kestrel`. A Runic Desktop
-executable without either fails to build with [`RUNICDESK004`](diagnostics.md#RUNICDESK004).
+executable without either fails to build with [`RUNICDESK004`](diagnostics.md#raxdesk004).
 
 Choose the native server unless the application uses ASP.NET Core itself (its own endpoints, `IConfiguration` or
 `IHostEnvironment` from `DesktopHostOptions.ConfigureServices`, or ASP.NET Core packages): it starts faster, uses less
@@ -1331,13 +1331,13 @@ Details: 0.17.0 [Upgrading from 0.16](../eng/release/notes/0.17.0.md#upgrading-f
 
 ### Hosted application windows
 
-0.17.0 adds [hosted applications](../packages/dotnet/Runic.Application.Views.Desktop/README.md#hosted-applications):
+0.17.0 adds [hosted applications](../packages/dotnet/RunicArtifex.Application.Views.Desktop/README.md#hosted-applications):
 a Runic Desktop application, the host, shows another one's Windows in native windows of its own, over the
 [Runic host protocol](../specs/desktop/host-protocol.md). The
 [hosted windows example](../examples/hosted-windows/README.md) has a shell and a counter. Nothing changes for an
 application that does not opt in: an application without a guest code path cannot be hosted, and one that never calls
 `StartAsync` hosts nothing. The API and the protocol are experimental through 1.0
-([`RUNICDESK103`](experimental.md#RUNICDESK103)): code that uses them does not compile until it suppresses the ID.
+([`RUNICDESK103`](experimental.md#raxdesk103)): code that uses them does not compile until it suppresses the ID.
 
 | 0.16 | 0.17 |
 | --- | --- |
@@ -1374,7 +1374,7 @@ Details: 0.18.0 [Upgrading from 0.17](../eng/release/notes/0.18.0.md#upgrading-f
 ### Hosted applications
 
 Nothing changes for an application that does not opt in. The API stays experimental
-([`RUNICDESK103`](experimental.md#RUNICDESK103)); the [hosted regions guide](hosted-regions.md) covers the new
+([`RUNICDESK103`](experimental.md#raxdesk103)); the [hosted regions guide](hosted-regions.md) covers the new
 modes.
 
 | 0.17 | 0.18 |
@@ -1401,7 +1401,7 @@ The Views wire protocol and the generated TypeScript client do not change, so a 
 
 Bridges that a 0.18 generator wrote do not run on 0.19: the types they derive from and construct are gone. When the
 first Window or View attaches such a Bridge, the host reports the `TypeLoadException` or `MissingMethodException` as
-[`RUNICBRIDGE038`](diagnostics.md#runicbridge038), a `RunicBridgeContractException` that names the assembly: "the
+[`RUNICBRIDGE038`](diagnostics.md#raxbridge038), a `RunicBridgeContractException` that names the assembly: "the
 generated Runic Bridge for MyApp.MainViewModel in MyApp.ViewModels was built against another Runic release … Rebuild
 this library against Runic 0.19.0." Rebuild every assembly that contains generated Bridges, including a separate
 `RunicApplicationFrontendModelAssembly` and a library of ViewModels that another application references. The rebuild
@@ -1421,7 +1421,7 @@ generated keep running. Code that catches the raw `TypeLoadException` of a stale
 | `ViewRequestDescriptor.Create<TModel, T>`, `ViewQuestionDescriptor.Create<TModel, TInput, TOutput>`, `ReactiveInteractionDescriptor.Create<TModel, TInput, TOutput>` | `Create<T>`, `Create<TInput, TOutput>`: the getter takes the ViewModel as `object` |
 | `BridgeCollectionDescriptor<T>` was a record (value equality, `with`, positional parameters `Name`, `Get`, …) | A sealed class with reference equality; its constructor parameters are camelCase (`publishesChanges:`) |
 
-These types are the [generated-code support API](../packages/dotnet/Runic.Application.Views/README.md#generated-code-support-api),
+These types are the [generated-code support API](../packages/dotnet/RunicArtifex.Application.Views/README.md#generated-code-support-api),
 not application API. A hand-written Bridge, for example in a test, follows the generated shape: derive from
 `ViewModelBridge`, pass `typeof(TViewModel)` after the ViewModel, and cast the ViewModel in each descriptor lambda
 (`static vm => ((MyViewModel)vm).Title`). A file that imports both `System.ComponentModel` and
@@ -1467,7 +1467,7 @@ On Windows, maximizing a window or bringing it back from minimized activates it,
 
 | 0.18 | 0.19 |
 | --- | --- |
-| A panel drawn by the page as an overlay, or a window widened by hand with `MoveAsync` and `ResizeAsync`, which widened the page's viewport too | `IRunicWindowPresentation.OpenSidePanelAsync` shows the panel's own page beside the window's page and grows the window; keep the overlay as the fallback for a refusal. Experimental ([`RUNICDESK104`](experimental.md#RUNICDESK104)); see the [side panel guide](side-panel.md) |
+| A panel drawn by the page as an overlay, or a window widened by hand with `MoveAsync` and `ResizeAsync`, which widened the page's viewport too | `IRunicWindowPresentation.OpenSidePanelAsync` shows the panel's own page beside the window's page and grows the window; keep the overlay as the fallback for a refusal. Experimental ([`RUNICDESK104`](experimental.md#raxdesk104)); see the [side panel guide](side-panel.md) |
 
 ### Close drain (#900, experimental)
 
@@ -1487,15 +1487,15 @@ is then cancelled after the drains rather than at the start of the shutdown. Wor
 and should stop early, such as polling, observes the new `DesktopHost.ShutdownStarting` instead. The
 `ConfirmQuitAsync` callback's token and the quit's close guards follow `ShutdownStarting`.
 
-The API is experimental (`RUNICDESK105`, [experimental APIs](experimental.md#RUNICDESK105)): suppress the ID in the
+The API is experimental (`RUNICDESK105`, [experimental APIs](experimental.md#raxdesk105)): suppress the ID in the
 project that uses it. `WaitForAcceptedAsync` is stable. A `[RunicOperationClose]` declaration that reaches no operation
-is reported by the new generator warning [`RUNICBRIDGE039`](diagnostics.md#runicbridge039), which fails a build with
+is reported by the new generator warning [`RUNICBRIDGE039`](diagnostics.md#raxbridge039), which fails a build with
 `TreatWarningsAsErrors`; move the declaration to an asynchronous Bridge command or remove it.
 
 ### Hosted applications
 
 Nothing changes for a host that does not opt in. The API stays experimental
-([`RUNICDESK103`](experimental.md#RUNICDESK103)).
+([`RUNICDESK103`](experimental.md#raxdesk103)).
 
 | 0.18 | 0.19 |
 | --- | --- |
@@ -1544,8 +1544,8 @@ template:
 ### Hosted applications
 
 Nothing changes for a host that does not opt in. The API stays experimental
-([`RUNICDESK103`](experimental.md#RUNICDESK103)), and the side panel ([`RUNICDESK104`](experimental.md#RUNICDESK104))
-and the close drain ([`RUNICDESK105`](experimental.md#RUNICDESK105)) stay experimental unchanged.
+([`RUNICDESK103`](experimental.md#raxdesk103)), and the side panel ([`RUNICDESK104`](experimental.md#raxdesk104))
+and the close drain ([`RUNICDESK105`](experimental.md#raxdesk105)) stay experimental unchanged.
 
 | 0.19 | 0.20 |
 | --- | --- |
@@ -1609,9 +1609,9 @@ template:
 
 ### Hosted applications
 
-Nothing changes for a host that does not opt in. Hosted applications ([`RUNICDESK103`](experimental.md#RUNICDESK103)),
-the side panel ([`RUNICDESK104`](experimental.md#RUNICDESK104)) and the close drain
-([`RUNICDESK105`](experimental.md#RUNICDESK105)) stay experimental, with these changes:
+Nothing changes for a host that does not opt in. Hosted applications ([`RUNICDESK103`](experimental.md#raxdesk103)),
+the side panel ([`RUNICDESK104`](experimental.md#raxdesk104)) and the close drain
+([`RUNICDESK105`](experimental.md#raxdesk105)) stay experimental, with these changes:
 
 | 0.20 | 0.21 |
 | --- | --- |
@@ -1661,7 +1661,7 @@ Details: 0.22.0 [The side panel and the close drain are stable](../eng/release/n
 | --- | --- |
 | `Runic.Application.Views.Translations` required Runic Translations `[0.13.0, 0.14.0)` | It requires `[0.14.0, 0.15.0)`: move every Translations package, NuGet and npm, to 0.14.0, and keep `Runic.Translations` and `Runic.Translations.Build` at the same version, since the 0.14 catalog needs the 0.14 runtime. `dotnet runic doctor` checks for 0.14.0 ([Translations 0.14.0 notes](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.14.0/eng/release/notes/0.14.0.md#upgrading-from-013)) |
 | `dotnet publish -r <rid>` of a Runic Desktop application (framework-dependent, or self-contained without trimming) shipped every operating system's `Runic.Platform` assemblies | It ships only its own operating system's. Code of your own that calls another operating system's `Runic.Platform` API from a method that also runs on this one, even behind `OperatingSystem.IsWindows()`, now throws `FileNotFoundException`: move the call into a method of its own (`[MethodImpl(MethodImplOptions.NoInlining)]`), or set `<RunicPublishAllPlatformAssemblies>true</RunicPublishAllPlatformAssemblies>`. Builds, `dotnet run`, publishes without `-r`, trimmed and NativeAOT publishes and every `dotnet runic package` output are unchanged |
-| `RunicDesktopServer=None` in a project that also referenced `Runic.Desktop.Kestrel` still served windows through Kestrel | `None` turns the presentation server off, as documented: a trimmed or NativeAOT build keeps neither server, and a window fails with `presentation-server-unavailable`. Build warning [`RUNICDESK007`](diagnostics.md#runicdesk007) reports the combination; remove `RunicDesktopServer` to use the referenced server |
+| `RunicDesktopServer=None` in a project that also referenced `Runic.Desktop.Kestrel` still served windows through Kestrel | `None` turns the presentation server off, as documented: a trimmed or NativeAOT build keeps neither server, and a window fails with `presentation-server-unavailable`. Build warning [`RUNICDESK007`](diagnostics.md#raxdesk007) reports the combination; remove `RunicDesktopServer` to use the referenced server |
 | `RunicAssetsDist` and `AssetArchive.Write*` stored each path's content separately | A frontend with identical files stores them once (archive schema `runic.assets.archive/2`). An archive packed with 0.22 needs Runic.Assets 0.22 to read it: update an application that embeds such an archive through `RunicAssetsEmbeddedArchive` with an older Runic.Assets. Archives without duplicate content are unchanged |
 | On Linux and macOS, a CS-WebUI window served blobs and uploads through `HttpListener` | Through Runic's own loopback HTTP/1.1 server, with the same URLs and checks. It answers `400` to ambiguous body framing, bare CR or LF line ends, dot segments and repeated `Host`, `Origin` or upload headers, and limits request heads, connections and idle time ([security guide](security.md)). Windows keeps http.sys |
 | `vite dev` source maps named `sources` relative to the module | `runic()` makes them absolute file paths, so Visual Studio's JavaScript debugger binds breakpoints in `Frontend/src`. A tool of your own that reads the development server's source maps accepts absolute paths. `vite build` output is unchanged |
@@ -1709,8 +1709,8 @@ Details: 0.23.0 [Upgrading from 0.22](../eng/release/notes/0.23.0.md#upgrading-f
 | 0.22 | 0.23 |
 | --- | --- |
 | `Runic.Application.Views.Translations` required Runic Translations `[0.14.0, 0.15.0)`; the tools bundled Runic Command Line 0.13.0 | It requires `[0.15.1, 0.16.0)`: move every Translations package, NuGet and npm, to 0.15.1, and keep `Runic.Translations` and `Runic.Translations.Build` at the same version, since the 0.15 catalog (RMF2 runtime ABI 5) needs the 0.15 runtime. An application with ESM translations regenerates them with 0.15.1, which a build with the 0.15.1 Vite plugin or tool does. `dotnet-runic`, `Runic.Create` and the asset packer bundle Command Line 0.14.0; an application that uses Command Line itself moves to 0.14.0. `dotnet runic doctor` checks for both ([Translations 0.15.0 notes](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.0/eng/release/notes/0.15.0.md#upgrading-from-014), [Translations 0.15.1 notes](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.15.1/eng/release/notes/0.15.1.md)) |
-| `dotnet runic dev --browser` served the Window at `http://127.0.0.1:9224/` | At `http://<label>.localhost:9224/`, with a random label for each `dev` run, for one browser admitted by a one-time code; `127.0.0.1:9224` and `localhost:9224` answer 403. Open the `[dev] Browser:` line's address or `obj/runic/dev-browser.html`, match the page by URL with `http://*.localhost:9224/*`, and read `browser.codeFile` from the session file, whose `browser.url` and `browser.windows[].url` are now patterns with `*` for the label. `dev` listens on 127.0.0.1 and `[::1]` and moves `--browser` to another port when either holds 9224 ([Debug the page in Chrome](../tools/dotnet-runic/README.md#debug-the-page-in-chrome---browser), [security guide](security.md#development-server)) |
-| A bridged ReactiveUI `Interaction` always gave the page two minutes; `ViewQuestion` and `BridgeInteractionRouter` took at most ten minutes | `[RunicInteractionTimeout]` sets the lifetime, up to 24 hours or `Timeout.Infinite`. Without the attribute nothing changes. A page built before 0.23 still aborts its handler after ten minutes: rebuild the frontend with 0.23 for longer questions ([Interaction lifetime](../packages/dotnet/Runic.Application.Views.ReactiveUI/README.md#interaction-lifetime)) |
+| `dotnet runic dev --browser` served the Window at `http://127.0.0.1:9224/` | At `http://<label>.localhost:9224/`, with a random label for each `dev` run, for one browser admitted by a one-time code; `127.0.0.1:9224` and `localhost:9224` answer 403. Open the `[dev] Browser:` line's address or `obj/runic/dev-browser.html`, match the page by URL with `http://*.localhost:9224/*`, and read `browser.codeFile` from the session file, whose `browser.url` and `browser.windows[].url` are now patterns with `*` for the label. `dev` listens on 127.0.0.1 and `[::1]` and moves `--browser` to another port when either holds 9224 ([Debug the page in Chrome](../tools/RunicArtifex.Tool/README.md#debug-the-page-in-chrome---browser), [security guide](security.md#development-server)) |
+| A bridged ReactiveUI `Interaction` always gave the page two minutes; `ViewQuestion` and `BridgeInteractionRouter` took at most ten minutes | `[RunicInteractionTimeout]` sets the lifetime, up to 24 hours or `Timeout.Infinite`. Without the attribute nothing changes. A page built before 0.23 still aborts its handler after ten minutes: rebuild the frontend with 0.23 for longer questions ([Interaction lifetime](../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/README.md#interaction-lifetime)) |
 | A trimmed or NativeAOT publish kept the Bridge blob and upload machinery | It leaves it out when no Bridge of the application or its references uses `RunicBlob` or `RunicUpload`: the page gets no upload grant, and `client.upload` rejects with `unavailable`. Set `<RunicBridgeBlobs>true</RunicBridgeBlobs>` when only reflection reaches a `RunicBlob`. Builds, `dotnet run` and untrimmed publishes are unchanged |
 | An application without `ApplicationIcon` had the .NET default executable icon and generic Runic Desktop window icons | The build derives the Windows executable's icon, the default window icon (Windows, and macOS outside a bundle) and the macOS development bundle's `icon.icns` from `icons/icon.png` or `RunicPackageIcon`. An icon that is not a square PNG of at least 256 px is warning `RUNICICON001` to `RUNICICON003`, which fails a build that treats warnings as errors: replace the icon, or set `<RunicApplicationIconGenerationEnabled>false</RunicApplicationIconGenerationEnabled>`. An application with its own `ApplicationIcon` keeps it, and its windows now show it ([the application icon](packaging.md#the-application-icon)) |
 | `RunicDevelopmentOnlyViews` and `RunicBridgeBlobs` silently took another value, such as `false`, as `auto` | Such a value is warning `RUNICBRIDGE075`; the build still goes on as `auto` ([MSBuild properties](msbuild.md)) |
@@ -1728,9 +1728,9 @@ working. These rows bring one up to the 0.23 template:
 | --- | --- |
 | `.vscode/launch.json`: `Window in Chrome` opens `"url": "http://127.0.0.1:9224/"` | `"file": "${workspaceFolder}/obj/runic/dev-browser.html"`, the page that admits the browser and opens the session's address. The old URL answers 403 in 0.23 |
 | `.vscode/launch.json`: `Attach to the page (JavaScript)` names no address | `"address": "127.0.0.1"`, since `dev`'s debugging endpoint now also listens on `[::1]` |
-| `.vscode/tasks.json`: the `dotnet runic dev` tasks' `$msCompile` matcher | A pattern that skips the `[host] `, `[app] ` or `[vite] ` label, so a build error after an edit opens its file; copy the `problemMatcher` from a new project ([IDE contract](../tools/dotnet-runic/README.md#ide-contract)) |
+| `.vscode/tasks.json`: the `dotnet runic dev` tasks' `$msCompile` matcher | A pattern that skips the `[host] `, `[app] ` or `[vite] ` label, so a build error after an edit opens its file; copy the `problemMatcher` from a new project ([IDE contract](../tools/RunicArtifex.Tool/README.md#ide-contract)) |
 | `icons/icon.ico` and an `ApplicationIcon` line in the project | Neither: the build derives the `.ico` from `icons/icon.png`. Delete both to use the derived icon |
-| No developer tools menu item | View ▸ Developer Tools in Development on Windows and Linux, `DesktopMenuItem.OpenDevToolsCommandId` ([Runic.Desktop](../packages/dotnet/Runic.Desktop/README.md#the-webview2-devtools-window-and-devtools-extensions)) |
+| No developer tools menu item | View ▸ Developer Tools in Development on Windows and Linux, `DesktopMenuItem.OpenDevToolsCommandId` ([Runic.Desktop](../packages/dotnet/RunicArtifex.Desktop/README.md#the-webview2-devtools-window-and-devtools-extensions)) |
 | Translations: `dotnet-runic-translations`, `Runic.Translations`, `.Build` and `@runic-artifex/vite-plugin-runic-translations` 0.14.0 | 0.15.1 |
 
 Details: 0.23.0 [Upgrading from 0.22](../eng/release/notes/0.23.0.md#upgrading-from-022).
@@ -1764,11 +1764,11 @@ Details: 0.24.0 [Breaking changes](../eng/release/notes/0.24.0.md#breaking-chang
 | --- | --- |
 | `Runic.Application.Views.Translations` required Runic Translations `[0.15.1, 0.16.0)`; the tools bundled Runic Command Line 0.14.0 | It requires `[0.16.0, 0.17.0)`: move every Translations package, NuGet and npm, to 0.16.0. Runic's catalog and the ESM output are those of 0.15, so pages and generated modules are unaffected. `dotnet-runic`, `Runic.Create` and the asset packer bundle Command Line 0.15.0, which leaves `--version` out of a command's help and changes some usage errors: update tests that compare such text. `dotnet runic doctor` checks for both ([Translations 0.16.0 notes](https://github.com/Runic-Artifex/runic-translations-sdk/blob/v0.16.0/eng/release/notes/0.16.0.md#upgrading-from-015), [Command Line 0.15.0 release](https://github.com/Runic-Artifex/runic-cli-sdk/releases/tag/v0.15.0)) |
 | `doctor` accepted .NET SDK 10.0.403 and Node 24.22.1 | It fails below SDK 10.0.404 (runtime 10.0.15) and wants Node 24.22.3 or a later Node 24, or Node 26; `RUNICBRIDGE033` warns on an older SDK. Rebuild self-contained and NativeAOT packages, which embed the runtime |
-| The .NET generator wrote the TypeScript clients | `@runic-artifex/views/codegen` writes them from the contract IR, run with Node.js or Bun, so a project with `RunicApplicationFrontendGenerationEnabled=true` needs `node` or `bun` on `PATH` (or `RunicApplicationFrontendCodegenRuntime`), also without a frontend; otherwise [`RUNICBRIDGE084`](diagnostics.md#runicbridge084). A frontend that declares `@runic-artifex/views` uses its own emitter, so it must be 0.24 or later; the build installs the frontend's packages before it generates the clients. A publish from a web bundle needs neither |
-| `Runic.Desktop.NativeServer` shipped `librunic_server.*` and `runic_server.*`, C ABI 5 | `librax_server.*` and `rax_server.*`, C functions `rax_server_*`, ABI 6. A `RunicDesktopNativeServerLibraryDirectory` holds the new names; an application's own Rust library depends on `runic-artifex-server` at `v0.24.0` and names it with `use rax_server as _;` ([NativeAOT and an application's own Rust library](../packages/dotnet/Runic.Desktop.NativeServer/README.md#nativeaot-and-an-applications-own-rust-library)) |
+| The .NET generator wrote the TypeScript clients | `@runic-artifex/views/codegen` writes them from the contract IR, run with Node.js or Bun, so a project with `RunicApplicationFrontendGenerationEnabled=true` needs `node` or `bun` on `PATH` (or `RunicApplicationFrontendCodegenRuntime`), also without a frontend; otherwise [`RUNICBRIDGE084`](diagnostics.md#raxbridge084). A frontend that declares `@runic-artifex/views` uses its own emitter, so it must be 0.24 or later; the build installs the frontend's packages before it generates the clients. A publish from a web bundle needs neither |
+| `Runic.Desktop.NativeServer` shipped `librunic_server.*` and `runic_server.*`, C ABI 5 | `librax_server.*` and `rax_server.*`, C functions `rax_server_*`, ABI 6. A `RunicDesktopNativeServerLibraryDirectory` holds the new names; an application's own Rust library depends on `runic-artifex-server` at `v0.24.0` and names it with `use rax_server as _;` ([NativeAOT and an application's own Rust library](../packages/dotnet/RunicArtifex.Desktop.NativeServer/README.md#nativeaot-and-an-applications-own-rust-library)) |
 | `AssetArchive` readers accepted Deflate64 entries, CRC-32 mismatches, a non-UTF-8 manifest, duplicate manifest members and numeric `cacheMode` values | They follow the [reader rules](../specs/assets/archive-v1.md#reader-rules) and reject such archives with `InvalidDataException`. Archives that the packer and `AssetArchive.Write*` write are unaffected; write another tool's Deflate64 archive again with the packer |
-| `[RunicInclude]` was not read | With `[RunicPublication(RunicPublicationMode.Explicit)]` only marked members are published. `[RunicInclude]` with `[RunicIgnore]` is error `RUNICBRIDGE077`, on a field, static, non-public or inherited property or an indexer warning `RUNICBRIDGE078` ([Which members are published](../packages/dotnet/Runic.Application.Views/README.md#which-members-are-published)) |
-| A client library's frontend package was not built (`RunicApplicationFrontendBuildEnabled` `false` in a library) | It is `auto`: a package with a `build` script builds, and installs its packages for that. Set `false` to keep building it yourself. A frontend in a Bun, npm or pnpm workspace installs once at the workspace root, with the root's lock file and package manager ([JavaScript workspaces](../packages/dotnet/Runic.Application.Views/README.md#javascript-workspaces)) |
+| `[RunicInclude]` was not read | With `[RunicPublication(RunicPublicationMode.Explicit)]` only marked members are published. `[RunicInclude]` with `[RunicIgnore]` is error `RUNICBRIDGE077`, on a field, static, non-public or inherited property or an indexer warning `RUNICBRIDGE078` ([Which members are published](../packages/dotnet/RunicArtifex.Application.Views/README.md#which-members-are-published)) |
+| A client library's frontend package was not built (`RunicApplicationFrontendBuildEnabled` `false` in a library) | It is `auto`: a package with a `build` script builds, and installs its packages for that. Set `false` to keep building it yourself. A frontend in a Bun, npm or pnpm workspace installs once at the workspace root, with the root's lock file and package manager ([JavaScript workspaces](../packages/dotnet/RunicArtifex.Application.Views/README.md#javascript-workspaces)) |
 | `dotnet runic dev` ran the Window without a launch profile | It uses the first `Project` profile of `Properties/launchSettings.json`, as `dotnet run` does, and passes both the project's `StartArguments` and the profile's `commandLineArgs` (`RAPPDEV1020`). `--no-launch-profile` restores 0.23's behaviour |
 | `dotnet runic dev` turned the frontend build off for every project it built | It names its project in `RunicApplicationFrontendDevSessionProject`, and the build installs the frontend packages; with `--no-build` missing packages stop `dev` with `RAPPDEV1008`. Views targets older than the tool warn with `RAPPDEV1019` |
 | `@runic-artifex/views` compared a `hello` reply's version only for `Runic.Application.Views` | It compares the reply's `release`, whatever the producer is called, and names the producer in the message. For the 0.25 rename window, routes that start with `rax.` are reserved, and the menu bar is also served as `rax.menu-bar` ([rename window](../specs/application/README.md#rename-window)) |
@@ -1782,9 +1782,9 @@ Applications created from the 0.23 template keep working. These rows bring one u
 
 | 0.23 | 0.24 |
 | --- | --- |
-| `.vscode/tasks.json`: the `dotnet runic dev` tasks' pattern files a copy of a failure under `dev`'s sentence "…, so dev did not start: …" | A file that holds no `": "` and a subcategory without a colon; copy the `problemMatcher` from a new project ([IDE contract](../tools/dotnet-runic/README.md#ide-contract)) |
+| `.vscode/tasks.json`: the `dotnet runic dev` tasks' pattern files a copy of a failure under `dev`'s sentence "…, so dev did not start: …" | A file that holds no `": "` and a subcategory without a colon; copy the `problemMatcher` from a new project ([IDE contract](../tools/RunicArtifex.Tool/README.md#ide-contract)) |
 | An argument for Debug builds only, such as `/mock`, in the launch profile's `commandLineArgs` | In `StartArguments` in a Debug-conditioned `PropertyGroup`, which `dotnet run`, `dev`, Visual Studio and Runic DevKit read ([Arguments for Debug builds](debugging.md#arguments-for-debug-builds)) |
 | Translations: `dotnet-runic-translations`, `Runic.Translations`, `.Build` and `@runic-artifex/vite-plugin-runic-translations` 0.15.1 | 0.16.0 |
-| One project | `--library <Name>` creates a solution with the application and a client library ([`dotnet new runic-app --library`](../eng/release/notes/0.24.0.md#a-solution-with-a-client-library-dotnet-new-runic-app---library)); an existing application adds one as [Share ViewModels and their clients through a library](../packages/dotnet/Runic.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library) describes |
+| One project | `--library <Name>` creates a solution with the application and a client library ([`dotnet new runic-app --library`](../eng/release/notes/0.24.0.md#a-solution-with-a-client-library-dotnet-new-runic-app---library)); an existing application adds one as [Share ViewModels and their clients through a library](../packages/dotnet/RunicArtifex.Application.Views/README.md#share-viewmodels-and-their-clients-through-a-library) describes |
 
 Details: 0.24.0 [Upgrading from 0.23](../eng/release/notes/0.24.0.md#upgrading-from-023).

@@ -23,7 +23,7 @@ const show = (value: unknown) => redact(JSON.stringify(value) ?? "undefined");
 const LINE = /^(?:RUNIC|RAX)_APPLICATION_(URL|WINDOW|OPENED|DEBUG_ENDPOINT|DEBUG_ENDPOINT_CLOSED)=(.*)$/; // rax-rename: keep
 
 // The Runic variables of the profile, without their prefix. A scenario names a variable by its 0.25 name (RAX_); the
-// driver sets it in both spellings, since a host for 0.24 reads the RUNIC_ name and a host for 0.25 only the RAX_ name
+// driver sets it in both spellings, since a host for 0.24 reads the RAX_ name and a host for 0.25 only the RAX_ name
 // (development-host-profile.md, "Names"), and removes every one the scenario does not set, so the adapter's own
 // environment does not decide a case.
 export const PROFILE_VARIABLES = [

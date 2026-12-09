@@ -1,5 +1,5 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "page.appearance-change.v1",
   "contract": {"id":"desktop-application","version":1},
   "set": "page",

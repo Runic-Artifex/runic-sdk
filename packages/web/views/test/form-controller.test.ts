@@ -172,7 +172,7 @@ test("commitAllFields writes the page's pause drafts, and a window close writes 
   step.dispose();
 
   const host = globalThis as unknown as Record<symbol, { dispose?: () => void } | undefined>;
-  const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+  const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
   host[runtimeKey]?.dispose?.();
   delete host[runtimeKey];
   const bridge = installMockBridge(createMockBridge());
@@ -290,7 +290,7 @@ test("a controller dropped without dispose leaves the page's fields once collect
     return controller === undefined ? [] : [`#${index} (editing: ${controller.current.editing})`];
   });
   assert.fail(`${liveFieldCount()} fields remain of ${before} after ${wait.rounds} forced collections in ${Math.round(wait.elapsedMs)} ms. `
-    + "The page's field set (Symbol.for(\"runic.views.fields/2\")) holds each field's entry only through a WeakRef, and the controller keeps no "
+    + "The page's field set (Symbol.for(\"rax.views.fields/2\")) holds each field's entry only through a WeakRef, and the controller keeps no "
     + "reference to its entry (the entry refers to the controller, not back), so a timer, a pending write or a subscription of a controller cannot "
     + "hold it: what keeps it is a reference outside the package, such as a stack or register slot the collector scans conservatively. "
     + (reachable.length > 0
@@ -300,7 +300,7 @@ test("a controller dropped without dispose leaves the page's fields once collect
 
 test("field-flush/1: the page writes its pause drafts and answers flush; a keyboard shortcut writes them too (C2 review)", async () => {
   const host = globalThis as unknown as Record<symbol, { dispose?: () => void } | undefined>;
-  const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+  const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
   host[runtimeKey]?.dispose?.();
   delete host[runtimeKey];
   const bridge = installMockBridge(createMockBridge());

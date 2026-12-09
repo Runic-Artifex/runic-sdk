@@ -1,0 +1,62 @@
+{
+  "format": "rax.views.contract-ir/1",
+  "producer": {
+    "language": "csharp",
+    "tool": "RunicArtifex.Application.Views.Codegen",
+    "unit": "RunicArtifex.Application.Testing.Tests"
+  },
+  "views": [
+    {
+      "id": "RunicArtifex.Application.Testing.Tests.NavShellViewModel",
+      "name": "NavShell",
+      "route": "navShell",
+      "fingerprint": "<fingerprint>",
+      "kinds": [
+        "navShell"
+      ],
+      "members": [
+        {
+          "name": "Main",
+          "wire": "main",
+          "doc": "The main content; the navigator changes it.",
+          "kind": "content",
+          "pages": [
+            {
+              "view": "RunicArtifex.Application.Testing.Tests.ReactiveNavEditorViewModel",
+              "name": "ReactiveNavEditor",
+              "kind": "reactiveNavEditor"
+            },
+            {
+              "view": "RunicArtifex.Application.Testing.Tests.NavEditorViewModel",
+              "name": "NavEditor",
+              "kind": "navEditor"
+            },
+            {
+              "view": "RunicArtifex.Application.Testing.Tests.NavHomeViewModel",
+              "name": "NavHome",
+              "kind": "navHome"
+            },
+            {
+              "view": "RunicArtifex.Application.Testing.Tests.NavLogPageViewModel",
+              "name": "NavLogPage",
+              "kind": "navLogPage"
+            },
+            {
+              "view": "RunicArtifex.Application.Testing.Tests.NavTabbedPageViewModel",
+              "name": "NavTabbedPage",
+              "kind": "navTabbedPage"
+            }
+          ],
+          "nullable": true,
+          "region": true
+        }
+      ],
+      "commands": []
+    }
+  ],
+  "types": {},
+  "sourceFiles": {
+    "RunicArtifex.Application.Testing.Tests.NavShellViewModel": "tests/dotnet/RunicArtifex.Application.Testing.Tests/NavigationFixture.cs",
+    "RunicArtifex.Application.Testing.Tests.NavShellViewModel/state/main": "tests/dotnet/RunicArtifex.Application.Testing.Tests/NavigationFixture.cs"
+  }
+}

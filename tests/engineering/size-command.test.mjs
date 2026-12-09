@@ -7,13 +7,13 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = resolve(fileURLToPath(new URL("../..", import.meta.url)));
-const cli = resolve(root, `tools/dotnet-runic/bin/${process.env.CONFIGURATION ?? "Debug"}/net10.0/dotnet-runic.dll`);
+const cli = resolve(root, `tools/RunicArtifex.Tool/bin/${process.env.CONFIGURATION ?? "Debug"}/net10.0/RunicArtifex.Tool.dll`);
 const rid = `${({ linux: "linux", darwin: "osx", win32: "win" })[process.platform]}-${process.arch}`;
 
 // Invokes the built CLI (bun run build) and publishes a temporary probe project.
 test("size preserves failed verification, publish failures and existing evidence", { timeout: 180000 }, () => {
-  assert.ok(existsSync(cli), `Build tools/dotnet-runic first: ${cli} is missing.`);
-  const directory = mkdtempSync(join(tmpdir(), "runic-size-acceptance-"));
+  assert.ok(existsSync(cli), `Build tools/RunicArtifex.Tool first: ${cli} is missing.`);
+  const directory = mkdtempSync(join(tmpdir(), "rax-size-acceptance-"));
   try {
     const project = join(directory, "Probe.csproj");
     const code = join(directory, "Program.cs");
@@ -35,7 +35,7 @@ test("size preserves failed verification, publish failures and existing evidence
     assert.equal(failed.status, 1, failed.stdout + failed.stderr);
     const original = readFileSync(report, "utf8");
     const measured = JSON.parse(original);
-    assert.equal(measured.schema, "runic.size/2");
+    assert.equal(measured.schema, "rax.size/2");
     assert.match(measured.createdAt, /Z$/);
     assert.ok(Array.isArray(measured.installedRuntimes) && measured.installedRuntimes.every(runtime => runtime.name && "version" in runtime));
     assert.ok(existsSync(measured.publishLogPath));
@@ -49,14 +49,14 @@ test("size preserves failed verification, publish failures and existing evidence
     assert.ok(measured.buildOperatingSystem);
     // An existing report is a conflict with earlier evidence: a command failure, exit code 1.
     assert.equal(invoke(report).status, 1, "Existing reports must be rejected");
-    // A failed verification still reports its runic.application.tool.size/1 payload, in fault.data.
+    // A failed verification still reports its rax.application.tool.size/1 payload, in fault.data.
     const jsonReport = join(directory, "json-report.json");
     const json = invoke(jsonReport, ["--format", "json"]);
     assert.equal(json.status, 1, json.stderr);
     const envelope = JSON.parse(json.stdout);
     assert.equal(envelope.success, false);
-    assert.equal(envelope.fault.code, "RAPPCLI1000");
-    assert.equal(envelope.fault.data.type, "runic.application.tool.size/1");
+    assert.equal(envelope.fault.code, "RAXTOOL1000");
+    assert.equal(envelope.fault.data.type, "rax.application.tool.size/1");
     assert.equal(envelope.fault.data.payload.report, jsonReport);
     assert.equal(envelope.fault.data.payload.verification.status, "failed");
     assert.equal(envelope.fault.data.payload.totalBytes, JSON.parse(readFileSync(jsonReport, "utf8")).totalBytes);
@@ -79,21 +79,21 @@ const size = (directory, args) => {
   return result;
 };
 
-// W319-003 cli-10: the default report was always runic-size.json, so a second run without --report failed.
+// W319-003 cli-10: the default report was always rax-size.json, so a second run without --report failed.
 test("size without --report writes a new report each run", { timeout: 180000 }, () => {
-  assert.ok(existsSync(cli), `Build tools/dotnet-runic first: ${cli} is missing.`);
-  const directory = mkdtempSync(join(tmpdir(), "runic-size-default-"));
+  assert.ok(existsSync(cli), `Build tools/RunicArtifex.Tool first: ${cli} is missing.`);
+  const directory = mkdtempSync(join(tmpdir(), "rax-size-default-"));
   try {
     writeFileSync(join(directory, "Probe.csproj"), '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup></Project>');
     writeFileSync(join(directory, "Program.cs"), 'System.Console.WriteLine("size probe");');
-    const reports = () => readdirSync(directory).filter(name => /^runic-size-.+\.json$/.test(name)).sort();
+    const reports = () => readdirSync(directory).filter(name => /^rax-size-.+\.json$/.test(name)).sort();
     for (const run of [1, 2]) {
       const result = size(directory, ["--runtime", rid, "--no-aot"]);
       assert.equal(result.status, 0, result.stdout + result.stderr);
       assert.equal(reports().length, run, reports().join(", "));
     }
     for (const name of reports()) {
-      assert.match(name, new RegExp(`^runic-size-${rid}-\\d{8}T\\d{6}Z(-\\d+)?\\.json$`));
+      assert.match(name, new RegExp(`^rax-size-${rid}-\\d{8}T\\d{6}Z(-\\d+)?\\.json$`));
       const report = JSON.parse(readFileSync(join(directory, name), "utf8"));
       assert.ok(existsSync(report.archivePath) && report.archivePath.startsWith(join(directory, name.slice(0, -".json".length))), report.archivePath);
     }
@@ -102,13 +102,13 @@ test("size without --report writes a new report each run", { timeout: 180000 }, 
 
 // W319-003 cli-07: an MSBuild evaluation failure is a failed command (exit code 1), not a usage error (2).
 test("size reports a project MSBuild cannot evaluate as a command failure", { timeout: 120000 }, () => {
-  assert.ok(existsSync(cli), `Build tools/dotnet-runic first: ${cli} is missing.`);
-  const directory = mkdtempSync(join(tmpdir(), "runic-size-evaluation-"));
+  assert.ok(existsSync(cli), `Build tools/RunicArtifex.Tool first: ${cli} is missing.`);
+  const directory = mkdtempSync(join(tmpdir(), "rax-size-evaluation-"));
   try {
     writeFileSync(join(directory, "Broken.csproj"), '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup>');
     const result = size(directory, ["--project", join(directory, "Broken.csproj"), "--runtime", rid, "--format", "json"]);
     assert.equal(result.status, 1, result.stdout + result.stderr);
-    assert.match(result.stdout, /"code": ?"RAPPSIZE1004"/);
+    assert.match(result.stdout, /"code": ?"RAXSIZE1004"/);
     assert.deepEqual(readdirSync(directory), ["Broken.csproj"], "Nothing is written before the settings are known.");
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });

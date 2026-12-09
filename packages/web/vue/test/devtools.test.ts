@@ -31,8 +31,8 @@ async function until(check: () => boolean | Promise<boolean>): Promise<void> {
 afterEach(() => {
   devtools.stopPageModel();
   delete host["__VUE_DEVTOOLS_GLOBAL_HOOK__"];
-  delete host[Symbol.for("runic.views.inspector")];
-  delete host[Symbol.for("runic.views.calls")];
+  delete host[Symbol.for("rax.views.inspector")];
+  delete host[Symbol.for("rax.views.calls")];
 });
 
 async function notes() {
@@ -64,12 +64,12 @@ function fakeApi() {
     },
   };
   const tree = (filter = "") => {
-    const payload = { inspectorId: "runic-views", filter, rootNodes: [] as unknown[] };
+    const payload = { inspectorId: "rax-views", filter, rootNodes: [] as unknown[] };
     handlers.tree!(payload as never);
     return payload.rootNodes;
   };
   const state = (nodeId: string) => {
-    const payload = { inspectorId: "runic-views", nodeId, state: undefined as unknown };
+    const payload = { inspectorId: "rax-views", nodeId, state: undefined as unknown };
     handlers.state!(payload as never);
     return payload.state as Record<string, { key: string; value: unknown }[]>;
   };
@@ -91,16 +91,16 @@ describe("Vue DevTools", () => {
     await until(() => fake.descriptors.length > 0);
     expect(fake.descriptors).toHaveLength(1);
     expect(fake.descriptors[0]).toMatchObject({ id: "dev.runic-artifex.views", label: "Runic Views", app });
-    expect(fake.recorded.inspectors).toEqual([expect.objectContaining({ id: "runic-views", label: "Runic Views" })]);
-    expect(fake.recorded.layers).toEqual([expect.objectContaining({ id: "runic-bridge-calls", label: "Runic Bridge calls" })]);
+    expect(fake.recorded.inspectors).toEqual([expect.objectContaining({ id: "rax-views", label: "Runic Views" })]);
+    expect(fake.recorded.layers).toEqual([expect.objectContaining({ id: "rax-bridge-calls", label: "Runic Bridge calls" })]);
 
     const { connect } = await notes();
     const client = await connect();
     await client.command("save");
     await client.command("fail").catch(() => undefined);
-    await until(() => fake.recorded.sent.includes("tree runic-views") && (fake.state("notes")["Recent calls"]?.length ?? 0) === 2);
+    await until(() => fake.recorded.sent.includes("tree rax-views") && (fake.state("notes")["Recent calls"]?.length ?? 0) === 2);
 
-    expect(fake.recorded.sent).toContain("tree runic-views");
+    expect(fake.recorded.sent).toContain("tree rax-views");
     const [node] = fake.tree() as { id: string; label: string; tags: { label: string }[] }[];
     expect(node).toMatchObject({ id: "notes", label: "NotesViewModel" });
     expect(node!.tags.map(tag => tag.label)).toContain("notes");
@@ -114,7 +114,7 @@ describe("Vue DevTools", () => {
     expect(calls[0]!.value).toMatchObject({ outcome: "error", error: expect.stringContaining("The save failed.") });
     expect(calls[1]!.value).toMatchObject({ outcome: "ok" });
 
-    const events = fake.recorded.events.filter(event => event.layerId === "runic-bridge-calls").map(event => event.event);
+    const events = fake.recorded.events.filter(event => event.layerId === "rax-bridge-calls").map(event => event.event);
     expect(events.map(event => `${event["title"]} ${event["subtitle"]}`)).toEqual([
       "command NotesViewModel.save start", "command NotesViewModel.save ok",
       "command NotesViewModel.fail start", "command NotesViewModel.fail error",
@@ -133,7 +133,7 @@ describe("Vue DevTools", () => {
     devtools.attachDevtools(app, (async () => { loaded++; return fakeApi().load(); }) as never);
     await tick();
     expect(loaded).toBe(0);
-    expect(Symbol.for("runic.views.calls") in host).toBe(false);
+    expect(Symbol.for("rax.views.calls") in host).toBe(false);
   });
 
   test("useView of the development build registers the plugin with @vue/devtools-api, whose kit runs it", async () => {
@@ -165,8 +165,8 @@ describe("Vue DevTools", () => {
       expect(ours.map(([descriptor]) => descriptor["id"])).toEqual(["dev.runic-artifex.views"]);
       kit.callDevToolsPluginSetupFn(ours[0]!, app);
       // The kit adds the inspector through its asynchronous hooks.
-      await until(() => Boolean(kit.getInspector("runic-views")));
-      const read = () => kit.devtools.ctx.api.getInspectorTree({ inspectorId: "runic-views", filter: "" });
+      await until(() => Boolean(kit.getInspector("rax-views")));
+      const read = () => kit.devtools.ctx.api.getInspectorTree({ inspectorId: "rax-views", filter: "" });
       await until(async () => (await read()).length > 0);
       const tree = await read();
       // The View connected before DevTools ran the plugin, and is open.
@@ -185,8 +185,8 @@ describe("Vue DevTools", () => {
     app.mount(document.body.appendChild(document.createElement("div")));
     await nextTick();
     await tick(50);
-    expect(Symbol.for("runic.views.inspector") in host).toBe(false);
-    expect(Symbol.for("runic.views.calls") in host).toBe(false);
+    expect(Symbol.for("rax.views.inspector") in host).toBe(false);
+    expect(Symbol.for("rax.views.calls") in host).toBe(false);
     app.unmount();
   });
 

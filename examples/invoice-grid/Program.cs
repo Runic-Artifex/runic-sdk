@@ -1,11 +1,11 @@
 using InvoiceGrid;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
 
 var services = new ServiceCollection();
 services.AddScoped<InvoiceViewModel>();
-services.AddRunicViews();
+services.AddRaxViews();
 
 using var provider = services.BuildServiceProvider(new ServiceProviderOptions
 {
@@ -13,7 +13,7 @@ using var provider = services.BuildServiceProvider(new ServiceProviderOptions
     ValidateOnBuild = true
 });
 
-return RunicCsWebUiHost.Run(provider, async host =>
+return RaxCsWebUiHost.Run(provider, async host =>
 {
     await using var window = await host.OpenWindowAsync<InvoiceWindow>();
     await window.WaitForCloseAsync();

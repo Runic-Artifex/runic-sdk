@@ -1,6 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
 
 namespace NotesWindowViews;
 
@@ -18,7 +18,7 @@ internal static class ViewLifetimeCheck
         // Like a real window, the session binds the shell to the window's model context. A
         // shell without one serializes its bridge with a lock instead of model turns, and a
         // navigation commit that publishes the shell could then deadlock with a snapshot.
-        using var content = new WindowContentSession(transport, new WindowContentSessionOptions { ViewLocator = scope.ServiceProvider.GetRequiredService<IRunicViewLocator>(), RootModel = vm, ModelContext = scope.ServiceProvider.GetRequiredService<IRunicModelContext>() });
+        using var content = new WindowContentSession(transport, new WindowContentSessionOptions { ViewLocator = scope.ServiceProvider.GetRequiredService<IRaxViewLocator>(), RootModel = vm, ModelContext = scope.ServiceProvider.GetRequiredService<IRaxModelContext>() });
         var factory = scope.ServiceProvider.GetRequiredService<
             Func<IBridgeTransport, WindowContentSession, ShellViewModel, IDisposable>>();
         using (factory(transport, content, vm))
@@ -34,7 +34,7 @@ internal static class ViewLifetimeCheck
                     throw new InvalidOperationException("Two window scopes share a ShellViewModel.");
                 using var secondNative = new ProbeTransport();
                 var secondTransport = secondNative;
-                using var secondContent = new WindowContentSession(secondTransport, new WindowContentSessionOptions { ViewLocator = secondScope.ServiceProvider.GetRequiredService<IRunicViewLocator>(), RootModel = secondVm, ModelContext = secondScope.ServiceProvider.GetRequiredService<IRunicModelContext>() });
+                using var secondContent = new WindowContentSession(secondTransport, new WindowContentSessionOptions { ViewLocator = secondScope.ServiceProvider.GetRequiredService<IRaxViewLocator>(), RootModel = secondVm, ModelContext = secondScope.ServiceProvider.GetRequiredService<IRaxModelContext>() });
                 var secondFactory = secondScope.ServiceProvider.GetRequiredService<
                     Func<IBridgeTransport, WindowContentSession, ShellViewModel, IDisposable>>();
                 using (secondFactory(secondTransport, secondContent, secondVm))

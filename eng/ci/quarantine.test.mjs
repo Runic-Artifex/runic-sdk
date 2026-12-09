@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { command, gate, listPath, load, outcome, quarantineJobs, selected, validate } from './quarantine.mjs';
 
-// A real test in a project that sets RunicFlakyTests.
-const entry = { issue: 1273, job: 'native', legs: ['linux-x64'], project: 'tests/dotnet/Runic.Desktop.Tests', class: 'BrowserHostTests',
+// A real test in a project that sets RaxFlakyTests.
+const entry = { issue: 1273, job: 'native', legs: ['linux-x64'], project: 'tests/dotnet/RunicArtifex.Desktop.Tests', class: 'BrowserHostTests',
   method: 'OwnsChromiumProcessProfileRestartAndNaturalExit' };
 
 test('the committed quarantine list is valid', () => {
@@ -21,7 +21,7 @@ test('an entry without an issue, with a closed issue or naming no test is reject
   assert.match(validate([{ ...entry, job: 'templates' }])[0], new RegExp(`job must be one of ${quarantineJobs.join(', ')}`));
   assert.match(validate([{ ...entry, method: 'NoSuchTest' }])[0], /has no BrowserHostTests\.NoSuchTest/);
   assert.match(validate([{ ...entry, project: 'tests/dotnet/Nothing' }])[0], /is not a test project/);
-  assert.match(validate([{ ...entry, project: 'tests/dotnet/Runic.Assets.Tests', class: 'X' }])[0], /does not set RunicFlakyTests/);
+  assert.match(validate([{ ...entry, project: 'tests/dotnet/RunicArtifex.Assets.Tests', class: 'X' }])[0], /does not set RaxFlakyTests/);
   assert.match(validate([entry, entry])[0], /listed twice/);
   assert.match(validate([{ ...entry, legs: [] }])[0], /legs is a list/);
 });
@@ -39,7 +39,7 @@ test('a job and leg run their quarantined tests on their own, and the outcome is
   assert.deepEqual(selected([entry, windows], 'native', 'linux-x64'), [entry, windows]);
   assert.deepEqual(selected([entry], 'managed', 'linux-x64'), []);
   assert.deepEqual(command({ ...entry, wrapper: ['xvfb-run', '-a'], arguments: ['--timeout', '3m'] }), ['xvfb-run', '-a', 'dotnet', 'run', '--project',
-    'tests/dotnet/Runic.Desktop.Tests', '-c', 'Release', '--', '--treenode-filter', '/*/*/BrowserHostTests/OwnsChromiumProcessProfileRestartAndNaturalExit',
+    'tests/dotnet/RunicArtifex.Desktop.Tests', '-c', 'Release', '--', '--treenode-filter', '/*/*/BrowserHostTests/OwnsChromiumProcessProfileRestartAndNaturalExit',
     '--output', 'detailed', '--timeout', '3m']);
   // The failure text of the linux-x64 sighting of 2026-11-19 (#1273).
   const failed = outcome(entry, { status: 2, output: 'failed OwnsChromiumProcessProfileRestartAndNaturalExit (8s 1ms)\n'

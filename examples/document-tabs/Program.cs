@@ -1,9 +1,9 @@
 using DocumentTabs;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Views;
-using Runic.Application.Views.CsWebUi;
-using Runic.Platform;
-using Runic.Platform.Runtime;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.CsWebUi;
+using RunicArtifex.Platform;
+using RunicArtifex.Platform.Runtime;
 
 // One running instance: a second launch, such as `document-tabs document-tabs://documents/2/info` from a registered URL
 // scheme, forwards its arguments to it and ends.
@@ -21,15 +21,15 @@ var opens = ApplicationInstance.CreateOpenRequests(new DesktopOpenOptions([Docum
 var stateFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RunicArtifex", "DocumentTabs", "navigation.json");
 using var provider = new ServiceCollection()
     .AddDocumentTabs(stateFile)
-    .AddRunicViews()
+    .AddRaxViews()
     .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
 
 // The main thread waits for WebUI while the application runs; Run cleans up WebUI's native state at the end.
 try
 {
-    return RunicCsWebUiHost.Run(provider, async host =>
+    return RaxCsWebUiHost.Run(provider, async host =>
     {
-        await using var window = await host.OpenWindowAsync<DocumentsWindow>(new RunicWindowOptions { Width = 900, Height = 640 });
+        await using var window = await host.OpenWindowAsync<DocumentsWindow>(new RaxWindowOptions { Width = 900, Height = 640 });
         var documents = window.DataContext!;
         await documents.RestoreNavigationAsync();
 

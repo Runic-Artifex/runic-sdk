@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "values.enums-and-json",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "values",
   "description": "enum names are compared exactly; json is any value of the JSON profile.",
   "cases": [

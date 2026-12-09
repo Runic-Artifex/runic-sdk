@@ -1,7 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 public sealed class NoteDetailViewModel : ObservableObject, INavigationInitialize<int>, INavigationDepartureGuard
 {

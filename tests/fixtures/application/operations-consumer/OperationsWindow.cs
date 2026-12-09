@@ -1,5 +1,5 @@
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace OperationsConsumer;
 
-public sealed partial class OperationsWindow : RunicWindow<OperationsViewModel>;
+public sealed partial class OperationsWindow : RaxWindow<OperationsViewModel>;

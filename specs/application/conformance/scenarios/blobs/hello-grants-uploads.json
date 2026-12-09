@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "blobs.hello-grants-uploads.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "blobs",
   "roles": ["producer"],
   "description": "A hello that lists blobs/1 is answered with the connection's upload grant: the URL the page uploads files to, the connection's token and the window's upload limit. A connection that does not list the feature gets no grant.",
@@ -26,7 +26,7 @@
         "implementation": {"name":{"$any":"string","default":"conformance-producer"},"version":{"$any":"string","default":"1.0.0"}},
         "features": {"$any":"array","default":["blobs/1"]},
         "blobs": {
-          "upload": {"$any":"string","default":"http://conformance.test/_runic/upload"},
+          "upload": {"$any":"string","default":"http://conformance.test/_rax/upload"},
           "token": {"$any":"string","default":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"},
           "maximumBytes": 268435456
         }

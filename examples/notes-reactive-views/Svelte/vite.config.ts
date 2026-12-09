@@ -2,12 +2,12 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { svelte } from "@sveltejs/vite-plugin-svelte";
 
-const webuiOrigin = process.env.RUNIC_WEBUI_ORIGIN;
-const devOrigin = process.env.RUNIC_DEV_ORIGIN;
+const webuiOrigin = process.env.RAX_WEBUI_ORIGIN;
+const devOrigin = process.env.RAX_DEV_ORIGIN;
 
 export default defineConfig({
   plugins: [svelte(), ...(devOrigin ? [{
-    name: "runic-dev-reload",
+    name: "rax-dev-reload",
     apply: "serve" as const,
     transformIndexHtml: () => [{ tag: "script", attrs: { type: "module", src: "/src/dev-reload.ts" } }],
   }] : [])],
@@ -18,7 +18,7 @@ export default defineConfig({
     fs: { allow: [fileURLToPath(new URL("../../..", import.meta.url))] },
     proxy: {
       ...(webuiOrigin ? { "/webui.js": webuiOrigin } : {}),
-      ...(devOrigin ? { "/__runic_dev": devOrigin } : {}),
+      ...(devOrigin ? { "/__rax_dev": devOrigin } : {}),
     },
   },
 });

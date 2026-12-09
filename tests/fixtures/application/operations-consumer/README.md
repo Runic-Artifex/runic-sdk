@@ -14,10 +14,10 @@ bun tests/fixtures/application/operations-consumer/package-smoke.mjs
 The existing Linux package-consumer CI job runs these focused journeys:
 
 - Shared DTOs have no Runic dependency. An unconditional computed `[JsonIgnore]`
-  property leaves the contract by default, and `[assembly: RunicIncludeJsonIgnored]`
+  property leaves the contract by default, and `[assembly: RaxIncludeJsonIgnored]`
   keeps it (generation then rejects it); conditional JSON rules and root model
   members remain in the contract.
-- A `[RunicCommandKey]` command whose parameter has no wire form takes the
+- A `[RaxCommandKey]` command whose parameter has no wire form takes the
   resolver's key in the generated client (`archiveEntry(entryId: bigint)`);
   `canArchiveEntry` follows the resolution, and an unknown key rejects with
   reason `unresolved-key`.
@@ -53,5 +53,5 @@ Successful shutdown prints `OPERATIONS_ACCEPTED_WORK_DRAINED`.
 opening a browser. `--keep` retains the external application for investigation.
 The runner removes its temporary source/build tree and candidate package cache
 entries by default. Third-party NuGet packages and the .NET CLI home use the stable
-external cache at `~/.cache/runic-package-consumers/operations`; override it with
-`RUNIC_OPERATIONS_CONSUMER_CACHE` when needed. npm uses its existing user cache.
+external cache at `~/.cache/rax-package-consumers/operations`; override it with
+`RAX_OPERATIONS_CONSUMER_CACHE` when needed. npm uses its existing user cache.

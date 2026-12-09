@@ -1,5 +1,5 @@
 {
-  "format": "runic.views.contract-ir/1",
+  "format": "rax.views.contract-ir/1",
   "producer": {
     "language": "rust",
     "tool": "test",

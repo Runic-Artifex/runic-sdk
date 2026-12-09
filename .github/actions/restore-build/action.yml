@@ -19,4 +19,4 @@ runs:
     - name: Restore external NuGet dependencies
       if: inputs.nuget == 'true'
       shell: bash
-      run: dotnet restore RunicSdk.Core.slnx --locked-mode
+      run: dotnet restore RunicArtifexSdk.Core.slnx --locked-mode

@@ -3,9 +3,9 @@ import { access, readFile, writeFile } from "node:fs/promises";
 import { isAbsolute, posix, relative, resolve, sep } from "node:path";
 import type { Adapter } from "@sveltejs/kit";
 
-export type RunicSvelteKitMode = "prerendered" | "spa";
+export type RaxSvelteKitMode = "prerendered" | "spa";
 
-interface RunicSvelteKitSharedOptions {
+interface RaxSvelteKitSharedOptions {
   /** Emits an entrypoint relocatable under a generated Runic Desktop surface namespace. Defaults to false. */
   readonly desktop?: boolean;
   /** The output directory for pages and assets. Defaults to `build`. */
@@ -17,7 +17,7 @@ interface RunicSvelteKitSharedOptions {
 }
 
 /** A prerendered application: every page is an HTML file. */
-export interface RunicSvelteKitPrerenderedOptions extends RunicSvelteKitSharedOptions {
+export interface RaxSvelteKitPrerenderedOptions extends RaxSvelteKitSharedOptions {
   readonly mode?: "prerendered";
   /**
    * The output-relative HTML file the host opens, for a multi-page application. Defaults to the
@@ -28,7 +28,7 @@ export interface RunicSvelteKitPrerenderedOptions extends RunicSvelteKitSharedOp
 }
 
 /** A single-page application: one fallback HTML file renders every route in the browser. */
-export interface RunicSvelteKitSpaOptions extends RunicSvelteKitSharedOptions {
+export interface RaxSvelteKitSpaOptions extends RaxSvelteKitSharedOptions {
   readonly mode: "spa";
   /** The output-relative fallback HTML file, which is also the entrypoint. Defaults to `200.html`. */
   readonly fallback?: string;
@@ -36,12 +36,12 @@ export interface RunicSvelteKitSpaOptions extends RunicSvelteKitSharedOptions {
 }
 
 /**
- * Options of {@link runicAdapter}. The mode decides which fields apply, so a field the mode would
+ * Options of {@link raxAdapter}. The mode decides which fields apply, so a field the mode would
  * ignore, such as `fallback` without `mode: "spa"`, does not type-check.
  */
-export type RunicSvelteKitAdapterOptions = RunicSvelteKitPrerenderedOptions | RunicSvelteKitSpaOptions;
+export type RaxSvelteKitAdapterOptions = RaxSvelteKitPrerenderedOptions | RaxSvelteKitSpaOptions;
 
-export function runicAdapter(options: RunicSvelteKitAdapterOptions = {}): Adapter {
+export function raxAdapter(options: RaxSvelteKitAdapterOptions = {}): Adapter {
   const mode = options.mode ?? "prerendered";
   const desktop = options.desktop ?? false;
   const out = options.out ?? "build";
@@ -87,14 +87,14 @@ async function makeDesktopEntrypointRelocatable(
 ): Promise<void> {
   const file = resolve(out, entrypoint);
   const html = await readFile(file, "utf8");
-  if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*runic-desktop\.js["'][^>]*>/i.test(html)) {
+  if (/<script\b[^>]*\bsrc\s*=\s*["'][^"']*rax-desktop\.js["'][^>]*>/i.test(html)) {
     throw new Error(
-      "The Runic SvelteKit Desktop adapter owns bootstrap insertion; remove the manual runic-desktop.js script.",
+      "The Runic SvelteKit Desktop adapter owns bootstrap insertion; remove the manual rax-desktop.js script.",
     );
   }
   const normalizedEntrypoint = entrypoint.replaceAll("\\", "/");
   const entryDirectory = posix.dirname(normalizedEntrypoint);
-  const bootstrapPath = toDocumentRelativePath(posix.relative(entryDirectory, "runic-desktop.js"));
+  const bootstrapPath = toDocumentRelativePath(posix.relative(entryDirectory, "rax-desktop.js"));
   let relocatable = html;
   if (appDir !== undefined) {
     const absolutePrefix = `/${appDir}/`;

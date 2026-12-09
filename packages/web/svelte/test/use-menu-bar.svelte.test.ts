@@ -2,15 +2,15 @@
 
 import { flushSync, mount, unmount } from "svelte";
 import { afterEach, describe, expect, expectTypeOf, test } from "vitest";
-import type { MenuBarMenu, MenuBarRequest, MenuBarState, RunicBridgeClient } from "@runic-artifex/views";
+import type { MenuBarMenu, MenuBarRequest, MenuBarState, RaxBridgeClient } from "@runic-artifex/views";
 import { installMockMenuBar } from "@runic-artifex/views/mock";
 import { useMenuBar, type MenuBarHandle } from "../src/views/index.js";
 import * as root from "../src/index.js";
 import { onBridgeConnection as viewsOnBridgeConnection, type BridgeConnectionOptions as ViewsBridgeConnectionOptions, type BridgeConnectionState as ViewsBridgeConnectionState } from "@runic-artifex/views";
 import MenuBarOwner from "./fixtures/MenuBarOwner.svelte";
 
-const host = globalThis as typeof globalThis & { __runicBridge?: RunicBridgeClient };
-afterEach(() => { delete host.__runicBridge; });
+const host = globalThis as typeof globalThis & { __raxBridge?: RaxBridgeClient };
+afterEach(() => { delete host.__raxBridge; });
 
 // A menu bar as Runic Desktop reports it on Linux (specs/desktop/menu-bar-page.md), served by the mock host routes.
 // The lowest-peer run copies only this package, so the spec's fixture is not used here.
@@ -118,8 +118,8 @@ describe("useMenuBar", () => {
   test("is a root export (0.11)", () => {
     expect(Object.keys(root).sort()).toEqual([
       "FieldError", "RegionOutlets", "ViewOutlet", "appearance", "commitAllFields", "configureFieldErrorText",
-      "configureTranslatedText", "createRunicInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "getRunicInstance", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
-      "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "preloadView", "regionEntries", "resolveText", "selectedRegion", "setRunicInstance",
+      "configureTranslatedText", "createRaxInstance", "fieldDefinition", "fieldErrorText", "fieldMembers", "getRaxInstance", "installBackNavigation", "installNavigationPath", "navigateBack", "onAppearance",
+      "onBridgeConnection", "onNavigationPath", "openNavigationPath", "pageInstance", "preloadView", "regionEntries", "resolveText", "selectedRegion", "setRaxInstance",
       "syncDocumentLocale", "textDirection", "upload", "useAppearance", "useBridgeConnection", "useCollectionViewport", "useCommand", "useCommands",
       "useField", "useForm", "useInteraction", "useLatestOperation", "useMenuBar", "useOperation", "useQueryCollection", "useSuspenseView", "useText",
       "useTextField", "useTextLocale", "useView", "useWindowLocale", "windowLocale",

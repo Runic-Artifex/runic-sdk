@@ -6,7 +6,7 @@ jobs:
     steps:
       - run: |
           mkdir -p proof
-          printf 'runic-artifact-roundtrip\n' > proof/value.txt
+          printf 'rax-artifact-roundtrip\n' > proof/value.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: roundtrip
@@ -21,4 +21,4 @@ jobs:
         with:
           name: roundtrip
           path: proof
-      - run: test "$(cat proof/value.txt)" = runic-artifact-roundtrip
+      - run: test "$(cat proof/value.txt)" = rax-artifact-roundtrip

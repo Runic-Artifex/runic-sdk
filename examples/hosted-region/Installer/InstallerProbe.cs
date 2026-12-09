@@ -1,6 +1,6 @@
 using Microsoft.Extensions.Logging;
-using Runic.Application.Views;
-using Runic.Application.Views.Desktop;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Desktop;
 
 namespace HostedInstaller;
 
@@ -13,7 +13,7 @@ internal static class InstallerProbe
 {
     private static readonly TimeSpan Wait = TimeSpan.FromSeconds(90);
 
-    public static async Task<int> RunAsync(RunicDesktopHost host, RunicWindowOptions options, ProbeLog failures, bool elevated)
+    public static async Task<int> RunAsync(RaxDesktopHost host, RaxWindowOptions options, ProbeLog failures, bool elevated)
     {
         try
         {
@@ -35,7 +35,7 @@ internal static class InstallerProbe
         }
     }
 
-    private static async Task RunCoreAsync(RunicDesktopHost host, RunicWindowOptions options, ProbeLog failures)
+    private static async Task RunCoreAsync(RaxDesktopHost host, RaxWindowOptions options, ProbeLog failures)
     {
         using var timeout = new CancellationTokenSource(Wait);
         var step = "";
@@ -56,7 +56,7 @@ internal static class InstallerProbe
             // The check starts, its Window opens in the region, and its page loads in the frame and connects.
             At("attach the check's window to the region");
             var region = await UntilAsync(() => installer.CheckRegion, failures, installer, timeout.Token);
-            await UntilAsync(() => region.State == RunicHostedRegionState.Attached ? region : null, failures, installer, timeout.Token);
+            await UntilAsync(() => region.State == RaxHostedRegionState.Attached ? region : null, failures, installer, timeout.Token);
             Check(region.Name == CheckPolicy.Region && !region.IsComponent && region.Size is { Width: > 0, Height: > 0 },
                 $"The region is {region.Name}, {region.Size}.");
 
@@ -74,18 +74,18 @@ internal static class InstallerProbe
             await UntilAsync(() => failures.Count(HighContrast) > 0 ? region : null, failures, installer, timeout.Token);
 
             At("detach the check");
-            var detached = new TaskCompletionSource<RunicHostedRegionDetachReason?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var detached = new TaskCompletionSource<RaxHostedRegionDetachReason?>(TaskCreationOptions.RunContinuationsAsynchronously);
             region.Detached += (_, e) => detached.TrySetResult(e.Reason);
             await region.DetachAsync(timeout.Token);
-            Check(await detached.Task.WaitAsync(timeout.Token) == RunicHostedRegionDetachReason.Host, "The detach did not report the host as its reason.");
-            Check(region.State == RunicHostedRegionState.Detached && !region.Window.Closed.IsCompleted, "The detached window is not open and detached.");
+            Check(await detached.Task.WaitAsync(timeout.Token) == RaxHostedRegionDetachReason.Host, "The detach did not report the host as its reason.");
+            Check(region.State == RaxHostedRegionState.Detached && !region.Window.Closed.IsCompleted, "The detached window is not open and detached.");
 
             // The detached page's reports are in; the next one comes from the page that the attach loads.
             var reported = failures.Count(HighContrast);
 
             At("attach the check again");
             await region.MoveToAsync(window, CheckPolicy.Region, timeout.Token);
-            await UntilAsync(() => region.State == RunicHostedRegionState.Attached ? region : null, failures, installer, timeout.Token);
+            await UntilAsync(() => region.State == RaxHostedRegionState.Attached ? region : null, failures, installer, timeout.Token);
             // The new page in the frame starts in the design: the override belongs to the check's window.
             At("show the attached check in the design");
             await UntilAsync(() => failures.Count(HighContrast) > reported ? region : null, failures, installer, timeout.Token);
@@ -96,7 +96,7 @@ internal static class InstallerProbe
             Check(installer.Step == "finish", $"The wizard shows {installer.Step}.");
             Check(region.Window.Closed.IsCompleted, "The departure went ahead before the check's Window closed.");
             At("end the check's region");
-            await UntilAsync(() => region.State == RunicHostedRegionState.Ended ? region : null, failures, installer, timeout.Token);
+            await UntilAsync(() => region.State == RaxHostedRegionState.Ended ? region : null, failures, installer, timeout.Token);
             At("end the check");
             Check(await installer.CheckApplication!.Exited.WaitAsync(timeout.Token) == 0, "The check did not exit cleanly.");
         }
@@ -169,7 +169,7 @@ internal sealed class ProbeLog : ILoggerProvider
 
         // Debug for the hosting category, whose debug events are the guests' output lines.
         public bool IsEnabled(LogLevel logLevel) =>
-            logLevel >= (category.StartsWith("Runic.Application.Views.Desktop", StringComparison.Ordinal) ? LogLevel.Debug : LogLevel.Information);
+            logLevel >= (category.StartsWith("RunicArtifex.Application.Views.Desktop", StringComparison.Ordinal) ? LogLevel.Debug : LogLevel.Information);
 
         public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
         {

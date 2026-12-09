@@ -6,7 +6,7 @@
       "initial": { "revision": 0, "rows": [{ "id": 1, "label": "one" }, { "id": 2, "label": "two" }, { "id": 3, "label": "three" }], "title": "rows" },
       "steps": [{ "batch": [{ "op": "removeAt", "index": 1 }] }],
       "frames": [
-        { "__runicDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
+        { "__raxDelta": 1, "baseRevision": 0, "revision": 1, "changes": [
           { "field": "rows", "kind": "remove", "index": 1, "oldIndex": 1, "keys": ["2"], "items": [] }
         ] }
       ],

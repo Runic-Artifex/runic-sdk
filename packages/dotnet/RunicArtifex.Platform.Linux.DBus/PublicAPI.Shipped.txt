@@ -1,0 +1,252 @@
+#nullable enable
+abstract RunicArtifex.Platform.Linux.DBus.DBusObject.HandleMethodAsync(RunicArtifex.Platform.Linux.DBus.DBusMethodContext! context) -> System.Threading.Tasks.ValueTask<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>>
+const RunicArtifex.Platform.Linux.DBus.DBusException.AccessDenied = "org.freedesktop.DBus.Error.AccessDenied" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusException.Disconnected = "org.freedesktop.DBus.Error.Disconnected" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusException.Failed = "org.freedesktop.DBus.Error.Failed" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusException.InvalidArgs = "org.freedesktop.DBus.Error.InvalidArgs" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusException.PropertyReadOnly = "org.freedesktop.DBus.Error.PropertyReadOnly" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusException.UnknownInterface = "org.freedesktop.DBus.Error.UnknownInterface" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusException.UnknownMethod = "org.freedesktop.DBus.Error.UnknownMethod" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusException.UnknownProperty = "org.freedesktop.DBus.Error.UnknownProperty" -> string!
+override RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusMethodCall.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusMethodCall.ToString() -> string!
+~override RunicArtifex.Platform.Linux.DBus.DBusObjectPath.Equals(object obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusObjectPath.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusObjectPath.ToString() -> string!
+override RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.ToString() -> string!
+override RunicArtifex.Platform.Linux.DBus.DBusSignal.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.ToString() -> string!
+override RunicArtifex.Platform.Linux.DBus.DBusSignal.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusSignal.ToString() -> string!
+~override RunicArtifex.Platform.Linux.DBus.DBusSignature.Equals(object obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusSignature.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusSignature.ToString() -> string!
+override RunicArtifex.Platform.Linux.DBus.DBusValue.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusValue.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusValue.ToString() -> string!
+RunicArtifex.Platform.Linux.DBus.DBusBus
+RunicArtifex.Platform.Linux.DBus.DBusBus.Session = 0 -> RunicArtifex.Platform.Linux.DBus.DBusBus
+RunicArtifex.Platform.Linux.DBus.DBusBus.System = 1 -> RunicArtifex.Platform.Linux.DBus.DBusBus
+RunicArtifex.Platform.Linux.DBus.DBusCallOptions
+RunicArtifex.Platform.Linux.DBus.DBusCallOptions.AllowInteractiveAuthorization = 2 -> RunicArtifex.Platform.Linux.DBus.DBusCallOptions
+RunicArtifex.Platform.Linux.DBus.DBusCallOptions.NoAutoStart = 1 -> RunicArtifex.Platform.Linux.DBus.DBusCallOptions
+RunicArtifex.Platform.Linux.DBus.DBusCallOptions.None = 0 -> RunicArtifex.Platform.Linux.DBus.DBusCallOptions
+RunicArtifex.Platform.Linux.DBus.DBusConnection
+RunicArtifex.Platform.Linux.DBus.DBusConnection.CallMethodAsync(RunicArtifex.Platform.Linux.DBus.DBusMethodCall! call, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>>
+RunicArtifex.Platform.Linux.DBus.DBusConnection.Disconnected.get -> System.Threading.CancellationToken
+RunicArtifex.Platform.Linux.DBus.DBusConnection.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Platform.Linux.DBus.DBusConnection.Export(RunicArtifex.Platform.Linux.DBus.DBusObjectPath path, RunicArtifex.Platform.Linux.DBus.DBusObject! service) -> System.IAsyncDisposable!
+RunicArtifex.Platform.Linux.DBus.DBusConnection.ReleaseNameAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<bool>
+RunicArtifex.Platform.Linux.DBus.DBusConnection.RequestNameAsync(string! name, RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions options = RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions.None, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply>
+RunicArtifex.Platform.Linux.DBus.DBusConnection.SubscribeAsync(RunicArtifex.Platform.Linux.DBus.DBusSignalFilter! filter, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Linux.DBus.DBusSignalSubscription!>
+RunicArtifex.Platform.Linux.DBus.DBusConnection.UniqueName.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusConnection.WatchNameOwnerAsync(string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<string?>!
+RunicArtifex.Platform.Linux.DBus.DBusException
+RunicArtifex.Platform.Linux.DBus.DBusException.DBusException(string! errorName, string! message, System.Exception? innerException) -> void
+RunicArtifex.Platform.Linux.DBus.DBusException.DBusException(string! errorName, string! message) -> void
+RunicArtifex.Platform.Linux.DBus.DBusException.ErrorName.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Arguments.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Arguments.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.<Clone>$() -> RunicArtifex.Platform.Linux.DBus.DBusMethodCall!
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.DBusMethodCall(string? Destination, RunicArtifex.Platform.Linux.DBus.DBusObjectPath Path, string! Interface, string! Member) -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Deconstruct(out string? Destination, out RunicArtifex.Platform.Linux.DBus.DBusObjectPath Path, out string! Interface, out string! Member) -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Destination.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Destination.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Equals(RunicArtifex.Platform.Linux.DBus.DBusMethodCall? other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Interface.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Interface.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Member.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Member.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Options.get -> RunicArtifex.Platform.Linux.DBus.DBusCallOptions
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Options.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Path.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Path.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext.Arguments.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext.Interface.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext.Member.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext.Path.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext.RequestAborted.get -> System.Threading.CancellationToken
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext.Sender.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusMethodContext.Signature.get -> RunicArtifex.Platform.Linux.DBus.DBusSignature
+RunicArtifex.Platform.Linux.DBus.DBusObject
+RunicArtifex.Platform.Linux.DBus.DBusObject.DBusObject() -> void
+RunicArtifex.Platform.Linux.DBus.DBusObject.EmitPropertiesChanged(string! interfaceName, System.Collections.Generic.IReadOnlyDictionary<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>! changed, System.Collections.Generic.IEnumerable<string!>? invalidated = null) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusObject.EmitSignal(string! interfaceName, string! member, params System.ReadOnlySpan<RunicArtifex.Platform.Linux.DBus.DBusValue> arguments) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+RunicArtifex.Platform.Linux.DBus.DBusObjectPath.DBusObjectPath(string! value) -> void
+RunicArtifex.Platform.Linux.DBus.DBusObjectPath.DBusObjectPath() -> void
+RunicArtifex.Platform.Linux.DBus.DBusObjectPath.Equals(RunicArtifex.Platform.Linux.DBus.DBusObjectPath other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusObject.Path.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath?
+RunicArtifex.Platform.Linux.DBus.DBusObjectPath.Value.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges
+RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.Changed.get -> System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>!
+RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.Equals(RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges? other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.Interface.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.Invalidated.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.Linux.DBus.DBusProxy
+RunicArtifex.Platform.Linux.DBus.DBusProxy.CallAsync(string! interfaceName, string! member, System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue> arguments = default(System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>), RunicArtifex.Platform.Linux.DBus.DBusCallOptions options = RunicArtifex.Platform.Linux.DBus.DBusCallOptions.None, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>>
+RunicArtifex.Platform.Linux.DBus.DBusProxy.Connection.get -> RunicArtifex.Platform.Linux.DBus.DBusConnection!
+RunicArtifex.Platform.Linux.DBus.DBusProxy.DBusProxy(RunicArtifex.Platform.Linux.DBus.DBusConnection! connection, string? destination, RunicArtifex.Platform.Linux.DBus.DBusObjectPath path) -> void
+RunicArtifex.Platform.Linux.DBus.DBusProxy.Destination.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusProxy.GetAllPropertiesAsync(string! interfaceName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>!>
+RunicArtifex.Platform.Linux.DBus.DBusProxy.GetPropertyAsync(string! interfaceName, string! name, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Linux.DBus.DBusValue>
+RunicArtifex.Platform.Linux.DBus.DBusProxy.Path.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+RunicArtifex.Platform.Linux.DBus.DBusProxy.SetPropertyAsync(string! interfaceName, string! name, RunicArtifex.Platform.Linux.DBus.DBusValue value, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Platform.Linux.DBus.DBusProxy.SubscribePropertiesAsync(string! interfaceName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Linux.DBus.DBusSignalSubscription!>
+RunicArtifex.Platform.Linux.DBus.DBusProxy.SubscribeSignalAsync(string! interfaceName, string! member, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Linux.DBus.DBusSignalSubscription!>
+RunicArtifex.Platform.Linux.DBus.DBusProxy.WatchPropertiesAsync(string! interfaceName, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges!>!
+RunicArtifex.Platform.Linux.DBus.DBusProxy.WatchSignalAsync(string! interfaceName, string! member, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>>!
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions.AllowReplacement = 1 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions.DoNotQueue = 4 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions.None = 0 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions.ReplaceExisting = 2 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameOptions
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply.AlreadyOwner = 4 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply.Exists = 3 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply.InQueue = 2 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply
+RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply.PrimaryOwner = 1 -> RunicArtifex.Platform.Linux.DBus.DBusRequestNameReply
+RunicArtifex.Platform.Linux.DBus.DBusServiceCollectionExtensions
+RunicArtifex.Platform.Linux.DBus.DBusSignal
+RunicArtifex.Platform.Linux.DBus.DBusSignal.Arguments.get -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>
+RunicArtifex.Platform.Linux.DBus.DBusSignal.Equals(RunicArtifex.Platform.Linux.DBus.DBusSignal? other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Arg0.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Arg0.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.<Clone>$() -> RunicArtifex.Platform.Linux.DBus.DBusSignalFilter!
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.DBusSignalFilter() -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Equals(RunicArtifex.Platform.Linux.DBus.DBusSignalFilter? other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Interface.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Interface.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Member.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Member.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Path.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath?
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Path.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.PathNamespace.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath?
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.PathNamespace.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Sender.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Sender.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignal.Interface.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusSignal.Member.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusSignal.Path.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+RunicArtifex.Platform.Linux.DBus.DBusSignal.Sender.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusSignalSubscription
+RunicArtifex.Platform.Linux.DBus.DBusSignalSubscription.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Platform.Linux.DBus.DBusSignalSubscription.GetAsyncEnumerator(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerator<RunicArtifex.Platform.Linux.DBus.DBusSignal!>!
+RunicArtifex.Platform.Linux.DBus.DBusSignature
+RunicArtifex.Platform.Linux.DBus.DBusSignature.DBusSignature(string! value) -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignature.DBusSignature() -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignature.Equals(RunicArtifex.Platform.Linux.DBus.DBusSignature other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusSignature.IsSingleCompleteType.get -> bool
+RunicArtifex.Platform.Linux.DBus.DBusSignature.Value.get -> string!
+RunicArtifex.Platform.Linux.DBus.DBusValue
+RunicArtifex.Platform.Linux.DBus.DBusValue.DBusValue() -> void
+RunicArtifex.Platform.Linux.DBus.DBusValue.Equals(RunicArtifex.Platform.Linux.DBus.DBusValue other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetBoolean() -> bool
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetByte() -> byte
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetDouble() -> double
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetEntries() -> System.Collections.Immutable.ImmutableArray<System.Collections.Generic.KeyValuePair<RunicArtifex.Platform.Linux.DBus.DBusValue, RunicArtifex.Platform.Linux.DBus.DBusValue>>
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetFields() -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetInt16() -> short
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetInt32() -> int
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetInt64() -> long
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetItems() -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusValue>
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetObjectPathArray() -> System.Collections.Immutable.ImmutableArray<RunicArtifex.Platform.Linux.DBus.DBusObjectPath>
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetObjectPath() -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetStringArray() -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetString() -> string!
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetTypeSignature() -> RunicArtifex.Platform.Linux.DBus.DBusSignature
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetUInt16() -> ushort
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetUInt32() -> uint
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetUInt64() -> ulong
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetUnixFd() -> System.Runtime.InteropServices.SafeHandle!
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetVariantDictionary() -> System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>!
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetVariant() -> RunicArtifex.Platform.Linux.DBus.DBusValue
+RunicArtifex.Platform.Linux.DBus.DBusValue.Signature.get -> RunicArtifex.Platform.Linux.DBus.DBusSignature
+RunicArtifex.Platform.Linux.DBus.IDBusConnections
+RunicArtifex.Platform.Linux.DBus.IDBusConnections.GetAsync(RunicArtifex.Platform.Linux.DBus.DBusBus bus, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.Linux.DBus.DBusConnection!>!>
+static RunicArtifex.Platform.Linux.DBus.DBusConnection.ConnectAsync(RunicArtifex.Platform.Linux.DBus.DBusBus bus, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.Linux.DBus.DBusConnection!>!>
+static RunicArtifex.Platform.Linux.DBus.DBusConnection.ConnectToAddressAsync(string! address, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.PlatformResult<RunicArtifex.Platform.Linux.DBus.DBusConnection!>!>
+static RunicArtifex.Platform.Linux.DBus.DBusMethodCall.operator !=(RunicArtifex.Platform.Linux.DBus.DBusMethodCall? left, RunicArtifex.Platform.Linux.DBus.DBusMethodCall? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusMethodCall.operator ==(RunicArtifex.Platform.Linux.DBus.DBusMethodCall? left, RunicArtifex.Platform.Linux.DBus.DBusMethodCall? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusObjectPath.implicit operator RunicArtifex.Platform.Linux.DBus.DBusObjectPath(string! value) -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+static RunicArtifex.Platform.Linux.DBus.DBusObjectPath.operator !=(RunicArtifex.Platform.Linux.DBus.DBusObjectPath left, RunicArtifex.Platform.Linux.DBus.DBusObjectPath right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusObjectPath.operator ==(RunicArtifex.Platform.Linux.DBus.DBusObjectPath left, RunicArtifex.Platform.Linux.DBus.DBusObjectPath right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusObjectPath.Root.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+static RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.operator !=(RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges? left, RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges.operator ==(RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges? left, RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusProxy.ReadPropertyChanges(RunicArtifex.Platform.Linux.DBus.DBusSignal! signal) -> RunicArtifex.Platform.Linux.DBus.DBusPropertyChanges?
+static RunicArtifex.Platform.Linux.DBus.DBusServiceCollectionExtensions.AddRaxDBus(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.operator !=(RunicArtifex.Platform.Linux.DBus.DBusSignalFilter? left, RunicArtifex.Platform.Linux.DBus.DBusSignalFilter? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.operator ==(RunicArtifex.Platform.Linux.DBus.DBusSignalFilter? left, RunicArtifex.Platform.Linux.DBus.DBusSignalFilter? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusSignal.operator !=(RunicArtifex.Platform.Linux.DBus.DBusSignal? left, RunicArtifex.Platform.Linux.DBus.DBusSignal? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusSignal.operator ==(RunicArtifex.Platform.Linux.DBus.DBusSignal? left, RunicArtifex.Platform.Linux.DBus.DBusSignal? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusSignature.implicit operator RunicArtifex.Platform.Linux.DBus.DBusSignature(string! value) -> RunicArtifex.Platform.Linux.DBus.DBusSignature
+static RunicArtifex.Platform.Linux.DBus.DBusSignature.operator !=(RunicArtifex.Platform.Linux.DBus.DBusSignature left, RunicArtifex.Platform.Linux.DBus.DBusSignature right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusSignature.operator ==(RunicArtifex.Platform.Linux.DBus.DBusSignature left, RunicArtifex.Platform.Linux.DBus.DBusSignature right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusValue.Array(RunicArtifex.Platform.Linux.DBus.DBusSignature elementSignature, System.Collections.Generic.IEnumerable<RunicArtifex.Platform.Linux.DBus.DBusValue>! items) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.ByteArray(System.ReadOnlySpan<byte> items) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.Dictionary(RunicArtifex.Platform.Linux.DBus.DBusSignature keySignature, RunicArtifex.Platform.Linux.DBus.DBusSignature valueSignature, System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<RunicArtifex.Platform.Linux.DBus.DBusValue, RunicArtifex.Platform.Linux.DBus.DBusValue>>! entries) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(bool value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(byte value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(double value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(int value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(long value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(RunicArtifex.Platform.Linux.DBus.DBusObjectPath value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(RunicArtifex.Platform.Linux.DBus.DBusSignature value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(short value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(string! value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(uint value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(ulong value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.From(ushort value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.ObjectPathArray(System.Collections.Generic.IEnumerable<RunicArtifex.Platform.Linux.DBus.DBusObjectPath>! items) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.operator !=(RunicArtifex.Platform.Linux.DBus.DBusValue left, RunicArtifex.Platform.Linux.DBus.DBusValue right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusValue.operator ==(RunicArtifex.Platform.Linux.DBus.DBusValue left, RunicArtifex.Platform.Linux.DBus.DBusValue right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusValue.StringArray(System.Collections.Generic.IEnumerable<string!>! items) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.Struct(params System.ReadOnlySpan<RunicArtifex.Platform.Linux.DBus.DBusValue> fields) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.UnixFd(System.Runtime.InteropServices.SafeHandle! value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.VariantDictionary(System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>>! entries) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+static RunicArtifex.Platform.Linux.DBus.DBusValue.Variant(RunicArtifex.Platform.Linux.DBus.DBusValue value) -> RunicArtifex.Platform.Linux.DBus.DBusValue
+virtual RunicArtifex.Platform.Linux.DBus.DBusObject.GetAllPropertiesAsync(string! interfaceName, RunicArtifex.Platform.Linux.DBus.DBusMethodContext! context) -> System.Threading.Tasks.ValueTask<System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>!>
+virtual RunicArtifex.Platform.Linux.DBus.DBusObject.GetPropertyAsync(string! interfaceName, string! name, RunicArtifex.Platform.Linux.DBus.DBusMethodContext! context) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Linux.DBus.DBusValue>
+virtual RunicArtifex.Platform.Linux.DBus.DBusObject.IntrospectionXml.get -> string!
+virtual RunicArtifex.Platform.Linux.DBus.DBusObject.SetPropertyAsync(string! interfaceName, string! name, RunicArtifex.Platform.Linux.DBus.DBusValue value, RunicArtifex.Platform.Linux.DBus.DBusMethodContext! context) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Platform.Linux.DBus.DBusValue.GetByteArray() -> System.Collections.Immutable.ImmutableArray<byte>
+RunicArtifex.Platform.Linux.DBus.DBusValue.IsDefault.get -> bool
+RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges
+RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.Added.get -> System.Collections.Immutable.ImmutableDictionary<string!, System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>!>!
+RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.Equals(RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges? other) -> bool
+RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.Path.get -> RunicArtifex.Platform.Linux.DBus.DBusObjectPath
+RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.Removed.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Timeout.get -> System.TimeSpan?
+RunicArtifex.Platform.Linux.DBus.DBusMethodCall.Timeout.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusObjectManagerProxy
+RunicArtifex.Platform.Linux.DBus.DBusObjectManagerProxy.DBusObjectManagerProxy(RunicArtifex.Platform.Linux.DBus.DBusConnection! connection, string? destination, RunicArtifex.Platform.Linux.DBus.DBusObjectPath path) -> void
+RunicArtifex.Platform.Linux.DBus.DBusObjectManagerProxy.GetManagedObjectsAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<System.Collections.Immutable.ImmutableDictionary<RunicArtifex.Platform.Linux.DBus.DBusObjectPath, System.Collections.Immutable.ImmutableDictionary<string!, System.Collections.Immutable.ImmutableDictionary<string!, RunicArtifex.Platform.Linux.DBus.DBusValue>!>!>!>
+RunicArtifex.Platform.Linux.DBus.DBusObjectManagerProxy.SubscribeInterfaceChangesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Platform.Linux.DBus.DBusSignalSubscription!>
+RunicArtifex.Platform.Linux.DBus.DBusObjectManagerProxy.WatchInterfaceChangesAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Collections.Generic.IAsyncEnumerable<RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges!>!
+RunicArtifex.Platform.Linux.DBus.DBusProxy.Timeout.get -> System.TimeSpan?
+RunicArtifex.Platform.Linux.DBus.DBusProxy.Timeout.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Arg0Namespace.get -> string?
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Arg0Namespace.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.ArgumentPaths.get -> System.Collections.Immutable.ImmutableDictionary<int, string!>!
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.ArgumentPaths.init -> void
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Arguments.get -> System.Collections.Immutable.ImmutableDictionary<int, string!>!
+RunicArtifex.Platform.Linux.DBus.DBusSignalFilter.Arguments.init -> void
+const RunicArtifex.Platform.Linux.DBus.DBusException.NoReply = "org.freedesktop.DBus.Error.NoReply" -> string!
+const RunicArtifex.Platform.Linux.DBus.DBusObjectManagerProxy.InterfaceName = "org.freedesktop.DBus.ObjectManager" -> string!
+override RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.Equals(object? obj) -> bool
+override RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.GetHashCode() -> int
+override RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.ToString() -> string!
+static RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.operator !=(RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges? left, RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges.operator ==(RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges? left, RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges? right) -> bool
+static RunicArtifex.Platform.Linux.DBus.DBusObjectManagerProxy.ReadInterfaceChanges(RunicArtifex.Platform.Linux.DBus.DBusSignal! signal) -> RunicArtifex.Platform.Linux.DBus.DBusInterfaceChanges?
+const RunicArtifex.Platform.Linux.DBus.DBusException.LimitsExceeded = "org.freedesktop.DBus.Error.LimitsExceeded" -> string!
+virtual RunicArtifex.Platform.Linux.DBus.DBusObject.MaxConcurrentCalls.get -> int

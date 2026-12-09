@@ -1,5 +1,5 @@
 {
-  "format": "runic.desktop.cs-webui-example-parity/1",
+  "format": "rax.desktop.cs-webui-example-parity/1",
   "oracles": {
     "webUiExamplesRevision": "85043e9802d1f40cbc53c8bd63a5b7a85e362426",
     "csWebUiRevision": "22b35f04e22c780f9903e9e5065d697aa9f8a625"
@@ -8,7 +8,7 @@
     {
       "id": "cs-webui.basic-sample",
       "disposition": "desktop-sample",
-      "target": "../../../tests/fixtures/desktop/samples/Runic.Desktop.Sample/Program.cs",
+      "target": "../../../tests/fixtures/desktop/samples/RunicArtifex.Desktop.Sample/Program.cs",
       "rationale": "The Desktop sample owns the minimal managed window, local content, connection events, managed-to-JavaScript script and lifecycle path; calls from JavaScript to .NET belong to Runic Windows and Views."
     },
     {
@@ -26,37 +26,37 @@
     {
       "id": "webui.minimal",
       "disposition": "desktop-sample",
-      "target": "../../../tests/fixtures/desktop/samples/Runic.Desktop.Sample/Program.cs",
+      "target": "../../../tests/fixtures/desktop/samples/RunicArtifex.Desktop.Sample/Program.cs",
       "rationale": "The Desktop sample covers the same minimal local-window outcome through the supported API."
     },
     {
       "id": "webui.call-native-from-javascript",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/BrowserBridgeTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/BrowserBridgeTests.cs",
       "rationale": "A real Chromium bridge invokes typed managed capabilities and validates their results; applications reach them through the Bridge of Runic Windows and Views."
     },
     {
       "id": "webui.call-javascript-from-native",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/BrowserBridgeTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/BrowserBridgeTests.cs",
       "rationale": "A real Chromium session exercises managed-to-JavaScript calls and correlated results."
     },
     {
       "id": "webui.serve-a-folder",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/ContentAndLifecycleTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/ContentAndLifecycleTests.cs",
       "rationale": "Folder indexes, files, MIME types, HEAD, cache policy, and traversal rejection are tested."
     },
     {
       "id": "webui.test-index-redirect",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/ContentAndLifecycleTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/ContentAndLifecycleTests.cs",
       "rationale": "Explicit file redirects and folder index fallback have independent behavioral coverage."
     },
     {
       "id": "webui.virtual-file-system",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/ContentAndLifecycleTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/ContentAndLifecycleTests.cs",
       "rationale": "Virtual and streaming content handlers are tested with fallback, cancellation, disposal, and bridge priority."
     },
     {
@@ -68,19 +68,19 @@
     {
       "id": "webui.custom-web-server",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/DesktopApiTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/DesktopApiTests.cs",
       "rationale": "Host-owned dependency injection and request-scoped content handling replace attaching a process-global custom server."
     },
     {
       "id": "webui.frameless",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/EmbeddedHostTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/EmbeddedHostTests.cs",
       "rationale": "Typed embedded-window options and movement, sizing, visibility, and lifecycle capabilities cover frameless window behavior."
     },
     {
       "id": "webui.public-network-access",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/DesktopApiTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/DesktopApiTests.cs",
       "rationale": "All-interface exposure fails closed unless the application supplies an explicit security policy."
     },
     {
@@ -92,7 +92,7 @@
     {
       "id": "webui.stress-test",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/native/Runic.Desktop.WebViewSmoke/Program.cs",
+      "target": "../../../tests/native/RunicArtifex.Desktop.WebViewSmoke/Program.cs",
       "rationale": "The native lifecycle fixture exercises window churn, bridge reconnect, cancellation, and shutdown; release acceptance requires a completed soak receipt."
     },
     {
@@ -104,7 +104,7 @@
     {
       "id": "webui.web-app-multi-client",
       "disposition": "automated-behavioral-equivalent",
-      "target": "../../../tests/dotnet/Runic.Desktop.Tests/ContentAndLifecycleTests.cs",
+      "target": "../../../tests/dotnet/RunicArtifex.Desktop.Tests/ContentAndLifecycleTests.cs",
       "rationale": "Single-client denial and explicit multi-client admission with stable session identities are tested."
     },
     {

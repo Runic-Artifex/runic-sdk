@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+    <RaxApplicationShippingProject>true</RaxApplicationShippingProject>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <PackageId>RunicArtifex.Application.Views.ReactiveUI.Reactive</PackageId>
+    <Description>System.Reactive-flavor ReactiveUI model-context scheduling, routing, view location, and activation for Runic Views.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- Selects the System.Reactive namespaces in the source shared with
+         RunicArtifex.Application.Views.ReactiveUI. Only the scheduler adapter differs. -->
+    <DefineConstants>$(DefineConstants);SYSTEM_REACTIVE</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Include="RunicArtifex.Application.Views.Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="ReactiveUI.Reactive" />
+    <!-- Direct references bound every package whose types the public API exposes (eng/release/README.md). -->
+    <PackageReference Include="ReactiveUI.Core" />
+    <PackageReference Include="ReactiveUI.Binding.Reactive" />
+    <PackageReference Include="System.Reactive" />
+    <InternalsVisibleTo Include="RunicArtifex.Application.Views.ReactiveUI.Reactive.Conformance.Tests" />
+    <ProjectReference Include="../RunicArtifex.Application.Views/RunicArtifex.Application.Views.csproj" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveCommandExecution.cs" Link="Shared/ReactiveCommandExecution.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveCommandExecutionExtensions.cs" Link="Shared/ReactiveCommandExecutionExtensions.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveInteractionDescriptor.cs" Link="Shared/ReactiveInteractionDescriptor.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactivePresentation.cs" Link="Shared/ReactivePresentation.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveLog.cs" Link="Shared/ReactiveLog.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveBridgeExceptionExtensions.cs" Link="Shared/ReactiveBridgeExceptionExtensions.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveServiceCollectionExtensions.cs" Link="Shared/ReactiveServiceCollectionExtensions.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveSchedulerDiagnostics.cs" Link="Shared/ReactiveSchedulerDiagnostics.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.ReactiveUI/ReactiveUIBuilderExtensions.cs" Link="Shared/ReactiveUIBuilderExtensions.cs" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

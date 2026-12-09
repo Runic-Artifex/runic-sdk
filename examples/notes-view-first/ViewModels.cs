@@ -2,8 +2,8 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Runic.Application.Views;
-using Runic.Navigation;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
 
 namespace NotesWindowViews;
 
@@ -28,7 +28,7 @@ public enum DocumentPane
 // visit to the notes pushes a fresh owned document, retired when it is left.
 public sealed class WorkspaceNavigation
 {
-    public WorkspaceNavigation(RunicNavigator navigator, HomeViewModel home)
+    public WorkspaceNavigation(RaxNavigator navigator, HomeViewModel home)
     {
         Main = navigator.CreateRegion<IMainViewModel>(this, NavigationTarget.Borrow<IMainViewModel>(home));
         Dialog = navigator.CreateRegion<IDialogViewModel>(this);
@@ -55,7 +55,7 @@ public sealed class WorkspaceNavigation
 // The generator presents each region's Current as a content slot; nothing is forwarded.
 // As the window's root ViewModel it also runs the menu bar's commands (NotesMenu.cs).
 public partial class ShellViewModel(SidebarViewModel sidebar, WorkspaceNavigation navigation, NotesMenuCommands menu)
-    : ObservableObject, IRunicMenuCommandSource
+    : ObservableObject, IRaxMenuCommandSource
 {
     public System.Windows.Input.ICommand? GetMenuCommand(string commandId) => menu.Get(commandId);
 
@@ -107,13 +107,13 @@ public partial class SidebarViewModel : ObservableObject, IDisposable
 public sealed record SavedNote(string Title, string Excerpt);
 
 /// <summary>Why a note could not be saved.</summary>
-[RunicUnion(typeof(TitleRequired), typeof(TitleTaken))]
+[RaxUnion(typeof(TitleRequired), typeof(TitleTaken))]
 public abstract record SaveFailure;
 /// <summary>The note has no title.</summary>
-[RunicUnionCase("titleRequired")]
+[RaxUnionCase("titleRequired")]
 public sealed record TitleRequired : SaveFailure;
 /// <summary>Another saved note already has the title.</summary>
-[RunicUnionCase("titleTaken")]
+[RaxUnionCase("titleTaken")]
 public sealed record TitleTaken(string ExistingTitle) : SaveFailure;
 
 /// <summary>The notes saved in one window, most recently saved first.</summary>
@@ -148,7 +148,7 @@ public partial class HomeViewModel(NotesLibrary library) : ObservableObject, IMa
     public string Greeting => "Welcome to composed Notes";
 
     /// <summary>The saved notes, most recent first.</summary>
-    [RunicCollection(nameof(SavedNote.Title))]
+    [RaxCollection(nameof(SavedNote.Title))]
     public ReadOnlyObservableCollection<SavedNote> RecentNotes => library.Notes;
 }
 
@@ -161,7 +161,7 @@ public partial class DocumentViewModel : ObservableObject, IMainViewModel, INavi
     private readonly WorkspaceNavigation _navigation;
     private readonly LeaveConfirmation _leave;
 
-    public DocumentViewModel(EditorViewModel editor, PreviewViewModel preview, RunicNavigator navigator, WorkspaceNavigation navigation)
+    public DocumentViewModel(EditorViewModel editor, PreviewViewModel preview, RaxNavigator navigator, WorkspaceNavigation navigation)
     {
         Editor = editor;
         _preview = preview;
@@ -266,16 +266,16 @@ public partial class EditorViewModel(INotesStorage storage, NotesLibrary library
     }
 
     /// <summary>Saves the note. A missing title, or the title of another saved note, is a declared failure.</summary>
-    [RelayCommand, RunicFailure(typeof(SaveFailure))]
+    [RelayCommand, RaxFailure(typeof(SaveFailure))]
     private async Task SaveAsync(CancellationToken token)
     {
         var title = Title;
         if (string.IsNullOrWhiteSpace(title))
-            throw new RunicFailureException(new TitleRequired());
+            throw new RaxFailureException(new TitleRequired());
         // Saving under this editor's own saved title replaces that note; taking
         // the title of another note would overwrite it.
         if (title != _savedTitle && library.Contains(title))
-            throw new RunicFailureException(new TitleTaken(title));
+            throw new RaxFailureException(new TitleTaken(title));
         var body = Body;
         await storage.SaveAsync(title, body, token);
         _savedTitle = title;

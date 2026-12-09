@@ -19,11 +19,11 @@ import { npmReleaseAgeArguments } from '../dependencies/release-age.mjs';
 const yaml = path => Bun.YAML.parse(readFileSync(resolve(root, path), 'utf8'));
 const workflow = yaml('.github/workflows/ci.yml');
 const fixture = action => {
-  const directory = mkdtempSync(resolve(tmpdir(), 'runic-ci-test-'));
+  const directory = mkdtempSync(resolve(tmpdir(), 'rax-ci-test-'));
   const git = (...args) => execFileSync('git', args, { cwd: directory, stdio: 'pipe' });
   try {
     git('init', '--quiet');
-    git('remote', 'add', 'origin', 'https://github.com/Runic-Artifex/runic-sdk.git');
+    git('remote', 'add', 'origin', 'https://github.com/Runic-Artifex/sdk.git');
     writeFileSync(resolve(directory, '.gitignore'), 'ignored/\n');
     writeFileSync(resolve(directory, 'tracked'), 'original');
     git('add', '.');
@@ -60,7 +60,7 @@ test('local runs freeze dirty and untracked source without carrying ignored buil
   writeFileSync(resolve(directory, 'new'), 'untracked input');
   symlinkSync('new', resolve(directory, 'link'));
   rmSync(resolve(directory, 'tracked'));
-  const destination = mkdtempSync(resolve(tmpdir(), 'runic-ci-snapshot-'));
+  const destination = mkdtempSync(resolve(tmpdir(), 'rax-ci-snapshot-'));
   try {
     snapshot(directory, destination);
     assert.equal(sourceDigest(destination), sourceDigest(directory));
@@ -68,19 +68,19 @@ test('local runs freeze dirty and untracked source without carrying ignored buil
     writeFileSync(resolve(directory, 'new'), 'next edit');
     assert.equal(sourceDigest(destination), frozen);
     assert.notEqual(sourceDigest(directory), frozen);
-    assert.equal(execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: destination, encoding: 'utf8' }).trim(), 'https://github.com/Runic-Artifex/runic-sdk.git');
+    assert.equal(execFileSync('git', ['remote', 'get-url', 'origin'], { cwd: destination, encoding: 'utf8' }).trim(), 'https://github.com/Runic-Artifex/sdk.git');
   } finally { rmSync(destination, { recursive: true, force: true }); }
 }));
 
 test('build outputs cannot be reused for another source, checkout, platform or toolchain', () => {
-  const expected = { schema: 'runic.ci-build/1', revision: 'a', source: 'b', directory: '/work', platform: 'linux', architecture: 'x64', configuration: 'Release', sdk: '10.0.302' };
+  const expected = { schema: 'rax.ci-build/1', revision: 'a', source: 'b', directory: '/work', platform: 'linux', architecture: 'x64', configuration: 'Release', sdk: '10.0.302' };
   validateBuild(expected, expected);
   for (const key of Object.keys(expected))
     assert.throws(() => validateBuild({ ...expected, [key]: 'different' }, expected), new RegExp(key));
 });
 
 test('archive paths include managed and web outputs and reject escaping paths', () => fixture(directory => {
-  writeFileSync(resolve(directory, 'RunicSdk.Core.slnx'), '<Solution><Project Path="tests/Example.Tests.csproj" /></Solution>');
+  writeFileSync(resolve(directory, 'RunicArtifexSdk.Core.slnx'), '<Solution><Project Path="tests/Example.Tests.csproj" /></Solution>');
   for (const path of ['tests/bin', 'tests/obj', 'web/dist']) mkdirSync(resolve(directory, path), { recursive: true });
   assert.deepEqual(buildPaths(directory, [{ path: 'web' }]), ['tests/bin', 'tests/obj', 'web/dist']);
   assert.throws(() => buildPaths(directory, [{ path: '../outside' }]), /Unsafe build path/);
@@ -115,9 +115,9 @@ test('all managed executable suites are assigned exactly once to workflow groups
   const suites = managedTests(root, 'win32');
   assert.equal(new Set(suites.map(item => item.path)).size, suites.length);
   for (const group of managedGroups) assert.ok(suites.some(item => item.group === group), group);
-  for (const path of ['tests/dotnet/Runic.Platform.Runtime.Tests/Runic.Platform.Runtime.Tests.csproj',
-    'tests/dotnet/Runic.Platform.Linux.Tests/Runic.Platform.Linux.Tests.csproj',
-    'tests/dotnet/Runic.Application.Tool.Tests/Runic.Application.Tool.Tests.csproj'])
+  for (const path of ['tests/dotnet/RunicArtifex.Platform.Runtime.Tests/RunicArtifex.Platform.Runtime.Tests.csproj',
+    'tests/dotnet/RunicArtifex.Platform.Linux.Tests/RunicArtifex.Platform.Linux.Tests.csproj',
+    'tests/dotnet/RunicArtifex.Application.Tool.Tests/RunicArtifex.Application.Tool.Tests.csproj'])
     assert.ok(suites.some(item => item.path === path), path);
   // The WPF hybrid editor example's TUnit suite runs with the application group.
   assert.ok(suites.some(item => item.path === 'examples/wpf-hybrid-editor/Tests/HybridNotes.Tests.csproj' && item.group === 'application'));
@@ -128,7 +128,7 @@ test('all managed executable suites are assigned exactly once to workflow groups
       assert.ok(workflow.jobs[job].steps.some(step => step.run?.includes(`dotnet run --project ${path.slice(0, path.lastIndexOf('/'))} `)), path);
     }
   assert.ok(workflow.jobs.native.steps.some(step =>
-    step.run?.includes('dotnet publish tests/dotnet/Runic.Platform.Runtime.Tests/') && step.run.includes('PublishAot=true')));
+    step.run?.includes('dotnet publish tests/dotnet/RunicArtifex.Platform.Runtime.Tests/') && step.run.includes('PublishAot=true')));
 });
 
 test('every executable application fixture runs in CI', () => {
@@ -183,14 +183,14 @@ test('every web package with a test script has a planned step in the web job', (
     assert.equal(step.if, `\${{ !cancelled() && steps.restore.outcome == 'success' && contains(fromJSON(needs.plan.outputs.web), '${name}') }}`);
   }
   assert.deepEqual(plan(null).web, expected);
-  // vite-plugin-runic runs under real Node with Chromium; the browser installs only when it, views (menu bar) or a
+  // vite-plugin-rax runs under real Node with Chromium; the browser installs only when it, views (menu bar) or a
   // framework adapter with text-field tests is planned.
   assert.equal(webTests().filter(item => item.node).length, 1);
   const setup = steps.find(step => step.uses === './.github/actions/setup-sdk');
   assert.equal(setup.with.node, 'true');
   const browser = steps.find(step => step.uses === './.github/actions/install-browser');
   assert.equal(browser?.if,
-    "${{ contains(fromJSON(needs.plan.outputs.web), 'vite-plugin-runic') || contains(fromJSON(needs.plan.outputs.web), 'views') || "
+    "${{ contains(fromJSON(needs.plan.outputs.web), 'vite-plugin-rax') || contains(fromJSON(needs.plan.outputs.web), 'views') || "
     + "contains(fromJSON(needs.plan.outputs.web), 'angular') || contains(fromJSON(needs.plan.outputs.web), 'react') || "
     + "contains(fromJSON(needs.plan.outputs.web), 'vue') || contains(fromJSON(needs.plan.outputs.web), 'svelte') }}");
   // The Svelte checks and npm framework consumers follow the plan's frameworks output.
@@ -200,9 +200,9 @@ test('every web package with a test script has a planned step in the web job', (
     assert.equal(step.if, "${{ !cancelled() && steps.restore.outcome == 'success' && fromJSON(needs.plan.outputs.frameworks) }}");
   // The framework adapters, views-effect, the Vite plugin and SvelteKit also run their tests at their lowest peers when one of them is planned.
   const lowest = steps.find(step => step.run === 'bun tests/web/lowest-peers/lowest-peers.mjs');
-  for (const name of ['react', 'vue', 'svelte', 'views-effect', 'vite-plugin-runic', 'sveltekit', 'angular'])
+  for (const name of ['react', 'vue', 'svelte', 'views-effect', 'vite-plugin-rax', 'sveltekit', 'angular'])
     assert.ok(lowest?.if.includes(`contains(fromJSON(needs.plan.outputs.web), '${name}')`), name);
-  assert.equal(lowest.env.RUNIC_LOWEST_PEER_PACKAGES, '${{ needs.plan.outputs.web }}');
+  assert.equal(lowest.env.RAX_LOWEST_PEER_PACKAGES, '${{ needs.plan.outputs.web }}');
   const inline = workflow.jobs.web.steps.find(step => step.name === 'Verify Svelte inline SSR and hydration');
   assert.equal(inline, undefined);
 });
@@ -215,7 +215,7 @@ test('verification gate includes all jobs and candidates are independent of test
   const build = workflow.jobs.build.steps;
   const archive = build.findIndex(step => step.with?.name === 'sdk-build-${{ github.run_id }}');
   const pack = build.findIndex(step => step.run === 'bun eng/run.mjs pack-built');
-  const upload = build.findIndex(step => step.with?.name === 'runic-sdk-${{ github.run_id }}');
+  const upload = build.findIndex(step => step.with?.name === 'rax-sdk-${{ github.run_id }}');
   assert.ok(archive >= 0 && pack > archive && upload > pack, build.map(step => step.name ?? step.uses).join('\n'));
   assert.ok(build.slice(pack, upload).some(step => step.run === 'bun eng/release/verify-template-locks.mjs'));
   for (const id of ['templates', 'package-consumers', 'wpf']) assert.deepEqual(workflow.jobs[id].needs, ['plan', 'build']);
@@ -253,10 +253,10 @@ test('Views replace the Bridge application gates', () => {
   // W230-002: the navigator through a packaged Bridge window, with JIT and NativeAOT.
   assert.ok(workflow.jobs['package-consumers'].steps.some(step =>
     step.run === 'bun tests/fixtures/application/navigation-consumer/package-smoke.mjs'));
-  // W240-003: the packed Runic.Navigation alone, with no Runic build assets or Node, with JIT and NativeAOT.
+  // W240-003: the packed RunicArtifex.Navigation alone, with no Runic build assets or Node, with JIT and NativeAOT.
   assert.ok(workflow.jobs['package-consumers'].steps.some(step =>
     step.run === 'bun tests/fixtures/navigation/standalone-consumer/package-smoke.mjs'));
-  // W240-006: the packed ReactiveUI navigation adapters pull in no Runic.Application.Views.
+  // W240-006: the packed ReactiveUI navigation adapters pull in no RunicArtifex.Application.Views.
   assert.ok(workflow.jobs['package-consumers'].steps.some(step =>
     step.run === 'bun tests/fixtures/navigation/reactiveui-consumer/package-smoke.mjs'));
   assert.ok(workflow.jobs.native.steps.some(step =>
@@ -289,7 +289,7 @@ test('local checks are focused and Linux workflow selection leaves native OS cov
   assert.match(musl.env.ALPINE_IMAGE, /^docker\.io\/library\/alpine:3\.22@sha256:[0-9a-f]{64}$/);
 });
 
-test('every test job scales its condition waits by RUNIC_TEST_TIMEOUT_SCALE for its runner', () => {
+test('every test job scales its condition waits by RAX_TEST_TIMEOUT_SCALE for its runner', () => {
   // setup-sdk sets the scale first; the jobs that do not set up the SDK run no tests, except native-musl, which sets it
   // itself and passes it into its container.
   const setup = yaml('.github/actions/setup-sdk/action.yml');
@@ -302,10 +302,10 @@ test('every test job scales its condition waits by RUNIC_TEST_TIMEOUT_SCALE for 
   const musl = workflow.jobs['native-musl'];
   assert.ok(musl.steps.findIndex(step => step.uses === './.github/actions/test-timeout-scale') <
     musl.steps.findIndex(step => step.run?.includes('eng/ci/native-musl.sh')));
-  assert.match(musl.steps.find(step => step.run?.includes('eng/ci/native-musl.sh')).run, /-e RUNIC_TEST_TIMEOUT_SCALE /);
-  assert.match(workflow.jobs.native.steps.find(step => step.run?.includes('bash eng/ci/real-portal.sh')).run, /-e RUNIC_TEST_TIMEOUT_SCALE /);
-  // The variable replaced RUNIC_SMOKE_TIMEOUT_SCALE and the native legs' smoke-timeout-scale.
-  assert.doesNotMatch(readFileSync(resolve(root, '.github/workflows/ci.yml'), 'utf8'), /RUNIC_SMOKE_TIMEOUT_SCALE|smoke-timeout-scale/);
+  assert.match(musl.steps.find(step => step.run?.includes('eng/ci/native-musl.sh')).run, /-e RAX_TEST_TIMEOUT_SCALE /);
+  assert.match(workflow.jobs.native.steps.find(step => step.run?.includes('bash eng/ci/real-portal.sh')).run, /-e RAX_TEST_TIMEOUT_SCALE /);
+  // The variable replaced RAX_SMOKE_TIMEOUT_SCALE and the native legs' smoke-timeout-scale.
+  assert.doesNotMatch(readFileSync(resolve(root, '.github/workflows/ci.yml'), 'utf8'), /RAX_SMOKE_TIMEOUT_SCALE|smoke-timeout-scale/);
   assert.ok(nativeLegs.every(leg => !('smoke-timeout-scale' in leg)));
   assert.deepEqual(testTimeoutScales, { 'Linux-X64': '4', 'Linux-ARM64': '4', 'Windows-X64': '5', 'Windows-ARM64': '6', 'macOS-ARM64': '6' });
   // Every runner a matrix names has a scale (GitHub's RUNNER_OS and RUNNER_ARCH).
@@ -320,13 +320,13 @@ test('test-timeout-scale picks the runner value unless the job sets a positive o
   assert.throws(() => testTimeoutScale('Linux', 'X64', '0'), /must be a positive number, got 0/);
   assert.throws(() => testTimeoutScale('Linux', 'X64', 'fast'), /must be a positive number/);
   assert.throws(() => testTimeoutScale('FreeBSD', 'X64', undefined), /no value for the FreeBSD X64 runner/);
-  const directory = mkdtempSync(resolve(tmpdir(), 'runic-ci-scale-'));
+  const directory = mkdtempSync(resolve(tmpdir(), 'rax-ci-scale-'));
   try {
     const environment = resolve(directory, 'env');
     writeFileSync(environment, '');
     execFileSync(process.execPath, [resolve(root, 'eng/ci/test-timeout-scale.mjs')], {
-      env: { ...process.env, RUNNER_OS: 'Windows', RUNNER_ARCH: 'ARM64', GITHUB_ENV: environment, RUNIC_TEST_TIMEOUT_SCALE: '' }, stdio: 'pipe' });
-    assert.equal(readFileSync(environment, 'utf8'), 'RUNIC_TEST_TIMEOUT_SCALE=6\n');
+      env: { ...process.env, RUNNER_OS: 'Windows', RUNNER_ARCH: 'ARM64', GITHUB_ENV: environment, RAX_TEST_TIMEOUT_SCALE: '' }, stdio: 'pipe' });
+    assert.equal(readFileSync(environment, 'utf8'), 'RAX_TEST_TIMEOUT_SCALE=6\n');
   } finally { rmSync(directory, { recursive: true, force: true }); }
 });
 
@@ -365,16 +365,16 @@ test('template lanes cover every framework once and run the creator check in one
   assert.match(templates, /WARN package-manager: npm \$expected_manager_version is supported/);
   const [step, second] = steps.filter(item => item.run === 'bun run verify:templates');
   assert.equal(step?.name, 'Verify generated ${{ matrix.first }} template applications');
-  assert.equal(step?.env.RUNIC_TEMPLATE_FRAMEWORKS, '${{ matrix.first }}');
-  assert.equal(step?.env.RUNIC_TEMPLATE_CREATOR, "${{ matrix.creator || '0' }}");
+  assert.equal(step?.env.RAX_TEMPLATE_FRAMEWORKS, '${{ matrix.first }}');
+  assert.equal(step?.env.RAX_TEMPLATE_CREATOR, "${{ matrix.creator || '0' }}");
   // The vue step owns the --linux-gtk 4 variant; its GTK 4 smoke needs the runtime installed first.
-  assert.equal(step?.env.RUNIC_TEMPLATE_DESKTOP_SMOKE, "${{ matrix.desktop-smoke || '0' }}");
-  assert.equal(step?.env.RUNIC_TEMPLATE_DOTNET_SDK_MAJOR, "${{ matrix.dotnet-sdk && '10' || '11' }}");
+  assert.equal(step?.env.RAX_TEMPLATE_DESKTOP_SMOKE, "${{ matrix.desktop-smoke || '0' }}");
+  assert.equal(step?.env.RAX_TEMPLATE_DOTNET_SDK_MAJOR, "${{ matrix.dotnet-sdk && '10' || '11' }}");
   // Its commands run outside the repository, whose global.json that lane's SDK cannot satisfy.
   assert.match(templates, /^template_tmp="\$\(mktemp -d [^\n]*\n(?:#[^\n]*\n)*cd "\$template_tmp"$/m);
   // The second framework also runs after the first failed, without the creator and desktop smoke.
   assert.equal(second?.name, 'Verify generated ${{ matrix.second }} template applications');
-  assert.deepEqual(second?.env, { RUNIC_TEMPLATE_FRAMEWORKS: '${{ matrix.second }}', RUNIC_TEMPLATE_CREATOR: '0', RUNIC_TEMPLATE_DESKTOP_SMOKE: '0' });
+  assert.deepEqual(second?.env, { RAX_TEMPLATE_FRAMEWORKS: '${{ matrix.second }}', RAX_TEMPLATE_CREATOR: '0', RAX_TEMPLATE_DESKTOP_SMOKE: '0' });
   assert.equal(steps.find(item => item.uses === './.github/actions/download-artifact')?.id, 'candidates');
   assert.equal(second.if, "${{ !cancelled() && steps.candidates.outcome == 'success' && matrix.second }}");
   const install = steps.findIndex(item => item.uses === './.github/actions/apt-install' && item.with.packages.split(' ').includes('libwebkitgtk-6.0-4'));
@@ -385,7 +385,7 @@ test('template lanes cover every framework once and run the creator check in one
   assert.ok(sandbox > install && sandbox < steps.indexOf(step));
   assert.equal(steps[sandbox].if, "matrix.desktop-smoke == '1'");
   // I-195: every lane requires the Chromium Content-Security-Policy check, so its browser installs first.
-  assert.equal(workflow.jobs.templates.env?.RUNIC_TEMPLATE_BROWSER_CHECK, '1');
+  assert.equal(workflow.jobs.templates.env?.RAX_TEMPLATE_BROWSER_CHECK, '1');
   const browser = steps.findIndex(item => item.uses === './.github/actions/install-browser');
   assert.ok(browser >= 0 && browser < steps.indexOf(step));
   assert.equal(steps[browser].if, undefined);
@@ -430,9 +430,9 @@ test('Linux packages install through the bounded, cached paths', () => {
   const native = workflow.jobs.native.steps;
   const portal = native.findIndex(step => step.run?.includes('bash eng/ci/real-portal.sh'));
   assert.ok(portal >= 0);
-  assert.match(native[portal].run, /-v \/var\/cache\/runic-dnf:\/var\/cache\/libdnf5 /);
+  assert.match(native[portal].run, /-v \/var\/cache\/rax-dnf:\/var\/cache\/libdnf5 /);
   assert.equal(native[portal]['timeout-minutes'], 10);
-  assert.equal(native[portal - 1].with?.path, '/var/cache/runic-dnf');
+  assert.equal(native[portal - 1].with?.path, '/var/cache/rax-dnf');
   assert.match(readFileSync(resolve(root, 'eng/ci/real-portal.sh'), 'utf8'), /retry\.sh" 1 "\$limit" "\$\{dnf\[@\]\}" install --downloadonly/);
 });
 
@@ -511,8 +511,8 @@ test('an upload that only keeps diagnostics cannot fail a job, one a later job d
     const kept = consumed(step.with.name) && !step.with.name.startsWith('ci-passed-');
     assert.equal(step['continue-on-error'], kept ? undefined : true, `${path}: ${step.with.name}`);
   }
-  for (const name of ['sdk-build-${{ github.run_id }}', 'runic-sdk-${{ github.run_id }}', 'runic-server-${{ matrix.rid }}',
-    'runic-desktop-native-server-package-${{ github.run_id }}', 'release-candidate-${{ github.run_id }}'])
+  for (const name of ['sdk-build-${{ github.run_id }}', 'rax-sdk-${{ github.run_id }}', 'rax-server-${{ matrix.rid }}',
+    'rax-desktop-native-server-package-${{ github.run_id }}', 'release-candidate-${{ github.run_id }}'])
     assert.ok(uploads.some(({ step }) => step.with.name === name && step['continue-on-error'] === undefined), name);
 });
 
@@ -556,13 +556,13 @@ test('a recorded retry is opt-in, never for security probes or budget checks, an
   const source = readFileSync(resolve(root, 'tests/support/RecordedRetry.cs'), 'utf8');
   const excluded = new RegExp(/GeneratedRegex\("([^"]+)"/.exec(source)[1]);
   const projects = readdirSync(resolve(root, 'tests/dotnet')).filter(name =>
-    readFileSync(resolve(root, 'tests/dotnet', name, `${name}.csproj`), 'utf8').includes('<RunicFlakyTests>true</RunicFlakyTests>'));
+    readFileSync(resolve(root, 'tests/dotnet', name, `${name}.csproj`), 'utf8').includes('<RaxFlakyTests>true</RaxFlakyTests>'));
   assert.ok(projects.length >= 1);
   const files = execFileSync('git', ['ls-files', '-z', '*.cs'], { cwd: root, encoding: 'utf8' }).split('\0')
     .filter(path => path && path !== 'tests/support/RecordedRetry.cs' && /RecordedRetry\(/.test(readFileSync(resolve(root, path), 'utf8')));
   assert.ok(files.length >= 1);
   for (const path of files) {
-    assert.ok(projects.some(project => path.startsWith(`tests/dotnet/${project}/`)), `${path}: its project sets RunicFlakyTests`);
+    assert.ok(projects.some(project => path.startsWith(`tests/dotnet/${project}/`)), `${path}: its project sets RaxFlakyTests`);
     const lines = readFileSync(resolve(root, path), 'utf8').split('\n');
     lines.forEach((line, index) => {
       if (!/RecordedRetry\(/.test(line)) return;
@@ -591,7 +591,7 @@ test('quarantined tests run without failing their job, and a release waits while
   // B2 of D077.25 (eng/ci/README.md, "Quarantine").
   const steps = yaml('.github/actions/flaky-tests/action.yml').runs.steps;
   const start = steps.find(step => step.if === "inputs.mode == 'start'");
-  assert.match(start.run, /RUNIC_QUARANTINE=\$GITHUB_WORKSPACE\/eng\/ci\/flakes\.json/);
+  assert.match(start.run, /RAX_QUARANTINE=\$GITHUB_WORKSPACE\/eng\/ci\/flakes\.json/);
   const run = steps.findIndex(step => step.run?.includes('eng/ci/quarantine.mjs run'));
   const report = steps.findIndex(step => step.run?.includes('eng/ci/retried-tests.mjs report'));
   assert.ok(run >= 0 && run < report, 'the quarantined tests run before the report');
@@ -606,7 +606,7 @@ test('package checks without a lockfile resolve third-party npm packages publish
   const scripts = execFileSync('git', ['ls-files', '-z', '*.mjs'], { cwd: root, encoding: 'utf8' }).split('\0')
     .filter(path => path && !path.startsWith('native/') && path !== 'eng/ci/contracts.test.mjs');
   const unlocked = scripts.filter(path => readFileSync(resolve(root, path), 'utf8').includes('"--package-lock=false"'));
-  assert.deepEqual(unlocked.sort(), ['eng/verify-packages.mjs', 'packages/web/vite-plugin-runic/consumer/package-consumer.test.mjs',
+  assert.deepEqual(unlocked.sort(), ['eng/verify-packages.mjs', 'packages/web/vite-plugin-rax/consumer/package-consumer.test.mjs',
     'tests/fixtures/application/operations-consumer/package-smoke.mjs', 'tests/web/angular-package-consumer/test-package-consumer.mjs',
     'tests/web/svelte-package-consumers/package-consumers.mjs']);
   for (const path of unlocked) {
@@ -625,14 +625,14 @@ test('the WPF lane runs the STA tests and the packed consumer on Windows', () =>
   assert.deepEqual(wpfLegs.map(({ os, rid }) => ({ os, rid })), [{ os: 'windows-2025', rid: 'win-x64' }, { os: 'windows-11-arm', rid: 'win-arm64' }]);
   assert.equal(job['timeout-minutes'], 30);
   // win-arm64 runs the WPF hosts; the architecture-independent generator and packed-consumer steps run on win-x64.
-  const hosts = ['dotnet run --project tests/dotnet/Runic.Navigation.Wpf.Tests -c Release',
-    'dotnet run --project tests/dotnet/Runic.Application.Views.Wpf.Windows.Tests -c Release'];
+  const hosts = ['dotnet run --project tests/dotnet/RunicArtifex.Navigation.Wpf.Tests -c Release',
+    'dotnet run --project tests/dotnet/RunicArtifex.Application.Views.Wpf.Windows.Tests -c Release'];
   for (const step of job.steps.filter(step => step.run))
     assert.equal(step.if, hosts.includes(step.run) || step.run.includes('HybridNotes.WindowsSmoke') || step.run.includes('source-state.mjs check')
       || step.run === 'eng/ci/windows-dismiss-oobe.ps1'
       ? undefined : "matrix.rid == 'win-x64'", step.name);
   const runs = job.steps.map(step => step.run).filter(Boolean);
-  const tests = runs.indexOf('dotnet run --project tests/dotnet/Runic.Navigation.Wpf.Tests -c Release');
+  const tests = runs.indexOf('dotnet run --project tests/dotnet/RunicArtifex.Navigation.Wpf.Tests -c Release');
   const consumer = runs.indexOf('bun tests/fixtures/navigation/wpf-consumer/package-smoke.mjs');
   assert.ok(tests >= 0 && consumer > tests, runs.join('\n'));
   assert.ok(job.steps.some(step => step.uses === './.github/actions/download-artifact' && step.with?.path === 'artifacts/packages'));
@@ -769,7 +769,7 @@ test('the feed exit computes without a token and pushes only a checked patch wit
     assert.match(checks[0].run, /grep -E '\^\\\.github\/'/);
   }
   const allowed = new RegExp(exitWorkflow.env.FEED_EXIT_PATHS);
-  for (const path of ['Directory.Packages.props', 'src/Runic.Application/packages.lock.json', 'packages.lock.json',
+  for (const path of ['Directory.Packages.props', 'src/RunicArtifex.Application/packages.lock.json', 'packages.lock.json',
     'tests/dotnet/X/packages.linux-x64.lock.json', 'tests/fixtures/nix/completions/App/App.csproj', 'tests/fixtures/nix/completions/App/packages.lock.json'])
     assert.ok(allowed.test(path), path);
   for (const path of ['eng/ci/train-feed.mjs', 'src/Directory.Packages.props', 'NuGet.config', 'package.json', 'bun.lock', 'packages.lock.json.orig',

@@ -5,11 +5,11 @@
 
 export const variable = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS";
 
-// WebView2's DevTools Protocol endpoint for --remote-debugging-port: Chromium listens on IPv4 loopback, and dotnet runic
-// dev's session file lists it in this form (debugEndpoints, tools/dotnet-runic/DevSession.cs).
+// WebView2's DevTools Protocol endpoint for --remote-debugging-port: Chromium listens on IPv4 loopback, and dotnet rax
+// dev's session file lists it in this form (debugEndpoints, tools/RunicArtifex.Tool/DevSession.cs).
 export const cdpEndpoint = port => `http://127.0.0.1:${port}/`;
 
-// A template JSON file as `dotnet new runic-app` generates it for Runic Desktop, but for the project name: the
+// A template JSON file as `dotnet new rax-app` generates it for Runic Desktop, but for the project name: the
 // //#if (<symbol>), //#if (<symbol> == "<value>"), //#else and //#endif blocks evaluated with `symbols` (by default
 // desktopHost, without --library), then whole-line comments removed, as the template's JSONC has them. A symbol missing
 // from `symbols` throws.

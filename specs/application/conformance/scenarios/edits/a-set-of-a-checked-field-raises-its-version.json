@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "edits.a-set-of-a-checked-field-raises-its-version.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "edits",
   "roles": ["producer"],
   "description": "A checked field is settable too: a set changes it as any setter does, without the write's check, and the change raises the field's version like a change the model announces.",

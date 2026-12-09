@@ -2,7 +2,7 @@
 # W315-011 on the macOS runner: writes appearance preferences, starts the NativeAppearance case in a new process for
 # each set (accent colour, Increase contrast and Reduce motion are read at process start), and switches dark mode live
 # in the first run. The runner's account may write com.apple.universalaccess. Every preference is restored on exit.
-# Usage: macos-appearance.sh <test command>   (for example "dotnet path/to/Runic.Platform.Runtime.Tests.dll")
+# Usage: macos-appearance.sh <test command>   (for example "dotnet path/to/RunicArtifex.Platform.Runtime.Tests.dll")
 set -euo pipefail
 test "$(uname)" = Darwin
 tests=$1
@@ -15,7 +15,7 @@ restore() {
 motion_before=$(defaults read com.apple.universalaccess reduceMotion 2>/dev/null || echo 0)
 [ "$motion_before" = 1 ] && motion_before=true || motion_before=false
 trap restore EXIT
-run() { RUNIC_TEST_APPEARANCE=1 $tests --treenode-filter "/*/*/*/*[Category=NativeAppearance]" --output detailed "$@"; }
+run() { RAX_TEST_APPEARANCE=1 $tests --treenode-filter "/*/*/*/*[Category=NativeAppearance]" --output detailed "$@"; }
 
 # The system blue accent, no contrast, no reduced motion; dark mode switched while the process runs.
 defaults delete -g AppleAccentColor 2>/dev/null || true

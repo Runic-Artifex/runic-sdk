@@ -6,25 +6,25 @@ using ReactiveUI;
 using ReactiveUI.Binding.Reactive;
 using ReactiveUI.Reactive;
 using ReactiveUiReactiveFlavorProof;
-using Runic.Application.Views;
-using Runic.Application.Views.Generated.Bridges;
-using Runic.Application.Views.ReactiveUI.Reactive;
-using Runic.Application.Views.ReactiveUI.Reactive.Generated;
-using Runic.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.Generated.Bridges;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive;
+using RunicArtifex.Application.Views.ReactiveUI.Reactive.Generated;
+using RunicArtifex.Application.Testing;
 using Splat;
-using Runic.Navigation;
+using RunicArtifex.Navigation;
 
 AppLocator.CurrentMutable.RegisterConstant(new NullLogger(), typeof(ILogger));
 AppLocator.CurrentMutable.RegisterConstant(new DefaultLogManager(AppLocator.Current), typeof(ILogManager));
-await using var context = new RunicModelContext();
+await using var context = new RaxModelContext();
 IScheduler commandScheduler = ReactiveSchedulers.For(context);
 var model = new FlavorModel(commandScheduler);
-using var modelLease = RunicModelContextRegistry.Shared.Bind(context, model);
+using var modelLease = RaxModelContextRegistry.Shared.Bind(context, model);
 model.Name = "ready";
 if (model.Name != "ready") throw new InvalidOperationException("The ReactiveUI source generator did not create the reactive property.");
 var locator = new DefaultViewLocator();
 locator.CreateMappingBuilder().Map<FlavorModel>(() => new FlavorView());
-var view = new ReactiveRunicViewLocator(locator).Locate<FlavorView, FlavorModel>();
+var view = new ReactiveRaxViewLocator(locator).Locate<FlavorView, FlavorModel>();
 view.ViewModel = model;
 if (!ReferenceEquals(view.DataContext, model)) throw new InvalidOperationException("The Reactive flavor view did not retain its model.");
 
@@ -54,7 +54,7 @@ using (new FlavorModelBridge(transport, model))
     if (unavailableReply.RootElement.GetProperty("ok").GetBoolean())
         throw new InvalidOperationException("A genuinely disabled command was admitted after its first execution.");
 
-    // #472: a RunicCommandKey command of the System.Reactive flavor.
+    // #472: a RaxCommandKey command of the System.Reactive flavor.
     using (var unresolved = JsonDocument.Parse(await transport.RequestAsync(Command("remove", "8"))))
     {
         var error = unresolved.RootElement.GetProperty("error");
@@ -68,11 +68,11 @@ using (new FlavorModelBridge(transport, model))
 
 // #132: the window binds its root and each child it presents, including one the root
 // creates in a command; a child bound to another context fails, naming its type.
-var viewLocator = new ReactiveRunicViewLocator(locator);
+var viewLocator = new ReactiveRaxViewLocator(locator);
 var shell = new FlavorShellModel(commandScheduler);
-using (var host = new RunicWindowTestHost<FlavorShellModel>(shell,
+using (var host = new RaxWindowTestHost<FlavorShellModel>(shell,
     (transport, content, vm) => new FlavorShellModelBridge(transport, vm, content: content),
-    new RunicWindowTestHostOptions { ModelContext = context, ViewLocator = viewLocator }))
+    new RaxWindowTestHostOptions { ModelContext = context, ViewLocator = viewLocator }))
 {
     if (!BoundTo(shell)) throw new InvalidOperationException("The window did not bind its root ViewModel.");
     var opened = await host.Root.ExecuteAsync(vm => vm.OpenCommand);
@@ -83,9 +83,9 @@ using (var host = new RunicWindowTestHost<FlavorShellModel>(shell,
     var counted = await host.View<FlavorModel>(page).ExecuteAsync(vm => vm.CountCommand);
     if (!counted.Succeeded) throw new InvalidOperationException($"The created child's command failed: {counted.Json}");
 
-    await using var other = new RunicModelContext();
+    await using var other = new RaxModelContext();
     var foreign = new FlavorModel(commandScheduler) { Name = "foreign" };
-    using (RunicModelContextRegistry.Shared.Bind(other, foreign))
+    using (RaxModelContextRegistry.Shared.Bind(other, foreign))
     {
         try
         {
@@ -96,10 +96,10 @@ using (var host = new RunicWindowTestHost<FlavorShellModel>(shell,
         catch (InvalidOperationException error) when (error.Message.Contains(typeof(FlavorModel).FullName!, StringComparison.Ordinal)) { }
     }
 }
-if (RunicModelContextRegistry.Shared.TryGet(shell, out _)) throw new InvalidOperationException("Closing the window kept its root bound.");
+if (RaxModelContextRegistry.Shared.TryGet(shell, out _)) throw new InvalidOperationException("Closing the window kept its root bound.");
 
 bool BoundTo(object model) =>
-    RunicModelContextRegistry.Shared.TryGet(model, out var bound) && ReferenceEquals(bound, context);
+    RaxModelContextRegistry.Shared.TryGet(model, out var bound) && ReferenceEquals(bound, context);
 
 IScheduler scheduler = ReactiveSchedulers.For(context);
 scheduler.Schedule("scheduled", static (_, value) =>
@@ -125,9 +125,9 @@ if (Volatile.Read(ref cancelled) != 0) throw new InvalidOperationException("Disp
 // #478: the generated Bridge reads the ValidationContext of the System.Reactive flavor of
 // ReactiveUI.Validation, so each message appears once and the object rule at the object's path.
 var validationModel = new FlavorValidationModel { NewPassword = "abc", ConfirmPassword = "abd" };
-using (var validationHost = new RunicWindowTestHost<FlavorValidationModel>(validationModel,
+using (var validationHost = new RaxWindowTestHost<FlavorValidationModel>(validationModel,
     (transport, content, vm) => new FlavorValidationModelBridge(transport, vm, content: content),
-    new RunicWindowTestHostOptions { ModelContext = context, ViewLocator = viewLocator }))
+    new RaxWindowTestHostOptions { ModelContext = context, ViewLocator = viewLocator }))
 {
     var errors = validationHost.Root.Snapshot()["validation"].GetProperty("errors");
     var actual = errors.EnumerateArray()
@@ -155,13 +155,13 @@ using (var validationHost = new RunicWindowTestHost<FlavorValidationModel>(valid
 // #284: a Cancel operation of a navigation page is cancelled when the page's entry retires, and the page is
 // disposed after the operation's work ended (I-192): the Bridge replies `cancelled` at once, while the work can still run.
 locator.CreateMappingBuilder().Map<FlavorRetirePageModel>(() => new FlavorRetirePageView());
-await using (var navigator = new RunicNavigator(new RunicNavigatorOptions { ModelContext = context }))
+await using (var navigator = new RaxNavigator(new RaxNavigatorOptions { ModelContext = context }))
 {
     var retireShell = new FlavorRetireShellModel(navigator);
     var retirePage = new FlavorRetirePageModel(commandScheduler);
-    using var retireHost = new RunicWindowTestHost<FlavorRetireShellModel>(retireShell,
+    using var retireHost = new RaxWindowTestHost<FlavorRetireShellModel>(retireShell,
         (transport, content, vm) => new FlavorRetireShellModelBridge(transport, vm, content: content),
-        new RunicWindowTestHostOptions { ModelContext = context, ViewLocator = new ReactiveRunicViewLocator(locator) });
+        new RaxWindowTestHostOptions { ModelContext = context, ViewLocator = new ReactiveRaxViewLocator(locator) });
     if (await retireShell.Main.PushAsync(NavigationTarget.Own(retirePage)) is not NavigationResult<FlavorRetirePageModel>.Committed)
         throw new InvalidOperationException("The retirement page was not pushed.");
     var upload = retireHost.Root.View<FlavorRetirePageModel>(vm => vm.Main).Start(vm => vm.UploadCommand);
@@ -171,9 +171,9 @@ await using (var navigator = new RunicNavigator(new RunicNavigatorOptions { Mode
     if (await retireShell.Main.ClearAsync() is not NavigationResult<FlavorRetirePageModel>.Committed)
         throw new InvalidOperationException("The retirement page was not cleared.");
     var uploadStatus = await upload.WaitAsync().WaitAsync(TimeSpan.FromSeconds(10));
-    if (uploadStatus.Kind is not RunicOperationStatusKind.Cancelled)
+    if (uploadStatus.Kind is not RaxOperationStatusKind.Cancelled)
         throw new InvalidOperationException($"Retiring the page did not cancel its Cancel operation: {uploadStatus.Json}");
-    if ((await late.WaitAsync().WaitAsync(TimeSpan.FromSeconds(10))).Kind is not RunicOperationStatusKind.Cancelled)
+    if ((await late.WaitAsync().WaitAsync(TimeSpan.FromSeconds(10))).Kind is not RaxOperationStatusKind.Cancelled)
         throw new InvalidOperationException("Retiring the page did not cancel its late Cancel operation.");
     // The late work still runs, so the page is not disposed yet.
     for (var turn = 0; turn < 5; turn++)

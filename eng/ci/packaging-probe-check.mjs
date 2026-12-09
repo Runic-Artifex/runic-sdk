@@ -1,4 +1,4 @@
-// Checks the receipt that tests/native/Runic.Packaging.Probe writes when its installed package opens its URL scheme
+// Checks the receipt that tests/native/RunicArtifex.Packaging.Probe writes when its installed package opens its URL scheme
 // (see the packaging job in .github/workflows/ci.yml). Usage: bun eng/ci/packaging-probe-check.mjs <receipt> <platform>
 // [unpackaged|files|development], where platform is windows, macos, flatpak, appimage, deb or rpm; "unpackaged" checks a
 // copy run outside its package, "files" the receipt of a package opened with two files at once (Windows), "development"
@@ -9,15 +9,15 @@ const [path, platform, mode] = process.argv.slice(2);
 const receipt = JSON.parse(readFileSync(path, "utf8"));
 const failures = [];
 const expect = (condition, message) => { if (!condition) failures.push(message); };
-const id = "org.runic.tests.PackagingProbe";
+const id = "org.rax.tests.PackagingProbe";
 
 expect(receipt.applicationId === id, `applicationId is ${receipt.applicationId}`);
 expect(receipt.applicationName === "Runic Packaging Probe", `applicationName is ${receipt.applicationName}`);
-// The Windows shell normalizes the URL to runic-packaging-probe://receipt/?path=...
+// The Windows shell normalizes the URL to rax-packaging-probe://receipt/?path=...
 if (mode === "files")
   expect(receipt.url === null, `a file activation carries the URL ${receipt.url}`);
 else
-  expect(/^runic-packaging-probe:\/\/receipt\/?\?path=/i.test(receipt.url ?? ""), `the probe was opened with ${receipt.url}`);
+  expect(/^rax-packaging-probe:\/\/receipt\/?\?path=/i.test(receipt.url ?? ""), `the probe was opened with ${receipt.url}`);
 expect(receipt.contentRootHasIndex === true, `the content root ${receipt.contentRoot} has no index.html`);
 if (mode === "unpackaged") {
   expect(receipt.packageIdentity === null, `an unpackaged copy has the package identity ${receipt.packageIdentity}`);
@@ -31,7 +31,7 @@ if (mode === "unpackaged") {
 } else if (mode === "files") {
   // Two files selected together reach one process, through the activation's files (MultiSelectModel="Player").
   const names = (receipt.files ?? []).map(file => file.split(/[\\/]/).pop()).sort();
-  expect(names.join(",") === "first.runicprobe,second.runicprobe", `the file activation delivered ${JSON.stringify(receipt.files)}`);
+  expect(names.join(",") === "first.raxprobe,second.raxprobe", `the file activation delivered ${JSON.stringify(receipt.files)}`);
   expect(receipt.activationKind === 3, `the activation kind is ${receipt.activationKind}, not File`);
 } else if (platform === "windows") {
   expect(new RegExp(`^${id.replace(/\./g, "\\.")}_[a-z0-9]{13}!App$`).test(receipt.packageIdentity ?? ""),
@@ -51,15 +51,15 @@ if (mode === "unpackaged") {
   expect(receipt.extraFile === "probe", `the data file next to the executable reads ${receipt.extraFile}`);
 } else if (platform === "flatpak") {
   expect(receipt.packageIdentity === id, `FLATPAK_ID is ${receipt.packageIdentity}`);
-  expect(receipt.contentRoot === "/app/lib/Runic.Packaging.Probe/www", `the Flatpak's content root is ${receipt.contentRoot}`);
+  expect(receipt.contentRoot === "/app/lib/RunicArtifex.Packaging.Probe/www", `the Flatpak's content root is ${receipt.contentRoot}`);
 } else if (platform === "deb" || platform === "rpm") {
   // Installed in /usr/lib/<id>, started through the /usr/bin link.
   expect(receipt.packageIdentity === null, `the ${platform} package reports the package identity ${receipt.packageIdentity}`);
-  expect(receipt.contentRoot === "/usr/lib/org.runic.tests.PackagingProbe/www", `the ${platform}'s content root is ${receipt.contentRoot}`);
+  expect(receipt.contentRoot === "/usr/lib/org.rax.tests.PackagingProbe/www", `the ${platform}'s content root is ${receipt.contentRoot}`);
 } else if (platform === "appimage") {
   // Extracted or mounted somewhere temporary, with the AppDir's layout.
   expect(receipt.packageIdentity === null, `the AppImage reports the package identity ${receipt.packageIdentity}`);
-  expect(/\/usr\/lib\/org\.runic\.tests\.PackagingProbe\/www\/?$/.test(receipt.contentRoot ?? ""), `the AppImage's content root is ${receipt.contentRoot}`);
+  expect(/\/usr\/lib\/org\.rax\.tests\.PackagingProbe\/www\/?$/.test(receipt.contentRoot ?? ""), `the AppImage's content root is ${receipt.contentRoot}`);
 } else {
   failures.push(`unknown platform ${platform}`);
 }

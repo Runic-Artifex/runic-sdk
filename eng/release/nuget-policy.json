@@ -1,5 +1,5 @@
 {
   "owner": "runic-artifex",
-  "packageGlobs": ["Runic.*", "dotnet-runic*"],
+  "packageGlobs": ["Runic.*", "RunicArtifex.Tool*"],
   "pushNewPackages": true
 }

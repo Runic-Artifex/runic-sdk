@@ -18,7 +18,7 @@ const errorsOf = (file) => {
 };
 
 test("the Runic Desktop contract and every conformance scenario verify", () => {
-  assert.equal(verifyContract(root).identity, "runic.desktop.presentation/1");
+  assert.equal(verifyContract(root).identity, "rax.desktop.presentation/1");
 });
 
 // Each invalid scenario is otherwise well formed; only its resource use is wrong.

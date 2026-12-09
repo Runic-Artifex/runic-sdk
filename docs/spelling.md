@@ -3,10 +3,10 @@
 A Runic application can check spelling in two ways.
 
 - **The webview's checker.** Runic Desktop turns it on and sets its languages for the whole application
-  ([Runic.Desktop, Spell checking](../packages/dotnet/Runic.Desktop/README.md#spell-checking)). It is enough for
+  ([RunicArtifex.Desktop, Spell checking](../packages/dotnet/RunicArtifex.Desktop/README.md#spell-checking)). It is enough for
   fields in the user's own language. It cannot check one field in German and another in English: the checkers of
   WebKitGTK and macOS belong to the process, and WebView2 cannot be told the languages at all.
-- **The application's own checker**, [Runic.Spelling](../packages/dotnet/Runic.Spelling/README.md) (preview). The
+- **The application's own checker**, [RunicArtifex.Spelling](../packages/dotnet/RunicArtifex.Spelling/README.md) (preview). The
   application checks each text in the language it is written in, leaves out what is not prose, such as placeholders,
   markup or mentions, and draws the marks itself. A translation editor or a writing tool needs this.
 
@@ -44,11 +44,11 @@ A Runic application can check spelling in two ways.
 
 English (United States and United Kingdom) ships with the package. The system's Hunspell dictionaries are used where
 they are installed: on Linux those of the distribution's `hunspell-*` packages, and in a Nix-built application those of
-`buildRunicApplication`'s `spellingDictionaries` ([Nix, Spell checking](../nix/README.md#spell-checking)).
+`buildRunicArtifexApplication`'s `spellingDictionaries` ([Nix, Spell checking](../nix/README.md#spell-checking)).
 The package README lists the directories on each system, the order in which the sources count, the catalog of
 downloadable dictionaries and their licenses.
 
 ## Later
 
 The operating systems' own checkers (the Windows Spell Checking API, macOS's `NSSpellChecker`) as sources of
-Runic.Spelling are later work.
+RunicArtifex.Spelling are later work.

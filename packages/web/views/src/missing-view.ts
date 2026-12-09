@@ -3,7 +3,7 @@
 import { reportBridgeError } from "./transport.js";
 import { currentSlots } from "./scope.js";
 
-const reportedKey = Symbol.for("runic.views.missing-views");
+const reportedKey = Symbol.for("rax.views.missing-views");
 
 /** The developer-facing text for a reference kind without a registered web component. */
 export function missingViewMessage(kind: string): string {

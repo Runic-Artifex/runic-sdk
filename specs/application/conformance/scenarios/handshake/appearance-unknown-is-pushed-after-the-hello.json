@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "handshake.appearance-unknown-is-pushed-after-the-hello.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "handshake",
   "roles": ["producer","client"],
   "description": "With appearance/1, a window without an appearance pushes every member null after the hello, so a page that reconnects after the appearance became unknown does not keep the appearance it had: the client replaces the push it kept across the reconnect.",

@@ -3,7 +3,7 @@
 ## Reporting a vulnerability
 
 Report vulnerabilities privately through
-[GitHub private vulnerability reporting](https://github.com/Runic-Artifex/runic-sdk/security/advisories/new)
+[GitHub private vulnerability reporting](https://github.com/Runic-Artifex/sdk/security/advisories/new)
 (**Security** > **Report a vulnerability**). Do not open a public issue, pull
 request or discussion for an unfixed vulnerability.
 
@@ -16,7 +16,7 @@ investigate, and credit you in the advisory unless you prefer otherwise.
 
 Until 1.0, security fixes ship as a patch release of the latest minor release
 (for example 0.9.1 after 0.9.0); earlier minors are not patched. Upgrade to the
-[latest release](https://github.com/Runic-Artifex/runic-sdk/releases) before
+[latest release](https://github.com/Runic-Artifex/sdk/releases) before
 reporting. From 1.0, the
 [support policy](eng/release/README.md#fixes-and-support) in the release guide
 applies.
@@ -30,20 +30,20 @@ Content-Security-Policy, permissions, CS-WebUI windows and packed assets.
 
 ## Scope
 
-This repository covers the `Runic.*` NuGet packages, the `@runic-artifex/*` npm
-packages, the `dotnet runic` tool and the project templates published from it.
+This repository covers the `RunicArtifex.*` NuGet packages, the `@runic-artifex/*` npm
+packages, the `dotnet rax` tool and the project templates published from it.
 Report issues in Runic CommandLine, Runic Translations or the website to their
 own repositories:
-[runic-cli-sdk](https://github.com/Runic-Artifex/runic-cli-sdk/security),
-[runic-translations-sdk](https://github.com/Runic-Artifex/runic-translations-sdk/security) and
-[runic-site](https://github.com/Runic-Artifex/runic-site/security).
+[rax-cli-sdk](https://github.com/Runic-Artifex/command-line/security),
+[rax-translations-sdk](https://github.com/Runic-Artifex/translations/security) and
+[rax-site](https://github.com/Runic-Artifex/site/security).
 
 ## Verifying releases
 
 Every published NuGet package, npm package and GitHub release asset has a signed
 build-provenance attestation, and each release has a CycloneDX SBOM that is
 attached to the release and attested for its packages. Verify a file with
-`gh attestation verify <file> -R Runic-Artifex/runic-sdk --signer-workflow Runic-Artifex/runic-sdk/.github/workflows/publish-preview.yml`.
+`gh attestation verify <file> -R Runic-Artifex/sdk --signer-workflow Runic-Artifex/sdk/.github/workflows/publish-preview.yml`.
 The attestation shows that the publish workflow of this repository, which runs
 only on `main`, published those bytes. It does not build them: it takes the
 packages from a successful CI run of the same commit and checks them by hash

@@ -1,7 +1,7 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "host.hello-reply-failed-without-proof.v1",
-  "contract": {"id":"runic-host","version":1},
+  "contract": {"id":"rax-host","version":1},
   "set": "host",
   "roles": ["host"],
   "description": "A failed hello reply without the guest proof, as from a process that took the guest's port, fails the host's start with guest-not-hostable, whatever its error says.",

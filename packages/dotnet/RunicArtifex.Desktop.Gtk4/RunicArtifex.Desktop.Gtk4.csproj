@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Before desktop.props, which sets TargetFramework when no TargetFrameworks is set. -->
+  <PropertyGroup>
+    <TargetFrameworks>$(RaxLibraryTargetFrameworks)</TargetFrameworks>
+  </PropertyGroup>
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <AssemblyName>RunicArtifex.Desktop.Gtk4</AssemblyName>
+    <RootNamespace>RunicArtifex.Desktop.Gtk4</RootNamespace>
+    <PackageId>RunicArtifex.Desktop.Gtk4</PackageId>
+    <Title>Runic Desktop GTK 4</Title>
+    <Description>Explicit GTK 4 and WebKitGTK 6 embedded presentation provider for Runic Desktop.</Description>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <IsAotCompatible>true</IsAotCompatible>
+    <IsTrimmable>true</IsTrimmable>
+    <!-- The GTK 4 window host honours Runic Desktop's experimental rax-host/1 data store option. -->
+    <NoWarn>$(NoWarn);RAXDESK103</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../RunicArtifex.Desktop/RunicArtifex.Desktop.csproj" />
+    <PackageReference Include="GirCore.Gtk-4.0" />
+    <PackageReference Include="GirCore.WebKit-6.0" />
+    <None Include="README.md" Pack="true" PackagePath="/" />
+    <!-- RunicArtifex.Desktop's internal helpers come from RunicArtifex.Desktop itself (InternalsVisibleTo, exact-version pin). These
+         RunicArtifex.Platform internals are visible to RunicArtifex.Desktop only, so this assembly compiles its own copies. -->
+    <Compile Include="../RunicArtifex.Platform/DesktopShortcutKeys.cs" Link="Shared/DesktopShortcutKeys.cs" />
+    <Compile Include="../RunicArtifex.Platform/DesktopUriPolicy.cs" Link="Shared/DesktopUriPolicy.cs" />
+    <Compile Include="../RunicArtifex.Platform/DesktopDragRules.cs" Link="Shared/DesktopDragRules.cs" />
+  </ItemGroup>
+</Project>

@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "values.durations",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "values",
   "description": "duration: ISO 8601 days, hours, minutes and seconds; 100-ns resolution within the signed 64-bit range.",
   "cases": [

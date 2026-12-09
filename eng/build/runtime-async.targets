@@ -2,8 +2,8 @@
   <!-- Runtime async (#1460, D088.1): a shipping library's net11.0 build lets the .NET 11 runtime suspend and resume its
        async methods. The compiler then emits no state machine, and NativeAOT no state machine box, builder or awaiter
        instantiation per async method. `async void` methods and async iterators keep the classic transformation. The
-       feature is still a preview in .NET 11; RunicRuntimeAsync=false turns it off for a build. -->
-  <PropertyGroup Condition="'$(RunicIsShippingProject)' == 'true' and '$(RunicRuntimeAsync)' != 'false' and '$(TargetFramework)' != '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
+       feature is still a preview in .NET 11; RaxRuntimeAsync=false turns it off for a build. -->
+  <PropertyGroup Condition="'$(RaxIsShippingProject)' == 'true' and '$(RaxRuntimeAsync)' != 'false' and '$(TargetFramework)' != '' and $([MSBuild]::IsTargetFrameworkCompatible('$(TargetFramework)', 'net11.0'))">
     <Features>$(Features);runtime-async=on</Features>
   </PropertyGroup>
 </Project>

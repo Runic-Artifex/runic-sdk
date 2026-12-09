@@ -30,7 +30,7 @@ const once = (text, from, to) => {
 };
 
 test("a step that only one file changes is reported with both lines", () => {
-  const { problems } = compareWorkflows(github, once(forgejo, "dotnet runic bundle --project src/Acme.App", "dotnet runic bundle --project src/Other"));
+  const { problems } = compareWorkflows(github, once(forgejo, "dotnet rax bundle --project src/Acme.App", "dotnet rax bundle --project src/Other"));
   assert.equal(problems.length, 1);
   assert.match(problems[0], new RegExp(`^${githubPath.replaceAll(".", "\\.")}:\\d+ and ${forgejoPath.replaceAll(".", "\\.")}:\\d+ differ:`));
   assert.match(problems[0], /src\/Other/);
@@ -66,9 +66,9 @@ test("every action is pinned to a commit SHA with its version", () => {
 });
 
 test("the example names one Runic release everywhere, and its lock serves a candidate or that release", () => {
-  const version = /<RunicVersion>([^<]+)<\/RunicVersion>/.exec(read("Directory.Packages.props"))?.[1];
+  const version = /<RaxVersion>([^<]+)<\/RaxVersion>/.exec(read("Directory.Packages.props"))?.[1];
   assert.match(version, /^\d+\.\d+\.\d+/);
-  assert.equal(JSON.parse(read(".config/dotnet-tools.json")).tools["dotnet-runic"].version, version);
+  assert.equal(JSON.parse(read(".config/dotnet-tools.json")).tools["RunicArtifex.Tool"].version, version);
   const manifest = JSON.parse(read("src/Acme.App/Frontend/package.json"));
   assert.equal(manifest.dependencies["@runic-artifex/views"], version);
   const lock = JSON.parse(read("src/Acme.App/Frontend/package-lock.json"));

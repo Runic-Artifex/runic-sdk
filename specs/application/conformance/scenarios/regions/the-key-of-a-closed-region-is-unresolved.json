@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.scenario/1",
+  "format": "rax.views.scenario/1",
   "id": "regions.the-key-of-a-closed-region-is-unresolved.v1",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "set": "regions",
   "roles": ["producer","client"],
   "description": "A close of a region that is not selected keeps the selected region. Its key then names no region: a select or close with it is rejected with unresolved-key, runs nothing and publishes nothing.",

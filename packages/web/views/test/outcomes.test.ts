@@ -8,7 +8,7 @@ import { test } from "node:test";
 import {
   BridgeError, BridgeOperationUncertainError, bridgeFailure, bridgeSuccess, createCommandController, isBridgeOutcome, matchCase,
   onBridgeDiagnostic, type BridgeDiagnostic, type BridgeOperation, type BridgeOperationStatus, type BridgeOutcome, type CommandState,
-  type RunicBridgeClient,
+  type RaxBridgeClient,
 } from "../dist/index.js";
 import { bridgeOperations, connectView, type BridgeOperationCodec } from "../dist/generated.js";
 import * as bridgeWire from "../dist/wire.js";
@@ -22,7 +22,7 @@ import { viewsVersion } from "../dist/version.js";
 type SaveFailure = { readonly $case: "titleRequired" } | { readonly $case: "titleTaken"; readonly existingTitle: string };
 type EditorState = { readonly title: string };
 const contract = "Tests.Editor:fixture";
-const runtimeKey = Symbol.for("runic.views.generated-client-runtime");
+const runtimeKey = Symbol.for("rax.views.generated-client-runtime");
 
 const decodeFailure = (wire: unknown): SaveFailure => bridgeWire.object(wire, value => {
   switch (value["$case"]) {
@@ -73,8 +73,8 @@ test("outcomes carry a registered, non-enumerable brand", () => {
   assert.equal(isBridgeOutcome(JSON.parse(JSON.stringify(failure))), false, "a JSON round-trip is plain data");
   assert.equal(isBridgeOutcome({ ok: false, failure: 1 }), false);
   assert.equal(Object.isFrozen(success), true);
-  assert.equal((success as unknown as Record<symbol, unknown>)[Symbol.for("runic.views.BridgeOutcome")], true);
-  assert.equal((success as unknown as Record<symbol, unknown>)[Symbol.for("runic.bridgeOutcome")], undefined, "The pre-1.0 key is gone.");
+  assert.equal((success as unknown as Record<symbol, unknown>)[Symbol.for("rax.views.BridgeOutcome")], true);
+  assert.equal((success as unknown as Record<symbol, unknown>)[Symbol.for("rax.bridgeOutcome")], undefined, "The pre-1.0 key is gone.");
 });
 
 test("matchCase calls the handler of the case and infers the union of handler results", () => {
@@ -147,12 +147,12 @@ test("a declared failure with a withheld state resolves and reports the withheld
 });
 
 // D02, specs/application "Handshake": the hello reply names the producer, and a page whose @runic-artifex/views
-// release differs from the Runic.Application.Views it talks to learns it from one diagnostic. Other producers are
+// release differs from the RunicArtifex.Application.Views it talks to learns it from one diagnostic. Other producers are
 // not compared.
-test("a hello from another Runic.Application.Views release is reported once, and other producers are not compared", async () => {
+test("a hello from another RunicArtifex.Application.Views release is reported once, and other producers are not compared", async () => {
   // The mock with another producer's name and version in its hello replies.
   const producer = (name: string, version: string) => (bridge: MockBridge) => {
-    (globalThis as { __runicBridge?: RunicBridgeClient }).__runicBridge = {
+    (globalThis as { __raxBridge?: RaxBridgeClient }).__raxBridge = {
       isConnected: () => bridge.isConnected(),
       async request(text) {
         const reply = await bridge.request(text);
@@ -165,7 +165,7 @@ test("a hello from another Runic.Application.Views release is reported once, and
   };
   const { diagnostics, stop } = captureDiagnostics();
   try {
-    for (const install of [producer("Runic.Application.Views", viewsVersion), producer("Tests.OtherProducer", "0.1.0-other")]) {
+    for (const install of [producer("RunicArtifex.Application.Views", viewsVersion), producer("Tests.OtherProducer", "0.1.0-other")]) {
       const quiet = fresh();
       install(quiet);
       quiet.view("editor", { state: { title: "" } });
@@ -174,7 +174,7 @@ test("a hello from another Runic.Application.Views release is reported once, and
     assert.deepEqual(diagnostics.filter(diagnostic => diagnostic.code === "version"), []);
 
     const bridge = fresh();
-    producer("Runic.Application.Views", "0.1.0-other")(bridge);
+    producer("RunicArtifex.Application.Views", "0.1.0-other")(bridge);
     bridge.view("editor", { state: { title: "" } });
     bridge.view("other", { state: { title: "" } });
     const first = await connect();
@@ -186,7 +186,7 @@ test("a hello from another Runic.Application.Views release is reported once, and
     const reported = diagnostics.filter(diagnostic => diagnostic.code === "version");
     assert.equal(reported.length, 1);
     assert.equal(reported[0]!.kind, "error");
-    assert.match(reported[0]!.message, new RegExp(`Runic.Application.Views 0.1.0-other, but this page uses @runic-artifex/views ${viewsVersion.replaceAll(".", "\\.")}`));
+    assert.match(reported[0]!.message, new RegExp(`RunicArtifex.Application.Views 0.1.0-other, but this page uses @runic-artifex/views ${viewsVersion.replaceAll(".", "\\.")}`));
     assert.equal(first.snapshot.title, "", "the client keeps working");
     assert.equal((await first.set("title", "x")).title, "x");
     first.dispose();
@@ -201,7 +201,7 @@ test("a hello from another Runic.Application.Views release is reported once, and
 test("the version diagnostic follows the reply's release, and both names of Runic's producer without one", async () => {
   // The mock with the given identity in its hello replies; `release` only when given.
   const producer = (bridge: MockBridge, name: string, version: string, release?: unknown) => {
-    (globalThis as { __runicBridge?: RunicBridgeClient }).__runicBridge = {
+    (globalThis as { __raxBridge?: RaxBridgeClient }).__raxBridge = {
       isConnected: () => bridge.isConnected(),
       async request(text) {
         const reply = await bridge.request(text);
@@ -245,7 +245,7 @@ test("the version diagnostic follows the reply's release, and both names of Runi
 
 test("a hello reply whose release is not a string is an invalid response", async () => {
   const bridge = fresh();
-  (globalThis as { __runicBridge?: RunicBridgeClient }).__runicBridge = {
+  (globalThis as { __raxBridge?: RaxBridgeClient }).__raxBridge = {
     isConnected: () => bridge.isConnected(),
     async request(text) {
       const reply = await bridge.request(text);
@@ -280,12 +280,12 @@ test("a hello reply of another protocol version fails the connect with one proto
   const mismatch = (route: string, host: RegExp) => (error: unknown) => error instanceof BridgeError && error.kind === "failed"
     && error.route === route && error.reason === "protocol-mismatch" && host.test(error.message)
     && /this client implements protocol 4/.test(error.message)
-    && /Runic\.Application\.Views and @runic-artifex\/views of one release/.test(error.message);
+    && /RunicArtifex\.Application\.Views and @runic-artifex\/views of one release/.test(error.message);
   const { diagnostics, stop } = captureDiagnostics();
   try {
     const bridge = fresh();
     bridge.intercept(call => call.kind === "hello"
-      ? { ok: false, protocol: 3, implementation: { name: "Runic.Application.Views", version: "0.10.0" },
+      ? { ok: false, protocol: 3, implementation: { name: "RunicArtifex.Application.Views", version: "0.10.0" },
         error: { kind: "failed", reason: "protocol-mismatch", message: "The producer implements protocol 3." } } : undefined);
     bridge.view("editor", { state: { title: "" } });
     bridge.view("other", { state: { title: "" } });
@@ -327,7 +327,7 @@ test("a host bridge without request is refused as protocol 3 with one protocol d
     call: (name: string) => { calls.push(name); return Promise.resolve(JSON.stringify({ ok: true, state: { revision: 0 }, error: null, protocol: 3 })); },
     onConnectionChange: (listener: (connected: boolean) => void) => { listener(true); return () => {}; },
   };
-  host["__runicBridge"] = legacy as unknown as RunicBridgeClient;
+  host["__raxBridge"] = legacy as unknown as RaxBridgeClient;
   const { diagnostics, stop } = captureDiagnostics();
   try {
     const refused = (error: unknown) => error instanceof BridgeError && error.kind === "failed" && error.reason === "protocol-mismatch"
@@ -338,7 +338,7 @@ test("a host bridge without request is refused as protocol 3 with one protocol d
     assert.deepEqual(calls, [], "the client sends nothing to a host of another protocol");
   } finally {
     stop();
-    delete host["__runicBridge"];
+    delete host["__raxBridge"];
   }
 });
 
@@ -351,7 +351,7 @@ test("a reopen after a reconnect fails when the host now speaks another protocol
   try {
     // A dev host rebuilt against packages of another release.
     bridge.intercept(call => call.kind === "hello"
-      ? { ok: false, protocol: 5, implementation: { name: "Runic.Application.Views", version: "9.0.0" },
+      ? { ok: false, protocol: 5, implementation: { name: "RunicArtifex.Application.Views", version: "9.0.0" },
         error: { kind: "failed", reason: "protocol-mismatch", message: "The producer implements protocol 5." } } : undefined);
     bridge.view("editor", { state: { title: "stale" } });
     bridge.disconnect();

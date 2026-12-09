@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/desktop.props" />
+  <PropertyGroup>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <OutputType>Exe</OutputType>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Linux.Portal/RunicArtifex.Platform.Linux.Portal.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Platform.Runtime/RunicArtifex.Platform.Runtime.csproj" />
+  </ItemGroup>
+</Project>

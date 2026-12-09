@@ -1,0 +1,149 @@
+#nullable enable
+const RunicArtifex.Assets.AssetArchive.CurrentVersion = "rax.assets.archive/1" -> string!
+const RunicArtifex.Assets.AssetArchive.DefaultResourceName = "RunicArtifex.Assets.StaticFiles" -> string!
+const RunicArtifex.Assets.AssetManifest.CurrentVersion = "rax.assets/1" -> string!
+override RunicArtifex.Assets.AssetDescriptor.Equals(object? obj) -> bool
+override RunicArtifex.Assets.AssetDescriptor.GetHashCode() -> int
+override RunicArtifex.Assets.AssetDescriptor.ToString() -> string!
+override RunicArtifex.Assets.EmbeddedAssetRegistration.Equals(object? obj) -> bool
+override RunicArtifex.Assets.EmbeddedAssetRegistration.GetHashCode() -> int
+override RunicArtifex.Assets.EmbeddedAssetRegistration.ToString() -> string!
+RunicArtifex.Assets.AssetArchive
+RunicArtifex.Assets.AssetArchiveInspection
+RunicArtifex.Assets.AssetArchiveInspection.ArchiveVersion.get -> string!
+RunicArtifex.Assets.AssetArchiveInspection.Manifest.get -> RunicArtifex.Assets.AssetManifest!
+RunicArtifex.Assets.AssetArchiveInspection.ManifestSha256.get -> string!
+RunicArtifex.Assets.AssetArchiveReadOptions
+RunicArtifex.Assets.AssetArchiveReadOptions.AssetArchiveReadOptions() -> void
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxArchiveBytes.get -> long
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxArchiveBytes.init -> void
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxFileCount.get -> int
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxFileCount.init -> void
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxManifestBytes.get -> long
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxManifestBytes.init -> void
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxTotalUncompressedBytes.get -> long
+RunicArtifex.Assets.AssetArchiveReadOptions.MaxTotalUncompressedBytes.init -> void
+RunicArtifex.Assets.AssetArchiveSource
+RunicArtifex.Assets.AssetArchiveSource.Manifest.get -> RunicArtifex.Assets.AssetManifest!
+RunicArtifex.Assets.AssetArchiveSource.ValidateAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Assets.AssetCacheMode
+RunicArtifex.Assets.AssetCacheMode.Immutable = 2 -> RunicArtifex.Assets.AssetCacheMode
+RunicArtifex.Assets.AssetCacheMode.NoStore = 0 -> RunicArtifex.Assets.AssetCacheMode
+RunicArtifex.Assets.AssetCacheMode.Revalidate = 1 -> RunicArtifex.Assets.AssetCacheMode
+RunicArtifex.Assets.AssetDescriptor
+RunicArtifex.Assets.AssetDescriptor.<Clone>$() -> RunicArtifex.Assets.AssetDescriptor!
+RunicArtifex.Assets.AssetDescriptor.AssetDescriptor(string! relativePath, string! mediaType, long length, string! sha256, bool isEntryPoint = false, RunicArtifex.Assets.AssetCacheMode cacheMode = RunicArtifex.Assets.AssetCacheMode.Revalidate) -> void
+RunicArtifex.Assets.AssetDescriptor.CacheControl.get -> string!
+RunicArtifex.Assets.AssetDescriptor.CacheMode.get -> RunicArtifex.Assets.AssetCacheMode
+RunicArtifex.Assets.AssetDescriptor.EntityTag.get -> string!
+RunicArtifex.Assets.AssetDescriptor.Equals(RunicArtifex.Assets.AssetDescriptor? other) -> bool
+RunicArtifex.Assets.AssetDescriptor.IsEntryPoint.get -> bool
+RunicArtifex.Assets.AssetDescriptor.Length.get -> long
+RunicArtifex.Assets.AssetDescriptor.MediaType.get -> string!
+RunicArtifex.Assets.AssetDescriptor.RelativePath.get -> string!
+RunicArtifex.Assets.AssetDescriptor.Sha256.get -> string!
+RunicArtifex.Assets.AssetDescriptor.SubresourceIntegrity.get -> string!
+RunicArtifex.Assets.AssetManifest
+RunicArtifex.Assets.AssetManifest.AssetManifest(System.Collections.Generic.IEnumerable<RunicArtifex.Assets.AssetDescriptor!>! assets) -> void
+RunicArtifex.Assets.AssetManifest.Assets.get -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Assets.AssetDescriptor!>!
+RunicArtifex.Assets.AssetManifest.EntryPoint.get -> RunicArtifex.Assets.AssetDescriptor!
+RunicArtifex.Assets.AssetManifest.TryGetAsset(string! relativePath, out RunicArtifex.Assets.AssetDescriptor? asset) -> bool
+RunicArtifex.Assets.AssetManifest.Version.get -> string!
+RunicArtifex.Assets.AssetMediaTypes
+RunicArtifex.Assets.AssetPath
+RunicArtifex.Assets.AssetReadSnapshot
+RunicArtifex.Assets.AssetReadSnapshot.AssetReadSnapshot(RunicArtifex.Assets.AssetDescriptor! descriptor, System.IO.Stream! content) -> void
+RunicArtifex.Assets.AssetReadSnapshot.Content.get -> System.IO.Stream!
+RunicArtifex.Assets.AssetReadSnapshot.Descriptor.get -> RunicArtifex.Assets.AssetDescriptor!
+RunicArtifex.Assets.AssetReadSnapshot.Dispose() -> void
+RunicArtifex.Assets.AssetReadSnapshot.DisposeAsync() -> System.Threading.Tasks.ValueTask
+RunicArtifex.Assets.EmbeddedAssetRegistration
+RunicArtifex.Assets.EmbeddedAssetRegistration.<Clone>$() -> RunicArtifex.Assets.EmbeddedAssetRegistration!
+RunicArtifex.Assets.EmbeddedAssetRegistration.CacheMode.get -> RunicArtifex.Assets.AssetCacheMode
+RunicArtifex.Assets.EmbeddedAssetRegistration.CacheMode.init -> void
+RunicArtifex.Assets.EmbeddedAssetRegistration.Deconstruct(out string! RelativePath, out string! ResourceName, out bool IsEntryPoint, out string? MediaType, out RunicArtifex.Assets.AssetCacheMode CacheMode) -> void
+RunicArtifex.Assets.EmbeddedAssetRegistration.EmbeddedAssetRegistration(string! RelativePath, string! ResourceName, bool IsEntryPoint = false, string? MediaType = null, RunicArtifex.Assets.AssetCacheMode CacheMode = RunicArtifex.Assets.AssetCacheMode.Revalidate) -> void
+RunicArtifex.Assets.EmbeddedAssetRegistration.Equals(RunicArtifex.Assets.EmbeddedAssetRegistration? other) -> bool
+RunicArtifex.Assets.EmbeddedAssetRegistration.IsEntryPoint.get -> bool
+RunicArtifex.Assets.EmbeddedAssetRegistration.IsEntryPoint.init -> void
+RunicArtifex.Assets.EmbeddedAssetRegistration.MediaType.get -> string?
+RunicArtifex.Assets.EmbeddedAssetRegistration.MediaType.init -> void
+RunicArtifex.Assets.EmbeddedAssetRegistration.RelativePath.get -> string!
+RunicArtifex.Assets.EmbeddedAssetRegistration.RelativePath.init -> void
+RunicArtifex.Assets.EmbeddedAssetRegistration.ResourceName.get -> string!
+RunicArtifex.Assets.EmbeddedAssetRegistration.ResourceName.init -> void
+RunicArtifex.Assets.EmbeddedAssetSource
+RunicArtifex.Assets.EmbeddedAssetSource.EmbeddedAssetSource(System.Reflection.Assembly! assembly, System.Collections.Generic.IEnumerable<RunicArtifex.Assets.EmbeddedAssetRegistration!>! registrations) -> void
+RunicArtifex.Assets.EmbeddedAssetSource.Manifest.get -> RunicArtifex.Assets.AssetManifest!
+RunicArtifex.Assets.EmbeddedAssetSource.ValidateAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Assets.IAssetSource
+RunicArtifex.Assets.IAssetSource.ValidateAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.Assets.AssetArchive.Inspect(System.IO.Stream! source, RunicArtifex.Assets.AssetArchiveReadOptions? options = null) -> RunicArtifex.Assets.AssetArchiveInspection!
+static RunicArtifex.Assets.AssetArchive.Read(System.IO.Stream! source, RunicArtifex.Assets.AssetArchiveReadOptions? options = null) -> RunicArtifex.Assets.AssetArchiveSource!
+static RunicArtifex.Assets.AssetArchive.ReadEmbedded(System.Reflection.Assembly! assembly, string! resourceName = "RunicArtifex.Assets.StaticFiles", RunicArtifex.Assets.AssetArchiveReadOptions? options = null) -> RunicArtifex.Assets.AssetArchiveSource!
+static RunicArtifex.Assets.AssetArchive.WriteAsync(RunicArtifex.Assets.IAssetSource! source, System.IO.Stream! destination, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.Assets.AssetArchive.WriteDirectoryAsync(string! sourceDirectory, System.IO.Stream! destination, string! entryPointRelativePath = "index.html", System.Collections.Generic.IEnumerable<string!>? excludedPaths = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.Assets.AssetDescriptor.operator !=(RunicArtifex.Assets.AssetDescriptor? left, RunicArtifex.Assets.AssetDescriptor? right) -> bool
+static RunicArtifex.Assets.AssetDescriptor.operator ==(RunicArtifex.Assets.AssetDescriptor? left, RunicArtifex.Assets.AssetDescriptor? right) -> bool
+static RunicArtifex.Assets.AssetMediaTypes.Resolve(string! relativePath) -> string!
+static RunicArtifex.Assets.AssetPath.Normalize(string! value) -> string!
+static RunicArtifex.Assets.EmbeddedAssetRegistration.operator !=(RunicArtifex.Assets.EmbeddedAssetRegistration? left, RunicArtifex.Assets.EmbeddedAssetRegistration? right) -> bool
+static RunicArtifex.Assets.EmbeddedAssetRegistration.operator ==(RunicArtifex.Assets.EmbeddedAssetRegistration? left, RunicArtifex.Assets.EmbeddedAssetRegistration? right) -> bool
+override RunicArtifex.Assets.AssetRoutingOptions.Equals(object? obj) -> bool
+override RunicArtifex.Assets.AssetRoutingOptions.GetHashCode() -> int
+override RunicArtifex.Assets.AssetRoutingOptions.ToString() -> string!
+RunicArtifex.Assets.AssetManifest.TryResolveRequestPath(string? requestPath, RunicArtifex.Assets.AssetRoutingOptions? options, out RunicArtifex.Assets.AssetDescriptor? asset) -> bool
+RunicArtifex.Assets.AssetRoutingOptions
+RunicArtifex.Assets.AssetRoutingOptions.<Clone>$() -> RunicArtifex.Assets.AssetRoutingOptions!
+RunicArtifex.Assets.AssetRoutingOptions.AssetRoutingOptions() -> void
+RunicArtifex.Assets.AssetRoutingOptions.EnableSinglePageApplicationFallback.get -> bool
+RunicArtifex.Assets.AssetRoutingOptions.EnableSinglePageApplicationFallback.init -> void
+RunicArtifex.Assets.AssetRoutingOptions.Equals(RunicArtifex.Assets.AssetRoutingOptions? other) -> bool
+RunicArtifex.Assets.AssetRoutingOptions.ServeEntryPointAtRoot.get -> bool
+RunicArtifex.Assets.AssetRoutingOptions.ServeEntryPointAtRoot.init -> void
+static RunicArtifex.Assets.AssetPath.TryNormalize(string? value, out string? normalized) -> bool
+static RunicArtifex.Assets.AssetRoutingOptions.operator !=(RunicArtifex.Assets.AssetRoutingOptions? left, RunicArtifex.Assets.AssetRoutingOptions? right) -> bool
+static RunicArtifex.Assets.AssetRoutingOptions.operator ==(RunicArtifex.Assets.AssetRoutingOptions? left, RunicArtifex.Assets.AssetRoutingOptions? right) -> bool
+RunicArtifex.Assets.AssetArchiveSource.OpenAsync(string! relativePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Assets.AssetReadSnapshot!>
+RunicArtifex.Assets.EmbeddedAssetSource.OpenAsync(string! relativePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Assets.AssetReadSnapshot!>
+RunicArtifex.Assets.IAssetSource.Manifest.get -> RunicArtifex.Assets.AssetManifest!
+RunicArtifex.Assets.IAssetSource.OpenAsync(string! relativePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Assets.AssetReadSnapshot!>
+RunicArtifex.Assets.AssetSourceChangedEventArgs
+RunicArtifex.Assets.AssetSourceChangedEventArgs.AssetSourceChangedEventArgs(RunicArtifex.Assets.AssetManifest! previous, RunicArtifex.Assets.AssetManifest! current) -> void
+RunicArtifex.Assets.AssetSourceChangedEventArgs.Current.get -> RunicArtifex.Assets.AssetManifest!
+RunicArtifex.Assets.AssetSourceChangedEventArgs.Previous.get -> RunicArtifex.Assets.AssetManifest!
+RunicArtifex.Assets.AssetWatchOptions
+RunicArtifex.Assets.AssetWatchOptions.AssetWatchOptions() -> void
+RunicArtifex.Assets.AssetWatchOptions.DebounceDelay.get -> System.TimeSpan
+RunicArtifex.Assets.AssetWatchOptions.DebounceDelay.init -> void
+RunicArtifex.Assets.AssetWatchOptions.MaxRetryAttempts.get -> int
+RunicArtifex.Assets.AssetWatchOptions.MaxRetryAttempts.init -> void
+RunicArtifex.Assets.AssetWatchOptions.RetryDelay.get -> System.TimeSpan
+RunicArtifex.Assets.AssetWatchOptions.RetryDelay.init -> void
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.Changed -> System.EventHandler<RunicArtifex.Assets.AssetSourceChangedEventArgs!>?
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.DevelopmentDirectoryAssetSource(string! rootDirectory, string! entryPointRelativePath) -> void
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.Dispose() -> void
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.Manifest.get -> RunicArtifex.Assets.AssetManifest!
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.OpenAsync(string! relativePath, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Assets.AssetReadSnapshot!>
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.RefreshAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Assets.AssetManifest!>
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.SkippedEntries.get -> System.Collections.Generic.IReadOnlyList<string!>!
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.StartWatching(RunicArtifex.Assets.AssetWatchOptions? options = null) -> void
+RunicArtifex.Assets.DevelopmentDirectoryAssetSource.ValidateAsync(System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Assets.IAssetSourceChangeNotifier
+RunicArtifex.Assets.IAssetSourceChangeNotifier.Changed -> System.EventHandler<RunicArtifex.Assets.AssetSourceChangedEventArgs!>?
+RunicArtifex.Assets.AssetArchiveDirectoryOptions
+RunicArtifex.Assets.AssetArchiveDirectoryOptions.AssetArchiveDirectoryOptions() -> void
+RunicArtifex.Assets.AssetArchiveDirectoryOptions.EntryPoint.get -> string!
+RunicArtifex.Assets.AssetArchiveDirectoryOptions.EntryPoint.init -> void
+RunicArtifex.Assets.AssetArchiveDirectoryOptions.ExcludeDefaultPatterns.get -> bool
+RunicArtifex.Assets.AssetArchiveDirectoryOptions.ExcludeDefaultPatterns.init -> void
+RunicArtifex.Assets.AssetArchiveDirectoryOptions.ExcludedPaths.get -> System.Collections.Immutable.ImmutableArray<string!>
+RunicArtifex.Assets.AssetArchiveDirectoryOptions.ExcludedPaths.init -> void
+static RunicArtifex.Assets.AssetArchive.ReadAsync(System.IO.Stream! source, RunicArtifex.Assets.AssetArchiveReadOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask<RunicArtifex.Assets.AssetArchiveSource!>
+static RunicArtifex.Assets.AssetArchive.WriteDirectoryAsync(string! sourceDirectory, System.IO.Stream! destination, RunicArtifex.Assets.AssetArchiveDirectoryOptions! options, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.ValueTask
+static RunicArtifex.Assets.AssetArchive.WriteTrustedDirectoryAsync(string! sourceDirectory, System.IO.Stream! destination, RunicArtifex.Assets.AssetArchiveDirectoryOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.ValueTask
+RunicArtifex.Assets.AssetRoutingOptions.ContentSecurityPolicy.get -> string?
+RunicArtifex.Assets.AssetRoutingOptions.ContentSecurityPolicy.init -> void
+RunicArtifex.Assets.AssetSourceExtensions
+static RunicArtifex.Assets.AssetSourceExtensions.Subdirectory(this RunicArtifex.Assets.IAssetSource! source, string! path, string! entryPoint = "index.html") -> RunicArtifex.Assets.IAssetSource!

@@ -1,4 +1,4 @@
-namespace Runic.Navigation.Examples.Notes;
+namespace RunicArtifex.Navigation.Examples.Notes;
 
 public partial class MainWindow
 {

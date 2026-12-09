@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <!-- Built only by package-smoke.mjs, in a temporary copy that restores the
-       packed Runic packages (RunicPackageVersion) from a local feed. -->
+       packed Runic packages (RaxPackageVersion) from a local feed. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
@@ -8,11 +8,11 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <ManagePackageVersionsCentrally>false</ManagePackageVersionsCentrally>
-    <RunicApplicationFrontendBuildEnabled>false</RunicApplicationFrontendBuildEnabled>
-    <RunicApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)runic-bridge/typescript</RunicApplicationFrontendGeneratedDirectory>
+    <RaxApplicationFrontendBuildEnabled>false</RaxApplicationFrontendBuildEnabled>
+    <RaxApplicationFrontendGeneratedDirectory>$(BaseIntermediateOutputPath)rax-bridge/typescript</RaxApplicationFrontendGeneratedDirectory>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="$(DependencyInjectionVersion)" />
-    <PackageReference Include="Runic.Application.Views.CsWebUi" Version="$(RunicPackageVersion)" />
+    <PackageReference Include="RunicArtifex.Application.Views.CsWebUi" Version="$(RaxPackageVersion)" />
   </ItemGroup>
 </Project>

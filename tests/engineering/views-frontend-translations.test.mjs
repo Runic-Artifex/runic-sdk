@@ -6,12 +6,12 @@ import { join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import { root } from "../../eng/run.mjs";
 
-// RunicApplicationFrontendTranslations mirrors Runic Translations' ESM into the frontend for a page that imports it
-// without the Vite plugin (the runic-app template's --translations option, the multi-window example). These tests run
-// the real Runic.Translations.Build targets and dotnet-runic-translations tool of the repository's pins.
-const viewsTargets = resolve(root, "packages/dotnet/Runic.Application.Views/build/Runic.Application.Views.targets");
+// RaxApplicationFrontendTranslations mirrors Runic Translations' ESM into the frontend for a page that imports it
+// without the Vite plugin (the rax-app template's --translations option, the multi-window example). These tests run
+// the real RunicArtifex.Translations.Build targets and RunicArtifex.Translations.Tool tool of the repository's pins.
+const viewsTargets = resolve(root, "packages/dotnet/RunicArtifex.Application.Views/build/RunicArtifex.Application.Views.targets");
 const version = readFileSync(resolve(root, "Directory.Packages.props"), "utf8")
-  .match(/<PackageVersion Include="Runic\.Translations\.Build" Version="([^"]+)"/)[1];
+  .match(/<PackageVersion Include="RunicArtifex\.Translations\.Build" Version="([^"]+)"/)[1];
 let directory;
 let buildPackage;
 
@@ -21,29 +21,29 @@ function run(command, args, cwd) {
 }
 
 before(() => {
-  directory = mkdtempSync(join(tmpdir(), "runic-views-translations-"));
+  directory = mkdtempSync(join(tmpdir(), "rax-views-translations-"));
   mkdirSync(join(directory, ".config"));
   cpSync(resolve(root, ".config/dotnet-tools.json"), join(directory, ".config/dotnet-tools.json"));
   // During a train, Runic Translations' release comes from the train feed (eng/ci/train-feed.mjs).
-  const feed = process.env.RUNIC_TRAIN_FEED ? ["--add-source", process.env.RUNIC_TRAIN_FEED] : [];
+  const feed = process.env.RAX_TRAIN_FEED ? ["--add-source", process.env.RAX_TRAIN_FEED] : [];
   const restoredTool = run("dotnet", ["tool", "restore", ...feed], directory);
   assert.equal(restoredTool.status, 0, restoredTool.output);
   const packages = process.env.NUGET_PACKAGES || join(homedir(), ".nuget/packages");
-  buildPackage = join(packages, "runic.translations.build", version);
+  buildPackage = join(packages, "runicartifex.translations.build", version);
   if (!existsSync(buildPackage)) {
     // A cold NuGet cache: restore the package the targets come from.
     const restore = join(directory, "restore");
     mkdirSync(restore);
     writeFileSync(join(restore, "Restore.csproj"), `<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup>
-  <ItemGroup><PackageReference Include="Runic.Translations.Build" Version="${version}" /></ItemGroup>
+  <ItemGroup><PackageReference Include="RunicArtifex.Translations.Build" Version="${version}" /></ItemGroup>
 </Project>
 `);
     const restored = run("dotnet", ["restore", "Restore.csproj", ...feed.map(item => item === "--add-source" ? "--source" : item),
       ...(feed.length ? ["--source", "https://api.nuget.org/v3/index.json"] : [])], restore);
     assert.equal(restored.status, 0, restored.output);
   }
-  assert.ok(existsSync(buildPackage), `Runic.Translations.Build ${version} is in ${packages}`);
+  assert.ok(existsSync(buildPackage), `RunicArtifex.Translations.Build ${version} is in ${packages}`);
 });
 
 after(() => {
@@ -56,40 +56,40 @@ function fixture(name, { catalog = "app", messages = "hello = Hello.\ngoodbye = 
   mkdirSync(translations, { recursive: true });
   const app = {
     project,
-    page: join(project, "frontend/.runic/translations"),
+    page: join(project, "frontend/.rax/translations"),
     catalog(name) {
-      writeFileSync(join(translations, "runic.json"), JSON.stringify({
+      writeFileSync(join(translations, "rax.json"), JSON.stringify({
         schemaVersion: 1, catalog: name, code: { namespace: "App", className: "AppText" }, baseLocale: "en", locales: ["en"],
       }));
     },
     messages(text) {
-      writeFileSync(join(translations, "en.rmf2"), text);
+      writeFileSync(join(translations, "en.ramf2"), text);
     },
   };
   app.catalog(catalog);
   app.messages(messages);
   const build = join(buildPackage, "build");
   writeFileSync(join(project, "App.proj"), `<Project>
-  <Import Project="${build}/Runic.Translations.Build.props" />
+  <Import Project="${build}/RunicArtifex.Translations.Build.props" />
   <PropertyGroup>
     <Configuration>Release</Configuration>
     <IntermediateOutputPath>obj/</IntermediateOutputPath>
-    <RunicApplicationFrontendDirectory>$(MSBuildProjectDirectory)/frontend</RunicApplicationFrontendDirectory>
-    <RunicTranslationsEmitEsm>true</RunicTranslationsEmitEsm>
-    <RunicApplicationFrontendTranslations>true</RunicApplicationFrontendTranslations>
+    <RaxApplicationFrontendDirectory>$(MSBuildProjectDirectory)/frontend</RaxApplicationFrontendDirectory>
+    <RaxTranslationsEmitEsm>true</RaxTranslationsEmitEsm>
+    <RaxApplicationFrontendTranslations>true</RaxApplicationFrontendTranslations>
 ${properties}  </PropertyGroup>
   <ItemGroup>
-    <RunicTranslationProject Include="frontend/translations/runic.json" />
+    <RaxTranslationProject Include="frontend/translations/rax.json" />
   </ItemGroup>
   <Import Project="${viewsTargets}" />
-  <Import Project="${build}/Runic.Translations.Build.targets" />
+  <Import Project="${build}/RunicArtifex.Translations.Build.targets" />
 </Project>
 `);
   return app;
 }
 
 function build({ project }, properties = []) {
-  const result = run("dotnet", ["msbuild", join(project, "App.proj"), "-t:RunicTranslationsGenerateTranslationArtifacts",
+  const result = run("dotnet", ["msbuild", join(project, "App.proj"), "-t:RaxTranslationsGenerateTranslationArtifacts",
     ...properties.map(property => `-p:${property}`), "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:m", "-clp:NoSummary"], project);
   const errors = [...new Set(result.output.split("\n").filter(line => / error [A-Z]+\d+:/.test(line))
     .map(line => line.replace(/\s*\[[^\]]*\]\s*$/, "").trim()))];
@@ -145,20 +145,20 @@ test("a renamed catalog's ESM folder replaces the old one", () => {
   assert.deepEqual(messageModules(app), [moduleOf("goodbye"), moduleOf("hello")].sort());
 });
 
-test("RUNICBRIDGE037: no ESM to copy, and a directory with other files", () => {
+test("RAXBRIDGE037: no ESM to copy, and a directory with other files", () => {
   const noEsm = fixture("no-esm");
-  let result = build(noEsm, ["RunicTranslationsEmitEsm=false", "RunicTranslationsEmitJson=true"]);
+  let result = build(noEsm, ["RaxTranslationsEmitEsm=false", "RaxTranslationsEmitJson=true"]);
   assert.notEqual(result.status, 0);
   assert.equal(result.errors.length, 1, result.output);
-  assert.match(result.errors[0], /error RUNICBRIDGE037: RunicApplicationFrontendTranslations is true, but the build wrote no Runic Translations ESM/);
+  assert.match(result.errors[0], /error RAXBRIDGE037: RaxApplicationFrontendTranslations is true, but the build wrote no Runic Translations ESM/);
   assert.deepEqual(files(noEsm.page), []);
 
-  const occupied = fixture("occupied", { properties: "    <RunicApplicationFrontendTranslationsDirectory>frontend/src</RunicApplicationFrontendTranslationsDirectory>\n" });
+  const occupied = fixture("occupied", { properties: "    <RaxApplicationFrontendTranslationsDirectory>frontend/src</RaxApplicationFrontendTranslationsDirectory>\n" });
   mkdirSync(join(occupied.project, "frontend/src"), { recursive: true });
   writeFileSync(join(occupied.project, "frontend/src/main.ts"), "export {};");
   result = build(occupied);
   assert.notEqual(result.status, 0);
-  assert.match(result.errors.join("\n"), /error RUNICBRIDGE037: RunicApplicationFrontendTranslationsDirectory .*frontend\/src\/ holds files but no Runic Translations ESM/);
+  assert.match(result.errors.join("\n"), /error RAXBRIDGE037: RaxApplicationFrontendTranslationsDirectory .*frontend\/src\/ holds files but no Runic Translations ESM/);
   assert.equal(readFileSync(join(occupied.project, "frontend/src/main.ts"), "utf8"), "export {};", "Nothing is deleted.");
 });
 
@@ -170,17 +170,17 @@ test("a catalog with errors leaves the mirror alone and reports only the catalog
   app.messages("hello = {$\n");
   // In a C# project CoreCompile fails on these errors; this project has no compilation.
   const result = build(app);
-  assert.match(result.output, /error RTR0066:/);
-  assert.doesNotMatch(result.output, /RUNICBRIDGE037/);
+  assert.match(result.output, /error RAXTR0066:/);
+  assert.doesNotMatch(result.output, /RAXBRIDGE037/);
   assert.deepEqual(files(app.page), mirrored);
   assert.equal(readFileSync(join(app.page, "web-module-manifest-v3.json"), "utf8"), manifest);
 });
 
-// #1451: the Translations build and Vite plugin run 'dotnet tool run runic-translations', so the Views targets run
-// 'dotnet tool restore' first (RunicViewsRestoreTranslationsTool, before PrepareForBuild) when the nearest tool manifest
+// #1451: the Translations build and Vite plugin run 'dotnet tool run rax-translations', so the Views targets run
+// 'dotnet tool restore' first (RaxViewsRestoreTranslationsTool, before PrepareForBuild) when the nearest tool manifest
 // lists the tool. restore.mjs stands in for the command and records that it ran.
 function restore({ project }, properties = []) {
-  const result = run("dotnet", ["msbuild", join(project, "App.proj"), "-t:RunicViewsRestoreTranslationsTool",
+  const result = run("dotnet", ["msbuild", join(project, "App.proj"), "-t:RaxViewsRestoreTranslationsTool",
     ...properties.map(property => `-p:${property}`), "-nologo", "-noAutoResponse", "-nodeReuse:false", "-v:m", "-clp:NoSummary"], project);
   const errors = [...new Set(result.output.split("\n").filter(line => / error [A-Z]+\d+:/.test(line))
     .map(line => line.replace(/\s*\[[^\]]*\]\s*$/, "").trim()))];
@@ -190,9 +190,9 @@ function restore({ project }, properties = []) {
 function fakeRestore(app, exitCode) {
   writeFileSync(join(app.project, "restore.mjs"), `import { writeFileSync } from "node:fs";
 writeFileSync("restored", "");
-if (${exitCode}) { console.error("Version 0.0.999 of package dotnet-runic-translations is not found in NuGet feeds."); process.exit(${exitCode}); }
+if (${exitCode}) { console.error("Version 0.0.999 of package RunicArtifex.Translations.Tool is not found in NuGet feeds."); process.exit(${exitCode}); }
 `);
-  return ["_RunicToolRestoreCommand=node restore.mjs"];
+  return ["_RaxToolRestoreCommand=node restore.mjs"];
 }
 
 test("the build restores the Translations tool of the tool manifest", () => {
@@ -206,25 +206,25 @@ test("the build restores the Translations tool of the tool manifest", () => {
   assert.ok(existsSync(join(app.project, "restored")), "The restore ran.");
 
   rmSync(join(app.project, "restored"));
-  result = restore(app, [...fakeRestore(app, 0), "RunicApplicationToolRestoreEnabled=false"]);
+  result = restore(app, [...fakeRestore(app, 0), "RaxApplicationToolRestoreEnabled=false"]);
   assert.equal(result.status, 0, result.output);
-  assert.ok(!existsSync(join(app.project, "restored")), "RunicApplicationToolRestoreEnabled=false skips the restore.");
+  assert.ok(!existsSync(join(app.project, "restored")), "RaxApplicationToolRestoreEnabled=false skips the restore.");
 
   // A nearer manifest without the Translations tool: nothing to restore for it.
   const other = fixture("tool-restore-other-manifest");
   mkdirSync(join(other.project, ".config"));
   writeFileSync(join(other.project, ".config/dotnet-tools.json"),
-    JSON.stringify({ version: 1, isRoot: true, tools: { "dotnet-runic": { version: "1.0.0", commands: ["dotnet-runic"] } } }));
+    JSON.stringify({ version: 1, isRoot: true, tools: { "RunicArtifex.Tool": { version: "1.0.0", commands: ["RunicArtifex.Tool"] } } }));
   result = restore(other, fakeRestore(other, 0));
   assert.equal(result.status, 0, result.output);
   assert.ok(!existsSync(join(other.project, "restored")), "A manifest without the tool is not restored.");
 });
 
-test("RUNICBRIDGE097: a failed restore of the Translations tool names dotnet tool restore", () => {
+test("RAXBRIDGE097: a failed restore of the Translations tool names dotnet tool restore", () => {
   const app = fixture("tool-restore-fails");
   const result = restore(app, fakeRestore(app, 1));
   assert.notEqual(result.status, 0);
-  assert.match(result.output, /Version 0\.0\.999 of package dotnet-runic-translations is not found/);
+  assert.match(result.output, /Version 0\.0\.999 of package RunicArtifex.Translations.Tool is not found/);
   assert.equal(result.errors.length, 1, result.output);
-  assert.match(result.errors[0], /error RUNICBRIDGE097: The Runic Translations build runs the dotnet-runic-translations tool of .*dotnet-tools\.json, and 'dotnet tool restore', which installs it, exited with code 1\. .*Run 'dotnet tool restore' in /);
+  assert.match(result.errors[0], /error RAXBRIDGE097: The Runic Translations build runs the RunicArtifex.Translations.Tool tool of .*dotnet-tools\.json, and 'dotnet tool restore', which installs it, exited with code 1\. .*Run 'dotnet tool restore' in /);
 });

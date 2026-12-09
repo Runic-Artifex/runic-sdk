@@ -1,10 +1,10 @@
 using ReactiveUI;
 using ReactiveUI.Binding;
 using ReactiveUI.Primitives;
-using Runic.Application.Views;
-using Runic.Application.Views.ReactiveUI;
-using Runic.Navigation;
-using Runic.Navigation.ReactiveUI;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Application.Views.ReactiveUI;
+using RunicArtifex.Navigation;
+using RunicArtifex.Navigation.ReactiveUI;
 
 namespace NotesReactiveViews;
 
@@ -22,10 +22,10 @@ public enum DocumentPane
 }
 public interface IPinnedItem;
 
-// The window's shell. Main is a RunicNavigator region: the generator presents its
+// The window's shell. Main is a RaxNavigator region: the generator presents its
 // current page as a content slot. Home is borrowed from the window scope; each
 // visit to the document pushes a fresh DocumentViewModel that the navigator owns.
-// No command takes a scheduler: AddRunicReactiveModelContext delivers ReactiveUI's
+// No command takes a scheduler: AddRaxReactiveModelContext delivers ReactiveUI's
 // notifications on the window's model context. No command needs a ThrownExceptions
 // subscription: the generated Bridge logs an unexpected exception, and a declared
 // failure reaches the frontend. No command needs disposing: none observes an object
@@ -37,7 +37,7 @@ public sealed class ShellViewModel : ReactiveObject
     private readonly PinnedTaskViewModel _pinnedTask = new();
     private IReadOnlyList<IPinnedItem> _pinned;
 
-    public ShellViewModel(RunicNavigator navigator, HomeViewModel home, EditorViewModel editor)
+    public ShellViewModel(RaxNavigator navigator, HomeViewModel home, EditorViewModel editor)
     {
         _home = home;
         _pinned = [_pinnedNote, _pinnedTask];
@@ -126,7 +126,7 @@ public sealed class DocumentViewModel : ReactiveObject, IMainPage, INavigationDe
     private DocumentPane _activePane;
     private string _status = "";
 
-    public DocumentViewModel(NavigationEntryContext entry, RunicNavigator navigator, EditorViewModel editor,
+    public DocumentViewModel(NavigationEntryContext entry, RaxNavigator navigator, EditorViewModel editor,
         PreviewViewModel preview)
     {
         _editor = editor;
@@ -163,7 +163,7 @@ public sealed class DocumentViewModel : ReactiveObject, IMainPage, INavigationDe
     }
 
     public NavigationRegion<IDocumentPane> CurrentPane { get; }
-    [RunicViewContract("compact")]
+    [RaxViewContract("compact")]
     public EditorViewModel CompactNote => _editor;
     /// <summary>The pane the child region currently shows.</summary>
     public DocumentPane ActivePane { get => _activePane; private set => this.RaiseAndSetIfChanged(ref _activePane, value); }
@@ -173,7 +173,7 @@ public sealed class DocumentViewModel : ReactiveObject, IMainPage, INavigationDe
     public ReactiveCommand<RxVoid, RxVoid> ShowEditorCommand { get; }
     public ReactiveCommand<RxVoid, RxVoid> ShowPreviewCommand { get; }
     /// <summary>Saves the note and closes the document with its title as the result.</summary>
-    [RunicFailure(typeof(SaveFailure))]
+    [RaxFailure(typeof(SaveFailure))]
     public ReactiveCommand<RxVoid, NavigationOutcome> SaveAndCloseCommand { get; }
     public ReactiveCommand<RxVoid, NavigationOutcome> CloseCommand { get; }
 
@@ -191,13 +191,13 @@ public sealed class DocumentViewModel : ReactiveObject, IMainPage, INavigationDe
 public sealed record DiscardNoteRequest(string Title, int BodyLength);
 
 /// <summary>Why a note could not be saved.</summary>
-[RunicUnion(typeof(TitleRequired), typeof(TitleTooLong))]
+[RaxUnion(typeof(TitleRequired), typeof(TitleTooLong))]
 public abstract record SaveFailure;
 /// <summary>The note has no title.</summary>
-[RunicUnionCase("titleRequired")]
+[RaxUnionCase("titleRequired")]
 public sealed record TitleRequired : SaveFailure;
 /// <summary>The title is longer than the notes store accepts.</summary>
-[RunicUnionCase("titleTooLong")]
+[RaxUnionCase("titleTooLong")]
 public sealed record TitleTooLong(int MaximumLength) : SaveFailure;
 
 public sealed class EditorViewModel : ReactiveObject, IDocumentPane, IActivatableViewModel
@@ -229,7 +229,7 @@ public sealed class EditorViewModel : ReactiveObject, IDocumentPane, IActivatabl
         }));
     }
 
-    [RunicIgnore] public ViewModelActivator Activator { get; } = new();
+    [RaxIgnore] public ViewModelActivator Activator { get; } = new();
     public string Title { get => _title; set { this.RaiseAndSetIfChanged(ref _title, value); this.RaisePropertyChanged(nameof(IsDirty)); } }
     public string Body { get => _body; set { this.RaiseAndSetIfChanged(ref _body, value); this.RaisePropertyChanged(nameof(IsDirty)); } }
     /// <summary>Whether the title or body differs from the last save.</summary>
@@ -239,7 +239,7 @@ public sealed class EditorViewModel : ReactiveObject, IDocumentPane, IActivatabl
     public int DeactivationCount { get => _deactivationCount; private set => this.RaiseAndSetIfChanged(ref _deactivationCount, value); }
     public Interaction<DiscardNoteRequest, bool> ConfirmDiscard { get; } = new();
     /// <summary>Saves the note. A missing or overlong title is a declared failure.</summary>
-    [RunicFailure(typeof(SaveFailure))]
+    [RaxFailure(typeof(SaveFailure))]
     public ReactiveCommand<RxVoid, RxVoid> SaveCommand { get; }
     public ReactiveCommand<RxVoid, RxVoid> DiscardCommand { get; }
 
@@ -249,8 +249,8 @@ public sealed class EditorViewModel : ReactiveObject, IDocumentPane, IActivatabl
         // resumes in that context, so the body reads and sets state directly.
         var title = Title;
         var body = Body;
-        if (string.IsNullOrWhiteSpace(title)) throw new RunicFailureException(new TitleRequired());
-        if (title.Length > MaximumTitleLength) throw new RunicFailureException(new TitleTooLong(MaximumTitleLength));
+        if (string.IsNullOrWhiteSpace(title)) throw new RaxFailureException(new TitleRequired());
+        if (title.Length > MaximumTitleLength) throw new RaxFailureException(new TitleTooLong(MaximumTitleLength));
         await Task.Delay(120, token);
         (_savedTitle, _savedBody) = (title, body);
         this.RaisePropertyChanged(nameof(IsDirty));

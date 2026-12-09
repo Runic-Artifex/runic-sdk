@@ -57,16 +57,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Runic-Artifex/runic-sdk.git",
+    "url": "git+https://github.com/Runic-Artifex/sdk.git",
     "directory": "packages/web/react"
   },
-  "homepage": "https://github.com/Runic-Artifex/runic-sdk/tree/main/packages/web/react#readme",
+  "homepage": "https://github.com/Runic-Artifex/sdk/tree/main/packages/web/react#readme",
   "bugs": {
-    "url": "https://github.com/Runic-Artifex/runic-sdk/issues"
+    "url": "https://github.com/Runic-Artifex/sdk/issues"
   },
   "keywords": [
     "runic-artifex",
-    "runic",
+    "rax",
     "views",
     "react"
   ]

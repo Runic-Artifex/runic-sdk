@@ -121,7 +121,7 @@ For objects and unions:
 A text reference identifies a message of a Runic Translations catalog, its typed arguments and an optional fallback
 text, so that the page shows it in the window's language ([translated text](README.md#translated-text)). Its JSON is
 the reference as the
-[Translations transport](https://github.com/Runic-Artifex/runic-translations-sdk/blob/main/specs/translations/transport-v2.md)
+[Translations transport](https://github.com/Runic-Artifex/translations/blob/main/specs/translations/transport-v2.md)
 writes it:
 
 ```json

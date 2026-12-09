@@ -1,5 +1,5 @@
 // Trusted component mode for Angular guests (docs/hosted-regions.md, "Component mode"): the mount function that the
-// `component` build target of `@runic-artifex/vite-plugin-runic` calls for each element. It starts one Angular
+// `component` build target of `@runic-artifex/vite-plugin-rax` calls for each element. It starts one Angular
 // application per element, zoneless, with the element's Runic instance, and renders the guest's standalone component
 // into the element's shadow root.
 //
@@ -22,12 +22,12 @@ import {
   ɵSHARED_STYLES_HOST as SHARED_STYLES_HOST,
 } from "@angular/core";
 import { createApplication } from "@angular/platform-browser";
-import type { RunicComponentMount } from "@runic-artifex/views/experimental";
-// The primary entry point, not ./instance.js: this entry point's bundle would get a second RUNIC_INSTANCE token.
-import { provideRunicInstance } from "@runic-artifex/angular";
+import type { RaxComponentMount } from "@runic-artifex/views/experimental";
+// The primary entry point, not ./instance.js: this entry point's bundle would get a second RAX_INSTANCE token.
+import { provideRaxInstance } from "@runic-artifex/angular";
 
-/** Options of {@link runicComponentMount}. */
-export interface RunicComponentMountOptions {
+/** Options of {@link raxComponentMount}. */
+export interface RaxComponentMountOptions {
   /**
    * The providers of each element's application, after the ones the mount function adds (zoneless change detection,
    * the element's Runic instance and the shadow root's styles). Leave out the document-level ones, such as the router's
@@ -38,21 +38,21 @@ export interface RunicComponentMountOptions {
 
 /**
  * The mount function of an Angular guest's component: the default export of the component build's entry module.
- * Each element of the component gets an Angular application of its own, zoneless, whose `RUNIC_INSTANCE` is the
+ * Each element of the component gets an Angular application of its own, zoneless, whose `RAX_INSTANCE` is the
  * element's Runic instance, and `component`, a standalone component, renders in the element's shadow root. Its styles
  * (`styles`, `styleUrl`, with any `ViewEncapsulation` but `ShadowDom`) become constructable stylesheets of that shadow
  * root. Removing the element destroys the application and removes its stylesheets.
  *
  * ```ts
- * // src/component.ts, the `component.entry` of runic() in vite.config.ts
- * import { runicComponentMount } from "@runic-artifex/angular/experimental";
+ * // src/component.ts, the `component.entry` of rax() in vite.config.ts
+ * import { raxComponentMount } from "@runic-artifex/angular/experimental";
  * import { Widget } from "./app/widget";
  *
- * export default runicComponentMount(Widget);
+ * export default raxComponentMount(Widget);
  * ```
  */
-export function runicComponentMount(component: Type<unknown>, options: RunicComponentMountOptions = {}): RunicComponentMount {
-  if (typeof component !== "function") throw new TypeError("runicComponentMount needs a standalone component.");
+export function raxComponentMount(component: Type<unknown>, options: RaxComponentMountOptions = {}): RaxComponentMount {
+  if (typeof component !== "function") throw new TypeError("raxComponentMount needs a standalone component.");
   const extra = options.providers ?? [];
   return ({ root, container, instance }) => {
     let ended = false;
@@ -62,7 +62,7 @@ export function runicComponentMount(component: Type<unknown>, options: RunicComp
     createApplication({
       providers: [
         provideZonelessChangeDetection(),
-        provideRunicInstance(instance),
+        provideRaxInstance(instance),
         { provide: SHARED_STYLES_HOST, useFactory: () => shadowRootStyles(root) },
         ...extra,
       ],

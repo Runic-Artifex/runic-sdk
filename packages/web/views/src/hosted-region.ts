@@ -1,4 +1,4 @@
-// <runic-hosted-region> (specs/application/README.md, "Hosted regions"; specs/desktop/host-protocol.md, "Regions"): a
+// <rax-hosted-region> (specs/application/README.md, "Hosted regions"; specs/desktop/host-protocol.md, "Regions"): a
 // place in a host page where the host application shows a guest application's Window. The element declares its region
 // to the page's own producer over the page's Bridge, reports its size, place, visibility and focus, and shows what the
 // producer pushes: a cross-origin frame of the guest's page, or its fallback content. It never talks to the guest, and it
@@ -18,18 +18,18 @@ import {
 import type { Push } from "./protocol.js";
 import { sharedRuntimeFor, type SharedRuntime } from "./runtime.js";
 import { pageInstance, slotsOf } from "./scope.js";
-import { reportBridgeError, waitForBridgeIn, type RunicBridgeClient } from "./transport.js";
+import { reportBridgeError, waitForBridgeIn, type RaxBridgeClient } from "./transport.js";
 
 // The page's Views connection: the only place this module reaches the page runtime. A host page's regions belong to the
 // page instance (specs/application/README.md, "Runic instances"), whose slots these three functions use.
 const pageConnection = {
-  waitForBridge: (): Promise<RunicBridgeClient> => waitForBridgeIn(slotsOf(pageInstance())),
-  runtime: (bridge: RunicBridgeClient): SharedRuntime => sharedRuntimeFor(slotsOf(pageInstance()), bridge),
+  waitForBridge: (): Promise<RaxBridgeClient> => waitForBridgeIn(slotsOf(pageInstance())),
+  runtime: (bridge: RaxBridgeClient): SharedRuntime => sharedRuntimeFor(slotsOf(pageInstance()), bridge),
   reportError: (error: unknown): void => reportBridgeError(slotsOf(pageInstance()), error),
 };
 
 /** The tag of the element. */
-export const hostedRegionTag = "runic-hosted-region";
+export const hostedRegionTag = "rax-hosted-region";
 
 /**
  * What a hosted region shows, reflected in its `state` attribute:
@@ -50,7 +50,7 @@ export type HostedRegionState = "waiting" | "loading" | "attached" | "failed" | 
 export type HostedRegionSizing = "fill" | "content-height";
 
 /**
- * The detail of `runicregionstatechange`, dispatched when the state, `stalled` or `reason` changed: `stalled` is true while
+ * The detail of `raxregionstatechange`, dispatched when the state, `stalled` or `reason` changed: `stalled` is true while
  * the region is `loading` and its frame has loaded without the guest's page connecting; `reason` is the host
  * application's reason for `failed`, or `null`.
  */
@@ -61,22 +61,22 @@ export interface HostedRegionStateChangeDetail {
   readonly reason: string | null;
 }
 
-/** The detail of `runicregiontitlechange`: the guest page's title, or `null` when it has none. */
+/** The detail of `raxregiontitlechange`: the guest page's title, or `null` when it has none. */
 export interface HostedRegionTitleChangeDetail {
   readonly title: string | null;
 }
 
 /**
- * `<runic-hosted-region name="check">`: a region where the host application shows a guest's Window. Attributes:
+ * `<rax-hosted-region name="check">`: a region where the host application shows a guest's Window. Attributes:
  * `name` (1 to 64 ASCII letters, digits, `.`, `_` or `-`), `sizing` (`fill` or `content-height`) and `label`, the
  * region's accessible name, which overrides the guest page's title. It reflects `state`, `stalled` and `focused`, and
- * dispatches `runicregionstatechange` and `runicregiontitlechange`. Light-DOM children with `slot="fallback"` show unless
+ * dispatches `raxregionstatechange` and `raxregiontitlechange`. Light-DOM children with `slot="fallback"` show unless
  * the region is attached; a child with `slot` set to a state (`loading`, `failed`, `ended`, …) shows instead in that
  * state, and one with `slot="stalled"` while the region is loading and stalled, in place of the `loading` one.
  * `::part(frame)` styles the frame. The element sets the CSS `color-scheme` of the frame, or of a component's element, to the colour
  * scheme the host decided for the region (`colorScheme` of the region's pushes), and clears it without one.
  */
-export interface RunicHostedRegionElement extends HTMLElement {
+export interface RaxHostedRegionElement extends HTMLElement {
   /** The `name` attribute. */
   name: string;
   /** The `sizing` attribute: `fill` unless it is `content-height`. */
@@ -102,16 +102,16 @@ export interface RunicHostedRegionElement extends HTMLElement {
 
 declare global {
   interface HTMLElementTagNameMap {
-    "runic-hosted-region": RunicHostedRegionElement;
+    "rax-hosted-region": RaxHostedRegionElement;
   }
   interface HTMLElementEventMap {
-    runicregionstatechange: CustomEvent<HostedRegionStateChangeDetail>;
-    runicregiontitlechange: CustomEvent<HostedRegionTitleChangeDetail>;
+    raxregionstatechange: CustomEvent<HostedRegionStateChangeDetail>;
+    raxregiontitlechange: CustomEvent<HostedRegionTitleChangeDetail>;
   }
 }
 
 /**
- * Defines `<runic-hosted-region>` in the page's custom element registry, once: a later call, also of another copy of
+ * Defines `<rax-hosted-region>` in the page's custom element registry, once: a later call, also of another copy of
  * this package, does nothing. Does nothing where there is no DOM, as during server-side rendering. The framework
  * components call it themselves.
  */
@@ -401,7 +401,7 @@ function client(): HostedRegions {
 }
 
 function createElementClass(): CustomElementConstructor {
-  return class HostedRegionElement extends HTMLElement implements RunicHostedRegionElement, Region {
+  return class HostedRegionElement extends HTMLElement implements RaxHostedRegionElement, Region {
     static readonly observedAttributes = ["name", "sizing", "label"];
 
     readonly #shadow: ShadowRoot;
@@ -594,13 +594,13 @@ function createElementClass(): CustomElementConstructor {
           }
           this.#guestTitle = typeof push["title"] === "string" ? push["title"] : null;
           this.#showFrame(push["src"] as string, push["allow"] as string);
-          this.dispatchEvent(new CustomEvent("runicregiontitlechange", { detail: { title: this.#guestTitle } }));
+          this.dispatchEvent(new CustomEvent("raxregiontitlechange", { detail: { title: this.#guestTitle } }));
           return;
         case "hosted-region-update":
           if (Object.hasOwn(push, "title")) {
             this.#guestTitle = typeof push["title"] === "string" ? push["title"] : null;
             this.#applyTitle();
-            this.dispatchEvent(new CustomEvent("runicregiontitlechange", { detail: { title: this.#guestTitle } }));
+            this.dispatchEvent(new CustomEvent("raxregiontitlechange", { detail: { title: this.#guestTitle } }));
           }
           if (typeof push["height"] === "number" && this.regionSizing === "content-height") {
             this.#height = push["height"];
@@ -793,7 +793,7 @@ function createElementClass(): CustomElementConstructor {
       this.#reason = reason;
       this.#render();
       if (!changed) return;
-      this.dispatchEvent(new CustomEvent("runicregionstatechange", { detail: { state, previous, stalled, reason } }));
+      this.dispatchEvent(new CustomEvent("raxregionstatechange", { detail: { state, previous, stalled, reason } }));
     }
 
     #render(): void {

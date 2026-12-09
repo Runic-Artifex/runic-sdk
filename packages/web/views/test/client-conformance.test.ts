@@ -116,7 +116,7 @@ type CallState = { state: "pending" } | { state: "resolved"; value: unknown } | 
 
 async function run(scenario: Scenario): Promise<void> {
   const host = new ScriptedHost();
-  (globalThis as { __runicBridge?: unknown }).__runicBridge = host.bridge;
+  (globalThis as { __raxBridge?: unknown }).__raxBridge = host.bridge;
   const ids = new Ids(scenario);
   const diagnostics: string[] = [];
   const stopDiagnostics = onBridgeDiagnostic(diagnostic => { diagnostics.push(diagnostic.code); });
@@ -393,7 +393,7 @@ async function run(scenario: Scenario): Promise<void> {
     stopConnection();
     for (const view of clients.values()) view.dispose();
     host.disconnect();
-    delete (globalThis as { __runicBridge?: unknown }).__runicBridge;
+    delete (globalThis as { __raxBridge?: unknown }).__raxBridge;
     await idle();
     page.reportError = reportError;
   }

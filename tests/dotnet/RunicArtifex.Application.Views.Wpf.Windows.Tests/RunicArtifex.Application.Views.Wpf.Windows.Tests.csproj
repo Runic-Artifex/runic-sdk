@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../../eng/build/application.props" />
+  <PropertyGroup>
+    <RaxTestTimeouts>true</RaxTestTimeouts>
+    <RaxFlakyTests>true</RaxFlakyTests>
+    <!-- A TUnit test application on Microsoft.Testing.Platform: run it with dotnet run or the built executable. -->
+    <OutputType>Exe</OutputType>
+    <RaxImportDesktopTargets>true</RaxImportDesktopTargets>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <TUnitImplicitUsings>false</TUnitImplicitUsings>
+    <!-- DragOutChecks drives a real drag with SendInput. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The tests construct generated-code support types directly. -->
+    <Using Include="RunicArtifex.Application.Views.Generated" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="TUnit.Engine" />
+    <PackageReference Include="Microsoft.Testing.Extensions.TrxReport" />
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Desktop.Kestrel/RunicArtifex.Desktop.Kestrel.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Testing/RunicArtifex.Application.Testing.csproj" />
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.Wpf/RunicArtifex.Application.Views.Wpf.csproj" />
+    <!-- The ReactiveUI failure bookkeeping under WPF's DispatcherSequencer (ReactiveDispatcherFailureTests.cs, #473). -->
+    <ProjectReference Include="../../../packages/dotnet/RunicArtifex.Application.Views.ReactiveUI/RunicArtifex.Application.Views.ReactiveUI.csproj" />
+    <PackageReference Include="ReactiveUI.WPF" />
+    <!-- The portable cases, run here on the WPF dispatcher (AssemblyInfo.cs selects WpfDispatcherExecutor). -->
+    <Compile Include="../RunicArtifex.Application.Views.Wpf.Tests/AssemblyInfo.cs" Link="AssemblyInfo.cs" />
+    <Compile Include="../../native/RunicArtifex.Desktop.WebViewSmoke/SurfaceScripts.cs" Link="SurfaceScripts.cs" />
+    <Compile Include="../../native/RunicArtifex.Desktop.WebViewSmoke/AccessibilitySmoke.cs" Link="AccessibilitySmoke.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.Wpf.Tests/Program.cs" Link="Program.cs" />
+    <Compile Include="../RunicArtifex.Application.Views.Wpf.Tests/HostLifecycleTests.cs" Link="HostLifecycleTests.cs" />
+  </ItemGroup>
+  <Import Project="../../../eng/build/application.targets" />
+</Project>

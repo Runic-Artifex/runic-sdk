@@ -1,0 +1,11 @@
+<Project>
+  <!-- The help links of the RAXAS2xxx build errors at this package's release tag, generated when it was packed. -->
+  <Import Project="$(MSBuildThisFileDirectory)RunicArtifex.Assets.HelpLinks.props" Condition="Exists('$(MSBuildThisFileDirectory)RunicArtifex.Assets.HelpLinks.props')" />
+  <!-- Defaults a project may replace, set before the project file so that an empty value stays empty:
+       <RaxAssetsDistExclude></RaxAssetsDistExclude> packs every file of RaxAssetsDist. -->
+  <PropertyGroup>
+    <RaxAssetsDistExclude Condition="'$(RaxAssetsDistExclude)' == ''">rax-assets.zip</RaxAssetsDistExclude>
+    <!-- true leaves .git directories and .env* files of RaxAssetsDist out of the archive; false packs them. -->
+    <RaxAssetsDefaultExcludes Condition="'$(RaxAssetsDefaultExcludes)' == ''">true</RaxAssetsDefaultExcludes>
+  </PropertyGroup>
+</Project>

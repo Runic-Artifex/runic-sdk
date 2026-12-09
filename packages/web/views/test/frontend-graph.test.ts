@@ -14,7 +14,7 @@ function folder(root: string, path: string, manifest: object): string {
 }
 
 test("the graph lists workspace, named and folder dependencies, transitively and dependencies first", () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "runic-frontend-graph-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "rax-frontend-graph-")));
   try {
     folder(root, ".", { name: "root", private: true, workspaces: ["app", "packages/*"] });
     const app = folder(root, "app", { name: "@acme/app", dependencies: { "@acme/ui": "workspace:^", "local": "file:../vendor/local", "vite": "8.3.4" } });
@@ -36,16 +36,16 @@ test("the graph lists workspace, named and folder dependencies, transitively and
 });
 
 test("a package's exports, generated export and output folders", () => {
-  const root = realpathSync(mkdtempSync(join(tmpdir(), "runic-frontend-graph-")));
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "rax-frontend-graph-")));
   try {
     const compiled = folder(root, "compiled", { name: "@acme/shared-ui", scripts: { build: "tsc -p tsconfig.build.json" }, types: "dist/index.d.ts",
-      exports: { ".": { types: "./dist/index.d.ts", default: "./dist/index.js" }, "./generated": { types: "./dist/generated/runic-clients.d.ts", default: "./dist/generated/runic-clients.js" }, "./*": "./dist/*.js" } });
+      exports: { ".": { types: "./dist/index.d.ts", default: "./dist/index.js" }, "./generated": { types: "./dist/generated/rax-clients.d.ts", default: "./dist/generated/rax-clients.js" }, "./*": "./dist/*.js" } });
     assert.deepEqual(describePackage(compiled, "bun"), {
       directory: compiled, package: "@acme/shared-ui", kind: "compiled", build: "bun run --bun build", watch: null,
-      exports: ["./dist/index.d.ts", "./dist/index.js", "./dist/generated/runic-clients.d.ts", "./dist/generated/runic-clients.js"],
+      exports: ["./dist/index.d.ts", "./dist/index.js", "./dist/generated/rax-clients.d.ts", "./dist/generated/rax-clients.js"],
       generatedExport: "./dist/generated", outputs: ["./dist"],
     });
-    const source = folder(root, "source", { name: "@acme/source", scripts: { typecheck: "tsc" }, exports: { "./generated": "./src/generated/runic-clients.ts" } });
+    const source = folder(root, "source", { name: "@acme/source", scripts: { typecheck: "tsc" }, exports: { "./generated": "./src/generated/rax-clients.ts" } });
     const described = describePackage(source, "npm");
     assert.deepEqual([described.kind, described.build, described.generatedExport, described.outputs], ["source", null, "./src/generated", []]);
   } finally {

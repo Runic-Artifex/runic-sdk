@@ -1,0 +1,16 @@
+#nullable enable
+RunicArtifex.Desktop.Gtk4.Gtk4DesktopHostOptionsExtensions
+static RunicArtifex.Desktop.Gtk4.Gtk4DesktopHostOptionsExtensions.WithGtk4(this RunicArtifex.Desktop.DesktopHostOptions! options) -> RunicArtifex.Desktop.DesktopHostOptions!
+static RunicArtifex.Desktop.Gtk4.Gtk4DesktopHostOptionsExtensions.WithGtk4(this RunicArtifex.Desktop.DesktopHostOptions! options, string! applicationId) -> RunicArtifex.Desktop.DesktopHostOptions!
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.Gtk4WindowHostFactory() -> void
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.Backend.get -> RunicArtifex.Desktop.LinuxEmbeddedBackend
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.ApplicationId.get -> string?
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.ApplicationId.init -> void
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.RunEventLoop(System.Func<System.Threading.Tasks.Task<int>!>! application) -> int
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.PrepareEventLoop() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.IsSupported.get -> bool
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.Capabilities.get -> RunicArtifex.Desktop.DesktopWindowCapabilities
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.ValidateOptions(RunicArtifex.Desktop.DesktopWindowHostOptions! options) -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.GetAvailabilityDiagnostics() -> System.Collections.Generic.IReadOnlyList<RunicArtifex.Desktop.DesktopDiagnostic!>!
+RunicArtifex.Desktop.Gtk4.Gtk4WindowHostFactory.Create() -> RunicArtifex.Desktop.IDesktopWindowHost!

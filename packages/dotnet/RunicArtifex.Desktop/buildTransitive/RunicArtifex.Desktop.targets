@@ -1,0 +1,91 @@
+<Project>
+  <!-- The old-name guards (D079.11) of the SDK's packages, which RunicArtifex.Application.Views ships too; one of the copies is
+       imported. -->
+  <Import Project="$(MSBuildThisFileDirectory)RunicArtifex.Sdk.RenamedNames.targets" Condition="'$(_RaxSdkRenamedNamesImported)' != 'true'" />
+  <!-- The presentation server (X2): RunicArtifex.Desktop has none of its own. The project references RunicArtifex.Desktop.Kestrel
+       (ASP.NET Core Kestrel) or the experimental RunicArtifex.Desktop.NativeServer, whose props set the Referenced properties.
+       With both, the native server serves unless RaxDesktopServer is Kestrel. None declares an executable that opens
+       no Runic Desktop window, such as a tool that only uses Runic Desktop's types. -->
+  <PropertyGroup>
+    <!-- The server packages of 0.20 and earlier set the markers without the underscore; read them through 0.21. -->
+    <_RaxDesktopNativeServerReferenced Condition="'$(_RaxDesktopNativeServerReferenced)' == '' and '$(RaxDesktopNativeServerReferenced)' == 'true'">true</_RaxDesktopNativeServerReferenced>
+    <_RaxDesktopKestrelReferenced Condition="'$(_RaxDesktopKestrelReferenced)' == '' and '$(RaxDesktopKestrelReferenced)' == 'true'">true</_RaxDesktopKestrelReferenced>
+    <RaxDesktopServer Condition="'$(RaxDesktopServer)' == '' and '$(_RaxDesktopNativeServerReferenced)' == 'true'">Native</RaxDesktopServer>
+    <RaxDesktopServer Condition="'$(RaxDesktopServer)' == '' and '$(_RaxDesktopKestrelReferenced)' == 'true'">Kestrel</RaxDesktopServer>
+    <_RaxDesktopNativeServer Condition="'$(RaxDesktopServer)' == 'Native'">true</_RaxDesktopNativeServer>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- A trimming feature switch: a trimmed or NativeAOT application keeps one server and drops the other. -->
+    <RuntimeHostConfigurationOption Include="RunicArtifex.Desktop.NativeServer" Value="true" Trim="true" Condition="'$(RaxDesktopServer)' == 'Native'" />
+    <RuntimeHostConfigurationOption Include="RunicArtifex.Desktop.NativeServer" Value="false" Trim="true" Condition="'$(RaxDesktopServer)' == 'Kestrel'" />
+    <!-- None: no server at all, also when a server package is referenced (a window fails with
+         presentation-server-unavailable, as without one). The executable's declaration, so it applies to every build. -->
+    <RuntimeHostConfigurationOption Include="RunicArtifex.Desktop.PresentationServer" Value="false" Trim="true" Condition="'$(RaxDesktopServer)' == 'None'" />
+  </ItemGroup>
+  <!-- The application icon of a window without IconFile on macOS outside a bundle with an icon (sdk#1207): the package
+       icon (RaxPackageIcon, else icons/icon.png) beside the executable, named in runtimeconfig.json. Windows uses the
+       executable's own icon resource, which RunicArtifex.Platform's targets generate (ApplicationIcon), and a bundle its
+       CFBundleIconFile, so only builds that can run on macOS carry the file. RaxApplicationIconGenerationEnabled=false
+       leaves it out. -->
+  <PropertyGroup>
+    <_RaxDesktopApplicationIcon Condition="'$(RaxApplicationIconGenerationEnabled)' != 'false' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(IsTestProject)' != 'true' and ('$(RuntimeIdentifier)' == '' or $(RuntimeIdentifier.StartsWith('osx')))">$([MSBuild]::NormalizePath('$(MSBuildProjectDirectory)', '$([MSBuild]::ValueOrDefault('$(RaxPackageIcon)', 'icons/icon.png'))'))</_RaxDesktopApplicationIcon>
+    <_RaxDesktopApplicationIcon Condition="'$(_RaxDesktopApplicationIcon)' != '' and !Exists('$(_RaxDesktopApplicationIcon)')"></_RaxDesktopApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(_RaxDesktopApplicationIcon)' != ''">
+    <None Include="$(_RaxDesktopApplicationIcon)" Link="rax-application-icon.png" Visible="false"
+          CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <RuntimeHostConfigurationOption Include="RunicArtifex.Desktop.ApplicationIcon" Value="rax-application-icon.png" />
+  </ItemGroup>
+  <!-- A CS-WebUI window's Development DevTools Protocol endpoint (WebUiRemoteDebugging, D070.7) is for untrimmed
+       development builds such as dotnet rax dev's: a trimmed or NativeAOT publish turns it off, so the trimmer removes
+       it and its HTTP client. Only the publish: before PrepareForILLink (ILLink and ILC 10) or
+       _PrepareTrimConfiguration (ILLink and ILC 11, #1456), whichever computes the trimmer's feature settings first,
+       never in a build, so a project that sets PublishAot or PublishTrimmed keeps the endpoint in its builds and in
+       their runtimeconfig.json. -->
+  <Target Name="_RaxDesktopPublishFeatureSwitches" BeforeTargets="PrepareForILLink;_PrepareTrimConfiguration">
+    <ItemGroup>
+      <RuntimeHostConfigurationOption Include="RunicArtifex.Desktop.WebUiRemoteDebugging" Value="false" Trim="true" />
+    </ItemGroup>
+  </Target>
+  <Target Name="_RaxDesktopValidateServer" BeforeTargets="PrepareForBuild">
+    <Error Code="RAXDESK003" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk003"
+           Condition="'$(RaxDesktopServer)' != '' and '$(RaxDesktopServer)' != 'Native' and '$(RaxDesktopServer)' != 'Kestrel' and '$(RaxDesktopServer)' != 'None'"
+           Text="RaxDesktopServer is '$(RaxDesktopServer)'; it must be Native, Kestrel or None." />
+    <!-- Every Runic Desktop window is served; an executable without a server would fail at its first window. -->
+    <Error Code="RAXDESK004" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk004"
+           Condition="'$(RaxDesktopServer)' == '' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe') and '$(IsTestProject)' != 'true'"
+           Text="Runic Desktop has no presentation server since 0.15. Add a PackageReference to RunicArtifex.Desktop.NativeServer (the native server, without ASP.NET Core; new applications use it) or to RunicArtifex.Desktop.Kestrel (ASP.NET Core Kestrel, the server of 0.14), or set RaxDesktopServer to None if the executable opens no Runic Desktop window." />
+    <Error Code="RAXDESK004" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk004"
+           Condition="'$(RaxDesktopServer)' == 'Kestrel' and '$(_RaxDesktopKestrelReferenced)' != 'true'"
+           Text="RaxDesktopServer is Kestrel, but the project does not reference RunicArtifex.Desktop.Kestrel." />
+    <Error Code="RAXDESK004" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk004"
+           Condition="'$(RaxDesktopServer)' == 'Native' and '$(_RaxDesktopNativeServerReferenced)' != 'true'"
+           Text="RaxDesktopServer is Native, but the project does not reference RunicArtifex.Desktop.NativeServer." />
+    <!-- None keeps neither server (RunicArtifex.Desktop.PresentationServer=false), so a referenced server package is unused. -->
+    <Warning Code="RAXDESK007" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk007"
+             Condition="'$(RaxDesktopServer)' == 'None' and ('$(_RaxDesktopKestrelReferenced)' == 'true' or '$(_RaxDesktopNativeServerReferenced)' == 'true')"
+             Text="RaxDesktopServer is None, but the project references a presentation server package (RunicArtifex.Desktop.Kestrel or RunicArtifex.Desktop.NativeServer). None uses no server: the package is unused, and a Runic Desktop window would fail with presentation-server-unavailable. Remove RaxDesktopServer to use the referenced server, or remove the package." />
+  </Target>
+  <Target Name="RaxDesktopLinkWebView2Loader" AfterTargets="ResolvePackageAssets"
+          Condition="'$(PublishAot)' == 'true' and ('$(RuntimeIdentifier)' == 'win-x64' or '$(RuntimeIdentifier)' == 'win-arm64')">
+    <ItemGroup>
+      <_RaxWebView2Loader Include="@(NativeCopyLocalItems)"
+          Condition="'%(NativeCopyLocalItems.NuGetPackageId)' == 'Microsoft.Web.WebView2' and '%(NativeCopyLocalItems.Filename)%(NativeCopyLocalItems.Extension)' == 'WebView2Loader.dll'" />
+      <!-- Resolve from the actual restored native asset, including transitive
+           package consumers and nondefault NuGet cache locations. -->
+      <_RaxWebView2Static Include="@(_RaxWebView2Loader->'%(RootDir)%(Directory)../../../build/native/$(RuntimeIdentifier.Substring(4))/WebView2LoaderStatic.lib')" />
+      <DirectPInvoke Include="WebView2Loader" Condition="'@(_RaxWebView2Static)' != ''" />
+      <NativeLibrary Include="@(_RaxWebView2Static)" />
+    </ItemGroup>
+    <Error Code="RAXDESK002" File="$(MSBuildProjectFullPath)" HelpLink="$(_RaxDiagnosticsHelpLinkBase)raxdesk002"
+           Condition="'@(_RaxWebView2Static)' != '' and !Exists('%(_RaxWebView2Static.Identity)')"
+           Text="Runic Desktop could not find the restored WebView2 static loader: %(_RaxWebView2Static.Identity). Restore the Microsoft.Web.WebView2 native SDK assets before publishing." />
+  </Target>
+  <Target Name="RaxDesktopRemoveLinkedWebView2Loader" AfterTargets="ComputeFilesToPublish"
+          Condition="'@(_RaxWebView2Static)' != ''">
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+          Condition="'%(ResolvedFileToPublish.Filename)%(ResolvedFileToPublish.Extension)' == 'WebView2Loader.dll'" />
+    </ItemGroup>
+  </Target>
+</Project>

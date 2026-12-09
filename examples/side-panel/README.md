@@ -6,8 +6,8 @@ the window instead of covering it, with a CommunityToolkit.Mvvm ViewModel. The
 platform.
 
 - [`MainViewModel`](MainViewModel.cs) takes the Window's
-  `IRunicWindowPresentation` and opens the panel with
-  `OpenSidePanelAsync(new RunicSidePanelOptions { Width = 372, Path = "#/debug" })`.
+  `IRaxWindowPresentation` and opens the panel with
+  `OpenSidePanelAsync(new RaxSidePanelOptions { Width = 372, Path = "#/debug" })`.
   The window grows by 372 on its right edge, so the form keeps its size and its
   place on the screen. Dock left/right (`MoveToEdgeAsync`) moves the window by the
   panel's width; Close (`CloseAsync`) shrinks it back.
@@ -21,7 +21,7 @@ platform.
 - The panel's page is a second connection of the same Window and binds to the
   same `MainViewModel`, so the debug tool shows the form's quantity and the log
   as they change, and its buttons run the ViewModel's commands. The panel closes
-  itself with `window.close()` too; `IRunicSidePanel.Closed` then tells the
+  itself with `window.close()` too; `IRaxSidePanel.Closed` then tells the
   ViewModel, whoever closed it.
 - [`Frontend/src/app.ts`](Frontend/src/app.ts) is one bundle for both pages:
   with `#/debug` it renders the debug tool alone. The panel's address is its own:
@@ -43,7 +43,7 @@ Maximize the window, or snap it, before you press **Show debug panel** to see th
 fallback.
 
 `dotnet run --project examples/side-panel/Tests` runs the ViewModel's tests with
-`RunicTestWindowPresentation`, which grows and refuses as a desktop window does.
+`RaxTestWindowPresentation`, which grows and refuses as a desktop window does.
 `node examples/side-panel/browser-smoke.mjs` runs the example without a window
 after a Release build and drives it from headless Chromium: the panel is refused
 there (`Unsupported`), so it checks the overlay, and then the `#/debug` route.

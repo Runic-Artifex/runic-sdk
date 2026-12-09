@@ -3,7 +3,7 @@
 // policy ("Refused to ...", "... violates the following Content Security Policy directive ..."). The init script and
 // binding run outside the page's policy, so collecting adds no violation of its own.
 
-const binding = "__runicReportCspViolation";
+const binding = "__raxReportCspViolation";
 
 // Runs in every document of the page before its own scripts.
 function reportViolations(name) {

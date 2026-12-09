@@ -1,3 +1,0 @@
-#nullable enable
-Runic.Assets.Desktop.DesktopAssetExtensions
-static Runic.Assets.Desktop.DesktopAssetExtensions.ToDesktopContentHandler(this Runic.Assets.IAssetSource! source, Runic.Assets.AssetRoutingOptions? routing = null) -> Runic.Desktop.ContentHandler!

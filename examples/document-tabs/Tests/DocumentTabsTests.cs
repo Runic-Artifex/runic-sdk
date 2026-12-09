@@ -1,10 +1,10 @@
 using DocumentTabs;
 using Microsoft.Extensions.DependencyInjection;
-using Runic.Application.Testing;
-using Runic.Application.Views;
-using Runic.Navigation;
-using Runic.Platform;
-using Runic.Platform.Runtime;
+using RunicArtifex.Application.Testing;
+using RunicArtifex.Application.Views;
+using RunicArtifex.Navigation;
+using RunicArtifex.Platform;
+using RunicArtifex.Platform.Runtime;
 
 namespace DocumentTabs.Tests;
 
@@ -15,19 +15,19 @@ public sealed class DocumentTabsTests : IAsyncDisposable
     private readonly string _stateFile = Path.Combine(Path.GetTempPath(), $"document-tabs-{Guid.NewGuid():N}.json");
     private readonly ServiceProvider _services;
     private AsyncServiceScope _scope;
-    private RunicWindowTestHost<DocumentsViewModel> _host;
+    private RaxWindowTestHost<DocumentsViewModel> _host;
 
     public DocumentTabsTests()
     {
-        _services = new ServiceCollection().AddDocumentTabs(_stateFile).AddRunicViews()
+        _services = new ServiceCollection().AddDocumentTabs(_stateFile).AddRaxViews()
             .BuildServiceProvider(new ServiceProviderOptions { ValidateScopes = true, ValidateOnBuild = true });
         _scope = _services.CreateAsyncScope();
-        _host = RunicWindowTestHost.Create<DocumentsViewModel>(_scope.ServiceProvider);
+        _host = RaxWindowTestHost.Create<DocumentsViewModel>(_scope.ServiceProvider);
     }
 
-    private RunicViewDriver<DocumentsViewModel> Root => _host.Root;
+    private RaxViewDriver<DocumentsViewModel> Root => _host.Root;
 
-    private RunicNavigator Navigator => _scope.ServiceProvider.GetRequiredService<RunicNavigator>();
+    private RaxNavigator Navigator => _scope.ServiceProvider.GetRequiredService<RaxNavigator>();
 
     [Test]
     public async Task New_opens_a_selected_tab_and_the_page_selects_by_key()
@@ -262,19 +262,19 @@ public sealed class DocumentTabsTests : IAsyncDisposable
         _host.Dispose();
         await _scope.DisposeAsync();
         _scope = _services.CreateAsyncScope();
-        _host = RunicWindowTestHost.Create<DocumentsViewModel>(_scope.ServiceProvider);
+        _host = RaxWindowTestHost.Create<DocumentsViewModel>(_scope.ServiceProvider);
     }
 
-    private async Task<RunicRegionCollectionState> OpenAsync(int count)
+    private async Task<RaxRegionCollectionState> OpenAsync(int count)
     {
         for (var i = 0; i < count; i++)
             (await Root.ExecuteAsync(vm => vm.NewDocumentCommand)).ThrowIfFailed();
         return await TabsAsync();
     }
 
-    private async Task<RunicRegionCollectionState> TabsAsync() => (await Root.SnapshotAsync()).Regions(vm => vm.Documents);
+    private async Task<RaxRegionCollectionState> TabsAsync() => (await Root.SnapshotAsync()).Regions(vm => vm.Documents);
 
-    private RunicViewDriver<DocumentViewModel> Document(RunicRegionCollectionState tabs, int index) =>
+    private RaxViewDriver<DocumentViewModel> Document(RaxRegionCollectionState tabs, int index) =>
         _host.View<DocumentViewModel>(tabs.Regions[index].Content!);
 
     // The running instance's side of ApplicationInstance: raises a later launch, as a second process's forwarding does.

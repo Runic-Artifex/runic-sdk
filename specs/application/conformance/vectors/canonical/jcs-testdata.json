@@ -1,7 +1,7 @@
 {
-  "format": "runic.views.vector/1",
+  "format": "rax.views.vector/1",
   "id": "canonical.jcs-testdata",
-  "contract": {"id":"runic.views","version":4},
+  "contract": {"id":"rax.views","version":4},
   "area": "canonical",
   "description": "The sample inputs of the RFC 8785 reference test data and their canonical forms.",
   "roles": ["producer"],

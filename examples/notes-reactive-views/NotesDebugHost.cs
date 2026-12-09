@@ -3,7 +3,7 @@ using System.Net;
 using System.Net.Sockets;
 using System.Text.Json;
 using System.Text.Json.Serialization;
-using Runic.Application.Views;
+using RunicArtifex.Application.Views;
 
 namespace NotesReactiveViews;
 
@@ -23,14 +23,14 @@ internal sealed class NotesDebugHost : IDisposable
         _window = window;
         _profilePath = profilePath;
         Url = url;
-        RunicViewsHotReload.RestartRequired += OnRestartRequired;
+        RaxViewsHotReload.RestartRequired += OnRestartRequired;
     }
 
     public string Url { get; }
 
     public void RecordWindow()
     {
-        var sessionPath = Path.Combine(FindProjectDirectory(), "obj", "runic-ide-session.json");
+        var sessionPath = Path.Combine(FindProjectDirectory(), "obj", "rax-ide-session.json");
         File.WriteAllText(sessionPath, JsonSerializer.Serialize(
             new NotesIdeSession(Environment.ProcessId, Url, _profilePath), NotesDebugJsonContext.Default.NotesIdeSession));
         _windowRecorded = true;
@@ -44,13 +44,13 @@ internal sealed class NotesDebugHost : IDisposable
             "angular" => Path.Combine(project, "Angular"),
             "svelte" => Path.Combine(project, "Svelte"),
             "typescript" => Path.Combine(project, "Frontend"),
-            _ => throw new ArgumentException("RUNIC_DEV_FRONTEND must be angular, svelte, or typescript.", nameof(framework))
+            _ => throw new ArgumentException("RAX_DEV_FRONTEND must be angular, svelte, or typescript.", nameof(framework))
         };
         if (!File.Exists(Path.Combine(frontend, "package.json")))
             throw new DirectoryNotFoundException($"Frontend project not found: {frontend}");
 
         var profilePath = openWindow
-            ? Path.Combine(project, "obj", "runic-ide-browser", $"{Environment.ProcessId}-{Guid.NewGuid():N}")
+            ? Path.Combine(project, "obj", "rax-ide-browser", $"{Environment.ProcessId}-{Guid.NewGuid():N}")
             : string.Empty;
         if (openWindow)
         {
@@ -70,7 +70,7 @@ internal sealed class NotesDebugHost : IDisposable
         {
             var host = await TryStartAsync(window, framework, frontend, backendUrl, profilePath, attempt == MaxStartAttempts);
             if (host is not null) return host;
-            Console.WriteLine($"RUNIC_IDE_PORT_RETRY|attempt={attempt + 1}|of={MaxStartAttempts}");
+            Console.WriteLine($"RAX_IDE_PORT_RETRY|attempt={attempt + 1}|of={MaxStartAttempts}");
         }
     }
 
@@ -133,7 +133,7 @@ internal sealed class NotesDebugHost : IDisposable
                     using var response = await client.GetAsync(frontendUrl);
                     if (response.IsSuccessStatusCode)
                     {
-                        Console.WriteLine($"RUNIC_IDE_READY|{frontendUrl}|backend={backendUrl}|framework={framework}");
+                        Console.WriteLine($"RAX_IDE_READY|{frontendUrl}|backend={backendUrl}|framework={framework}");
                         return host;
                     }
                 }
@@ -163,7 +163,7 @@ internal sealed class NotesDebugHost : IDisposable
 
     private void StopFrontend()
     {
-        RunicViewsHotReload.RestartRequired -= OnRestartRequired;
+        RaxViewsHotReload.RestartRequired -= OnRestartRequired;
         if (!_frontend.HasExited)
         {
             try { _frontend.Kill(entireProcessTree: true); }
@@ -173,14 +173,14 @@ internal sealed class NotesDebugHost : IDisposable
         _frontend.Dispose();
     }
 
-    private void OnRestartRequired(object? sender, RunicHotReloadRestartEventArgs restart)
+    private void OnRestartRequired(object? sender, RaxHotReloadRestartEventArgs restart)
     {
         const string notice = "Bridge contract changed. Restart debugging to rebuild the bridge and reconnect the view.";
         try
         {
             _window.NativeWindow.RunJavaScript($$"""
                 (() => {
-                  const id = 'runic-ide-contract-restart';
+                  const id = 'rax-ide-contract-restart';
                   let notice = document.getElementById(id);
                   if (!notice) {
                     notice = document.createElement('aside');

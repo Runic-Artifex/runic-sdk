@@ -1,5 +1,5 @@
 {
-  "format": "runic.host.scenario/1",
+  "format": "rax.host.scenario/1",
   "id": "uploads.origin-foreign.v1",
   "contract": {"id":"desktop-application","version":1},
   "set": "uploads",
@@ -17,7 +17,7 @@
     {"line":{"application":"URL"}},
     {"load":"p1"},
     {"connect":"c1","page":"p1","features":["blobs/1"]},
-    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"other-origin"},"X-Runic-Upload-Token":{"$upload":"token"},"X-Runic-Upload-Name":"notes.txt","Content-Type":"text/plain"},"contentLength":1000,"send":"hello",
+    {"request":{"connection":"c1","method":"POST","target":"upload","headers":{"Origin":{"$page":"other-origin"},"X-Rax-Upload-Token":{"$upload":"token"},"X-Rax-Upload-Name":"notes.txt","Content-Type":"text/plain"},"contentLength":1000,"send":"hello",
       "answer":{"status":403,"closed":true}}}
   ]
 }
