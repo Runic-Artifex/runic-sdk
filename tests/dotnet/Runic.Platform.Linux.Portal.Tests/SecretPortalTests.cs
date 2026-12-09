@@ -12,7 +12,7 @@ using TUnit.Core;
 internal sealed class SecretPortalTests
 {
     private static readonly TimeSpan Wait = TimeSpan.FromSeconds(10);
-    private const string Service = "org.runic.SecretTests";
+    private const string Service = "org.runic.SecretTests";  // rax-rename: keep
     private const string Account = "user@example.com";
 
     [Test, DisplayName("secret portal: Flatpak uses the Secret Service only with the permission; Snap falls back to the portal")]

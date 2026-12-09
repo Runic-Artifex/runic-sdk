@@ -212,7 +212,7 @@ test("--linux-gtk 4 selects GTK 4 for Runic Desktop and leaves CS-WebUI unchange
     assert.match(frontend, new RegExp(`"@runic-artifex/views": "${versions.npm.replaceAll(".", "\\.")}"`));
     assert.match(gtk3.files[".config/dotnet-tools.json"], new RegExp(`"version": "${versions.nuget.replaceAll(".", "\\.")}"`));
 
-    for (const removed of [["--host", "desktop-gtk4"], ["--runic-version", "1.0.0"], ["--linux-gtk", "5"]]) {
+    for (const removed of [["--host", "desktop-gtk4"], ["--runic-version", "1.0.0"], ["--linux-gtk", "5"]]) {  // rax-rename: keep
       const result = spawnSync("dotnet", ["new", "runic-app", "--name", "Removed", "--output", "removed", ...removed,
         "--debug:custom-hive", join(directory, "hive")], { cwd: directory, encoding: "utf8" });
       assert.notEqual(result.status, 0, `dotnet new runic-app ${removed.join(" ")} succeeded`);

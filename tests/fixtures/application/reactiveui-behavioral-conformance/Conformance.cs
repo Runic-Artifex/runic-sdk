@@ -494,8 +494,8 @@ internal sealed class ConformanceTests
         var assembly = typeof(ReactiveSchedulers).Assembly;
         // The removed scheduler types were error tombstones in 0.14 to 0.22 (#1167); now they are gone.
         var names = assembly.GetExportedTypes().Select(type => type.Name).ToHashSet();
-        foreach (var removed in new[] { "RunicReactiveExceptions", "RunicReactiveSchedulerProvider", "IRunicReactiveSchedulerProvider",
-                     "RunicReactiveUIBuilderExtensions", "ReactiveRoutedRegion`1" })
+        foreach (var removed in new[] { "RunicReactiveExceptions", "RunicReactiveSchedulerProvider", "IRunicReactiveSchedulerProvider",  // rax-rename: keep
+                     "RunicReactiveUIBuilderExtensions", "ReactiveRoutedRegion`1" })  // rax-rename: keep
             Require(!names.Contains(removed), $"{removed} is still public.");
         Require(names.IsSupersetOf(["ReactiveBridgeExceptionExtensions", "ReactiveUIBuilderExtensions", "ReactiveSchedulers",
                 "IReactiveSchedulerProvider", "ReactiveSchedulerProvider"]), "A renamed adapter type is missing.");

@@ -12,7 +12,7 @@
   <!-- Old package IDs: none. -->
   <!-- Old public MSBuild properties and items. -->
   <ItemGroup>
-    <!-- The RunicBridge* and RunicViewsWindowProject names of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RunicApplicationFrontend. -->
+    <!-- The Bridge build properties and RunicViewsWindowProject of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RunicApplicationFrontend. -->
     <_RunicSdkRenamedName Include="RunicBridgeFrontendDir" NewName="RunicApplicationFrontendDirectory" Kind="property" Condition="'$(RunicBridgeFrontendDir)' != ''" />
     <_RunicSdkRenamedName Include="RunicBridgeTypescriptDir" NewName="RunicApplicationFrontendGeneratedDirectory" Kind="property" Condition="'$(RunicBridgeTypescriptDir)' != ''" />
     <_RunicSdkRenamedName Include="RunicBridgeFrontendPackageManager" NewName="RunicApplicationFrontendPackageManager" Kind="property" Condition="'$(RunicBridgeFrontendPackageManager)' != ''" />

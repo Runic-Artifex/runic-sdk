@@ -21,7 +21,7 @@
   },
   "packages": [],
   "msbuild": [
-    { "old": "RunicBridgeFrontendDir", "new": "RunicApplicationFrontendDirectory", "kind": "property", "note": "The RunicBridge* and RunicViewsWindowProject names of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RunicApplicationFrontend." },
+    { "old": "RunicBridgeFrontendDir", "new": "RunicApplicationFrontendDirectory", "kind": "property", "note": "The Bridge build properties and RunicViewsWindowProject of 0.7.0-preview.6 and earlier: every build property of the Views targets starts with RunicApplicationFrontend." },
     { "old": "RunicBridgeTypescriptDir", "new": "RunicApplicationFrontendGeneratedDirectory", "kind": "property" },
     { "old": "RunicBridgeFrontendPackageManager", "new": "RunicApplicationFrontendPackageManager", "kind": "property" },
     { "old": "RunicBridgeFrontendBuildCommand", "new": "RunicApplicationFrontendBuildCommand", "kind": "property" },

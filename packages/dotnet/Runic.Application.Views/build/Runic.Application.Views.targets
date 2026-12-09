@@ -54,8 +54,8 @@
   <ItemGroup>
     <!-- Removed properties whose value the build now infers. The ReactiveUI flavor of the generated code is the
          flavor of the Runic ReactiveUI adapter the project references (see _RunicViewsReactiveUiFlavor). -->
-    <_RunicApplicationFrontendRemovedName Include="RunicApplicationFrontendReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicApplicationFrontendReactiveUiFlavor)' != ''" />
-    <_RunicApplicationFrontendRemovedName Include="RunicBridgeReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicBridgeReactiveUiFlavor)' != ''" />
+    <_RunicApplicationFrontendRemovedName Include="RunicApplicationFrontendReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicApplicationFrontendReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
+    <_RunicApplicationFrontendRemovedName Include="RunicBridgeReactiveUiFlavor" Reason="The ReactiveUI flavor is now inferred from the referenced Runic ReactiveUI adapter" Condition="'$(RunicBridgeReactiveUiFlavor)' != ''" /> <!-- rax-rename: keep -->
   </ItemGroup>
   <PropertyGroup>
     <_RunicBridgeNoViewsMarker>RunicBridge.NoViews.marker</_RunicBridgeNoViewsMarker>

@@ -47,7 +47,7 @@ test("exposes a real virtual client and bounded diagnostics endpoint", () => {
   });
   assert.equal(handlers.has("runic:connection"), true);
   assert.equal(handlers.has("runic:diagnostic"), true);
-  assert.equal(handlers.has("runic:state"), false, "the page no longer reports a runtime state");
+  assert.equal(handlers.has("runic:state"), false, "the page no longer reports a runtime state");  // rax-rename: keep
   // The open action launches the editor itself (sources.ts, launchSourceEditor), so it is mounted at its own path.
   assert.deepEqual(middleware.map(([path]) => typeof path === "function" ? path.name : path),
     ["/__runic/state", "/__runic/diagnostics", "/__runic/sources", "/__runic/handlers", "/__runic/open"]);

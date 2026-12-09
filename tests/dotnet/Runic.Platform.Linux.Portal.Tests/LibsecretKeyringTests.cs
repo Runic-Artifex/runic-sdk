@@ -10,7 +10,7 @@ internal sealed class LibsecretKeyringTests
     //   SECRET_FILE_TEST_PASSWORD=<FixturePassword> sh -c '
     //     printf "text-secret-é" | secret-tool store --label=com.example.Text service com.example.Text account user@example.com
     //     printf "\000\001\002\377\376" | secret-tool store --label=bin service com.example.Bin account bin'
-    internal const string FixturePassword = "runic-test-password-0123456789abcdef0123456789abcdef0123456789ab";
+    internal const string FixturePassword = "runic-test-password-0123456789abcdef0123456789abcdef0123456789ab";  // rax-rename: keep
     internal const string Fixture =
         "R25vbWVLZXlyaW5nCg0ACgEAIAAAAGaDHSgglKaDYsxK2mlbzprHVcpSS3Cc5sok9/3bNPceoIYBAOoN22oAAAAAAgAAAGFjY291bnQAuUvJ316guOaQtNiI8aNb8Wnj5uHLzaxs0iNHzXJ86DEIc2VydmljZQCcdjSDOVTzO1xoS65D9JBl7xvmODdDMdzxjQ8cfLslkAgpUklXNzHPAEUpjD2SeKoZT/USbNqr7FqSSR3vSvcgP0v8BIDmlaEw9DMVXDTmpf/ZEbzJ44P57+nNNb8SRBVephzUlfK9t7YDQIrCILdZD3d0uVG6n84zJZQTkemUBVl8nlb25jbx5naF+IGq5BmOkbleRE9CBBnnK/YPhW98RDVQSI2OxCv4Jl17sFZN12ivsWkVmFAleCDUDE/i87VZ5UBUYWNjb3VudABv1n0RLGRz7ffhzvj3qJQi3Jsu0a5DmIfv4kiwu6dxRwhzZXJ2aWNlAP8eUTIis32lkTjCVXnkbXBd2TzeNJY6ApQENEug7dq2CClS6ET1Iz4g5fcIegl2dfeKbv0//ZfLKp8YxNhsn9uqeJo3PGlZbW/ZNAIohEEQAXs2vS7g81tsfEmeGnMJDcwENMeTP7v607xkGhG4xhxicS6zFofmgryvvA/HwY0yTuebxXKnW9ePTMOPeEER1EIKTj6E2XmXvn78y2h5jgw27M9U9QDKASQA";
 
