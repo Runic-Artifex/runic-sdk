@@ -804,7 +804,7 @@ internal sealed class WindowsWebView2Controller : IDisposable
     // standard error at once, so a process that ends abruptly still shows the last event.
     internal static Action<string>? RegionTrace { get; set; } =
         Environment.GetEnvironmentVariable("RAX_DESKTOP_REGION_TRACE") == "1"
-            ? static line => { Console.Error.WriteLine("RUNIC REGION TRACE: " + line); Console.Error.Flush(); }
+            ? static line => { Console.Error.WriteLine("RAX REGION TRACE: " + line); Console.Error.Flush(); }
             : null;
 
     internal void RegisterEvents(

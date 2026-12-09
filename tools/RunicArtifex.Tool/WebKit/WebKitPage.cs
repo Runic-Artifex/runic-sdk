@@ -238,7 +238,7 @@ internal sealed class WebKitPage : IAsyncDisposable
         _probes[id] = answer;
         try
         {
-            await _connection.SendToBackendAsync(Target, new JsonObject { ["id"] = id, ["method"] = "Runic.probe" }.ToJsonString(), cancellationToken)
+            await _connection.SendToBackendAsync(Target, new JsonObject { ["id"] = id, ["method"] = "Rax.probe" }.ToJsonString(), cancellationToken)
                 .ConfigureAwait(false);
             await answer.Task.WaitAsync(timeout, cancellationToken).ConfigureAwait(false);
             return true;
