@@ -204,6 +204,8 @@ export const neutralPaths = ["nix", "nixos", "flake.nix", "flake.lock", ".envrc"
   "eng/ci/apt-install.sh", "eng/ci/permit-webkit-sandbox.sh", "eng/ci/test-managed.mjs",
   // The golden check of the Views TypeScript clients (R7 G5, G6): the engineering job and the template lanes, Linux only.
   "eng/ci/views-golden.mjs",
+  // rax migrate's rehearsal (the rename plan's §4.4): steps of the package-consumers and views jobs, Linux only.
+  "eng/ci/migrate-rehearsal.mjs",
   // The macOS job cap check: the coordinator's, and the feed exit's Linux job (train-feed-exit.yml).
   "eng/ci/runner-wait.py",
   // The coordinator's release-candidate feed for the editors checklist (eng/release/README.md); CI never runs it.

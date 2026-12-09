@@ -2201,7 +2201,7 @@ names the map lists:
 | `appsettings*.json`, `serilog*.json` | Logging categories of the Runic namespaces |
 | Translations: `runic.json`, `*.rmf2`, `.runic-translations/` | The project file and catalogs are renamed (`rax.json`, `*.ramf2`, with `git mv`), the folder too; the markup and function names of the `runic:` namespace become `rax:`, library catalog IDs and packages in `overrides` follow, and the editor's review states take the new format name. Message text is never changed | <!-- rax-rename: keep -->
 | `.runic/`, `.runic-*` folders and `.gitignore` | Renamed when tracked, or when generated and ignored, and their `.gitignore` entries with them | <!-- rax-rename: keep -->
-| `package.json`, `vite.config.*`, `*.ts`, `*.tsx`, `*.js`, `*.svelte`, `*.vue`, `*.html`, `tsconfig.json` | `@runic-artifex/vite-plugin-runic` becomes `@runic-artifex/vite-plugin-rax` (and the Translations plugin likewise), the `@runic-artifex/*` versions this release's; the exported names (`runic()` → `rax()`, `runicTranslations()` → `raxTranslations()`, `createRunicInstance` → `createRaxInstance`), `virtual:runic-translations` modules, element tags such as `runic-view-outlet`, the hosted region's events, and `X-Runic-*` headers | <!-- rax-rename: keep -->
+| `package.json`, `vite.config.*`, `*.ts`, `*.tsx`, `*.js`, `*.svelte`, `*.vue`, `*.html`, `tsconfig.json` | `@runic-artifex/vite-plugin-runic` becomes `@runic-artifex/vite-plugin-rax` (and the Translations plugin likewise), the `@runic-artifex/*` versions this release's; the exported names (`runic()` → `rax()`, `runicTranslations()` → `raxTranslations()`, `createRunicInstance` → `createRaxInstance`), `virtual:runic-translations` modules, the generated clients' paths (`./generated/runic-clients.js`), element tags such as `runic-view-outlet`, the hosted region's events, the hosts' URLs (`/_runic/`, `/_runic_frame/`, also in C#) and `X-Runic-*` headers | <!-- rax-rename: keep -->
 | `packages.lock.json` | Deleted when it locks a former package ID; `dotnet restore --force-evaluate` writes it again |
 
 **What it only reports** (exit code 2), with the new name where there is one:
@@ -2223,7 +2223,10 @@ are committed has nothing to do.
 
 The report lists what was rewritten (line by line), moved, deleted and only
 reported, then the steps left: `dotnet tool restore`, `dotnet restore
---force-evaluate`, the frontend's package install for its lock file, the
+--force-evaluate` (a restore that reports `NU1605` asks for a newer direct
+reference, such as `Microsoft.Extensions.DependencyInjection`, which 0.24's
+templates pinned below what 0.25's packages need), the frontend's package
+install for its lock file (`npm install`, not `npm ci`), the
 project templates (`dotnet new install RunicArtifex.Application.Templates`;
 short names `rax-app` and `rax-view`), a global install of the tool, and CI
 cache keys. Exit codes: 0 when everything was rewritten, 2 when something is
