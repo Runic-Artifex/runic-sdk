@@ -650,7 +650,7 @@ export const versionFiles = [/^eng\/workspace\.json$/, /^eng\/Versions\.props$/,
   /^tools\/RunicArtifex.Tool\/metadata\/rax\.compatibility-set\.json$/, /^(?!.*(?:^|\/)AnalyzerReleases\.[^/]*\.md$).*\.md$/];
 const releaseNotes = /^eng\/release\/notes\/[^/]+\.md$/;
 const publicApi = /(?:^|\/)PublicAPI\.(Shipped|Unshipped)\.txt$/;
-const baselineProperty = /<(Runic\w*PackageValidationBaselineVersion)>([^<]*)<\/\1>/g;
+const baselineProperty = /<(Rax\w*PackageValidationBaselineVersion)>([^<]*)<\/\1>/g;
 
 // The files of a `git diff -U0` with each hunk's removed and added lines. A deleted file has `deleted`, a binary one
 // `binary`; a file whose mode alone changed has no hunks.
