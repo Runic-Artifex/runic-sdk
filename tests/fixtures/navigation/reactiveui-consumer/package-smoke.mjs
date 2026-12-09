@@ -76,7 +76,7 @@ for (const flavor of flavors) {
     const adapterImports = [];
     for (const file of readdirSync(join(directory, "obj")).filter(name => /\.nuget\.g\.(props|targets)$/.test(name))) {
       const imports = [...readFileSync(join(directory, "obj", file), "utf8").matchAll(/<Import\s+Project="([^"]+)"/g)].map(([, path]) => path);
-      const raxImports = imports.filter(path => /rax\./i.test(path));
+      const raxImports = imports.filter(path => /runicartifex\.(?!dynamicdata|reactiveui\.validation)/i.test(path));
       assert.ok(raxImports.every(path => own.test(path)), `${file} imports another Runic package's build assets: ${raxImports.join(", ")}`);
       adapterImports.push(...raxImports);
     }
