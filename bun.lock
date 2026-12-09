@@ -8,7 +8,7 @@
         "@runic-artifex/angular": "workspace:*",
         "@runic-artifex/views": "workspace:*",
         "@runic-artifex/views-effect": "workspace:*",
-        "@runic-artifex/vite-plugin-runic": "workspace:*",
+        "@runic-artifex/vite-plugin-rax": "workspace:*",
         "effect": "4.2.1",
         "esbuild": "0.28.2",
         "playwright-core": "1.65.2",
@@ -158,8 +158,8 @@
         "@runic-artifex/views": "0.25.0",
       },
     },
-    "packages/web/vite-plugin-runic": {
-      "name": "@runic-artifex/vite-plugin-runic",
+    "packages/web/vite-plugin-rax": {
+      "name": "@runic-artifex/vite-plugin-rax",
       "version": "0.25.0",
       "dependencies": {
         "launch-editor": "2.14.2",
@@ -424,7 +424,7 @@
 
     "@runic-artifex/views-translations": ["@runic-artifex/views-translations@workspace:packages/web/views-translations"],
 
-    "@runic-artifex/vite-plugin-runic": ["@runic-artifex/vite-plugin-runic@workspace:packages/web/vite-plugin-runic"],
+    "@runic-artifex/vite-plugin-rax": ["@runic-artifex/vite-plugin-rax@workspace:packages/web/vite-plugin-rax"],
 
     "@runic-artifex/vue": ["@runic-artifex/vue@workspace:packages/web/vue"],
 
