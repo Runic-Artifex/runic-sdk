@@ -2109,7 +2109,7 @@ them with your own credentials to ship them. Runic Artifex signs nothing for you
   <former> (<< <version>)`, and the rpm `Obsoletes: <former> < <version>-1` and
   `Provides: <former> = <version>-1`, so the package installs over an earlier
   version under that name, which owns the same files
-  ([Renaming the deb or rpm package](../../docs/packaging.md#renaming-the-deb-or-rpm-package)).
+  ([Renaming the deb or rpm package](https://github.com/Runic-Artifex/sdk/blob/main/docs/packaging.md#renaming-the-deb-or-rpm-package)).
 - **`flathub`** writes a Flathub source-build manifest for your own submission:
   `<ApplicationId>.yml` on the GNOME runtime with the `dotnet10` and, for a
   frontend, `node24` SDK extensions, a `git` source at `--git-url` and
