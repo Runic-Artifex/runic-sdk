@@ -9,7 +9,8 @@ namespace RunicArtifex.Application.Tool.Packaging;
 
 /// <summary>
 /// <c>package deb</c>: a Debian package of the staged tree, built with <c>dpkg-deb --root-owner-group</c>. GTK and
-/// WebKitGTK are dependencies, for GTK 3 or, with a RunicArtifex.Desktop.Gtk4 reference, GTK 4. Unsigned; sign the repository.
+/// WebKitGTK are dependencies, for GTK 3 or, with a RunicArtifex.Desktop.Gtk4 reference, GTK 4. The package conflicts with and
+/// replaces the earlier versions of its former names. Unsigned; sign the repository.
 /// </summary>
 internal static class DebPackager
 {
@@ -18,10 +19,22 @@ internal static class DebPackager
         ? "libc6, libgtk-4-1, libwebkitgtk-6.0-4"
         : "libc6, libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0";
 
+    /// <summary>
+    /// The relation to the package's former names (<c>RaxPackageFormerNames</c>): each before this version, as Conflicts
+    /// and Replaces both name them, so dpkg -i and apt remove a former package that owns the same files and install this
+    /// one. Breaks would let apt do it, but dpkg -i refuses to deconfigure the broken package. Null without former names.
+    /// </summary>
+    internal static string? FormerNames(PackageIdentity identity)
+    {
+        string version = PackageIdentity.LinuxPackageVersion(identity.Version);
+        return identity.FormerPackageNames.Count == 0 ? null
+            : string.Join(", ", identity.FormerPackageNames.Select(name => $"{name} (<< {version})"));
+    }
+
     /// <summary>The <c>DEBIAN/control</c> file.</summary>
     internal static string Control(PackageIdentity identity, string architecture, long installedKilobytes)
     {
-        PackageIdentity.CheckPackageName(identity.PackageName);
+        PackageIdentity.CheckPackageNames(identity);
         var text = new StringBuilder();
         text.Append("Package: ").Append(identity.PackageName).Append('\n');
         text.Append("Version: ").Append(PackageIdentity.LinuxPackageVersion(identity.Version)).Append('\n');
@@ -29,6 +42,11 @@ internal static class DebPackager
         text.Append("Maintainer: ").Append(Maintainer(identity)).Append('\n');
         text.Append("Installed-Size: ").Append(installedKilobytes).Append('\n');
         text.Append("Depends: ").Append(Depends(identity.Gtk4)).Append('\n');
+        if (FormerNames(identity) is { } former)
+        {
+            text.Append("Conflicts: ").Append(former).Append('\n');
+            text.Append("Replaces: ").Append(former).Append('\n');
+        }
         text.Append("Section: utils\nPriority: optional\n");
         text.Append("Homepage: ").Append(identity.Homepage).Append('\n');
         text.Append("Description: ").Append(SingleLine(LinuxPackaging.Summary(identity))).Append('\n');
@@ -51,7 +69,7 @@ internal static class DebPackager
     internal static async Task RunAsync(PackageContext context, CancellationToken cancellationToken)
     {
         PackageIdentity identity = context.Identity;
-        PackageIdentity.CheckPackageName(identity.PackageName);
+        PackageIdentity.CheckPackageNames(identity);
         (string architecture, _) = LinuxPackaging.Architecture(context.Runtime);
         string dpkg = PackageTools.Require("dpkg-deb", "dpkg (apt install dpkg)");
         string version = PackageIdentity.LinuxPackageVersion(identity.Version);

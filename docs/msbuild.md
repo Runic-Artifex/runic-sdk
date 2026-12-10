@@ -119,6 +119,7 @@ reads the SDK's `ApplicationId`, `ApplicationTitle`, `Version`, `Description`,
 | `RaxApplicationDBusActivatable` | none | D-Bus activation of the Linux packages. |
 | `RaxPackageIcon` | `icons/icon.png` | The 512 px PNG icon, the application's only icon: the build derives the Windows `.ico` and the macOS development bundle's icon from it too ([the application icon](packaging.md#the-application-icon)). |
 | `RaxPackageName` | the lower-cased assembly name | The deb and rpm package name. |
+| `RaxPackageFormerNames` | none | The deb and rpm package's former names, separated by `;`, whose earlier versions the package replaces (since 0.26). See [Renaming the deb or rpm package](packaging.md#renaming-the-deb-or-rpm-package). |
 | `RaxPackagingDirectory` | `packaging/` | Manifest overrides. |
 | `RaxMacSandbox` | `false` | Sign the macOS bundle for the App Sandbox. |
 | `RaxMacApplicationCategory` | none | The macOS `LSApplicationCategoryType`. |

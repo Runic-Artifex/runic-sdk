@@ -744,6 +744,39 @@ Sign the package with `rpmsign --addsign <file>.rpm` and your GPG key (set
 `%_gpg_name` in `~/.rpmmacros`), and publish the key so users can import it
 with `rpm --import`.
 
+## Renaming the deb or rpm package
+
+A new `RaxPackageName` with the same `ApplicationId` installs the same files
+under another package name, so dpkg and rpm refuse to install it over the
+earlier version: both packages would own the files. Name the former package in
+`RaxPackageFormerNames` (since 0.26), and the new package replaces it:
+
+```xml
+<RaxPackageName>example-notes</RaxPackageName>
+<RaxPackageFormerNames>notes</RaxPackageFormerNames>
+```
+
+Separate several names with `;`. Each is a package name, as `RaxPackageName`
+is, and none is `RaxPackageName` itself (`RAXPKG1001` otherwise). For a package
+of version 2.0.0, each former name becomes:
+
+| Package | Fields | Installing over the former package |
+| --- | --- | --- |
+| deb | `Conflicts: notes (<< 2.0.0)`, `Replaces: notes (<< 2.0.0)` | `apt install ./<file>.deb` and `dpkg -i <file>.deb` remove it |
+| rpm | `Obsoletes: notes < 2.0.0-1`, `Provides: notes = 2.0.0-1` | `dnf install ./<file>.rpm` and `rpm -U <file>.rpm` replace it; `rpm -i` does not |
+
+The deb uses `Conflicts` rather than Debian's usual `Breaks`, because `dpkg -i`
+refuses a package that breaks an installed one, while it removes a package that
+the new one conflicts with and replaces. The rpm provides the former name, as
+Fedora's guidelines for a renamed package ask, so a requirement of the former
+name is still met. Keep the former names for as long as users may still have the
+former package installed. Only versions before the new package's own are
+replaced, so don't publish the former name again with a higher version.
+
+The other targets ignore `RaxPackageFormerNames`: a Flatpak, Flathub, MSIX or
+macOS package is named by `ApplicationId`, and an AppImage is a file, not an
+installed package.
+
 ## Flathub
 
 Flathub builds every application from source in its own sandbox, without

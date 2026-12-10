@@ -165,6 +165,21 @@ internal sealed partial class ToolTests
         Equal("CN=Override", identity.Publisher);
         False(identity.Gtk4, "Without RunicArtifex.Desktop.Gtk4 the backend is GTK 3.");
         Equal(PackageCodes.IdentityInvalid, Throws<DevDevelopmentException>(() => PackageIdentity.CheckPackageName("Example_Notes")).Code);
+        True(identity.FormerPackageNames.Count == 0, "A package has no former names by default.");
+
+        // RaxPackageFormerNames: several names, each once; the deb and rpm targets check them.
+        properties["RaxPackageFormerNames"] = " notes; my-notes,notes ";
+        identity = PackageIdentity.Create(project, properties, [], null);
+        SequenceEqual(["notes", "my-notes"], identity.FormerPackageNames);
+        PackageIdentity.CheckPackageNames(identity);
+        foreach (string former in new[] { "Notes", "n", "-notes", "notes_app", "example-notes" })
+        {
+            DevDevelopmentException error = Throws<DevDevelopmentException>(() =>
+                PackageIdentity.CheckPackageNames(identity with { FormerPackageNames = ["notes", former] }));
+            Equal(PackageCodes.IdentityInvalid, error.Code);
+            Contains(error.Message, $"RaxPackageFormerNames has '{former}'");
+        }
+        True(PackageIdentity.Properties.Contains("RaxPackageFormerNames"), "package reads RaxPackageFormerNames.");
 
         properties["ApplicationId"] = "Notes";
         Equal(PackageCodes.IdentityInvalid, Throws<DevDevelopmentException>(() => PackageIdentity.Create(project, properties, [], null)).Code);
@@ -873,6 +888,8 @@ internal sealed partial class ToolTests
             "Depends: libc6, libgtk-4-1, libwebkitgtk-6.0-4\n");
         Contains(DebPackager.Control(identity with { Publisher = "CN=Example" }, "arm64", 1), "Maintainer: Notes & Co\n");
         Equal(PackageCodes.IdentityInvalid, Throws<DevDevelopmentException>(() => DebPackager.Control(identity with { PackageName = "Notes_App" }, "amd64", 1)).Code);
+        DoesNotContain(control, "Conflicts:");
+        DoesNotContain(control, "Replaces:");
 
         string spec = RpmPackager.Spec(identity with { License = "MIT" }, "x86_64", "/tmp/stage dir/STAGED",
             ["/usr/lib/org.example.Notes", "/usr/bin/Notes", "/usr/share/applications/org.example.Notes.desktop"]);
@@ -887,6 +904,33 @@ internal sealed partial class ToolTests
             Contains(spec, line);
         }
         Contains(RpmPackager.Spec(identity with { Gtk4 = true }, "aarch64", "/s", []), "Requires: webkitgtk6.0\n");
+        DoesNotContain(spec, "Obsoletes:");
+        DoesNotContain(spec, "Provides:");
+
+        // A renamed package (RaxPackageFormerNames) installs over the earlier versions of its former names, which own the
+        // same files: the deb conflicts with and replaces them, the rpm obsoletes and provides them.
+        PackageIdentity renamed = identity with { PackageName = "example-notes", FormerPackageNames = ["notes", "notes-app"] };
+        Contains(DebPackager.Control(renamed, "amd64", 1), """
+            Depends: libc6, libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0
+            Conflicts: notes (<< 2.1.0~preview.3), notes-app (<< 2.1.0~preview.3)
+            Replaces: notes (<< 2.1.0~preview.3), notes-app (<< 2.1.0~preview.3)
+            Section: utils
+
+            """.Replace("\r", "", StringComparison.Ordinal));
+        Contains(RpmPackager.Spec(renamed, "x86_64", "/s", []), """
+            Requires: webkit2gtk4.1
+            Obsoletes: notes < %{version}-%{release}
+            Provides: notes = %{version}-%{release}
+            Obsoletes: notes-app < %{version}-%{release}
+            Provides: notes-app = %{version}-%{release}
+            %global debug_package %{nil}
+
+            """.Replace("\r", "", StringComparison.Ordinal));
+        foreach (PackageIdentity invalid in new[] { renamed with { FormerPackageNames = ["example-notes"] }, renamed with { FormerPackageNames = ["Notes"] } })
+        {
+            Equal(PackageCodes.IdentityInvalid, Throws<DevDevelopmentException>(() => DebPackager.Control(invalid, "amd64", 1)).Code);
+            Equal(PackageCodes.IdentityInvalid, Throws<DevDevelopmentException>(() => RpmPackager.Spec(invalid, "x86_64", "/s", [])).Code);
+        }
 
         Equal(("amd64", "x86_64"), LinuxPackaging.Architecture("linux-x64"));
         Equal(("arm64", "aarch64"), LinuxPackaging.Architecture("linux-arm64"));

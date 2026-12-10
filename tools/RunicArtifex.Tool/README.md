@@ -2026,6 +2026,7 @@ The package's identity comes from the project file:
 | `RaxApplicationUrlSchemes`, `RaxApplicationFileTypes`, `RaxApplicationWebLinkHosts`, `RaxApplicationDBusActivatable` | The URL schemes, file types, web link hosts and D-Bus activation each package declares |
 | `RaxPackageIcon` | The 512 px PNG icon; `icons/icon.png` by default. An `icon.svg` beside it is the scalable icon on Linux |
 | `RaxPackageName` | The deb and rpm package name; the lower-cased assembly name by default, with characters a package name cannot have replaced by `-` |
+| `RaxPackageFormerNames` | The deb and rpm package's former names, separated by `;`, whose earlier versions it replaces; none by default (since 0.26) |
 | `PackageLicenseExpression` | The rpm `License`; `LicenseRef-proprietary` by default |
 | `RaxMacSandbox` | `true` signs the macOS bundle for the App Sandbox, as `--sandbox` does; off by default |
 | `RaxMacApplicationCategory` | The macOS `LSApplicationCategoryType`, a `public.app-category.*` identifier, which the Mac App Store requires; none by default (`RAXPKG1001` for another value) |
@@ -2103,7 +2104,12 @@ them with your own credentials to ship them. Runic Artifex signs nothing for you
   `webkitgtk6.0` with automatic dependencies off (the binary loads GTK with
   `dlopen`, so rpm would not find them), takes its `License` from
   `PackageLicenseExpression` and is built with `rpmbuild -bb`. Both validate the
-  desktop entry with `desktop-file-validate` when it is installed.
+  desktop entry with `desktop-file-validate` when it is installed. For each name
+  in `RaxPackageFormerNames`, the deb declares `Conflicts:` and `Replaces:
+  <former> (<< <version>)`, and the rpm `Obsoletes: <former> < <version>-1` and
+  `Provides: <former> = <version>-1`, so the package installs over an earlier
+  version under that name, which owns the same files
+  ([Renaming the deb or rpm package](../../docs/packaging.md#renaming-the-deb-or-rpm-package)).
 - **`flathub`** writes a Flathub source-build manifest for your own submission:
   `<ApplicationId>.yml` on the GNOME runtime with the `dotnet10` and, for a
   frontend, `node24` SDK extensions, a `git` source at `--git-url` and
