@@ -157,6 +157,27 @@ public sealed partial class RaxViewDriver<TModel> where TModel : class
     private RaxViewState<TModel>? StateAfter(string snapshot) =>
         snapshot.StartsWith("{\"ok\":true", StringComparison.Ordinal) ? ReadState(snapshot, "snapshot") : null;
 
+    // The state after a reply that names a revision, read with a snapshot of its own; the generated client sends none and
+    // waits for the revision's state push instead. The route's Window can stop serving the transport after the reply, as a
+    // Window that a command closed does once it is released (sdk#1511): then the call has no state after it, as a
+    // released reply has none, and the snapshot's failure is not the call's. RequestAsync then throws
+    // InvalidOperationException, or ObjectDisposedException, which is one, once the transport was disposed.
+    private RaxViewState<TModel>? StateAfterReply()
+    {
+        string snapshot;
+        try { snapshot = Send(WriteSnapshot); }
+        catch (InvalidOperationException) when (!_transport.Served) { return null; }
+        return StateAfter(snapshot);
+    }
+
+    private async Task<RaxViewState<TModel>?> StateAfterReplyAsync(CancellationToken cancellationToken)
+    {
+        string snapshot;
+        try { snapshot = await SendAsync(WriteSnapshot, cancellationToken: cancellationToken).ConfigureAwait(false); }
+        catch (InvalidOperationException) when (!_transport.Served) { return null; }
+        return StateAfter(snapshot);
+    }
+
     // The state of an open or snapshot reply.
     private RaxViewState<TModel> ReadState(string reply, string kind)
     {
@@ -178,11 +199,11 @@ public sealed partial class RaxViewDriver<TModel> where TModel : class
 
     // The reply of a request that changes state, with the state the route has after it.
     private RaxCallReply<TModel> Reply(string kind, string member, string json) =>
-        new($"{Route} {kind} {member}", json, HasState(json) ? StateAfter(Send(WriteSnapshot)) : null);
+        new($"{Route} {kind} {member}", json, HasState(json) ? StateAfterReply() : null);
 
     private async Task<RaxCallReply<TModel>> ReplyAsync(string kind, string member, string json, CancellationToken cancellationToken) =>
         new($"{Route} {kind} {member}", json, HasState(json)
-            ? StateAfter(await SendAsync(WriteSnapshot, cancellationToken: cancellationToken).ConfigureAwait(false))
+            ? await StateAfterReplyAsync(cancellationToken).ConfigureAwait(false)
             : null);
 
     private int NextEdit(string member) => _transport.NextEdit(_connectionKey, Route, member);
@@ -487,7 +508,7 @@ public sealed partial class RaxViewDriver<TModel> where TModel : class
     {
         var (field, write) = WriteRequest(property, value, expectedVersion, Snapshot());
         var reply = Send(write);
-        var state = reply.Contains("\"revision\"", StringComparison.Ordinal) ? StateAfter(Send(WriteSnapshot)) : null;
+        var state = reply.Contains("\"revision\"", StringComparison.Ordinal) ? StateAfterReply() : null;
         return new($"{Route} write {field}", reply, state);
     }
 
@@ -507,7 +528,7 @@ public sealed partial class RaxViewDriver<TModel> where TModel : class
         var (field, write) = WriteRequest(property, value, expectedVersion, snapshot);
         var reply = await SendAsync(write, cancellationToken: cancellationToken).ConfigureAwait(false);
         var state = reply.Contains("\"revision\"", StringComparison.Ordinal)
-            ? StateAfter(await SendAsync(WriteSnapshot, cancellationToken: cancellationToken).ConfigureAwait(false))
+            ? await StateAfterReplyAsync(cancellationToken).ConfigureAwait(false)
             : null;
         return new($"{Route} write {field}", reply, state);
     }
@@ -525,7 +546,7 @@ public sealed partial class RaxViewDriver<TModel> where TModel : class
     {
         var (field, write) = WritePathRequest(member, path, value, expectedVersion, Snapshot());
         var reply = Send(write);
-        var state = reply.Contains("\"revision\"", StringComparison.Ordinal) ? StateAfter(Send(WriteSnapshot)) : null;
+        var state = reply.Contains("\"revision\"", StringComparison.Ordinal) ? StateAfterReply() : null;
         return new($"{Route} write {field}", reply, state);
     }
 
@@ -546,7 +567,7 @@ public sealed partial class RaxViewDriver<TModel> where TModel : class
         var (field, write) = WritePathRequest(member, path, value, expectedVersion, snapshot);
         var reply = await SendAsync(write, cancellationToken: cancellationToken).ConfigureAwait(false);
         var state = reply.Contains("\"revision\"", StringComparison.Ordinal)
-            ? StateAfter(await SendAsync(WriteSnapshot, cancellationToken: cancellationToken).ConfigureAwait(false))
+            ? await StateAfterReplyAsync(cancellationToken).ConfigureAwait(false)
             : null;
         return new($"{Route} write {field}", reply, state);
     }

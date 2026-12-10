@@ -63,7 +63,10 @@ public sealed class RaxCallReply<TModel> where TModel : class
     public string? ErrorMessage { get; }
     /// <summary>The encoded declared failure of a <c>domain-failed</c> reply, such as <c>{"$case":"titleRequired"}</c>.</summary>
     public JsonElement? Failure { get; }
-    /// <summary>The route's state after the call, read when the reply carries a revision.</summary>
+    /// <summary>
+    /// The route's state after the call, read when the reply carries a revision; <see langword="null"/> when the route's
+    /// Window stopped serving after the reply, as a Window that the call closed does once it is released.
+    /// </summary>
     public RaxViewState<TModel>? State { get; }
     /// <summary>
     /// The outcome of a <c>SelectRegionAsync</c> or <c>CloseRegionAsync</c> call that ran, such as
@@ -121,7 +124,10 @@ public sealed class RaxFieldWriteReceipt<TModel> where TModel : class
     public JsonElement? Value { get; }
     /// <summary>The field version that goes with <see cref="Value"/>.</summary>
     public long? Version { get; }
-    /// <summary>The route's state after the write, read when the reply carries a revision.</summary>
+    /// <summary>
+    /// The route's state after the write, read when the reply carries a revision; <see langword="null"/> when the route's
+    /// Window stopped serving after the reply.
+    /// </summary>
     public RaxViewState<TModel>? State { get; }
 
     /// <inheritdoc />
