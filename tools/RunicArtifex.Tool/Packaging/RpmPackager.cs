@@ -11,7 +11,8 @@ namespace RunicArtifex.Application.Tool.Packaging;
 /// <summary>
 /// <c>package rpm</c>: an rpm of the staged tree from a generated spec, built with <c>rpmbuild -bb</c> (also on Debian
 /// and Ubuntu). Automatic dependencies are off, because the NativeAOT binary loads GTK and WebKitGTK with dlopen;
-/// WebKitGTK is required explicitly. Unsigned; sign it with rpmsign.
+/// WebKitGTK is required explicitly. The package obsoletes the earlier versions of its former names and provides them.
+/// Unsigned; sign it with rpmsign.
 /// </summary>
 internal static class RpmPackager
 {
@@ -21,7 +22,7 @@ internal static class RpmPackager
     /// <summary>The spec, which copies the staged tree into the build root.</summary>
     internal static string Spec(PackageIdentity identity, string architecture, string stagedRoot, IReadOnlyList<string> paths)
     {
-        PackageIdentity.CheckPackageName(identity.PackageName);
+        PackageIdentity.CheckPackageNames(identity);
         static string Line(string text) => text.Replace('\n', ' ').Replace('\r', ' ').Replace("%", "%%", StringComparison.Ordinal).Trim();
         var text = new StringBuilder();
         text.Append("Name: ").Append(identity.PackageName).Append('\n');
@@ -33,6 +34,13 @@ internal static class RpmPackager
         text.Append("BuildArch: ").Append(architecture).Append('\n');
         text.Append("AutoReqProv: no\n");
         text.Append("Requires: ").Append(Requires(identity.Gtk4)).Append('\n');
+        // A former name (RaxPackageFormerNames), as Fedora renames a package: dnf and rpm -U replace its earlier versions,
+        // which own the same files, and a requirement of the former name is met.
+        foreach (string former in identity.FormerPackageNames)
+        {
+            text.Append("Obsoletes: ").Append(former).Append(" < %{version}-%{release}\n");
+            text.Append("Provides: ").Append(former).Append(" = %{version}-%{release}\n");
+        }
         // The binary is already stripped and the tree already built: no debug package and no post-install processing.
         text.Append("%global debug_package %{nil}\n%global __os_install_post %{nil}\n%define _build_id_links none\n\n");
         text.Append("%description\n").Append(identity.Description.Replace("%", "%%", StringComparison.Ordinal).Trim()).Append("\n\n");
@@ -45,7 +53,7 @@ internal static class RpmPackager
     internal static async Task RunAsync(PackageContext context, CancellationToken cancellationToken)
     {
         PackageIdentity identity = context.Identity;
-        PackageIdentity.CheckPackageName(identity.PackageName);
+        PackageIdentity.CheckPackageNames(identity);
         (_, string architecture) = LinuxPackaging.Architecture(context.Runtime);
         string rpmbuild = PackageTools.Require("rpmbuild", "rpm (apt install rpm, dnf install rpm-build)");
         string topdir = Path.Combine(context.Output, "rpmbuild");

@@ -2768,10 +2768,22 @@ jobs:
       - name: Package, install and open the deb
         if: matrix.target == 'deb'
         run: |
-          dotnet run --no-build -c Release --project "$TOOL" -- package deb --project "$PROBE" --output-directory artifacts/package/deb
+          # sdk#1506: an earlier version under a former package name owns the same files; the probe's deb names it in
+          # RaxPackageFormerNames, so dpkg -i removes it and installs the probe in its place.
+          former=rax-packaging-probe-former
+          dotnet run --no-build -c Release --project "$TOOL" -- package deb --project "$PROBE" --output-directory artifacts/package/deb-former \
+            -p:RaxPackageName=$former -p:Version=1.2.2
+          sudo dpkg -i artifacts/package/deb-former/${former}_1.2.2_amd64.deb
+          test "$(dpkg -S /usr/lib/org.rax.tests.PackagingProbe/RunicArtifex.Packaging.Probe)" = "$former: /usr/lib/org.rax.tests.PackagingProbe/RunicArtifex.Packaging.Probe"
+          dotnet run --no-build -c Release --project "$TOOL" -- package deb --project "$PROBE" --output-directory artifacts/package/deb \
+            -p:RaxPackageFormerNames=$former
           deb=artifacts/package/deb/runicartifex.packaging.probe_1.2.3_amd64.deb
           test "$(dpkg-deb -f "$deb" Depends)" = 'libc6, libgtk-3-0t64 | libgtk-3-0, libwebkit2gtk-4.1-0'
+          test "$(dpkg-deb -f "$deb" Conflicts)" = "$former (<< 1.2.3)"
+          test "$(dpkg-deb -f "$deb" Replaces)" = "$former (<< 1.2.3)"
           sudo dpkg -i "$deb"
+          test "$(dpkg-query -W -f '${db:Status-Status}' $former 2>/dev/null)" != installed
+          test "$(dpkg -S /usr/lib/org.rax.tests.PackagingProbe/RunicArtifex.Packaging.Probe)" = 'runicartifex.packaging.probe: /usr/lib/org.rax.tests.PackagingProbe/RunicArtifex.Packaging.Probe'
           entry=/usr/share/applications/org.rax.tests.PackagingProbe.desktop
           desktop-file-validate "$entry"
           grep -qx 'MimeType=x-scheme-handler/rax-packaging-probe;application/x-packagingprobe-raxprobe;' "$entry"
@@ -2802,10 +2814,19 @@ jobs:
       - name: Package the rpm
         if: matrix.target == 'rpm'
         run: |
-          dotnet run --no-build -c Release --project "$TOOL" -- package rpm --project "$PROBE" --output-directory artifacts/package/rpm
+          # sdk#1506: an earlier version under a former package name, which the Fedora step installs first; the probe's
+          # rpm obsoletes and provides it (RaxPackageFormerNames).
+          former=rax-packaging-probe-former
+          dotnet run --no-build -c Release --project "$TOOL" -- package rpm --project "$PROBE" --output-directory artifacts/package/rpm-former \
+            -p:RaxPackageName=$former -p:Version=1.2.2
+          test -f artifacts/package/rpm-former/$former-1.2.2-1.x86_64.rpm
+          dotnet run --no-build -c Release --project "$TOOL" -- package rpm --project "$PROBE" --output-directory artifacts/package/rpm \
+            -p:RaxPackageFormerNames=$former
           rpm=artifacts/package/rpm/runicartifex.packaging.probe-1.2.3-1.x86_64.rpm
           # Only WebKitGTK: automatic dependencies are off, because the NativeAOT binary loads GTK with dlopen.
           test "$(rpm -qp --requires "$rpm" | grep -v '^rpmlib(')" = webkit2gtk4.1
+          test "$(rpm -qp --obsoletes "$rpm")" = "$former < 1.2.3-1"
+          rpm -qp --provides "$rpm" | grep -qxF "$former = 1.2.3-1"
       - name: Prepare the Fedora package cache
         id: dnf
         if: matrix.target == 'rpm'
@@ -2829,7 +2850,8 @@ jobs:
           eng/ci/retry.sh 2 90 docker pull -q "$FEDORA_IMAGE"
           docker run --rm --init -v "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" -v "$receipts:$receipts" -v /var/cache/rax-dnf:/var/cache/libdnf5 \
             -w "$GITHUB_WORKSPACE" "$FEDORA_IMAGE" bash eng/ci/packaging-rpm.sh artifacts/package/rpm/runicartifex.packaging.probe-1.2.3-1.x86_64.rpm \
-            "rax-packaging-probe://receipt?path=$(node -p 'encodeURIComponent(process.argv[1])' "$receipts/rpm.json")"
+            "rax-packaging-probe://receipt?path=$(node -p 'encodeURIComponent(process.argv[1])' "$receipts/rpm.json")" \
+            artifacts/package/rpm-former/rax-packaging-probe-former-1.2.2-1.x86_64.rpm
           bun eng/ci/packaging-probe-check.mjs "$receipts/rpm.json" rpm
       # The flathub leg: a git repository of tests/fixtures/flathub, whose manifest dotnet rax package flathub writes
       # with sources from its committed lock files (D039.17) and builds as Flathub does: the runtime and SDK extensions,

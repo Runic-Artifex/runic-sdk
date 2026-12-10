@@ -42,6 +42,13 @@ internal sealed partial record PackageIdentity
     /// <summary>The deb and rpm package name, <c>RaxPackageName</c>; the lower-cased assembly name by default.</summary>
     internal required string PackageName { get; init; }
 
+    /// <summary>
+    /// The names the deb and rpm package had before, <c>RaxPackageFormerNames</c> (<c>notes;example-notes</c>), each once:
+    /// the deb conflicts with and replaces their earlier versions, and the rpm obsoletes and provides them, so the package
+    /// installs over a former one that owns the same files. None by default.
+    /// </summary>
+    internal IReadOnlyList<string> FormerPackageNames { get; init; } = [];
+
     /// <summary>The 512 px PNG icon, <c>RaxPackageIcon</c>; <c>icons/icon.png</c> by default.</summary>
     internal required string Icon { get; init; }
 
@@ -108,7 +115,7 @@ internal sealed partial record PackageIdentity
     [
         "ApplicationId", "ApplicationTitle", "Version", "RaxApplicationUrlSchemes", "RaxApplicationFileTypes",
         "RaxApplicationWebLinkHosts", "RaxApplicationDBusActivatable", "RaxApplicationPublisher", "Description",
-        "PackageProjectUrl", "AssemblyName", "RaxPackageIcon", "RaxPackageName", "RaxPackagingDirectory",
+        "PackageProjectUrl", "AssemblyName", "RaxPackageIcon", "RaxPackageName", "RaxPackageFormerNames", "RaxPackagingDirectory",
         "RuntimeIdentifiers", "NuGetLockFilePath", "PackageLicenseExpression", "RaxMacSandbox", "RaxMacApplicationCategory",
         "RaxMacFileTypeIdentifiers", "RaxMacFileTypeHandlerRank", "RaxMacCameraUsageDescription", "RaxMacMicrophoneUsageDescription",
         "RaxApplicationLocales",
@@ -185,6 +192,7 @@ internal sealed partial record PackageIdentity
             Executable = assemblyName,
             PackageName = Get("RaxPackageName").Length != 0 ? Get("RaxPackageName")
                 : NonPackageNameCharacters().Replace(assemblyName.ToLowerInvariant(), "-"),
+            FormerPackageNames = [.. Split(Get("RaxPackageFormerNames")).Distinct(StringComparer.Ordinal)],
             Icon = Resolve(Get("RaxPackageIcon"), Path.Combine("icons", "icon.png")),
             PackagingDirectory = Resolve(Get("RaxPackagingDirectory"), "packaging"),
             Gtk4 = references.Any(reference =>
@@ -384,17 +392,41 @@ internal sealed partial record PackageIdentity
     }
 
     /// <summary>
-    /// A deb and rpm package name: lower-case letters, digits, '+', '-' and '.', starting with a letter or digit.
-    /// The deb and rpm targets check it; the other targets do not use it.
+    /// A deb and rpm package name: lower-case letters, digits, '+', '-' and '.', starting with a letter or digit, which
+    /// Debian requires and rpm accepts. The deb and rpm targets check it; the other targets do not use it.
     /// </summary>
     internal static string CheckPackageName(string name)
     {
-        if (name.Length < 2 || !PackageNameSyntax().IsMatch(name))
+        if (!IsPackageName(name))
         {
             throw new DevDevelopmentException(PackageCodes.IdentityInvalid,
                 $"RaxPackageName '{name}' must be a package name of lower-case letters, digits, '+', '-' and '.', starting with a letter or digit.");
         }
         return name;
+    }
+
+    private static bool IsPackageName(string name) => name.Length >= 2 && PackageNameSyntax().IsMatch(name);
+
+    /// <summary>
+    /// The deb and rpm names: <see cref="PackageName"/> and each of <see cref="FormerPackageNames"/> a package name, and
+    /// none of the former names the package's own. The deb and rpm targets check them; the other targets do not use them.
+    /// </summary>
+    internal static void CheckPackageNames(PackageIdentity identity)
+    {
+        CheckPackageName(identity.PackageName);
+        foreach (string former in identity.FormerPackageNames)
+        {
+            if (!IsPackageName(former))
+            {
+                throw new DevDevelopmentException(PackageCodes.IdentityInvalid,
+                    $"RaxPackageFormerNames has '{former}', which is not a package name of lower-case letters, digits, '+', '-' and '.', starting with a letter or digit.");
+            }
+            if (former == identity.PackageName)
+            {
+                throw new DevDevelopmentException(PackageCodes.IdentityInvalid,
+                    $"RaxPackageFormerNames has '{former}', which is RaxPackageName: name only the package's former names.");
+            }
+        }
     }
 
     /// <summary>URL schemes as RFC 3986 allows them, in lower case, which every platform matches.</summary>

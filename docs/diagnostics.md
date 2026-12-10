@@ -1850,6 +1850,7 @@ reverse-DNS name of ASCII letters and digits with each part starting with a
 letter and at most 50 characters, `RaxApplicationUrlSchemes`,
 `RaxApplicationFileTypes` or `RaxApplicationWebLinkHosts` has an entry no
 platform registers, `RaxPackageName` is not a deb or rpm package name,
+`RaxPackageFormerNames` has an entry that is not one or is `RaxPackageName`,
 `RaxMacApplicationCategory` is not a `public.app-category.*` identifier, or the
 `RaxPackageIcon` file does not exist. The message names the value. Exit code
 1. Since 0.11.
