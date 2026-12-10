@@ -35,10 +35,11 @@ public sealed class DocumentAndAccountWindowTests : IAsyncDisposable
         await Assert.That(notes.Presentation.PresentCount).IsEqualTo(1);
 
         // Closed from its page, the document opens in a new Window next time. The close ends the Window's own command, so
-        // its reply is not checked.
+        // its reply is not checked, and that reply can arrive before the close has ended: wait for it.
         await notes.Root<DocumentViewModel>().ExecuteAsync(vm => vm.CloseCommand);
         (await root.ExecuteAsync(vm => vm.OpenDocumentCommand, "\"notes.md\"")).ThrowIfFailed();
         await Assert.That(project.OpenedWindows.Count).IsEqualTo(3);
+        await notes.Window.WaitForCloseAsync();
         await Assert.That(notes.IsOpen).IsFalse();
     }
 

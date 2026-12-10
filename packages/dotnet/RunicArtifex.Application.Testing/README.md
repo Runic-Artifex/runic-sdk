@@ -782,7 +782,10 @@ Assert.True(shell.IsBlocked);
 - All Windows share one clock (a `FakeTimeProvider` unless the options name
   another) and one id source. Disposing the result closes and releases every
   Window. A command that closes its own Window is cancelled by the close, as on
-  every host, so don't assert its reply.
+  every host, so don't assert its reply. The reply can arrive before the close
+  has ended, so await `Window.WaitForCloseAsync()` before checking `IsOpen`.
+  A reply's `State` is `null` when the Window was released before the driver
+  read the state after the reply, as one that a command closed can be.
 
 #### A close drain
 

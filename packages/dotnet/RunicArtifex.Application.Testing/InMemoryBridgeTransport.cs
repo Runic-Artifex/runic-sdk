@@ -282,6 +282,13 @@ public sealed class InMemoryBridgeTransport : IBridgeConnectionTransport, IDispo
         lock (_gate) return _handler is BridgeDispatcher dispatcher && dispatcher.Serves(route);
     }
 
+    // Whether a window serves the transport: false once its window stopped serving it or the transport was disposed, after
+    // which RequestAsync throws.
+    internal bool Served
+    {
+        get { lock (_gate) return _handler is not null; }
+    }
+
     private int _sessions;
 
     // Sends the hello of a connection the drivers use, once; concurrent requests on the connection wait for the same
